@@ -1,0 +1,149 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage[margin=22mm,headheight=14pt,footskip=12mm]{geometry}
+\usepackage{amsmath,amssymb,array,longtable,booktabs,tikz,needspace,fancyhdr,hyperref}
+\usepackage{microtype}
+\hypersetup{colorlinks=false,pdfborder={0 0 0},pdfauthor={Good Learning},bookmarks=false}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\setlength{\LTleft}{0pt}\setlength{\LTright}{0pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{.65em}
+\linespread{1.18}
+\raggedbottom
+\setcounter{secnumdepth}{0}
+\setlength{\leftmargini}{2.2em}
+\ctexset{section={format=\Large\bfseries\sffamily,beforeskip=1.35em,afterskip=.65em},
+subsection={format=\large\bfseries\sffamily,beforeskip=1em,afterskip=.45em}}
+\newcommand{\chaptertitle}[1]{\Needspace{8\baselineskip}\noindent{\LARGE\bfseries\sffamily #1}\par\vspace{4mm}\hrule\vspace{6mm}}
+\newcommand{\CompactQuestion}[2]{\par\noindent\begin{minipage}{\linewidth}\textbf{#1.}\ #2\end{minipage}\par\vspace{.8em}}
+\newcommand{\PracticeQuestion}[3]{\par\Needspace{4\baselineskip}\noindent\begin{minipage}{\linewidth}\textbf{#1.}\ #2\par\noindent\rule{0pt}{#3mm}\par\end{minipage}\par}
+\newcommand{\CompactQuestionColon}[2]{\par\noindent\textbf{#1：}\ #2\par\vspace{.8em}}
+\newcommand{\PracticeQuestionColon}[3]{\par\Needspace{4\baselineskip}\noindent\begin{minipage}{\linewidth}\textbf{#1：}\ #2\par\noindent\rule{0pt}{#3mm}\par\end{minipage}\par}
+\pagestyle{fancy}\fancyhf{}\fancyfoot[C]{\thepage}\renewcommand{\headrulewidth}{0pt}
+\begin{document}
+\thispagestyle{empty}
+\noindent{\sffamily\footnotesize 每日课程}\hfill{\sffamily\footnotesize 学习导图}\par
+\vspace{7mm}
+\noindent{\sffamily\fontsize{25}{30}\selectfont\bfseries 第 18 天 · 首轮复盘与跨章快测}\par\smallskip
+\noindent{\sffamily\small 宽松排版型}\par
+\vspace{4mm}\noindent\rule{\linewidth}{.85pt}\par\vspace{6mm}
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,>=stealth,every node/.style={font=\sffamily}]
+\path[use as bounding box] (-8.1,-18.7) rectangle (8.1,.4);
+\node[font=\sffamily\Large\bfseries] at (0,-.6) {从题目条件想到对应方法};
+\node[font=\sffamily\small,text=black!55] at (0,-1.25) {闭卷时从第 2 页开始，完成快测后再看导图};
+\node[anchor=north west,font=\sffamily\fontsize{22}{24}\selectfont\bfseries,text=black!50] at (-7.35,-2.35) {01};
+\node[anchor=north west,text width=5.8cm,align=left,font=\sffamily\large\bfseries] at (-6.199999999999999,-2.3200000000000003) {搜索};
+\node[anchor=north west,text width=5.9cm,align=left,font=\sffamily\small] at (-6.199999999999999,-3.0700000000000003) {边数与总代价分开\\[.25em]A* 按路径代价加启发值排序};
+\draw[black!35,line width=.4pt] (-7.35,-5.050000000000001) -- (-0.2999999999999998,-5.050000000000001);
+\node[anchor=north west,font=\sffamily\fontsize{22}{24}\selectfont\bfseries,text=black!50] at (0.85,-2.35) {02};
+\node[anchor=north west,text width=5.8cm,align=left,font=\sffamily\large\bfseries] at (2.0,-2.3200000000000003) {决策树};
+\node[anchor=north west,text width=5.9cm,align=left,font=\sffamily\small] at (2.0,-3.0700000000000003) {分类熵按样本数加权\\[.25em]回归叶预测取标签均值};
+\draw[black!35,line width=.4pt] (0.85,-5.050000000000001) -- (7.8999999999999995,-5.050000000000001);
+\node[anchor=north west,font=\sffamily\fontsize{22}{24}\selectfont\bfseries,text=black!50] at (0.85,-7.7) {03};
+\node[anchor=north west,text width=5.8cm,align=left,font=\sffamily\large\bfseries] at (2.0,-7.67) {神经网络与视觉};
+\node[anchor=north west,text width=5.9cm,align=left,font=\sffamily\small] at (2.0,-8.42) {卷积先数完整窗口\\[.25em]逐格加偏置，再过激活函数};
+\draw[black!35,line width=.4pt] (0.85,-10.4) -- (7.8999999999999995,-10.4);
+\node[anchor=north west,font=\sffamily\fontsize{22}{24}\selectfont\bfseries,text=black!50] at (-7.35,-7.7) {04};
+\node[anchor=north west,text width=5.8cm,align=left,font=\sffamily\large\bfseries] at (-6.199999999999999,-7.67) {自然语言处理};
+\node[anchor=north west,text width=5.9cm,align=left,font=\sffamily\small] at (-6.199999999999999,-8.42) {先遮住未来位置\\[.25em]可见键一起做归一化};
+\draw[black!35,line width=.4pt] (-7.35,-10.4) -- (-0.2999999999999998,-10.4);
+\node[anchor=north west,font=\sffamily\fontsize{22}{24}\selectfont\bfseries,text=black!50] at (-7.35,-13.05) {05};
+\node[anchor=north west,text width=5.8cm,align=left,font=\sffamily\large\bfseries] at (-6.199999999999999,-13.020000000000001) {马尔可夫链};
+\node[anchor=north west,text width=5.9cm,align=left,font=\sffamily\small] at (-6.199999999999999,-13.770000000000001) {出发分布是第 0 步\\[.25em]按指定终点把路径概率相加};
+\draw[black!35,line width=.4pt] (-7.35,-15.75) -- (-0.2999999999999998,-15.75);
+\node[anchor=north west,font=\sffamily\fontsize{22}{24}\selectfont\bfseries,text=black!50] at (0.85,-13.05) {06};
+\node[anchor=north west,text width=5.8cm,align=left,font=\sffamily\large\bfseries] at (2.0,-13.020000000000001) {强化学习};
+\node[anchor=north west,text width=5.9cm,align=left,font=\sffamily\small] at (2.0,-13.770000000000001) {用同一组后续价值比动作\\[.25em]即时奖励保留正负号};
+\draw[black!35,line width=.4pt] (0.85,-15.75) -- (7.8999999999999995,-15.75);
+\draw[->,black!55,line width=.8pt] (-.12,-3.7) -- (.55,-3.7);
+\draw[->,black!55,line width=.8pt] (7.85,-5.45) -- (7.85,-7.2);
+\draw[->,black!55,line width=.8pt] (.52,-9.05) -- (-.15,-9.05);
+\draw[->,black!55,line width=.8pt] (-7.85,-10.8) -- (-7.85,-12.55);
+\draw[->,black!55,line width=.8pt] (-.12,-14.4) -- (.55,-14.4);
+\node[font=\sffamily\small,text=black!55] at (0,-18.1) {15 分钟回顾 · 45 分钟快测 · 20 分钟订正 · 10 分钟核对范围};
+\end{tikzpicture}
+\end{center}
+\clearpage
+
+\chaptertitle{第 18 天 · 首轮复盘与跨章快测}
+\textbf{2026 年 12 月 2 日｜K01–K21 章纲回忆｜90 分钟}
+
+今天练的是看到题目就能选对方法，并把关键步骤写出来。快测抽样覆盖搜索、树、神经网络、视觉、NLP 和强化学习。
+
+\section{90 分钟安排}
+\begin{enumerate}
+\item \textbf{15 分钟｜闭卷回顾。} 前 5 分钟做 H1。接着用 10 分钟做 H2，每块写一个概念和一个适用条件，想不起来就留空。
+\item \textbf{45 分钟｜闭卷快测。} J1–J2、F1–F2、N1 共 10 分钟，S1 用 7 分钟，C1–C4 分别用 6、6、6、10 分钟。卡住时写下第一处不会的步骤，先跳到下一题。时间到时标记最后做到哪。
+\item \textbf{20 分钟｜订正。} 用 4 分钟对照答案标记快测各题。用 5 分钟复做 R1、3 分钟复做 R2，再用 8 分钟核对并选出模拟前要重做的三个步骤。
+\item \textbf{10 分钟｜核对 K21。} 根据已知的教师说明和题库对应题，给候选主题标记「已确认」或「待确认」。手边没有证据时，写「待确认」即可。
+\end{enumerate}
+H1、C4、R1、R2 分别沿用错题本 36/38、41、39、40 的新编复做题，其他快测题均为新编题。先合上笔记作答，限时结束后再翻答案。
+
+\section{热身题与章纲回忆}
+\subsection{举一反三}
+\PracticeQuestion{H1}{状态按（晴，雨）排列，晴到雨的概率是 $0.4$，雨到晴的概率是 $0.3$，每步规则相同。今天确定下雨。写出 $P,p_0,p_1,p_2$。再写出后天为雨的两条路径和各自的概率，核对它们的和是不是 $p_2$ 的雨分量。}{25}
+\PracticeQuestion{H2}{给下面六块各写一个关键词、一条规则或公式及其使用条件。（1）绪论与数学（K01–K02） （2）搜索与博弈（K03–K05） （3）传统机器学习（K06–K10） （4）神经网络与视觉（K11–K15） （5）自然语言处理（K16–K18） （6）马尔可夫链与强化学习（K19–K20）。}{31}
+\clearpage
+\section{独立练习 · 45 分钟闭卷快测}
+\subsection{判断、填空与名词解释}
+\PracticeQuestion{J1}{无权图中，BFS 找到的从起点到目标的路径边数最少。把每条边换成任意正权后，BFS 找到的路径总权重也最小。判断整句话并给出理由。}{16}
+\PracticeQuestion{J2}{决策树选择分裂点时，两个候选切分的子节点熵都可以直接做算术平均，哪怕子节点的样本数相差很大。判断并改正。}{16}
+\PracticeQuestion{F1}{一个不填充的 $7\times7$ 特征图，使用 $3\times3$ 卷积核，步长为 2，膨胀率为 1。输出空间尺寸为多少？写出一个方向的算式。}{13}
+\PracticeQuestion{F2}{自回归模型用因果掩码。给定序列「我／爱／学习／AI」，使用包含当前位置的标准因果掩码，第 2 个位置的查询可以关注哪些位置？}{13}
+\PracticeQuestion{N1}{用两句话解释过拟合，并举一个训练误差低但验证误差高的例子或表现。}{17}
+\subsection{简答}
+\PracticeQuestion{S1}{有向图的边及边权为 $S\to A$（1）、$A\to G$（5）、$S\to B$（2）、$B\to G$（2）。启发值 $h(S)=4,h(A)=0,h(B)=2,h(G)=0$。A* 按 $f=g+h$ 从小到大取出前沿节点，取出目标时结束。写出取出顺序和路径代价。若第一次把 $G$ 放入前沿时就停，会发生什么？}{38}
+\clearpage
+\subsection{计算}
+\PracticeQuestion{C1}{用平方误差和选择回归树分裂。按特征从小到大排好的四个标签为 $1,3,7,9$。候选甲在第 2 个之后切，候选乙在第 3 个之后切。求两种切法的叶预测和总平方误差，选出应采用的切法。}{42}
+\PracticeQuestion{C2}{单通道输入是 $3\times3$ 矩阵，三行分别为 $(1,0,2)$、$(2,1,0)$、$(0,1,3)$。使用两行为 $(1,-1)$、$(0,1)$ 的 $2\times2$ 核做互相关（核保持原方向），步长 1、填充 0、每个输出加偏置 $-2$。写出偏置之后的特征图，再依次做 ReLU 和 $2\times2$ 最大池化（步长 2）。}{43}
+\clearpage
+\PracticeQuestion{C3}{单头注意力的查询与键都是二维的。已算好缩放后的三个分数，依次是 $0,\ln 2,\ln 4$，对应标量值为 $2,5,9$。第三个位置被因果掩码屏蔽，当前仍有两个可见位置。写出三个注意力权重和输出，再说明如果解除掩码，输出如何改变。}{40}
+\PracticeQuestion{C4}{折扣 $\gamma=1/2$。在状态 A、B 做 $a_1$ 必到 A，即时奖励分别为 2、0。做 $a_2$ 必到 B，即时奖励分别为 $0.5,3$。写出 A、B 的最优方程。先试两处都选 $a_1$，用这组候选值在各状态分别比较两个动作。若有状态要换动作，换后重新求值并核对。}{58}
+\clearpage
+\section{独立练习 · 交卷后订正}
+\PracticeQuestion{R1}{折扣 $\gamma=1/2$。状态 B 拿 2 分后到终点。状态 A 可以「留下」拿 2 分并回 A，也可以「尝试」拿 4 分，再等概率回 A 或去 B。从全 0 做两轮值迭代，再求精确最优值，并代回比较 A 的两个动作。}{49}
+\PracticeQuestion{R2}{本次更新格的旧 Q 值为 4，即时奖励为 $-3$，学习率 $\alpha=1/4$，折扣 $\gamma=1/2$。分别考虑到达终点，以及到达非终点且下一状态最大的 Q 值为 8。两种情况各写即时奖励、未来项、目标和新 Q 值。}{39}
+\clearpage
+\section{答案与解析 · 热身和快测}
+\subsection{热身}
+\textbf{H1.} 矩阵按出发行填写。两行分别是 $(0.6,0.4)$ 和 $(0.3,0.7)$。还没走时 $p_0=(0,1)$。右乘一次得 $p_1=(0.3,0.7)$，再乘一次得 $p_2=(0.39,0.61)$。两步后到晴的概率为 $0.3\cdot0.6+0.7\cdot0.3=0.39$。两条到雨的路径是雨→晴→雨（$0.3\cdot0.4=0.12$）和雨→雨→雨（$0.7\cdot0.7=0.49$），相加是 $0.61$，同时 $0.39+0.61=1$。
+
+\textbf{H2.} 每块举一条即可。（1）期望按概率加权，离散结果需互斥且穷尽。（2）BFS 用先进先出队列，在无权或等正权图中保证最少边路径也是最低代价路径。（3）回归树若采用平方误差，叶子预测取标签均值。（4）ReLU 将负数截成 0，卷积尺寸要看核、填充、步长和膨胀率。（5）逐行 softmax 把可见键的分数变成权重，因果掩码先于 softmax。（6）齐次链用同一个 $P$ 递推 $p_{t+1}=p_tP$，Q-learning 到终点时，目标是本步即时奖励。
+
+\subsection{判断、填空、名词解释与简答}
+\textbf{J1.} 错。BFS 按边数一层层扩展。若直达目标用一条权重 5 的边，绕路用两条权重各 1 的边，BFS 优先找到边数更少的直达路径，但最低总代价是绕路的 2。
+
+\textbf{J2.} 错。应按样本数占父节点的比例计算分裂后熵，再用父节点熵减去这个加权值求信息增益。子节点大小相等时，加权才等价于算术平均。
+
+\textbf{F1.} 每个方向是 $\lfloor(7-3)/2\rfloor+1=3$，输出 $3\times3$。有三个完整窗口，起点按从 0 编号是 0、2、4。
+
+\textbf{F2.} 可以关注位置 1、2，即「我」「爱」。位置 3、4 属于未来位置，被屏蔽。
+
+\textbf{N1.} 过拟合指模型过度适应训练样本中的细节或噪声，导致对新样本表现差。例如一棵很深的树把训练样本全分对，却在同分布的独立验证集上错了许多。训练和验证的差距是线索，判断时也要考虑数据划分是否合理。
+
+\textbf{S1.} 先取出 S。A 的 $f=1$，B 的 $f=4$，先取 A，并放入 $g(G)=6$ 的候选。此时 B 的 $f=4$ 更小，取出 B 后把 $g(G)$ 改成 4，再取 G。顺序是 S、A、B、G，路径 $S\to B\to G$ 的代价是 4。第一次放入 G 就停会返回代价 6 的路径。此题给的 $h$ 没有超过实际剩余代价，但在 $S\to A$ 上不一致。若通用图搜索在不一致启发下关闭了节点，还需允许对找到更低代价的已展开节点重新展开。本题不涉及这一情况。
+
+\clearpage
+\subsection{混合题答案}
+\textbf{C1.} 平方误差下先求每个叶子的均值，再对每个样本求残差平方并相加。甲的均值为 2、8，总误差 $1+1+1+1=4$。乙的均值是 $11/3$、9，总误差 $(1-11/3)^2+(3-11/3)^2+(7-11/3)^2=56/3$。甲的 4 更小，所以选甲。单样本叶的误差为 0，仍要算另一叶。
+
+\textbf{C2.} 左上窗得到 $1-0+1-2=0$，右上窗得到 $0-2+0-2=-4$，左下窗得到 $2-1+1-2=0$，右下窗得到 $1-0+3-2=2$。偏置后两行为 $(0,-4)$、$(0,2)$。ReLU 后两行为 $(0,0)$、$(0,2)$。池化取四个数的最大值，输出只有一格，值为 2。
+
+\textbf{C3.} 被屏蔽的位置权重为 0，其余指数是 1、2。归一化得 $(1/3,2/3,0)$，输出 $(2+2\cdot5)/3=4$。解除掩码后指数是 1、2、4，权重变为 $(1/7,2/7,4/7)$，输出 $48/7$。多一个可见位置时，原有权重也要用新分母重算。
+
+\textbf{C4.} 令 $x=V^*(A),z=V^*(B)$。按 $a_1,a_2$ 的顺序，写 $x=\max\{2+x/2,\,0.5+z/2\}$，$z=\max\{x/2,\,3+z/2\}$。先假设都做 $a_1$，解得候选 $(4,2)$。用这同一组数比较，A 是 $4$ 对 $1.5$，B 是 $2$ 对 $4$，所以 B 改选 $a_2$。重解得 $(4,6)$，此时 A 是 $4$ 对 $3.5$，B 是 $2$ 对 $6$，各自取最大正好得到候选。最优动作是 A 选 $a_1$、B 选 $a_2$。
+
+\clearpage
+\section{答案与解析 · 错题复做}
+\textbf{R1.} 终点价值是 0。B 第一轮起就是 2。A 的第一轮为 4，第二轮为 $\max\{2+4/2,\,4+(4+2)/4\}=5.5$。设 A 最优价值为 $x$，尝试项是 $4+(x+2)/4$。令 $x$ 等于这一项，解得 $x=6$。代回，两项分别是 $2+6/2=5$ 和 $4+(6+2)/4=6$，最大值是 6。精确价值为 $(6,2)$。第二轮的 5.5 是估计，代回检验才确认了固定点。与昨天原题相比，变的是尝试的即时奖励。两条后续路径仍各占一半。
+
+\textbf{R2.} 先算目标 $y=r+\gamma\max Q(s',\cdot)$，终点时未来项置为 0。再用 $Q_{\rm new}=Q_{\rm old}+\alpha(y-Q_{\rm old})$。到终点时，即时奖励 $-3$、未来项 0、目标 $-3$，新值 $4+\tfrac14(-3-4)=9/4$。到非终点时，即时奖励仍为 $-3$、未来项为 4、目标为 1，新值 $4+\tfrac14(1-4)=13/4$。两种情况新值都位于旧值与各自目标之间。
+
+\section{K21 核对与反馈}
+\begin{itemize}
+\item \textbf{K21 候选范围。} 传统机器学习包括 PCA、关联规则、PAC/VC。集成包括 AdaBoost、XGBoost。视觉包括 U-Net。强化学习包括 DQN。每组花约 2 分钟核对，最后 2 分钟写已确认条目的依据。缺少教师说明或明确题号时，记为待确认。
+\item \textbf{快测验收。} J1 到 C4 共 10 题。写下每题的实际耗时和结果，区分「独立做对」「订正后做对」「待复做」。计算题有结果但缺关键步骤时，记录缺在哪一步。限时完题率用限时内做完的题数除以 10，独立正确率用独立答对数除以已尝试题数。H1、H2、R1、R2 单独记录。
+\item \textbf{复习要点。} 起点算第 0 步。到达同一终点的路径贡献相加。比较贝尔曼候选时，两个动作使用同一组后续价值。Q 更新先写含符号的即时奖励，再看未来项。
+\item \textbf{反馈方式。} 发题号、耗时和第一处错步，或者发手写照片。最后写出模拟前要重做的三个具体步骤。例：「H1｜4 分钟｜从 $p_0$ 写起，雨→晴→雨的第二段待核对」。
+\end{itemize}
+\end{document}
