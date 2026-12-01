@@ -1,0 +1,177 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage[margin=22mm,headheight=14pt,footskip=12mm]{geometry}
+\usepackage{amsmath,amssymb,array,longtable,booktabs,tikz,needspace,enumitem,fancyhdr,hyperref}
+\usepackage{microtype}
+\hypersetup{colorlinks=false,pdfborder={0 0 0},pdfauthor={Good Learning},bookmarks=false}
+\IfFontExistsTF{Segoe UI Symbol}{\newfontfamily\circledfont{Segoe UI Symbol}}{%
+  \IfFontExistsTF{Noto Sans Symbols2}{\newfontfamily\circledfont{Noto Sans Symbols2}}{%
+    \newfontfamily\circledfont{Noto Sans Symbols 2}}}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\setlength{\LTleft}{0pt}\setlength{\LTright}{0pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{.65em}
+\linespread{1.18}
+\raggedbottom
+\setcounter{secnumdepth}{0}
+\setlist{leftmargin=2.2em,itemsep=.4em,topsep=.5em}
+\ctexset{section={format=\Large\bfseries\sffamily,beforeskip=1.35em,afterskip=.65em},
+subsection={format=\large\bfseries\sffamily,beforeskip=1em,afterskip=.45em}}
+\newcommand{\chaptertitle}[1]{\Needspace{8\baselineskip}\noindent{\LARGE\bfseries\sffamily #1}\par\vspace{4mm}\hrule\vspace{6mm}}
+\newcommand{\CompactQuestion}[2]{\par\noindent\textbf{#1.}\ #2\par\vspace{.8em}}
+\newcommand{\PracticeQuestion}[3]{\par\Needspace{4\baselineskip}\noindent\begin{minipage}{\linewidth}\textbf{#1.}\ #2\par\noindent\rule{0pt}{#3mm}\par\end{minipage}\par}
+\newcommand{\CompactQuestionColon}[2]{\par\noindent\textbf{#1：}\ #2\par\vspace{.8em}}
+\newcommand{\PracticeQuestionColon}[3]{\par\Needspace{4\baselineskip}\noindent\begin{minipage}{\linewidth}\textbf{#1：}\ #2\par\noindent\rule{0pt}{#3mm}\par\end{minipage}\par}
+\pagestyle{fancy}\fancyhf{}\fancyfoot[C]{\thepage}\renewcommand{\headrulewidth}{0pt}
+\begin{document}
+\thispagestyle{empty}
+\noindent{\sffamily\footnotesize 每日课程}\hfill{\sffamily\footnotesize 学习导图}\par
+\vspace{7mm}
+\noindent{\sffamily\fontsize{25}{30}\selectfont\bfseries 第 21 天 · 模拟前混合复习（紧凑排版型）}\par
+\vspace{4mm}\noindent\rule{\linewidth}{.85pt}\par\vspace{6mm}
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,>=stealth,every node/.style={font=\sffamily}]
+\path[use as bounding box] (-8.1,-18.7) rectangle (8.1,.4);
+\node[font=\sffamily\Large\bfseries] at (0,-.6) {读条件、列算式、核对结果};
+\node[font=\sffamily\small,text=black!55] at (0,-1.25) {闭卷从第 3 页开始，导图留到热身后};
+\node[anchor=north west,font=\sffamily\fontsize{22}{24}\selectfont\bfseries,text=black!50] at (-7.35,-2.35) {01};
+\node[anchor=north west,text width=5.8cm,align=left,font=\sffamily\large\bfseries] at (-6.199999999999999,-2.3200000000000003) {热身};
+\node[anchor=north west,text width=5.9cm,align=left,font=\sffamily\small] at (-6.199999999999999,-3.0700000000000003) {区别门输入和门输出\\[.25em]写出旧状态的贡献};
+\draw[black!35,line width=.4pt] (-7.35,-5.050000000000001) -- (-0.2999999999999998,-5.050000000000001);
+\node[anchor=north west,font=\sffamily\fontsize{22}{24}\selectfont\bfseries,text=black!50] at (0.85,-2.35) {02};
+\node[anchor=north west,text width=5.8cm,align=left,font=\sffamily\large\bfseries] at (2.0,-2.3200000000000003) {回归树};
+\node[anchor=north west,text width=5.9cm,align=left,font=\sffamily\small] at (2.0,-3.0700000000000003) {抄新标签再分组\\[.25em]两叶误差分别算再相加};
+\draw[black!35,line width=.4pt] (0.85,-5.050000000000001) -- (7.8999999999999995,-5.050000000000001);
+\node[anchor=north west,font=\sffamily\fontsize{22}{24}\selectfont\bfseries,text=black!50] at (0.85,-7.7) {03};
+\node[anchor=north west,text width=5.8cm,align=left,font=\sffamily\large\bfseries] at (2.0,-7.67) {注意力};
+\node[anchor=north west,text width=5.9cm,align=left,font=\sffamily\small] at (2.0,-8.42) {先标位置编号\\[.25em]只对可见位置归一化};
+\draw[black!35,line width=.4pt] (0.85,-10.4) -- (7.8999999999999995,-10.4);
+\node[anchor=north west,font=\sffamily\fontsize{22}{24}\selectfont\bfseries,text=black!50] at (-7.35,-7.7) {04};
+\node[anchor=north west,text width=5.8cm,align=left,font=\sffamily\large\bfseries] at (-6.199999999999999,-7.67) {RPN};
+\node[anchor=north west,text width=5.9cm,align=left,font=\sffamily\small] at (-6.199999999999999,-8.42) {按每个位置数通道\\[.25em]再按全图位置数求总量};
+\draw[black!35,line width=.4pt] (-7.35,-10.4) -- (-0.2999999999999998,-10.4);
+\node[anchor=north west,font=\sffamily\fontsize{22}{24}\selectfont\bfseries,text=black!50] at (-7.35,-13.05) {05};
+\node[anchor=north west,text width=5.8cm,align=left,font=\sffamily\large\bfseries] at (-6.199999999999999,-13.020000000000001) {贝尔曼};
+\node[anchor=north west,text width=5.9cm,align=left,font=\sffamily\small] at (-6.199999999999999,-13.770000000000001) {换策略后解新方程\\[.25em]用同一候选逐状态代回};
+\draw[black!35,line width=.4pt] (-7.35,-15.75) -- (-0.2999999999999998,-15.75);
+\node[anchor=north west,font=\sffamily\fontsize{22}{24}\selectfont\bfseries,text=black!50] at (0.85,-13.05) {06};
+\node[anchor=north west,text width=5.8cm,align=left,font=\sffamily\large\bfseries] at (2.0,-13.020000000000001) {模拟前验收};
+\node[anchor=north west,text width=5.9cm,align=left,font=\sffamily\small] at (2.0,-13.770000000000001) {标第一处错步\\[.25em]选两个步骤下次验证};
+\draw[black!35,line width=.4pt] (0.85,-15.75) -- (7.8999999999999995,-15.75);
+\draw[->,black!55,line width=.8pt] (-.12,-3.7) -- (.55,-3.7);
+\draw[->,black!55,line width=.8pt] (7.85,-5.45) -- (7.85,-7.2);
+\draw[->,black!55,line width=.8pt] (.52,-9.05) -- (-.15,-9.05);
+\draw[->,black!55,line width=.8pt] (-7.85,-10.8) -- (-7.85,-12.55);
+\draw[->,black!55,line width=.8pt] (-.12,-14.4) -- (.55,-14.4);
+\node[font=\sffamily\small,text=black!55] at (0,-18.1) {15 分钟闭卷 · 45 分钟混合练习 · 20 分钟订正 · 10 分钟收尾};
+\end{tikzpicture}
+\end{center}
+\clearpage
+
+\chaptertitle{第 21 天 · 模拟前混合复习}
+\textbf{2026 年 12 月 5 日｜复习模式｜K09、K12、K15、K18–K20｜90 分钟}
+
+今天用四道跨章小题检验能否读准新条件，再把算式写完整。题目均为新编，依据第 20 天学习记录。RPN 作为视觉旧考点回顾。
+
+\section{时间分配}
+\begin{itemize}
+\item \textbf{15 分钟回忆。} 闭卷做 H1–H3，遇到不确定的公式先做记号。
+\item \textbf{45 分钟做四题。} 先用 7 分钟浏览例题、补做 A1–D1 的关键步。然后独立做 A2、B2、C2、D2，建议分别用 9、9、8、12 分钟。盖住例题作答。
+\item \textbf{20 分钟订正。} 先用 6 分钟做 M1，再用 14 分钟对照解析，记录每道失手题的第一个错步，并不看解析重写这一行。
+\item \textbf{10 分钟收尾。} 按今天表现标出模拟二优先检验的题型和各自的检查动作。具体模拟题留到 12 月 6 日开做。
+\end{itemize}
+\clearpage
+\section{独立练习 · 闭卷热身}
+\CompactQuestion{H1}{某一维的旧细胞状态为 $-8$。情形一给出遗忘门输出 $0.25$；情形二给出 Sigmoid 输入为 0。分别写出门值和旧状态对当前状态的贡献。}
+\CompactQuestion{H2}{回归树按平方误差分裂。写出一个叶的预测值、叶内平方误差和两叶总误差的算法。切点变了，先重写什么？}
+\CompactQuestion{H3}{换策略后，A 以固定动作获得即时奖励 4 并回 A，折扣为 $1/2$。旧候选的 $v(A)$ 是 2。分别写出用旧候选计算的一次动作值、以及换后固定使用该动作的价值方程。两者各用于哪一步？}
+\clearpage
+\section{单元 1 · 回归树分裂与两叶误差}
+平方误差准则下，单叶预测是该叶标签均值 $\bar y$。对本叶每个样本算 $(y_i-\bar y)^2$ 后求和，得到本叶 SSE。两叶 SSE 相加就是该切分的总 SSE。每个切分都要从题目给出的有序标签重新分组。若题目比较均方误差，分母应与对应样本数一致。
+
+\subsection{完整例题}
+按特征升序的标签为 $1,3,6,8$。甲在第 2 个样本后切，乙在第 1 个样本后切。
+
+\begin{enumerate}
+\item 甲分为 $(1,3)$ 和 $(6,8)$，叶预测为 $2,7$。两叶 SSE 分别为 $(1-2)^2+(3-2)^2=2$ 和 $(6-7)^2+(8-7)^2=2$，总 SSE 为 4。
+\item 乙分为 $(1)$ 和 $(3,6,8)$，叶预测为 $1,17/3$。左叶 SSE 为 0，右叶 SSE 为 $(-8/3)^2+(1/3)^2+(7/3)^2=38/3$。
+\item $4<38/3$，选甲。即使一个叶只有一个样本，也要把它的 SSE 写在总和里。
+\end{enumerate}
+\subsection{举一反三}
+\CompactQuestion{A1}{已知两叶 SSE 为 2、6，共有 5 个样本。写出总 SSE；若改报整组样本的 MSE，补出分母和结果。}
+\CompactQuestion{A2}{新标签按升序为 $1,5,6,9,11$。甲在第 2 个样本后切，乙在第 3 个样本后切。写出两种切分的分组、叶预测、各叶残差平方和及各自的总 SSE，选一种切分。说明改变切点后哪些标签换了组。}
+\clearpage
+\section{单元 2 · 指定位置掩码与注意力输出}
+一个查询用缩放分数决定权重，每个位置还有一个对应的值。求权重时先标位置编号，再遮住指定位置。可见分数取指数，由所有可见指数相加得到分母。屏蔽位置权重是 0，输出是所有值按各自权重求和。题目保证至少有一个可见位置。一般掩码按题意指定位置，因果掩码则由查询位置决定哪些未来位置不可见。
+
+\subsection{完整例题}
+位置 1、2、3 的分数是 $(\ln 4,0,\ln 2)$，值是 $(10,3,6)$。指定屏蔽位置 1。
+
+\begin{enumerate}
+\item 按列标出位置 1、2、3，只保留位置 2、3。位置 2 的分数为 0，仍然可见，指数是 1。
+\item 两个可见指数为 1、2，分母为 3，权重向量是 $(0,1/3,2/3)$。
+\item 输出为 $3/3+12/3=5$。输出在两个可见值 3 与 6 之间，可作快速验算。
+\end{enumerate}
+\subsection{举一反三}
+\CompactQuestion{B1}{沿用例题的分数和值，只屏蔽位置 2。填出分母和被屏蔽位置的权重。}
+\CompactQuestion{B2}{四个位置的缩放分数依次为 $\ln 2,\ln 5,0,\ln 3$，值依次为 $7,1,9,3$。指定屏蔽位置 3。写可见位置编号、取指数后参与分母的项、完整权重向量和输出。说明例题与本题中，分数为 0 的位置为何得到不同权重。}
+\clearpage
+\section{单元 3 · RPN 的通道数与全图输出}
+设特征图为 $H\times W$，每个空间位置放 $k$ 个 Anchor。每个 Anchor 预测 $m$ 个分类分数和 4 个回归参数时，每个位置的分类、回归通道数分别是 $km$ 和 $4k$。全图的输出数再乘空间位置数 $HW$。题目若改成每框一个前景 logit，只改变分类项的 $m$。
+
+\subsection{完整例题}
+特征图 $2\times3$，每位置 2 个 Anchor，每框给 2 个分类分数和 4 个回归参数。
+
+\begin{enumerate}
+\item 一共 $2\times3=6$ 个位置，Anchor 总数为 $6\times2=12$。
+\item 分类通道为 $2\times2=4$，回归通道为 $2\times4=8$。这些数字对应每个位置。
+\item 全图共有 $6\times4=24$ 个分类分数和 $6\times8=48$ 个回归参数。按每框算，$12\times2=24$，结果一致。
+\end{enumerate}
+\subsection{举一反三}
+\CompactQuestion{C1}{把例题改为每位置 3 个 Anchor，其他条件不变。补出分类通道以及全图分类分数数目。}
+\CompactQuestion{C2}{换成 $3\times4$ 特征图，每位置 3 个 Anchor，仍为每框 2 个分类分数和 4 个回归参数。求 Anchor 总数、分类和回归通道数、全图的两类输出数。再把分类改为每框一个前景 logit，只重算受影响的量。}
+\clearpage
+\section{单元 4 · 换策略后重新求价值}
+在本题的确定性转移中，给定候选 $v$，每个动作值是 $r+\gamma v(s')$。先固定策略并解两个状态方程，再用所得候选比较各状态的两个动作。换策略后，新策略的价值仍要解方程。无限步、有限状态且折扣小于 1 时，新候选逐状态等于其最大动作值，就通过最优性检验。遇到随机后继状态，未来项改成转移概率加权和。
+
+\subsection{完整例题}
+折扣为 $1/2$。在 A，$a_1$ 得 1 回 A，$a_2$ 得 2 到 B。在 B，$a_1$ 得 0 到 A，$a_2$ 得 3 回 B。初始两处均选 $a_1$。
+
+\begin{enumerate}
+\item 写 $x=1+x/2$、$y=x/2$，解得 $(2,1)$。用这组值，A 的两个动作是 $2,2.5$，B 的两个动作是 $1,3.5$，两处都换 $a_2$。
+\item 按新策略写 $x=2+y/2$、$y=3+y/2$。先由 B 得 $y=6$，再得 $x=5$。第一轮的 $2.5,3.5$ 是用旧候选比较动作时得到的数。
+\item 用 $(5,6)$ 核对。A 是 $1+5/2=3.5$ 对 $2+6/2=5$，B 是 $5/2=2.5$ 对 $3+6/2=6$。逐行最大值等于候选，两处选 $a_2$。
+\end{enumerate}
+\subsection{举一反三}
+\CompactQuestion{D1}{只把例题中 B 做 $a_2$ 的即时奖励从 3 改成 4，固定两处选 $a_2$。填出 B 的新方程和 $(x,y)$，再用 B 的方程回代一次。}
+\CompactQuestion{D2}{折扣改为 $1/3$。在 A，$a_1$ 得 4 回 A，$a_2$ 得 2 到 B。在 B，$a_1$ 得 0 到 A，$a_2$ 得 3 回 B。初始两处都选 $a_2$。先求初始候选、列四个动作值并判断哪里换动作。再写换后的两条方程、解出新候选并重填四格，给出最优策略。}
+\clearpage
+\section{独立练习 · 混合自检}
+\CompactQuestion{M1}{两份草稿各有一处关键步骤漏了。甲在注意力里屏蔽第 2 项，三个位置的指数是 $(2,10,3)$，却写分母为 15。乙在折扣 $1/2$ 的策略里，规定 A 每步拿 3 并回 A，却把 $v(A)=5$ 当作换策略后的价值。分别用一个算式指出不一致，再写出要改的数。}
+\clearpage
+\section{答案与解析}
+\subsection{热身}
+\begin{itemize}
+\item \textbf{H1。} 门值分别为 $0.25$ 和 $\sigma(0)=1/2$，旧状态贡献为 $0.25(-8)=-2$ 和 $(1/2)(-8)=-4$。
+\item \textbf{H2。} 按切点重写分组。各组预测取均值，逐组算残差平方和，再加两组 SSE。
+\item \textbf{H3。} 用旧值算的一步动作值为 $4+2/2=5$，用于那一轮动作比较。换后固定使用该动作时，$x=4+x/2$，价值为 8，用于下一轮代回测试。
+\end{itemize}
+\subsection{回归树与注意力}
+\begin{itemize}
+\item \textbf{A1。} 总 SSE 为 $2+6=8$，整组 MSE 的分母是样本数 5，所以为 $8/5$。
+\item \textbf{A2。} 甲分为 $(1,5)$ 和 $(6,9,11)$，均值为 3、$26/3$。左叶 $(1-3)^2+(5-3)^2=8$，右叶 $(-8/3)^2+(1/3)^2+(7/3)^2=38/3$，总 SSE 为 $62/3$。乙分为 $(1,5,6)$ 和 $(9,11)$，均值为 4、10。左叶 $(1-4)^2+(5-4)^2+(6-4)^2=14$，右叶 $(9-10)^2+(11-10)^2=2$，总 SSE 为 16。标签 6 从右叶挪到左叶，选乙。
+\item \textbf{B1。} 可见位置 1、3 的指数为 4、2，分母为 6；位置 2 权重为 0。
+\item \textbf{B2。} 位置 1、2、4 可见，分母为 $2+5+3=10$，权重为 $(1/5,1/2,0,3/10)$，输出为 $(2\cdot7+5\cdot1+3\cdot3)/10=14/5$。例题的零分数项可见，指数为 1。本题零分数项被屏蔽，权重为 0。
+\end{itemize}
+\subsection{RPN 与强化学习}
+\begin{itemize}
+\item \textbf{C1。} 每位置有 $3\times2=6$ 个分类通道，全图 $6\times6=36$ 个分类分数。
+\item \textbf{C2。} 共 $3\times4=12$ 个位置，36 个 Anchor；分类通道 6、回归通道 12；全图分类分数 $12\times6=72$，回归参数 $12\times12=144$。改为每框一个前景 logit 后，分类通道为 3，全图分类分数为 36。
+\item \textbf{D1。} B 满足 $y=4+y/2$，所以 $y=8$。A 满足 $x=2+8/2=6$。代回 B 的右侧也等于 $4+8/2=8$。
+\item \textbf{D2。} 初始策略下 $y=3+y/3$，$x=2+y/3$，得 $(7/2,9/2)$。代回，A 的 $a_1,a_2$ 依次是 $4+7/6=31/6$、$7/2$，B 是 $7/6$、$9/2$，所以只换 A。新策略下 $x=4+x/3$、$y=3+y/3$，解得 $(6,9/2)$。用这组值算，A 是 $6,7/2$，B 是 $2,9/2$。两行最大值等于新候选，最优策略为 A 选 $a_1$、B 选 $a_2$。
+\item \textbf{M1。} 甲的正确分母是 $2+3=5$。乙把 5 代入固定策略右侧得到 $3+5/2=5.5$，不等于 5；解 $x=3+x/2$ 得 6。
+\end{itemize}
+\section{验收与反馈}
+检查 A2 的新标签和两叶 SSE，B2 的位置编号和零权重，C2 的每位置及全图输出，D2 的换后方程和逐状态最大值。
+
+发题号与算式或手写照片，附实际用时、独立完成与有提示后完成的题号、首个卡点。选两个步骤留到模拟二再次验证。
+
+\end{document}
