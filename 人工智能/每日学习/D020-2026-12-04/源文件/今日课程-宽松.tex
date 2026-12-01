@@ -1,0 +1,162 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage[margin=22mm,headheight=14pt,footskip=12mm]{geometry}
+\usepackage{amsmath,amssymb,array,longtable,booktabs,tikz,needspace,enumitem,fancyhdr,hyperref}
+\usepackage{microtype}
+\hypersetup{colorlinks=false,pdfborder={0 0 0},pdfauthor={Good Learning},bookmarks=false}
+\IfFontExistsTF{Segoe UI Symbol}{\newfontfamily\circledfont{Segoe UI Symbol}}{%
+  \IfFontExistsTF{Noto Sans Symbols2}{\newfontfamily\circledfont{Noto Sans Symbols2}}{%
+    \newfontfamily\circledfont{Noto Sans Symbols 2}}}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\setlength{\LTleft}{0pt}\setlength{\LTright}{0pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{.65em}
+\linespread{1.18}
+\raggedbottom
+\setcounter{secnumdepth}{0}
+\setlist{leftmargin=2.2em,itemsep=.4em,topsep=.5em}
+\ctexset{section={format=\Large\bfseries\sffamily,beforeskip=1.35em,afterskip=.65em},
+subsection={format=\large\bfseries\sffamily,beforeskip=1em,afterskip=.45em}}
+\newcommand{\chaptertitle}[1]{\Needspace{8\baselineskip}\noindent{\LARGE\bfseries\sffamily #1}\par\vspace{4mm}\hrule\vspace{6mm}}
+\newcommand{\CompactQuestion}[2]{\par\noindent\textbf{#1.}\ #2\par\vspace{.8em}}
+\newcommand{\PracticeQuestion}[3]{\par\Needspace{4\baselineskip}\noindent\begin{minipage}{\linewidth}\textbf{#1.}\ #2\par\noindent\rule{0pt}{#3mm}\par\end{minipage}\par}
+\newcommand{\CompactQuestionColon}[2]{\par\noindent\textbf{#1：}\ #2\par\vspace{.8em}}
+\newcommand{\PracticeQuestionColon}[3]{\par\Needspace{4\baselineskip}\noindent\begin{minipage}{\linewidth}\textbf{#1：}\ #2\par\noindent\rule{0pt}{#3mm}\par\end{minipage}\par}
+\pagestyle{fancy}\fancyhf{}\fancyfoot[C]{\thepage}\renewcommand{\headrulewidth}{0pt}
+\begin{document}
+\thispagestyle{empty}
+\noindent{\sffamily\footnotesize 每日课程}\hfill{\sffamily\footnotesize 学习导图}\par
+\vspace{7mm}
+\noindent{\sffamily\fontsize{25}{30}\selectfont\bfseries 第 20 天 · 模拟一错步复做（宽松排版型）}\par
+\vspace{4mm}\noindent\rule{\linewidth}{.85pt}\par\vspace{6mm}
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,>=stealth,every node/.style={font=\sffamily}]
+\path[use as bounding box] (-8.1,-18.7) rectangle (8.1,.4);
+\node[font=\sffamily\Large\bfseries] at (0,-.6) {从三处错步到检查规则};
+\node[font=\sffamily\small,text=black!55] at (0,-1.25) {闭卷从第 3 页开始，导图留到热身后};
+\node[anchor=north west,font=\sffamily\fontsize{22}{24}\selectfont\bfseries,text=black!50] at (-7.35,-2.35) {01};
+\node[anchor=north west,text width=5.8cm,align=left,font=\sffamily\large\bfseries] at (-6.199999999999999,-2.3200000000000003) {回归树 · 列条件};
+\node[anchor=north west,text width=5.9cm,align=left,font=\sffamily\small] at (-6.199999999999999,-3.0700000000000003) {按切点分组\\[.25em]为每个叶计算本组均值};
+\draw[black!35,line width=.4pt] (-7.35,-5.050000000000001) -- (-0.2999999999999998,-5.050000000000001);
+\node[anchor=north west,font=\sffamily\fontsize{22}{24}\selectfont\bfseries,text=black!50] at (0.85,-2.35) {02};
+\node[anchor=north west,text width=5.8cm,align=left,font=\sffamily\large\bfseries] at (2.0,-2.3200000000000003) {回归树 · 核对};
+\node[anchor=north west,text width=5.9cm,align=left,font=\sffamily\small] at (2.0,-3.0700000000000003) {把均值代回各自的叶\\[.25em]分别算两叶误差后相加};
+\draw[black!35,line width=.4pt] (0.85,-5.050000000000001) -- (7.8999999999999995,-5.050000000000001);
+\node[anchor=north west,font=\sffamily\fontsize{22}{24}\selectfont\bfseries,text=black!50] at (0.85,-7.7) {03};
+\node[anchor=north west,text width=5.8cm,align=left,font=\sffamily\large\bfseries] at (2.0,-7.67) {贝尔曼 · 求候选};
+\node[anchor=north west,text width=5.9cm,align=left,font=\sffamily\small] at (2.0,-8.42) {按固定策略列两式\\[.25em]换动作后重求价值};
+\draw[black!35,line width=.4pt] (0.85,-10.4) -- (7.8999999999999995,-10.4);
+\node[anchor=north west,font=\sffamily\fontsize{22}{24}\selectfont\bfseries,text=black!50] at (-7.35,-7.7) {04};
+\node[anchor=north west,text width=5.8cm,align=left,font=\sffamily\large\bfseries] at (-6.199999999999999,-7.67) {贝尔曼 · 核对};
+\node[anchor=north west,text width=5.9cm,align=left,font=\sffamily\small] at (-6.199999999999999,-8.42) {同一轮共用一组价值\\[.25em]每个状态比较两个动作};
+\draw[black!35,line width=.4pt] (-7.35,-10.4) -- (-0.2999999999999998,-10.4);
+\node[anchor=north west,font=\sffamily\fontsize{22}{24}\selectfont\bfseries,text=black!50] at (-7.35,-13.05) {05};
+\node[anchor=north west,text width=5.8cm,align=left,font=\sffamily\large\bfseries] at (-6.199999999999999,-13.020000000000001) {遗忘门 · 辨认};
+\node[anchor=north west,text width=5.9cm,align=left,font=\sffamily\small] at (-6.199999999999999,-13.770000000000001) {标明 Sigmoid 输入或输出\\[.25em]已给门值就直接使用};
+\draw[black!35,line width=.4pt] (-7.35,-15.75) -- (-0.2999999999999998,-15.75);
+\node[anchor=north west,font=\sffamily\fontsize{22}{24}\selectfont\bfseries,text=black!50] at (0.85,-13.05) {06};
+\node[anchor=north west,text width=5.8cm,align=left,font=\sffamily\large\bfseries] at (2.0,-13.020000000000001) {遗忘门 · 核对};
+\node[anchor=north west,text width=5.9cm,align=left,font=\sffamily\small] at (2.0,-13.770000000000001) {门值乘以旧细胞状态\\[.25em]只求旧状态的这部分贡献};
+\draw[black!35,line width=.4pt] (0.85,-15.75) -- (7.8999999999999995,-15.75);
+\draw[->,black!55,line width=.8pt] (-.12,-3.7) -- (.55,-3.7);
+\draw[->,black!55,line width=.8pt] (7.85,-5.45) -- (7.85,-7.2);
+\draw[->,black!55,line width=.8pt] (.52,-9.05) -- (-.15,-9.05);
+\draw[->,black!55,line width=.8pt] (-7.85,-10.8) -- (-7.85,-12.55);
+\draw[->,black!55,line width=.8pt] (-.12,-14.4) -- (.55,-14.4);
+\node[font=\sffamily\small,text=black!55] at (0,-18.1) {15 分钟闭卷 · 25 分钟例题 · 35 分钟变式 · 15 分钟自检};
+\end{tikzpicture}
+\end{center}
+\clearpage
+
+\chaptertitle{第 20 天 · 模拟一错步复做}
+\textbf{2026 年 12 月 4 日｜复习模式｜K09、K12、K16–K20｜90 分钟}
+
+今天把第 19 天 C1、C3、F6 漏掉的步骤练完整。目标是独立列出两个叶子的平方误差、在换策略前后逐状态核对动作值，以及先识别遗忘门给的是输入还是输出。所有题目均为新编，考点来自第 19 天学习记录。
+
+\section{时间分配}
+\begin{itemize}
+\item 前 15 分钟闭卷做 H1–H3，先写记得的第一步。
+\item 接着 25 分钟看三个例题并做填步题 A1、B1、C1。需要的定义和公式都在讲义中。
+\item 再用 35 分钟独立做 A2、B2、C2、M1，建议分别用 10、12、6、7 分钟。
+\item 最后 15 分钟对答案。每遇到一个错步，写下第一处不同和下次要做的检查。先做完对应题目再翻答案。
+\end{itemize}
+\clearpage
+\section{独立练习 · 闭卷热身}
+\PracticeQuestion{H1}{写三个核对动作。回归树已算出两叶的均值，接下来怎样得到总平方误差？换策略后得到一组新价值，怎样验证它最优？题目写「遗忘门输出 0.2」，下一步怎样使用 0.2？}{35}
+\PracticeQuestion{H2}{天气服从一阶马尔可夫链。已知今天下雨，明天转晴的概率是 0.4。再知道昨天也下雨，明天转晴的概率是多少？写一句条件说明。}{35}
+\PracticeQuestion{H3}{中心词为「光」，上下文为「日」「亮」。分别写出 CBOW 和 Skip-Gram 的输入与预测目标，再写共同的训练产物。}{35}
+\clearpage
+\section{单元 1 · 回归树切分与两叶误差}
+在平方误差准则下，一个叶子用组内均值 $\bar y$ 预测。单叶平方误差和是 $\sum_{i\in\text{叶}}(y_i-\bar y)^2$，总 SSE 是两个叶的平方误差和相加。切分位置变了，样本归属和两个叶预测都要重新核对。若题目改用绝对误差，最优叶预测可取中位数。
+
+\subsection{完整例题}
+按特征升序的标签是 $0,2,4,8,10$。甲在第 2 个样本后切，乙在第 3 个样本后切。按总 SSE 选一种。
+
+\begin{enumerate}
+\item 甲分为 $(0,2)$ 和 $(4,8,10)$，均值为 $1$ 和 $22/3$。左叶代入得 $(0-1)^2+(2-1)^2=2$。右叶代入得 $(-10/3)^2+(2/3)^2+(8/3)^2=56/3$，总 SSE 为 $62/3$。
+\item 乙分为 $(0,2,4)$ 和 $(8,10)$，均值为 $2$ 和 $9$。左叶 SSE 为 $(0-2)^2+(2-2)^2+(4-2)^2=8$，右叶为 $(8-9)^2+(10-9)^2=2$，总 SSE 为 10。
+\item $10<62/3$，选乙。回看乙右叶的残差，$-1$ 与 $1$ 相加为 0，说明写下的叶预测与组内均值一致。还要另外核对两叶 SSE 都进了总和。
+\end{enumerate}
+\subsection{举一反三}
+\PracticeQuestion{A1}{左叶标签为 $2,6$，叶预测是 4。若右叶 SSE 为 5，补出左叶残差平方和及总 SSE。}{23}
+\PracticeQuestion{A2}{按升序排列的标签是 $0,4,6,8,10$。保持与例题一样的两个切分位置。分别列出两个切分的分组、两叶均值、两条代回式和总 SSE，再选择切分。和例题相比，哪些数据变了？哪一步保持不变？}{26}
+\clearpage
+\section{单元 2 · 用同一组价值核对贝尔曼方程}
+这里每个动作的下一状态确定。记 $q_v(s,a)=r(s,a)+\gamma v(s')$，也就是即时奖励加折扣后的下一状态价值。先固定动作求候选值，再用同一个候选向量算每个状态的两个动作值。若换了动作，就用新策略重求，并把两个状态都重新核对。本题是有限状态、无限步且折扣小于 1。每一行的最大值都等于该状态的候选值时，通过贝尔曼最优性检验。若转移有多个可能状态，后续价值要按转移概率加权。
+
+\subsection{完整例题}
+折扣 $\gamma=1/2$。在 A，$a_1$ 得 2 回 A，$a_2$ 得 0 到 B。在 B，$a_1$ 得 1 到 A，$a_2$ 得 3 回 B。先假设两处都选 $a_1$。
+
+\begin{enumerate}
+\item 设 $x=v(A),y=v(B)$。按初始策略列 $x=2+x/2$，$y=1+x/2$，解得 $(4,3)$。
+\item 用 $(4,3)$ 算 A 的两个动作，依次为 $2+4/2=4$ 和 $0+3/2=1.5$。B 的两个动作是 $1+4/2=3$ 和 $3+3/2=4.5$。A 保留 $a_1$，B 改选 $a_2$。
+\item 新策略下 $x=2+x/2$、$y=3+y/2$，解得 $(4,6)$。代回两个状态，A 为 $4$ 对 $3$，B 为 $3$ 对 $6$。逐行最大值为 $4,6$，等于新候选，两处动作分别是 $a_1,a_2$。
+\end{enumerate}
+\subsection{举一反三}
+\PracticeQuestion{B1}{沿用例题的新候选 $(4,6)$。补出 A 选 $a_2$ 时后续价值取自哪个状态，再计算该动作的动作值。}{24}
+\PracticeQuestion{B2}{折扣仍为 $1/2$。在 A，$a_1$ 得 3 回 A，$a_2$ 得 1 到 B。在 B，$a_1$ 得 0 到 A，$a_2$ 得 3 回 B。改从两处都选 $a_2$ 开始。求初始候选，写 A、B 各两个动作值；换策略后重求，再写满四个动作值并给出最优策略。指出这次改变动作的是哪个状态。}{34}
+\clearpage
+\section{单元 3 · 遗忘门的输入、输出与旧状态贡献}
+LSTM 的遗忘门先对输入 $z_f$ 取 Sigmoid，得到门值 $f_t=\sigma(z_f)$。每一维旧细胞状态对当前细胞状态的贡献是 $f_t c_{t-1}$。若问完整的当前细胞状态，还要加上输入门控制的新写入项。本题只问旧状态贡献。
+
+\subsection{完整例题}
+某维旧细胞状态为 8。情形一直接给门的输出 0.25。情形二给 Sigmoid 的输入 $z_f=0$。分别求旧状态贡献。
+
+\begin{enumerate}
+\item 情形一已有 $f_t=0.25$，直接乘旧状态得 $0.25\times8=2$。
+\item 情形二先算 $f_t=\sigma(0)=1/2$，再乘旧状态得 4。
+\item 如果门输出趋近于 0，且旧状态固定，旧状态的贡献也趋近于 0。若旧状态为负，正的门值会缩小其绝对值，保留符号。
+\end{enumerate}
+\subsection{举一反三}
+\PracticeQuestion{C1}{门输出为 0.4，旧状态为 5。补出算式和旧状态贡献。}{27}
+\PracticeQuestion{C2}{把旧状态改成 $-10$。分别处理「门值为 0.2」和「门的 Sigmoid 输入为 0」。标明给定量是输出还是输入，列出中间门值和最后结果，再比较哪种保留的旧状态绝对值较大。}{35}
+\clearpage
+\section{独立练习 · 混合回忆}
+\PracticeQuestion{M1}{注意力的三个缩放分数为 $0,\ln 5,\ln 3$，值依次为 $2,12,6$。一般掩码指定屏蔽第 2 个位置。圈出可见位置，写权重和输出。另有一道终止转移的 Q-learning，观察到即时奖励 $-4$。写出更新目标和原因。指出两小问分别有哪些量没进入计算。}{40}
+\clearpage
+\section{答案与解析}
+\subsection{热身}
+\begin{itemize}
+\item \textbf{H1。} 将各叶的均值分别代入本叶样本，算出两个 SSE 后相加。把换策略后的同一候选代回各状态的所有动作，逐状态检查最大动作值是否等于候选值。遗忘门已给出输出 0.2，直接乘旧状态。
+\item \textbf{H2。} 仍为 0.4。对于一阶马尔可夫链，给定今天的状态后，昨天的状态不改变明天的条件分布。
+\item \textbf{H3。} CBOW 用「日」「亮」预测「光」，Skip-Gram 用「光」预测上下文「日」「亮」。两种方法都能学到词向量。
+\end{itemize}
+\subsection{填步与独立变式}
+\begin{itemize}
+\item \textbf{A1。} 左叶 $(2-4)^2+(6-4)^2=8$，总 SSE 为 $8+5=13$。
+\item \textbf{A2。} 甲分为 $(0,4)$ 和 $(6,8,10)$，均值为 2、8。左叶 $(0-2)^2+(4-2)^2=8$，右叶 $(6-8)^2+(8-8)^2+(10-8)^2=8$，总 SSE 为 16。乙分为 $(0,4,6)$ 和 $(8,10)$，均值为 $10/3$、9。左叶 $(-10/3)^2+(2/3)^2+(8/3)^2=56/3$，右叶 $(8-9)^2+(10-9)^2=2$，总 SSE 为 $62/3$。选甲。第 2、3 个标签变了，仍要按每个切分重新求均值并分别代回两叶。
+\item \textbf{B1。} A 选 $a_2$ 到 B，所以用 $v(B)=6$，动作值为 $0+6/2=3$。
+\item \textbf{B2。} 初始策略下先用 $y=3+y/2$ 得 6，再用 $x=1+y/2$ 得 4。用 $(4,6)$ 比较，A 的两个动作值为 $3+4/2=5$ 和 $1+6/2=4$，B 为 $0+4/2=2$ 和 $3+6/2=6$。A 改选 $a_1$，B 保持 $a_2$。新策略下 $x=3+x/2$ 得 6，$y$ 仍为 6。代回 $(6,6)$，A 为 $6$ 对 $4$，B 为 $3$ 对 $6$。逐行最大值为 $6,6$，最优策略为 A 选 $a_1$、B 选 $a_2$。本题换的是 A，例题换的是 B。
+\item \textbf{C1。} $0.4\times5=2$。
+\item \textbf{C2。} 门值 0.2 是输出，贡献 $0.2(-10)=-2$。零是第二种情形的 Sigmoid 输入，先取门值 $\sigma(0)=1/2$，贡献为 $(1/2)(-10)=-5$。第二种保留的旧状态绝对值更大。
+\end{itemize}
+\subsection{混合回忆}
+\begin{itemize}
+\item \textbf{M1。} 可见位置 1、3 的指数为 1、3，权重为 $(1/4,0,3/4)$，输出为 $2/4+18/4=5$。位置 2 的指数不参加归一化，值 12 也不进入加权结果。Q-learning 到终止状态时未来项为 0，更新目标直接取即时奖励 $-4$。
+\end{itemize}
+\section{验收与反馈}
+\begin{itemize}
+\item A2 写全四条叶内误差式和两个总和。把每个叶均值原样代回，再加两叶结果。
+\item B2 两轮各有 A、B 的两项动作值。标出每轮共用的候选，逐行核对最大值与候选。
+\item C2 先标「门输入」或「门输出」，再列门值乘旧状态的算式。
+\item 发手写作答或题号与算式。可附实际用时、独立完成的题号、看过提示后完成的题号及每题首个卡住的步骤。模拟二将用新题复查 A2、B2 的关键步骤。
+\end{itemize}
+\end{document}
