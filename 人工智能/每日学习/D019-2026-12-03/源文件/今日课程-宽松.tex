@@ -1,0 +1,222 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage[margin=22mm,headheight=14pt,footskip=12mm]{geometry}
+\usepackage{amsmath,amssymb,array,longtable,booktabs,tikz,needspace,fancyhdr,hyperref}
+\usepackage{microtype}
+\hypersetup{colorlinks=false,pdfborder={0 0 0},pdfauthor={Good Learning}}
+\newfontfamily\circledfont{Segoe UI Symbol}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\setlength{\LTleft}{0pt}\setlength{\LTright}{0pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{.65em}
+\linespread{1.18}
+\raggedbottom
+\setcounter{secnumdepth}{0}
+\setlength{\leftmargini}{2.2em}
+\ctexset{section={format=\Large\bfseries\sffamily,beforeskip=1.35em,afterskip=.65em},
+subsection={format=\large\bfseries\sffamily,beforeskip=1em,afterskip=.45em}}
+\newcommand{\chaptertitle}[1]{\Needspace{8\baselineskip}\noindent{\LARGE\bfseries\sffamily #1}\par\vspace{4mm}\hrule\vspace{6mm}}
+\newcommand{\CompactQuestion}[2]{\par\noindent\textbf{#1.}\ #2\par\vspace{.8em}}
+\newcommand{\PracticeQuestion}[3]{\par\Needspace{4\baselineskip}\noindent\begin{minipage}{\linewidth}\textbf{#1.}\ #2\par\noindent\rule{0pt}{#3mm}\par\end{minipage}\par}
+\newcommand{\CompactQuestionColon}[2]{\par\noindent\textbf{#1：}\ #2\par\vspace{.8em}}
+\newcommand{\PracticeQuestionColon}[3]{\par\Needspace{4\baselineskip}\noindent\begin{minipage}{\linewidth}\textbf{#1：}\ #2\par\noindent\rule{0pt}{#3mm}\par\end{minipage}\par}
+\pagestyle{fancy}\fancyhf{}\fancyfoot[C]{\thepage}\renewcommand{\headrulewidth}{0pt}
+\begin{document}
+\thispagestyle{empty}
+\noindent{\sffamily\footnotesize 每日课程}\hfill{\sffamily\footnotesize 学习导图}\par
+\vspace{7mm}
+\noindent{\sffamily\fontsize{25}{30}\selectfont\bfseries 第 19 天 · 题库模拟一（宽松排版型）}\par
+\vspace{4mm}\noindent\rule{\linewidth}{.85pt}\par\vspace{6mm}
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,>=stealth,every node/.style={font=\sffamily}]
+\path[use as bounding box] (-8.1,-18.7) rectangle (8.1,.4);
+\node[font=\sffamily\Large\bfseries] at (0,-.6) {交卷后的核对路径};
+\node[font=\sffamily\small,text=black!55] at (0,-1.25) {闭卷请从第 2 页开始，导图留到交卷后};
+\node[anchor=north west,font=\sffamily\fontsize{22}{24}\selectfont\bfseries,text=black!50] at (-7.35,-2.35) {01};
+\node[anchor=north west,text width=5.8cm,align=left,font=\sffamily\large\bfseries] at (-6.199999999999999,-2.3200000000000003) {搜索};
+\node[anchor=north west,text width=5.9cm,align=left,font=\sffamily\small] at (-6.199999999999999,-3.0700000000000003) {等权图可按边数比较代价\\[.25em]A* 比较路径代价加启发值};
+\draw[black!35,line width=.4pt] (-7.35,-5.050000000000001) -- (-0.2999999999999998,-5.050000000000001);
+\node[anchor=north west,font=\sffamily\fontsize{22}{24}\selectfont\bfseries,text=black!50] at (0.85,-2.35) {02};
+\node[anchor=north west,text width=5.8cm,align=left,font=\sffamily\large\bfseries] at (2.0,-2.3200000000000003) {传统机器学习};
+\node[anchor=north west,text width=5.9cm,align=left,font=\sffamily\small] at (2.0,-3.0700000000000003) {聚类先分组再更新中心\\[.25em]叶子均值代回平方误差};
+\draw[black!35,line width=.4pt] (0.85,-5.050000000000001) -- (7.8999999999999995,-5.050000000000001);
+\node[anchor=north west,font=\sffamily\fontsize{22}{24}\selectfont\bfseries,text=black!50] at (0.85,-7.7) {03};
+\node[anchor=north west,text width=5.8cm,align=left,font=\sffamily\large\bfseries] at (2.0,-7.67) {神经网络与视觉};
+\node[anchor=north west,text width=5.9cm,align=left,font=\sffamily\small] at (2.0,-8.42) {逐窗口乘加并加偏置\\[.25em]激活后再按空间窗口池化};
+\draw[black!35,line width=.4pt] (0.85,-10.4) -- (7.8999999999999995,-10.4);
+\node[anchor=north west,font=\sffamily\fontsize{22}{24}\selectfont\bfseries,text=black!50] at (-7.35,-7.7) {04};
+\node[anchor=north west,text width=5.8cm,align=left,font=\sffamily\large\bfseries] at (-6.199999999999999,-7.67) {自然语言处理};
+\node[anchor=north west,text width=5.9cm,align=left,font=\sffamily\small] at (-6.199999999999999,-8.42) {逐个标记可见位置\\[.25em]只用可见位置的指数归一化};
+\draw[black!35,line width=.4pt] (-7.35,-10.4) -- (-0.2999999999999998,-10.4);
+\node[anchor=north west,font=\sffamily\fontsize{22}{24}\selectfont\bfseries,text=black!50] at (-7.35,-13.05) {05};
+\node[anchor=north west,text width=5.8cm,align=left,font=\sffamily\large\bfseries] at (-6.199999999999999,-13.020000000000001) {马尔可夫链};
+\node[anchor=north west,text width=5.9cm,align=left,font=\sffamily\small] at (-6.199999999999999,-13.770000000000001) {给定当前状态后\\[.25em]用当前状态确定下一步分布};
+\draw[black!35,line width=.4pt] (-7.35,-15.75) -- (-0.2999999999999998,-15.75);
+\node[anchor=north west,font=\sffamily\fontsize{22}{24}\selectfont\bfseries,text=black!50] at (0.85,-13.05) {06};
+\node[anchor=north west,text width=5.8cm,align=left,font=\sffamily\large\bfseries] at (2.0,-13.020000000000001) {强化学习};
+\node[anchor=north west,text width=5.9cm,align=left,font=\sffamily\small] at (2.0,-13.770000000000001) {候选值代回各状态的两个动作\\[.25em]核对每个最大值与候选值相等};
+\draw[black!35,line width=.4pt] (0.85,-15.75) -- (7.8999999999999995,-15.75);
+\draw[->,black!55,line width=.8pt] (-.12,-3.7) -- (.55,-3.7);
+\draw[->,black!55,line width=.8pt] (7.85,-5.45) -- (7.85,-7.2);
+\draw[->,black!55,line width=.8pt] (.52,-9.05) -- (-.15,-9.05);
+\draw[->,black!55,line width=.8pt] (-7.85,-10.8) -- (-7.85,-12.55);
+\draw[->,black!55,line width=.8pt] (-.12,-14.4) -- (.55,-14.4);
+\node[font=\sffamily\small,text=black!55] at (0,-18.1) {60 分钟闭卷 · 30 分钟订正 · 根据首个错步选择复做题};
+\end{tikzpicture}
+\end{center}
+\clearpage
+
+\chaptertitle{第 19 天 · 题库模拟一}
+\textbf{2026 年 12 月 3 日｜K03–K20 抽样｜90 分钟}
+
+目标是独立选对方法、写出关键步骤，并找出 12 月 4 日值得复做的两到三个错步。沿用计划中的题型与时间。本课所有题目均为新编题，考点依据知识清单和第 18 天学习记录。全卷共 20 题。
+
+闭卷从下方第一组开始。先备好纸笔和计时器，合上笔记，把导图、答案和订正练习留到交卷后。遇到卡点先标题号和卡住的位置，继续做下一题。60 分钟到时划线，把随后补做的答案标为订正。
+
+判断与填空共 12 分钟，名词解释 8 分钟，简答 10 分钟，计算 27 分钟（C1、C2、C3 分别建议 8、8、11 分钟），最后 3 分钟检查漏答。先用 60 分钟完成下列五组。
+
+\section{独立练习 · 闭卷模拟}
+\subsection{判断 · 6 题}
+写「对」或「错」，并用一句话说明理由。
+
+\PracticeQuestion{J1}{无向等权图中，每条边代价都为 2。BFS 找到的最少边路径也是总代价最小的路径。}{12}
+\PracticeQuestion{J2}{A* 中两个待扩展节点的启发值相同，路径代价较小的节点有较小的 $f$ 值。}{12}
+\PracticeQuestion{J3}{用验证集多次比较模型超参数后，可以用同一份验证集的得分作为最终独立测试成绩。}{12}
+\PracticeQuestion{J4}{在标准多通道 CNN 最大池化中，对每个通道分别取空间窗口内的最大值。}{12}
+\PracticeQuestion{J5}{一阶马尔可夫链中，给定当前状态后，下一步转移概率仍必须依赖上一步状态。}{12}
+\PracticeQuestion{J6}{Q-learning 一次更新若到达终止状态，且该步即时奖励为 $-2$，目标值为 $-2$。}{12}
+\subsection{填空 · 6 题}
+\PracticeQuestion{F1}{进行极小极大搜索时，MAX 节点的两个孩子估值为 2、5，该节点回传的值为 \_\_\_\_。}{11}
+\PracticeQuestion{F2}{损失对参数的梯度为 $-4$，当前参数为 2。用学习率 $0.1$ 做一次梯度下降，新的参数是 \_\_\_\_。}{11}
+\PracticeQuestion{F3}{一张特征图有 5 行、4 列，每个位置放 3 个 Anchor，共有 \_\_\_\_ 个 Anchor。}{11}
+\PracticeQuestion{F4}{在不平滑的二元语言模型里，前词「下」作为前词出现 10 次，其中「下 雨」出现 4 次。$P(\text{雨}\mid\text{下})$ 的频率估计为 \_\_\_\_。}{11}
+\PracticeQuestion{F5}{自回归注意力的序列长度为 4。第 2 个位置（位置从 1 开始）的查询允许看当前位置和更早位置。缩放分数依次为 $\ln 3,0,\ln 2,\ln 4$。写出可见位置编号和长度为 4 的注意力权重向量。}{20}
+\PracticeQuestion{F6}{LSTM 的遗忘门用 Sigmoid。若某一维遗忘门值接近 0，该维来自上一步细胞状态的贡献接近 \_\_\_\_。}{11}
+\subsection{名词解释 · 3 题}
+\PracticeQuestion{N1}{解释 Bootstrap 抽样，并说明一次抽样里同一训练样本能否重复出现。}{18}
+\PracticeQuestion{N2}{解释反向传播，写出它用什么数学法则计算什么量。}{18}
+\PracticeQuestion{N3}{解释实例分割。用图中有两只相邻的猫举例，对比语义分割的输出。}{18}
+\subsection{简答 · 2 题}
+\PracticeQuestion{S1}{一维 K 均值使用欧氏距离，当前中心为 0、8，样本为 1、2、7、11。分别写出每个样本归哪一簇及更新后的中心。说明分配与更新各依据什么。}{27}
+\PracticeQuestion{S2}{给定中心词「茶」，及它的上下文词「喝」「热」。用这个例子分别说明 CBOW 与 Skip-Gram 的输入和预测目标。再写出两种方法训练后都能得到什么。}{27}
+\subsection{计算 · 3 题}
+\PracticeQuestion{C1}{用平方误差和比较两种回归树切分。按特征升序排列的标签为 $2,4,6,10,10$。甲在第 3 个样本之后切，乙在第 2 个样本之后切。分别写出两边的标签、各叶预测、总平方误差和应选哪一种切分。用算出的叶预测代回误差式。}{50}
+\PracticeQuestion{C2}{单通道输入的三行为 $(1,3,0)$、$(2,1,2)$、$(0,4,1)$。用两行为 $(1,0)$、$(-1,1)$ 的 $2\times2$ 核做互相关，核按原方向使用，步长 1，填充 0，膨胀率 1。每格加偏置 $-1$。写出输出尺寸、加偏置后的矩阵、ReLU 后的矩阵，再做 $2\times2$ 最大池化（步长 2），写出结果。至少展示一个窗口的乘加式。}{55}
+\PracticeQuestion{C3}{折扣因子为 $1/2$。在 A 做 $a_1$ 得 2 分并回 A，做 $a_2$ 得 1 分并到 B。在 B 做 $a_1$ 得 0 分并到 A，做 $a_2$ 得 4 分并回 B。写两个贝尔曼最优方程。先假设 A 选 $a_1$、B 选 $a_2$ 求候选值，在每个状态用这一组值比较两个动作。若有动作要换，换后重新求值，再逐状态核对两个动作，给出最优值和最优动作。}{65}
+\clearpage
+\section{答案与解析 · 闭卷结束后打开}
+\subsection{30 分钟订正}
+用 12 分钟对照答案，先记各题耗时与判定。用 8 分钟找出 C1、F5、C3 或其他做错题的第一处错步，并写一条下次可执行的检查。最后 10 分钟，从后面的三个单元中选最卡的一组，先看例题，再独立做填步题、变式和 M1。其余两组可留给 12 月 4 日复做。如果三处都顺利，最后 10 分钟直接做变式和 M1。
+
+\subsection{判断与填空}
+\textbf{J1.} 对。每条边都是 2，总代价是边数的两倍。边代价不等时，两种排序可以不同。
+
+\textbf{J2.} 对。用 $f(n)=g(n)+h(n)$。两者的 $h$ 相同，比较 $f$ 就等于比较 $g$。
+
+\textbf{J3.} 错。验证结果已经参与了选参数。最终评估要用未参与训练与选参的测试集。
+
+\textbf{J4.} 对。窗口内只比较同一通道的数。标准空间最大池化输出的通道数与输入相同。
+
+\textbf{J5.} 错。当前状态已知时，一阶马尔可夫性质允许只根据当前状态确定下一步的条件分布。
+
+\textbf{J6.} 对。终止转移没有未来项。目标是带符号的即时奖励 $-2$，Q 的新值还要用学习率与旧值一起算。
+
+\textbf{F1.} 5。MAX 取孩子中的最大值，MIN 才取最小值。
+
+\textbf{F2.} $2.4$。按 $w_{\rm new}=w-\eta\nabla L$，得到 $2-0.1(-4)=2.4$。梯度为负时本步参数增大。
+
+\textbf{F3.} 60。共有 $5\times4$ 个位置，每个位置有 3 个框，所以乘以 3。
+
+\textbf{F4.} $0.4$。分母是给定前词「下」的所有可统计次数，分子是其中接「雨」的 4 次，所以取 $4/10$。
+
+\textbf{F5.} 可见位置为 1、2。指数分别为 3 和 1，分母只含这两项，权重为 $(3/4,1/4,0,0)$。检查屏蔽位置权重为 0，整行之和为 1。
+
+\textbf{F6.} 0。遗忘门与旧细胞状态逐元素相乘。只看旧状态的这部分贡献，新写入的信息还由输入门控制。
+
+\subsection{名词解释与简答}
+\textbf{N1.} Bootstrap 从原数据中有放回地抽样。每次抽完都放回，所以同一样本可以重复出现，也有样本可能没被抽到。
+
+\textbf{N2.} 反向传播从损失出发，沿计算图反方向应用链式法则，计算损失对各层参数的梯度。优化器再用这些梯度更新参数。
+
+\textbf{N3.} 实例分割为每个物体实例预测像素掩码，两只猫有各自的掩码。语义分割把猫的像素赋为同一个类别，不给两只猫分别编号。
+
+\textbf{S1.} 1、2 离 0 更近，7、11 离 8 更近。分配时比较到中心的距离，更新时取簇内均值，分别为 $(1+2)/2=1.5$ 和 $(7+11)/2=9$。本题没有等距样本或空簇。
+
+\textbf{S2.} CBOW 输入「喝」「热」预测「茶」。Skip-Gram 输入「茶」，分别预测上下文里的「喝」和「热」。训练后都能得到词的向量表示。核对两种方法的预测箭头是否反向。
+
+\subsection{计算}
+\textbf{C1.} 甲的标签组为 $(2,4,6)$、$(10,10)$，均值为 4 和 10，误差和为 $(2-4)^2+(4-4)^2+(6-4)^2+0+0=8$。乙的标签组为 $(2,4)$、$(6,10,10)$，均值为 3 和 $26/3$。左叶误差和为 2，右叶为 $(-8/3)^2+2(4/3)^2=32/3$，合计 $38/3$。甲误差更小，选甲。可检查每个叶子内的残差之和是否为 0，再代回平方误差。
+
+\textbf{C2.} 每个方向有 $(3-2)/1+1=2$ 个位置，输出 $2\times2$。左上格是 $1\cdot1+3\cdot0+2\cdot(-1)+1\cdot1-1=-1$。按相同核移动，四格按行是 $(-1,3)$、$(5,-3)$。ReLU 后是 $(0,3)$、$(5,0)$，整个池化窗最大值为 5，输出是 $1\times1$。
+
+\textbf{C3.} 记 $x=V^*(A),y=V^*(B)$。方程为 $x=\max(2+x/2,1+y/2)$ 和 $y=\max(x/2,4+y/2)$。先按题给动作取等式 $x=2+x/2,y=4+y/2$，得候选 $(4,8)$。用这组值比较，A 的两个动作依次是 4、5，B 的两个动作是 2、8。A 应换成 $a_2$，B 保持 $a_2$。换后解 $y=4+y/2$ 得 8，再从 $x=1+y/2$ 得 5。用 $(5,8)$ 重新核对，A 是 $4.5$ 对 5，B 是 $2.5$ 对 8。逐状态的最大值恰好等于这组候选值，因此最优值为 $(5,8)$，两处都选 $a_2$。
+
+\clearpage
+\section{单元 1 · 订正例题：先确定哪些位置能看}
+注意力输出是各个值的加权平均。缩放分数经过指数变换，再除以所有可见位置的指数和。已知至少一个位置可见时，可以这样直接计算。因果掩码通常允许当前位置及之前的位置。
+
+\subsection{完整例题}
+分数是 $0,\ln 3,\ln 2$，值是 $2,6,9$。第 2 个位置发起查询，允许看自己及之前的位置。
+
+\begin{enumerate}
+\item 先圈位置 1、2。第 3 个位置属于未来，它的权重直接记 0。
+\item 可见指数为 1 和 3，除以两者之和 4，得到 $(1/4,3/4,0)$。这样可见权重的和才是 1。
+\item 按同一编号取值，得到 $2/4+18/4=5$。输出落在可见值 2 和 6 之间，可用来快速验算。
+\end{enumerate}
+\subsection{举一反三}
+\PracticeQuestion{A1}{三个分数是 $0,\ln 2,\ln 4$，只看前两个位置。已知权重形式为 $(1/d,2/d,0)$，补出分母 $d$ 并说明理由。}{23}
+\PracticeQuestion{A2}{保留例题的分数和值，现改用一般掩码，只让位置 1 和 3 可见。写出权重和输出，指出哪一步随掩码而改变。}{26}
+\clearpage
+\section{单元 2 · 订正例题：让叶预测能复算出误差}
+在平方误差准则下，同一个叶子的样本用同一个数预测时，均值使平方误差和最小。改用绝对误差准则时，需要考虑中位数。
+
+\subsection{完整例题}
+按特征升序的标签为 $2,4,8,8$，在第 2 个样本之后切。
+
+\begin{enumerate}
+\item 根据切分位置把标签分为 $(2,4)$ 和 $(8,8)$，每组各有一个预测值。
+\item 分别取均值 3 和 8。用这两个数回代，计算各样本预测与实际标签的差。
+\item 平方后相加，左叶是 $(2-3)^2+(4-3)^2=2$，右叶是 0。总误差 2，且左叶的两个残差一正一负，和为 0。
+\end{enumerate}
+\subsection{举一反三}
+\PracticeQuestion{B1}{某叶的两个标签为 5、9。已知预测为 7，在 $(5-7)^2+(9-7)^2=\underline{\hspace{8mm}}$ 处填上结果。}{24}
+\PracticeQuestion{B2}{例题的样本保持原样，把切分点移到第 3 个样本后。求新叶预测和总平方误差，并和例题比较。说明哪些标签换了组。}{34}
+\clearpage
+\section{单元 3 · 订正例题：两列动作值用同一个候选}
+动作价值等于即时奖励加折扣后的后续价值。先固定一个策略求出候选值，再把候选值代入所有可选动作。对每个状态，最大动作值都等于候选值时，才通过贝尔曼最优性检验。
+
+\subsection{完整例题}
+只有一个非终止状态，折扣 $1/2$。「继续」拿 2 分并回到原状态，「退出」拿 5 分并结束。
+
+\begin{enumerate}
+\item 先假设每次都继续。由于又回到同一状态，候选值满足 $x=2+x/2$，解得 4。
+\item 用 $x=4$ 算继续是 4，退出是 5。退出直接到终点，未来项为 0，因此应改成退出。
+\item 新候选值为 5。代回得继续 $2+5/2=4.5$，退出仍为 5。最大值等于候选值 5，退出最优。
+\end{enumerate}
+\subsection{举一反三}
+\PracticeQuestion{D1}{例题中保持所有条件，给定新候选 $x=5$，补出「继续」的动作值 $2+x/2$。说明为什么这个动作值和旧候选 4 不同。}{18}
+\PracticeQuestion{D2}{把例题的退出奖励改为 3，其他条件不变。先按一直继续求候选，再用这组值比较两个动作。哪个动作最优？与例题相比，哪个量发生了变化？}{26}
+\section{独立练习 · 混合回顾}
+\PracticeQuestion{M1}{回归树某叶有标签 $1,3,8$；另有注意力一行，其三个分数均为 0、三个值依次也是 $1,3,8$，其中位置 2 被屏蔽。分别求叶预测和注意力输出。写出两题各用了哪几个数，说明结果为何不同。另有一个非终止状态，折扣 $1/2$。「继续」拿 1 分回到原状态，「退出」拿 3 分到终点。用候选 $x=3$ 检验最优动作。}{35}
+\clearpage
+\section{答案与解析 · 订正练习}
+\textbf{A1.} $d=1+2=3$。位置 3 被屏蔽，所以它的指数 4 不进入分母。可见权重加起来正好是 1。
+
+\textbf{A2.} 改变的是可见集合。第 2 项置零，用第 1、3 项的指数 $1,2$ 归一化，得 $(1/3,0,2/3)$。输出为 $2/3+18/3=20/3$，在可见值 2 和 9 之间。
+
+\textbf{B1.} 8。两个残差分别是 $-2$ 和 2，各自平方得 4，相加为 8。
+
+\textbf{B2.} 第 3 个标签 8 从右叶移到左叶。新叶为 $(2,4,8)$、$(8)$，预测为 $14/3$ 和 8。总误差是 $(-8/3)^2+(-2/3)^2+(10/3)^2=56/3$，大于例题的 2。两个候选切分应分别重新取均值。
+
+\textbf{D1.} $2+5/2=4.5$。这次以后续价值 5 比较两个动作。旧候选 4 来自一直继续的策略，后续价值取 4 时才算出 4。
+
+\textbf{D2.} 继续的候选仍由 $x=2+x/2$ 得 4。用 4 比较，继续得 4，退出得 3。最大值等于候选值，继续最优。改变的是退出的即时奖励，终点未来值仍是 0。
+
+\textbf{M1.} 叶子使用 1、3、8 三个标签，预测为 $(1+3+8)/3=4$。注意力只使用位置 1、3，分数相同得到等权重 $1/2,1/2$，输出 $(1+8)/2=4.5$。平均之前先判断有哪些项参与。强化学习中，用同一个候选 3 算继续得 $1+3/2=2.5$，退出得 3；最大值等于候选，退出最优。
+
+\section{交卷记录与下次复做}
+\begin{itemize}
+\item \textbf{按时完题率}用 60 分钟内完整答完的题数除以 20。
+\item \textbf{独立正确率}用限时内独立做对的题数除以限时内已尝试的题数。写了开头但没做完也算尝试。有多个小问时，各小问与所要求的过程都正确才计整题做对。完全没尝试时，正确率记为「待测」。
+\item \textbf{错步与换题}选两到三个首个错步，各配一个可执行的检查。例：回归叶算出均值后，把写下的均值原样代回误差式。强化学习可在草稿写两列动作值，确认同一轮的两列共用同一组后续价值。把相应题型列为下次的换题候选。
+\item \textbf{反馈方式}发手写照片，或发 60 分钟内的完题数、尝试数及卡住的题号。订正后的答案另外标记。
+\end{itemize}
+\end{document}
