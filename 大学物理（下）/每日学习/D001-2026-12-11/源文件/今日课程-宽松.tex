@@ -1,0 +1,286 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage[margin=22mm,headheight=14pt,footskip=12mm]{geometry}
+\usepackage{amsmath,amssymb,array,longtable,booktabs,tikz,needspace,enumitem,fancyhdr,hyperref}
+\usepackage{microtype}
+\hypersetup{colorlinks=false,pdfborder={0 0 0},pdfauthor={Good Learning},bookmarks=false}
+\newfontfamily\circledfont{Segoe UI Symbol}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\setlength{\LTleft}{0pt}\setlength{\LTright}{0pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{.65em}
+\linespread{1.18}
+\raggedbottom
+\setcounter{secnumdepth}{0}
+\setlist{leftmargin=2.2em,itemsep=.4em,topsep=.5em}
+\ctexset{section={format=\Large\bfseries\sffamily,beforeskip=1.35em,afterskip=.65em},
+subsection={format=\large\bfseries\sffamily,beforeskip=1em,afterskip=.45em}}
+\newcommand{\chaptertitle}[1]{\Needspace{8\baselineskip}\noindent{\LARGE\bfseries\sffamily #1}\par\vspace{4mm}\hrule\vspace{6mm}}
+\newcommand{\CompactQuestion}[2]{\par\noindent\textbf{#1.}\ #2\par\vspace{.8em}}
+\newcommand{\PracticeQuestion}[3]{\par\Needspace{4\baselineskip}\noindent\begin{minipage}{\linewidth}\textbf{#1.}\ #2\par\noindent\rule{0pt}{#3mm}\par\end{minipage}\par}
+\newcommand{\CompactQuestionColon}[2]{\par\noindent\textbf{#1：}\ #2\par\vspace{.8em}}
+\newcommand{\PracticeQuestionColon}[3]{\par\Needspace{4\baselineskip}\noindent\begin{minipage}{\linewidth}\textbf{#1：}\ #2\par\noindent\rule{0pt}{#3mm}\par\end{minipage}\par}
+\pagestyle{fancy}\fancyhf{}\fancyfoot[C]{\thepage}\renewcommand{\headrulewidth}{0pt}
+\begin{document}
+\thispagestyle{empty}
+\noindent{\sffamily\footnotesize 每日课程}\hfill{\sffamily\footnotesize 学习导图}\par
+\vspace{7mm}
+\noindent{\sffamily\fontsize{25}{30}\selectfont\bfseries 第 1 天 · 场强与高斯定理（宽松排版型）}\par
+\vspace{4mm}\noindent\rule{\linewidth}{.85pt}\par\vspace{6mm}
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,>=stealth,every node/.style={font=\sffamily}]
+\path[use as bounding box] (-8.1,-18.7) rectangle (8.1,.4);
+\node[font=\sffamily\Large\bfseries] at (0,-.6) {静电场求解的两条主路径：微元积分与高斯定理};
+\node[font=\sffamily\small,text=black!55] at (0,-1.25) {2026 年 12 月 11 日 · 复习模式 · P01–P02 · 90 分钟};
+\node[anchor=north west,font=\sffamily\fontsize{22}{24}\selectfont\bfseries,text=black!50] at (-7.35,-2.35) {01};
+\node[anchor=north west,text width=5.8cm,align=left,font=\sffamily\large\bfseries] at (-6.199999999999999,-2.3200000000000003) {点电荷与微元场强};
+\node[anchor=north west,text width=5.9cm,align=left,font=\sffamily\small] at (-6.199999999999999,-3.0700000000000003) {定义除以试探电荷，常量k在分子\\[.25em]四步法：取元、投影、积分、检验};
+\draw[black!35,line width=.4pt] (-7.35,-5.050000000000001) -- (-0.2999999999999998,-5.050000000000001);
+\node[anchor=north west,font=\sffamily\fontsize{22}{24}\selectfont\bfseries,text=black!50] at (0.85,-2.35) {02};
+\node[anchor=north west,text width=5.8cm,align=left,font=\sffamily\large\bfseries] at (2.0,-2.3200000000000003) {非均匀微元积分};
+\node[anchor=north west,text width=5.9cm,align=left,font=\sffamily\small] at (2.0,-3.0700000000000003) {径矢从微元指向场点，先定正负\\[.25em]无对称勿盲目消元，做极限检验};
+\draw[black!35,line width=.4pt] (0.85,-5.050000000000001) -- (7.8999999999999995,-5.050000000000001);
+\node[anchor=north west,font=\sffamily\fontsize{22}{24}\selectfont\bfseries,text=black!50] at (0.85,-7.7) {03};
+\node[anchor=north west,text width=5.8cm,align=left,font=\sffamily\large\bfseries] at (2.0,-7.67) {真空高斯定理};
+\node[anchor=north west,text width=5.9cm,align=left,font=\sffamily\small] at (2.0,-8.42) {左端总场强，右端仅计面内电荷\\[.25em]无高对称仅求通量，不可提E出积分};
+\draw[black!35,line width=.4pt] (0.85,-10.4) -- (7.8999999999999995,-10.4);
+\node[anchor=north west,font=\sffamily\fontsize{22}{24}\selectfont\bfseries,text=black!50] at (-7.35,-7.7) {04};
+\node[anchor=north west,text width=5.8cm,align=left,font=\sffamily\large\bfseries] at (-6.199999999999999,-7.67) {三类对称与E–r图};
+\node[anchor=north west,text width=5.9cm,align=left,font=\sffamily\small] at (-6.199999999999999,-8.42) {球对称球面、轴对称柱面、面对称\\[.25em]球体线性、面跳变、A/r内常场};
+\draw[black!35,line width=.4pt] (-7.35,-10.4) -- (-0.2999999999999998,-10.4);
+\node[anchor=north west,font=\sffamily\fontsize{22}{24}\selectfont\bfseries,text=black!50] at (-7.35,-13.05) {05};
+\node[anchor=north west,text width=5.8cm,align=left,font=\sffamily\large\bfseries] at (-6.199999999999999,-13.020000000000001) {补面法求通量};
+\node[anchor=north west,text width=5.9cm,align=left,font=\sffamily\small] at (-6.199999999999999,-13.770000000000001) {补全对称闭合面，过电荷面通量为零\\[.25em]余下等价面均分，多电荷通量叠加};
+\draw[black!35,line width=.4pt] (-7.35,-15.75) -- (-0.2999999999999998,-15.75);
+\node[anchor=north west,font=\sffamily\fontsize{22}{24}\selectfont\bfseries,text=black!50] at (0.85,-13.05) {06};
+\node[anchor=north west,text width=5.8cm,align=left,font=\sffamily\large\bfseries] at (2.0,-13.020000000000001) {闭卷验收与默写};
+\node[anchor=north west,text width=5.9cm,align=left,font=\sffamily\small] at (2.0,-13.770000000000001) {独立完成M1–M6，正确率80\%+\\[.25em]默写四类E(r)结论，口述补面原理};
+\draw[black!35,line width=.4pt] (0.85,-15.75) -- (7.8999999999999995,-15.75);
+\draw[->,black!55,line width=.8pt] (-.12,-3.7) -- (.55,-3.7);
+\draw[->,black!55,line width=.8pt] (7.85,-5.45) -- (7.85,-7.2);
+\draw[->,black!55,line width=.8pt] (.52,-9.05) -- (-.15,-9.05);
+\draw[->,black!55,line width=.8pt] (-7.85,-10.8) -- (-7.85,-12.55);
+\draw[->,black!55,line width=.8pt] (-.12,-14.4) -- (.55,-14.4);
+\node[font=\sffamily\small,text=black!55] at (0,-18.1) {20 分钟速览例题 · 50 分钟举一反三与独立练习 · 20 分钟订正与默写};
+\end{tikzpicture}
+\end{center}
+\clearpage
+
+\chaptertitle{第 1 天 · 电场强度微元积分与真空高斯定理}
+\textbf{2026 年 12 月 11 日｜复习模式｜P01–P02｜90 分钟}
+
+\textbf{目标。} 独立完成连续带电体（含非均匀线密度）的微元场强积分推导，写清微元表达式、分量投影、积分上下限与方向；准确识别三类对称高斯面并绘制球面、实心球体与同轴圆柱面的 $E\text{–}r$ 曲线；熟练运用补面法求解非闭合面电通量并口述其原理与失效边界。
+
+\textbf{时间。} 20 分钟速览概念、对照表与三道完整例题；20 分钟闭卷完成三组举一反三（A1–A2、B1–B2、C1–C2）；30 分钟闭卷完成独立练习（M1–M6）；20 分钟对照后置答案逐题订正、圈出首错步并闭卷默写四类经典 $E(r)$ 结论。做完练习再翻答案。
+
+\textbf{前置与衔接。} 已具备微积分换元与三角积分（如 $\int\cos^2\theta\,d\theta$、$\int\sin^2\theta\,d\theta$、$\int\sin\theta\cos\theta\,d\theta$）及直角坐标矢量分解能力。本课将起点诊断后的首节核心课提前至今日开展，彻底稳固 $E(r)$ 与高斯面工具，直接衔接下一课电势叠加与路径积分（解决同心球壳电势漏项问题）。
+
+\clearpage
+\section{单元 1 · 点电荷叠加与连续带电体微元积分（P01）}
+电场强度定义为单位正试探电荷所受的静电力，即 $\mathbf{E}=\mathbf{F}/q_0$。写出微元场强时\textbf{分母不包含源电荷}，而是由库仑定律给出
+
+\[d\mathbf{E}=\frac{d\mathbf{F}}{q_0}=\frac{1}{4\pi\varepsilon_0}\frac{dq}{r^2}\hat{\mathbf{r}}=k\frac{dq}{r^2}\hat{\mathbf{r}}\]
+其中常量 $k=\frac{1}{4\pi\varepsilon_0}$ 在\textbf{分子}，$\hat{\mathbf{r}}$ 始终由\textbf{源电荷微元指向待求场点}。上述表达式适用于真空中静止电荷产生的静电场；当电荷连续分布时，须先把矢量微元投影到直角坐标轴再逐分量积分，切不可在未定正负和方向前直接对大小积分。
+
+连续带电体微元积分可固定按四步执行，兼顾规范与计算大题采分要求：
+
+\begin{enumerate}
+\item \textbf{建系取微元}：根据线、面或体分布写出 $dq=\lambda\,dl$、$\sigma\,dS$ 或 $\rho\,dV$，并用位置坐标或角度统一表示距离 $r$ 与 $dE$。
+\item \textbf{投影写分量}：由源指向场点写出单位径矢 $\hat{\mathbf{r}}$ 的各坐标分量，列出 $dE_x$ 与 $dE_y$（仅在几何与电荷密度同时对称时方可提前消去某一分量）。
+\item \textbf{定限做积分}：将所有变量统一到同一积分变量，检查积分上下限起止方向是否与角或坐标增加方向一致。
+\item \textbf{合成并检验}：写出矢量式、大小与方向，并用物理推斥/吸引方向、量纲（$\text{N/C}$）及远场极限交叉检验。
+\end{enumerate}
+三组高频小题快结论可作为心算校验基准：电偶极子（$-q$ 与 $+q$ 相距 $l$，电偶极矩 $\mathbf{p}=q\mathbf{l}$ 由负指向正）在中垂面上远场满足 $\mathbf{E}=-\frac{\mathbf{p}}{4\pi\varepsilon_0 r^3}$（若两电荷置于 $(\pm a,0)$ 且 $y\gg a$，则 $l=2a$，$E=\frac{qa}{2\pi\varepsilon_0 y^3}$）；线密度 $\lambda$ 的均匀直细棒在垂距 $a$、两端径矢与 $+x$ 轴夹角 $\theta_1\to\theta_2$ 处的分量为 $E_x=\frac{\lambda}{4\pi\varepsilon_0 a}(\sin\theta_2-\sin\theta_1)$、$E_y=\frac{\lambda}{4\pi\varepsilon_0 a}(\cos\theta_1-\cos\theta_2)$（无限长时取 $\theta_1=0,\theta_2=\pi$ 得 $E=\frac{\lambda}{2\pi\varepsilon_0 a}$）；半径 $R$、总电量 $Q$ 的均匀细圆环在轴线距圆心 $x$ 处场强为 $E=\frac{Qx}{4\pi\varepsilon_0(x^2+R^2)^{3/2}}$。
+
+\textbf{例题 1（来自用户材料的改写，对应第 14 章课件微元积分及非均匀圆环考点）。} 半径为 $R$ 的细圆环位于 $xOy$ 平面内，圆心在原点 $O$，电荷线密度随极角按 $\lambda(\theta)=\lambda_0\cos\theta$ 分布（$\lambda_0>0$，$0\le\theta<2\pi$，$\theta$ 自 $+x$ 轴逆时针量起）。求圆心 $O$ 处的电场强度 $\mathbf{E}$。
+
+\textbf{第 1 步（取微元与径矢）。} 在极角 $\theta$ 处取弧长微元 $dl=R\,d\theta$，则电荷元 $dq=\lambda(\theta)\,dl=\lambda_0 R\cos\theta\,d\theta$。微元坐标为 $(R\cos\theta,R\sin\theta)$，到原点 $O(0,0)$ 的距离恒为 $r=R$，由微元指向原点 $O$ 的单位矢量为 $\hat{\mathbf{r}}=(-\cos\theta,-\sin\theta)$。
+
+\textbf{第 2 步（分量分解）。} 将 $d\mathbf{E}=\frac{dq}{4\pi\varepsilon_0 R^2}\hat{\mathbf{r}}$ 投影到坐标轴，得
+
+\[dE_x=-\frac{\lambda_0}{4\pi\varepsilon_0 R}\cos^2\theta\,d\theta,\qquad dE_y=-\frac{\lambda_0}{4\pi\varepsilon_0 R}\sin\theta\cos\theta\,d\theta\]
+此处 $\lambda(\theta)$ 关于 $x$ 轴上下对称（$\lambda(-\theta)=\lambda(\theta)$），故 $y$ 分量对称抵消；但不可误以为对称就抵消 $x$ 分量，保留全部两项直接积分最为稳妥。
+
+\textbf{第 3 步（统一积分并定限）。} 令 $\theta$ 从 $0$ 积到 $2\pi$，利用降幂公式 $\cos^2\theta=\frac{1+\cos 2\theta}{2}$ 与倍角公式 $\sin\theta\cos\theta=\frac{1}{2}\sin 2\theta$，得
+
+\[E_x=-\frac{\lambda_0}{4\pi\varepsilon_0 R}\int_0^{2\pi}\frac{1+\cos 2\theta}{2}\,d\theta=-\frac{\lambda_0}{4\varepsilon_0 R},\qquad E_y=-\frac{\lambda_0}{8\pi\varepsilon_0 R}\int_0^{2\pi}\sin 2\theta\,d\theta=0\]
+\textbf{第 4 步（合成矢量）。} 圆心 $O$ 处合场强为 $\mathbf{E}=-\frac{\lambda_0}{4\varepsilon_0 R}\mathbf{i}$，大小为 $\frac{\lambda_0}{4\varepsilon_0 R}$，方向沿 $-x$ 轴方向。
+
+\textbf{检验与边界。} 右半环（$\cos\theta>0$）带正电将正试探电荷推向 $-x$，左半环（$\cos\theta<0$）带负电将其拉向 $-x$，两者同向叠加，故合场强必沿 $-x$ 方向；量纲为 $\text{C/m}\div[(\text{C}^2\cdot\text{N}^{-1}\cdot\text{m}^{-2})\cdot\text{m}]=\text{N/C}$ 正确。常见错误是漏乘径矢投影 $-\cos\theta$ 而直接对 $\cos\theta$ 在 $[0,2\pi]$ 积分错得 $0$。因电荷分布随角度变化而不具备球对称、轴对称或面对称，本题\textbf{不能}使用高斯定理求解场强。
+
+\Needspace{70mm}\subsection{举一反三}
+\PracticeQuestion{A1}{（新编题）将例题 1 改为上半圆环（$0\le\theta\le\pi$）均匀带正电，线密度为常量 $\lambda_0>0$（下半圆环不带电）。补全求圆心 $O$ 处 $y$ 分量 $E_y$ 的关键步骤：由微元 $(R\cos\theta,R\sin\theta)$ 指向原点 $O$ 的单位矢量 $\hat{\mathbf{r}}=(-\cos\theta,-\sin\theta)$，故 $dE_y=\frac{\lambda_0\,d\theta}{4\pi\varepsilon_0 R}\cdot(\underline{\qquad})$；对 $\theta$ 从 $0$ 到 $\pi$ 积分，得 $E_y=\underline{\qquad}$，方向沿 $\underline{\qquad}$。}{18}
+\PracticeQuestion{A2}{（来自用户材料的改写，对应第 14 章课件微元积分例题）一长为 $L$ 的细棒沿 $x$ 轴放置在 $[0,L]$ 区间，均匀带有正电荷，线密度为 $\lambda>0$（总电量 $Q=\lambda L$）。求延长线上点 $P(L+d,0)$（$d>0$）处的电场强度 $\mathbf{E}$，检验当 $d\gg L$ 时的极限表达式，并说明本题与例题 1 在“是否需要三角分量分解”和“距离 $r$ 是否为常量”两方面的差异。}{52}
+\clearpage
+\section{单元 2 · 真空高斯定理、三类对称分布与 $E\text{–}r$ 曲线（P02 上）}
+电通量反映通过给定曲面的电场线代数条数，定义为 $\Phi_e=\int_S \mathbf{E}\cdot d\mathbf{S}$。对\textbf{闭合曲面}规定外法线方向为面元正方向：电场线穿出时 $\Phi_e>0$，穿入时 $\Phi_e<0$，与面相切时 $\Phi_e=0$。真空中静电场的电通量满足高斯定理：
+
+\[\Phi_e=\oint_S \mathbf{E}\cdot d\mathbf{S}=\frac{1}{\varepsilon_0}\sum q_{\text{内}}\]
+运用高斯定理前须先核实两条核心辨析：其一，定理左端积分中的 $\mathbf{E}$ 是\textbf{闭合面内外所有电荷}共同产生的总场强，而右端只计\textbf{闭合面内部}包围的电荷代数和，面外电荷只改变面上各点 $\mathbf{E}$ 的分布、不改变总通量；其二，高斯定理对任意形状闭合面和任意电荷分布恒成立，但只有当源电荷具备\textbf{球对称、轴对称（无限长）或面对称（无限大）}时，才能选出令 $\mathbf{E}$ 与 $d\mathbf{S}$ 处处平行或垂直且面内大小相等的高斯面，把 $E$ 提出积分号从而求出场强；\textbf{缺乏高对称性（如有限长带电棒、圆环或偏心电荷）时高斯定理仍可算总通量，但不能直接求场强}。
+
+下表汇总四类必考经典对称带电体的分段 $E(r)$ 与曲线特征（记 $r$ 为到球心或轴线距离，$x$ 为到平面坐标）：
+
+{\small\renewcommand{\arraystretch}{1.38}\setlength{\tabcolsep}{3.5pt}
+\begin{longtable}{P{0.14\linewidth}P{0.17\linewidth}P{0.31\linewidth}P{0.31\linewidth}}
+\toprule
+\bfseries 带电体模型 & \bfseries 对称性与高斯面 & \bfseries 分段场强 $E(r)$ & \bfseries $E\text{–}r$ 曲线与易错点 \\
+\midrule
+\endfirsthead
+\toprule
+\bfseries 带电体模型 & \bfseries 对称性与高斯面 & \bfseries 分段场强 $E(r)$ & \bfseries $E\text{–}r$ 曲线与易错点 \\
+\midrule
+\endhead
+均匀带电球面 & 球对称；同心球面（半径 $R$，总量 $Q$） & $r<R$ 时 $E=0$；$r>R$ 时 $E=\frac{Q}{4\pi\varepsilon_0 r^2}$ & 内部恒为零，$r=R$ 处由 $0$ 跳变，外部按 $1/r^2$ 衰减 \\
+\addlinespace[.35em]
+均匀实心球体 & 球对称；同心球面（半径 $R$，密度 $\rho$，总量 $Q$） & $r<R$ 时 $E=\frac{\rho r}{3\varepsilon_0}=\frac{Qr}{4\pi\varepsilon_0 R^3}$；$r>R$ 时 $E=\frac{Q}{4\pi\varepsilon_0 r^2}$ & $r=R$ 处连续，内部过原点线性上升，外部按 $1/r^2$ 衰减 \\
+\addlinespace[.35em]
+无限长线/柱面 & 轴对称；同轴圆柱面（线密度 $\lambda$，半径 $R$） & 直线：$E=\frac{\lambda}{2\pi\varepsilon_0 r}$；柱面：$r<R$ 为 $0$，$r>R$ 为 $\frac{\lambda}{2\pi\varepsilon_0 r}$ & 轴对称按 $1/r$ 衰减（勿混成球对称 $1/r^2$）；柱面在 $r=R$ 跳变 \\
+\addlinespace[.35em]
+无限大平面 & 面对称；垂直平面圆柱（面密度 $\sigma$） & 两侧任意距离 $E=\frac{\sigma}{2\varepsilon_0}$，方向背离或指向带电面 & 匀强分布；分清矢量正负号（正电平面在 $x<0$ 一侧 $E_x=-\frac{\sigma}{2\varepsilon_0}$） \\
+\addlinespace[.35em]
+\bottomrule
+\end{longtable}
+}
+当球对称带电体的体密度随半径变化 $\rho=\rho(r)$ 时，闭合球面内包围电荷必须通过球壳微元体积分 $dV=4\pi r'^2\,dr'$ 现算：
+
+\[q_{\text{内}}=\int_0^r \rho(r')\cdot 4\pi r'^2\,dr'\]
+严禁直接把表面的体密度 $\rho(r)$ 乘以球体积 $\frac{4}{3}\pi r^3$。三类常用结论可交叉验算：$\rho=\text{常量}\Rightarrow E\propto r$；$\rho=Ar\Rightarrow E\propto r^2$；$\rho=A/r\Rightarrow E=\frac{A}{2\varepsilon_0}$ 为常量。
+
+\textbf{例题 2（来自用户材料的改写，对应习题 01 选择第 8 题与第 14 章球对称高斯定理）。} 半径为 $R$ 的绝缘实心球体，内部电荷体密度分布为 $\rho(r)=A/r$（$A>0$ 为常量），球外为真空。用高斯定理求球内（$0<r<R$）与球外（$r>R$）各点的电场强度大小 $E(r)$，并描述 $E\text{–}r$ 曲线特征。
+
+\textbf{第 1 步（判定对称性与选高斯面）。} 电荷分布仅与球心距有关，具有球对称性，场强沿径向且等球面上大小相等。以球心为圆心作半径为 $r$ 的同心球面作为高斯面，左端电通量为 $\oint_S \mathbf{E}\cdot d\mathbf{S}=E\cdot 4\pi r^2$。
+
+\textbf{第 2 步（求球内场强 $0<r<R$）。} 以半径 $r'$、厚度 $dr'$ 的同心薄球壳为体积元 $dV=4\pi r'^2\,dr'$，积分求出半径 $r$ 球面内包围的电荷量：
+
+\[q_{\text{内}}=\int_0^r \frac{A}{r'}\cdot 4\pi r'^2\,dr'=4\pi A\int_0^r r'\,dr'=2\pi A r^2\]
+代入高斯定理 $E\cdot 4\pi r^2=\frac{2\pi A r^2}{\varepsilon_0}$，解得 $E=\frac{A}{2\varepsilon_0}$（常量），方向沿径向向外。
+
+\textbf{第 3 步（求球外场强 $r>R$）。} 此时高斯面包围整个带电球体，总电量为 $Q=q_{\text{内}}(R)=2\pi A R^2$。代入高斯定理 $E\cdot 4\pi r^2=\frac{2\pi A R^2}{\varepsilon_0}$，解得 $E=\frac{A R^2}{2\varepsilon_0 r^2}$，方向沿径向向外。
+
+\textbf{第 4 步（边界校验与曲线）。} 在 $r=R$ 处内外两式均给出 $\frac{A}{2\varepsilon_0}$，因为表面无集中面电荷，场强连续；$E\text{–}r$ 曲线在 $0<r\le R$ 为水平直线，在 $r>R$ 按 $1/r^2$ 单调递减。
+
+\textbf{常见陷阱提示。} 若误把非均匀密度直接乘球体积写成 $q_{\text{内}}=\frac{A}{r}\cdot\frac{4}{3}\pi r^3=\frac{4}{3}\pi A r^2$，会错算出 $E=\frac{A}{3\varepsilon_0}$；此外当 $r\to 0$ 时尽管体密度 $\rho\to\infty$，但包围总电荷按 $r^2$ 趋零，故电场强度保持有限常量 $\frac{A}{2\varepsilon_0}$。
+
+\Needspace{70mm}\subsection{举一反三}
+\PracticeQuestion{B1}{（来自用户材料的改写，对应习题 01 选择第 8 题）将例题 2 绝缘实心球体的电荷体密度改为 $\rho(r)=Ar$（$A>0$ 为常量，$0<r<R$）。补全求球内场强关键步骤：球内半径 $r$ 处包围电荷量为 $q_{\text{内}}=\int_0^r (Ar')\cdot(\underline{\qquad})\,dr'=\underline{\qquad}$，由高斯定理得球内 $E(r)=\underline{\qquad}$，对应的 $E\text{–}r$ 曲线在 $0<r<R$ 段为过原点的 $\underline{\qquad}$。}{16}
+\PracticeQuestion{B2}{（来自用户材料的改写，对应第 14 章无限长圆柱体与圆柱面对比）一半径为 $R$ 的无限长实心绝缘圆柱体，均匀带有正电荷，电荷体密度为常量 $\rho>0$。用高斯定理求柱内（$r<R$）与柱外（$r>R$）到轴线距离 $r$ 处的电场强度 $E(r)$（明确高斯面各面通量贡献），并说明它与“半径为 $R$ 的无限长均匀带电圆柱面”在 $r<R$ 与 $r=R$ 处的 $E\text{–}r$ 曲线有何不同。}{58}
+\clearpage
+\section{单元 3 · 补面法求非闭合面电通量（P02 下）}
+当题目给定一个非闭合的平面或曲面、直接求通量积分繁琐时，若源电荷处于对称位置，可借助\textbf{补面法}将非闭合面补成对称闭合面再按等价面均分，固定按以下三步操作：
+
+\begin{enumerate}
+\item \textbf{补全对称闭合面}：以点电荷或对称带电体为几何中心，用与原面全等或几何等价的曲面拼成一个完整的闭合高斯面，写出总电通量 $\Phi_{\text{总}}=\frac{1}{\varepsilon_0}\sum q_{\text{内}}$。
+\item \textbf{剔除零通量面}：检查是否有某个平面\textbf{恰好经过源电荷所在位置}；由于点电荷在该平面上产生的电场方向完全落入平面内（与面法线垂直，$\mathbf{E}\cdot d\mathbf{S}=0$），这些过电荷平面的电通量严格为 $0$，\textbf{不参与均分}。
+\item \textbf{等价面均分与多电荷叠加}：由几何对称性确认余下各面与源电荷相对位置完全相同，将总通量除以等价面个数即得单面通量。若空间有多个电荷，先分别求每个电荷单独穿过该曲面的通量，再按代数和叠加（$\Phi=\sum \Phi_i$）。
+\end{enumerate}
+\textbf{方法失效边界。} 补面均分成立的前提是存在高对称闭合面且电荷与各面相对几何关系等价。例如点电荷在正方形中垂线距中心 $a/2$ 处可拼成正方体均分，但若距离改为 $a$ 或偏离中垂线，就无法用 $6$ 个全等正方形闭合包围并均分；又如有限长带电直线置于半圆柱轴线时，端部电场线会发散穿出上下底面，不能像无限长直线那样令底面通量为零。
+
+\textbf{例题 3（来自用户材料的改写，对应习题 01 选择第 11 题）。} 一边长为 $a$ 的正方体，在其一个顶点 $A$ 处放置一点电荷 $+q$（规定正方体外法向为正方向）。求（1）通过正方体中包含顶点 $A$ 的任一侧面的电通量；（2）通过正方体中不包含顶点 $A$ 的任一侧面的电通量。
+
+\textbf{第 1 步（分析过顶点 $A$ 的三个侧面）。} 对于包含点电荷 $A$ 的任一侧面，从点电荷出发指向该侧面上任意面元 $dS$ 的矢径 $\mathbf{r}$ 都位于该侧面平面内，而侧面的法线方向 $d\mathbf{S}$ 垂直于该平面，故处处有 $\mathbf{E}\perp d\mathbf{S}$，从而 $\Phi_{\text{过 }A}=\int \mathbf{E}\cdot d\mathbf{S}=0$。
+
+\textbf{第 2 步（补成中心对称大立方体）。} 点电荷恰好处于小正方体的顶角处，以 $A$ 为中心用 $2\times 2\times 2=8$ 个边长为 $a$ 的相同小正方体，可以拼成一个边长为 $2a$ 且中心正好位于 $+q$ 处的大闭合正方体。
+
+\textbf{第 3 步（清点等价面个数并均分）。} 大闭合正方体包裹总电荷 $+q$，由真空高斯定理得总通量 $\Phi_{\text{总}}=\frac{q}{\varepsilon_0}$。大立方体共有 $6$ 个大正方形外表面，每个大外表面由 $4$ 个边长为 $a$ 的小正方形（即各小正方体中不过 $A$ 的侧面）组成，全表面共包含 $6\times 4=24$ 个与顶点 $A$ 相对位置完全等价的小侧面。因此每个不过 $A$ 的侧面的电通量为
+
+\[\Phi_{\text{不过 }A}=\frac{1}{24}\cdot\frac{q}{\varepsilon_0}=\frac{q}{24\varepsilon_0}\]
+\textbf{第 4 步（立体角交叉检验）。} 单个小正方体以 $A$ 为顶点占据全空间立体角的 $\frac{1}{8}$，因此穿入或穿出单个小正方体闭合面的净通量为 $\frac{q}{8\varepsilon_0}$；因为其中 $3$ 个过 $A$ 的面通量均为 $0$，余下 $3$ 个不过 $A$ 的面几何对称、分摊全部净通量，每个面为 $\frac{1}{3}\cdot\frac{q}{8\varepsilon_0}=\frac{q}{24\varepsilon_0}$，两种视角结果一致。
+
+\textbf{易错提示。} 常见失误是未先把大立方体大面拆成 $4$ 个小面而错除以 $6$（得到 $\frac{q}{6\varepsilon_0}$），或误把过 $A$ 的 $3$ 个面也纳入均分（$8$ 个小正方体的 $3$ 个内面本来是公共内隔板，通量本就为零，只有外表面 $24$ 个小面构成大闭合高斯面）。
+
+\Needspace{70mm}\subsection{举一反三}
+\PracticeQuestion{C1}{（来自用户材料的改写，对应习题 01 选择第 12 题）有一边长为 $a$ 的正方形平面，在其中垂线上距中心 $O$ 点 $\frac{a}{2}$ 处放置一电荷为 $+q$ 的点电荷（法向取背离 $+q$ 一侧）。补全求通过该正方形平面电通量的步骤：以 $+q$ 为中心，用 $\underline{\qquad}$ 个相同的该正方形拼成一个边长为 $a$ 的封闭 $\underline{\qquad}$，该闭合面总通量 $\Phi_{\text{总}}=\underline{\qquad}$，由对称性得通过原正方形平面的电通量 $\Phi_e=\underline{\qquad}$。}{22}
+\PracticeQuestion{C2}{（来自用户材料的改写，对应半圆柱补面法考点）一半径为 $R$、高为 $h$ 的开口半圆柱形薄壳（不含上下半圆底面，也不含纵剖面），在其中心轴线上放置一根无限长均匀带正电细直线，电荷线密度为 $\lambda>0$。取向外法向为正方向，求通过该半圆柱壳侧面的电通量 $\Phi_e$；并说明若把无限长带电直线改为恰好与薄壳等高（长为 $h$）的有限长均匀带电线段，上述均分结果是否仍然成立及理由。}{52}
+\clearpage
+\section{独立练习 · 约 30 分钟}
+本组题目用于闭卷验收，先在 20 分钟内完成三个单元的举一反三（A1–C2），再用约 30 分钟独立闭卷完成以下 M1–M6；做完前请勿翻看后置答案。
+
+\PracticeQuestion{M1}{（来自用户材料的改写，对应习题 01 选择第 1 题 · P01 点电荷系叠加）在直角坐标系中，$x$ 轴上 $(-a,0)$ 处放置点电荷 $-q$，$(+a,0)$ 处放置点电荷 $+q$（$q>0$）。求 $y$ 轴上一点 $P(0,y)$ 在满足 $y\gg a$ 条件下的电场强度大小与方向：(A) $\frac{q}{4\pi\varepsilon_0 y^2}$，沿 $+x$ 方向；(B) $\frac{qa}{2\pi\varepsilon_0 y^3}$，沿 $-x$ 方向；(C) $\frac{qa}{4\pi\varepsilon_0 y^3}$，沿 $-x$ 方向；(D) $\frac{qa}{2\pi\varepsilon_0 y^3}$，沿 $+x$ 方向。}{40}
+\PracticeQuestion{M2}{（来自用户材料的改写，对应习题 01 填空第 3 题 · P01/P02 平行线场强叠加）两根相互平行的无限长均匀带正电细直线 1 和 2 相距为 $d$，电荷线密度分别为 $\lambda_1=2\lambda_0$ 和 $\lambda_2=3\lambda_0$（$\lambda_0>0$）。求两直线之间合电场强度为零的点到直线 1 的距离 $x$。}{34}
+\PracticeQuestion{M3}{（来自用户材料的改写，对应习题 01 选择第 8、9 题 · P02 概念与 $E\text{–}r$ 曲线辨识）关于真空静电场与高斯定理，下列说法正确的是：(A) 半径为 $R$、体密度为 $\rho(r)=A/r$（$A>0$）的绝缘实心球体，内部场强大小与 $r$ 成正比；(B) 位于 $x=0$ 处的无限大均匀带正电平面，若规定 $+x$ 方向为正，则坐标轴上场强 $E_x(x)$ 在平面两侧同为正值常量；(C) 闭合高斯面上某点场强为零不能推出面内净电荷为零，但若高斯面上处处场强为零则面内净电荷必为零；(D) 在高斯面外部再放入一个点电荷时，高斯面上各点场强大小与通过该闭合面的总通量均保持不变。}{34}
+\PracticeQuestion{M4}{（新编题 · P02 补面法与通量叠加）在边长为 $a$ 的正方体的一个顶点 $A$ 处放置点电荷 $+q$，同时在正方体的几何中心 $O$ 处放置点电荷 $-q$（规定正方体外法向为正方向）。求：（1）通过包含顶点 $A$ 的任一侧面的电通量；（2）通过不包含顶点 $A$ 的任一侧面的电通量；并用一句话说明本题中补面法与通量叠加的依据。}{45}
+\PracticeQuestion{M5}{（来自用户材料的改写，对应 P01 非均匀圆弧微元积分）一半径为 $R$ 的四分之一细圆弧位于 $xOy$ 平面第一象限内（圆心在原点 $O$，$0\le\theta\le\pi/2$，极角 $\theta$ 自 $+x$ 轴逆时针量起），圆弧上电荷线密度分布为 $\lambda(\theta)=\lambda_0\sin\theta$（$\lambda_0>0$）。按微元积分四步规范求圆心 $O$ 处的电场强度 $\mathbf{E}$（须写清微元表达式、分量积分上下限、矢量表达式、大小与方向）。}{95}
+\PracticeQuestion{M6}{（新编题 · P02 同轴圆柱面与球对称 $E\text{–}r$ 曲线验收）有两个无限长同轴均匀带电薄圆柱面，内柱面半径为 $R_1$、单位长度电荷量为 $+\lambda$，外柱面半径为 $R_2$（$R_2>R_1$）、单位长度电荷量为 $-3\lambda$（$\lambda>0$）。（1）用真空高斯定理分段求出 $r<R_1$、$R_1<r<R_2$、$r>R_2$ 三个区域的电场强度大小与方向；（2）手绘本题同轴圆柱面的 $E\text{–}r$ 大小分布草图，并在旁另画均匀带电球面与均匀带电实心球体（半径均记为 $R$）的 $E\text{–}r$ 大小对比草图，标明各段函数关系与跳变或连续特征。}{125}
+\clearpage
+\section{答案与解析 · 独立作答后查看}
+\subsection{单元练习}
+\textbf{A1.} 单位矢量 $\hat{\mathbf{r}}=(-\cos\theta,-\sin\theta)$，微元场强 $y$ 分量为 $dE_y=\frac{\lambda_0\,d\theta}{4\pi\varepsilon_0 R}\cdot(-\sin\theta)$。在 $[0,\pi]$ 上积分得
+
+\[E_y=-\frac{\lambda_0}{4\pi\varepsilon_0 R}\int_0^\pi \sin\theta\,d\theta=-\frac{\lambda_0}{4\pi\varepsilon_0 R}\big[-\cos\theta\big]_0^\pi=-\frac{\lambda_0}{2\pi\varepsilon_0 R}\]
+方向沿 $-y$ 轴（向下）。由左右对称可知 $E_x=-\frac{\lambda_0}{4\pi\varepsilon_0 R}\int_0^\pi\cos\theta\,d\theta=0$。常见错因是忘记积分 $\int_0^\pi\sin\theta\,d\theta=2$ 或把 $\hat{\mathbf{r}}$ 写反导致符号出错。
+
+\textbf{A2.} 设细棒上坐标 $x\in[0,L]$ 处取微元 $dx$，电荷元 $dq=\lambda\,dx$ 指向场点 $P(L+d,0)$ 的距离为 $r=L+d-x>0$，方向均沿 $+x$ 轴。因此 $E_y=0$，
+
+\[E_x=\int_0^L\frac{\lambda\,dx}{4\pi\varepsilon_0(L+d-x)^2}=\frac{\lambda}{4\pi\varepsilon_0}\left[\frac{1}{L+d-x}\right]_0^L=\frac{\lambda}{4\pi\varepsilon_0}\left(\frac{1}{d}-\frac{1}{L+d}\right)\]
+化简并代入总电量 $Q=\lambda L$，得 $E_x=\frac{\lambda L}{4\pi\varepsilon_0 d(L+d)}=\frac{Q}{4\pi\varepsilon_0 d(L+d)}$，方向沿 $+x$ 轴。当 $d\gg L$ 时，$L+d\approx d$，场强退化为 $E_x\approx\frac{Q}{4\pi\varepsilon_0 d^2}$（等效为原点点电荷）。与例题 1 差异：（1）微元与场点共线，无需三角分解；（2）距离 $r=L+d-x$ 随 $x$ 变化，不能把 $r^2$ 提出积分号。
+
+\textbf{B1.} 球壳微元体积 $dV=4\pi r'^2\,dr'$，因此
+
+\[q_{\text{内}}=\int_0^r (Ar')\cdot(4\pi r'^2)\,dr'=4\pi A\int_0^r r'^3\,dr'=\pi A r^4\]
+代入高斯定理 $E\cdot 4\pi r^2=\frac{\pi A r^4}{\varepsilon_0}$，解得球内 $E(r)=\frac{A r^2}{4\varepsilon_0}$。曲线在 $0<r<R$ 段为过原点的开口向上抛物线（$E\propto r^2$）。注意不要直接用 $\rho(r)\cdot\frac{4}{3}\pi r^3$ 代替球壳积分。
+
+\textbf{B2.} 由轴对称性，以圆柱轴线为轴作半径为 $r$、高为 $h$ 的同轴闭合圆柱高斯面。场强方向处处垂直轴线沿径向，与上下两底面平行（通量为 $0$），与圆柱侧面处处垂直且大小相等，故总通量为 $E\cdot 2\pi r h$。
+
+\begin{enumerate}
+\item $r<R$ 时：$q_{\text{内}}=\rho\pi r^2 h$，由 $E\cdot 2\pi r h=\frac{\rho\pi r^2 h}{\varepsilon_0}$ 得 $E=\frac{\rho r}{2\varepsilon_0}$，径向向外。
+\item $r>R$ 时：$q_{\text{内}}=\rho\pi R^2 h$，解得 $E=\frac{\rho R^2}{2\varepsilon_0 r}$（记 $\lambda=\rho\pi R^2$ 即 $\frac{\lambda}{2\pi\varepsilon_0 r}$），径向向外。
+\end{enumerate}
+曲线对比：实心圆柱体内部场强随 $r$ 线性增大，并在 $r=R$ 处左右极限均为 $\frac{\rho R}{2\varepsilon_0}$ 连续衔接；空心均匀带电圆柱面内部无电荷，$r<R$ 时恒有 $E=0$，在 $r=R$ 处由 $0$ 跳变至 $\frac{\lambda}{2\pi\varepsilon_0 R}$。
+
+\textbf{C1.} 以点电荷 $+q$ 为中心，用 $6$ 个边长为 $a$ 的相同正方形围成一个边长为 $a$ 的封闭正方体。该闭合面内部包围电荷为 $+q$，总通量 $\Phi_{\text{总}}=\frac{q}{\varepsilon_0}$。点电荷到 $6$ 个正方形面的垂直距离均为 $a/2$，位置完全对称等价，故通过原正方形平面的电通量为 $\Phi_e=\frac{q}{6\varepsilon_0}$。
+
+\textbf{C2.} 以无限长直线为轴补全为半径 $R$、高 $h$ 的完整闭合圆柱面。由于无限长直线的场强处处沿径向，与上下半圆底面法线垂直，上下两底面通量为 $0$；完整侧面与圆柱面共轴包围电荷 $\lambda h$，总侧面通量为 $\frac{\lambda h}{\varepsilon_0}$。半圆柱侧面占完整侧面的一半，故 $\Phi_e=\frac{\lambda h}{2\varepsilon_0}$。若改为长 $h$ 的有限长带电线段，端部电场线发散穿出上下底面（底面通量大于 $0$），由总通量 $\frac{\lambda h}{\varepsilon_0}$ 知完整侧面通量严格小于 $\frac{\lambda h}{\varepsilon_0}$，半圆柱侧面通量不再等于 $\frac{\lambda h}{2\varepsilon_0}$，原均分法失效。
+
+\clearpage
+\subsection{混合题答案}
+\textbf{M1.} 选 \textbf{(B)}。解法一（矢量分量叠加）：点电荷 $+q$ 在 $(a,0)$ 对 $P(0,y)$ 的场强沿 $(-a,y)$，点电荷 $-q$ 在 $(-a,0)$ 对 $P(0,y)$ 的场强沿 $(-a,-y)$，由对称性 $y$ 分量相互抵消，$x$ 分量均指向 $-x$ 方向，且 $r=\sqrt{y^2+a^2}$、$\cos\theta=\frac{a}{r}$，故
+
+\[E_x=-2\frac{q}{4\pi\varepsilon_0 r^2}\frac{a}{r}=-\frac{qa}{2\pi\varepsilon_0(y^2+a^2)^{3/2}}\]
+当 $y\gg a$ 时，$E_x\approx -\frac{qa}{2\pi\varepsilon_0 y^3}$，大小为 $\frac{qa}{2\pi\varepsilon_0 y^3}$，方向沿 $-x$ 方向。解法二（偶极子快公式）：电偶极矩 $\mathbf{p}$ 由 $-q$ 指向 $+q$ 即沿 $+x$ 轴，大小 $p=q(2a)=2aq$，代入中垂线公式 $\mathbf{E}=-\frac{\mathbf{p}}{4\pi\varepsilon_0 y^3}$ 立刻得 $-\frac{qa}{2\pi\varepsilon_0 y^3}\mathbf{i}$。常见误区是把两电荷间距误写成 $a$ 而错选 (C)，或把方向写成由正指负错选 (D)。
+
+\textbf{M2.} 在两直线之间、距直线 1 为 $x$（$0<x<d$）的点处，直线 1 产生的场强 $E_1=\frac{\lambda_1}{2\pi\varepsilon_0 x}=\frac{\lambda_0}{\pi\varepsilon_0 x}$ 指向直线 2，直线 2 产生的场强 $E_2=\frac{\lambda_2}{2\pi\varepsilon_0(d-x)}=\frac{3\lambda_0}{2\pi\varepsilon_0(d-x)}$ 指向直线 1。令 $E_1=E_2$ 得
+
+\[\frac{2}{x}=\frac{3}{d-x}\implies 2(d-x)=3x\implies x=\frac{2}{5}d\]
+注意核对线密度比例 $\lambda_1/\lambda_2=2/3$，零场点离带电更稀疏的直线 1 更近（$0.4d<0.5d$），物理直觉相符。
+
+\textbf{M3.} 选 \textbf{(C)}。逐项判断：(A) 错，由例题 2 知 $\rho=A/r$ 时球体内部场强为常量 $\frac{A}{2\varepsilon_0}$，不随 $r$ 线性变化；(B) 错，正电荷平板两侧电场均背离平面，在 $x>0$ 侧 $E_x=+\frac{\sigma}{2\varepsilon_0}$，在 $x<0$ 侧 $E_x=-\frac{\sigma}{2\varepsilon_0}$，两侧异号跳变；(C) 对，高斯面处处场强为零保证 $\oint_S\mathbf{E}\cdot d\mathbf{S}=0$，因而 $\sum q_{\text{内}}=0$，而仅单点场强为零不能推出积分值为零；(D) 错，面外电荷通过面内外所有点使面上各点 $\mathbf{E}$ 改变，只因高斯面闭合且电荷在面外而使总通量不变。
+
+\textbf{M4.} 由电通量叠加原理，穿过任一曲面的总通量为顶点 $+q$ 与中心 $-q$ 各自单独产生通量之和：
+
+\begin{enumerate}
+\item 对顶点 $+q$：如例题 3 所示，过 $A$ 的 $3$ 个侧面通量为 $0$，不过 $A$ 的 $3$ 个侧面每个通量为 $+\frac{q}{24\varepsilon_0}$。
+\item 对中心 $-q$：中心到正方体 $6$ 个正方形面的距离和朝向完全对称，总通量为 $-\frac{q}{\varepsilon_0}$，故每个面通量均为 $-\frac{q}{6\varepsilon_0}$。
+\end{enumerate}
+因此：（1）过顶点 $A$ 的任一侧面通量为 $\Phi_1=0-\frac{q}{6\varepsilon_0}=-\frac{q}{6\varepsilon_0}$；（2）不过顶点 $A$ 的任一侧面通量为 $\Phi_2=\frac{q}{24\varepsilon_0}-\frac{q}{6\varepsilon_0}=-\frac{q}{8\varepsilon_0}$。依据：由电场叠加原理导出电通量对源电荷满足线性叠加原理，且两电荷各自配合对应的中心对称闭合立方体满足均匀分摊条件。自我检验：全正方体 $6$ 个面总通量为 $3(-\frac{q}{6\varepsilon_0})+3(-\frac{q}{8\varepsilon_0})=-\frac{7q}{8\varepsilon_0}$，恰等于内部 $-q$ 与顶点 $1/8$ 立体角内的 $+q/8$ 之和除以 $\varepsilon_0$。
+
+\textbf{M5.} 按四步规范推导：
+
+\textbf{第 1 步（取微元）。} 在第一象限极角 $\theta\in[0,\pi/2]$ 处取弧长微元 $dl=R\,d\theta$，电荷元 $dq=\lambda_0\sin\theta\cdot R\,d\theta$，其到原点 $O$ 的距离恒为 $R$，微元场强大小 $dE=\frac{\lambda_0\sin\theta\,d\theta}{4\pi\varepsilon_0 R}$。
+
+\textbf{第 2 步（投影写分量）。} 微元位置 $(R\cos\theta,R\sin\theta)$ 指向原点 $O$ 的单位径矢为 $\hat{\mathbf{r}}=(-\cos\theta,-\sin\theta)$，故
+
+\[dE_x=-\frac{\lambda_0}{4\pi\varepsilon_0 R}\sin\theta\cos\theta\,d\theta,\qquad dE_y=-\frac{\lambda_0}{4\pi\varepsilon_0 R}\sin^2\theta\,d\theta\]
+\textbf{第 3 步（定限做积分）。} 由于线密度沿第一象限圆弧非均匀分布，两分量均不能靠对称性消去，从 $\theta=0$ 积到 $\theta=\pi/2$：
+
+\[E_x=-\frac{\lambda_0}{4\pi\varepsilon_0 R}\int_0^{\pi/2}\sin\theta\cos\theta\,d\theta=-\frac{\lambda_0}{4\pi\varepsilon_0 R}\left[\frac{\sin^2\theta}{2}\right]_0^{\pi/2}=-\frac{\lambda_0}{8\pi\varepsilon_0 R}\]
+\[E_y=-\frac{\lambda_0}{4\pi\varepsilon_0 R}\int_0^{\pi/2}\frac{1-\cos 2\theta}{2}\,d\theta=-\frac{\lambda_0}{4\pi\varepsilon_0 R}\left[\frac{\theta}{2}-\frac{\sin 2\theta}{4}\right]_0^{\pi/2}=-\frac{\lambda_0}{16\varepsilon_0 R}\]
+\textbf{第 4 步（合成与检验）。} 矢量式 $\mathbf{E}=-\frac{\lambda_0}{16\pi\varepsilon_0 R}(2\mathbf{i}+\pi\mathbf{j})$；大小 $E=\sqrt{E_x^2+E_y^2}=\frac{\lambda_0\sqrt{4+\pi^2}}{16\pi\varepsilon_0 R}$；方向指向第三象限，与 $-x$ 轴夹角为 $\alpha=\arctan(\pi/2)$（约为 $57.5^\circ$）。检验：第一象限正电荷向原点推斥至第三象限，且靠近 $+y$ 轴（$\theta\to\pi/2$）处密度更大，故必有 $|E_y|>|E_x|$，与 $\pi>2$ 完全一致。
+
+\textbf{M6.} （1）由轴对称性，选取与两柱面共轴、半径为 $r$、高为 $h$ 的闭合圆柱高斯面。因场强方向处处沿径向，上下两底面通量为 $0$，侧面法向与径向平行，故总通量 $\Phi_e=E_r\cdot 2\pi r h$（取径向向外为正）：
+
+\begin{enumerate}
+\item 当 $r<R_1$ 时，高斯面内无电荷，$q_{\text{内}}=0$，故 $E=0$。
+\item 当 $R_1<r<R_2$ 时，高斯面只包围内柱面，$q_{\text{内}}=+\lambda h$，得 $E=\frac{\lambda}{2\pi\varepsilon_0 r}$，方向沿径向向外。
+\item 当 $r>R_2$ 时，高斯面同时包围两柱面，$q_{\text{内}}=(+\lambda-3\lambda)h=-2\lambda h$，故 $E_r=-\frac{\lambda}{\pi\varepsilon_0 r}$，即大小为 $E=\frac{\lambda}{\pi\varepsilon_0 r}$，方向沿径向向内。
+\end{enumerate}
+（2）三条 $E\text{–}r$ 大小分布草图须明确以下分段特征：
+
+\begin{enumerate}
+\item \textbf{本题同轴圆柱面}：$0\le r<R_1$ 段为贴横轴零线；$r=R_1$ 处从 $0$ 垂直跳升至 $\frac{\lambda}{2\pi\varepsilon_0 R_1}$；$R_1<r<R_2$ 段按 $1/r$ 曲线下降至 $\frac{\lambda}{2\pi\varepsilon_0 R_2}$；$r=R_2$ 处发生第二次垂直跳变，大小跃升为外侧极限的 $2$ 倍即 $\frac{\lambda}{\pi\varepsilon_0 R_2}$（注意此处矢量方向也由向外翻转为向内）；$r>R_2$ 段按 $\frac{\lambda}{\pi\varepsilon_0 r}$ 曲线渐近趋于 $0$。
+\item \textbf{均匀带电球面（半径 $R$、电量 $Q$）}：$r<R$ 段恒为 $0$；$r=R$ 处跳变至 $\frac{Q}{4\pi\varepsilon_0 R^2}$；$r>R$ 段按 $1/r^2$ 衰减。
+\item \textbf{均匀带电实心球体（半径 $R$、电量 $Q$）}：$0\le r\le R$ 段为过原点的斜直线 $E=\frac{Qr}{4\pi\varepsilon_0 R^3}$；在 $r=R$ 处与外部曲线连续衔接于峰值 $\frac{Q}{4\pi\varepsilon_0 R^2}$（不跳变）；$r>R$ 段按 $1/r^2$ 衰减。
+\end{enumerate}
+\section{完成标准与反馈}
+最后 20 分钟对照后置答案逐题检查，用红笔圈出第一处出现偏差的步骤并归类原因（公式漏项、投影方向、积分上下限或对称条件误用）。合上资料后，闭卷在一张纸上完整默写 4 类经典对称带电体的分段 $E(r)$ 结论（均匀球面、均匀实心球体、无限长直线/圆柱面、无限大平面），并用自己的话口述补面法三步与失效条件。
+
+当举一反三（A1–C2）与独立练习（M1–M6）核心题独立正确率达到 80\% 以上、M5 四步推导完整无误、M6 三张 $E\text{–}r$ 草图与分段关系全部正确时，达到今日复习模式验收标准。完成后请回传你的作答结果（文字或手写照片均可）、每题完成状态（独立完成／有提示完成／待复做）、实际总用时以及第一处卡点；我将据此逐题批改、更新学习记录与真实错题，并衔接下一课的静电场电势叠加与空腔等势区学习。
+
+\end{document}
