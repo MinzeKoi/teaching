@@ -5,23 +5,23 @@
 ## 能做什么
 
 - 分别制作知识清单和备考计划，保留知识点编号、验收标准及来源
-- 按零基础或复习模式生成自成体系的每日课程，包括例题、变式、混合练习与逐步答案
-- 根据用户的实际作答制作错题本；演示错误会标为模拟，不计入真实掌握状态
+- 按零基础或复习模式生成自成体系的每日课程，包括逐步展示的例题、举一反三、原地折叠提示与逐步解析，以及可按学科定制的交互组件
+- 根据用户的实际作答制作可互动错题本，支持按日期点击记录复做结果与就地完成再做一题；演示错误会标为模拟，不计入真实掌握状态
 - 为当日复盘绘制 SVG 思维导图，可选生成 PNG 预览
-- 通过 XeLaTeX 或 LuaLaTeX 编译课程、清单、计划和错题本 PDF；科目目录存放知识清单和备考计划 PDF，每日课程按日期独立成夹；各文件夹顶层只放最终 PDF，Markdown、`.tex` 和其他源文件放在对应的 `源文件` 子目录
+- 将知识清单、备考计划、每日课程和错题本渲染为单文件可互动 HTML（支持 KaTeX 公式渲染与本地进度保存）；科目目录存放主 HTML，每日课程按日期独立成夹，JSON 源文件与学习记录放在对应的 `源文件` 子目录
 
 ## 输出目录
 
 ```text
 科目或比赛/
-├── 知识清单.pdf
-├── 备考计划.pdf
+├── 知识清单.html
+├── 备考计划.html
+├── 错题本.html
 ├── 源文件/
 └── 每日学习/
     └── D001-YYYY-MM-DD/
-        ├── D001-紧凑排版型.pdf
-        ├── D001-宽松排版型.pdf
-        └── 源文件/  课程文本、LaTeX、配置与当日学习记录
+        ├── 今日课程.html
+        └── 源文件/  课程 JSON、导图配置与当日学习记录
 ```
 
 后续课程按真实学习进度逐日建立，用户提交作答或错题后更新对应日期的记录，并调整尚未完成的学习任务
@@ -45,8 +45,7 @@
 
 ## 运行环境
 
-- Python 3.10 或更新版本
-- PDF：XeLaTeX 或 LuaLaTeX，以及 `ctex`、`amsmath`、`tikz` 等常用 LaTeX 宏包
+- Python 3.10 或更新版本（HTML 渲染只需 Python 标准库）
 - 总结图 PNG：Pillow，使用 `pip install -r requirements.txt` 安装
 - 总结图 SVG：只需 Python 标准库
 - 生成 PNG 时需提供中文字体；脚本可自动查找常见字体，也可用 `--font` 和 `--bold-font` 指定
@@ -54,9 +53,15 @@
 ## 脚本
 
 ```text
-scripts/render_study_pdf.py      常用 Markdown → LaTeX
-scripts/compile_study_pdf.py     LaTeX → PDF
+scripts/render_study_html.py     结构化 JSON → 单文件可互动 HTML
 scripts/render_summary_map.py    JSON → SVG，可选 PNG
+```
+
+示例渲染命令：
+
+```text
+python scripts/render_study_html.py examples/day-lesson.json 今日课程.html
+python scripts/render_summary_map.py examples/summary-map.json summary.svg --png summary.png
 ```
 
 总结图输入为 JSON，包含 `eyebrow`、`title`、`subtitle`、`status`、`description`、`core_label`、`core_title`、`core_subtitle`、`core_foot`、`workload`、`error_count`、`legend`、`note_legend`、`footer`，以及 4—6 个 `branches`；每个分支填写 `side`、`category`、`title`、`rule`、`detail`，如有错题再填写 `error.number`、`error.label`、`error.mistake`、`error.fix`；无错题时填写 `check` 与 `check_fix`
