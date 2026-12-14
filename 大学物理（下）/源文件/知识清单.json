@@ -17,35 +17,67 @@
         "name": "静电学",
         "summary": "场强/电势积分、高斯定理、导体接地与电介质、电容能量（10 分大题）",
         "requires": [],
-        "items": ["K01", "K02", "K03", "K04", "K05", "K06"]
+        "items": [
+          "K01",
+          "K02",
+          "K03",
+          "K04",
+          "K05",
+          "K06"
+        ]
       },
       {
         "id": "M2",
         "name": "稳恒磁场与磁介质",
         "summary": "毕-萨定律、安培环路、洛伦兹力/霍尔效应、磁力矩与磁场强度 H（10 分大题）",
-        "requires": ["M1"],
-        "items": ["K07", "K08", "K09", "K10", "K11"]
+        "requires": [
+          "M1"
+        ],
+        "items": [
+          "K07",
+          "K08",
+          "K09",
+          "K10",
+          "K11"
+        ]
       },
       {
         "id": "M3",
         "name": "电磁感应与磁能",
         "summary": "法拉第定律、动生/感生电动势积分、自感与磁能（10 分大题，不考互感）",
-        "requires": ["M2"],
-        "items": ["K12", "K13", "K14", "K15"]
+        "requires": [
+          "M2"
+        ],
+        "items": [
+          "K12",
+          "K13",
+          "K14",
+          "K15"
+        ]
       },
       {
         "id": "M4",
         "name": "狭义相对论",
         "summary": "洛伦兹变换、时空效应、相对论动能/动量/质能关系（5 分大题）",
         "requires": [],
-        "items": ["K16", "K17"]
+        "items": [
+          "K16",
+          "K17"
+        ]
       },
       {
         "id": "M5",
         "name": "量子物理基础",
         "summary": "康普敦效应、德布罗意波、概率波、氢原子能级与四个量子数（5 分大题）",
-        "requires": ["M4"],
-        "items": ["K18", "K19", "K20", "K21"]
+        "requires": [
+          "M4"
+        ],
+        "items": [
+          "K18",
+          "K19",
+          "K20",
+          "K21"
+        ]
       }
     ]
   },
@@ -55,7 +87,7 @@
       "module": "静电学",
       "title": "库仑定律与连续带电体电场强度积分",
       "priority": "高",
-      "status": "掌握待测",
+      "status": "学习中",
       "prerequisites": [],
       "concept": "点电荷场强 $\\vec{E}=\\frac{q}{4\\pi\\varepsilon_0 r^2}\\hat{r}$；连续带电体按叠加原理分解为电荷元 $dq$（$\\lambda dl$、$\\sigma dS$、$\\rho dV$），建立坐标系将 $d\\vec{E}$ 投影到 $x,y$ 轴分别积分。",
       "conditions": "矢量叠加不能直接对大小积分，必须先利用对称性判断哪些分量抵消，再对非零分量做标量积分；注意角变量或线元上下限。",
@@ -72,7 +104,9 @@
       "title": "电通量与真空中的高斯定理",
       "priority": "高",
       "status": "掌握待测",
-      "prerequisites": ["K01"],
+      "prerequisites": [
+        "K01"
+      ],
       "concept": "电通量 $\\Phi_e = \\iint_S \\vec{E}\\cdot d\\vec{S}$；真空高斯定理 $\\oint_S \\vec{E}\\cdot d\\vec{S} = \\frac{1}{\\varepsilon_0}\\sum q_{\\text{内}}$。适用于球对称、轴对称（无限长圆柱/导线）和面对称（无限大平面）分布直接求场强。",
       "conditions": "高斯面上的 $\\vec{E}$ 由空间**全部电荷**共同决定，而通量只与闭合面**内部**净电荷有关；非对称分布时高斯定理仍成立，但无法把 $E$ 提到积分号外求解。",
       "tasks": [
@@ -88,7 +122,10 @@
       "title": "静电场力做功、环路定理与电势计算",
       "priority": "高",
       "status": "掌握待测",
-      "prerequisites": ["K01", "K02"],
+      "prerequisites": [
+        "K01",
+        "K02"
+      ],
       "concept": "静电场是保守场，$\\oint_L \\vec{E}\\cdot d\\vec{l}=0$；电场力做功 $A_{ab}=q(U_a-U_b)$；电势定义 $U_P=\\int_P^{P_0}\\vec{E}\\cdot d\\vec{l}$；点电荷叠加 $U=\\sum\\frac{q_i}{4\\pi\\varepsilon_0 r_i}$；微分关系 $\\vec{E}=-\\nabla U$。",
       "conditions": "电荷分布在有限区域时通常取无穷远为电势零点；无限长带电直线/平面不能取无穷远为零电势点；分段求电势时必须按区域拆分积分路径。",
       "tasks": [
@@ -104,7 +141,10 @@
       "title": "静电平衡、导体接地与静电屏蔽",
       "priority": "高",
       "status": "学习中",
-      "prerequisites": ["K02", "K03"],
+      "prerequisites": [
+        "K02",
+        "K03"
+      ],
       "concept": "静电平衡导体内部 $\\vec{E}=0$、净电荷只分布在外表面（空腔内壁感应等量异号电荷）、整个导体是等势体、表面场强 $E=\\sigma/\\varepsilon_0$。平行导体板满足 $\\sigma_1=\\sigma_4$ 与 $\\sigma_2=-\\sigma_3$。",
       "conditions": "孤立导体用**电荷守恒**；接地导体用**电势为零 $U=0$**（净电荷不一定为零！外壳接地时最外表面电荷为零，实现完全静电屏蔽）。",
       "tasks": [
@@ -120,7 +160,10 @@
       "title": "电介质极化、电位移矢量与有介质的高斯定理",
       "priority": "高",
       "status": "掌握待测",
-      "prerequisites": ["K02", "K04"],
+      "prerequisites": [
+        "K02",
+        "K04"
+      ],
       "concept": "有电介质时的高斯定理 $\\oint_S \\vec{D}\\cdot d\\vec{S} = \\sum q_0$（仅计自由电荷）；各向同性线性均匀介质中 $\\vec{D}=\\varepsilon_0\\varepsilon_r\\vec{E}=\\varepsilon\\vec{E}$，电极化强度 $\\vec{P}=\\varepsilon_0(\\varepsilon_r-1)\\vec{E}$，极化电荷面密度 $\\sigma'=\\vec{P}\\cdot\\hat{n}$。",
       "conditions": "不能直接拿自由电荷套真空 $\\vec{E}$ 的高斯定理，必须先求 $\\vec{D}$ 再除以 $\\varepsilon_0\\varepsilon_r$ 得 $\\vec{E}$；充入介质时需分清“接电源（$U$ 不变）”还是“断开电源（$Q$ 不变）”。",
       "tasks": [
@@ -136,7 +179,10 @@
       "title": "电容计算与静电场能量",
       "priority": "中",
       "status": "掌握待测",
-      "prerequisites": ["K03", "K05"],
+      "prerequisites": [
+        "K03",
+        "K05"
+      ],
       "concept": "电容 $C=Q/U$（平行板 $C=\\frac{\\varepsilon S}{d}$、球形 $C=\\frac{4\\pi\\varepsilon R_1 R_2}{R_2-R_1}$、圆柱形 $C=\\frac{2\\pi\\varepsilon l}{\\ln(R_2/R_1)}$）；储能 $W=\\frac{1}{2}CU^2=\\frac{Q^2}{2C}=\\frac{1}{2}QU$；电场能量密度 $w_e=\\frac{1}{2}\\vec{D}\\cdot\\vec{E}=\\frac{1}{2}\\varepsilon E^2$。",
       "conditions": "比较能量变化时，$Q$ 恒定优先用 $W=\\frac{Q^2}{2C}$，$U$ 恒定优先用 $W=\\frac{1}{2}CU^2$；复合介质电容器需分清等效串联还是并联。",
       "tasks": [
@@ -152,7 +198,9 @@
       "title": "毕奥-萨伐尔定律与典型载流导体的磁感应强度",
       "priority": "高",
       "status": "掌握待测",
-      "prerequisites": ["K01"],
+      "prerequisites": [
+        "K01"
+      ],
       "concept": "毕奥-萨伐尔定律 $d\\vec{B}=\\frac{\\mu_0}{4\\pi}\\frac{I d\\vec{l}\\times\\hat{r}}{r^2}$。熟记直导线 $B=\\frac{\\mu_0 I}{4\\pi a}(\\cos\\theta_1-\\cos\\theta_2)$（无限长 $B=\\frac{\\mu_0 I}{2\\pi a}$）、圆电流轴线与圆心 $B=\\frac{\\mu_0 I}{2R}$（圆弧按圆心角比例）、长直螺线管内部 $B=\\mu_0 n I$。",
       "conditions": "磁场是矢量，叠加时必须用右手螺旋定则判断每段电流元产生的 $d\\vec{B}$ 方向；半圆筒/带状电流需拆分为无限长细直导线微元 $dI$ 再按分量积分。",
       "tasks": [
@@ -168,7 +216,9 @@
       "title": "磁通量、磁场高斯定理与安培环路定理",
       "priority": "高",
       "status": "掌握待测",
-      "prerequisites": ["K07"],
+      "prerequisites": [
+        "K07"
+      ],
       "concept": "磁通量 $\\Phi_m=\\iint_S \\vec{B}\\cdot d\\vec{S}$，磁场高斯定理 $\\oint_S \\vec{B}\\cdot d\\vec{S}=0$；真空安培环路定理 $\\oint_L \\vec{B}\\cdot d\\vec{l}=\\mu_0\\sum I_{\\text{内}}$。",
       "conditions": "环路积分中 $\\vec{B}$ 是空间所有电流的合磁场，右侧只计穿过以 $L$ 为边界的曲面的电流代数和（满足右手螺旋为正）；用安培环路定理求 $B$ 仅适用于无限长圆柱、同轴电缆、无限大载流平面、螺绕环等高度对称分布。",
       "tasks": [
@@ -184,7 +234,9 @@
       "title": "洛伦兹力、带电粒子运动与霍尔效应",
       "priority": "中",
       "status": "掌握待测",
-      "prerequisites": ["K07"],
+      "prerequisites": [
+        "K07"
+      ],
       "concept": "洛伦兹力 $\\vec{f}=q\\vec{v}\\times\\vec{B}$（永不做功）；匀强磁场中回旋半径 $R=\\frac{mv}{qB}$、周期 $T=\\frac{2\\pi m}{qB}$；霍尔电压 $U_H=R_H\\frac{IB}{d}=\\frac{IB}{nqd}$。",
       "conditions": "利用霍尔电势高低判断载流子正负（电子 vs 空穴）时，务必区分电流方向与载流子漂移速度方向（负电荷漂移方向与电流相反）。",
       "tasks": [
@@ -200,7 +252,10 @@
       "title": "安培力、磁矩、磁力矩与磁场做功",
       "priority": "中",
       "status": "掌握待测",
-      "prerequisites": ["K07", "K08"],
+      "prerequisites": [
+        "K07",
+        "K08"
+      ],
       "concept": "安培力 $d\\vec{F}=I d\\vec{l}\\times\\vec{B}$；载流平面线圈磁矩 $\\vec{p}_m=NIS\\hat{n}$（右手定则定 $\\hat{n}$）；磁力矩 $\\vec{M}=\\vec{p}_m\\times\\vec{B}$；载流导线平动/线圈转动时磁力做功 $A=I\\Delta\\Phi_m$。",
       "conditions": "在均匀磁场中，任意形状载流导线受力等效于连接首尾的直导线；$A=I\\Delta\\Phi_m$ 要求电流 $I$ 保持恒定。",
       "tasks": [
@@ -216,7 +271,9 @@
       "title": "磁介质中的安培环路定理与磁场强度 H",
       "priority": "中",
       "status": "掌握待测",
-      "prerequisites": ["K08"],
+      "prerequisites": [
+        "K08"
+      ],
       "concept": "磁介质分类（顺磁 $\\mu_r>1$、抗磁 $\\mu_r<1$、铁磁 $\\mu_r\\gg 1$ 及磁滞特性）；有介质安培环路定理 $\\oint_L \\vec{H}\\cdot d\\vec{l}=\\sum I_0$（仅计传导电流）；各向同性线性介质中 $\\vec{B}=\\mu_0\\mu_r\\vec{H}=\\mu\\vec{H}$。",
       "conditions": "铁磁质中 $\\mu_r$ 不是常数，不可线性套用常数 $\\mu_r$；求含磁介质的螺绕环/同轴电缆磁场时，先由传导电流求 $H$，再由各区 $\\mu_r$ 求 $B$。",
       "tasks": [
@@ -232,7 +289,9 @@
       "title": "法拉第电磁感应定律与楞次定律",
       "priority": "高",
       "status": "掌握待测",
-      "prerequisites": ["K08"],
+      "prerequisites": [
+        "K08"
+      ],
       "concept": "感应电动势 $\\mathcal{E}=-\\frac{d\\Phi_m}{dt}$（$N$ 匝线圈 $\\mathcal{E}=-\\frac{d\\Psi}{dt}=-N\\frac{d\\Phi_m}{dt}$）；楞次定律判定感应电流方向（阻碍磁通量变化）；感应电量 $q=\\frac{N|\\Delta\\Phi_m|}{R}$。",
       "conditions": "电动势方向与闭合回路绕行方向满足右手螺旋关系，正负号决定实际指向；注意磁通量变化既可来自 $B(t)$ 变化，也可来自面积 $S(t)$ 或夹角 $\\theta(t)$ 变化。",
       "tasks": [
@@ -248,7 +307,10 @@
       "title": "动生电动势计算与导体两端电势高低判断",
       "priority": "高",
       "status": "掌握待测",
-      "prerequisites": ["K09", "K12"],
+      "prerequisites": [
+        "K09",
+        "K12"
+      ],
       "concept": "动生电动势 $\\mathcal{E}=\\int_a^b (\\vec{v}\\times\\vec{B})\\cdot d\\vec{l}$。导体在磁场中运动相当于电源，内部非静电力方向为 $\\vec{v}\\times\\vec{B}$ 方向（指向高电势端）。",
       "conditions": "在非均匀磁场（如长直载流导线旁）中运动的导体棒或弯曲导体（如半圆环），不能直接套 $Blv$，必须设坐标系对 $d\\mathcal{E}=(\\vec{v}\\times\\vec{B})\\cdot d\\vec{l}$ 积分，或用等效垂直投影/闭合回路辅助法；务必明确开路电压 $U_M-U_N$ 的正负号。",
       "tasks": [
@@ -264,7 +326,10 @@
       "title": "感生电动势与涡旋电场",
       "priority": "高",
       "status": "掌握待测",
-      "prerequisites": ["K08", "K12"],
+      "prerequisites": [
+        "K08",
+        "K12"
+      ],
       "concept": "变化磁场激发涡旋电场 $\\oint_L \\vec{E}_i\\cdot d\\vec{l}=-\\iint_S \\frac{\\partial\\vec{B}}{\\partial t}\\cdot d\\vec{S}$。求静止线框在时变磁场中的感生电动势时，先求瞬时磁通量 $\\Phi_m(t)=\\iint_S B(x,t)\\,dS$，再对时间求导 $\\mathcal{E}=-\\frac{d\\Phi_m}{dt}$。",
       "conditions": "几何边界斜线（如直角三角形线框）需先写出窄条长度 $y(x)$ 的线性表达式再做空间积分；柱对称均匀变化磁场中，可由环路对称性直接求涡旋电场 $E_i(r)$。",
       "tasks": [
@@ -280,7 +345,11 @@
       "title": "自感系数 L 与磁场能量（不含互感）",
       "priority": "中",
       "status": "掌握待测",
-      "prerequisites": ["K08", "K11", "K12"],
+      "prerequisites": [
+        "K08",
+        "K11",
+        "K12"
+      ],
       "concept": "自感系数 $L=\\frac{\\Psi}{I}$，自感电动势 $\\mathcal{E}_L=-L\\frac{dI}{dt}$；长直螺线管 $L=\\mu n^2 V$；自感储能 $W_m=\\frac{1}{2}LI^2$；磁场能量密度 $w_m=\\frac{1}{2}\\vec{B}\\cdot\\vec{H}=\\frac{B^2}{2\\mu}$。",
       "conditions": "考纲明确**不考互感**与第 20 章电磁波，复习时只练自感定义四步法（设 $I$ → 求 $B$ → 求 $\\Psi$ → $L=\\Psi/I$）与磁能积分。",
       "tasks": [
@@ -312,7 +381,9 @@
       "title": "相对论动力学：质量、动量、能量与动量-能量关系",
       "priority": "高",
       "status": "学习中",
-      "prerequisites": ["K16"],
+      "prerequisites": [
+        "K16"
+      ],
       "concept": "相对论质量 $m=\\gamma m_0$；动量 $p=\\gamma m_0 v$；静能 $E_0=m_0 c^2$、总能 $E=\\gamma E_0$、动能 $E_k=(\\gamma-1)E_0$；动量-能量关系 $E^2=(pc)^2+E_0^2$。",
       "conditions": "注意动能系数是 $\\gamma-1$ 而非 $\\gamma$；书写 $\\gamma=\\frac{1}{\\sqrt{1-v^2/c^2}}$ 时勿漏 $1-$；已知动能求动量时优先用 $E^2=(pc)^2+E_0^2$ 跳过求速度 $v$。",
       "tasks": [
@@ -328,7 +399,9 @@
       "title": "康普敦效应与德布罗意物质波（不考光电效应与不确定关系）",
       "priority": "高",
       "status": "掌握待测",
-      "prerequisites": ["K17"],
+      "prerequisites": [
+        "K17"
+      ],
       "concept": "光子能量 $\\varepsilon=h\\nu=hc/\\lambda$、动量 $p=h/\\lambda$；康普敦散射波长偏移 $\\Delta\\lambda=\\lambda'-\\lambda=\\lambda_C(1-\\cos\\theta)$（$\\lambda_C=\\frac{h}{m_e c}\\approx 2.426\\times 10^{-12}\\text{ m}$）；德布罗意波长 $\\lambda=\\frac{h}{p}$。",
       "conditions": "考纲明确**不考光电效应**与**不考不确定关系**；计算经电压 $U$ 加速电子的德布罗意波长时，低速用 $p=\\sqrt{2m_e eU}$，高速（如 $eU$ 接近或超过 $0.1m_e c^2$）需用相对论公式 $p=\\frac{1}{c}\\sqrt{E_k(E_k+2E_0)}$。",
       "tasks": [
@@ -344,7 +417,9 @@
       "title": "波函数统计解释与概率波性质（不考列/解薛定谔方程）",
       "priority": "中",
       "status": "掌握待测",
-      "prerequisites": ["K18"],
+      "prerequisites": [
+        "K18"
+      ],
       "concept": "波函数 $\\psi(x)$ 的模方 $|\\psi(x)|^2$ 代表单位体积（或单位长度）内发现粒子的概率密度；满足标准条件（单值、有限、连续）与归一化条件 $\\int |\\psi|^2 dV = 1$。",
       "conditions": "考纲明确**不考列/解薛定谔方程**，但题目会直接给出已知波函数（如一维无限深势阱 $\\psi_n(x)=\\sqrt{\\frac{2}{a}}\\sin\\frac{n\\pi x}{a}$），考查概率密度最大位置、节点位置或某区间出现概率。",
       "tasks": [
@@ -360,7 +435,9 @@
       "title": "氢原子光谱跃迁与能级计算",
       "priority": "高",
       "status": "掌握待测",
-      "prerequisites": ["K18"],
+      "prerequisites": [
+        "K18"
+      ],
       "concept": "氢原子能级 $E_n=-\\frac{13.6\\text{ eV}}{n^2}$；跃迁光子能量 $h\\nu=\\frac{hc}{\\lambda}=|E_{\\text{初}}-E_{\\text{末}}|$；光谱波数 $\\tilde{\\nu}=\\frac{1}{\\lambda}=R\\left(\\frac{1}{n_{\\text{低}}^2}-\\frac{1}{n_{\\text{高}}^2}\\right)$（$R=1.097\\times 10^7\\text{ m}^{-1}$）。",
       "conditions": "注意区分“激发能”（从基态 $E_1=-13.6\\text{ eV}$ 跃迁到某激发态所需能量 $\\Delta E = E_n - E_1$）与“该态能量 $E_n$”；计算时注意 $\\text{eV}$ 与 $\\text{J}$ 的换算（$1\\text{ eV}=1.60\\times 10^{-19}\\text{ J}$）。",
       "tasks": [
@@ -376,7 +453,9 @@
       "title": "氢原子量子力学结论、四个量子数与壳层排布",
       "priority": "高",
       "status": "掌握待测",
-      "prerequisites": ["K20"],
+      "prerequisites": [
+        "K20"
+      ],
       "concept": "轨道角动量大小 $L=\\sqrt{l(l+1)}\\hbar$，空间量子化 $L_z=m_l\\hbar$；四个量子数取值范围：$n=1,2,3\\dots$；$l=0,1,\\dots,n-1$（对应 $s,p,d,f$）；$m_l=0,\\pm 1,\\dots,\\pm l$；$m_s=\\pm\\frac{1}{2}$。泡利不相容原理与能量最小原理决定壳层排布。",
       "conditions": "给定 $n,l$ 时共有 $2(2l+1)$ 个不同量子态；给定 $n$ 时主壳层最多容纳 $2n^2$ 个电子；注意轨道角动量最小值对应 $l=0$ 即 $L=0$（不要误算成 $\\hbar$）。",
       "tasks": [

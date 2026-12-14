@@ -1,0 +1,74 @@
+{
+  "kind": "errors",
+  "doc_id": "scut-univ-physics-2-errors-v1",
+  "title": "大学物理（下）错题本",
+  "subject": "大学物理 III（二）· 4 学分",
+  "items": [
+    {
+      "id": "ERR-01",
+      "title": "错题 1：直棒延长线场强微元分母漏写平方（混成电势量纲）",
+      "simulated": false,
+      "source": "D001 单元 1 独立变式题 V1（2026-12-14）",
+      "topic": "K01 连续带电体场强积分",
+      "error_type": "公式疏漏/未做极限检验",
+      "prompt": "一根长为 $L$、总电荷为 $Q$（$Q > 0$）的均匀带电细直棒沿 $x$ 轴放置在 $[0, L]$ 上，求 $x$ 轴延长线上点 $P(L+a, 0)$（$a > 0$）处的电场强度 $\\vec{E}$。",
+      "user_attempt": "取电场微元 $dE = \\frac{(Q/L)\\,dx}{4\\pi\\varepsilon_0 (L+a-x)}$，积分得 $E = \\frac{Q}{4\\pi\\varepsilon_0 L}\\ln\\left(1 + \\frac{L}{a}\\right)$。",
+      "wrong_step": "第一步写点电荷场强微元时，分母距离 $(L+a-x)$ 漏掉了平方，写成了 $1/r$ 而非 $1/r^2$，导致后续积出 $\\ln$ 形式（实际算成了电势 $U$ 的表达式）。",
+      "cause": "列微元公式时手快漏平方，且算完后未做 $a \\gg L$ 极限检验（若检验极限，$\\ln(1+L/a) \\approx L/a$ 会得到 $\\frac{Q}{4\\pi\\varepsilon_0 a}$，立刻能发现少了分母一次方）。",
+      "first_step": "先默念“场强平方反比、电势一次反比”，写下 $dE = \\frac{dq}{4\\pi\\varepsilon_0 r^2} = \\frac{(Q/L)\\,dx}{4\\pi\\varepsilon_0 (L+a-x)^2}$，再积分。",
+      "correction": [
+        "1. 电荷元 $dq = \\frac{Q}{L}\\,dx$，到 $P$ 点距离 $r = L+a-x$，所有微元场强均沿 $+x$ 轴，直接标量积分：",
+        "$$E = \\int_0^L \\frac{(Q/L)\\,dx}{4\\pi\\varepsilon_0 (L+a-x)^2} = \\frac{Q}{4\\pi\\varepsilon_0 L}\\left[\\frac{1}{L+a-x}\\right]_0^L = \\frac{Q}{4\\pi\\varepsilon_0 L}\\left(\\frac{1}{a} - \\frac{1}{L+a}\\right) = \\frac{Q}{4\\pi\\varepsilon_0 a(L+a)}$$",
+        "2. 方向沿 $+x$ 轴。极限检验：$a \\gg L$ 时 $E \\approx \\frac{Q}{4\\pi\\varepsilon_0 a^2}$，与点电荷一致。"
+      ],
+      "mastery": "未掌握",
+      "redo_dates": ["2026-12-16", "2026-12-20"],
+      "redo": {
+        "prompt": "一根长为 $L$ 的细直棒沿 $x$ 轴放置在 $[0, L]$ 上，电荷线密度非均匀分布为 $\\lambda(x) = kx$（$k > 0$ 为常数）。求 $x$ 轴延长线上点 $P(L+a, 0)$（$a > 0$）处的电场强度大小，并检查量纲是否正确。",
+        "hints": [
+          "提示 1：先写电荷元 $dq = kx\\,dx$，注意分母是距离的平方 $(L+a-x)^2$。",
+          "提示 2：对分式 $\\frac{x}{(L+a-x)^2}$ 令 $u = L+a-x$（即 $x = L+a-u$，$dx = -du$），拆成两项再积分。"
+        ],
+        "solution": [
+          "1. 写场强微元（分母带平方）：$$E = \\frac{k}{4\\pi\\varepsilon_0}\\int_0^L \\frac{x\\,dx}{(L+a-x)^2}$$",
+          "2. 令 $u = L+a-x$，当 $x=0$ 时 $u=L+a$，当 $x=L$ 时 $u=a$，$dx=-du$：",
+          "$$E = \\frac{k}{4\\pi\\varepsilon_0}\\int_a^{L+a} \\frac{(L+a)-u}{u^2}\\,du = \\frac{k}{4\\pi\\varepsilon_0}\\left[-\\frac{L+a}{u} - \\ln u\\right]_a^{L+a}$$",
+          "3. 代入上下限化简：$$E = \\frac{k}{4\\pi\\varepsilon_0}\\left(\\frac{L}{a} - \\ln\\frac{L+a}{a}\\right)$$方向沿 $+x$ 轴。",
+          "4. **量纲与极限检验**：$[k] = \\text{C/m}^2$，括号内无量纲，整体量纲 $\\frac{\\text{C/m}^2}{\\varepsilon_0} = \\text{N/C}$ 正确；当 $a \\gg L$ 时用 $\\ln(1+t)\\approx t - t^2/2$，得 $E \\approx \\frac{kL^2/2}{4\\pi\\varepsilon_0 a^2} = \\frac{Q_{\\text{总}}}{4\\pi\\varepsilon_0 a^2}$！"
+        ]
+      }
+    },
+    {
+      "id": "ERR-02",
+      "title": "错题 2：圆环轴线场强求极值时链式求导漏乘系数 2",
+      "simulated": false,
+      "source": "D001 跨单元混合题 M2（2026-12-14）",
+      "topic": "K01 连续带电体场强积分 / 微积分求极值",
+      "error_type": "计算失误",
+      "prompt": "半径为 $R$、总电荷为 $Q$（$Q > 0$）的均匀带电细圆环，求其轴线上距环心 $x$ 处（$x > 0$）的电场强度 $E(x)$，并求 $E(x)$ 取得最大值的位置 $x_m$。",
+      "user_attempt": "正确求出 $E_z = \\frac{Qx}{4\\pi\\varepsilon_0 (R^2+x^2)^{3/2}}$；求导得 $\\frac{\\partial E_z}{\\partial x} = \\frac{4Q\\pi\\varepsilon_0(R^2+x^2)^{3/2} - 6Qx^2\\pi\\varepsilon_0\\sqrt{R^2+x^2}}{16\\pi^2\\varepsilon_0^2(R^2+x^2)^3} = 0$，解得 $x = \\sqrt{2}R$。",
+      "wrong_step": "对分母 $4\\pi\\varepsilon_0(R^2+x^2)^{3/2}$ 求导时，只算了 $4\\pi\\varepsilon_0 \\cdot \\frac{3}{2}(R^2+x^2)^{1/2} \\cdot x = 6\\pi\\varepsilon_0 x\\sqrt{R^2+x^2}$，漏乘了内层 $(R^2+x^2)' = 2x$ 中的系数 $2$（正确系数应为 $4 \\times \\frac{3}{2} \\times 2 = 12$）。",
+      "cause": "未先提取常系数 $\\frac{Q}{4\\pi\\varepsilon_0}$ 就直接用商的求导法则，式子冗长导致链式法则内层系数 $2$ 遗漏。",
+      "first_step": "求极值前先把所有正的物理常数提到求导号外，只对最简函数 $f(x) = x(R^2+x^2)^{-3/2}$ 求导并令其等于 $0$。",
+      "correction": [
+        "1. 提出常数 $\\frac{Q}{4\\pi\\varepsilon_0} > 0$，只需使 $f(x) = x(R^2+x^2)^{-3/2}$ 导数为零：",
+        "$$f'(x) = (R^2+x^2)^{-3/2} + x\\cdot\\left(-\\frac{3}{2}\\right)(R^2+x^2)^{-5/2}\\cdot(2x) = (R^2+x^2)^{-5/2}\\left[(R^2+x^2) - 3x^2\\right] = 0$$",
+        "2. 解得 $R^2 - 2x^2 = 0 \\implies x_m = \\frac{R}{\\sqrt{2}}$（考虑两侧则为 $\\pm\\frac{R}{\\sqrt{2}}$）。"
+      ],
+      "mastery": "未掌握",
+      "redo_dates": ["2026-12-16", "2026-12-20"],
+      "redo": {
+        "prompt": "已知某对称带电体轴线上场强表达式为 $E(x) = \\frac{Cx}{(R^2 + x^2)^{5/2}}$（$C > 0, R > 0$ 为常数，$x > 0$）。请先提取常系数，求 $E(x)$ 取得极大值的位置 $x_m$。",
+        "hints": [
+          "提示 1：丢掉常系数 $C$，只对 $f(x) = x(R^2+x^2)^{-5/2}$ 用乘积求导法则。",
+          "提示 2：注意 $\\left[(R^2+x^2)^{-5/2}\\right]' = -\\frac{5}{2}(R^2+x^2)^{-7/2}\\cdot(2x)$，$-\\frac{5}{2} \\times 2 = -5$。"
+        ],
+        "solution": [
+          "1. 只对 $f(x) = x(R^2+x^2)^{-5/2}$ 求导：",
+          "$$f'(x) = (R^2+x^2)^{-5/2} - 5x^2(R^2+x^2)^{-7/2} = (R^2+x^2)^{-7/2}\\left[(R^2+x^2) - 5x^2\\right] = 0$$",
+          "2. 由 $R^2 - 4x^2 = 0$ 得 $x_m = \\frac{R}{2}$。"
+        ]
+      }
+    }
+  ]
+}
