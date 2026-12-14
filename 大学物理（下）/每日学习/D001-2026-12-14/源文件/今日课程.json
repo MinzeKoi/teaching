@@ -1,0 +1,248 @@
+{
+  "kind": "day",
+  "doc_id": "scut-univ-physics-2-d001",
+  "title": "D001：库仑定律与连续带电体电场强度积分",
+  "date": "2026-12-14",
+  "mode": "复习模式",
+  "duration": "90–120 分钟",
+  "goals": [
+    "能熟练按“建坐标系 → 写电荷元 dq → 分解矢量分量 → 统一积分变量”四步法求解连续带电体场强",
+    "掌握一维细直棒（中垂线、端点垂线、延长线）与圆弧/非均匀带电细圆环两类高频积分模型",
+    "能利用极限检验（L→∞ 退化为无限长直线、a≫L 退化为点电荷）与对称性快速验算答案"
+  ],
+  "prerequisites": [
+    "库仑定律与点电荷场强公式",
+    "定积分三角代换（x = a tanθ）与 sin²φ / cos²φ 周期积分",
+    "平面直角坐标系矢量正交分解"
+  ],
+  "completion_criteria": "独立完成两个单元共 4 道举一反三题和 2 道跨单元混合题，标注每题自评状态后点击顶部按钮复制反馈回传。",
+  "map": {
+    "title": "今日概念路径（K01 连续带电体场强积分）",
+    "steps": [
+      {
+        "title": "1. 建系与取微元",
+        "detail": "线 dq=λdl · 面 dq=σdS · 体 dq=ρdV"
+      },
+      {
+        "title": "2. 写微元场强",
+        "detail": "dE = dq / (4πε₀r²)，标明指向"
+      },
+      {
+        "title": "3. 对称性与投影",
+        "detail": "先判抵消分量，再拆 dEₓ、dEᵧ"
+      },
+      {
+        "title": "4. 统一变量积分",
+        "detail": "直棒换 θ · 圆弧换 φ · 极限验算"
+      }
+    ]
+  },
+  "units": [
+    {
+      "id": "U1",
+      "title": "单元 1：一维细直棒场强积分与三角代换（预计 35 分钟）",
+      "explanation": [
+        "点电荷场强公式 $\\vec{E} = \\frac{q}{4\\pi\\varepsilon_0 r^2}\\hat{r}$ 仅对点电荷成立。面对带电直棒、圆弧等**连续带电体**，核心思想是把它切分成无穷多个点电荷微元 $dq$，按矢量叠加原理积分：$$\\vec{E} = \\int d\\vec{E} = \\frac{1}{4\\pi\\varepsilon_0}\\int \\frac{dq}{r^2}\\hat{r}$$",
+        "**复习模式核心抓手**：直棒类题目在直角坐标系中常同时出现变量 $x$、距离 $r$ 和夹角 $\\theta$。最省力的统一变量法是**一律换元为夹角 $\\theta$**：设点 $P$ 到棒的垂足为原点，令 $x = a\\tan\\theta$，则 $dx = a\\sec^2\\theta\\,d\\theta$、$r = a\\sec\\theta$，代回 $dE = \\frac{\\lambda\\,dx}{4\\pi\\varepsilon_0 r^2}$ 时 $a\\sec^2\\theta$ 与 $a^2\\sec^2\\theta$ 会**直接约掉**，只剩极简形式：$$dE = \\frac{\\lambda}{4\\pi\\varepsilon_0 a}\\,d\\theta$$",
+        "再把 $d\\vec{E}$ 投影到垂直于棒（$\\cos\\theta$）和平行于棒（$\\sin\\theta$）两个方向积分，所有直棒题（有限长、半无限长、无限长、非对称点）都瞬间统一成 $\\int \\cos\\theta\\,d\\theta$ 和 $\\int \\sin\\theta\\,d\\theta$！"
+      ],
+      "pitfalls": [
+        "**致命误区 1：直接对大小 $dE$ 积分**——不同电荷元在 $P$ 点产生的 $d\\vec{E}$ 方向不同，只有**全部电荷元与 $P$ 点共线**（如延长线上）时才能直接标量积分；其余情况必须先拆 $dE_x, dE_y$！",
+        "**致命误区 2：积分上下限符号弄反**——务必在草图上标出 $\\theta$ 的正方向，若从垂足左侧到右侧积分，下限为负角 $\\theta_1 < 0$、上限为正角 $\\theta_2 > 0$。",
+        "**考场验算利器**：算完有限长直棒后，立刻测两个极限——让 $L\\to\\infty$ 必须得到无限长直导线结论 $\\frac{\\lambda}{2\\pi\\varepsilon_0 a}$；让 $a\\gg L$ 必须退化为点电荷 $\\frac{Q}{4\\pi\\varepsilon_0 a^2}$。"
+      ],
+      "examples": [
+        {
+          "id": "E1",
+          "title": "例题 1：有限长均匀带电细直棒中垂线上的场强",
+          "source": "来自教材第 14 章 14-2 经典模型改写",
+          "prompt": "一根长为 $L$ 的均匀带电细直棒，电荷线密度为 $\\lambda > 0$。求棒的中垂线上距离棒中心为 $a$ 的点 $P$ 处的电场强度 $\\vec{E}$，并检验 $L \\to \\infty$ 与 $a \\gg L$ 两个极限。",
+          "steps": [
+            {
+              "action": "建立坐标系：以棒中点为原点 $O$，棒沿 $x$ 轴放置（$x \\in [-L/2, L/2]$），$P$ 点位于 $y$ 轴上 $(0, a)$。在 $x$ 处取线元 $dx$，电荷元 $dq = \\lambda\\,dx$。",
+              "reason": "利用几何对称性让原点落在垂足处，便于直接使用 $x = a\\tan\\theta$ 换元。"
+            },
+            {
+              "action": "利用对称性判断分量：对任意位于 $+x$ 的电荷元，总有 $-x$ 处对称电荷元与之对应，两者在 $P$ 点产生的 $dE_x$ 大小相等、方向相反，故 $E_x = 0$；只需计算 $E_y = \\int dE\\cos\\theta$。",
+              "reason": "先做对称性消元可省去一半积分计算，也是考试标准步骤分来源。"
+            },
+            {
+              "action": "换元统一变量为 $\\theta$：设 $dq$ 与 $P$ 连线和 $y$ 轴夹角为 $\\theta$，则 $x = a\\tan\\theta \\Rightarrow dx = a\\sec^2\\theta\\,d\\theta$，$r = a\\sec\\theta$。代入得：$$dE_y = \\frac{\\lambda\\,dx}{4\\pi\\varepsilon_0 r^2}\\cos\\theta = \\frac{\\lambda a\\sec^2\\theta\\,d\\theta}{4\\pi\\varepsilon_0 a^2\\sec^2\\theta}\\cos\\theta = \\frac{\\lambda}{4\\pi\\varepsilon_0 a}\\cos\\theta\\,d\\theta$$",
+              "reason": "$\\sec^2\\theta$ 分子分母完全抵消，避免了繁琐的代数根式积分 $\\int \\frac{dx}{(a^2+x^2)^{3/2}}$。"
+            },
+            {
+              "action": "确定上下限并积分：$\\theta$ 从 $-\\theta_0$ 变到 $+\\theta_0$，其中 $\\sin\\theta_0 = \\frac{L/2}{\\sqrt{(L/2)^2 + a^2}}$。积分得：$$E_y = \\frac{\\lambda}{4\\pi\\varepsilon_0 a}\\int_{-\\theta_0}^{\\theta_0}\\cos\\theta\\,d\\theta = \\frac{\\lambda}{2\\pi\\varepsilon_0 a}\\sin\\theta_0 = \\frac{\\lambda L}{4\\pi\\varepsilon_0 a\\sqrt{(L/2)^2 + a^2}}$$方向沿 $+y$ 轴。",
+              "reason": "由 $\\sin\\theta_0$ 换回题干给定的几何量 $L, a$，得到最终闭式解。"
+            }
+          ],
+          "check": "① 当 $L\\to\\infty$ 时，$\\sin\\theta_0 \\to 1$，$E_y \\to \\frac{\\lambda}{2\\pi\\varepsilon_0 a}$（与高斯定理求无限长直导线结果完全一致）；② 当 $a \\gg L$ 时，分母 $\\sqrt{(L/2)^2+a^2}\\approx a$，$E_y \\approx \\frac{\\lambda L}{4\\pi\\varepsilon_0 a^2} = \\frac{Q}{4\\pi\\varepsilon_0 a^2}$（退化为点电荷）。",
+          "boundaries": "若 $P$ 点不在中垂线上（例如在端点垂线上），则左右不再对称，$E_x \\neq 0$，必须把 $E_x$ 与 $E_y$ 两个分量都积出来！"
+        }
+      ],
+      "exercises": [
+        {
+          "id": "A1",
+          "type": "同构填步题",
+          "source": "新编题（半无限长直棒标准结论，混合题 M1 将直接复用）",
+          "prompt": "一根**半无限长**均匀带电细直棒（电荷线密度 $\\lambda > 0$）沿 $+x$ 轴放置在 $[0, +\\infty)$ 上，求 $y$ 轴上点 $P(0, a)$（$a > 0$）处的电场强度 $\\vec{E}$。\n\n已知用与例题 1 相同的换元法（$\\theta \\in [0, \\pi/2)$）已算得 $y$ 分量为 $E_y = \\frac{\\lambda}{4\\pi\\varepsilon_0 a}$。请你补全 $x$ 分量 $E_x$ 的积分（注意正负号），并给出合场强 $E$ 的大小与方向。",
+          "comparison": "与例题 1 使用完全相同的换元 $dE = \\frac{\\lambda}{4\\pi\\varepsilon_0 a}\\,d\\theta$，但对称性被破坏（只剩右半段），积分区间变为 $[0, \\pi/2)$ 且 $E_x$ 不再为零。",
+          "hints": [
+            "提示 1：棒上所有电荷元都在 $x > 0$ 的右侧，对 $P(0, a)$ 产生的场强水平分量指向 $+x$ 还是 $-x$？",
+            "提示 2：$dE_x = -dE\\sin\\theta = -\\frac{\\lambda}{4\\pi\\varepsilon_0 a}\\sin\\theta\\,d\\theta$，对 $\\theta$ 从 $0$ 积到 $\\pi/2$。"
+          ],
+          "solution": [
+            "1. 位于 $+x$ 轴上的正电荷元在 $P(0,a)$ 处产生的 $d\\vec{E}$ 指向左上方，因此 $x$ 分量为负：$$dE_x = -dE\\sin\\theta = -\\frac{\\lambda}{4\\pi\\varepsilon_0 a}\\sin\\theta\\,d\\theta$$",
+            "2. 对 $\\theta \\in [0, \\pi/2)$ 积分：$$E_x = -\\frac{\\lambda}{4\\pi\\varepsilon_0 a}\\int_0^{\\pi/2}\\sin\\theta\\,d\\theta = -\\frac{\\lambda}{4\\pi\\varepsilon_0 a}[-\\cos\\theta]_0^{\\pi/2} = -\\frac{\\lambda}{4\\pi\\varepsilon_0 a}$$",
+            "3. 结合 $E_y = \\frac{\\lambda}{4\\pi\\varepsilon_0 a}$，合场强大小为：$$E = \\sqrt{E_x^2 + E_y^2} = \\frac{\\sqrt{2}\\lambda}{4\\pi\\varepsilon_0 a}$$方向与 $+x$ 轴成 $135^\\circ$（即指向左上方 $45^\\circ$）。",
+            "**重要结论建议背熟**：半无限长直棒端点垂线距 $a$ 处，$E_{\\parallel} = E_{\\perp} = \\frac{\\lambda}{4\\pi\\varepsilon_0 a}$！"
+          ]
+        },
+        {
+          "id": "V1",
+          "type": "独立变式题",
+          "source": "新编题",
+          "prompt": "一根长为 $L$、总电荷为 $Q$（$Q > 0$）的均匀带电细直棒沿 $x$ 轴放置在 $[0, L]$ 上，求 $x$ 轴延长线上点 $P(L+a, 0)$（$a > 0$）处的电场强度 $\\vec{E}$。并简要说明本题与例题 1 在方法上最关键的不同点。",
+          "comparison": "改变场点位置到棒的延长线上：所有微元场强共线同向，无需三角换元与分量投影，直接对 $x$ 做一维标量积分即可。",
+          "hints": [
+            "提示 1：棒上坐标为 $x$ 的微元 $dq = \\frac{Q}{L}\\,dx$ 到点 $P(L+a, 0)$ 的距离 $r = L + a - x$。",
+            "提示 2：利用 $\\int \\frac{dx}{(L+a-x)^2} = \\frac{1}{L+a-x} + C$，代入上下限 $0$ 到 $L$，最后用 $a \\gg L$ 检验。"
+          ],
+          "solution": [
+            "1. **方法差异**：所有电荷元与点 $P$ 均在 $x$ 轴上，各微元产生的 $d\\vec{E}$ 方向全部沿 $+x$ 轴，因此可直接对大小做标量积分，无需三角换元。",
+            "2. 取电荷元 $dq = \\frac{Q}{L}\\,dx$，到 $P$ 点距离 $r = L + a - x$，则：$$E = \\int_0^L \\frac{(Q/L)\\,dx}{4\\pi\\varepsilon_0 (L+a-x)^2} = \\frac{Q}{4\\pi\\varepsilon_0 L}\\left[\\frac{1}{L+a-x}\\right]_0^L$$",
+            "3. 代入上下限化简：$$E = \\frac{Q}{4\\pi\\varepsilon_0 L}\\left(\\frac{1}{a} - \\frac{1}{L+a}\\right) = \\frac{Q}{4\\pi\\varepsilon_0 a(L+a)}$$方向沿 $+x$ 轴。",
+            "4. **极限检验**：当 $a \\gg L$ 时，$a(L+a) \\approx a^2$，$E \\approx \\frac{Q}{4\\pi\\varepsilon_0 a^2}$，与点电荷公式一致。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "U2",
+      "title": "单元 2：圆弧与非均匀带电细圆环的角变量积分（预计 40 分钟）",
+      "explanation": [
+        "这是本校《大学物理（下）》**10 分计算大题的最高频模型之一**（2022 级 A 卷第 21 题即考查非均匀带电细圆环圆心场强）。处理圆弧或圆环在圆心处的场强时，因为所有微元到圆心的距离 $r = R$ **恒为常数**，天然以圆心角 $\\varphi$ 为积分变量：",
+        "1. **电荷元**：$dq = \\lambda(\\varphi)\\,dl = \\lambda(\\varphi) R\\,d\\varphi$（注意弧长微元 $dl = R\\,d\\varphi$，千万别漏乘半径 $R$！）。",
+        "2. **矢量投影方向陷阱**：若微元位于 $(R\\cos\\varphi, R\\sin\\varphi)$，当 $dq > 0$ 时，它在圆心 $O$ 处产生的场强指向**远离该微元**的方向，即沿 $-\\hat{r} = (-\\cos\\varphi, -\\sin\\varphi)$！因此：$$dE_x = -\\frac{\\lambda(\\varphi)}{4\\pi\\varepsilon_0 R}\\cos\\varphi\\,d\\varphi, \\qquad dE_y = -\\frac{\\lambda(\\varphi)}{4\\pi\\varepsilon_0 R}\\sin\\varphi\\,d\\varphi$$",
+        "3. **全圆周期积分速算公式（必背）**：$$\\int_0^{2\\pi}\\cos^2\\varphi\\,d\\varphi = \\int_0^{2\\pi}\\sin^2\\varphi\\,d\\varphi = \\pi, \\qquad \\int_0^{2\\pi}\\sin\\varphi\\cos\\varphi\\,d\\varphi = 0$$"
+      ],
+      "pitfalls": [
+        "**方向反号**：误把微元位置方向 $(\\cos\\varphi, \\sin\\varphi)$ 当成场强方向——正电荷在圆心处的场强指向**圆心对面**，前面一定要带负号！",
+        "**漏写半径 $R$**：$dq = \\lambda R\\,d\\varphi$ 与分母 $R^2$ 约分后，分母应是 $R$ 而非 $R^2$（可用量纲检查：$\\lambda/(\\varepsilon_0 R)$ 与 $Q/(\\varepsilon_0 R^2)$ 量纲相同）。",
+        "**误以为非均匀圆环也会抵消为零**：均匀圆环圆心场强才为 $0$；当 $\\lambda(\\varphi)$ 随角度变号（如 $\\lambda_0\\cos\\varphi$ 或 $\\lambda_0\\sin\\varphi$）时，正半侧推、负半侧拉，场强反而**同向叠加**！"
+      ],
+      "widgets": [
+        {
+          "title": "交互演示：非均匀带电细圆环（λ = λ₀ cosφ）的微元场强矢量分解",
+          "caption": "拖动滑块改变电荷元所在角度 φ，观察正电荷（红）与负电荷（蓝）在圆心 O 处产生的 dE 方向：所有 dEₓ 始终指向 -x 轴叠加，而 dEᵧ 上下对称抵消！",
+          "html": "<div id='w-ring-box' style='display:flex;flex-direction:column;gap:10px;'>\n  <div style='display:flex;flex-wrap:wrap;gap:12px;align-items:center;'>\n    <label style='font-size:0.92rem;'>调节角度 φ：<input id='w-phi-slider' type='range' min='0' max='360' step='5' value='35' style='vertical-align:middle;'></label>\n    <span id='w-ring-readout' style='font-family:monospace;font-size:0.88rem;background:#fff;padding:4px 10px;border-radius:8px;border:1px solid #DFDDD4;'></span>\n  </div>\n  <svg viewBox='0 0 420 240' style='width:100%;max-width:460px;background:#fff;border:1px solid #DFDDD4;border-radius:10px;'>\n    <defs>\n      <marker id='arr-main' viewBox='0 0 10 10' refX='8' refY='5' markerWidth='6' markerHeight='6' orient='auto-start-reverse'><path d='M0 1 L10 5 L0 9 z' fill='#2F5241'/></marker>\n      <marker id='arr-x' viewBox='0 0 10 10' refX='8' refY='5' markerWidth='5' markerHeight='5' orient='auto-start-reverse'><path d='M0 1 L10 5 L0 9 z' fill='#A95A42'/></marker>\n      <marker id='arr-y' viewBox='0 0 10 10' refX='8' refY='5' markerWidth='5' markerHeight='5' orient='auto-start-reverse'><path d='M0 1 L10 5 L0 9 z' fill='#9A6B2F'/></marker>\n    </defs>\n    <line x1='40' y1='120' x2='380' y2='120' stroke='#D0CFC7' stroke-width='1.2'/>\n    <line x1='210' y1='20' x2='210' y2='220' stroke='#D0CFC7' stroke-width='1.2'/>\n    <text x='366' y='114' font-size='11' fill='#66726B'>+x</text>\n    <text x='216' y='30' font-size='11' fill='#66726B'>+y</text>\n    <path d='M 210 40 A 80 80 0 0 1 210 200' fill='none' stroke='#C95B48' stroke-width='4' opacity='0.65'/>\n    <path d='M 210 40 A 80 80 0 0 0 210 200' fill='none' stroke='#3B6EA5' stroke-width='4' opacity='0.65'/>\n    <text x='296' y='52' font-size='11' fill='#C95B48'>右半环 dq &gt; 0 (+)</text>\n    <text x='28' y='52' font-size='11' fill='#3B6EA5'>左半环 dq &lt; 0 (-)</text>\n    <line id='w-rad' x1='210' y1='120' x2='275' y2='74' stroke='#B8BFB9' stroke-dasharray='4 3'/>\n    <circle id='w-dq' cx='275' cy='74' r='6.5' fill='#C95B48' stroke='#fff' stroke-width='1.5'/>\n    <line id='w-ex' x1='210' y1='120' x2='155' y2='120' stroke='#A95A42' stroke-width='2.2' marker-end='url(#arr-x)'/>\n    <line id='w-ey' x1='210' y1='120' x2='210' y2='155' stroke='#9A6B2F' stroke-width='2' stroke-dasharray='3 2' marker-end='url(#arr-y)'/>\n    <line id='w-de' x1='210' y1='120' x2='155' y2='155' stroke='#2F5241' stroke-width='2.6' marker-end='url(#arr-main)'/>\n    <circle cx='210' cy='120' r='3.5' fill='#222B26'/>\n    <text x='215' y='134' font-size='11' fill='#222B26'>O</text>\n    <text x='18' y='225' font-size='11' fill='#2F5241'>绿：dE | 红：dEₓ（恒向左 -x 叠加！）| 棕：dEᵧ（上下抵消）</text>\n  </svg>\n  <script>\n    (() => {\n      const slider = document.getElementById('w-phi-slider');\n      const readout = document.getElementById('w-ring-readout');\n      const dq = document.getElementById('w-dq');\n      const rad = document.getElementById('w-rad');\n      const de = document.getElementById('w-de');\n      const exLine = document.getElementById('w-ex');\n      const eyLine = document.getElementById('w-ey');\n      function update() {\n        const deg = parseFloat(slider.value);\n        const phi = deg * Math.PI / 180;\n        const cx = 210, cy = 120, R = 80;\n        const qx = cx + R * Math.cos(phi);\n        const qy = cy - R * Math.sin(phi);\n        const c = Math.cos(phi), s = Math.sin(phi);\n        dq.setAttribute('cx', qx.toFixed(1));\n        dq.setAttribute('cy', qy.toFixed(1));\n        dq.setAttribute('fill', c >= 0 ? '#C95B48' : '#3B6EA5');\n        rad.setAttribute('x2', qx.toFixed(1));\n        rad.setAttribute('y2', qy.toFixed(1));\n        const scale = 68;\n        const dx = -c * c * scale;\n        const dy = c * s * scale;\n        const showVec = Math.abs(c) > 0.03;\n        de.style.opacity = showVec ? '1' : '0.15';\n        exLine.style.opacity = showVec ? '1' : '0.15';\n        eyLine.style.opacity = (showVec && Math.abs(s) > 0.03) ? '1' : '0.15';\n        de.setAttribute('x2', (cx + dx).toFixed(1));\n        de.setAttribute('y2', (cy + dy).toFixed(1));\n        exLine.setAttribute('x2', (cx + dx).toFixed(1));\n        exLine.setAttribute('y2', cy.toFixed(1));\n        eyLine.setAttribute('x2', cx.toFixed(1));\n        eyLine.setAttribute('y2', (cy + dy).toFixed(1));\n        const sign = c > 0.01 ? '+' : (c < -0.01 ? '-' : '0');\n        readout.textContent = `φ=${deg}° | cosφ=${c.toFixed(2)} (${sign}) | dEₓ∝${(-c*c).toFixed(2)} | dEᵧ∝${(-c*s).toFixed(2)}`;\n      }\n      slider.addEventListener('input', update);\n      update();\n    })();\n  </script>\n</div>"
+        }
+      ],
+      "examples": [
+        {
+          "id": "E2",
+          "title": "例题 2：非均匀带电细圆环（λ = λ₀ cosφ）圆心处的场强",
+          "source": "来自 2022 级 A 卷第 21 题同源模型改写（保留原题供模考使用）",
+          "prompt": "半径为 $R$ 的绝缘细圆环位于 $xy$ 平面内，圆心在原点 $O$，电荷线密度为 $\\lambda = \\lambda_0 \\cos\\varphi$（$\\lambda_0 > 0$ 为常数，$\\varphi$ 为半径与 $+x$ 轴的夹角）。求圆心 $O$ 处的电场强度 $\\vec{E}$。",
+          "steps": [
+            {
+              "action": "在方位角 $\\varphi$ 处取圆心角微元 $d\\varphi$，弧长 $dl = R\\,d\\varphi$，电荷元为：$$dq = \\lambda\\,dl = \\lambda_0 R\\cos\\varphi\\,d\\varphi$$",
+              "reason": "所有电荷元到圆心距离均为 $R$，以角变量 $\\varphi$ 参数化最简洁。"
+            },
+            {
+              "action": "写出电荷元 $dq$ 在圆心 $O$ 处产生的场强分量（注意无论 $dq$ 正负，只要沿 $-\\hat{r} = (-\\cos\\varphi, -\\sin\\varphi)$ 投影，符号都自动正确）：$$dE_x = -\\frac{dq}{4\\pi\\varepsilon_0 R^2}\\cos\\varphi = -\\frac{\\lambda_0}{4\\pi\\varepsilon_0 R}\\cos^2\\varphi\\,d\\varphi$$$$dE_y = -\\frac{dq}{4\\pi\\varepsilon_0 R^2}\\sin\\varphi = -\\frac{\\lambda_0}{4\\pi\\varepsilon_0 R}\\sin\\varphi\\cos\\varphi\\,d\\varphi$$",
+              "reason": "右半环（$\\cos\\varphi>0$）为正电荷、向左推；左半环（$\\cos\\varphi<0$）为负电荷、向左拉，乘上 $-\\cos\\varphi$ 后两者同为 $-\\cos^2\\varphi \\le 0$，无需分段讨论！"
+            },
+            {
+              "action": "对 $\\varphi \\in [0, 2\\pi]$ 积分：$$E_x = -\\frac{\\lambda_0}{4\\pi\\varepsilon_0 R}\\int_0^{2\\pi}\\cos^2\\varphi\\,d\\varphi = -\\frac{\\lambda_0}{4\\pi\\varepsilon_0 R}\\cdot\\pi = -\\frac{\\lambda_0}{4\\varepsilon_0 R}$$$$E_y = -\\frac{\\lambda_0}{4\\pi\\varepsilon_0 R}\\int_0^{2\\pi}\\frac{1}{2}\\sin 2\\varphi\\,d\\varphi = 0$$",
+              "reason": "利用降幂公式 $\\cos^2\\varphi = \\frac{1+\\cos 2\\varphi}{2}$，周期内 $\\cos 2\\varphi$ 与 $\\sin 2\\varphi$ 积分为 $0$。"
+            },
+            {
+              "action": "写出完整结论：圆心 $O$ 处场强大小为 $E = \\frac{\\lambda_0}{4\\varepsilon_0 R}$，方向沿 $-x$ 轴。",
+              "reason": "电场强度是矢量，计算题答出大小的同时必须写明方向才拿满分。"
+            }
+          ],
+          "check": "物理直觉检验：右半环带正电、左半环带负电，电场线从正电荷指向负电荷，故圆心处场强必然水平指向 $-x$ 轴；量纲 $\\frac{[\\lambda]}{[\\varepsilon_0][R]} = \\text{N/C}$ 正确。",
+          "boundaries": "若把电荷分布改为 $\\lambda = \\lambda_0 \\sin\\varphi$（即真题变形），则上半环为正、下半环为负，$E_x = 0$ 而 $E_y = -\\frac{\\lambda_0}{4\\varepsilon_0 R}$（沿 $-y$ 轴）；若改为 $\\lambda = \\lambda_0 \\cos 2\\varphi$，则 $\\int_0^{2\\pi}\\cos 2\\varphi\\cos\\varphi\\,d\\varphi = 0$，合场强为 $0$！"
+        }
+      ],
+      "exercises": [
+        {
+          "id": "A2",
+          "type": "同构填步题",
+          "source": "新编题（均匀半圆环标准结论，混合题 M1 将直接复用）",
+          "prompt": "半径为 $R$ 的均匀带电细半圆环（电荷线密度 $\\lambda > 0$）位于 $xy$ 平面上半部（$\\varphi \\in [0, \\pi]$）。已由左右对称性知圆心 $O$ 处 $E_x = 0$，请补全 $E_y$ 的角变量积分，并写出合场强大小与方向。",
+          "comparison": "与例题 2 同样使用 $dq = \\lambda R\\,d\\varphi$ 和 $-\\sin\\varphi$ 投影，但 $\\lambda$ 为常数且积分区间缩短为 $[0, \\pi]$。",
+          "hints": [
+            "提示 1：$dE_y = -\\frac{\\lambda R\\,d\\varphi}{4\\pi\\varepsilon_0 R^2}\\sin\\varphi = -\\frac{\\lambda}{4\\pi\\varepsilon_0 R}\\sin\\varphi\\,d\\varphi$。",
+            "提示 2：$\\int_0^\\pi \\sin\\varphi\\,d\\varphi = [-\\cos\\varphi]_0^\\pi = 2$。"
+          ],
+          "solution": [
+            "1. $dE_y = -\\frac{\\lambda}{4\\pi\\varepsilon_0 R}\\sin\\varphi\\,d\\varphi$。",
+            "2. 对 $\\varphi \\in [0, \\pi]$ 积分：$$E_y = -\\frac{\\lambda}{4\\pi\\varepsilon_0 R}\\int_0^\\pi \\sin\\varphi\\,d\\varphi = -\\frac{\\lambda}{4\\pi\\varepsilon_0 R}\\cdot 2 = -\\frac{\\lambda}{2\\pi\\varepsilon_0 R}$$",
+            "3. 结论：大小 $E = \\frac{\\lambda}{2\\pi\\varepsilon_0 R}$，方向沿 $-y$ 轴（指向半圆开口方向）。",
+            "**小技巧**：均匀圆弧的圆心场强大小可记为 $\\frac{\\lambda}{2\\pi\\varepsilon_0 R}\\sin\\frac{\\alpha}{2}$（$\\alpha$ 为圆弧所对圆心角，半圆时 $\\alpha=\\pi$ 得 $\\frac{\\lambda}{2\\pi\\varepsilon_0 R}$）。"
+          ]
+        },
+        {
+          "id": "V2",
+          "type": "独立变式题",
+          "source": "新编题",
+          "prompt": "半径为 $R$ 的绝缘细圆环位于 $xy$ 平面，上半环（$0 < \\varphi < \\pi$）均匀带正电 $+q$，下半环（$\\pi < \\varphi < 2\\pi$）均匀带负电 $-q$。求圆心 $O$ 处的电场强度大小与方向（用 $q, R, \\varepsilon_0$ 表示）。",
+          "comparison": "将例题 2 的连续余弦分布改为分段常密度，且已知量由 $\\lambda$ 改为半环总电量 $q$，可直接叠加两个半圆环结论！",
+          "hints": [
+            "提示 1：半圆环弧长为 $\\pi R$，故上下半环的电荷线密度大小为 $|\\lambda| = \\frac{q}{\\pi R}$。",
+            "提示 2：上半环（$+q$）在圆心产生向下（$-y$）的场强；下半环（$-q$）在圆心产生的场强向上还是向下？"
+          ],
+          "solution": [
+            "1. 上下半环弧长均为 $\\pi R$，线密度大小 $|\\lambda| = \\frac{q}{\\pi R}$。",
+            "2. 由 A2 结论，上半环（$+q$）在圆心 $O$ 处产生的场强大小 $E_1 = \\frac{|\\lambda|}{2\\pi\\varepsilon_0 R} = \\frac{q}{2\\pi^2\\varepsilon_0 R^2}$，方向沿 $-y$ 轴。",
+            "3. 下半环（$-q$）吸引正检验电荷，在圆心 $O$ 处产生的场强同样沿 $-y$ 轴，大小 $E_2 = \\frac{q}{2\\pi^2\\varepsilon_0 R^2}$。",
+            "4. 同向叠加得总场强：$$E = E_1 + E_2 = \\frac{q}{\\pi^2\\varepsilon_0 R^2}$$方向沿 $-y$ 轴。"
+          ]
+        }
+      ]
+    }
+  ],
+  "mixed_exercises": [
+    {
+      "id": "M1",
+      "type": "跨单元混合题",
+      "source": "新编题（组合带电体矢量叠加经典模型）",
+      "prompt": "在 $xy$ 平面内，一根均匀带电细丝（电荷线密度 $\\lambda > 0$）由三段光滑连接而成：\n\n1. 左上段：沿直线 $y = +R$ 从 $x = -\\infty$ 到 $x = 0$ 的半无限长直导线；\n2. 右侧半圆弧：以原点 $O$ 为圆心、半径为 $R$、位于 $x \\ge 0$ 区域的右半圆；\n3. 左下段：沿直线 $y = -R$ 从 $x = -\\infty$ 到 $x = 0$ 的半无限长直导线。\n\n求原点 $O$ 处的合电场强度 $\\vec{E}$。（提示：直接复用单元 1 与单元 2 推出的标准结论做矢量叠加！）",
+      "comparison": "综合调用 A1（半无限长直棒）与 A2（均匀半圆环）的矢量结论，检验拆分组合体与方向叠加能力。",
+      "hints": [
+        "提示 1：分别画出左上段、左下段两根半无限长直导线在原点 $O$ 处场强的 $x, y$ 分量，看哪两个分量互相抵消？",
+        "提示 2：比较两段直导线在 $O$ 点的合场强与右侧半圆弧在 $O$ 点的场强大小和方向。"
+      ],
+      "solution": [
+        "1. **左上段半无限长直导线**（$y=+R, x\\le 0$）：由 A1 结论，在 $O$ 点处 $E_{1x} = +\\frac{\\lambda}{4\\pi\\varepsilon_0 R}$（向右），$E_{1y} = -\\frac{\\lambda}{4\\pi\\varepsilon_0 R}$（向下）。",
+        "2. **左下段半无限长直导线**（$y=-R, x\\le 0$）：同理，$E_{3x} = +\\frac{\\lambda}{4\\pi\\varepsilon_0 R}$（向右），$E_{3y} = +\\frac{\\lambda}{4\\pi\\varepsilon_0 R}$（向上）。",
+        "3. 两段直导线合成：$E_{13,x} = +\\frac{\\lambda}{2\\pi\\varepsilon_0 R}$，$E_{13,y} = 0$（沿 $+x$ 轴）。",
+        "4. **右侧半圆弧**（$x \\ge 0$）：由 A2 结论，在 $O$ 点处产生指向开口方向（$-x$ 轴）的场强，$E_{2x} = -\\frac{\\lambda}{2\\pi\\varepsilon_0 R}$，$E_{2y} = 0$。",
+        "5. **三段叠加**：$E_x = \\frac{\\lambda}{2\\pi\\varepsilon_0 R} - \\frac{\\lambda}{2\\pi\\varepsilon_0 R} = 0$，$E_y = 0$，故原点 $O$ 处合场强 $\\vec{E} = 0$！"
+      ]
+    },
+    {
+      "id": "M2",
+      "type": "跨单元混合题",
+      "source": "来自教材第 14 章均匀带电圆环轴线场强例题改写",
+      "prompt": "半径为 $R$、总电荷为 $Q$（$Q > 0$）的均匀带电细圆环，求其轴线上距环心 $x$ 处（$x > 0$）的电场强度 $E(x)$，并求 $E(x)$ 在轴线上取得最大值的位置 $x_m$。",
+      "comparison": "三维轴对称投影（$r = \\sqrt{R^2+x^2}$ 为常数，只需将 $dE$ 乘以 $\\cos\\alpha = x/r$ 沿轴线积分），再结合微积分求极值。",
+      "hints": [
+        "提示 1：圆环上所有电荷元到轴线上点 $P$ 的距离都等于 $r = \\sqrt{R^2 + x^2}$，垂直轴线的分量完全抵消，轴向分量 $dE_x = dE\\cdot\\frac{x}{r}$。",
+        "提示 2：写出 $E(x)$ 后，令 $\\frac{dE}{dx} = 0$（对分式 $\\frac{x}{(R^2+x^2)^{3/2}}$ 求导分子为零）解出 $x_m$。"
+      ],
+      "solution": [
+        "1. 取电荷元 $dq$，到 $P$ 点距离 $r = \\sqrt{R^2+x^2}$。由轴对称性，垂直轴线分量抵消，轴向分量：$$dE_x = \\frac{dq}{4\\pi\\varepsilon_0 r^2}\\cdot\\frac{x}{r} = \\frac{x\\,dq}{4\\pi\\varepsilon_0 (R^2+x^2)^{3/2}}$$",
+        "2. 由于 $x, R$ 对整环均为常数，直接提到积分号外：$$E(x) = \\frac{Qx}{4\\pi\\varepsilon_0 (R^2+x^2)^{3/2}}$$方向沿轴线远离环心。",
+        "3. 求极值位置：令 $\\frac{d}{dx}\\left[x(R^2+x^2)^{-3/2}\\right] = 0$，得：$$(R^2+x^2)^{-3/2} - 3x^2(R^2+x^2)^{-5/2} = 0 \\implies R^2 + x^2 - 3x^2 = 0 \\implies x_m = \\frac{R}{\\sqrt{2}}$$（若考虑轴线两侧，则为 $x_m = \\pm\\frac{R}{\\sqrt{2}}$）。"
+      ]
+    }
+  ],
+  "review_points": [
+    "连续带电体场强必须先做矢量分解再积分，只有所有微元与场点共线时才能直接标量积分。",
+    "细直棒一律换元 $x=a\\tan\\theta$，得 $dE = \\frac{\\lambda}{4\\pi\\varepsilon_0 a}\\,d\\theta$；熟记半无限长直棒结论 $E_\\parallel = E_\\perp = \\frac{\\lambda}{4\\pi\\varepsilon_0 a}$。",
+    "圆弧与非均匀圆环以角变量 $\\varphi$ 积分，$dq = \\lambda R\\,d\\varphi$，圆心场强投影别忘负号 $(-\\cos\\varphi, -\\sin\\varphi)$，熟记均匀半圆环结论 $E = \\frac{\\lambda}{2\\pi\\varepsilon_0 R}$。",
+    "算完所有连续带电体题目后，顺手做 10 秒极限/量纲/方向直觉检验，可拦截 90% 的低级失误。"
+  ]
+}
