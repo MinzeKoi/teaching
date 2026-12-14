@@ -934,7 +934,11 @@ def render_exercise_card(ex: dict[str, Any], prefix: str) -> str:
   <div class="ex-prompt">{render_rich_block(ex.get("prompt"))}</div>
   {comp_html}
   <div class="scratch-wrap">
-    <textarea class="scratch-input" rows="3" placeholder="在这里写下解题思路、关键步骤或卡壳位置（自动保存在本地浏览器）…"></textarea>
+    <textarea class="scratch-input" rows="3" placeholder="在这里写下作答与步骤（自动本地保存；输入 $$...$$ 或 $...$ 可直接写 Typst 公式并在下方实时预览）…"></textarea>
+    <div class="scratch-preview" hidden>
+      <div class="scratch-preview-label">Typst 公式预览</div>
+      <div class="scratch-preview-body"></div>
+    </div>
   </div>
   <div class="ex-folds">
     {"".join(hint_blocks)}
@@ -1020,7 +1024,9 @@ def render_day(data: dict[str, Any]) -> tuple[str, str]:
                 f'<button type="button" class="btn-ghost step-all-btn">展开全部</button>'
                 f'</div></div>'
                 f'<div class="ex-prompt">{render_rich_block(ex.get("prompt"))}</div>'
-                f'<div class="steps-container" data-visible-steps="{len(ex_steps)}">{"".join(steps_li)}</div>'
+                f'<div class="steps-container" data-visible-steps="{len(ex_steps)}">'
+                f'<div class="steps-hint">点击右上角“显示第 1 步”逐步查看推导，或点“展开全部”查看完整解答。</div>'
+                f'{"".join(steps_li)}</div>'
                 + (f'<div class="ex-note"><strong>结果检验：</strong>{render_inline(str(ex["check"]))}</div>' if ex.get("check") else "")
                 + (f'<div class="ex-note warn-text"><strong>适用边界：</strong>{render_inline(str(ex["boundaries"]))}</div>' if ex.get("boundaries") else "")
                 + "</section>"
@@ -1113,9 +1119,11 @@ def render_day(data: dict[str, Any]) -> tuple[str, str]:
     const ta = card.querySelector('.scratch-input');
     if (ta) {
       ta.value = state.drafts[id] || '';
+      renderTypstPreview(ta);
       ta.addEventListener('input', () => {
         state.drafts[id] = ta.value;
         saveState(state);
+        renderTypstPreview(ta);
       });
     }
   });
@@ -1123,13 +1131,23 @@ def render_day(data: dict[str, Any]) -> tuple[str, str]:
   document.querySelectorAll('.example-box').forEach(box => {
     const rows = [...box.querySelectorAll('.step-row')];
     if (!rows.length) return;
+    const hint = box.querySelector('.steps-hint');
+    const nextBtn = box.querySelector('.step-next-btn');
+    const allBtn = box.querySelector('.step-all-btn');
     let shown = 0;
     function renderSteps() {
       rows.forEach((r, idx) => { r.hidden = idx >= shown; });
+      if (hint) hint.hidden = shown > 0;
+      if (nextBtn) {
+        if (shown === 0) nextBtn.textContent = `显示第 1 步 (0/${rows.length})`;
+        else if (shown < rows.length) nextBtn.textContent = `显示第 ${shown + 1} 步 (${shown}/${rows.length})`;
+        else nextBtn.textContent = `从第 1 步重看 (${rows.length}/${rows.length})`;
+      }
+      if (allBtn) {
+        allBtn.textContent = shown === rows.length ? '收起全部' : '展开全部';
+      }
     }
     renderSteps();
-    const nextBtn = box.querySelector('.step-next-btn');
-    const allBtn = box.querySelector('.step-all-btn');
     if (nextBtn) {
       nextBtn.addEventListener('click', () => {
         shown = shown < rows.length ? shown + 1 : 1;
@@ -1145,12 +1163,19 @@ def render_day(data: dict[str, Any]) -> tuple[str, str]:
   });
 
   document.getElementById('day-copy-btn').addEventListener('click', () => {
-    const lines = [`【${document.title}】今日练习反馈：`];
+    const lines = [`【${document.title}】今日练习反馈（公式采用 Typst 语法）：`];
     exCards.forEach(card => {
       const id = card.dataset.exId;
       const ev = state.evals[id] || '待完成';
-      const draft = (state.drafts[id] || '').trim();
-      lines.push(`- ${id}：${ev}` + (draft ? ` | 记录：${draft.replace(/\\s+/g, ' ')}` : ''));
+      const draft = (state.drafts[id] || '').replace(/\\r\\n/g, '\\n').trim();
+      if (!draft) {
+        lines.push(`- ${id}：${ev}`);
+      } else if (draft.includes('\\n')) {
+        lines.push(`- ${id}：${ev}`);
+        draft.split('\\n').forEach(ln => lines.push(`  ${ln}`));
+      } else {
+        lines.push(`- ${id}：${ev} | 作答：${draft}`);
+      }
     });
     copyText(lines.join('\\n'), document.getElementById('day-copy-btn'));
   });
@@ -1330,9 +1355,11 @@ def render_errors(data: dict[str, Any]) -> tuple[str, str]:
     const ta = card.querySelector('.scratch-input');
     if (ta) {
       ta.value = state.drafts[id] || '';
+      renderTypstPreview(ta);
       ta.addEventListener('input', () => {
         state.drafts[id] = ta.value;
         saveState(state);
+        renderTypstPreview(ta);
       });
     }
   });
@@ -1343,7 +1370,7 @@ def render_errors(data: dict[str, Any]) -> tuple[str, str]:
   document.getElementById('err-hide-sim').addEventListener('change', filterErrors);
 
   document.getElementById('err-copy-btn').addEventListener('click', () => {
-    const lines = [`【${document.title}】复做记录：`];
+    const lines = [`【${document.title}】复做记录（作答公式采用 Typst 语法）：`];
     errCards.forEach(card => {
       const id = card.dataset.errId;
       const tag = card.dataset.sim === 'true' ? ' [模拟]' : '';
@@ -1354,6 +1381,23 @@ def render_errors(data: dict[str, Any]) -> tuple[str, str]:
         logs.push(`${d}:${val}`);
       });
       lines.push(`- ${id}${tag}：${getMastery(card)}` + (logs.length ? `（${logs.join('，')}）` : ''));
+      const redoCard = card.querySelector('.exercise-card');
+      if (redoCard) {
+        const rId = redoCard.dataset.exId;
+        const rEval = state.evals[rId] || '';
+        const rDraft = (state.drafts[rId] || '').replace(/\\r\\n/g, '\\n').trim();
+        if (rEval || rDraft) {
+          const evLabel = rEval || '待自评';
+          if (!rDraft) {
+            lines.push(`  - 再做一题：${evLabel}`);
+          } else if (rDraft.includes('\\n')) {
+            lines.push(`  - 再做一题：${evLabel}`);
+            rDraft.split('\\n').forEach(ln => lines.push(`    ${ln}`));
+          } else {
+            lines.push(`  - 再做一题：${evLabel} | 作答：${rDraft}`);
+          }
+        }
+      }
     });
     copyText(lines.join('\\n'), document.getElementById('err-copy-btn'));
   });
@@ -1382,6 +1426,7 @@ CSS = """
   --shadow: 0 2px 10px rgba(34, 43, 38, 0.05);
 }
 * { box-sizing: border-box; }
+[hidden] { display: none !important; }
 html { scroll-behavior: smooth; }
 body {
   margin: 0;
@@ -1459,6 +1504,15 @@ a:hover { border-bottom-color: var(--accent); }
 }
 .search-input { flex: 1; min-width: 220px; }
 .scratch-input { width: 100%; resize: vertical; margin-top: 8px; background: #FCFBF8; }
+.scratch-preview {
+  margin-top: 8px; padding: 10px 12px; border: 1px dashed var(--border);
+  border-radius: 9px; background: #FFFFFF;
+}
+.scratch-preview-label { font-size: 0.78rem; font-weight: 600; color: var(--muted); margin-bottom: 4px; }
+.scratch-preview-body { font-size: 0.96rem; line-height: 1.7; overflow-x: auto; }
+.scratch-preview-body .typst-block { margin: 8px 0; text-align: center; overflow-x: auto; }
+.scratch-preview-body .typst-empty { color: var(--muted); font-size: 0.86rem; }
+.scratch-preview-body .typst-fallback { background: var(--warn-soft); color: var(--warn); }
 .chip, .state-btn, .eval-btn, .redo-opt, .btn-primary, .btn-ghost, .ref-link, .nav-pill {
   border: 1px solid var(--border); background: #fff; color: var(--text);
   border-radius: 999px; padding: 5px 12px; font-size: 0.85rem; cursor: pointer;
@@ -1527,6 +1581,7 @@ a:hover { border-bottom-color: var(--accent); }
   padding: 16px; margin-top: 14px;
 }
 .steps-container { display: flex; flex-direction: column; gap: 10px; margin: 12px 0; }
+.steps-hint { font-size: 0.88rem; color: var(--muted); background: #fff; border: 1px dashed var(--border); border-radius: 10px; padding: 9px 12px; }
 .step-row { display: flex; gap: 12px; align-items: flex-start; background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; }
 .step-badge { flex: 0 0 auto; font-size: 0.8rem; font-weight: 700; color: var(--accent); background: var(--accent-soft); padding: 2px 8px; border-radius: 6px; }
 .step-reason { margin-top: 4px; font-size: 0.92rem; color: var(--muted); }
@@ -1593,6 +1648,7 @@ def build_html(kind: str, data: dict[str, Any]) -> str:
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/tex2typst@0.6.2/dist/tex2typst.min.js"></script>
   <style>{CSS}</style>
 </head>
 <body>
@@ -1635,6 +1691,67 @@ def build_html(kind: str, data: dict[str, Any]) -> str:
       document.body.removeChild(ta);
       done();
     }}
+    function escapeHtml(str) {{
+      return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }}
+    function renderTypstSegment(code, displayMode) {{
+      const trimmed = code.trim();
+      if (!trimmed) {{
+        return '<span class="typst-empty">（在 $$...$$ 内输入 Typst 公式，此处将实时渲染）</span>';
+      }}
+      if (typeof window.typst2tex === 'function' && typeof window.katex === 'object' && typeof window.katex.renderToString === 'function') {{
+        try {{
+          const tex = window.typst2tex(trimmed);
+          const rendered = window.katex.renderToString(tex, {{ displayMode, throwOnError: false }});
+          return displayMode ? `<div class="typst-block">${{rendered}}</div>` : `<span class="typst-inline">${{rendered}}</span>`;
+        }} catch (_e) {{
+          return `<code class="typst-fallback">${{escapeHtml(trimmed)}}</code>`;
+        }}
+      }}
+      return `<code class="typst-fallback">${{escapeHtml(trimmed)}}</code>`;
+    }}
+    function renderTypstPreview(ta) {{
+      const wrap = ta.closest('.scratch-wrap');
+      if (!wrap) return;
+      const preview = wrap.querySelector('.scratch-preview');
+      const body = wrap.querySelector('.scratch-preview-body');
+      if (!preview || !body) return;
+      const val = (ta.value || '').replace(/\\r\\n/g, '\\n');
+      if (!val.includes('$')) {{
+        preview.hidden = true;
+        body.innerHTML = '';
+        return;
+      }}
+      preview.hidden = false;
+      const tokenRe = /([$][$][\\s\\S]*?[$][$]|[$][^$\\n]+?[$])/g;
+      let lastIndex = 0;
+      let hasFormula = false;
+      const chunks = [];
+      let m;
+      while ((m = tokenRe.exec(val)) !== null) {{
+        if (m.index > lastIndex) {{
+          chunks.push(escapeHtml(val.slice(lastIndex, m.index)).replace(/\\n/g, '<br>'));
+        }}
+        const tok = m[0];
+        hasFormula = true;
+        if (tok.startsWith('$$')) {{
+          chunks.push(renderTypstSegment(tok.slice(2, -2), true));
+        }} else {{
+          chunks.push(renderTypstSegment(tok.slice(1, -1), false));
+        }}
+        lastIndex = tokenRe.lastIndex;
+      }}
+      if (lastIndex < val.length) {{
+        chunks.push(escapeHtml(val.slice(lastIndex)).replace(/\\n/g, '<br>'));
+      }}
+      if (!hasFormula) {{
+        chunks.push('<div class="typst-empty">（请补全配对的 $$...$$ 或 $...$ 以渲染 Typst 公式）</div>');
+      }}
+      body.innerHTML = chunks.join('');
+    }}
+    function refreshAllTypstPreviews() {{
+      document.querySelectorAll('.scratch-input').forEach(ta => renderTypstPreview(ta));
+    }}
     document.addEventListener('DOMContentLoaded', () => {{
       if (typeof renderMathInElement === 'function') {{
         renderMathInElement(document.body, {{
@@ -1645,6 +1762,7 @@ def build_html(kind: str, data: dict[str, Any]) -> str:
           throwOnError: false
         }});
       }}
+      refreshAllTypstPreviews();
     }});
     {page_script}
   </script>

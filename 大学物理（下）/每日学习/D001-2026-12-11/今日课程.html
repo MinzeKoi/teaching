@@ -7,6 +7,7 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/tex2typst@0.6.2/dist/tex2typst.min.js"></script>
   <style>
 :root {
   --bg: #F7F6F2;
@@ -25,6 +26,7 @@
   --shadow: 0 2px 10px rgba(34, 43, 38, 0.05);
 }
 * { box-sizing: border-box; }
+[hidden] { display: none !important; }
 html { scroll-behavior: smooth; }
 body {
   margin: 0;
@@ -102,6 +104,15 @@ a:hover { border-bottom-color: var(--accent); }
 }
 .search-input { flex: 1; min-width: 220px; }
 .scratch-input { width: 100%; resize: vertical; margin-top: 8px; background: #FCFBF8; }
+.scratch-preview {
+  margin-top: 8px; padding: 10px 12px; border: 1px dashed var(--border);
+  border-radius: 9px; background: #FFFFFF;
+}
+.scratch-preview-label { font-size: 0.78rem; font-weight: 600; color: var(--muted); margin-bottom: 4px; }
+.scratch-preview-body { font-size: 0.96rem; line-height: 1.7; overflow-x: auto; }
+.scratch-preview-body .typst-block { margin: 8px 0; text-align: center; overflow-x: auto; }
+.scratch-preview-body .typst-empty { color: var(--muted); font-size: 0.86rem; }
+.scratch-preview-body .typst-fallback { background: var(--warn-soft); color: var(--warn); }
 .chip, .state-btn, .eval-btn, .redo-opt, .btn-primary, .btn-ghost, .ref-link, .nav-pill {
   border: 1px solid var(--border); background: #fff; color: var(--text);
   border-radius: 999px; padding: 5px 12px; font-size: 0.85rem; cursor: pointer;
@@ -170,6 +181,7 @@ a:hover { border-bottom-color: var(--accent); }
   padding: 16px; margin-top: 14px;
 }
 .steps-container { display: flex; flex-direction: column; gap: 10px; margin: 12px 0; }
+.steps-hint { font-size: 0.88rem; color: var(--muted); background: #fff; border: 1px dashed var(--border); border-radius: 10px; padding: 9px 12px; }
 .step-row { display: flex; gap: 12px; align-items: flex-start; background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; }
 .step-badge { flex: 0 0 auto; font-size: 0.8rem; font-weight: 700; color: var(--accent); background: var(--accent-soft); padding: 2px 8px; border-radius: 6px; }
 .step-reason { margin-top: 4px; font-size: 0.92rem; color: var(--muted); }
@@ -363,7 +375,7 @@ th { background: var(--surface-soft); font-weight: 600; }
       update();
     })();
   </script>
-</div></div></section><section class="example-box"><div class="ex-head"><div class="ex-title-wrap"><span class="pill pill-accent">例题</span><span class="pill pill-subtle">来自用户材料的改写（第 14 章课件微元积分及非均匀圆环考点）</span><h3>例题 1：非均匀带电圆环圆心处的电场强度</h3></div><div class="step-controls"><button type="button" class="btn-ghost step-next-btn">逐步显示</button><button type="button" class="btn-ghost step-all-btn">展开全部</button></div></div><div class="ex-prompt"><p>半径为 <span class="math-tex">$R$</span> 的细圆环位于 <span class="math-tex">$xOy$</span> 平面内，圆心在原点 <span class="math-tex">$O$</span>，电荷线密度随极角按 <span class="math-tex">$\lambda(\theta)=\lambda_0\cos\theta$</span> 分布（<span class="math-tex">$\lambda_0&gt;0$</span>，<span class="math-tex">$0\le\theta&lt;2\pi$</span>，<span class="math-tex">$\theta$</span> 自 <span class="math-tex">$+x$</span> 轴逆时针量起）。求圆心 <span class="math-tex">$O$</span> 处的电场强度 <span class="math-tex">$\mathbf{E}$</span>。</p></div><div class="steps-container" data-visible-steps="4"><div class="step-row" data-step-idx="1"><div class="step-badge">第 1 步</div><div class="step-content"><div class="step-action"><p>在极角 <span class="math-tex">$\theta$</span> 处取弧长微元 <span class="math-tex">$dl=R\,d\theta$</span>，则电荷元 <span class="math-tex">$dq=\lambda(\theta)\,dl=\lambda_0 R\cos\theta\,d\theta$</span>；由微元 <span class="math-tex">$(R\cos\theta,R\sin\theta)$</span> 指向原点 <span class="math-tex">$O(0,0)$</span> 的单位矢量为 <span class="math-tex">$\hat{\mathbf{r}}=(-\cos\theta,-\sin\theta)$</span>。</p></div><div class="step-reason"><strong>理由：</strong><p>极角微元沿圆环均分且半径恒定为 <span class="math-tex">$r=R$</span>；单位径矢必须从源电荷微元指向待求场点 <span class="math-tex">$O$</span>。</p></div></div></div><div class="step-row" data-step-idx="2"><div class="step-badge">第 2 步</div><div class="step-content"><div class="step-action"><p>将 <span class="math-tex">$d\mathbf{E}=\frac{dq}{4\pi\varepsilon_0 R^2}\hat{\mathbf{r}}$</span> 投影到直角坐标轴，得 <span class="math-tex">$dE_x=-\frac{\lambda_0}{4\pi\varepsilon_0 R}\cos^2\theta\,d\theta$</span>，<span class="math-tex">$dE_y=-\frac{\lambda_0}{4\pi\varepsilon_0 R}\sin\theta\cos\theta\,d\theta$</span>。</p></div><div class="step-reason"><strong>理由：</strong><p>必须先写出各直角分量再积分；<span class="math-tex">$\lambda(\theta)$</span> 关于 <span class="math-tex">$x$</span> 轴上下对称（<span class="math-tex">$\lambda(-\theta)=\lambda(\theta)$</span>），而左右并非同号，保留两项积分最稳妥。</p></div></div></div><div class="step-row" data-step-idx="3"><div class="step-badge">第 3 步</div><div class="step-content"><div class="step-action"><p>令 <span class="math-tex">$\theta$</span> 从 <span class="math-tex">$0$</span> 积到 <span class="math-tex">$2\pi$</span>，利用降幂与倍角公式得 <span class="math-tex">$E_x=-\frac{\lambda_0}{4\pi\varepsilon_0 R}\int_0^{2\pi}\frac{1+\cos 2\theta}{2}\,d\theta=-\frac{\lambda_0}{4\varepsilon_0 R}$</span>，<span class="math-tex">$E_y=-\frac{\lambda_0}{8\pi\varepsilon_0 R}\int_0^{2\pi}\sin 2\theta\,d\theta=0$</span>。</p></div><div class="step-reason"><strong>理由：</strong><p>三角函数在完整周期 <span class="math-tex">$[0,2\pi]$</span> 上余弦和正弦积分为零，仅常数项 <span class="math-tex">$1/2$</span> 保留下来。</p></div></div></div><div class="step-row" data-step-idx="4"><div class="step-badge">第 4 步</div><div class="step-content"><div class="step-action"><p>合成得圆心 <span class="math-tex">$O$</span> 处合场强为 <span class="math-tex">$\mathbf{E}=-\frac{\lambda_0}{4\varepsilon_0 R}\mathbf{i}$</span>，大小为 <span class="math-tex">$\frac{\lambda_0}{4\varepsilon_0 R}$</span>，方向沿 <span class="math-tex">$-x$</span> 轴方向。</p></div><div class="step-reason"><strong>理由：</strong><p>题目要求完整描述矢量，应同时写清矢量式或大小与方向。</p></div></div></div></div><div class="ex-note"><strong>结果检验：</strong>右半环（<span class="math-tex">$\cos\theta&gt;0$</span>）带正电将正试探电荷推向 <span class="math-tex">$-x$</span>，左半环（<span class="math-tex">$\cos\theta&lt;0$</span>）带负电将其拉向 <span class="math-tex">$-x$</span>，两者同向叠加；量纲 <span class="math-tex">$[\lambda_0/(\varepsilon_0 R)]=\text{N/C}$</span> 正确。</div><div class="ex-note warn-text"><strong>适用边界：</strong>常见错误是漏乘径矢投影 <span class="math-tex">$-\cos\theta$</span> 而直接对 <span class="math-tex">$\cos\theta$</span> 积分错得 <span class="math-tex">$0$</span>；因电荷分布随角度变化而不具备球/轴/面对称，本题不能使用高斯定理求解场强。</div></section><div class="subsection-title"><h3>举一反三</h3></div><div class="stack-tight">
+</div></div></section><section class="example-box"><div class="ex-head"><div class="ex-title-wrap"><span class="pill pill-accent">例题</span><span class="pill pill-subtle">来自用户材料的改写（第 14 章课件微元积分及非均匀圆环考点）</span><h3>例题 1：非均匀带电圆环圆心处的电场强度</h3></div><div class="step-controls"><button type="button" class="btn-ghost step-next-btn">逐步显示</button><button type="button" class="btn-ghost step-all-btn">展开全部</button></div></div><div class="ex-prompt"><p>半径为 <span class="math-tex">$R$</span> 的细圆环位于 <span class="math-tex">$xOy$</span> 平面内，圆心在原点 <span class="math-tex">$O$</span>，电荷线密度随极角按 <span class="math-tex">$\lambda(\theta)=\lambda_0\cos\theta$</span> 分布（<span class="math-tex">$\lambda_0&gt;0$</span>，<span class="math-tex">$0\le\theta&lt;2\pi$</span>，<span class="math-tex">$\theta$</span> 自 <span class="math-tex">$+x$</span> 轴逆时针量起）。求圆心 <span class="math-tex">$O$</span> 处的电场强度 <span class="math-tex">$\mathbf{E}$</span>。</p></div><div class="steps-container" data-visible-steps="4"><div class="steps-hint">点击右上角“显示第 1 步”逐步查看推导，或点“展开全部”查看完整解答。</div><div class="step-row" data-step-idx="1"><div class="step-badge">第 1 步</div><div class="step-content"><div class="step-action"><p>在极角 <span class="math-tex">$\theta$</span> 处取弧长微元 <span class="math-tex">$dl=R\,d\theta$</span>，则电荷元 <span class="math-tex">$dq=\lambda(\theta)\,dl=\lambda_0 R\cos\theta\,d\theta$</span>；由微元 <span class="math-tex">$(R\cos\theta,R\sin\theta)$</span> 指向原点 <span class="math-tex">$O(0,0)$</span> 的单位矢量为 <span class="math-tex">$\hat{\mathbf{r}}=(-\cos\theta,-\sin\theta)$</span>。</p></div><div class="step-reason"><strong>理由：</strong><p>极角微元沿圆环均分且半径恒定为 <span class="math-tex">$r=R$</span>；单位径矢必须从源电荷微元指向待求场点 <span class="math-tex">$O$</span>。</p></div></div></div><div class="step-row" data-step-idx="2"><div class="step-badge">第 2 步</div><div class="step-content"><div class="step-action"><p>将 <span class="math-tex">$d\mathbf{E}=\frac{dq}{4\pi\varepsilon_0 R^2}\hat{\mathbf{r}}$</span> 投影到直角坐标轴，得 <span class="math-tex">$dE_x=-\frac{\lambda_0}{4\pi\varepsilon_0 R}\cos^2\theta\,d\theta$</span>，<span class="math-tex">$dE_y=-\frac{\lambda_0}{4\pi\varepsilon_0 R}\sin\theta\cos\theta\,d\theta$</span>。</p></div><div class="step-reason"><strong>理由：</strong><p>必须先写出各直角分量再积分；<span class="math-tex">$\lambda(\theta)$</span> 关于 <span class="math-tex">$x$</span> 轴上下对称（<span class="math-tex">$\lambda(-\theta)=\lambda(\theta)$</span>），而左右并非同号，保留两项积分最稳妥。</p></div></div></div><div class="step-row" data-step-idx="3"><div class="step-badge">第 3 步</div><div class="step-content"><div class="step-action"><p>令 <span class="math-tex">$\theta$</span> 从 <span class="math-tex">$0$</span> 积到 <span class="math-tex">$2\pi$</span>，利用降幂与倍角公式得 <span class="math-tex">$E_x=-\frac{\lambda_0}{4\pi\varepsilon_0 R}\int_0^{2\pi}\frac{1+\cos 2\theta}{2}\,d\theta=-\frac{\lambda_0}{4\varepsilon_0 R}$</span>，<span class="math-tex">$E_y=-\frac{\lambda_0}{8\pi\varepsilon_0 R}\int_0^{2\pi}\sin 2\theta\,d\theta=0$</span>。</p></div><div class="step-reason"><strong>理由：</strong><p>三角函数在完整周期 <span class="math-tex">$[0,2\pi]$</span> 上余弦和正弦积分为零，仅常数项 <span class="math-tex">$1/2$</span> 保留下来。</p></div></div></div><div class="step-row" data-step-idx="4"><div class="step-badge">第 4 步</div><div class="step-content"><div class="step-action"><p>合成得圆心 <span class="math-tex">$O$</span> 处合场强为 <span class="math-tex">$\mathbf{E}=-\frac{\lambda_0}{4\varepsilon_0 R}\mathbf{i}$</span>，大小为 <span class="math-tex">$\frac{\lambda_0}{4\varepsilon_0 R}$</span>，方向沿 <span class="math-tex">$-x$</span> 轴方向。</p></div><div class="step-reason"><strong>理由：</strong><p>题目要求完整描述矢量，应同时写清矢量式或大小与方向。</p></div></div></div></div><div class="ex-note"><strong>结果检验：</strong>右半环（<span class="math-tex">$\cos\theta&gt;0$</span>）带正电将正试探电荷推向 <span class="math-tex">$-x$</span>，左半环（<span class="math-tex">$\cos\theta&lt;0$</span>）带负电将其拉向 <span class="math-tex">$-x$</span>，两者同向叠加；量纲 <span class="math-tex">$[\lambda_0/(\varepsilon_0 R)]=\text{N/C}$</span> 正确。</div><div class="ex-note warn-text"><strong>适用边界：</strong>常见错误是漏乘径矢投影 <span class="math-tex">$-\cos\theta$</span> 而直接对 <span class="math-tex">$\cos\theta$</span> 积分错得 <span class="math-tex">$0$</span>；因电荷分布随角度变化而不具备球/轴/面对称，本题不能使用高斯定理求解场强。</div></section><div class="subsection-title"><h3>举一反三</h3></div><div class="stack-tight">
 <article class="exercise-card" data-ex-id="A1">
   <div class="ex-head">
     <div class="ex-title-wrap">
@@ -376,7 +388,11 @@ th { background: var(--surface-soft); font-weight: 600; }
   <div class="ex-prompt"><p>将例题 1 改为上半圆环（<span class="math-tex">$0\le\theta\le\pi$</span>）均匀带正电，线密度为常量 <span class="math-tex">$\lambda_0&gt;0$</span>（下半圆环不带电）。补全求圆心 <span class="math-tex">$O$</span> 处 <span class="math-tex">$y$</span> 分量 <span class="math-tex">$E_y$</span> 的关键步骤：由微元 <span class="math-tex">$(R\cos\theta,R\sin\theta)$</span> 指向原点 <span class="math-tex">$O$</span> 的单位矢量 <span class="math-tex">$\hat{\mathbf{r}}=(-\cos\theta,-\sin\theta)$</span>，故 <span class="math-tex">$dE_y=\frac{\lambda_0\,d\theta}{4\pi\varepsilon_0 R}\cdot(\underline{\qquad})$</span>；对 <span class="math-tex">$\theta$</span> 从 <span class="math-tex">$0$</span> 到 <span class="math-tex">$\pi$</span> 积分，得 <span class="math-tex">$E_y=\underline{\qquad}$</span>，方向沿 <span class="math-tex">$\underline{\qquad}$</span>。</p></div>
   <div class="ex-compare"><strong>变式对照：</strong>与例题 1 同为极角取微元的圆弧积分，区别在于线密度改为常量 <span class="math-tex">$\lambda_0$</span>、积分范围缩短为 <span class="math-tex">$[0,\pi]$</span>，且 <span class="math-tex">$x$</span> 分量改为左右对称抵消、仅保留 <span class="math-tex">$y$</span> 分量。</div>
   <div class="scratch-wrap">
-    <textarea class="scratch-input" rows="3" placeholder="在这里写下解题思路、关键步骤或卡壳位置（自动保存在本地浏览器）…"></textarea>
+    <textarea class="scratch-input" rows="3" placeholder="在这里写下作答与步骤（自动本地保存；输入 $$...$$ 或 $...$ 可直接写 Typst 公式并在下方实时预览）…"></textarea>
+    <div class="scratch-preview" hidden>
+      <div class="scratch-preview-label">Typst 公式预览</div>
+      <div class="scratch-preview-body"></div>
+    </div>
   </div>
   <div class="ex-folds">
     <details class="fold-sub"><summary>提示 1</summary><div class="fold-body"><p>提示 1：微元 <span class="math-tex">$dq=\lambda_0 R\,d\theta$</span> 与 <span class="math-tex">$\hat{\mathbf{r}}$</span> 的 <span class="math-tex">$y$</span> 分量 <span class="math-tex">$-\sin\theta$</span> 相乘，注意负号不要漏掉。</p></div></details><details class="fold-sub"><summary>提示 2</summary><div class="fold-body"><p>提示 2：计算定积分 <span class="math-tex">$\int_0^{\pi}\sin\theta\,d\theta = \big[-\cos\theta\big]_0^{\pi} = 2$</span>。</p></div></details>
@@ -404,7 +420,11 @@ th { background: var(--surface-soft); font-weight: 600; }
   <div class="ex-prompt"><p>一长为 <span class="math-tex">$L$</span> 的细棒沿 <span class="math-tex">$x$</span> 轴放置在 <span class="math-tex">$[0,L]$</span> 区间，均匀带有正电荷，线密度为 <span class="math-tex">$\lambda&gt;0$</span>（总电量 <span class="math-tex">$Q=\lambda L$</span>）。求延长线上点 <span class="math-tex">$P(L+d,0)$</span>（<span class="math-tex">$d&gt;0$</span>）处的电场强度 <span class="math-tex">$\mathbf{E}$</span>，检验当 <span class="math-tex">$d\gg L$</span> 时的极限表达式，并说明本题与例题 1 在“是否需要三角分量分解”和“距离 <span class="math-tex">$r$</span> 是否为常量”两方面的差异。</p></div>
   <div class="ex-compare"><strong>变式对照：</strong>改用直角坐标线微元 <span class="math-tex">$dx$</span> 沿直线积分，距离 <span class="math-tex">$r$</span> 随微元位置变化，不再像圆环那样保持常数 <span class="math-tex">$R$</span>。</div>
   <div class="scratch-wrap">
-    <textarea class="scratch-input" rows="3" placeholder="在这里写下解题思路、关键步骤或卡壳位置（自动保存在本地浏览器）…"></textarea>
+    <textarea class="scratch-input" rows="3" placeholder="在这里写下作答与步骤（自动本地保存；输入 $$...$$ 或 $...$ 可直接写 Typst 公式并在下方实时预览）…"></textarea>
+    <div class="scratch-preview" hidden>
+      <div class="scratch-preview-label">Typst 公式预览</div>
+      <div class="scratch-preview-body"></div>
+    </div>
   </div>
   <div class="ex-folds">
     <details class="fold-sub"><summary>提示 1</summary><div class="fold-body"><p>提示 1：在 <span class="math-tex">$x\in[0,L]$</span> 处取微元 <span class="math-tex">$dx$</span>，它到点 <span class="math-tex">$P(L+d,0)$</span> 的距离为 <span class="math-tex">$r=L+d-x$</span>。</p></div></details><details class="fold-sub"><summary>提示 2</summary><div class="fold-body"><p>提示 2：被积函数为 <span class="math-tex">$\frac{1}{(L+d-x)^2}$</span>，积分后注意利用 <span class="math-tex">$Q=\lambda L$</span> 化简并令 <span class="math-tex">$d\gg L$</span>。</p></div></details>
@@ -634,7 +654,7 @@ th { background: var(--surface-soft); font-weight: 600; }
       render();
     })();
   </script>
-</div></div></section><section class="example-box"><div class="ex-head"><div class="ex-title-wrap"><span class="pill pill-accent">例题</span><span class="pill pill-subtle">来自用户材料的改写（习题 01 选择第 8 题与第 14 章球对称高斯定理）</span><h3>例题 2：非均匀带电实心绝缘球体（<span class="math-tex">$\rho = A/r$</span>）的场强分布</h3></div><div class="step-controls"><button type="button" class="btn-ghost step-next-btn">逐步显示</button><button type="button" class="btn-ghost step-all-btn">展开全部</button></div></div><div class="ex-prompt"><p>半径为 <span class="math-tex">$R$</span> 的绝缘实心球体，内部电荷体密度分布为 <span class="math-tex">$\rho(r)=A/r$</span>（<span class="math-tex">$A&gt;0$</span> 为常量），球外为真空。用高斯定理求球内（<span class="math-tex">$0&lt;r&lt;R$</span>）与球外（<span class="math-tex">$r&gt;R$</span>）各点的电场强度大小 <span class="math-tex">$E(r)$</span>，并描述 <span class="math-tex">$E\text{–}r$</span> 曲线特征。</p></div><div class="steps-container" data-visible-steps="4"><div class="step-row" data-step-idx="1"><div class="step-badge">第 1 步</div><div class="step-content"><div class="step-action"><p>判定对称性与选高斯面：电荷分布仅与球心距 <span class="math-tex">$r$</span> 有关，具有球对称性，场强沿径向且等球面上大小相等；作半径为 <span class="math-tex">$r$</span> 的同心球面作为高斯面，左端电通量为 <span class="math-tex">$\oint_S \mathbf{E}\cdot d\mathbf{S}=E\cdot 4\pi r^2$</span>。</p></div><div class="step-reason"><strong>理由：</strong><p>必须先论证球对称性，才能把常数 <span class="math-tex">$E$</span> 提出高斯定理左端积分号。</p></div></div></div><div class="step-row" data-step-idx="2"><div class="step-badge">第 2 步</div><div class="step-content"><div class="step-action"><p>求球内场强（<span class="math-tex">$0&lt;r&lt;R$</span>）：以半径 <span class="math-tex">$r'$</span>、厚度 <span class="math-tex">$dr'$</span> 的同心薄球壳为体积元 <span class="math-tex">$dV=4\pi r'^2\,dr'$</span>，积分求出包围电量 <span class="math-tex">$q_{\text{内}}=\int_0^r \frac{A}{r'}\cdot 4\pi r'^2\,dr'=4\pi A\int_0^r r'\,dr'=2\pi A r^2$</span>，代入高斯定理 <span class="math-tex">$E\cdot 4\pi r^2=\frac{2\pi A r^2}{\varepsilon_0}$</span> 解得 <span class="math-tex">$E=\frac{A}{2\varepsilon_0}$</span>（常量），沿径向向外。</p></div><div class="step-reason"><strong>理由：</strong><p>体密度随 <span class="math-tex">$r$</span> 变化，只能逐层对球壳微元积分，绝不能直接乘以球体积 <span class="math-tex">$\frac{4}{3}\pi r^3$</span>。</p></div></div></div><div class="step-row" data-step-idx="3"><div class="step-badge">第 3 步</div><div class="step-content"><div class="step-action"><p>求球外场强（<span class="math-tex">$r&gt;R$</span>）：此时高斯面包围整个带电球体，总电量 <span class="math-tex">$Q=q_{\text{内}}(R)=2\pi A R^2$</span>，代入 <span class="math-tex">$E\cdot 4\pi r^2=\frac{2\pi A R^2}{\varepsilon_0}$</span> 解得 <span class="math-tex">$E=\frac{A R^2}{2\varepsilon_0 r^2}$</span>，沿径向向外。</p></div><div class="step-reason"><strong>理由：</strong><p>球外空间不再包含新电荷，包围总电荷保持定值 <span class="math-tex">$Q$</span>，因此场强按 <span class="math-tex">$1/r^2$</span> 衰减。</p></div></div></div><div class="step-row" data-step-idx="4"><div class="step-badge">第 4 步</div><div class="step-content"><div class="step-action"><p>边界校验与曲线描述：在 <span class="math-tex">$r=R$</span> 处内外两式均给出 <span class="math-tex">$\frac{A}{2\varepsilon_0}$</span>，因为表面无集中面电荷，场强连续；<span class="math-tex">$E\text{–}r$</span> 曲线在 <span class="math-tex">$0&lt;r\le R$</span> 为水平直线，在 <span class="math-tex">$r&gt;R$</span> 按 <span class="math-tex">$1/r^2$</span> 单调递减。</p></div><div class="step-reason"><strong>理由：</strong><p>检查 <span class="math-tex">$r=R$</span> 处左右极限是否一致可快速排查积分系数错误。</p></div></div></div></div><div class="ex-note"><strong>结果检验：</strong>量纲 <span class="math-tex">$[A/\varepsilon_0] = (\text{C/m}^2) / (\text{C}^2\cdot\text{N}^{-1}\cdot\text{m}^{-2}) = \text{N/C}$</span> 正确，且 <span class="math-tex">$r=R$</span> 左右两侧无缝对接。</div><div class="ex-note warn-text"><strong>适用边界：</strong>若误把非均匀密度直接乘球体积写成 <span class="math-tex">$q_{\text{内}}=\frac{A}{r}\cdot\frac{4}{3}\pi r^3=\frac{4}{3}\pi A r^2$</span>，会错算出 <span class="math-tex">$E=\frac{A}{3\varepsilon_0}$</span>；同时当 <span class="math-tex">$r\to 0$</span> 时尽管 <span class="math-tex">$\rho\to\infty$</span>，包围总电荷按 <span class="math-tex">$r^2$</span> 趋零，故场强保持有限常量。</div></section><div class="subsection-title"><h3>举一反三</h3></div><div class="stack-tight">
+</div></div></section><section class="example-box"><div class="ex-head"><div class="ex-title-wrap"><span class="pill pill-accent">例题</span><span class="pill pill-subtle">来自用户材料的改写（习题 01 选择第 8 题与第 14 章球对称高斯定理）</span><h3>例题 2：非均匀带电实心绝缘球体（<span class="math-tex">$\rho = A/r$</span>）的场强分布</h3></div><div class="step-controls"><button type="button" class="btn-ghost step-next-btn">逐步显示</button><button type="button" class="btn-ghost step-all-btn">展开全部</button></div></div><div class="ex-prompt"><p>半径为 <span class="math-tex">$R$</span> 的绝缘实心球体，内部电荷体密度分布为 <span class="math-tex">$\rho(r)=A/r$</span>（<span class="math-tex">$A&gt;0$</span> 为常量），球外为真空。用高斯定理求球内（<span class="math-tex">$0&lt;r&lt;R$</span>）与球外（<span class="math-tex">$r&gt;R$</span>）各点的电场强度大小 <span class="math-tex">$E(r)$</span>，并描述 <span class="math-tex">$E\text{–}r$</span> 曲线特征。</p></div><div class="steps-container" data-visible-steps="4"><div class="steps-hint">点击右上角“显示第 1 步”逐步查看推导，或点“展开全部”查看完整解答。</div><div class="step-row" data-step-idx="1"><div class="step-badge">第 1 步</div><div class="step-content"><div class="step-action"><p>判定对称性与选高斯面：电荷分布仅与球心距 <span class="math-tex">$r$</span> 有关，具有球对称性，场强沿径向且等球面上大小相等；作半径为 <span class="math-tex">$r$</span> 的同心球面作为高斯面，左端电通量为 <span class="math-tex">$\oint_S \mathbf{E}\cdot d\mathbf{S}=E\cdot 4\pi r^2$</span>。</p></div><div class="step-reason"><strong>理由：</strong><p>必须先论证球对称性，才能把常数 <span class="math-tex">$E$</span> 提出高斯定理左端积分号。</p></div></div></div><div class="step-row" data-step-idx="2"><div class="step-badge">第 2 步</div><div class="step-content"><div class="step-action"><p>求球内场强（<span class="math-tex">$0&lt;r&lt;R$</span>）：以半径 <span class="math-tex">$r'$</span>、厚度 <span class="math-tex">$dr'$</span> 的同心薄球壳为体积元 <span class="math-tex">$dV=4\pi r'^2\,dr'$</span>，积分求出包围电量 <span class="math-tex">$q_{\text{内}}=\int_0^r \frac{A}{r'}\cdot 4\pi r'^2\,dr'=4\pi A\int_0^r r'\,dr'=2\pi A r^2$</span>，代入高斯定理 <span class="math-tex">$E\cdot 4\pi r^2=\frac{2\pi A r^2}{\varepsilon_0}$</span> 解得 <span class="math-tex">$E=\frac{A}{2\varepsilon_0}$</span>（常量），沿径向向外。</p></div><div class="step-reason"><strong>理由：</strong><p>体密度随 <span class="math-tex">$r$</span> 变化，只能逐层对球壳微元积分，绝不能直接乘以球体积 <span class="math-tex">$\frac{4}{3}\pi r^3$</span>。</p></div></div></div><div class="step-row" data-step-idx="3"><div class="step-badge">第 3 步</div><div class="step-content"><div class="step-action"><p>求球外场强（<span class="math-tex">$r&gt;R$</span>）：此时高斯面包围整个带电球体，总电量 <span class="math-tex">$Q=q_{\text{内}}(R)=2\pi A R^2$</span>，代入 <span class="math-tex">$E\cdot 4\pi r^2=\frac{2\pi A R^2}{\varepsilon_0}$</span> 解得 <span class="math-tex">$E=\frac{A R^2}{2\varepsilon_0 r^2}$</span>，沿径向向外。</p></div><div class="step-reason"><strong>理由：</strong><p>球外空间不再包含新电荷，包围总电荷保持定值 <span class="math-tex">$Q$</span>，因此场强按 <span class="math-tex">$1/r^2$</span> 衰减。</p></div></div></div><div class="step-row" data-step-idx="4"><div class="step-badge">第 4 步</div><div class="step-content"><div class="step-action"><p>边界校验与曲线描述：在 <span class="math-tex">$r=R$</span> 处内外两式均给出 <span class="math-tex">$\frac{A}{2\varepsilon_0}$</span>，因为表面无集中面电荷，场强连续；<span class="math-tex">$E\text{–}r$</span> 曲线在 <span class="math-tex">$0&lt;r\le R$</span> 为水平直线，在 <span class="math-tex">$r&gt;R$</span> 按 <span class="math-tex">$1/r^2$</span> 单调递减。</p></div><div class="step-reason"><strong>理由：</strong><p>检查 <span class="math-tex">$r=R$</span> 处左右极限是否一致可快速排查积分系数错误。</p></div></div></div></div><div class="ex-note"><strong>结果检验：</strong>量纲 <span class="math-tex">$[A/\varepsilon_0] = (\text{C/m}^2) / (\text{C}^2\cdot\text{N}^{-1}\cdot\text{m}^{-2}) = \text{N/C}$</span> 正确，且 <span class="math-tex">$r=R$</span> 左右两侧无缝对接。</div><div class="ex-note warn-text"><strong>适用边界：</strong>若误把非均匀密度直接乘球体积写成 <span class="math-tex">$q_{\text{内}}=\frac{A}{r}\cdot\frac{4}{3}\pi r^3=\frac{4}{3}\pi A r^2$</span>，会错算出 <span class="math-tex">$E=\frac{A}{3\varepsilon_0}$</span>；同时当 <span class="math-tex">$r\to 0$</span> 时尽管 <span class="math-tex">$\rho\to\infty$</span>，包围总电荷按 <span class="math-tex">$r^2$</span> 趋零，故场强保持有限常量。</div></section><div class="subsection-title"><h3>举一反三</h3></div><div class="stack-tight">
 <article class="exercise-card" data-ex-id="B1">
   <div class="ex-head">
     <div class="ex-title-wrap">
@@ -647,7 +667,11 @@ th { background: var(--surface-soft); font-weight: 600; }
   <div class="ex-prompt"><p>将例题 2 绝缘实心球体的电荷体密度改为 <span class="math-tex">$\rho(r)=Ar$</span>（<span class="math-tex">$A&gt;0$</span> 为常量，<span class="math-tex">$0&lt;r&lt;R$</span>）。补全求球内场强关键步骤：球内半径 <span class="math-tex">$r$</span> 处包围电荷量为 <span class="math-tex">$q_{\text{内}}=\int_0^r (Ar')\cdot(\underline{\qquad})\,dr'=\underline{\qquad}$</span>，由高斯定理得球内 <span class="math-tex">$E(r)=\underline{\qquad}$</span>，对应的 <span class="math-tex">$E\text{–}r$</span> 曲线在 <span class="math-tex">$0&lt;r&lt;R$</span> 段为过原点的 <span class="math-tex">$\underline{\qquad}$</span>。</p></div>
   <div class="ex-compare"><strong>变式对照：</strong>与例题 2 结构完全一致，仅把被积密度由 <span class="math-tex">$A/r$</span> 换成 <span class="math-tex">$Ar$</span>，观察积分幂次与曲线形状变化。</div>
   <div class="scratch-wrap">
-    <textarea class="scratch-input" rows="3" placeholder="在这里写下解题思路、关键步骤或卡壳位置（自动保存在本地浏览器）…"></textarea>
+    <textarea class="scratch-input" rows="3" placeholder="在这里写下作答与步骤（自动本地保存；输入 $$...$$ 或 $...$ 可直接写 Typst 公式并在下方实时预览）…"></textarea>
+    <div class="scratch-preview" hidden>
+      <div class="scratch-preview-label">Typst 公式预览</div>
+      <div class="scratch-preview-body"></div>
+    </div>
   </div>
   <div class="ex-folds">
     <details class="fold-sub"><summary>提示 1</summary><div class="fold-body"><p>提示 1：球壳体积元固定为 <span class="math-tex">$dV=4\pi r'^2\,dr'$</span>。</p></div></details><details class="fold-sub"><summary>提示 2</summary><div class="fold-body"><p>提示 2：积分 <span class="math-tex">$\int_0^r r'^3\,dr' = \frac{r^4}{4}$</span>，再除以 <span class="math-tex">$4\pi\varepsilon_0 r^2$</span>。</p></div></details>
@@ -675,7 +699,11 @@ th { background: var(--surface-soft); font-weight: 600; }
   <div class="ex-prompt"><p>一半径为 <span class="math-tex">$R$</span> 的无限长实心绝缘圆柱体，均匀带有正电荷，电荷体密度为常量 <span class="math-tex">$\rho&gt;0$</span>。用高斯定理求柱内（<span class="math-tex">$r&lt;R$</span>）与柱外（<span class="math-tex">$r&gt;R$</span>）到轴线距离 <span class="math-tex">$r$</span> 处的电场强度 <span class="math-tex">$E(r)$</span>（明确高斯面各面通量贡献），并说明它与“半径为 <span class="math-tex">$R$</span> 的无限长均匀带电圆柱面”在 <span class="math-tex">$r&lt;R$</span> 与 <span class="math-tex">$r=R$</span> 处的 <span class="math-tex">$E\text{–}r$</span> 曲线有何不同。</p></div>
   <div class="ex-compare"><strong>变式对照：</strong>将对称性由球对称切换为轴对称，高斯面从同心球面变为同轴封闭圆柱面，并需交代上下底面通量为零。</div>
   <div class="scratch-wrap">
-    <textarea class="scratch-input" rows="3" placeholder="在这里写下解题思路、关键步骤或卡壳位置（自动保存在本地浏览器）…"></textarea>
+    <textarea class="scratch-input" rows="3" placeholder="在这里写下作答与步骤（自动本地保存；输入 $$...$$ 或 $...$ 可直接写 Typst 公式并在下方实时预览）…"></textarea>
+    <div class="scratch-preview" hidden>
+      <div class="scratch-preview-label">Typst 公式预览</div>
+      <div class="scratch-preview-body"></div>
+    </div>
   </div>
   <div class="ex-folds">
     <details class="fold-sub"><summary>提示 1</summary><div class="fold-body"><p>提示 1：选取与轴线共轴、半径为 <span class="math-tex">$r$</span>、高为 <span class="math-tex">$h$</span> 的封闭圆柱面作为高斯面，说明上下底面通量为 <span class="math-tex">$0$</span>、侧面通量为 <span class="math-tex">$E\cdot 2\pi r h$</span>。</p></div></details><details class="fold-sub"><summary>提示 2</summary><div class="fold-body"><p>提示 2：分别算出长度为 <span class="math-tex">$h$</span> 的圆柱内包围电荷 <span class="math-tex">$q_{\text{内}}$</span>，再对比空心圆柱面在 <span class="math-tex">$r&lt;R$</span> 与 <span class="math-tex">$r=R$</span> 的特征。</p></div></details>
@@ -793,7 +821,7 @@ th { background: var(--surface-soft); font-weight: 600; }
       });
     })();
   </script>
-</div></div></section><section class="example-box"><div class="ex-head"><div class="ex-title-wrap"><span class="pill pill-accent">例题</span><span class="pill pill-subtle">来自用户材料的改写（习题 01 选择第 11 题）</span><h3>例题 3：正方体顶点放置点电荷 <span class="math-tex">$+q$</span> 时的侧面电通量</h3></div><div class="step-controls"><button type="button" class="btn-ghost step-next-btn">逐步显示</button><button type="button" class="btn-ghost step-all-btn">展开全部</button></div></div><div class="ex-prompt"><p>一边长为 <span class="math-tex">$a$</span> 的正方体，在其一个顶点 <span class="math-tex">$A$</span> 处放置一点电荷 <span class="math-tex">$+q$</span>（规定正方体外法向为正方向）。求（1）通过正方体中包含顶点 <span class="math-tex">$A$</span> 的任一侧面的电通量；（2）通过正方体中不包含顶点 <span class="math-tex">$A$</span> 的任一侧面的电通量。</p></div><div class="steps-container" data-visible-steps="4"><div class="step-row" data-step-idx="1"><div class="step-badge">第 1 步</div><div class="step-content"><div class="step-action"><p>分析过顶点 <span class="math-tex">$A$</span> 的三个侧面：从点电荷 <span class="math-tex">$A$</span> 指向这些侧面上任意面元 <span class="math-tex">$dS$</span> 的矢径 <span class="math-tex">$\mathbf{r}$</span> 都位于该侧面平面内，而侧面法线 <span class="math-tex">$d\mathbf{S}$</span> 垂直于该平面，故处处有 <span class="math-tex">$\mathbf{E}\perp d\mathbf{S}$</span>，从而 <span class="math-tex">$\Phi_{\text{过 }A}=\int \mathbf{E}\cdot d\mathbf{S}=0$</span>。</p></div><div class="step-reason"><strong>理由：</strong><p>点电荷发出的电场线沿径向与过电荷的平面完全共面，不会穿过平面。</p></div></div></div><div class="step-row" data-step-idx="2"><div class="step-badge">第 2 步</div><div class="step-content"><div class="step-action"><p>补成中心对称大立方体：以 <span class="math-tex">$A$</span> 为中心用 <span class="math-tex">$2\times 2\times 2=8$</span> 个边长为 <span class="math-tex">$a$</span> 的相同小正方体，拼成一个边长为 <span class="math-tex">$2a$</span> 且中心正好位于 <span class="math-tex">$+q$</span> 处的大闭合正方体。</p></div><div class="step-reason"><strong>理由：</strong><p>让点电荷恰好落在完整闭合面的几何中心，才能使用对称面均分。</p></div></div></div><div class="step-row" data-step-idx="3"><div class="step-badge">第 3 步</div><div class="step-content"><div class="step-action"><p>清点等价面个数并均分：大闭合正方体总通量 <span class="math-tex">$\Phi_{\text{总}}=\frac{q}{\varepsilon_0}$</span>；大立方体共有 <span class="math-tex">$6$</span> 个大外表面，每个大外表面由 <span class="math-tex">$4$</span> 个边长为 <span class="math-tex">$a$</span> 的小正方形构成，全表面共 <span class="math-tex">$6\times 4=24$</span> 个与 <span class="math-tex">$A$</span> 相对位置等价的小侧面，故每个不过 <span class="math-tex">$A$</span> 的侧面通量为 <span class="math-tex">$\Phi_{\text{不过 }A}=\frac{1}{24}\cdot\frac{q}{\varepsilon_0}=\frac{q}{24\varepsilon_0}$</span>。</p></div><div class="step-reason"><strong>理由：</strong><p>必须按构成大立方体外表面的小正方体侧面总数 <span class="math-tex">$24$</span> 均分，内部公共隔板通量为零且不属外表面。</p></div></div></div><div class="step-row" data-step-idx="4"><div class="step-badge">第 4 步</div><div class="step-content"><div class="step-action"><p>立体角交叉检验：单个小正方体以 <span class="math-tex">$A$</span> 为顶点占据全空间立体角的 <span class="math-tex">$\frac{1}{8}$</span>，穿过单个小正方体全闭合面的净通量为 <span class="math-tex">$\frac{q}{8\varepsilon_0}$</span>；其中 <span class="math-tex">$3$</span> 个过 <span class="math-tex">$A$</span> 的面通量为 <span class="math-tex">$0$</span>，余下 <span class="math-tex">$3$</span> 个不过 <span class="math-tex">$A$</span> 的面均分总净通量，每个面为 <span class="math-tex">$\frac{1}{3}\cdot\frac{q}{8\varepsilon_0}=\frac{q}{24\varepsilon_0}$</span>。</p></div><div class="step-reason"><strong>理由：</strong><p>两种独立视角结果完全一致，可防止计数出错。</p></div></div></div></div><div class="ex-note"><strong>结果检验：</strong>全小正方体 <span class="math-tex">$6$</span> 个面通量之和为 <span class="math-tex">$3\times 0 + 3\times\frac{q}{24\varepsilon_0}=\frac{q}{8\varepsilon_0}$</span>，正好匹配顶点 <span class="math-tex">$1/8$</span> 立体角。</div><div class="ex-note warn-text"><strong>适用边界：</strong>常见失误是未先把大立方体大面拆成 <span class="math-tex">$4$</span> 个小面而错除以 <span class="math-tex">$6$</span>（误得 <span class="math-tex">$\frac{q}{6\varepsilon_0}$</span>），或误把过 <span class="math-tex">$A$</span> 的 <span class="math-tex">$3$</span> 个面也纳入均分。</div></section><div class="subsection-title"><h3>举一反三</h3></div><div class="stack-tight">
+</div></div></section><section class="example-box"><div class="ex-head"><div class="ex-title-wrap"><span class="pill pill-accent">例题</span><span class="pill pill-subtle">来自用户材料的改写（习题 01 选择第 11 题）</span><h3>例题 3：正方体顶点放置点电荷 <span class="math-tex">$+q$</span> 时的侧面电通量</h3></div><div class="step-controls"><button type="button" class="btn-ghost step-next-btn">逐步显示</button><button type="button" class="btn-ghost step-all-btn">展开全部</button></div></div><div class="ex-prompt"><p>一边长为 <span class="math-tex">$a$</span> 的正方体，在其一个顶点 <span class="math-tex">$A$</span> 处放置一点电荷 <span class="math-tex">$+q$</span>（规定正方体外法向为正方向）。求（1）通过正方体中包含顶点 <span class="math-tex">$A$</span> 的任一侧面的电通量；（2）通过正方体中不包含顶点 <span class="math-tex">$A$</span> 的任一侧面的电通量。</p></div><div class="steps-container" data-visible-steps="4"><div class="steps-hint">点击右上角“显示第 1 步”逐步查看推导，或点“展开全部”查看完整解答。</div><div class="step-row" data-step-idx="1"><div class="step-badge">第 1 步</div><div class="step-content"><div class="step-action"><p>分析过顶点 <span class="math-tex">$A$</span> 的三个侧面：从点电荷 <span class="math-tex">$A$</span> 指向这些侧面上任意面元 <span class="math-tex">$dS$</span> 的矢径 <span class="math-tex">$\mathbf{r}$</span> 都位于该侧面平面内，而侧面法线 <span class="math-tex">$d\mathbf{S}$</span> 垂直于该平面，故处处有 <span class="math-tex">$\mathbf{E}\perp d\mathbf{S}$</span>，从而 <span class="math-tex">$\Phi_{\text{过 }A}=\int \mathbf{E}\cdot d\mathbf{S}=0$</span>。</p></div><div class="step-reason"><strong>理由：</strong><p>点电荷发出的电场线沿径向与过电荷的平面完全共面，不会穿过平面。</p></div></div></div><div class="step-row" data-step-idx="2"><div class="step-badge">第 2 步</div><div class="step-content"><div class="step-action"><p>补成中心对称大立方体：以 <span class="math-tex">$A$</span> 为中心用 <span class="math-tex">$2\times 2\times 2=8$</span> 个边长为 <span class="math-tex">$a$</span> 的相同小正方体，拼成一个边长为 <span class="math-tex">$2a$</span> 且中心正好位于 <span class="math-tex">$+q$</span> 处的大闭合正方体。</p></div><div class="step-reason"><strong>理由：</strong><p>让点电荷恰好落在完整闭合面的几何中心，才能使用对称面均分。</p></div></div></div><div class="step-row" data-step-idx="3"><div class="step-badge">第 3 步</div><div class="step-content"><div class="step-action"><p>清点等价面个数并均分：大闭合正方体总通量 <span class="math-tex">$\Phi_{\text{总}}=\frac{q}{\varepsilon_0}$</span>；大立方体共有 <span class="math-tex">$6$</span> 个大外表面，每个大外表面由 <span class="math-tex">$4$</span> 个边长为 <span class="math-tex">$a$</span> 的小正方形构成，全表面共 <span class="math-tex">$6\times 4=24$</span> 个与 <span class="math-tex">$A$</span> 相对位置等价的小侧面，故每个不过 <span class="math-tex">$A$</span> 的侧面通量为 <span class="math-tex">$\Phi_{\text{不过 }A}=\frac{1}{24}\cdot\frac{q}{\varepsilon_0}=\frac{q}{24\varepsilon_0}$</span>。</p></div><div class="step-reason"><strong>理由：</strong><p>必须按构成大立方体外表面的小正方体侧面总数 <span class="math-tex">$24$</span> 均分，内部公共隔板通量为零且不属外表面。</p></div></div></div><div class="step-row" data-step-idx="4"><div class="step-badge">第 4 步</div><div class="step-content"><div class="step-action"><p>立体角交叉检验：单个小正方体以 <span class="math-tex">$A$</span> 为顶点占据全空间立体角的 <span class="math-tex">$\frac{1}{8}$</span>，穿过单个小正方体全闭合面的净通量为 <span class="math-tex">$\frac{q}{8\varepsilon_0}$</span>；其中 <span class="math-tex">$3$</span> 个过 <span class="math-tex">$A$</span> 的面通量为 <span class="math-tex">$0$</span>，余下 <span class="math-tex">$3$</span> 个不过 <span class="math-tex">$A$</span> 的面均分总净通量，每个面为 <span class="math-tex">$\frac{1}{3}\cdot\frac{q}{8\varepsilon_0}=\frac{q}{24\varepsilon_0}$</span>。</p></div><div class="step-reason"><strong>理由：</strong><p>两种独立视角结果完全一致，可防止计数出错。</p></div></div></div></div><div class="ex-note"><strong>结果检验：</strong>全小正方体 <span class="math-tex">$6$</span> 个面通量之和为 <span class="math-tex">$3\times 0 + 3\times\frac{q}{24\varepsilon_0}=\frac{q}{8\varepsilon_0}$</span>，正好匹配顶点 <span class="math-tex">$1/8$</span> 立体角。</div><div class="ex-note warn-text"><strong>适用边界：</strong>常见失误是未先把大立方体大面拆成 <span class="math-tex">$4$</span> 个小面而错除以 <span class="math-tex">$6$</span>（误得 <span class="math-tex">$\frac{q}{6\varepsilon_0}$</span>），或误把过 <span class="math-tex">$A$</span> 的 <span class="math-tex">$3$</span> 个面也纳入均分。</div></section><div class="subsection-title"><h3>举一反三</h3></div><div class="stack-tight">
 <article class="exercise-card" data-ex-id="C1">
   <div class="ex-head">
     <div class="ex-title-wrap">
@@ -806,7 +834,11 @@ th { background: var(--surface-soft); font-weight: 600; }
   <div class="ex-prompt"><p>有一边长为 <span class="math-tex">$a$</span> 的正方形平面，在其中垂线上距中心 <span class="math-tex">$O$</span> 点 <span class="math-tex">$\frac{a}{2}$</span> 处放置一电荷为 <span class="math-tex">$+q$</span> 的点电荷（法向取背离 <span class="math-tex">$+q$</span> 一侧）。补全求通过该正方形平面电通量的步骤：以 <span class="math-tex">$+q$</span> 为中心，用 <span class="math-tex">$\underline{\qquad}$</span> 个相同的该正方形拼成一个边长为 <span class="math-tex">$a$</span> 的封闭 <span class="math-tex">$\underline{\qquad}$</span>，该闭合面总通量 <span class="math-tex">$\Phi_{\text{总}}=\underline{\qquad}$</span>，由对称性得通过原正方形平面的电通量 <span class="math-tex">$\Phi_e=\underline{\qquad}$</span>。</p></div>
   <div class="ex-compare"><strong>变式对照：</strong>与例题 3 同样构造成闭合正方体，但本题点电荷处于体心位置、没有过电荷平面，直接 6 面均分。</div>
   <div class="scratch-wrap">
-    <textarea class="scratch-input" rows="3" placeholder="在这里写下解题思路、关键步骤或卡壳位置（自动保存在本地浏览器）…"></textarea>
+    <textarea class="scratch-input" rows="3" placeholder="在这里写下作答与步骤（自动本地保存；输入 $$...$$ 或 $...$ 可直接写 Typst 公式并在下方实时预览）…"></textarea>
+    <div class="scratch-preview" hidden>
+      <div class="scratch-preview-label">Typst 公式预览</div>
+      <div class="scratch-preview-body"></div>
+    </div>
   </div>
   <div class="ex-folds">
     <details class="fold-sub"><summary>提示 1</summary><div class="fold-body"><p>提示 1：正方体中心到 6 个正方形面中心的垂距恰好都是边长的一半 <span class="math-tex">$a/2$</span>。</p></div></details><details class="fold-sub"><summary>提示 2</summary><div class="fold-body"><p>提示 2：封闭面只包含 1 个点电荷 <span class="math-tex">$+q$</span>，将总通量除以等价面个数 <span class="math-tex">$6$</span>。</p></div></details>
@@ -834,7 +866,11 @@ th { background: var(--surface-soft); font-weight: 600; }
   <div class="ex-prompt"><p>一半径为 <span class="math-tex">$R$</span>、高为 <span class="math-tex">$h$</span> 的开口半圆柱形薄壳（不含上下半圆底面，也不含纵剖面），在其中心轴线上放置一根无限长均匀带正电细直线，电荷线密度为 <span class="math-tex">$\lambda&gt;0$</span>。取向外法向为正方向，求通过该半圆柱壳侧面的电通量 <span class="math-tex">$\Phi_e$</span>；并说明若把无限长带电直线改为恰好与薄壳等高（长为 <span class="math-tex">$h$</span>）的有限长均匀带电线段，上述均分结果是否仍然成立及理由。</p></div>
   <div class="ex-compare"><strong>变式对照：</strong>补面体从立方体变为圆柱体，同时直接考查无限长条件被破坏时为何不能再把底面当成零通量面。</div>
   <div class="scratch-wrap">
-    <textarea class="scratch-input" rows="3" placeholder="在这里写下解题思路、关键步骤或卡壳位置（自动保存在本地浏览器）…"></textarea>
+    <textarea class="scratch-input" rows="3" placeholder="在这里写下作答与步骤（自动本地保存；输入 $$...$$ 或 $...$ 可直接写 Typst 公式并在下方实时预览）…"></textarea>
+    <div class="scratch-preview" hidden>
+      <div class="scratch-preview-label">Typst 公式预览</div>
+      <div class="scratch-preview-body"></div>
+    </div>
   </div>
   <div class="ex-folds">
     <details class="fold-sub"><summary>提示 1</summary><div class="fold-body"><p>提示 1：把开口半圆柱沿对称轴补成半径 <span class="math-tex">$R$</span>、高 <span class="math-tex">$h$</span> 的完整闭合圆柱面，先分析上下两个圆形底面的通量是否为 <span class="math-tex">$0$</span>。</p></div></details><details class="fold-sub"><summary>提示 2</summary><div class="fold-body"><p>提示 2：换成等高有限长线段后，思考靠近两端点的电场线会不会斜着穿出上下底面。</p></div></details>
@@ -863,7 +899,11 @@ th { background: var(--surface-soft); font-weight: 600; }
   <div class="ex-prompt"><p>在直角坐标系中，<span class="math-tex">$x$</span> 轴上 <span class="math-tex">$(-a,0)$</span> 处放置点电荷 <span class="math-tex">$-q$</span>，<span class="math-tex">$(+a,0)$</span> 处放置点电荷 <span class="math-tex">$+q$</span>（<span class="math-tex">$q&gt;0$</span>）。求 <span class="math-tex">$y$</span> 轴上一点 <span class="math-tex">$P(0,y)$</span> 在满足 <span class="math-tex">$y\gg a$</span> 条件下的电场强度大小与方向： (A) <span class="math-tex">$\frac{q}{4\pi\varepsilon_0 y^2}$</span>，沿 <span class="math-tex">$+x$</span> 方向 (B) <span class="math-tex">$\frac{qa}{2\pi\varepsilon_0 y^3}$</span>，沿 <span class="math-tex">$-x$</span> 方向 (C) <span class="math-tex">$\frac{qa}{4\pi\varepsilon_0 y^3}$</span>，沿 <span class="math-tex">$-x$</span> 方向 (D) <span class="math-tex">$\frac{qa}{2\pi\varepsilon_0 y^3}$</span>，沿 <span class="math-tex">$+x$</span> 方向</p></div>
   <div class="ex-compare"><strong>变式对照：</strong>可选直接矢量分量叠加或利用电偶极子中垂线快结论 <span class="math-tex">$\mathbf{E}=-\mathbf{p}/(4\pi\varepsilon_0 y^3)$</span> 交叉验算。</div>
   <div class="scratch-wrap">
-    <textarea class="scratch-input" rows="3" placeholder="在这里写下解题思路、关键步骤或卡壳位置（自动保存在本地浏览器）…"></textarea>
+    <textarea class="scratch-input" rows="3" placeholder="在这里写下作答与步骤（自动本地保存；输入 $$...$$ 或 $...$ 可直接写 Typst 公式并在下方实时预览）…"></textarea>
+    <div class="scratch-preview" hidden>
+      <div class="scratch-preview-label">Typst 公式预览</div>
+      <div class="scratch-preview-body"></div>
+    </div>
   </div>
   <div class="ex-folds">
     <details class="fold-sub"><summary>提示 1</summary><div class="fold-body"><p>提示 1：正电荷在 <span class="math-tex">$(+a,0)$</span> 对中垂线 <span class="math-tex">$P(0,y)$</span> 推斥，负电荷在 <span class="math-tex">$(-a,0)$</span> 对 <span class="math-tex">$P(0,y)$</span> 吸引，观察两矢量叠加后的 <span class="math-tex">$x$</span> 与 <span class="math-tex">$y$</span> 方向。</p></div></details><details class="fold-sub"><summary>提示 2</summary><div class="fold-body"><p>提示 2：注意两电荷之间总距离 <span class="math-tex">$l=2a$</span>，而非 <span class="math-tex">$a$</span>；远场中垂线按 <span class="math-tex">$1/y^3$</span> 衰减。</p></div></details>
@@ -890,7 +930,11 @@ th { background: var(--surface-soft); font-weight: 600; }
   <div class="ex-prompt"><p>两根相互平行的无限长均匀带正电细直线 1 和 2 相距为 <span class="math-tex">$d$</span>，电荷线密度分别为 <span class="math-tex">$\lambda_1=2\lambda_0$</span> 和 <span class="math-tex">$\lambda_2=3\lambda_0$</span>（<span class="math-tex">$\lambda_0&gt;0$</span>）。求两直线之间合电场强度为零的点到直线 1 的距离 <span class="math-tex">$x$</span>。</p></div>
   <div class="ex-compare"><strong>变式对照：</strong>先调用 P02 轴对称无限长带电直线结论 <span class="math-tex">$E=\frac{\lambda}{2\pi\varepsilon_0 r}$</span>，再用 P01 矢量叠加列平衡方程。</div>
   <div class="scratch-wrap">
-    <textarea class="scratch-input" rows="3" placeholder="在这里写下解题思路、关键步骤或卡壳位置（自动保存在本地浏览器）…"></textarea>
+    <textarea class="scratch-input" rows="3" placeholder="在这里写下作答与步骤（自动本地保存；输入 $$...$$ 或 $...$ 可直接写 Typst 公式并在下方实时预览）…"></textarea>
+    <div class="scratch-preview" hidden>
+      <div class="scratch-preview-label">Typst 公式预览</div>
+      <div class="scratch-preview-body"></div>
+    </div>
   </div>
   <div class="ex-folds">
     <details class="fold-sub"><summary>提示 1</summary><div class="fold-body"><p>提示 1：在两带正电直线之间的连线上，两根直线产生的场强方向相反，因此令大小相等即可。</p></div></details><details class="fold-sub"><summary>提示 2</summary><div class="fold-body"><p>提示 2：列出 <span class="math-tex">$\frac{\lambda_1}{2\pi\varepsilon_0 x} = \frac{\lambda_2}{2\pi\varepsilon_0(d-x)}$</span> 并代入 <span class="math-tex">$\lambda_1=2\lambda_0,\lambda_2=3\lambda_0$</span>。</p></div></details>
@@ -916,7 +960,11 @@ th { background: var(--surface-soft); font-weight: 600; }
   <div class="ex-prompt"><p>关于真空静电场与高斯定理，下列说法正确的是： (A) 半径为 <span class="math-tex">$R$</span>、体密度为 <span class="math-tex">$\rho(r)=A/r$</span>（<span class="math-tex">$A&gt;0$</span>）的绝缘实心球体，内部场强大小与 <span class="math-tex">$r$</span> 成正比 (B) 位于 <span class="math-tex">$x=0$</span> 处的无限大均匀带正电平面，若规定 <span class="math-tex">$+x$</span> 方向为正，则坐标轴上场强 <span class="math-tex">$E_x(x)$</span> 在平面两侧同为正值常量 (C) 闭合高斯面上某点场强为零不能推出面内净电荷为零，但若高斯面上处处场强为零则面内净电荷必为零 (D) 在高斯面外部再放入一个点电荷时，高斯面上各点场强大小与通过该闭合面的总通量均保持不变</p></div>
   <div class="ex-compare"><strong>变式对照：</strong>把非均匀球内分布、带电平面正负号与高斯定理内外电荷辨析集中在一道辨析题里自检。</div>
   <div class="scratch-wrap">
-    <textarea class="scratch-input" rows="3" placeholder="在这里写下解题思路、关键步骤或卡壳位置（自动保存在本地浏览器）…"></textarea>
+    <textarea class="scratch-input" rows="3" placeholder="在这里写下作答与步骤（自动本地保存；输入 $$...$$ 或 $...$ 可直接写 Typst 公式并在下方实时预览）…"></textarea>
+    <div class="scratch-preview" hidden>
+      <div class="scratch-preview-label">Typst 公式预览</div>
+      <div class="scratch-preview-body"></div>
+    </div>
   </div>
   <div class="ex-folds">
     <details class="fold-sub"><summary>提示 1</summary><div class="fold-body"><p>提示 1：回忆例题 2 中 <span class="math-tex">$\rho(r)=A/r$</span> 的球内场强结论，以及正电平面在 <span class="math-tex">$x&lt;0$</span> 一侧电场线指向何方。</p></div></details><details class="fold-sub"><summary>提示 2</summary><div class="fold-body"><p>提示 2：区分“高斯面上某点 <span class="math-tex">$\mathbf{E}=\mathbf{0}$</span>”、“面上处处 <span class="math-tex">$\mathbf{E}=\mathbf{0}$</span>”与“总电通量 <span class="math-tex">$\Phi_e=0$</span>”三者的逻辑关系。</p></div></details>
@@ -943,7 +991,11 @@ th { background: var(--surface-soft); font-weight: 600; }
   <div class="ex-prompt"><p>在边长为 <span class="math-tex">$a$</span> 的正方体的一个顶点 <span class="math-tex">$A$</span> 处放置点电荷 <span class="math-tex">$+q$</span>，同时在正方体的几何中心 <span class="math-tex">$O$</span> 处放置点电荷 <span class="math-tex">$-q$</span>（规定正方体外法向为正方向）。求：（1）通过包含顶点 <span class="math-tex">$A$</span> 的任一侧面的电通量；（2）通过不包含顶点 <span class="math-tex">$A$</span> 的任一侧面的电通量；并用一句话说明本题中补面法与通量叠加的依据。</p></div>
   <div class="ex-compare"><strong>变式对照：</strong>将例题 3（顶点 <span class="math-tex">$+q$</span>）与中心对称（体心 <span class="math-tex">$-q$</span>）组合，训练多源叠加与全正方体闭合通量自检。</div>
   <div class="scratch-wrap">
-    <textarea class="scratch-input" rows="3" placeholder="在这里写下解题思路、关键步骤或卡壳位置（自动保存在本地浏览器）…"></textarea>
+    <textarea class="scratch-input" rows="3" placeholder="在这里写下作答与步骤（自动本地保存；输入 $$...$$ 或 $...$ 可直接写 Typst 公式并在下方实时预览）…"></textarea>
+    <div class="scratch-preview" hidden>
+      <div class="scratch-preview-label">Typst 公式预览</div>
+      <div class="scratch-preview-body"></div>
+    </div>
   </div>
   <div class="ex-folds">
     <details class="fold-sub"><summary>提示 1</summary><div class="fold-body"><p>提示 1：利用电通量叠加原理，把顶点 <span class="math-tex">$+q$</span> 和中心 <span class="math-tex">$-q$</span> 分别单独穿过各侧面的通量算出来再相加。</p></div></details><details class="fold-sub"><summary>提示 2</summary><div class="fold-body"><p>提示 2：算出两问答案后，把 <span class="math-tex">$3$</span> 个过 <span class="math-tex">$A$</span> 面和 <span class="math-tex">$3$</span> 个不过 <span class="math-tex">$A$</span> 面的通量全加起来，检验是否等于 <span class="math-tex">$(-q + q/8)/\varepsilon_0$</span>。</p></div></details>
@@ -975,7 +1027,11 @@ th { background: var(--surface-soft); font-weight: 600; }
   <div class="ex-prompt"><p>一半径为 <span class="math-tex">$R$</span> 的四分之一细圆弧位于 <span class="math-tex">$xOy$</span> 平面第一象限内（圆心在原点 <span class="math-tex">$O$</span>，<span class="math-tex">$0\le\theta\le\pi/2$</span>，极角 <span class="math-tex">$\theta$</span> 自 <span class="math-tex">$+x$</span> 轴逆时针量起），圆弧上电荷线密度分布为 <span class="math-tex">$\lambda(\theta)=\lambda_0\sin\theta$</span>（<span class="math-tex">$\lambda_0&gt;0$</span>）。按微元积分四步规范求圆心 <span class="math-tex">$O$</span> 处的电场强度 <span class="math-tex">$\mathbf{E}$</span>（须写清微元表达式、分量积分上下限、矢量表达式、大小与方向）。</p></div>
   <div class="ex-compare"><strong>变式对照：</strong>四分之一圆弧在第一象限失去全部轴对称性，<span class="math-tex">$E_x$</span> 与 <span class="math-tex">$E_y$</span> 均非零，用来检验标准四步采分表达。</div>
   <div class="scratch-wrap">
-    <textarea class="scratch-input" rows="3" placeholder="在这里写下解题思路、关键步骤或卡壳位置（自动保存在本地浏览器）…"></textarea>
+    <textarea class="scratch-input" rows="3" placeholder="在这里写下作答与步骤（自动本地保存；输入 $$...$$ 或 $...$ 可直接写 Typst 公式并在下方实时预览）…"></textarea>
+    <div class="scratch-preview" hidden>
+      <div class="scratch-preview-label">Typst 公式预览</div>
+      <div class="scratch-preview-body"></div>
+    </div>
   </div>
   <div class="ex-folds">
     <details class="fold-sub"><summary>提示 1</summary><div class="fold-body"><p>提示 1：微元 <span class="math-tex">$dq=\lambda_0\sin\theta\cdot R\,d\theta$</span>，单位矢量 <span class="math-tex">$\hat{\mathbf{r}}=(-\cos\theta,-\sin\theta)$</span>，积分上下限为 <span class="math-tex">$[0, \pi/2]$</span>。</p></div></details><details class="fold-sub"><summary>提示 2</summary><div class="fold-body"><p>提示 2：分别计算 <span class="math-tex">$\int_0^{\pi/2}\sin\theta\cos\theta\,d\theta=\frac{1}{2}$</span> 与 <span class="math-tex">$\int_0^{\pi/2}\sin^2\theta\,d\theta=\frac{\pi}{4}$</span>。</p></div></details>
@@ -1008,7 +1064,11 @@ th { background: var(--surface-soft); font-weight: 600; }
   <div class="ex-prompt"><p>有两个无限长同轴均匀带电薄圆柱面，内柱面半径为 <span class="math-tex">$R_1$</span>、单位长度电荷量为 <span class="math-tex">$+\lambda$</span>，外柱面半径为 <span class="math-tex">$R_2$</span>（<span class="math-tex">$R_2&gt;R_1$</span>）、单位长度电荷量为 <span class="math-tex">$-3\lambda$</span>（<span class="math-tex">$\lambda&gt;0$</span>）。 （1）用真空高斯定理分段求出 <span class="math-tex">$r&lt;R_1$</span>、<span class="math-tex">$R_1&lt;r&lt;R_2$</span>、<span class="math-tex">$r&gt;R_2$</span> 三个区域的电场强度大小与方向； （2）手绘本题同轴圆柱面的 <span class="math-tex">$E\text{–}r$</span> 大小分布草图，并在旁另画均匀带电球面与均匀带电实心球体（半径均记为 <span class="math-tex">$R$</span>）的 <span class="math-tex">$E\text{–}r$</span> 大小对比草图，标明各段函数关系与跳变或连续特征。</p></div>
   <div class="ex-compare"><strong>变式对照：</strong>验收轴对称多壳层净电荷代数求和（注意外区负净电荷导致方向翻转），并与单元 2 交互控件中的球对称曲线对照记忆。</div>
   <div class="scratch-wrap">
-    <textarea class="scratch-input" rows="3" placeholder="在这里写下解题思路、关键步骤或卡壳位置（自动保存在本地浏览器）…"></textarea>
+    <textarea class="scratch-input" rows="3" placeholder="在这里写下作答与步骤（自动本地保存；输入 $$...$$ 或 $...$ 可直接写 Typst 公式并在下方实时预览）…"></textarea>
+    <div class="scratch-preview" hidden>
+      <div class="scratch-preview-label">Typst 公式预览</div>
+      <div class="scratch-preview-body"></div>
+    </div>
   </div>
   <div class="ex-folds">
     <details class="fold-sub"><summary>提示 1</summary><div class="fold-body"><p>提示 1：选半径为 <span class="math-tex">$r$</span>、高为 <span class="math-tex">$h$</span> 的同轴闭合圆柱面作为高斯面，在三个区域分别计算 <span class="math-tex">$q_{\text{内}}$</span>。</p></div></details><details class="fold-sub"><summary>提示 2</summary><div class="fold-body"><p>提示 2：当 <span class="math-tex">$r&gt;R_2$</span> 时，包围总电荷为 <span class="math-tex">$(+\lambda - 3\lambda)h = -2\lambda h$</span>，注意说明大小翻倍且方向改为径向向内。</p></div></details>
@@ -1071,6 +1131,67 @@ th { background: var(--surface-soft); font-weight: 600; }
       document.body.removeChild(ta);
       done();
     }
+    function escapeHtml(str) {
+      return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+    function renderTypstSegment(code, displayMode) {
+      const trimmed = code.trim();
+      if (!trimmed) {
+        return '<span class="typst-empty">（在 $$...$$ 内输入 Typst 公式，此处将实时渲染）</span>';
+      }
+      if (typeof window.typst2tex === 'function' && typeof window.katex === 'object' && typeof window.katex.renderToString === 'function') {
+        try {
+          const tex = window.typst2tex(trimmed);
+          const rendered = window.katex.renderToString(tex, { displayMode, throwOnError: false });
+          return displayMode ? `<div class="typst-block">${rendered}</div>` : `<span class="typst-inline">${rendered}</span>`;
+        } catch (_e) {
+          return `<code class="typst-fallback">${escapeHtml(trimmed)}</code>`;
+        }
+      }
+      return `<code class="typst-fallback">${escapeHtml(trimmed)}</code>`;
+    }
+    function renderTypstPreview(ta) {
+      const wrap = ta.closest('.scratch-wrap');
+      if (!wrap) return;
+      const preview = wrap.querySelector('.scratch-preview');
+      const body = wrap.querySelector('.scratch-preview-body');
+      if (!preview || !body) return;
+      const val = (ta.value || '').replace(/\r\n/g, '\n');
+      if (!val.includes('$')) {
+        preview.hidden = true;
+        body.innerHTML = '';
+        return;
+      }
+      preview.hidden = false;
+      const tokenRe = /([$][$][\s\S]*?[$][$]|[$][^$\n]+?[$])/g;
+      let lastIndex = 0;
+      let hasFormula = false;
+      const chunks = [];
+      let m;
+      while ((m = tokenRe.exec(val)) !== null) {
+        if (m.index > lastIndex) {
+          chunks.push(escapeHtml(val.slice(lastIndex, m.index)).replace(/\n/g, '<br>'));
+        }
+        const tok = m[0];
+        hasFormula = true;
+        if (tok.startsWith('$$')) {
+          chunks.push(renderTypstSegment(tok.slice(2, -2), true));
+        } else {
+          chunks.push(renderTypstSegment(tok.slice(1, -1), false));
+        }
+        lastIndex = tokenRe.lastIndex;
+      }
+      if (lastIndex < val.length) {
+        chunks.push(escapeHtml(val.slice(lastIndex)).replace(/\n/g, '<br>'));
+      }
+      if (!hasFormula) {
+        chunks.push('<div class="typst-empty">（请补全配对的 $$...$$ 或 $...$ 以渲染 Typst 公式）</div>');
+      }
+      body.innerHTML = chunks.join('');
+    }
+    function refreshAllTypstPreviews() {
+      document.querySelectorAll('.scratch-input').forEach(ta => renderTypstPreview(ta));
+    }
     document.addEventListener('DOMContentLoaded', () => {
       if (typeof renderMathInElement === 'function') {
         renderMathInElement(document.body, {
@@ -1081,6 +1202,7 @@ th { background: var(--surface-soft); font-weight: 600; }
           throwOnError: false
         });
       }
+      refreshAllTypstPreviews();
     });
     
 (() => {
@@ -1115,9 +1237,11 @@ th { background: var(--surface-soft); font-weight: 600; }
     const ta = card.querySelector('.scratch-input');
     if (ta) {
       ta.value = state.drafts[id] || '';
+      renderTypstPreview(ta);
       ta.addEventListener('input', () => {
         state.drafts[id] = ta.value;
         saveState(state);
+        renderTypstPreview(ta);
       });
     }
   });
@@ -1125,13 +1249,23 @@ th { background: var(--surface-soft); font-weight: 600; }
   document.querySelectorAll('.example-box').forEach(box => {
     const rows = [...box.querySelectorAll('.step-row')];
     if (!rows.length) return;
+    const hint = box.querySelector('.steps-hint');
+    const nextBtn = box.querySelector('.step-next-btn');
+    const allBtn = box.querySelector('.step-all-btn');
     let shown = 0;
     function renderSteps() {
       rows.forEach((r, idx) => { r.hidden = idx >= shown; });
+      if (hint) hint.hidden = shown > 0;
+      if (nextBtn) {
+        if (shown === 0) nextBtn.textContent = `显示第 1 步 (0/${rows.length})`;
+        else if (shown < rows.length) nextBtn.textContent = `显示第 ${shown + 1} 步 (${shown}/${rows.length})`;
+        else nextBtn.textContent = `从第 1 步重看 (${rows.length}/${rows.length})`;
+      }
+      if (allBtn) {
+        allBtn.textContent = shown === rows.length ? '收起全部' : '展开全部';
+      }
     }
     renderSteps();
-    const nextBtn = box.querySelector('.step-next-btn');
-    const allBtn = box.querySelector('.step-all-btn');
     if (nextBtn) {
       nextBtn.addEventListener('click', () => {
         shown = shown < rows.length ? shown + 1 : 1;
@@ -1147,12 +1281,19 @@ th { background: var(--surface-soft); font-weight: 600; }
   });
 
   document.getElementById('day-copy-btn').addEventListener('click', () => {
-    const lines = [`【${document.title}】今日练习反馈：`];
+    const lines = [`【${document.title}】今日练习反馈（公式采用 Typst 语法）：`];
     exCards.forEach(card => {
       const id = card.dataset.exId;
       const ev = state.evals[id] || '待完成';
-      const draft = (state.drafts[id] || '').trim();
-      lines.push(`- ${id}：${ev}` + (draft ? ` | 记录：${draft.replace(/\s+/g, ' ')}` : ''));
+      const draft = (state.drafts[id] || '').replace(/\r\n/g, '\n').trim();
+      if (!draft) {
+        lines.push(`- ${id}：${ev}`);
+      } else if (draft.includes('\n')) {
+        lines.push(`- ${id}：${ev}`);
+        draft.split('\n').forEach(ln => lines.push(`  ${ln}`));
+      } else {
+        lines.push(`- ${id}：${ev} | 作答：${draft}`);
+      }
     });
     copyText(lines.join('\n'), document.getElementById('day-copy-btn'));
   });
