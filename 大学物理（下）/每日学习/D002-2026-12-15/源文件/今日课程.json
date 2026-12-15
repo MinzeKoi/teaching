@@ -1,0 +1,242 @@
+{
+  "kind": "day",
+  "doc_id": "scut-univ-physics-2-d002",
+  "title": "D002：电通量与真空高斯定理分段求场强",
+  "date": "2026-12-15",
+  "mode": "复习模式",
+  "duration": "90–120 分钟",
+  "goals": [
+    "厘清高斯面上场强来源（全部电荷）与电通量决定因素（面内净电荷）的本质区别，稳拿选择/填空概念辨析分",
+    "掌握对称补全法巧算特殊几何体的电通量（立方体顶点/面心、敞开半球面等）",
+    "熟练运用真空高斯定理分段求解球对称（实心球、厚球层、非均匀球）、柱对称（无限长圆柱）和面对称（平行薄板）的 E(r) 分布，并掌握“挖空法”矢量叠加技巧"
+  ],
+  "prerequisites": [
+    "D001 连续带电体场强与矢量叠加原理",
+    "球面面积 $4\\pi r^2$、球体体积 $\\frac{4}{3}\\pi r^3$、圆柱侧面积 $2\\pi r l$ 与一维径向定积分",
+    "曲面法向约定（闭合面外法向为正）与微积分高斯公式的通量-散度直觉"
+  ],
+  "completion_criteria": "独立完成两个单元共 4 道举一反三题（A1、V1、A2、V2）和 2 道跨单元混合题（M1、M2），在草稿框写下过程并标注自评状态，点击顶部按钮复制反馈回传。",
+  "map": {
+    "title": "今日概念路径（K02 电通量与真空高斯定理）",
+    "steps": [
+      {
+        "title": "1. 判对称性",
+        "detail": "球对称 / 柱对称 / 面对称；非对称不可提 E 出积分号"
+      },
+      {
+        "title": "2. 选高斯面",
+        "detail": "面与 E 垂直或平行，使通量简化为 E·S（4πr² / 2πrl / 2S）"
+      },
+      {
+        "title": "3. 分区算 q内",
+        "detail": "按几何分界讨论；非均匀体密度需按球壳/柱壳微元积分"
+      },
+      {
+        "title": "4. 写 E(r) 与验算",
+        "detail": "查分界点连续性（体电荷连续、面电荷跳变 σ/ε₀）与远场退化"
+      }
+    ]
+  },
+  "units": [
+    {
+      "id": "U1",
+      "title": "单元 1：电通量巧算与高斯定理核心辨析（预计 35 分钟）",
+      "explanation": [
+        "**电通量与真空高斯定理**：穿过任意曲面 $S$ 的电通量定义为 $\\Phi_e = \\iint_S \\vec{E}\\cdot d\\vec{S}$。对**闭合曲面**，规定法线正方向指向**外部**（电场线穿出为正、穿入为负）。真空中的高斯定理指出：$$\\oint_S \\vec{E}\\cdot d\\vec{S} = \\frac{1}{\\varepsilon_0}\\sum q_{\\text{内}} = \\frac{1}{\\varepsilon_0}\\iiint_V \\rho\\,dV$$从你笔记本中记录的高斯公式视角看，它正是“流出闭合面的总通量等于内部源和汇的总和”。",
+        "**期末选择/填空高频概念辨析（四条铁律）**：\n- **场强来源 vs 通量来源**：高斯面上某点的场强 $\\vec{E}$ 由空间**全部电荷（面内 + 面外）**共同决定；而闭合面的总电通量 $\\Phi_e$ 仅取决于**面内**净电荷的代数和。\n- **移动面外电荷**：高斯面上各点 $\\vec{E}$ 会改变，但总通量 $\\Phi_e$ **不变**。\n- **移动面内电荷（不穿出曲面）**：高斯面上各点 $\\vec{E}$ 会改变，但总通量 $\\Phi_e$ **不变**。\n- **适用范围 vs 求解条件**：高斯定理对**任何**静电场和任意闭合面**普遍成立**；但只有在高度对称（球、柱、面）时，才能把 $E$ 提到积分号外直接解出 $\\vec{E}$。",
+        "**电通量巧算两大招**：面对不闭合曲面（如立方体某一面、敞开半球面），切忌硬算曲面积分，优先用**① 对称补全法**（把点电荷补成处于大对称体中心，再按全等面平分通量）或**② 闭合面差值法**（补一块容易算的平面底盖成闭合面，用 $\\Phi_{\\text{曲}} + \\Phi_{\\text{盖}} = q_{\\text{内}}/\\varepsilon_0$ 反求）。"
+      ],
+      "pitfalls": [
+        "**致命误区 1：闭合面内净电荷为零 $\\Rightarrow$ 面上处处 $E=0$？**——错！只能推出总通量 $\\Phi_e = 0$（穿入与穿出抵消），外部电荷依然可以在面上产生非零场强。",
+        "**致命误区 2：只要总通量相同，各面就能直接平分？**——错！只有当点电荷到各面的**几何位置完全等价（全等对称）**时才能直接除以面数；例如点电荷在立方体**面心**时，对面与 4 个侧面并不等价，不能除以 5！",
+        "**致命误区 3：敞开曲面补盖子时忘算底面法向正负号**——闭合面外法向一律向外，若电场线从底面**穿入**闭合面，底面通量必须取**负号**。"
+      ],
+      "examples": [
+        {
+          "id": "E1",
+          "title": "例题 1：点电荷位于立方体顶点时穿过各表面的电通量",
+          "source": "来自第 14 章 14-3 课件及《习题 01》经典对称巧算模型",
+          "prompt": "在真空中，将一电量为 $q$ 的点电荷置于边长为 $a$ 的正方体的一个顶点处（严格理解为无限靠近顶点内侧或位于顶点几何位置）。求穿过该正方体**每一个表面**的电通量 $\\Phi_e$。",
+          "steps": [
+            {
+              "action": "先判与该顶点**相邻的 3 个面**：点电荷的电场线沿径向向外发散，位于这 3 个平面内，处处与面元法向 $d\\vec{S}$ 垂直（$\\vec{E}\\cdot d\\vec{S} = 0$），因此这 3 个面的电通量均为 $\\Phi_{\\text{邻}} = 0$。",
+              "reason": "只要点电荷所在位置恰好落在某平面内，其电场线沿平面掠过、不穿透该面，通量必为零。"
+            },
+            {
+              "action": "对称补全为大立方体：以该顶点为中心，用 **8 个**相同的边长为 $a$ 的小正方体拼成一个边长为 $2a$ 的大正方体，此时点电荷 $q$ 正好位于大正方体的几何中心。",
+              "reason": "单个小立方体不对称，补全后利用大正方体的完全对称性即可避开复杂的立体角积分。"
+            },
+            {
+              "action": "按全等面平分总通量：由真空高斯定理，穿过大正方体 6 个大面的总电通量为 $\\Phi_{\\text{总}} = \\frac{q}{\\varepsilon_0}$。每个大面由 $4$ 个与原小面完全等价的小正方形组成，共 $6 \\times 4 = 24$ 个等价小面，因此远离顶点的 3 个面每个面的电通量为：$$\\Phi_{\\text{远}} = \\frac{1}{24}\\cdot\\frac{q}{\\varepsilon_0} = \\frac{q}{24\\varepsilon_0}$$",
+              "reason": "大正方体 24 个边长为 $a$ 的外表面与中心点电荷的相对位置完全对称等价，平分严格成立。"
+            }
+          ],
+          "check": "总通量验算：原小立方体 6 个面的通量之和为 $3\\times 0 + 3\\times\\frac{q}{24\\varepsilon_0} = \\frac{q}{8\\varepsilon_0}$，恰好等于点电荷所占立体角份额（$\\frac{1}{8}$ 空间）对应的 $\\frac{q}{8\\varepsilon_0}$。",
+          "boundaries": "若点电荷位于立方体**体心**，6 个面完全对称，每面通量为 $\\frac{q}{6\\varepsilon_0}$；若把点电荷移到立方体外部，则闭合面 6 个面的**总通量**必为 $0$，但单个面的通量通常不为 $0$。"
+        }
+      ],
+      "exercises": [
+        {
+          "id": "A1",
+          "type": "同构填步题",
+          "source": "新编题（立方体面心对称性防坑检验）",
+          "prompt": "若将例题 1 中的点电荷 $q$ 改放在边长为 $a$ 的正方体**底面中心**处（即点电荷恰好落在该正方形底面内）。\n\n已知底面本身因电场线与面平行，通量 $\\Phi_{\\text{底}} = 0$。请你用对称补全法补全：\n1. 穿过其余 5 个表面的**总电通量** $\\Phi_{\\text{余5面}}$ 是多少？\n2. 能否把 $\\Phi_{\\text{余5面}}$ 直接除以 $5$ 来求正方体顶面的电通量？请简述理由。",
+          "comparison": "与例题 1 同样采用“补全对称大几何体”的思路，但本题只需拼 2 个立方体，且刻意检验“总通量可求 vs 单面能否平分”的对称性边界。",
+          "hints": [
+            "提示 1：在底面下方再紧贴拼上 1 个完全相同的正方体，点电荷 $q$ 就位于这个高为 $2a$ 的长方体正中心了。",
+            "提示 2：上下两个正方体完全对称，各自承担总通量的一半；再比较顶面与 4 个侧面到点电荷的距离是否相同。"
+          ],
+          "solution": [
+            "1. 在底面下方对称拼上 1 个相同的正方体，组成 $a\\times a\\times 2a$ 的对称长方体，点电荷 $q$ 位于其几何中心。由高斯定理，整个长方体表面的总通量为 $\\frac{q}{\\varepsilon_0}$。",
+            "2. 上下两个正方体关于底面对称，因此上方正方体其余 5 个表面承载一半通量：$$\\Phi_{\\text{余5面}} = \\frac{q}{2\\varepsilon_0}$$",
+            "3. **不能直接除以 5！** 因为顶面中心到点电荷的距离为 $a$，而 4 个侧面中心到点电荷的距离为 $\\frac{\\sqrt{2}}{2}a$（且相对方位不同），顶面与侧面不满足几何等价对称性，因此每个面的通量并不相等（只能确定 4 个侧面彼此相等）。"
+          ]
+        },
+        {
+          "id": "V1",
+          "type": "独立变式题",
+          "source": "来自《习题 01》半球面电通量经典题改写",
+          "prompt": "一个半径为 $R$ 的**敞开半球面**（无底面，规定指向球面凸侧的法向为正）：\n1. 若半球面处于场强为 $\\vec{E}_0$ 的均匀电场中，且 $\\vec{E}_0$ 垂直于半球底面并从底面指向半球凸侧，求穿过半球面的电通量 $\\Phi_1$；\n2. 在（1）的基础上，在半球底面的圆心 $O$ 处再放置一个点电荷 $+q$，求此时穿过该敞开半球面的总电通量 $\\Phi_{\\text{总}}$。\n\n并简要说明本题（1）与例题 1 在巧算思路上的不同点。",
+          "comparison": "例题 1 用“多个相同几何体拼成对称体”；本题（1）用“给敞开曲面加平面底盖成闭合面”，（2）再叠加球心点电荷的对称通量。",
+          "hints": [
+            "提示 1：给敞开半球面补上半径为 $R$ 的圆形底盖构成闭合面。在纯均匀电场中，闭合面内净电荷为 $0$，故 $\\Phi_{\\text{半球}} + \\Phi_{\\text{底盖}} = 0$。",
+            "提示 2：底盖的外法向指向下方（与 $\\vec{E}_0$ 反向），所以 $\\Phi_{\\text{底盖}} = -E_0\\cdot\\pi R^2$。第（2）问直接用通量叠加原理加上点电荷贡献即可。"
+          ],
+          "solution": [
+            "1. **方法差异**：例题 1 是拼出更大对称体平分总通量；本题（1）是补一块平面底盖构成闭合面，利用 $\\Phi_{\\text{闭}}=0$ 反求曲面通量。",
+            "2. **求 $\\Phi_1$**：补上半径为 $R$ 的圆形底面，构成闭合面，面内无电荷，故 $\\Phi_1 + \\Phi_{\\text{底}} = 0$。底面外法向与 $\\vec{E}_0$ 反向，则 $\\Phi_{\\text{底}} = -E_0\\pi R^2$，得：$$\\Phi_1 = -\\Phi_{\\text{底}} = \\pi R^2 E_0$$",
+            "3. **求 $\\Phi_{\\text{总}}$**：点电荷 $+q$ 位于球心 $O$，若补成完整球面总通量为 $\\frac{q}{\\varepsilon_0}$，由上下对称性，穿过上半球面的通量为 $\\Phi_q = \\frac{q}{2\\varepsilon_0}$。由电通量叠加原理：$$\\Phi_{\\text{总}} = \\Phi_1 + \\Phi_q = \\pi R^2 E_0 + \\frac{q}{2\\varepsilon_0}$$"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "U2",
+      "title": "单元 2：三大对称分布与分段求场强 E(r)（预计 45 分钟）",
+      "explanation": [
+        "这是 2021 级 B 卷第 21 题（带电球层）与《习题 01》计算题的核心骨架，也是明天 D003 **分段求电势**的必经第一步。凡具有**球、柱、面**三种高度对称性的真空静电场，直接套用下面三张标准模板：",
+        "| 对称类型 | 典型带电体 | 高斯面选取 | 左端通量 $\\oint\\vec{E}\\cdot d\\vec{S}$ | 典型外部场强结论 |\n| --- | --- | --- | --- | --- |\n| **球对称** | 球壳、实心球、厚球层、$\\rho(r)$ 球 | 同心球面（半径 $r$） | $E(r)\\cdot 4\\pi r^2$ | $E = \\frac{Q}{4\\pi\\varepsilon_0 r^2}$（等效球心点电荷） |\n| **轴/柱对称** | 无限长直导线、实心圆柱、同轴柱壳 | 同轴圆柱面（半径 $r$、高 $l$） | $E(r)\\cdot 2\\pi r l$（上下底为 0） | $E = \\frac{\\lambda}{2\\pi\\varepsilon_0 r}$（与 $r$ 成反比） |\n| **面对称** | 无限大均匀带电薄平面、均匀厚平板 | 垂直于面的对称小圆柱（底面积 $S$） | $2ES$（侧面为 0） | $E = \\frac{\\sigma}{2\\varepsilon_0}$（匀强，与距离无关） |",
+        "**复习模式提速要点**：\n1. **分段划界**：有几个几何半径（如 $R_1, R_2$），就把空间切成几段，逐段写清高斯面包围的 $q_{\\text{内}}$。\n2. **非均匀体电荷密度 $\\rho(r)$**：球对称取薄球壳体积元 $dV = 4\\pi r'^2\\,dr'$，柱对称取薄柱壳体积元 $dV = 2\\pi r' l\\,dr'$，积出 $q_{\\text{内}} = \\int \\rho(r')\\,dV$。\n3. **5 秒防错检验**：① 若只有**体电荷**（无面电荷），$E(r)$ 在分界半径处必须**连续**；若存在**面电荷 $\\sigma$**，$E(r)$ 跨过该面会跳变 $\\frac{\\sigma}{\\varepsilon_0}$。② 球外公式必须能一眼看出 $\\frac{Q}{4\\pi\\varepsilon_0 r^2}$！"
+      ],
+      "pitfalls": [
+        "**致命误区 1：柱对称与球对称的系数混记**——均匀实心球内部是 $E = \\frac{\\rho r}{3\\varepsilon_0}$（分母是 **3**），而无限长均匀实心圆柱内部是 $E = \\frac{\\rho r}{2\\varepsilon_0}$（分母是 **2**），千万别背串！",
+        "**致命误区 2：非均匀球体算 $q_{\\text{内}}$ 时直接拿 $\\rho(r)\\cdot\\frac{4}{3}\\pi r^3$**——$\\rho$ 随 $r$ 变化时必须写成球壳积分 $q_{\\text{内}} = \\int_0^r \\rho(r')\\cdot 4\\pi r'^2\\,dr'$，直接乘体积会错掉系数！",
+        "**致命误区 3：单块绝缘薄板与导体表面公式混用**——真空中无限大**绝缘薄板**两侧都有电场，每侧 $E = \\frac{\\sigma}{2\\varepsilon_0}$；而静电平衡**导体**内部 $E=0$，外表面紧邻处才是 $E = \\frac{\\sigma}{\\varepsilon_0}$（D004 会重点对比）。"
+      ],
+      "widgets": [
+        {
+          "title": "交互演示：球对称带电体的高斯面扫描与 E(r) 分段曲线",
+          "caption": "切换三种经典球对称模型，拖动滑块改变高斯球面半径 r/R，直观观察面内电荷 q内 与分段场强 E(r) 图像的对应关系（注意体电荷分布在分界处 E(r) 处处连续！）。",
+          "html": "<div id='w-gauss-box' style='display:flex;flex-direction:column;gap:10px;'>\n  <div style='display:flex;flex-wrap:wrap;gap:8px;align-items:center;'>\n    <button type='button' class='wg-btn' data-mode='solid' style='padding:5px 11px;border-radius:8px;border:1px solid #2F5241;background:#2F5241;color:#fff;cursor:pointer;font-size:0.86rem;'>均匀实心球</button>\n    <button type='button' class='wg-btn' data-mode='shell' style='padding:5px 11px;border-radius:8px;border:1px solid #DFDDD4;background:#fff;color:#222B26;cursor:pointer;font-size:0.86rem;'>均匀厚球层 (R₁=0.5R, R₂=R)</button>\n    <button type='button' class='wg-btn' data-mode='nonuni' style='padding:5px 11px;border-radius:8px;border:1px solid #DFDDD4;background:#fff;color:#222B26;cursor:pointer;font-size:0.86rem;'>非均匀球 (ρ=Ar)</button>\n  </div>\n  <div style='display:flex;flex-wrap:wrap;gap:12px;align-items:center;'>\n    <label style='font-size:0.9rem;'>高斯面半径 r / R：<input id='wg-slider' type='range' min='0.05' max='2.20' step='0.05' value='0.75' style='vertical-align:middle;width:160px;'></label>\n    <span id='wg-readout' style='font-family:monospace;font-size:0.84rem;background:#fff;padding:4px 10px;border-radius:8px;border:1px solid #DFDDD4;'></span>\n  </div>\n  <div style='display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;'>\n    <svg viewBox='0 0 240 210' style='width:100%;background:#fff;border:1px solid #DFDDD4;border-radius:10px;'>\n      <text x='12' y='18' font-size='11' fill='#222B26' font-weight='600'>截面与高斯球面（虚线）</text>\n      <circle id='wg-outer' cx='120' cy='112' r='44' fill='#E8D8C8' stroke='#A95A42' stroke-width='1.8'/>\n      <circle id='wg-inner-hole' cx='120' cy='112' r='22' fill='#FFFFFF' stroke='#A95A42' stroke-width='1.4' style='display:none;'/>\n      <circle id='wg-gauss' cx='120' cy='112' r='33' fill='rgba(47,82,65,0.10)' stroke='#2F5241' stroke-width='2.2' stroke-dasharray='5 3'/>\n      <circle cx='120' cy='112' r='2.8' fill='#222B26'/>\n      <text x='12' y='198' font-size='10.5' fill='#66726B'>棕：带电区域（半径 R） | 绿虚线：高斯面（半径 r）</text>\n    </svg>\n    <svg viewBox='0 0 260 210' style='width:100%;background:#fff;border:1px solid #DFDDD4;border-radius:10px;'>\n      <text x='12' y='18' font-size='11' fill='#222B26' font-weight='600'>归一化场强曲线 E(r) / E(R)</text>\n      <line x1='34' y1='172' x2='244' y2='172' stroke='#8E9892' stroke-width='1.3'/>\n      <line x1='34' y1='32' x2='34' y2='172' stroke='#8E9892' stroke-width='1.3'/>\n      <line id='wg-mark-r1' x1='74' y1='36' x2='74' y2='172' stroke='#D7D4C8' stroke-dasharray='3 3' style='display:none;'/>\n      <line x1='114' y1='36' x2='114' y2='172' stroke='#D7D4C8' stroke-dasharray='3 3'/>\n      <text id='wg-lbl-r1' x='67' y='186' font-size='10' fill='#66726B' style='display:none;'>R₁</text>\n      <text x='109' y='186' font-size='10' fill='#66726B'>R</text>\n      <text x='190' y='186' font-size='10' fill='#66726B'>2R</text>\n      <text x='236' y='168' font-size='10' fill='#66726B'>r</text>\n      <text x='10' y='40' font-size='10' fill='#66726B'>E</text>\n      <path id='wg-curve' d='' fill='none' stroke='#2F5241' stroke-width='2.4'/>\n      <line id='wg-vguide' x1='94' y1='172' x2='94' y2='70' stroke='#A95A42' stroke-dasharray='3 2' stroke-width='1.2'/>\n      <circle id='wg-dot' cx='94' cy='70' r='5' fill='#A95A42' stroke='#fff' stroke-width='1.5'/>\n      <text id='wg-formula' x='12' y='200' font-size='10.5' fill='#2F5241'></text>\n    </svg>\n  </div>\n  <script>\n    (() => {\n      const btns = document.querySelectorAll('#w-gauss-box .wg-btn');\n      const slider = document.getElementById('wg-slider');\n      const readout = document.getElementById('wg-readout');\n      const hole = document.getElementById('wg-inner-hole');\n      const gauss = document.getElementById('wg-gauss');\n      const markR1 = document.getElementById('wg-mark-r1');\n      const lblR1 = document.getElementById('wg-lbl-r1');\n      const curve = document.getElementById('wg-curve');\n      const vguide = document.getElementById('wg-vguide');\n      const dot = document.getElementById('wg-dot');\n      const formula = document.getElementById('wg-formula');\n      let mode = 'solid';\n      function evalModel(m, u) {\n        if (m === 'solid') {\n          const q = u <= 1 ? u * u * u : 1;\n          const e = u <= 1 ? u : 1 / (u * u);\n          const reg = u <= 1 ? '球内 (∝ r)' : '球外 (∝ 1/r²)';\n          return { q, e, reg, desc: u <= 1 ? 'E = ρr / (3ε₀) 线性上升' : 'E = Q / (4πε₀r²) 平方反比衰减' };\n        } else if (m === 'shell') {\n          const r1 = 0.5;\n          const denom = 1 - r1 * r1 * r1;\n          let q = 0;\n          if (u > r1 && u <= 1) q = (u * u * u - r1 * r1 * r1) / denom;\n          else if (u > 1) q = 1;\n          const e = u <= r1 ? 0 : (u <= 1 ? q / (u * u) : 1 / (u * u));\n          const reg = u <= r1 ? '空腔内 (E=0)' : (u <= 1 ? '球层内' : '球层外 (∝ 1/r²)');\n          return { q, e, reg, desc: u <= r1 ? 'q内 = 0 ⇒ E = 0' : (u <= 1 ? 'E = ρ(r³ - R₁³) / (3ε₀r²)' : 'E = Q / (4πε₀r²)') };\n        } else {\n          const q = u <= 1 ? Math.pow(u, 4) : 1;\n          const e = u <= 1 ? u * u : 1 / (u * u);\n          const reg = u <= 1 ? '球内 (∝ r²)' : '球外 (∝ 1/r²)';\n          return { q, e, reg, desc: u <= 1 ? 'E = Ar² / (4ε₀) 抛物线上升' : 'E = AR⁴ / (4ε₀r²) 平方反比衰减' };\n        }\n      }\n      function drawCurve() {\n        let d = '';\n        for (let i = 1; i <= 110; i++) {\n          const u = i * 0.02;\n          const { e } = evalModel(mode, u);\n          const px = 34 + u * 80;\n          const py = 172 - e * 118;\n          d += (i === 1 ? 'M' : 'L') + px.toFixed(1) + ' ' + py.toFixed(1) + ' ';\n        }\n        curve.setAttribute('d', d);\n      }\n      function update() {\n        const u = parseFloat(slider.value);\n        const { q, e, reg, desc } = evalModel(mode, u);\n        hole.style.display = mode === 'shell' ? '' : 'none';\n        markR1.style.display = mode === 'shell' ? '' : 'none';\n        lblR1.style.display = mode === 'shell' ? '' : 'none';\n        gauss.setAttribute('r', (u * 44).toFixed(1));\n        const px = 34 + u * 80;\n        const py = 172 - e * 118;\n        dot.setAttribute('cx', px.toFixed(1));\n        dot.setAttribute('cy', py.toFixed(1));\n        vguide.setAttribute('x1', px.toFixed(1));\n        vguide.setAttribute('x2', px.toFixed(1));\n        vguide.setAttribute('y2', py.toFixed(1));\n        readout.textContent = `r=${u.toFixed(2)}R | ${reg} | q内/Q=${q.toFixed(2)} | E/E(R)=${e.toFixed(2)}`;\n        formula.textContent = desc;\n      }\n      btns.forEach(b => b.addEventListener('click', () => {\n        mode = b.dataset.mode;\n        btns.forEach(x => {\n          const on = x === b;\n          x.style.background = on ? '#2F5241' : '#fff';\n          x.style.color = on ? '#fff' : '#222B26';\n          x.style.borderColor = on ? '#2F5241' : '#DFDDD4';\n        });\n        drawCurve();\n        update();\n      }));\n      slider.addEventListener('input', update);\n      drawCurve();\n      update();\n    })();\n  </script>\n</div>"
+        }
+      ],
+      "examples": [
+        {
+          "id": "E2",
+          "title": "例题 2：均匀带电厚球层（内径 R₁、外径 R₂）的全空间 E(r) 分段分布",
+          "source": "来自 2021 级 B 卷第 21 题前置场强模型（保留电势部分供 D003 与模考使用）",
+          "prompt": "真空中有一绝缘均匀带电厚球层，内半径为 $R_1$，外半径为 $R_2$，体电荷密度为 $\\rho > 0$（球层内空腔无电荷）。用高斯定理求全空间电场强度大小 $E(r)$ 的分段表达式与方向。",
+          "steps": [
+            {
+              "action": "判对称性与选高斯面：电荷分布具有球对称性，电场必沿径向且大小仅与 $r$ 有关。以球心 $O$ 为心作半径为 $r$ 的同心高斯球面，左端电通量恒为：$$\\oint_S \\vec{E}\\cdot d\\vec{S} = E(r)\\cdot 4\\pi r^2$$",
+              "reason": "先一次性写清对称性分析与高斯面左端通量，三段区域均可直接复用，卷面最规范。"
+            },
+            {
+              "action": "**区域一（空腔内，$0 \\le r < R_1$）**：高斯球面完全落在空腔内，包围电荷 $q_{\\text{内}} = 0$，故：$$E(r) = 0$$",
+              "reason": "空腔内没有电荷，由球对称性知每点场强为零（球层外侧电荷在内部产生的场强互相抵消）。"
+            },
+            {
+              "action": "**区域二（球层内，$R_1 \\le r \\le R_2$）**：高斯球面包围的带电体积为半径 $R_1$ 到 $r$ 的球壳，电荷量为 $q_{\\text{内}} = \\rho\\cdot\\frac{4}{3}\\pi(r^3 - R_1^3)$。代入高斯定理：$$E(r)\\cdot 4\\pi r^2 = \\frac{4\\pi\\rho(r^3 - R_1^3)}{3\\varepsilon_0} \\implies E(r) = \\frac{\\rho(r^3 - R_1^3)}{3\\varepsilon_0 r^2}$$方向沿径向向外。",
+              "reason": "千万不要忘了减去空腔体积 $\\frac{4}{3}\\pi R_1^3$！"
+            },
+            {
+              "action": "**区域三（球层外，$r > R_2$）**：高斯球面包围球层全部电荷 $Q = \\rho\\cdot\\frac{4}{3}\\pi(R_2^3 - R_1^3)$，代入高斯定理：$$E(r) = \\frac{\\rho(R_2^3 - R_1^3)}{3\\varepsilon_0 r^2} = \\frac{Q}{4\\pi\\varepsilon_0 r^2}$$方向沿径向向外。",
+              "reason": "外部场强等效于将全部电荷 $Q$ 集中在球心处的点电荷。"
+            }
+          ],
+          "check": "① **连续性检验**：在 $r = R_1$ 处，区域二公式给出 $E(R_1) = 0$，与区域一衔接；在 $r = R_2$ 处，区域二与区域三公式均给出 $\\frac{\\rho(R_2^3 - R_1^3)}{3\\varepsilon_0 R_2^2}$，无缝衔接！② **极限检验**：令 $R_1 \\to 0$，区域二立即退化为均匀实心球内部场强 $E(r) = \\frac{\\rho r}{3\\varepsilon_0}$。",
+          "boundaries": "若题目在空腔中心 $O$ 额外放一个点电荷 $q_0$，则三个区域的 $q_{\\text{内}}$ 都要统一加上 $q_0$，此时空腔内 $E(r) = \\frac{q_0}{4\\pi\\varepsilon_0 r^2}$ 不再为零！"
+        }
+      ],
+      "exercises": [
+        {
+          "id": "A2",
+          "type": "同构填步题",
+          "source": "来自《习题 01》非均匀带电球体经典模型改写",
+          "prompt": "真空中有一个半径为 $R$ 的绝缘实心球体，其体电荷密度随距球心距离 $r$ 线性变化：$\\rho(r) = A r$（$A > 0$ 为常数）。\n\n已知已算出球体总电荷 $Q = \\int_0^R (Ar')\\cdot 4\\pi r'^2\\,dr' = \\pi A R^4$，故球外（$r > R$）场强为 $E(r) = \\frac{A R^4}{4\\varepsilon_0 r^2}$。\n\n请你补全**球内（$r \\le R$）**的高斯定理求解步骤（写出 $q_{\\text{内}}$ 积分与 $E(r)$ 表达式），并在 $r = R$ 处做连续性检验。",
+          "comparison": "与例题 2 同样使用同心高斯球面 $E\\cdot 4\\pi r^2 = q_{\\text{内}}/\\varepsilon_0$，但体电荷密度非均匀，不能直接用“密度 × 体积”，必须对薄球壳体积元 $dV = 4\\pi r'^2\\,dr'$ 积分。",
+          "hints": [
+            "提示 1：半径为 $r$ 的高斯球面内包含电荷 $q_{\\text{内}} = \\int_0^r \\rho(r')\\cdot 4\\pi r'^2\\,dr' = 4\\pi A\\int_0^r r'^3\\,dr'$。",
+            "提示 2：积出 $q_{\\text{内}} = \\pi A r^4$ 后，除以 $4\\pi\\varepsilon_0 r^2$ 即得 $E(r)$，再代 $r=R$ 与题干球外公式比对。"
+          ],
+          "solution": [
+            "1. 在球内 $r \\le R$ 处作同心高斯球面，薄球壳体积元 $dV = 4\\pi r'^2\\,dr'$，面内电荷为：$$q_{\\text{内}} = \\int_0^r (A r')\\cdot 4\\pi r'^2\\,dr' = 4\\pi A\\left[\\frac{r'^4}{4}\\right]_0^r = \\pi A r^4$$",
+            "2. 代入高斯定理 $E(r)\\cdot 4\\pi r^2 = \\frac{q_{\\text{内}}}{\\varepsilon_0}$：$$E(r) = \\frac{\\pi A r^4}{4\\pi\\varepsilon_0 r^2} = \\frac{A r^2}{4\\varepsilon_0}$$方向沿径向向外。",
+            "3. **连续性检验**：将 $r = R$ 分别代入球内公式得 $\\frac{A R^2}{4\\varepsilon_0}$，代入球外公式得 $\\frac{A R^4}{4\\varepsilon_0 R^2} = \\frac{A R^2}{4\\varepsilon_0}$，两者相等，说明无面电荷时的体分布场强连续无误。"
+          ]
+        },
+        {
+          "id": "V2",
+          "type": "独立变式题",
+          "source": "来自第 14 章 14-3 课件及《习题 01》柱对称标准题",
+          "prompt": "真空中有一根半径为 $R$ 的**无限长**均匀带电绝缘实心圆柱体，体电荷密度为 $\\rho > 0$。用高斯定理求柱内（$r \\le R$）与柱外（$r > R$）的电场强度 $E(r)$ 分布，并指出本题与均匀实心球在**高斯面选取**、**内部系数**和**外部衰减规律**三方面的不同。",
+          "comparison": "从三维球对称切换为二维轴/柱对称：高斯面改为同轴圆柱面（上下底通量为 0），面积因子由 $4\\pi r^2$ 变为 $2\\pi r l$，体密度内部系数由 $1/3$ 变为 $1/2$。",
+          "hints": [
+            "提示 1：取与圆柱共轴、半径为 $r$、高为 $l$ 的闭合圆柱高斯面。因为 $\\vec{E}$ 沿径向垂直于轴线，上下底面通量为 $0$，侧面通量为 $E(r)\\cdot 2\\pi r l$。",
+            "提示 2：柱内体积为 $\\pi r^2 l$，柱外包围的带电体积固定为 $\\pi R^2 l$，两式消去辅助长度 $l$ 即可。"
+          ],
+          "solution": [
+            "1. **选高斯面**：由轴对称性，电场沿垂直于轴线的径向向外。作同轴闭合圆柱面（半径 $r$、高 $l$），上下底面 $\\vec{E}\\perp d\\vec{S}$ 通量为 $0$，总通量 $\\Phi_e = E(r)\\cdot 2\\pi r l$。",
+            "2. **柱内（$r \\le R$）**：$q_{\\text{内}} = \\rho\\cdot\\pi r^2 l$，由 $E\\cdot 2\\pi r l = \\frac{\\rho\\pi r^2 l}{\\varepsilon_0}$ 得：$$E(r) = \\frac{\\rho r}{2\\varepsilon_0}$$方向沿径向向外。",
+            "3. **柱外（$r > R$）**：$q_{\\text{内}} = \\rho\\cdot\\pi R^2 l$，由 $E\\cdot 2\\pi r l = \\frac{\\rho\\pi R^2 l}{\\varepsilon_0}$ 得：$$E(r) = \\frac{\\rho R^2}{2\\varepsilon_0 r}$$方向沿径向向外（在 $r=R$ 处两者均等于 $\\frac{\\rho R}{2\\varepsilon_0}$，连续）。",
+            "4. **与均匀实心球的三点差异**：① 高斯面用同轴圆柱面（$2\\pi rl$）而非球面（$4\\pi r^2$）；② 内部线性系数为 $\\frac{1}{2}$（$\\frac{\\rho r}{2\\varepsilon_0}$）而非 $\\frac{1}{3}$（$\\frac{\\rho r}{3\\varepsilon_0}$）；③ 外部按 $1/r$ 衰减而非 $1/r^2$ 衰减。"
+          ]
+        }
+      ]
+    }
+  ],
+  "mixed_exercises": [
+    {
+      "id": "M1",
+      "type": "跨单元混合题",
+      "source": "新编题（为 D004 平行板导体与《习题 02》直接热身）",
+      "prompt": "真空中两块无限大均匀带电**绝缘薄平板** $A$、$B$ 平行放置（$A$ 在左、$B$ 在右），电荷面密度分别为 $\\sigma_A = +3\\sigma_0$ 和 $\\sigma_B = -\\sigma_0$（$\\sigma_0 > 0$）。规定水平向右为 $+x$ 方向，利用面对称高斯定理结论与叠加原理，求 **左侧（I 区）**、**两板之间（II 区）**、**右侧（III 区）** 的合电场强度大小与方向。",
+      "comparison": "将面对称高斯定理单板结论 $E = \\frac{|\\sigma|}{2\\varepsilon_0}$ 与一维矢量叠加结合，注意区分每块板在左右两侧的场强指向。",
+      "hints": [
+        "提示 1：正带电薄板 $A$ 产生的场强在两侧背离 $A$（左区向左、中/右区向右），大小均为 $\\frac{3\\sigma_0}{2\\varepsilon_0}$。",
+        "提示 2：负带电薄板 $B$ 产生的场强在两侧指向 $B$（左/中区向右、右区向左），大小均为 $\\frac{\\sigma_0}{2\\varepsilon_0}$。分别在三个区域做代数相加！"
+      ],
+      "solution": [
+        "1. 单块无限大绝缘薄板场强大小为 $E = \\frac{|\\sigma|}{2\\varepsilon_0}$，与距离无关。对 $A$ 板：$E_A = \\frac{3\\sigma_0}{2\\varepsilon_0}$（左区向左，中、右区向右）；对 $B$ 板：$E_B = \\frac{\\sigma_0}{2\\varepsilon_0}$（左、中区向右，右区向左）。",
+        "2. **左侧（I 区）**：$$E_{\\text{I}} = -\\frac{3\\sigma_0}{2\\varepsilon_0} + \\frac{\\sigma_0}{2\\varepsilon_0} = -\\frac{\\sigma_0}{\\varepsilon_0}$$大小为 $\\frac{\\sigma_0}{\\varepsilon_0}$，方向向左（$-x$）。",
+        "3. **两板之间（II 区）**：$$E_{\\text{II}} = +\\frac{3\\sigma_0}{2\\varepsilon_0} + \\frac{\\sigma_0}{2\\varepsilon_0} = +\\frac{2\\sigma_0}{\\varepsilon_0}$$大小为 $\\frac{2\\sigma_0}{\\varepsilon_0}$，方向向右（$+x$）。",
+        "4. **右侧（III 区）**：$$E_{\\text{III}} = +\\frac{3\\sigma_0}{2\\varepsilon_0} - \\frac{\\sigma_0}{2\\varepsilon_0} = +\\frac{\\sigma_0}{\\varepsilon_0}$$大小为 $\\frac{\\sigma_0}{\\varepsilon_0}$，方向向右（$+x$）。",
+        "5. **跳变检验**：跨过 $A$ 板场强跳变 $\\Delta E_A = E_{\\text{II}} - E_{\\text{I}} = \\frac{3\\sigma_0}{\\varepsilon_0} = \\frac{\\sigma_A}{\\varepsilon_0}$；跨过 $B$ 板跳变 $\\Delta E_B = E_{\\text{III}} - E_{\\text{II}} = -\\frac{\\sigma_0}{\\varepsilon_0} = \\frac{\\sigma_B}{\\varepsilon_0}$，完全吻合！"
+      ]
+    },
+    {
+      "id": "M2",
+      "type": "跨单元混合题",
+      "source": "来自大学物理经典高频压轴技巧“挖空法”（高斯定理 + 矢量叠加）",
+      "prompt": "一个半径为 $R$、球心在 $O$ 的均匀带电绝缘实心球（体电荷密度为 $\\rho > 0$），在其内部挖去一个半径为 $r_0$、球心在 $O'$ 的**偏心球形空腔**（两球心连线矢量为 $\\vec{a} = \\overrightarrow{OO'}$）。\n\n注意：挖去偏心空腔后，整体不再具有球对称性，无法直接对空腔球套一次高斯定理！请用**“负电荷填补法 + 叠加原理”**证明：空腔内任意一点 $P$ 的电场是**匀强电场**，并求出 $\\vec{E}_P$ 的矢量表达式。",
+      "comparison": "打破对称性后，将非对称体拆成两个高度对称的实心球（$+\\rho$ 大球与 $-\\rho$ 小球），把高斯定理结论写成矢量形式 $\\vec{E} = \\frac{\\rho}{3\\varepsilon_0}\\vec{r}$ 再做矢量减法。",
+      "hints": [
+        "提示 1：把“带空腔的大球”等效看作：一个完整均匀带电 $+\\rho$ 的大实心球（球心 $O$），叠加一个位于空腔位置、均匀带电 $-\\rho$ 的小实心球（球心 $O'$）。",
+        "提示 2：设空腔内任一点 $P$ 相对 $O$ 和 $O'$ 的位矢分别为 $\\vec{r}_1 = \\overrightarrow{OP}$、$\\vec{r}_2 = \\overrightarrow{O'P}$，写出两实心球在 $P$ 点的矢量场强并相加，利用三角形法则化简 $\\vec{r}_1 - \\vec{r}_2$。"
+      ],
+      "solution": [
+        "1. **等效拆解（填补法）**：在空腔内同时填入 $+\\rho$ 与 $-\\rho$ 的电荷（净效应为零），原带空腔球体等效为：\n- 完整大实心球（球心 $O$，半径 $R$，体密度 $+\\rho$）；\n- 填补小实心球（球心 $O'$，半径 $r_0$，体密度 $-\\rho$）。",
+        "2. **由高斯定理写矢量场强**：均匀带电实心球内部距球心位矢为 $\\vec{r}$ 处的场强为 $\\vec{E} = \\frac{\\rho}{3\\varepsilon_0}\\vec{r}$。对空腔内任意一点 $P$（同时处于大球和小球内部）：$$\\vec{E}_1 = \\frac{\\rho}{3\\varepsilon_0}\\vec{r}_1, \\qquad \\vec{E}_2 = \\frac{-\\rho}{3\\varepsilon_0}\\vec{r}_2$$其中 $\\vec{r}_1 = \\overrightarrow{OP}$，$\\vec{r}_2 = \\overrightarrow{O'P}$。",
+        "3. **矢量叠加与化简**：由矢量三角形法则，$\\vec{a} + \\vec{r}_2 = \\vec{r}_1 \\implies \\vec{r}_1 - \\vec{r}_2 = \\vec{a}$。因此：$$\\vec{E}_P = \\vec{E}_1 + \\vec{E}_2 = \\frac{\\rho}{3\\varepsilon_0}(\\vec{r}_1 - \\vec{r}_2) = \\frac{\\rho}{3\\varepsilon_0}\\vec{a}$$",
+        "4. **结论**：$\\vec{E}_P$ 与点 $P$ 在空腔内的位置无关，大小恒为 $\\frac{\\rho a}{3\\varepsilon_0}$、方向恒沿 $\\overrightarrow{OO'}$，故空腔内为**匀强电场**！（若把球换成无限长圆柱挖偏心圆柱腔，系数 $\\frac{1}{3}$ 换为 $\\frac{1}{2}$，即 $\\vec{E}_P = \\frac{\\rho}{2\\varepsilon_0}\\vec{a}$，同样是匀强电场！）"
+      ]
+    }
+  ],
+  "review_points": [
+    "高斯定理普遍成立，但只有球/柱/面三大对称时才能把 E 提到积分号外；面上 E 由空间全部电荷决定，总通量只由面内净电荷决定。",
+    "电通量巧算两招：对称补全法（仅几何完全等价的面才能平分！）与补底盖构成闭合面法（注意穿入底面取负号）。",
+    "必背核心系数区分：均匀实心球内 $E=\\frac{\\rho r}{3\\varepsilon_0}$，无限长实心圆柱内 $E=\\frac{\\rho r}{2\\varepsilon_0}$，无限大绝缘薄板单侧 $E=\\frac{\\sigma}{2\\varepsilon_0}$。",
+    "算完分段 E(r) 必做 5 秒连续性检验：无面电荷处必连续；跨过面电荷 $\\sigma$ 处必跳变 $\\frac{\\sigma}{\\varepsilon_0}$。",
+    "遇到偏心球形/圆柱形空腔，立刻用“负电荷填补法 + 矢量叠加”，空腔内恒为匀强电场 $\\frac{\\rho}{3\\varepsilon_0}\\vec{a}$（球）或 $\\frac{\\rho}{2\\varepsilon_0}\\vec{a}$（柱）。"
+  ]
+}
