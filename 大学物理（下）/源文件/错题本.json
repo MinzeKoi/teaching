@@ -14,15 +14,18 @@
       "prompt": "一根长为 $L$、总电荷为 $Q$（$Q > 0$）的均匀带电细直棒沿 $x$ 轴放置在 $[0, L]$ 上，求 $x$ 轴延长线上点 $P(L+a, 0)$（$a > 0$）处的电场强度 $\\vec{E}$。",
       "user_attempt": "取电场微元 $dE = \\frac{(Q/L)\\,dx}{4\\pi\\varepsilon_0 (L+a-x)}$，积分得 $E = \\frac{Q}{4\\pi\\varepsilon_0 L}\\ln\\left(1 + \\frac{L}{a}\\right)$。",
       "wrong_step": "第一步写点电荷场强微元时，分母距离 $(L+a-x)$ 漏掉了平方，写成了 $1/r$ 而非 $1/r^2$，导致后续积出 $\\ln$ 形式（实际算成了电势 $U$ 的表达式）。",
-      "cause": "列微元公式时手快漏平方，且算完后未做 $a \\gg L$ 极限检验（若检验极限，$\\ln(1+L/a) \\approx L/a$ 会得到 $\\frac{Q}{4\\pi\\varepsilon_0 a}$，立刻能发现少了分母一次方）。",
+      "cause": "列微元公式时手快漏平方，且算完后未做 $a \\gg L$ 极限检验（2026-12-16 首次复做已彻底改掉漏平方，但积分前多带一个负号导致结果为负，且未补写极限检验，待 2026-12-20 二次复做清零）。",
       "first_step": "先默念“场强平方反比、电势一次反比”，写下 $dE = \\frac{dq}{4\\pi\\varepsilon_0 r^2} = \\frac{(Q/L)\\,dx}{4\\pi\\varepsilon_0 (L+a-x)^2}$，再积分。",
       "correction": [
         "1. 电荷元 $dq = \\frac{Q}{L}\\,dx$，到 $P$ 点距离 $r = L+a-x$，所有微元场强均沿 $+x$ 轴，直接标量积分：",
         "$$E = \\int_0^L \\frac{(Q/L)\\,dx}{4\\pi\\varepsilon_0 (L+a-x)^2} = \\frac{Q}{4\\pi\\varepsilon_0 L}\\left[\\frac{1}{L+a-x}\\right]_0^L = \\frac{Q}{4\\pi\\varepsilon_0 L}\\left(\\frac{1}{a} - \\frac{1}{L+a}\\right) = \\frac{Q}{4\\pi\\varepsilon_0 a(L+a)}$$",
         "2. 方向沿 $+x$ 轴。极限检验：$a \\gg L$ 时 $E \\approx \\frac{Q}{4\\pi\\varepsilon_0 a^2}$，与点电荷一致。"
       ],
-      "mastery": "未掌握",
-      "redo_dates": ["2026-12-16", "2026-12-20"],
+      "mastery": "复做中",
+      "redo_dates": [
+        "2026-12-16",
+        "2026-12-20"
+      ],
       "redo": {
         "prompt": "一根长为 $L$ 的细直棒沿 $x$ 轴放置在 $[0, L]$ 上，电荷线密度非均匀分布为 $\\lambda(x) = kx$（$k > 0$ 为常数）。求 $x$ 轴延长线上点 $P(L+a, 0)$（$a > 0$）处的电场强度大小，并检查量纲是否正确。",
         "hints": [
@@ -55,8 +58,11 @@
         "$$f'(x) = (R^2+x^2)^{-3/2} + x\\cdot\\left(-\\frac{3}{2}\\right)(R^2+x^2)^{-5/2}\\cdot(2x) = (R^2+x^2)^{-5/2}\\left[(R^2+x^2) - 3x^2\\right] = 0$$",
         "2. 解得 $R^2 - 2x^2 = 0 \\implies x_m = \\frac{R}{\\sqrt{2}}$（考虑两侧则为 $\\pm\\frac{R}{\\sqrt{2}}$）。"
       ],
-      "mastery": "未掌握",
-      "redo_dates": ["2026-12-16", "2026-12-20"],
+      "mastery": "基本掌握",
+      "redo_dates": [
+        "2026-12-16",
+        "2026-12-20"
+      ],
       "redo": {
         "prompt": "已知某对称带电体轴线上场强表达式为 $E(x) = \\frac{Cx}{(R^2 + x^2)^{5/2}}$（$C > 0, R > 0$ 为常数，$x > 0$）。请先提取常系数，求 $E(x)$ 取得极大值的位置 $x_m$。",
         "hints": [
@@ -67,6 +73,42 @@
           "1. 只对 $f(x) = x(R^2+x^2)^{-5/2}$ 求导：",
           "$$f'(x) = (R^2+x^2)^{-5/2} - 5x^2(R^2+x^2)^{-7/2} = (R^2+x^2)^{-7/2}\\left[(R^2+x^2) - 5x^2\\right] = 0$$",
           "2. 由 $R^2 - 4x^2 = 0$ 得 $x_m = \\frac{R}{2}$。"
+        ]
+      }
+    },
+    {
+      "id": "ERR-03",
+      "title": "错题 3：均匀实心球内分段求电势时积分上下限写反（0 到 r 误代 r 到 R）",
+      "simulated": false,
+      "source": "D003 单元 2 同构填步题 A2（2026-12-16）",
+      "topic": "K03 场强路径积分法与分段求电势",
+      "error_type": "方法/边界条件失误",
+      "prompt": "真空中半径为 $R$、总电荷为 $Q$（$Q>0$）的均匀带电绝缘实心球，取无穷远为电势零点。已知球内场强 $E(r)=\\frac{Qr}{4\\pi\\varepsilon_0 R^3}$、球外电势 $U(r)=\\frac{Q}{4\\pi\\varepsilon_0 r}$，求球内任一点（$r<R$）电势 $U(r)$ 及比值 $U(0)/U(R)$。",
+      "user_attempt": "写为 $U(r) = \\frac{Q}{4\\pi\\varepsilon_0 R} + \\int_0^r \\frac{Qr}{4\\pi\\varepsilon_0 R^3}\\,dr = \\frac{Q(2R^2 + r^2)}{8\\pi\\varepsilon_0 R^3}$，进而算出 $U(0)/U(R)=1$。",
+      "wrong_step": "球内段路径积分把上下限写成了 $\\int_0^r$（从球心积到 $r$），而不是按路径 $r \\to R \\to \\infty$ 写 $\\int_r^R$。结果导致 $U(r)$ 随 $r$ 增大反而升高（违反正电荷场强向外、电势应向外降低），且在 $r=R$ 处与球外电势不连续。",
+      "cause": "未把路径拆成“从待求点 $r$ 一路走到零点 $\\infty$”的顺序（$r \\to R \\to \\infty$），也未在算完后做 $r=R$ 连续性检验和 $-\\frac{dU}{dr}=E(r)$ 微分检验。",
+      "first_step": "先画出径向路径 $r \\to R \\to \\infty$，严格按“下限=待求点、上限=零点”写下 $U(r) = \\int_r^R E_{\\text{内}}(r')\\,dr' + \\int_R^{\\infty} E_{\\text{外}}(r')\\,dr'$。",
+      "correction": [
+        "1. 沿路径 $r \\to R \\to \\infty$ 分段积分：",
+        "$$U(r) = \\int_r^R \\frac{Qr'}{4\\pi\\varepsilon_0 R^3}\\,dr' + \\int_R^{\\infty} \\frac{Q}{4\\pi\\varepsilon_0 r'^2}\\,dr' = \\frac{Q(R^2 - r^2)}{8\\pi\\varepsilon_0 R^3} + \\frac{Q}{4\\pi\\varepsilon_0 R} = \\frac{Q}{8\\pi\\varepsilon_0 R}\\left(3 - \\frac{r^2}{R^2}\\right)$$",
+        "2. 令 $r=0$ 得 $U(0)=\\frac{3Q}{8\\pi\\varepsilon_0 R}$，故 $U(0)/U(R) = \\frac{3}{2} = 1.5$。",
+        "3. **双检验**：$r=R$ 时 $U_{\\text{内}}(R)=\\frac{Q}{4\\pi\\varepsilon_0 R}=U_{\\text{外}}(R)$（连续）；$-\\frac{dU}{dr} = \\frac{Qr}{4\\pi\\varepsilon_0 R^3} = E_{\\text{内}}(r)$（符号与大小全对）。"
+      ],
+      "mastery": "未掌握",
+      "redo_dates": [
+        "2026-12-18",
+        "2026-12-20"
+      ],
+      "redo": {
+        "prompt": "衔接 D002 非均匀球体：半径为 $R$ 的绝缘实心球体电荷体密度 $\\rho(r) = Ar$（$A>0$），已知球内场强 $E_{\\text{内}}(r)=\\frac{Ar^2}{4\\varepsilon_0}$、球外场强 $E_{\\text{外}}(r)=\\frac{AR^4}{4\\varepsilon_0 r^2}$。取无穷远为电势零点，求球内任一点（$r<R$）的电势 $U(r)$ 及比值 $U(0)/U(R)$，并做连续性与负导数检验。",
+        "hints": [
+          "提示 1：先标路径 $r \\to R \\to \\infty$，写 $U(r) = \\int_r^R \\frac{Ar'^2}{4\\varepsilon_0}\\,dr' + \\int_R^{\\infty} \\frac{AR^4}{4\\varepsilon_0 r'^2}\\,dr'$（注意下限是 $r$、上限是 $R$！）。",
+          "提示 2：第一段积出 $\\frac{A(R^3-r^3)}{12\\varepsilon_0}$，第二段积出 $\\frac{AR^3}{4\\varepsilon_0}$，通分合并后立刻代入 $r=R$ 和求 $-\\frac{dU}{dr}$ 检验。"
+        ],
+        "solution": [
+          "1. **分段路径积分**：$$U(r) = \\int_r^R \\frac{Ar'^2}{4\\varepsilon_0}\\,dr' + \\int_R^{\\infty} \\frac{AR^4}{4\\varepsilon_0 r'^2}\\,dr' = \\frac{A(R^3 - r^3)}{12\\varepsilon_0} + \\frac{AR^3}{4\\varepsilon_0} = \\frac{A}{12\\varepsilon_0}(4R^3 - r^3)$$",
+          "2. **比值**：$U(0) = \\frac{AR^3}{3\\varepsilon_0}$，$U(R) = \\frac{AR^3}{4\\varepsilon_0}$，故 $\\frac{U(0)}{U(R)} = \\frac{4}{3}$。",
+          "3. **双检验**：$r=R$ 处 $U_{\\text{内}}(R)=\\frac{3AR^3}{12\\varepsilon_0}=\\frac{AR^3}{4\\varepsilon_0}=U_{\\text{外}}(R)$（连续）；$-\\frac{dU}{dr}=\\frac{Ar^2}{4\\varepsilon_0}=E_{\\text{内}}(r)$（完全吻合）。"
         ]
       }
     }
