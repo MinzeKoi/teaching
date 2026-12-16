@@ -1,0 +1,256 @@
+{
+  "kind": "day",
+  "doc_id": "scut-univ-physics-2-d003",
+  "title": "D003：电场力做功、环路定理与分段电势积分",
+  "date": "2026-12-16",
+  "mode": "复习模式",
+  "duration": "90–120 分钟",
+  "goals": [
+    "掌握静电场环路定理与保守场性质，零符号失误区分电场力做功与外力做功",
+    "熟练选择电势叠加法与场强路径积分法，并会用负梯度 E = -∇U 反求场强",
+    "攻克均匀带电厚球层（2021 级 B 卷第 21 题模型）与实心球的分段电势积分，明确无限长带电体参考点选取规则",
+    "完成 D001 错题 ERR-01、ERR-02 的首次间隔复习复做（2026-12-16 到期）"
+  ],
+  "prerequisites": [
+    "D001 连续带电体微元积分与 D002 真空高斯定理分段求 E(r)",
+    "多元函数偏导数、径向定积分与对数积分 $\\int \\frac{dr}{r} = \\ln r$",
+    "力学保守力做功与势能差关系：$A_{\\text{保守}} = -\\Delta E_p$"
+  ],
+  "completion_criteria": "独立完成 4 道核心练习（A1、V1、A2、V2）、1 道跨单元综合题（M1）以及 2 道 D001 错题间隔复做题（R1、R2），在草稿框写下过程并标注自评状态，点击顶部按钮复制反馈回传。",
+  "map": {
+    "title": "今日概念路径（K03 静电场环路定理与电势计算）",
+    "steps": [
+      {
+        "title": "1. 保守性与做功",
+        "detail": "∮E·dl = 0；电场力做功 q(Ua - Ub)，外力做功 q(Ub - Ua)"
+      },
+      {
+        "title": "2. 选求电势路径",
+        "detail": "电荷分布明确选标量叠加；球/柱对称先高斯求 E 再路径积分"
+      },
+      {
+        "title": "3. 定零点与分段",
+        "detail": "有限带电体取 ∞ 为零；无限长柱/面取有限远 r0；按边界分段积"
+      },
+      {
+        "title": "4. 双重验算与求 E",
+        "detail": "查分界处电势连续性与 E = -∇U；空腔 E=0 但电势为常数 ≠ 0"
+      }
+    ]
+  },
+  "units": [
+    {
+      "id": "U1",
+      "title": "单元 1：环路定理、电场力做功与电势叠加/梯度（预计 35 分钟）",
+      "explanation": [
+        "**静电场环路定理与做功公式**：静电力是保守力，沿任意闭合路径电场力做功为零，即环路定理：$$\\oint_L \\vec{E}\\cdot d\\vec{l} = 0$$由此引入标量电势 $U$。将点电荷 $q$ 从 $a$ 点沿**任意路径**移到 $b$ 点：\n- **电场力做功**：$A_{\\text{电}, ab} = q(U_a - U_b) = q U_{ab}$（初减末，与路径无关）\n- **外力克服电场力缓慢移动做功**：$A_{\\text{外}, ab} = -A_{\\text{电}, ab} = q(U_b - U_a)$（末减初）\n- **动能定理衔接**：若仅受电场力，由 $A_{\\text{电}} = \\Delta E_k$ 可直接求带电粒子到达某点的速度。",
+        "**电势叠加原理（标量直加，省去矢量投影！）**：当电荷分布在有限区域、取无穷远为电势零点时，空间某点电势为所有电荷元电势的**代数和**：$$U = \\sum_i \\frac{q_i}{4\\pi\\varepsilon_0 r_i}, \\qquad U = \\int_Q \\frac{dq}{4\\pi\\varepsilon_0 r}$$因为电势是标量，不需要拆 $x,y$ 分量，只把带正负号的 $dq$ 除以距离 $r$ 积分即可！",
+        "**场强与电势的微分关系（算轴线场强的捷径）**：电场强度等于电势的负梯度，方向指向电势降落最快的方向：$$\\vec{E} = -\\nabla U = -\\left(\\frac{\\partial U}{\\partial x}\\hat{i} + \\frac{\\partial U}{\\partial y}\\hat{j} + \\frac{\\partial U}{\\partial z}\\hat{k}\\right)$$对于圆环、圆盘等轴对称带电体，先用标量叠加算出轴线电势 $U(x)$，再求 $-\\frac{dU}{dx}$ 即可一步得到场强 $E_x$，比直接做矢量微元投影快得多！"
+      ],
+      "pitfalls": [
+        "**致命误区 1：电场力做功与外力做功正负号搞反**——审题先圈出问的是“**电场力**做功”（$q(U_{\\text{初}} - U_{\\text{末}})$）还是“**外力**做功”（$q(U_{\\text{末}} - U_{\\text{初}})$），尤其注意移入电荷 $q$ 本身可能带负号！",
+        "**致命误区 2：用 $E_x = -\\frac{dU}{dx}$ 时漏掉负号，或误把单点电势当函数求导**——必须先求出**任意位置 $x$** 的函数 $U(x)$ 再求导，绝不能先代入具体坐标再求导；若只知道某条轴线上的 $U(x)$，只能求沿该轴的分量 $E_x$，不能断言垂直方向分量为零（除非对称性保证）。",
+        "**致命误区 3：点电荷电势叠加时把分母写成 $r^2$**——记住 D001 复盘铁律：**场强平方反比（$1/r^2$），电势一次反比（$1/r$）**！"
+      ],
+      "examples": [
+        {
+          "id": "E1",
+          "title": "例题 1：均匀带电圆盘轴线电势 $U(x)$ 与负导数反求场强 $E_x$",
+          "source": "来自第 14 章学生版课件例题 14-18（电势叠加 + 微分关系经典联用）",
+          "prompt": "真空中有一半径为 $R$、电荷面密度为 $\\sigma > 0$ 的均匀带电薄圆盘。取无穷远处为电势零点，求圆盘轴线上距盘心为 $x$（$x > 0$）的 $P$ 点处的电势 $U(x)$，并利用场强与电势的微分关系求 $P$ 点的电场强度 $\\vec{E}$。",
+          "steps": [
+            {
+              "action": "把圆盘分割为无数个半径为 $r$、宽度为 $dr$ 的同心细圆环。每个细圆环的面积为 $dS = 2\\pi r\\,dr$，所带电荷为 $dq = \\sigma\\cdot 2\\pi r\\,dr$。",
+              "reason": "细圆环上各点到轴线上 $P$ 点的距离完全相等，均为 $d = \\sqrt{x^2 + r^2}$，因此整个细圆环可直接写成一项电势微元。"
+            },
+            {
+              "action": "写出单个细圆环在 $P$ 点的电势微元并沿半径 $r$ 从 $0$ 到 $R$ 积分：$$dU = \\frac{dq}{4\\pi\\varepsilon_0 \\sqrt{x^2 + r^2}} = \\frac{\\sigma\\cdot 2\\pi r\\,dr}{4\\pi\\varepsilon_0 \\sqrt{x^2 + r^2}} = \\frac{\\sigma}{2\\varepsilon_0}\\frac{r\\,dr}{\\sqrt{x^2 + r^2}}$$$$U(x) = \\frac{\\sigma}{2\\varepsilon_0}\\int_0^R \\frac{r\\,dr}{\\sqrt{x^2 + r^2}} = \\frac{\\sigma}{2\\varepsilon_0}\\left[\\sqrt{x^2 + r^2}\\right]_0^R = \\frac{\\sigma}{2\\varepsilon_0}\\left(\\sqrt{x^2 + R^2} - x\\right)$$",
+              "reason": "利用凑微分 $r\\,dr = \\frac{1}{2}d(x^2 + r^2)$，且 $x > 0$ 时 $\\sqrt{x^2} = x$（若允许 $x < 0$ 则需写 $|x|$）。"
+            },
+            {
+              "action": "由轴对称性知 $E_y = E_z = 0$，利用 $E_x = -\\frac{\\partial U}{\\partial x}$ 求轴向场强：$$E_x = -\\frac{d}{dx}\\left[\\frac{\\sigma}{2\\varepsilon_0}\\left(\\sqrt{x^2 + R^2} - x\\right)\\right] = -\\frac{\\sigma}{2\\varepsilon_0}\\left(\\frac{x}{\\sqrt{x^2 + R^2}} - 1\\right) = \\frac{\\sigma}{2\\varepsilon_0}\\left(1 - \\frac{x}{\\sqrt{x^2 + R^2}}\\right)$$方向沿 $+x$ 轴（背离圆盘）。",
+              "reason": "先算标量电势再求导，完全避开了矢量投影和三角代换，计算量减少一半。"
+            }
+          ],
+          "check": "① **无限大平面极限（$R \\gg x$）**：$\\frac{x}{\\sqrt{x^2+R^2}} \\to 0$，得 $E_x \\to \\frac{\\sigma}{2\\varepsilon_0}$，完美退化为无限大均匀带电薄板场强！② **远场点电荷极限（$x \\gg R$）**：用 $\\sqrt{1+u}\\approx 1 + \\frac{u}{2}$ 展开 $U(x) \\approx \\frac{\\sigma}{2\\varepsilon_0}\\cdot\\frac{R^2}{2x} = \\frac{\\sigma\\pi R^2}{4\\pi\\varepsilon_0 x} = \\frac{Q}{4\\pi\\varepsilon_0 x}$，精确吻合！",
+          "boundaries": "若题目只要求盘心（$x=0$）处的电势，直接代 $x=0$ 得 $U(0) = \\frac{\\sigma R}{2\\varepsilon_0}$；但**求盘心场强极限**必须先对一般 $x$ 求导再令 $x \\to 0^+$，不能把 $U(0)$ 当常数求导得 $0$！"
+        }
+      ],
+      "exercises": [
+        {
+          "id": "A1",
+          "type": "同构填步题",
+          "source": "来自《习题 01》选择题第 3 题改编（标量叠加 + 外力做功防坑）",
+          "prompt": "真空中边长为 $a$ 的等边三角形三个顶点上，分别固定着三个正点电荷 $q$、$2q$、$3q$。取无穷远处为电势零点。\n\n已知等边三角形中心 $O$ 到每个顶点的距离为 $r = \\frac{\\sqrt{3}}{3}a$。请你补全：\n1. 用电势叠加原理求中心 $O$ 处的电势 $U_O$；\n2. 若将另一点电荷 $+Q$ 从无穷远处缓慢移到中心 $O$ 处，求**外力**所做的功 $A_{\\text{外}}$（并说明如果题目改问**电场力**做的功，符号会怎样变化）。",
+          "comparison": "与例题 1 同样采用标量电势叠加原理，这里处理离散点电荷系并重点检验“外力做功 vs 电场力做功”的符号区分。",
+          "hints": [
+            "提示 1：三个点电荷到 $O$ 点距离相同，电势直接标量相加：$U_O = \\frac{q + 2q + 3q}{4\\pi\\varepsilon_0 r}$，把 $r = \\frac{a}{\\sqrt{3}}$ 代入化简。",
+            "提示 2：缓慢移动时外力做功 $A_{\\text{外}} = Q(U_{\\text{末}} - U_{\\text{初}}) = Q(U_O - 0)$；把正电荷靠近一堆正电荷需要克服斥力，外力必做正功，电场力做负功。"
+          ],
+          "solution": [
+            "1. **求 $U_O$**：等边三角形中心到各顶点距离 $r = \\frac{a}{\\sqrt{3}}$，由电势叠加原理：$$U_O = \\frac{q}{4\\pi\\varepsilon_0 r} + \\frac{2q}{4\\pi\\varepsilon_0 r} + \\frac{3q}{4\\pi\\varepsilon_0 r} = \\frac{6q}{4\\pi\\varepsilon_0 (a/\\sqrt{3})} = \\frac{3\\sqrt{3}q}{2\\pi\\varepsilon_0 a}$$",
+            "2. **求外力做功**：点电荷 $+Q$ 从 $\\infty$（$U_\\infty = 0$）缓慢移到 $O$ 点，外力做功：$$A_{\\text{外}} = Q(U_O - U_\\infty) = \\frac{3\\sqrt{3}qQ}{2\\pi\\varepsilon_0 a}$$",
+            "3. **若改问电场力做功**：$A_{\\text{电}} = Q(U_\\infty - U_O) = -A_{\\text{外}} = -\\frac{3\\sqrt{3}qQ}{2\\pi\\varepsilon_0 a}$（正电荷克服静电斥力靠近正电荷系，电场力做负功）。"
+          ]
+        },
+        {
+          "id": "V1",
+          "type": "独立变式题",
+          "source": "来自第 14 章 14-5 课件电势梯度例题改写",
+          "prompt": "已知某静电场的电势分布函数为 $U(x, y, z) = 3x^2 y - 2y^3 + 7z^2$（SI 制单位，坐标单位为 $\\text{m}$，电势单位为 $\\text{V}$）。\n1. 求空间点 $A(2, 1, 0)$ 处的电场强度矢量 $\\vec{E}_A$；\n2. 将一电量 $q = -2.0\\times 10^{-6}\\,\\text{C}$ 的点电荷从点 $A(2, 1, 0)$ 沿某弯曲路径移到点 $B(0, 2, 1)$，求该过程中**电场力**做的功 $A_{\\text{电}}$。\n\n并简要说明本题（1）与例题 1 在使用微分关系时的相同点与不同点。",
+          "comparison": "例题 1 是一维轴对称标量函数 $U(x)$ 求单分量导数；本题给出三维标量场 $U(x,y,z)$，需分别求三个偏导数合成矢量，并用保守场路径无关性直接算功。",
+          "hints": [
+            "提示 1：分别计算 $E_x = -\\frac{\\partial U}{\\partial x}$、$E_y = -\\frac{\\partial U}{\\partial y}$、$E_z = -\\frac{\\partial U}{\\partial z}$，注意每一项前面的负号，再代入 $(2,1,0)$。",
+            "提示 2：静电场做功与弯曲路径无关！直接算出 $U_A$ 和 $U_B$，代入 $A_{\\text{电}} = q(U_A - U_B)$，别漏掉 $q$ 本身的负号。"
+          ],
+          "solution": [
+            "1. **异同说明**：相同点都是用 $\\vec{E} = -\\nabla U$ 由电势求场强；不同点是例题 1 仅有一维变量 $x$（对称性保证 $E_y=E_z=0$），而本题需对 $x, y, z$ 三个坐标分别求负偏导。",
+            "2. **求 $\\vec{E}_A$**：$$E_x = -\\frac{\\partial U}{\\partial x} = -6xy, \\qquad E_y = -\\frac{\\partial U}{\\partial y} = -(3x^2 - 6y^2) = 6y^2 - 3x^2, \\qquad E_z = -\\frac{\\partial U}{\\partial z} = -14z$$代入 $A(2, 1, 0)$：$E_x = -12\\,\\text{V/m}$，$E_y = 6 - 12 = -6\\,\\text{V/m}$，$E_z = 0$，故：$$\\vec{E}_A = (-12\\hat{i} - 6\\hat{j})\\,\\text{V/m}$$",
+            "3. **求电场力做功**：由静电场环路定理，做功与路径无关。算得：$U_A = 3(2)^2(1) - 2(1)^3 + 0 = 10\\,\\text{V}$，$U_B = 0 - 2(2)^3 + 7(1)^2 = -9\\,\\text{V}$。因此：$$A_{\\text{电}} = q(U_A - U_B) = (-2.0\\times 10^{-6})\\times [10 - (-9)] = -3.8\\times 10^{-5}\\,\\text{J}$$"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "U2",
+      "title": "单元 2：场强路径积分法与分段求电势（预计 45 分钟）",
+      "explanation": [
+        "当带电体具有**球对称或柱对称**（球壳、实心球、厚球层、无限长圆柱）时，直接用点电荷叠加积分往往不好算，这时应使用**场强路径积分法**（2021 级 B 卷第 21 题 10 分大题的核心解法）：$$U_P = \\int_P^{P_0} \\vec{E}\\cdot d\\vec{l}$$其中 $P_0$ 是选定的**电势零点**（$U(P_0) = 0$）。",
+        "| 维度 | 点电荷叠加法 $U = \\int \\frac{dq}{4\\pi\\varepsilon_0 r}$ | 场强路径积分法 $U_P = \\int_P^{P_0} \\vec{E}\\cdot d\\vec{l}$ |\n| --- | --- | --- |\n| **最佳场景** | 离散点电荷、细圆环/圆盘轴线、同心薄球壳（直接套壳内常数+壳外 $1/r$） | 均匀/非均匀实心球、厚球层、无限长直导线与同轴圆柱 |\n| **参考点要求** | 默认要求电荷在有限区域、$U(\\infty) = 0$ | 有限带电体选 $P_0 = \\infty$；**无限长带电体必须选有限远 $r_0$** |\n| **核心步骤** | 直接找 $dq$ 与距离 $r$ 做标量积分 | 先用高斯定理分段求 $E(r)$，再按分界半径逐段把路径拆开积分 |",
+        "**分段求电势四步铁律**：\n1. **复用高斯定理**：先写出各区域的径向场强 $E(r)$（注意 D002 的连续性检验）。\n2. **确定零点并拆路径**：求 $r$ 处电势时，从 $r$ 沿径向一路积到零点 $P_0$（如 $r \\to R_1 \\to R_2 \\to \\infty$），每跨越一个几何分界就拆成一段积分。\n3. **牢记“场强为零 ≠ 电势为零”**：若空腔内 $E(r) = 0$，则 $\\int_r^{R_1} 0\\,dr' = 0$，意味着空腔内是**等势区**，电势处处等于内表面电势 $U(R_1)$，**绝不是零**！\n4. **5 秒终极验算**：① 无论有无面电荷，静电场中**电势 $U(r)$ 在所有分界半径处必须连续**（不能跳变！否则 $E=-dU/dr$ 无穷大）；② 对每一段算出的 $U(r)$ 求 $-\\frac{dU}{dr}$，必须精准还原该段 $E(r)$！"
+      ],
+      "pitfalls": [
+        "**致命误区 1：看到空腔内 $E=0$，就顺手写出空腔内电势 $U=0$**——大错特错！$E=0$ 只能推出 $dU/dr = 0$，即电势为**常数**，其值等于从内表面一路积到无穷远的功（即 $U(R_1)$）。",
+        "**致命误区 2：积分上下限写反导致整体差一个负号**——牢记定义 $U(r) - U(\\infty) = \\int_r^\\infty E(r')\\,dr'$，**下限是待求点 $r$，上限是零点 $\\infty$**（若写成 $\\int_\\infty^r$ 则前面必须带负号 $-\\int_\\infty^r E\\,dr'$）。",
+        "**致命误区 3：给无限长带电直线/圆柱套用 $U(\\infty)=0$**——因为 $E \\propto 1/r$，积分 $\\int_r^\\infty \\frac{dr'}{r'} = \\ln\\infty$ 发散！无限长带电体**绝不能**取无穷远为电势零点，必须取有限远 $r_0$ 为零点，或只求两点电势差 $U_{AB}$。"
+      ],
+      "widgets": [
+        {
+          "title": "交互演示：球对称带电体的 E(r) 与 U(r) 联动曲线（积分面积直觉）",
+          "caption": "切换薄球壳、实心球和厚球层三种模型，拖动滑块移动观察点 r/R：左侧浅绿阴影面积即 ∫_r^∞ E(r')dr'，正好等于右侧曲线该点的电势高度 U(r)！重点观察薄球壳与厚球层空腔内 E=0 时 U(r) 如何保持非零水平平台。",
+          "html": "<div id='w-pot-box' style='display:flex;flex-direction:column;gap:10px;'>\n  <div style='display:flex;flex-wrap:wrap;gap:8px;align-items:center;'>\n    <button type='button' class='wp-btn' data-mode='thin' style='padding:5px 11px;border-radius:8px;border:1px solid #2F5241;background:#2F5241;color:#fff;cursor:pointer;font-size:0.86rem;'>均匀薄球壳 (R)</button>\n    <button type='button' class='wp-btn' data-mode='solid' style='padding:5px 11px;border-radius:8px;border:1px solid #DFDDD4;background:#fff;color:#222B26;cursor:pointer;font-size:0.86rem;'>均匀实心球 (R)</button>\n    <button type='button' class='wp-btn' data-mode='thick' style='padding:5px 11px;border-radius:8px;border:1px solid #DFDDD4;background:#fff;color:#222B26;cursor:pointer;font-size:0.86rem;'>均匀厚球层 (R₁=0.5R, R₂=R)</button>\n  </div>\n  <div style='display:flex;flex-wrap:wrap;gap:12px;align-items:center;'>\n    <label style='font-size:0.9rem;'>观察点位置 r / R：<input id='wp-slider' type='range' min='0.00' max='2.20' step='0.05' value='0.35' style='vertical-align:middle;width:165px;'></label>\n    <span id='wp-readout' style='font-family:monospace;font-size:0.83rem;background:#fff;padding:4px 10px;border-radius:8px;border:1px solid #DFDDD4;'></span>\n  </div>\n  <div style='display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;'>\n    <svg viewBox='0 0 260 205' style='width:100%;background:#fff;border:1px solid #DFDDD4;border-radius:10px;'>\n      <text x='12' y='18' font-size='11' fill='#222B26' font-weight='600'>场强曲线 E(r)/E(R)（绿阴影=积出电势）</text>\n      <line x1='32' y1='168' x2='246' y2='168' stroke='#8E9892' stroke-width='1.3'/>\n      <line x1='32' y1='30' x2='32' y2='168' stroke='#8E9892' stroke-width='1.3'/>\n      <line id='wp-er1' x1='74' y1='34' x2='74' y2='168' stroke='#D7D4C8' stroke-dasharray='3 3' style='display:none;'/>\n      <line x1='116' y1='34' x2='116' y2='168' stroke='#D7D4C8' stroke-dasharray='3 3'/>\n      <text id='wp-elr1' x='67' y='182' font-size='10' fill='#66726B' style='display:none;'>R₁</text>\n      <text x='111' y='182' font-size='10' fill='#66726B'>R</text>\n      <text x='194' y='182' font-size='10' fill='#66726B'>2R</text>\n      <path id='wp-eshade' d='' fill='rgba(47,82,65,0.18)' stroke='none'/>\n      <path id='wp-ecurve' d='' fill='none' stroke='#2F5241' stroke-width='2.3'/>\n      <line id='wp-eguide' x1='60' y1='168' x2='60' y2='40' stroke='#A95A42' stroke-dasharray='3 2' stroke-width='1.2'/>\n      <circle id='wp-edot' cx='60' cy='168' r='4.5' fill='#A95A42' stroke='#fff' stroke-width='1.4'/>\n      <text id='wp-edesc' x='12' y='197' font-size='10.2' fill='#2F5241'></text>\n    </svg>\n    <svg viewBox='0 0 260 205' style='width:100%;background:#fff;border:1px solid #DFDDD4;border-radius:10px;'>\n      <text x='12' y='18' font-size='11' fill='#222B26' font-weight='600'>电势曲线 U(r)/U(R)（处处连续，斜率=-E）</text>\n      <line x1='32' y1='168' x2='246' y2='168' stroke='#8E9892' stroke-width='1.3'/>\n      <line x1='32' y1='30' x2='32' y2='168' stroke='#8E9892' stroke-width='1.3'/>\n      <line id='wp-ur1' x1='74' y1='34' x2='74' y2='168' stroke='#D7D4C8' stroke-dasharray='3 3' style='display:none;'/>\n      <line x1='116' y1='34' x2='116' y2='168' stroke='#D7D4C8' stroke-dasharray='3 3'/>\n      <line x1='32' y1='96' x2='244' y2='96' stroke='#EFECE4' stroke-dasharray='2 2'/>\n      <text x='6' y='100' font-size='9.5' fill='#66726B'>1.0</text>\n      <text x='6' y='64' font-size='9.5' fill='#66726B'>1.5</text>\n      <text id='wp-ulr1' x='67' y='182' font-size='10' fill='#66726B' style='display:none;'>R₁</text>\n      <text x='111' y='182' font-size='10' fill='#66726B'>R</text>\n      <text x='194' y='182' font-size='10' fill='#66726B'>2R</text>\n      <path id='wp-ucurve' d='' fill='none' stroke='#A95A42' stroke-width='2.4'/>\n      <line id='wp-uguide' x1='60' y1='168' x2='60' y2='96' stroke='#2F5241' stroke-dasharray='3 2' stroke-width='1.2'/>\n      <circle id='wp-udot' cx='60' cy='96' r='4.8' fill='#A95A42' stroke='#fff' stroke-width='1.5'/>\n      <text id='wp-udesc' x='12' y='197' font-size='10.2' fill='#A95A42'></text>\n    </svg>\n  </div>\n  <script>\n    (() => {\n      const btns = document.querySelectorAll('#w-pot-box .wp-btn');\n      const slider = document.getElementById('wp-slider');\n      const readout = document.getElementById('wp-readout');\n      const er1 = document.getElementById('wp-er1'), elr1 = document.getElementById('wp-elr1');\n      const ur1 = document.getElementById('wp-ur1'), ulr1 = document.getElementById('wp-ulr1');\n      const eshade = document.getElementById('wp-eshade'), ecurve = document.getElementById('wp-ecurve');\n      const eguide = document.getElementById('wp-eguide'), edot = document.getElementById('wp-edot'), edesc = document.getElementById('wp-edesc');\n      const ucurve = document.getElementById('wp-ucurve'), uguide = document.getElementById('wp-uguide'), udot = document.getElementById('wp-udot'), udesc = document.getElementById('wp-udesc');\n      let mode = 'thin';\n      function evalEU(m, r) {\n        if (m === 'thin') {\n          const e = r < 1 ? 0 : 1 / (r * r);\n          const u = r <= 1 ? 1 : 1 / r;\n          return { e, u, ed: r < 1 ? '球壳内 E = 0（但右侧电势 ≠ 0！）' : '球壳外 E = Q/(4πε₀r²)', ud: r <= 1 ? '等势平台：U = Q/(4πε₀R)（恒定非零）' : '球壳外：U = Q/(4πε₀r)' };\n        } else if (m === 'solid') {\n          const e = r <= 1 ? r : 1 / (r * r);\n          const u = r <= 1 ? 0.5 * (3 - r * r) : 1 / r;\n          return { e, u, ed: r <= 1 ? '球内 E ∝ r 线性上升' : '球外 E ∝ 1/r²', ud: r <= 1 ? '球内抛物线：U = U(R)·(3-r²/R²)/2，球心为 1.5 倍' : '球外：U = Q/(4πε₀r)' };\n        } else {\n          const r1 = 0.5;\n          const denom = 1 - Math.pow(r1, 3);\n          const e = r <= r1 ? 0 : (r <= 1 ? (r * r * r - r1 * r1 * r1) / (denom * r * r) : 1 / (r * r));\n          let u;\n          if (r <= r1) u = 1.5 * (1 - r1 * r1) / denom;\n          else if (r <= 1) u = (1.5 - 0.5 * r * r - Math.pow(r1, 3) / r) / denom;\n          else u = 1 / r;\n          return { e, u, ed: r <= r1 ? '空腔内 E = 0' : (r <= 1 ? '球层内 E = ρ(r³-R₁³)/(3ε₀r²)' : '球层外 E ∝ 1/r²'), ud: r <= r1 ? '空腔等势平台：U = ρ(R₂²-R₁²)/(2ε₀)' : (r <= 1 ? '球层内平滑下降，连续无跳变' : '球层外：U = Q/(4πε₀r)') };\n        }\n      }\n      function xMap(r) { return 32 + r * 84; }\n      function eyMap(e) { return 168 - e * 116; }\n      function uyMap(u) { return 168 - u * 72; }\n      function drawAll() {\n        const showR1 = mode === 'thick' ? '' : 'none';\n        er1.style.display = showR1; elr1.style.display = showR1;\n        ur1.style.display = showR1; ulr1.style.display = showR1;\n        let de = '', du = '';\n        for (let i = 0; i <= 220; i++) {\n          const r = i * 0.01;\n          const { e, u } = evalEU(mode, r);\n          const px = xMap(r);\n          de += (i === 0 ? 'M' : 'L') + px.toFixed(1) + ' ' + eyMap(e).toFixed(1) + ' ';\n          du += (i === 0 ? 'M' : 'L') + px.toFixed(1) + ' ' + uyMap(u).toFixed(1) + ' ';\n        }\n        ecurve.setAttribute('d', de);\n        ucurve.setAttribute('d', du);\n        const r0 = parseFloat(slider.value);\n        const { e, u, ed, ud } = evalEU(mode, r0);\n        let ds = `M ${xMap(r0).toFixed(1)} 168 `;\n        for (let r = r0; r <= 2.201; r += 0.02) {\n          const { e: ev } = evalEU(mode, r);\n          ds += `L ${xMap(r).toFixed(1)} ${eyMap(ev).toFixed(1)} `;\n        }\n        ds += `L ${xMap(2.2).toFixed(1)} 168 Z`;\n        eshade.setAttribute('d', ds);\n        const px = xMap(r0), pey = eyMap(e), puy = uyMap(u);\n        eguide.setAttribute('x1', px.toFixed(1)); eguide.setAttribute('x2', px.toFixed(1)); eguide.setAttribute('y2', pey.toFixed(1));\n        edot.setAttribute('cx', px.toFixed(1)); edot.setAttribute('cy', pey.toFixed(1));\n        uguide.setAttribute('x1', px.toFixed(1)); uguide.setAttribute('x2', px.toFixed(1)); uguide.setAttribute('y2', puy.toFixed(1));\n        udot.setAttribute('cx', px.toFixed(1)); udot.setAttribute('cy', puy.toFixed(1));\n        readout.textContent = `r=${r0.toFixed(2)}R | E/E(R)=${e.toFixed(2)} | U/U(R)=${u.toFixed(2)}`;\n        edesc.textContent = ed;\n        udesc.textContent = ud;\n      }\n      btns.forEach(b => b.addEventListener('click', () => {\n        mode = b.dataset.mode;\n        btns.forEach(x => {\n          const on = x === b;\n          x.style.background = on ? '#2F5241' : '#fff';\n          x.style.color = on ? '#fff' : '#222B26';\n          x.style.borderColor = on ? '#2F5241' : '#DFDDD4';\n        });\n        drawAll();\n      }));\n      slider.addEventListener('input', drawAll);\n      drawAll();\n    })();\n  </script>\n</div>"
+        }
+      ],
+      "examples": [
+        {
+          "id": "E2",
+          "title": "例题 2：均匀带电厚球层（内径 $R_1$、外径 $R_2$）空腔内任一点电势（双解法互验）",
+          "source": "来自 2021 级 B 卷第 21 题（10 分计算题）核心模型，直接衔接 D002 例题 2",
+          "prompt": "真空中有一绝缘均匀带电厚球层，体电荷密度为 $\\rho > 0$，内表面半径为 $R_1$，外表面半径为 $R_2$。取无穷远处为电势零点，求空腔内任一点（$0 \\le r \\le R_1$）的电势 $U$。",
+          "steps": [
+            {
+              "action": "先用高斯定理写出三段径向场强（直接衔接 D002 例题 2）：\n- 空腔内（$0 \\le r < R_1$）：$E_1(r) = 0$\n- 球层内（$R_1 \\le r \\le R_2$）：$E_2(r) = \\frac{\\rho(r^3 - R_1^3)}{3\\varepsilon_0 r^2} = \\frac{\\rho}{3\\varepsilon_0}\\left(r - \\frac{R_1^3}{r^2}\\right)$\n- 球层外（$r > R_2$）：$E_3(r) = \\frac{\\rho(R_2^3 - R_1^3)}{3\\varepsilon_0 r^2}$",
+              "reason": "路径积分法求电势必须先有全空间分段场强 $E(r)$；考场卷面务必先完整写出高斯定理推导步骤以拿满步骤分。"
+            },
+            {
+              "action": "按几何边界拆分积分路径（从空腔内 $r$ 沿径向积到 $\\infty$）：$$U(r) = \\int_r^{R_1} E_1(r')\\,dr' + \\int_{R_1}^{R_2} E_2(r')\\,dr' + \\int_{R_2}^{\\infty} E_3(r')\\,dr'$$因为空腔内 $E_1 = 0$，第一段积分为 $0$，空腔内各点等势（$U(r) = U(R_1)$）。",
+              "reason": "拆分积分时把积分变量记作 $r'$ 以区别于下限 $r$，避免卷面变量重名。"
+            },
+            {
+              "action": "分别计算第二段与第三段积分：\n- 球层内段：$$\\int_{R_1}^{R_2} \\frac{\\rho}{3\\varepsilon_0}\\left(r' - \\frac{R_1^3}{r'^2}\\right)dr' = \\frac{\\rho}{3\\varepsilon_0}\\left[\\frac{r'^2}{2} + \\frac{R_1^3}{r'}\\right]_{R_1}^{R_2} = \\frac{\\rho}{3\\varepsilon_0}\\left(\\frac{R_2^2 - 3R_1^2}{2} + \\frac{R_1^3}{R_2}\\right)$$\n- 球层外段：$$\\int_{R_2}^{\\infty} \\frac{\\rho(R_2^3 - R_1^3)}{3\\varepsilon_0 r'^2}\\,dr' = \\frac{\\rho(R_2^3 - R_1^3)}{3\\varepsilon_0 R_2} = \\frac{\\rho}{3\\varepsilon_0}\\left(R_2^2 - \\frac{R_1^3}{R_2}\\right)$$",
+              "reason": "注意 $\\int -\\frac{1}{r'^2}\\,dr' = +\\frac{1}{r'}$ 的符号，两段里的 $\\pm\\frac{R_1^3}{R_2}$ 恰好准备相互抵消！"
+            },
+            {
+              "action": "两段相加化简：$$U_{\\text{空腔}} = \\frac{\\rho}{3\\varepsilon_0}\\left(\\frac{R_2^2 - 3R_1^2}{2} + R_2^2\\right) = \\frac{\\rho}{3\\varepsilon_0}\\cdot\\frac{3(R_2^2 - R_1^2)}{2} = \\frac{\\rho(R_2^2 - R_1^2)}{2\\varepsilon_0}$$",
+              "reason": "结果与空腔内具体位置 $r$ 无关，印证空腔内为等势区且电势严格大于零。"
+            }
+          ],
+          "check": "**巧解互验（薄球壳叠加法）**：将厚球层看作半径从 $R_1$ 到 $R_2$ 的无数薄球壳叠加。半径为 $r'$、厚 $dr'$ 的薄球壳带电 $dq = \\rho\\cdot 4\\pi r'^2\\,dr'$，在壳内（含空腔）产生的电势处处为 $dU = \\frac{dq}{4\\pi\\varepsilon_0 r'} = \\frac{\\rho r'\\,dr'}{\\varepsilon_0}$，直接积分得 $U = \\int_{R_1}^{R_2}\\frac{\\rho r'\\,dr'}{\\varepsilon_0} = \\frac{\\rho(R_2^2 - R_1^2)}{2\\varepsilon_0}$，两行秒验完全一致！",
+          "boundaries": "若题目改求**球层内部**（$R_1 < r < R_2$）某点的电势，则薄球壳叠加法需把球层在 $r$ 处拆成“内侧球壳（按 $1/r$）”和“外侧球壳（按 $1/r'$）”两段，此时直接用路径积分 $\\int_r^{R_2} E_2\\,dr' + \\int_{R_2}^{\\infty} E_3\\,dr'$ 反而最不易出错！"
+        }
+      ],
+      "exercises": [
+        {
+          "id": "A2",
+          "type": "同构填步题",
+          "source": "来自第 14 章 14-5 经典模型（均匀实心球分段电势积分）",
+          "prompt": "真空中有一个半径为 $R$、总电荷为 $Q$（$Q > 0$）的均匀带电绝缘实心球，取无穷远处为电势零点。\n\n已知球内场强 $E(r) = \\frac{Qr}{4\\pi\\varepsilon_0 R^3}$（$r \\le R$），球外场强 $E(r) = \\frac{Q}{4\\pi\\varepsilon_0 r^2}$（$r > R$），且已算得球外电势 $U(r) = \\frac{Q}{4\\pi\\varepsilon_0 r}$（$r \\ge R$）。\n\n请你补全：\n1. 用分段路径积分求出**球内任一点（$r < R$）**的电势 $U(r)$；\n2. 求出球心电势 $U(0)$ 与球面电势 $U(R)$ 的比值，并分别做 **$r=R$ 连续性检验** 与 **$-\\frac{dU}{dr}=E(r)$ 微分检验**。",
+          "comparison": "与例题 2 同样使用分段路径积分 $U(r) = \\int_r^R E_{\\text{内}}\\,dr' + \\int_R^\\infty E_{\\text{外}}\\,dr'$，但本题待求点位于带电体内部（而非空腔内），电势随 $r$ 呈二次抛物线变化。",
+          "hints": [
+            "提示 1：拆分路径为 $U(r) = \\int_r^R \\frac{Qr'}{4\\pi\\varepsilon_0 R^3}\\,dr' + \\int_R^{\\infty} \\frac{Q}{4\\pi\\varepsilon_0 r'^2}\\,dr'$（第二段其实直接就是 $U(R) = \\frac{Q}{4\\pi\\varepsilon_0 R}$）。",
+            "提示 2：第一段积出 $\\frac{Q(R^2 - r^2)}{8\\pi\\varepsilon_0 R^3}$，通分合并两项即可得到简洁的 $\\frac{Q}{8\\pi\\varepsilon_0 R}\\left(3 - \\frac{r^2}{R^2}\\right)$。"
+          ],
+          "solution": [
+            "1. **分段路径积分**：$$U(r) = \\int_r^R \\frac{Qr'}{4\\pi\\varepsilon_0 R^3}\\,dr' + \\int_R^{\\infty} \\frac{Q}{4\\pi\\varepsilon_0 r'^2}\\,dr' = \\frac{Q}{4\\pi\\varepsilon_0 R^3}\\left[\\frac{r'^2}{2}\\right]_r^R + \\frac{Q}{4\\pi\\varepsilon_0 R}$$$$U(r) = \\frac{Q(R^2 - r^2)}{8\\pi\\varepsilon_0 R^3} + \\frac{2QR^2}{8\\pi\\varepsilon_0 R^3} = \\frac{Q}{8\\pi\\varepsilon_0 R}\\left(3 - \\frac{r^2}{R^2}\\right)$$",
+            "2. **比值**：令 $r=0$ 得球心电势 $U(0) = \\frac{3Q}{8\\pi\\varepsilon_0 R}$，而球面电势 $U(R) = \\frac{Q}{4\\pi\\varepsilon_0 R}$，故 $\\frac{U(0)}{U(R)} = \\frac{3}{2} = 1.5$（这也是高频填空结论！）。",
+            "3. **双重检验**：① 连续性：将 $r=R$ 代入球内式得 $\\frac{Q}{8\\pi\\varepsilon_0 R}(3-1) = \\frac{Q}{4\\pi\\varepsilon_0 R} = U_{\\text{外}}(R)$，连续；② 微分检验：$-\\frac{dU}{dr} = -\\frac{Q}{8\\pi\\varepsilon_0 R}\\left(-\\frac{2r}{R^2}\\right) = \\frac{Qr}{4\\pi\\varepsilon_0 R^3} = E(r)$，精准吻合！"
+          ]
+        },
+        {
+          "id": "V2",
+          "type": "独立变式题",
+          "source": "来自第 14 章 14-5-6 笔记（无限长带电直导线电势与参考点陷阱）",
+          "prompt": "真空中有一根**无限长**均匀带电细直导线，电荷线密度为 $\\lambda > 0$。现选定距导线垂直距离为 $r_0$ 处的点作为电势零点（$U(r_0) = 0$）。\n1. 求距导线垂直距离为 $r$（$r > 0$）处的电势 $U(r)$；\n2. 说明为何本题**不能**像例题 2 那样取无穷远处作为电势零点；\n3. 若改求距导线 $r_1$ 和 $r_2$ 两点之间的电势差 $U_1 - U_2$，结果还与零点 $r_0$ 有关吗？",
+          "comparison": "打破了例题 2 中“有限带电体取无穷远为零点”的前提：电荷延伸至无穷远时，路径积分 $\\int_r^\\infty E\\,dr'$ 发散，必须改取有限远参考点 $r_0$。",
+          "hints": [
+            "提示 1：无限长直导线场强为 $E(r) = \\frac{\\lambda}{2\\pi\\varepsilon_0 r}$（径向向外），直接算 $U(r) = \\int_r^{r_0} E(r')\\,dr'$。",
+            "提示 2：注意积分上限是 $r_0$、下限是 $r$，故 $\\int_r^{r_0}\\frac{dr'}{r'} = \\ln r_0 - \\ln r = \\ln\\frac{r_0}{r}$；若令 $r_0 \\to \\infty$，该式趋于无穷大。"
+          ],
+          "solution": [
+            "1. **求 $U(r)$**：由柱对称高斯定理，无限长直导线场强 $E(r) = \\frac{\\lambda}{2\\pi\\varepsilon_0 r}$。取 $r_0$ 处为电势零点，沿径向积分：$$U(r) = \\int_r^{r_0} \\frac{\\lambda}{2\\pi\\varepsilon_0 r'}\\,dr' = \\frac{\\lambda}{2\\pi\\varepsilon_0}\\ln\\frac{r_0}{r}$$（检验：$-\\frac{dU}{dr} = \\frac{\\lambda}{2\\pi\\varepsilon_0 r} = E(r)$，且 $r = r_0$ 时 $U(r_0) = 0$。）",
+            "2. **为何不能取无穷远为零点**：因为电荷分布延伸到无穷远，场强按 $1/r$ 缓慢衰减，若令 $r_0 \\to \\infty$，积分 $\\int_r^\\infty \\frac{dr'}{r'} = \\ln\\frac{\\infty}{r} \\to \\infty$ 发散，导致空间任意有限远点的电势都变成无穷大，失去物理意义。",
+            "3. **电势差与零点无关**：$$U_1 - U_2 = \\frac{\\lambda}{2\\pi\\varepsilon_0}\\left(\\ln\\frac{r_0}{r_1} - \\ln\\frac{r_0}{r_2}\\right) = \\frac{\\lambda}{2\\pi\\varepsilon_0}\\ln\\frac{r_2}{r_1}$$参考点 $r_0$ 完全消去，说明电势差只取决于两点位置。"
+          ]
+        }
+      ]
+    }
+  ],
+  "mixed_exercises": [
+    {
+      "id": "M1",
+      "type": "跨单元综合题",
+      "source": "新编题（同心双球壳电势叠加 + 电场力做功，为明天 D004 导体球壳接地直接热身）",
+      "prompt": "真空中有两个同心均匀带电绝缘薄球壳：内球壳半径为 $R_1$、带电量为 $Q_1$；外球壳半径为 $R_2$（$R_2 > R_1$）、带电量为 $Q_2$。取无穷远处为电势零点。\n1. 利用薄球壳电势结论与叠加原理，直接写出**球心 $O$ 处**以及**两球壳之间某点 $P$（距球心 $r$，$R_1 < r < R_2$）**的电势 $U_O$ 和 $U_P$；\n2. 将一电荷量为 $+q$ 的检验电荷从球心 $O$ 沿任意折线移到无穷远处，求**电场力**做的功 $A_{\\text{电}}$；\n3. 思考预告：若明天把外球壳换成接地金属球壳（$U(R_2)=0$），仅靠外壳自身带电还能满足吗？$Q_2$ 必须等于多少才能使 $U(R_2) = 0$？",
+      "comparison": "将 D002 球壳场强特性、D003 电势叠加与保守场做功串联起来，第（3）问直接搭桥到明天 D004 的接地边界条件 $U=0$。",
+      "hints": [
+        "提示 1：单层带电球壳（半径 $R$、电量 $Q$）的电势：壳内处处为 $\\frac{Q}{4\\pi\\varepsilon_0 R}$，壳外为 $\\frac{Q}{4\\pi\\varepsilon_0 r}$。对两个球壳分别判断点 $O$、点 $P$ 在壳内还是壳外，再标量相加！",
+        "提示 2：第（3）问中，外球壳表面的电势 $U(R_2)$ 位于内壳外部、外壳表面，故 $U(R_2) = \\frac{Q_1}{4\\pi\\varepsilon_0 R_2} + \\frac{Q_2}{4\\pi\\varepsilon_0 R_2}$，令其等于 $0$ 即可！"
+      ],
+      "solution": [
+        "1. **标量叠加求电势**：\n- 点 $O$ 同时在内外两球壳内部：$$U_O = \\frac{Q_1}{4\\pi\\varepsilon_0 R_1} + \\frac{Q_2}{4\\pi\\varepsilon_0 R_2}$$\n- 点 $P$（$R_1 < r < R_2$）在内球壳**外部**、外球壳**内部**：$$U_P = \\frac{Q_1}{4\\pi\\varepsilon_0 r} + \\frac{Q_2}{4\\pi\\varepsilon_0 R_2}$$",
+        "2. **求电场力做功**：与折线路径无关，$$A_{\\text{电}} = q(U_O - U_\\infty) = \\frac{q}{4\\pi\\varepsilon_0}\\left(\\frac{Q_1}{R_1} + \\frac{Q_2}{R_2}\\right)$$",
+        "3. **接地热身（衔接 D004）**：外球壳表面电势为 $U(R_2) = \\frac{Q_1 + Q_2}{4\\pi\\varepsilon_0 R_2}$。要使其接地电势为零（$U(R_2)=0$），必须有 $Q_2 = -Q_1$——也就是说，外球壳接地后**净电荷并不为零**，而是从大地吸来了 $-Q_1$ 的电荷！"
+      ]
+    },
+    {
+      "id": "R1",
+      "type": "间隔复习（ERR-01 首次复做）",
+      "source": "来自错题本 ERR-01（2026-12-16 计划复做，专攻 D001 直棒场强防漏平方 + 极限检验）",
+      "prompt": "一根长为 $L$ 的细直棒沿 $x$ 轴放置在 $[0, L]$ 上，电荷线密度非均匀分布为 $\\lambda(x) = kx$（$k > 0$ 为常数）。求 $x$ 轴延长线上点 $P(L+a, 0)$（$a > 0$）处的**电场强度**大小与方向，并用量纲或 $a \\gg L$ 极限检验你的结果。",
+      "comparison": "对应 D001 错题 ERR-01（原题写场强微元时分母漏平方算成了电势量纲）。今天刚学完电势 $1/r$，更要刻意检验自己写场强微元时分母有没有带平方 $1/r^2$！",
+      "hints": [
+        "提示 1：先默念“场强平方反比、电势一次反比”，写下电荷元 $dq = kx\\,dx$，分母必须带平方 $(L+a-x)^2$。",
+        "提示 2：对 $\\int_0^L \\frac{x\\,dx}{(L+a-x)^2}$ 令 $u = L+a-x$（即 $x = L+a-u$，$dx = -du$），拆成 $\\frac{L+a}{u^2} - \\frac{1}{u}$ 两项再积分。"
+      ],
+      "solution": [
+        "1. **列场强微元（分母带平方）**：$$E = \\frac{k}{4\\pi\\varepsilon_0}\\int_0^L \\frac{x\\,dx}{(L+a-x)^2}$$",
+        "2. **换元积分**：令 $u = L+a-x$，当 $x=0$ 时 $u=L+a$，$x=L$ 时 $u=a$，$dx = -du$：$$E = \\frac{k}{4\\pi\\varepsilon_0}\\int_a^{L+a}\\frac{(L+a) - u}{u^2}\\,du = \\frac{k}{4\\pi\\varepsilon_0}\\left[-\\frac{L+a}{u} - \\ln u\\right]_a^{L+a}$$",
+        "3. **化简结果**：$$E = \\frac{k}{4\\pi\\varepsilon_0}\\left(-1 + \\frac{L+a}{a} - \\ln\\frac{L+a}{a}\\right) = \\frac{k}{4\\pi\\varepsilon_0}\\left(\\frac{L}{a} - \\ln\\frac{L+a}{a}\\right)$$方向沿 $+x$ 轴。",
+        "4. **量纲与极限检验**：$[k] = \\text{C/m}^2$，括号内无量纲，整体量纲 $\\frac{\\text{C/m}^2}{\\varepsilon_0} = \\text{N/C}$ 正确；当 $a \\gg L$ 时令 $t = L/a \\ll 1$，用 $\\ln(1+t) \\approx t - \\frac{t^2}{2}$ 得 $E \\approx \\frac{k L^2 / 2}{4\\pi\\varepsilon_0 a^2} = \\frac{Q_{\\text{总}}}{4\\pi\\varepsilon_0 a^2}$（其中 $Q_{\\text{总}} = \\int_0^L kx\\,dx = \\frac{1}{2}kL^2$），完全正确！"
+      ]
+    },
+    {
+      "id": "R2",
+      "type": "间隔复习（ERR-02 首次复做）",
+      "source": "来自错题本 ERR-02（2026-12-16 计划复做，专攻 D001 轴线场强求极值“先提常数 + 链式求导”）",
+      "prompt": "已知某对称带电体轴线上场强表达式为 $E(x) = \\frac{Cx}{(R^2 + x^2)^{5/2}}$（$C > 0, R > 0$ 为常数，$x > 0$）。请先提取常系数，求 $E(x)$ 取得极大值的位置 $x_m$。",
+      "comparison": "对应 D001 错题 ERR-02（原题未提常系数直接用商法则，链式求导漏乘内层 $2x$ 的系数 $2$）。本题检验“先扔常系数、改用乘积负幂求导”的防错动作是否形成肌肉记忆。",
+      "hints": [
+        "提示 1：丢掉正的常系数 $C$，只对 $f(x) = x(R^2 + x^2)^{-5/2}$ 用乘积求导法则。",
+        "提示 2：注意 $\\left[(R^2+x^2)^{-5/2}\\right]' = -\\frac{5}{2}(R^2+x^2)^{-7/2}\\cdot(2x) = -5x(R^2+x^2)^{-7/2}$，千万别漏掉内层的 $2$！"
+      ],
+      "solution": [
+        "1. **先提常系数**：因 $C > 0$，只需使 $f(x) = x(R^2 + x^2)^{-5/2}$ 的导数为零。",
+        "2. **乘积 + 链式求导**：$$f'(x) = (R^2 + x^2)^{-5/2} + x\\cdot\\left(-\\frac{5}{2}\\right)(R^2 + x^2)^{-7/2}\\cdot(2x) = (R^2 + x^2)^{-7/2}\\left[(R^2 + x^2) - 5x^2\\right] = 0$$",
+        "3. **解极值点**：由 $R^2 - 4x^2 = 0$ 且 $x > 0$，得 $x_m = \\frac{R}{2}$。"
+      ]
+    }
+  ],
+  "review_points": [
+    "做功正负号铁律：电场力做功 $A_{\\text{电}} = q(U_{\\text{初}} - U_{\\text{末}})$，外力缓慢做功 $A_{\\text{外}} = q(U_{\\text{末}} - U_{\\text{初}})$，代入电荷 $q$ 时务必带正负号。",
+    "求电势双路径：离散点电荷/圆环/圆盘/薄球壳优先用标量叠加 $U = \\int \\frac{dq}{4\\pi\\varepsilon_0 r}$；实心球/厚球层/无限长圆柱优先先高斯求 $E(r)$ 再分段路径积分 $U(r) = \\int_r^{P_0} E\\,dr'$。",
+    "高频概念坑：① 空腔内 $E=0$ 仅说明电势为常数（等于内表面电势），绝不是 $U=0$；② 无限长带电体绝不能取无穷远为电势零点。",
+    "分段电势 5 秒双验算：① 所有分界半径处电势 $U(r)$ 必须连续（绝不跳变）；② 每一段算 $-\\frac{dU}{dr}$ 必须精准还原 $E(r)$。",
+    "必背高频结论：均匀带电实心球心电势是球面的 $1.5$ 倍（$U(0) = \\frac{3Q}{8\\pi\\varepsilon_0 R}$）；厚球层空腔电势 $U = \\frac{\\rho(R_2^2 - R_1^2)}{2\\varepsilon_0}$。"
+  ]
+}
