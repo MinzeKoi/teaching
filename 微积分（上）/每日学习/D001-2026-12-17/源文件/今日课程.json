@@ -1,0 +1,206 @@
+{
+  "kind": "day",
+  "doc_id": "scut-calculus-1-d001-2026-12-17",
+  "title": "D001：极限计算提速、无穷小比较与 ε-δ 规范验证",
+  "date": "2026-12-17",
+  "mode": "复习模式 · 冲 90+",
+  "duration": "90–120 分钟",
+  "goals": [
+    "掌握 ε-δ 规范验证的“先限预选邻域→放大分母/因子→取 min”标准模板，消灭格式与量词失误（K01）",
+    "准确辨析无界性与无穷大、极限保号性的等号边界（K01）",
+    "熟练区分 $1^\\infty$ 与 $0^0$ 等幂指未定式，避开等价无穷小加减替换陷阱并能秒判无穷小阶数（K02）"
+  ],
+  "prerequisites": [
+    "个人笔记 1.2–1.7 速览",
+    "常用等价无穷小表",
+    "三角恒等式（和差化积、$\\arctan(1/x) = \\frac{\\pi}{2} - \\arctan x$）"
+  ],
+  "completion_criteria": "20 分钟速过概念与例题 → 45 分钟独立完成本页 5 道分级练习并复制 Typst 反馈 → 35–45 分钟在纸质同步练习册定向抽刷 5–6 道极限计算与 1 道 ε-δ 验证。",
+  "map": {
+    "title": "D001 核心方法与避坑路径",
+    "steps": [
+      {
+        "title": "量词与 ε-δ 放缩",
+        "detail": "$\\forall \\varepsilon>0, \\exists \\delta>0$ · 含 $x$ 因子先限邻域再取 $\\min$"
+      },
+      {
+        "title": "识别未定式类型",
+        "detail": "先判 $0/0, 1^\\infty, 0^0$ · 切忌把 $0^0$ 套成 $1^\\infty$"
+      },
+      {
+        "title": "等价替换与化简",
+        "detail": "乘除因子速换 · 加减相消先有理化或提公因式"
+      },
+      {
+        "title": "主导阶数与检验",
+        "detail": "$x\\to 0$ 抓最低阶 · 保号性莫漏等号"
+      }
+    ]
+  },
+  "units": [
+    {
+      "id": "U1",
+      "title": "单元 1：ε-δ 规范验证、量词逻辑与保号性（K01）",
+      "explanation": [
+        "**ε-δ 验证四步规范模板**：要证 $\\lim_{x \\to x_0} f(x) = A$，按固定骨架书写：① 任给 $\\varepsilon > 0$；② 整理 $|f(x)-A|$ 并分离出 $|x-x_0|$ 因子；③ 若剩下含 $x$ 的因子，先在**预选邻域**（如 $0 < |x-x_0| < 1$ 或 $< \\frac{|x_0|}{2}$）内将其放大为常数 $M$，得到 $|f(x)-A| \\le M|x-x_0|$；④ 令 $M|x-x_0| < \\varepsilon$ 解出 $|x-x_0| < \\frac{\\varepsilon}{M}$，最后取 $\\delta = \\min\\{1, \\frac{\\varepsilon}{M}\\}$ 并写出完整量词结论。",
+        "**量词与概念辨析（华工高频概念填空）**：\n- 有界：$\\exists M > 0, \\forall x \\in I, |f(x)| \\le M$；无界：$\\forall M > 0, \\exists x \\in I, |f(x)| > M$。\n- 无穷大量**一定无界**，但无界变量**不一定是无穷大量**（如笔记 1.4.7 反例 $e^x\\sin x$ 在 $x\\to +\\infty$ 时振幅趋于无穷，但每到 $x=k\\pi$ 归零）。\n- **极限保号性边界**：若 $x_n > 0$ 且 $\\lim_{n\\to\\infty} x_n = a$，只能推出 $a \\ge 0$（取极限会把严格不等号变为非严格不等号，例如 $x_n = \\frac{1}{n} > 0$ 但极限为 $0$）。"
+      ],
+      "pitfalls": [
+        "$\\delta$ 的表达式里绝对不能出现自变量 $x$（只能依赖 $\\varepsilon$ 和定点 $x_0$）。",
+        "一旦在放大过程中假设了 $|x-x_0| < 1$，最后务必写 $\\delta = \\min\\{1, \\dots\\}$，漏写 $\\min$ 会直接扣步骤分。",
+        "保号性反之则成立：若 $\\lim_{n\\to\\infty} x_n = a > 0$，则存在 $N$，当 $n > N$ 时必有严格不等式 $x_n > 0$。"
+      ],
+      "widgets": [
+        {
+          "title": "交互演示：为什么 ε-δ 验证需要先限定预选邻域再取 min？",
+          "caption": "以 f(x) = x² 在 x₀ = 2（极限 A = 4）为例：拖动 ε 滑块观察 |x - 2| < δ = min(1, ε/5) 如何将曲线完全锁在绿色 ε-带内",
+          "html": "<div id='w-ed-box' style='display:flex;flex-direction:column;gap:10px;'>\n  <div style='display:flex;flex-wrap:wrap;gap:12px;align-items:center;'>\n    <label style='font-size:0.92rem;'>调节 ε：<input id='w-eps-slider' type='range' min='0.2' max='3.0' step='0.1' value='1.5' style='vertical-align:middle;'></label>\n    <span id='w-ed-readout' style='font-family:monospace;font-size:0.9rem;background:#fff;padding:4px 10px;border-radius:8px;border:1px solid #DFDDD4;'></span>\n  </div>\n  <svg id='w-ed-svg' viewBox='0 0 480 220' style='width:100%;max-width:560px;background:#fff;border:1px solid #DFDDD4;border-radius:10px;'>\n    <rect id='w-eps-band' x='40' y='80' width='410' height='60' fill='#E6EFEA' opacity='0.75'/>\n    <rect id='w-del-band' x='210' y='15' width='80' height='185' fill='#FAF1E2' opacity='0.65'/>\n    <line x1='40' y1='195' x2='455' y2='195' stroke='#99A39D' stroke-width='1.5'/>\n    <line x1='60' y1='15' x2='60' y2='205' stroke='#99A39D' stroke-width='1.5'/>\n    <line x1='250' y1='15' x2='250' y2='195' stroke='#2F5241' stroke-dasharray='4 4'/>\n    <line x1='40' y1='110' x2='455' y2='110' stroke='#2F5241' stroke-dasharray='4 4'/>\n    <path id='w-curve' fill='none' stroke='#2F5241' stroke-width='2.5'/>\n    <circle cx='250' cy='110' r='4.5' fill='#A95A42'/>\n    <text x='255' y='105' font-size='11' fill='#A95A42'>(2, 4)</text>\n    <text x='246' y='211' font-size='11' fill='#222B26'>2</text>\n    <text x='44' y='114' font-size='11' fill='#222B26'>4</text>\n    <text id='w-note' x='70' y='32' font-size='11' fill='#2F5241'></text>\n  </svg>\n  <script>\n    (() => {\n      const slider = document.getElementById('w-eps-slider');\n      const readout = document.getElementById('w-ed-readout');\n      const epsBand = document.getElementById('w-eps-band');\n      const delBand = document.getElementById('w-del-band');\n      const curve = document.getElementById('w-curve');\n      const note = document.getElementById('w-note');\n      const toPx = x => 250 + (x - 2) * 110;\n      const toPy = y => 110 - (y - 4) * 21;\n      let d = '';\n      for (let x = 0.4; x <= 3.35; x += 0.05) {\n        const px = toPx(x), py = toPy(x * x);\n        if (py >= 15 && py <= 195) d += (d ? ' L ' : 'M ') + px.toFixed(1) + ' ' + py.toFixed(1);\n      }\n      curve.setAttribute('d', d);\n      function update() {\n        const eps = parseFloat(slider.value);\n        const delta = Math.min(1, eps / 5);\n        const yTop = Math.max(15, toPy(4 + eps));\n        const yBot = Math.min(195, toPy(4 - eps));\n        epsBand.setAttribute('y', yTop.toFixed(1));\n        epsBand.setAttribute('height', Math.max(2, yBot - yTop).toFixed(1));\n        const xL = toPx(2 - delta);\n        const xR = toPx(2 + delta);\n        delBand.setAttribute('x', xL.toFixed(1));\n        delBand.setAttribute('width', (xR - xL).toFixed(1));\n        readout.textContent = `ε = ${eps.toFixed(1)} | 预选 |x-2|<1 ⇒ |x+2|<5 | δ = min(1, ε/5) = ${delta.toFixed(2)}`;\n        note.textContent = `在 (2-δ, 2+δ) 内，|x²-4| = |x+2|·|x-2| < 5·${delta.toFixed(2)} = ${(5*delta).toFixed(2)} ≤ ε`;\n      }\n      slider.addEventListener('input', update);\n      update();\n    })();\n  </script>\n</div>"
+        }
+      ],
+      "examples": [
+        {
+          "id": "E1",
+          "title": "例题 1：用 ε-δ 定义验证三角函数极限",
+          "source": "来自用户材料的改写（改写自 2024–2025-1 微积分 A 卷第 7 题）",
+          "prompt": "用“$\\varepsilon - \\delta$”定义验证：$\\lim_{x \\to x_0} \\sin x = \\sin x_0$。",
+          "steps": [
+            {
+              "action": "任给 $\\varepsilon > 0$，利用和差化积公式整理距离 $|\\sin x - \\sin x_0|$：\n$$|\\sin x - \\sin x_0| = \\left|2\\cos\\frac{x+x_0}{2}\\sin\\frac{x-x_0}{2}\\right|$$",
+              "reason": "直接相减无法分离出 $|x - x_0|$，和差化积是三角函数 $\\varepsilon-\\delta$ 验证的常规起手式。"
+            },
+            {
+              "action": "利用 $|\\cos u| \\le 1$ 与 $|\\sin u| \\le |u|$ 进行全局放大：\n$$|\\sin x - \\sin x_0| \\le 2 \\cdot 1 \\cdot \\left|\\frac{x-x_0}{2}\\right| = |x - x_0|$$",
+              "reason": "这里放大后的系数为常数 $1$，不含自变量 $x$，因此无需额外设置预选邻域。"
+            },
+            {
+              "action": "取 $\\delta = \\varepsilon > 0$，则当 $0 < |x - x_0| < \\delta$ 时，恒有 $|\\sin x - \\sin x_0| \\le |x - x_0| < \\delta = \\varepsilon$，故 $\\lim_{x \\to x_0} \\sin x = \\sin x_0$。",
+              "reason": "必须显式给出 $\\delta$ 的取法，并完整复述 $0 < |x-x_0| < \\delta \\Rightarrow |f(x)-A| < \\varepsilon$。"
+            }
+          ],
+          "check": "所取 $\\delta = \\varepsilon$ 仅与 $\\varepsilon$ 有关，与 $x$ 无关，且放大链每一步严格成立。",
+          "boundaries": "若换成有理分式（如 $\\frac{1}{x}$）或多项式（如 $x^2$），放大后仍残留含 $x$ 因子，必须先限预选邻域再取 $\\min$（见 Q1）。"
+        }
+      ],
+      "exercises": [
+        {
+          "id": "Q1",
+          "type": "同构填步题",
+          "source": "新编题（针对 K01 预选邻域放大训练）",
+          "prompt": "用“$\\varepsilon - \\delta$”定义验证：$\\lim_{x \\to 2} \\frac{1}{x} = \\frac{1}{2}$。\n\n已知起手步骤：任给 $\\varepsilon > 0$，先限制 $0 < |x - 2| < 1$（从而 $1 < x < 3$）。请你补全后续放大过程、$\\delta$ 的取法与规范结论。",
+          "comparison": "与例题 1 相比，本题分母含变量 $x$，无法全局放大，必须利用预选邻域 $1 < x < 3$ 将分母 $2|x|$ 缩小（从而把整个分式放大）为常数下界。",
+          "hints": [
+            "提示 1：先通分写为 $\\left|\\frac{1}{x} - \\frac{1}{2}\\right| = \\frac{|x - 2|}{2|x|}$。",
+            "提示 2：当 $1 < x < 3$ 时，有 $2|x| > 2$，因此 $\\frac{|x-2|}{2|x|} < \\frac{|x-2|}{2}$。令其小于 $\\varepsilon$，最后别忘取 $\\delta = \\min\\{1, \\dots\\}$。"
+          ],
+          "solution": "1. 任给 $\\varepsilon > 0$，先限制 $0 < |x - 2| < 1$，此时 $1 < x < 3$，故 $|x| > 1$。\n2. 对距离进行放大：$\\left|\\frac{1}{x} - \\frac{1}{2}\\right| = \\frac{|x - 2|}{2|x|} < \\frac{|x - 2|}{2}$。\n3. 要使 $\\frac{|x - 2|}{2} < \\varepsilon$，只需 $|x - 2| < 2\\varepsilon$。\n4. 取 $\\delta = \\min\\{1, 2\\varepsilon\\} > 0$。当 $0 < |x - 2| < \\delta$ 时，同时满足 $0 < |x - 2| < 1$ 与 $|x - 2| < 2\\varepsilon$，因此 $\\left|\\frac{1}{x} - \\frac{1}{2}\\right| < \\frac{|x - 2|}{2} < \\varepsilon$。由极限定义得 $\\lim_{x \\to 2} \\frac{1}{x} = \\frac{1}{2}$。"
+        },
+        {
+          "id": "Q2",
+          "type": "独立变式题",
+          "source": "来自用户材料的改写（综合改写自 2022–2023-1 B 卷概念题与 2023–2024-1 B 卷第 1 题）",
+          "prompt": "完成以下两小问：\n1. 在括号中填入“$\\forall$”或“$\\exists$”完善定义：函数 $f(x)$ 在区间 $(0, 1)$ 上**无界**意味着：（ ① ）$M > 0$，（ ② ）$x \\in (0, 1)$，使得 $|f(x)| > M$。\n2. 已知数列 $\\{x_n\\}$ 满足 $x_n < 0$ 且 $\\lim_{n \\to \\infty} x_n = a$，则 $a$ 与 $0$ 的大小关系必为：$a$ ____ $0$（选填：$>$，$\\ge$，$<$，$\\le$，$=$），并举一个最简反例说明为何不能填严格不等号。",
+          "comparison": "把概念量词顺序与保号性边界打包检验，防止考场 3 分概念填空失分。",
+          "hints": [
+            "提示 1：无界是“有界（$\\exists M > 0, \\forall x, |f(x)| \\le M$）”的逻辑否定，取否定后 $\\exists$ 与 $\\forall$ 互换。",
+            "提示 2：想一个恒为负数、但趋近于 $0$ 的数列。"
+          ],
+          "solution": "1. ① 填 $\\forall$，② 填 $\\exists$。即：对任意大的 $M > 0$，总存在区间内某一点 $x \\in (0, 1)$ 使 $|f(x)| > M$。\n2. 填 $a \\le 0$。反例：取 $x_n = -\\frac{1}{n}$，对一切 $n \\ge 1$ 均有 $x_n < 0$，但 $\\lim_{n \\to \\infty} x_n = 0$，故极限值可以取到 $0$，不能填 $<$。"
+        }
+      ]
+    },
+    {
+      "id": "U2",
+      "title": "单元 2：极限计算提速、等价无穷小陷阱与幂指型区分（K02）",
+      "explanation": [
+        "**极限计算三步提速流水线**：\n1. **先判类型 + 提非零因子**：极限中乘除位置的非零极限因子直接先算出数值提出来，能瞬间减半运算量。\n2. **乘除因子放心等价替换，加减项先变形再替换**：$x \\to 0$ 时熟记 $1 - \\cos x \\sim \\frac{1}{2}x^2$、$(1+x)^\\alpha - 1 \\sim \\alpha x$、$a^x - 1 \\sim x\\ln a$。遇到根式相减或三角相减（如 $\\tan x - \\sin x$），若一阶主部相消，**绝不能直接替换**，应先分子有理化、提公因式或和差化积化为乘积形式。\n3. **幂指型严格分流**（设待求极限为 $u^v$）：",
+        "- $1^\\infty$ 型（$u \\to 1, v \\to \\infty$）：直接速算 $\\lim u^v = e^{\\lim v(u-1)}$（本质是 $\\ln u = \\ln(1+(u-1)) \\sim u-1$）。\n- $0^0$ 型或 $\\infty^0$ 型：**严禁套用** $e^{\\lim v(u-1)}$！必须写成 $e^{\\lim v \\ln u}$，再结合对数拆项或等价变形处理。"
+      ],
+      "pitfalls": [
+        "加减项盲目等价替换是最高频错因：例如 $\\frac{\\tan x - \\sin x}{x^3}$ 若把 $\\tan x, \\sin x$ 都换成 $x$ 会误得 $0$，正确答案是 $\\frac{1}{2}$。",
+        "看到幂指函数就无脑套 $e^{\\lim v(u-1)}$：一定要先口算底数 $u$ 的极限是否真的等于 $1$！",
+        "无穷小比较（$x \\to 0$）时，“抓最低阶主导项”与 $x \\to \\infty$ 时的“抓最高次大头”方向正好相反。"
+      ],
+      "widgets": [],
+      "examples": [
+        {
+          "id": "E2",
+          "title": "例题 2：$1^\\infty$ 型速算 vs $0^0$ 型对数化简对照",
+          "source": "来自用户材料的改写（对照改写自 2024–2025-1 A 卷第 1 题与 2023–2024-1 B 卷第 7 题）",
+          "prompt": "对比计算以下两个幂指型极限：\n1. $I = \\lim_{x \\to 0} \\left(\\frac{\\cos x + \\sin 2x}{1 + x}\\right)^{\\frac{1}{x}}$；\n2. $J = \\lim_{x \\to +\\infty} \\left(\\frac{1}{x^2 + 1}\\right)^{\\frac{1}{\\ln x}}$。",
+          "steps": [
+            {
+              "action": "先判类型：(1) 中当 $x \\to 0$ 时，底数 $u = \\frac{\\cos x + \\sin 2x}{1+x} \\to 1$，指数 $v = \\frac{1}{x} \\to \\infty$，是标准 $1^\\infty$ 型；(2) 中当 $x \\to +\\infty$ 时，底数 $\\frac{1}{x^2+1} \\to 0^+$，指数 $\\frac{1}{\\ln x} \\to 0^+$，是 $0^0$ 型。",
+              "reason": "动笔前先花 3 秒判定类型，决定是否可以使用 $1^\\infty$ 速算公式。"
+            },
+            {
+              "action": "计算 $I$：套用 $1^\\infty$ 速算公式 $I = e^{\\lim_{x \\to 0} v(u-1)}$，其中\n$$v(u-1) = \\frac{1}{x}\\left(\\frac{\\cos x + \\sin 2x - 1 - x}{1+x}\\right) = \\frac{1}{1+x}\\left(\\frac{\\cos x - 1}{x} + \\frac{\\sin 2x}{x} - 1\\right)$$",
+              "reason": "先把非零因子 $\\frac{1}{1+x} \\to 1$ 提出，再把分子拆成三项极限均存在的部分，避免直接加减替换。"
+            },
+            {
+              "action": "当 $x \\to 0$ 时，$\\frac{\\cos x - 1}{x} \\sim \\frac{-\\frac{1}{2}x^2}{x} \\to 0$，$\\frac{\\sin 2x}{x} \\to 2$，故指数极限 $= 1 \\cdot (0 + 2 - 1) = 1$，从而 $I = e^1 = e$。",
+              "reason": "拆开的每一项极限都有限存在，四则运算合法。"
+            },
+            {
+              "action": "计算 $J$（$0^0$ 型）：改写为 $J = \\exp\\left(\\lim_{x \\to +\\infty} \\frac{-\\ln(x^2+1)}{\\ln x}\\right)$。将分子提取最高次 $x^2$：\n$$\\frac{-\\ln\\left[x^2(1 + x^{-2})\\right]}{\\ln x} = \\frac{-2\\ln x - \\ln(1 + x^{-2})}{\\ln x} = -2 - \\frac{\\ln(1 + x^{-2})}{\\ln x} \\to -2$$\n故 $J = e^{-2}$。",
+              "reason": "提取最高次幂配合对数拆乘为加，比套洛必达更快且更不易算错。"
+            }
+          ],
+          "check": "检验 (2)：对大 $x$，$x^2+1 \\approx x^2$，$(x^{-2})^{1/\\ln x} = (e^{-2\\ln x})^{1/\\ln x} = e^{-2}$，完全吻合。",
+          "boundaries": "若把 (2) 误当成 $1^\\infty$ 型去算 $\\lim \\frac{1}{\\ln x}(\\frac{1}{x^2+1}-1) = 0$，就会错得 $e^0 = 1$。"
+        }
+      ],
+      "exercises": [
+        {
+          "id": "Q3",
+          "type": "同构填步题",
+          "source": "来自用户材料的改写（改写自 2024–2025-1 微积分 A 卷第 1 题）",
+          "prompt": "求极限 $\\lim_{x \\to 0} (\\cos 2x + \\sin 3x)^{\\frac{1}{x}}$。\n\n已确认本题为 $1^\\infty$ 型，可化为 $e^{\\lim_{x \\to 0} \\frac{\\cos 2x + \\sin 3x - 1}{x}}$。请补全指数极限的拆项计算并给出结果。",
+          "comparison": "与例题 2(1) 完全同构，重点练 $1^\\infty$ 速算及三角项系数不要算丢。",
+          "hints": [
+            "提示 1：将分子拆成 $\\frac{\\cos 2x - 1}{x} + \\frac{\\sin 3x}{x}$。",
+            "提示 2：注意 $1 - \\cos 2x \\sim \\frac{1}{2}(2x)^2 = 2x^2$，除以 $x$ 后仍趋于 $0$。"
+          ],
+          "solution": "1. 拆项计算指数极限：$\\lim_{x \\to 0} \\frac{\\cos 2x + \\sin 3x - 1}{x} = \\lim_{x \\to 0} \\frac{\\cos 2x - 1}{x} + \\lim_{x \\to 0} \\frac{\\sin 3x}{x}$。\n2. 因为 $\\cos 2x - 1 \\sim -\\frac{1}{2}(2x)^2 = -2x^2$，所以第一项极限为 $\\lim_{x\\to 0}(-2x) = 0$；第二项极限为 $3$。\n3. 指数极限为 $0 + 3 = 3$，故原极限 $= e^3$。"
+        },
+        {
+          "id": "Q4",
+          "type": "独立变式题",
+          "source": "新编题（等价无穷小加减替换陷阱专项）",
+          "prompt": "计算极限：\n$$\\lim_{x \\to 0} \\frac{\\sqrt{1 + \\tan x} - \\sqrt{1 + \\sin x}}{x^3}$$",
+          "comparison": "改变结构为根式差分 + 三角差分，若直接用 $\\tan x \\sim x, \\sin x \\sim x$ 会触发一阶抵消陷阱；须先有理化再提公因式化为乘积。",
+          "hints": [
+            "提示 1：先对分子进行有理化，乘以共轭因式 $\\sqrt{1 + \\tan x} + \\sqrt{1 + \\sin x}$。",
+            "提示 2：分母中的共轭因式当 $x \\to 0$ 时趋于 $2$（非零因子可直接提出），分子化为 $\\tan x - \\sin x = \\tan x(1 - \\cos x)$ 后即可放心用等价无穷小。"
+          ],
+          "solution": [
+            "1. 分子有理化并提出非零极限因子 $\\frac{1}{\\sqrt{1+\\tan x}+\\sqrt{1+\\sin x}} \\to \\frac{1}{2}$：\n$$\\text{原式} = \\lim_{x \\to 0} \\frac{\\tan x - \\sin x}{x^3(\\sqrt{1 + \\tan x} + \\sqrt{1 + \\sin x})} = \\frac{1}{2} \\lim_{x \\to 0} \\frac{\\tan x - \\sin x}{x^3}$$",
+            "2. 将分子加减化为乘积：$\\tan x - \\sin x = \\tan x(1 - \\cos x)$。\n3. 在乘积中使用等价无穷小 $\\tan x \\sim x$、$1 - \\cos x \\sim \\frac{1}{2}x^2$：\n$$\\text{原式} = \\frac{1}{2} \\lim_{x \\to 0} \\frac{x \\cdot \\frac{1}{2}x^2}{x^3} = \\frac{1}{4}$$"
+          ]
+        }
+      ]
+    }
+  ],
+  "mixed_exercises": [
+    {
+      "id": "M1",
+      "type": "跨单元混合题",
+      "source": "来自用户材料的改写（融合改写自 2024–2025-1 A 卷第 2 题与 2023–2024-1 B 卷第 7 题）",
+      "prompt": "综合完成以下两问（全程仅用第一章方法，不依赖洛必达法则）：\n1. 当 $x \\to 0$ 时，若 $\\sqrt[3]{4\\sin^2 x + 5x^4}$ 与 $x^n$ 是同阶无穷小，求 $n$ 的值，并求极限 $\\lim_{x \\to 0} \\frac{\\sqrt[3]{4\\sin^2 x + 5x^4}}{x^n}$；\n2. 计算极限：\n$$\\lim_{x \\to +\\infty} \\left(\\frac{x^2 + 3}{x^2 - 1}\\right)^{x^2} \\cdot \\left(\\frac{\\pi}{2} - \\arctan x\\right)^{\\frac{1}{\\ln x}}$$\n（提示：当 $x > 0$ 时有恒等式 $\\frac{\\pi}{2} - \\arctan x = \\arctan\\frac{1}{x}$）",
+      "comparison": "同时检验无穷小主导阶数提取、$1^\\infty$ 型速算与 $0^0$ 型对数拆项的综合选法能力。",
+      "hints": [
+        "提示 1：第 (1) 问当 $x \\to 0$ 时，$\\sin^2 x \\sim x^2$，$5x^4$ 相对 $4x^2$ 是高阶无穷小，先提 $x^2$ 出三次根号。",
+        "提示 2：第 (2) 问把乘积拆成两个独立极限（需分别存在）：第一项是 $1^\\infty$ 型；第二项是 $0^0$ 型，利用 $\\arctan\\frac{1}{x} = \\frac{1}{x} \\cdot \\frac{\\arctan(1/x)}{1/x}$ 对其取自然对数再除以 $\\ln x$。"
+      ],
+      "solution": [
+        "**第 (1) 问**：\n1. 当 $x \\to 0$ 时，将 $x^2$ 从根号内提出：\n$$\\sqrt[3]{4\\sin^2 x + 5x^4} = x^{\\frac{2}{3}} \\sqrt[3]{4\\left(\\frac{\\sin x}{x}\\right)^2 + 5x^2}$$\n2. 当 $x \\to 0$ 时，根号内趋于 $4 \\cdot 1^2 + 0 = 4 \\neq 0$，故其与 $x^{\\frac{2}{3}}$ 同阶，即 $n = \\frac{2}{3}$，且比值极限为 $\\sqrt[3]{4}$。",
+        "**第 (2) 问**：\n1. 先算第一因子（$1^\\infty$ 型）：\n$$\\lim_{x \\to +\\infty} \\left(\\frac{x^2+3}{x^2-1}\\right)^{x^2} = \\exp\\left(\\lim_{x \\to +\\infty} x^2 \\cdot \\frac{4}{x^2 - 1}\\right) = e^4$$\n2. 再算第二因子（$0^0$ 型，不可套 $1^\\infty$ 公式）：利用 $\\frac{\\pi}{2} - \\arctan x = \\arctan\\frac{1}{x}$，改写为 $e^L$，其中\n$$L = \\lim_{x \\to +\\infty} \\frac{\\ln\\left(\\arctan\\frac{1}{x}\\right)}{\\ln x} = \\lim_{x \\to +\\infty} \\frac{\\ln\\left(\\frac{1}{x} \\cdot \\frac{\\arctan(1/x)}{1/x}\\right)}{\\ln x} = \\lim_{x \\to +\\infty} \\left(-1 + \\frac{\\ln\\frac{\\arctan(1/x)}{1/x}}{\\ln x}\\right) = -1 + 0 = -1$$\n（因为 $x \\to +\\infty$ 时 $\\frac{\\arctan(1/x)}{1/x} \\to 1$，其对数趋于 $0$）。故第二因子极限为 $e^{-1}$。\n3. 两因子极限均存在，由乘法法则得总极限 $= e^4 \\cdot e^{-1} = e^3$。"
+      ]
+    }
+  ],
+  "review_points": [
+    "$\\varepsilon-\\delta$ 验证记住两条铁律：$\\delta$ 绝不能含 $x$；用了预选邻域 $|x-x_0| < r$ 放大后，最终必写 $\\delta = \\min\\{r, \\dots\\}$。",
+    "等价无穷小只换乘除因子；遇到根式差、三角差先有理化或提公因式，避免一阶相消踩坑。",
+    "幂指型先看底数：底数 $\\to 1$ 才用 $e^{\\lim v(u-1)}$；底数 $\\to 0$ 或 $\\infty$ 老老实实取对数 $e^{\\lim v \\ln u}$。",
+    "今日纸质同步练习册定向抽刷任务：从第一章习题中挑 5–6 道含反三角/根式差分/幂指型的极限题手算到底 + 1 道 $\\varepsilon-\\delta$ 验证题；卡壳题直接拍照或用 Typst 发我入错题本。"
+  ]
+}

@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>D001：极限计算提速、无穷小比较与 ε-δ 规范验证</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/tex2typst@0.6.2/dist/tex2typst.min.js"></script>
+  <style>
+:root {
+  --bg: #F7F6F2;
+  --surface: #FFFFFF;
+  --surface-soft: #F1EFE9;
+  --border: #DFDDD4;
+  --text: #222B26;
+  --muted: #66726B;
+  --accent: #2F5241;
+  --accent-soft: #E6EFEA;
+  --warn: #A95A42;
+  --warn-soft: #F8EAE5;
+  --amber: #9A6B2F;
+  --amber-soft: #FAF1E2;
+  --radius: 14px;
+  --shadow: 0 2px 10px rgba(34, 43, 38, 0.05);
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", system-ui, -apple-system, sans-serif;
+  line-height: 1.7;
+  font-size: 16px;
+}
+.shell { max-width: 980px; margin: 0 auto; padding: 28px 20px 64px; }
+h1 { margin: 8px 0 14px; font-size: 1.85rem; line-height: 1.3; }
+h2 { margin: 0 0 12px; font-size: 1.3rem; line-height: 1.35; }
+h3 { margin: 0; font-size: 1.08rem; line-height: 1.4; }
+h4 { margin: 14px 0 8px; font-size: 0.98rem; }
+p { margin: 0 0 10px; }
+p:last-child { margin-bottom: 0; }
+ul, ol { margin: 6px 0; padding-left: 1.4em; }
+li + li { margin-top: 4px; }
+code {
+  background: var(--surface-soft);
+  padding: 2px 6px;
+  border-radius: 6px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.9em;
+}
+a { color: var(--accent); text-decoration: none; border-bottom: 1px solid rgba(47,82,65,.3); }
+a:hover { border-bottom-color: var(--accent); }
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px 22px;
+  box-shadow: var(--shadow);
+}
+.stack { display: flex; flex-direction: column; gap: 16px; }
+.stack-tight { display: flex; flex-direction: column; gap: 12px; }
+.page-header { margin-bottom: 18px; }
+.header-pills, .filter-row, .tag-row, .nav-links {
+  display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+}
+.pill {
+  display: inline-flex; align-items: center;
+  padding: 3px 10px; border-radius: 999px; font-size: 0.82rem; font-weight: 600;
+  background: var(--surface-soft); color: var(--text);
+}
+.pill-accent { background: var(--accent-soft); color: var(--accent); }
+.pill-warn { background: var(--amber-soft); color: var(--amber); }
+.pill-sim { background: var(--warn-soft); color: var(--warn); }
+.pill-subtle { background: #F4F3EE; color: var(--muted); font-weight: 500; }
+.prio-高 { background: var(--warn-soft); color: var(--warn); }
+.prio-中 { background: var(--amber-soft); color: var(--amber); }
+.prio-低 { background: var(--accent-soft); color: var(--accent); }
+.badge-id {
+  display: inline-block; font-family: ui-monospace, monospace; font-size: 0.82rem;
+  font-weight: 700; padding: 2px 8px; border-radius: 6px;
+  background: var(--accent); color: #fff;
+}
+.callout {
+  background: var(--surface); border-left: 4px solid var(--accent);
+  border-radius: 10px; padding: 12px 16px; margin: 12px 0;
+  border-top: 1px solid var(--border); border-right: 1px solid var(--border); border-bottom: 1px solid var(--border);
+}
+.callout.warn { border-left-color: var(--warn); background: #FCF8F6; }
+.warn-text { color: var(--warn); }
+.muted { color: var(--muted); font-size: 0.92rem; }
+.progress-wrap { margin-top: 12px; }
+.progress-meta { display: flex; justify-content: space-between; font-size: 0.88rem; color: var(--muted); margin-bottom: 6px; }
+.progress-bar { height: 9px; background: var(--border); border-radius: 999px; overflow: hidden; }
+.progress-fill { height: 100%; width: 0%; background: var(--accent); transition: width 0.2s ease; }
+.toolbar { margin-bottom: 16px; display: flex; flex-direction: column; gap: 10px; }
+.toolbar.compact-bar { flex-direction: row; flex-wrap: wrap; align-items: center; }
+.search-input, .select-input, .scratch-input {
+  border: 1px solid var(--border); border-radius: 9px; padding: 8px 12px;
+  font-size: 0.94rem; background: #fff; color: var(--text); font-family: inherit;
+}
+.search-input { flex: 1; min-width: 220px; }
+.scratch-input { width: 100%; resize: vertical; margin-top: 8px; background: #FCFBF8; }
+.scratch-preview {
+  margin-top: 8px; padding: 10px 12px; border: 1px dashed var(--border);
+  border-radius: 9px; background: #FFFFFF;
+}
+.scratch-preview-label { font-size: 0.78rem; font-weight: 600; color: var(--muted); margin-bottom: 4px; }
+.scratch-preview-body { font-size: 0.96rem; line-height: 1.7; overflow-x: auto; }
+.scratch-preview-body .typst-block { margin: 8px 0; text-align: center; overflow-x: auto; }
+.scratch-preview-body .typst-empty { color: var(--muted); font-size: 0.86rem; }
+.scratch-preview-body .typst-fallback { background: var(--warn-soft); color: var(--warn); }
+.chip, .state-btn, .eval-btn, .redo-opt, .btn-primary, .btn-ghost, .ref-link, .nav-pill {
+  border: 1px solid var(--border); background: #fff; color: var(--text);
+  border-radius: 999px; padding: 5px 12px; font-size: 0.85rem; cursor: pointer;
+  font-family: inherit; transition: all 0.15s ease;
+}
+.chip:hover, .state-btn:hover, .eval-btn:hover, .redo-opt:hover, .btn-ghost:hover { border-color: var(--accent); }
+.chip.active, .state-btn.active, .eval-btn.active, .redo-opt.active {
+  background: var(--accent); color: #fff; border-color: var(--accent);
+}
+.eval-btn[data-eval="卡壳/做错"].active, .redo-opt[data-res="未做对"].active, .state-btn[data-mastery="未掌握"].active {
+  background: var(--warn); border-color: var(--warn);
+}
+.btn-primary {
+  background: var(--accent); color: #fff; border-color: var(--accent); font-weight: 600;
+}
+.btn-primary:hover { opacity: 0.92; }
+.toggle-chip {
+  display: inline-flex; align-items: center; gap: 6px; font-size: 0.88rem;
+  padding: 5px 12px; border: 1px solid var(--border); border-radius: 999px; cursor: pointer;
+}
+.kp-top, .ex-head, .section-head {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 10px;
+}
+.kp-title-wrap, .ex-title-wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.state-group, .eval-group, .step-controls { display: flex; flex-wrap: wrap; gap: 6px; }
+.kp-body { margin-top: 12px; display: flex; flex-direction: column; gap: 8px; }
+.kv { display: grid; grid-template-columns: 92px 1fr; gap: 10px; align-items: baseline; }
+.k { font-size: 0.86rem; font-weight: 600; color: var(--muted); }
+.mini-tag {
+  display: inline-block; padding: 2px 8px; border-radius: 6px; font-size: 0.82rem;
+  background: var(--surface-soft); color: var(--text); margin-right: 4px;
+}
+.map-grid, .phase-grid, .path-grid, .meta-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin-top: 12px;
+}
+.map-node, .phase-card {
+  text-align: left; border: 1px solid var(--border); background: #FCFBF8;
+  border-radius: 12px; padding: 12px 14px; cursor: pointer; font-family: inherit;
+}
+.map-node.active, .phase-card.active { border-color: var(--accent); background: var(--accent-soft); }
+.map-node-head, .phase-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; }
+.map-id { font-weight: 700; color: var(--accent); font-size: 0.86rem; }
+.map-title { font-weight: 700; }
+.map-summary, .map-meta, .phase-gate { font-size: 0.88rem; color: var(--muted); margin-top: 4px; }
+.map-tags { margin-top: 8px; display: flex; flex-wrap: wrap; gap: 4px; }
+.meta-box { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; }
+.meta-box span { display: block; font-size: 0.8rem; color: var(--muted); }
+.checklist { display: flex; flex-direction: column; gap: 8px; margin: 12px 0; }
+.check-item { display: flex; gap: 10px; align-items: flex-start; cursor: pointer; }
+.check-item input { margin-top: 5px; accent-color: var(--accent); }
+.day-status-pill { padding: 3px 10px; border-radius: 999px; font-size: 0.8rem; font-weight: 600; background: var(--surface-soft); }
+.day-status-pill.done { background: var(--accent-soft); color: var(--accent); }
+.day-status-pill.doing { background: var(--amber-soft); color: var(--amber); }
+.day-meta { font-size: 0.9rem; color: var(--muted); margin-top: 4px; }
+.sticky-nav {
+  position: sticky; top: 10px; z-index: 20; margin-bottom: 16px;
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
+  padding: 12px 16px;
+}
+.path-node { background: #FCFBF8; border: 1px solid var(--border); border-radius: 12px; padding: 12px; }
+.path-num { font-size: 0.8rem; font-weight: 700; color: var(--accent); }
+.path-title { font-weight: 700; margin: 2px 0 4px; }
+.path-detail { font-size: 0.88rem; color: var(--muted); }
+.example-box {
+  background: #FAF9F5; border: 1px solid var(--border); border-radius: 12px;
+  padding: 16px; margin-top: 14px;
+}
+.steps-container { display: flex; flex-direction: column; gap: 10px; margin: 12px 0; }
+.steps-hint { font-size: 0.88rem; color: var(--muted); background: #fff; border: 1px dashed var(--border); border-radius: 10px; padding: 9px 12px; }
+.step-row { display: flex; gap: 12px; align-items: flex-start; background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; }
+.step-badge { flex: 0 0 auto; font-size: 0.8rem; font-weight: 700; color: var(--accent); background: var(--accent-soft); padding: 2px 8px; border-radius: 6px; }
+.step-reason { margin-top: 4px; font-size: 0.92rem; color: var(--muted); }
+.ex-note { font-size: 0.92rem; margin-top: 8px; }
+.subsection-title { margin: 18px 0 10px; padding-top: 12px; border-top: 1px solid var(--border); }
+.exercise-card {
+  background: #FCFBF8; border: 1px solid var(--border); border-radius: 12px; padding: 15px 16px;
+}
+.ex-prompt { margin-top: 10px; }
+.ex-compare { margin-top: 8px; font-size: 0.9rem; color: var(--muted); }
+.ex-folds { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
+.fold-sub, .fold-card {
+  border: 1px solid var(--border); border-radius: 10px; background: #fff;
+}
+.fold-sub summary, .fold-card summary {
+  padding: 9px 12px; cursor: pointer; font-weight: 600; font-size: 0.92rem; color: var(--accent);
+}
+.solution-fold summary { color: #254334; }
+.fold-body { padding: 0 14px 12px; border-top: 1px solid var(--surface-soft); margin-top: 2px; padding-top: 10px; }
+.custom-widget {
+  margin: 14px 0; border: 1px solid var(--border); border-radius: 12px;
+  padding: 14px 16px; background: #FCFBF8;
+}
+.widget-head { margin-bottom: 10px; }
+.widget-title { font-weight: 700; }
+.widget-caption { font-size: 0.88rem; color: var(--muted); }
+.redo-grid { display: flex; flex-direction: column; gap: 8px; }
+.redo-date-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.redo-date-label { font-family: ui-monospace, monospace; font-size: 0.86rem; min-width: 96px; }
+.redo-opts { display: flex; flex-wrap: wrap; gap: 6px; }
+.table-wrap { overflow-x: auto; margin: 10px 0; }
+table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border); }
+th { background: var(--surface-soft); font-weight: 600; }
+.math-block { overflow-x: auto; margin: 10px 0; text-align: center; }
+.flash { box-shadow: 0 0 0 3px rgba(47, 82, 65, 0.35); }
+@media (max-width: 640px) {
+  .kv { grid-template-columns: 1fr; gap: 2px; }
+  .sticky-nav { position: static; }
+}
+</style>
+</head>
+<body>
+  <div class="shell">
+    
+<header class="page-header">
+  <div class="header-pills"><span class="pill">2026-12-17</span><span class="pill pill-accent">复习模式 · 冲 90+</span><span class="pill">90–120 分钟</span></div>
+  <h1>D001：极限计算提速、无穷小比较与 ε-δ 规范验证</h1>
+  <div class="callout">
+    <div><strong>今日目标：</strong><ul><li>掌握 ε-δ 规范验证的“先限预选邻域→放大分母/因子→取 min”标准模板，消灭格式与量词失误（K01）</li><li>准确辨析无界性与无穷大、极限保号性的等号边界（K01）</li><li>熟练区分 <span class="math-tex">$1^\infty$</span> 与 <span class="math-tex">$0^0$</span> 等幂指未定式，避开等价无穷小加减替换陷阱并能秒判无穷小阶数（K02）</li></ul></div>
+    <div class="tag-row"><span class="k">前置知识：</span><span class="mini-tag">个人笔记 1.2–1.7 速览</span><span class="mini-tag">常用等价无穷小表</span><span class="mini-tag">三角恒等式（和差化积、<span class="math-tex">$\arctan(1/x) = \frac{\pi}{2} - \arctan x$</span>）</span></div>
+    <div><strong>完成标准：</strong>20 分钟速过概念与例题 → 45 分钟独立完成本页 5 道分级练习并复制 Typst 反馈 → 35–45 分钟在纸质同步练习册定向抽刷 5–6 道极限计算与 1 道 ε-δ 验证。</div>
+  </div>
+  <div class="progress-wrap">
+    <div class="progress-meta"><span>练习完成与自评</span><span id="day-progress-text">0 / 0</span></div>
+    <div class="progress-bar"><div id="day-progress-fill" class="progress-fill"></div></div>
+  </div>
+</header>
+<section class="card"><div class="section-head"><h2>D001 核心方法与避坑路径</h2></div><div class="path-grid"><div class="path-node"><div class="path-num">01</div><div class="path-title">量词与 ε-δ 放缩</div><div class="path-detail"><span class="math-tex">$\forall \varepsilon&gt;0, \exists \delta&gt;0$</span> · 含 <span class="math-tex">$x$</span> 因子先限邻域再取 <span class="math-tex">$\min$</span></div></div><div class="path-node"><div class="path-num">02</div><div class="path-title">识别未定式类型</div><div class="path-detail">先判 <span class="math-tex">$0/0, 1^\infty, 0^0$</span> · 切忌把 <span class="math-tex">$0^0$</span> 套成 <span class="math-tex">$1^\infty$</span></div></div><div class="path-node"><div class="path-num">03</div><div class="path-title">等价替换与化简</div><div class="path-detail">乘除因子速换 · 加减相消先有理化或提公因式</div></div><div class="path-node"><div class="path-num">04</div><div class="path-title">主导阶数与检验</div><div class="path-detail"><span class="math-tex">$x\to 0$</span> 抓最低阶 · 保号性莫漏等号</div></div></div></section>
+
+<nav class="sticky-nav card">
+  <div class="nav-links"><a class="nav-pill" href="#unit-U1">单元 1：ε-δ 规范验证、量词逻辑与保号性（K01）</a><a class="nav-pill" href="#unit-U2">单元 2：极限计算提速、等价无穷小陷阱与幂指型区分（K02）</a><a class="nav-pill" href="#mixed-section">跨单元混合练习</a></div>
+  <button type="button" id="day-copy-btn" class="btn-primary">复制作答与错题反馈</button>
+</nav>
+<main class="stack">
+  <section class="card unit-card" id="unit-U1"><h2>单元 1：ε-δ 规范验证、量词逻辑与保号性（K01）</h2><div class="unit-explain"><p><strong>ε-δ 验证四步规范模板</strong>：要证 <span class="math-tex">$\lim_{x \to x_0} f(x) = A$</span>，按固定骨架书写：① 任给 <span class="math-tex">$\varepsilon &gt; 0$</span>；② 整理 <span class="math-tex">$|f(x)-A|$</span> 并分离出 <span class="math-tex">$|x-x_0|$</span> 因子；③ 若剩下含 <span class="math-tex">$x$</span> 的因子，先在<strong>预选邻域</strong>（如 <span class="math-tex">$0 &lt; |x-x_0| &lt; 1$</span> 或 <span class="math-tex">$&lt; \frac{|x_0|}{2}$</span>）内将其放大为常数 <span class="math-tex">$M$</span>，得到 <span class="math-tex">$|f(x)-A| \le M|x-x_0|$</span>；④ 令 <span class="math-tex">$M|x-x_0| &lt; \varepsilon$</span> 解出 <span class="math-tex">$|x-x_0| &lt; \frac{\varepsilon}{M}$</span>，最后取 <span class="math-tex">$\delta = \min\{1, \frac{\varepsilon}{M}\}$</span> 并写出完整量词结论。</p>
+<p><strong>量词与概念辨析（华工高频概念填空）</strong>：</p>
+<ul>
+<li>有界：<span class="math-tex">$\exists M &gt; 0, \forall x \in I, |f(x)| \le M$</span>；无界：<span class="math-tex">$\forall M &gt; 0, \exists x \in I, |f(x)| &gt; M$</span>。</li>
+<li>无穷大量<strong>一定无界</strong>，但无界变量<strong>不一定是无穷大量</strong>（如笔记 1.4.7 反例 <span class="math-tex">$e^x\sin x$</span> 在 <span class="math-tex">$x\to +\infty$</span> 时振幅趋于无穷，但每到 <span class="math-tex">$x=k\pi$</span> 归零）。</li>
+<li><strong>极限保号性边界</strong>：若 <span class="math-tex">$x_n &gt; 0$</span> 且 <span class="math-tex">$\lim_{n\to\infty} x_n = a$</span>，只能推出 <span class="math-tex">$a \ge 0$</span>（取极限会把严格不等号变为非严格不等号，例如 <span class="math-tex">$x_n = \frac{1}{n} &gt; 0$</span> 但极限为 <span class="math-tex">$0$</span>）。</li>
+</ul></div><div class="callout warn"><strong>条件与易错点</strong><ul><li><span class="math-tex">$\delta$</span> 的表达式里绝对不能出现自变量 <span class="math-tex">$x$</span>（只能依赖 <span class="math-tex">$\varepsilon$</span> 和定点 <span class="math-tex">$x_0$</span>）。</li><li>一旦在放大过程中假设了 <span class="math-tex">$|x-x_0| &lt; 1$</span>，最后务必写 <span class="math-tex">$\delta = \min\{1, \dots\}$</span>，漏写 <span class="math-tex">$\min$</span> 会直接扣步骤分。</li><li>保号性反之则成立：若 <span class="math-tex">$\lim_{n\to\infty} x_n = a &gt; 0$</span>，则存在 <span class="math-tex">$N$</span>，当 <span class="math-tex">$n &gt; N$</span> 时必有严格不等式 <span class="math-tex">$x_n &gt; 0$</span>。</li></ul></div><section class="custom-widget" data-widget-idx="1"><div class="widget-head"><div class="widget-title">交互演示：为什么 ε-δ 验证需要先限定预选邻域再取 min？</div><div class="widget-caption">以 f(x) = x² 在 x₀ = 2（极限 A = 4）为例：拖动 ε 滑块观察 |x - 2| &lt; δ = min(1, ε/5) 如何将曲线完全锁在绿色 ε-带内</div></div><div class="widget-body"><div id='w-ed-box' style='display:flex;flex-direction:column;gap:10px;'>
+  <div style='display:flex;flex-wrap:wrap;gap:12px;align-items:center;'>
+    <label style='font-size:0.92rem;'>调节 ε：<input id='w-eps-slider' type='range' min='0.2' max='3.0' step='0.1' value='1.5' style='vertical-align:middle;'></label>
+    <span id='w-ed-readout' style='font-family:monospace;font-size:0.9rem;background:#fff;padding:4px 10px;border-radius:8px;border:1px solid #DFDDD4;'></span>
+  </div>
+  <svg id='w-ed-svg' viewBox='0 0 480 220' style='width:100%;max-width:560px;background:#fff;border:1px solid #DFDDD4;border-radius:10px;'>
+    <rect id='w-eps-band' x='40' y='80' width='410' height='60' fill='#E6EFEA' opacity='0.75'/>
+    <rect id='w-del-band' x='210' y='15' width='80' height='185' fill='#FAF1E2' opacity='0.65'/>
+    <line x1='40' y1='195' x2='455' y2='195' stroke='#99A39D' stroke-width='1.5'/>
+    <line x1='60' y1='15' x2='60' y2='205' stroke='#99A39D' stroke-width='1.5'/>
+    <line x1='250' y1='15' x2='250' y2='195' stroke='#2F5241' stroke-dasharray='4 4'/>
+    <line x1='40' y1='110' x2='455' y2='110' stroke='#2F5241' stroke-dasharray='4 4'/>
+    <path id='w-curve' fill='none' stroke='#2F5241' stroke-width='2.5'/>
+    <circle cx='250' cy='110' r='4.5' fill='#A95A42'/>
+    <text x='255' y='105' font-size='11' fill='#A95A42'>(2, 4)</text>
+    <text x='246' y='211' font-size='11' fill='#222B26'>2</text>
+    <text x='44' y='114' font-size='11' fill='#222B26'>4</text>
+    <text id='w-note' x='70' y='32' font-size='11' fill='#2F5241'></text>
+  </svg>
+  <script>
+    (() => {
+      const slider = document.getElementById('w-eps-slider');
+      const readout = document.getElementById('w-ed-readout');
+      const epsBand = document.getElementById('w-eps-band');
+      const delBand = document.getElementById('w-del-band');
+      const curve = document.getElementById('w-curve');
+      const note = document.getElementById('w-note');
+      const toPx = x => 250 + (x - 2) * 110;
+      const toPy = y => 110 - (y - 4) * 21;
+      let d = '';
+      for (let x = 0.4; x <= 3.35; x += 0.05) {
+        const px = toPx(x), py = toPy(x * x);
+        if (py >= 15 && py <= 195) d += (d ? ' L ' : 'M ') + px.toFixed(1) + ' ' + py.toFixed(1);
+      }
+      curve.setAttribute('d', d);
+      function update() {
+        const eps = parseFloat(slider.value);
+        const delta = Math.min(1, eps / 5);
+        const yTop = Math.max(15, toPy(4 + eps));
+        const yBot = Math.min(195, toPy(4 - eps));
+        epsBand.setAttribute('y', yTop.toFixed(1));
+        epsBand.setAttribute('height', Math.max(2, yBot - yTop).toFixed(1));
+        const xL = toPx(2 - delta);
+        const xR = toPx(2 + delta);
+        delBand.setAttribute('x', xL.toFixed(1));
+        delBand.setAttribute('width', (xR - xL).toFixed(1));
+        readout.textContent = `ε = ${eps.toFixed(1)} | 预选 |x-2|<1 ⇒ |x+2|<5 | δ = min(1, ε/5) = ${delta.toFixed(2)}`;
+        note.textContent = `在 (2-δ, 2+δ) 内，|x²-4| = |x+2|·|x-2| < 5·${delta.toFixed(2)} = ${(5*delta).toFixed(2)} ≤ ε`;
+      }
+      slider.addEventListener('input', update);
+      update();
+    })();
+  </script>
+</div></div></section><section class="example-box"><div class="ex-head"><div class="ex-title-wrap"><span class="pill pill-accent">例题</span><span class="pill pill-subtle">来自用户材料的改写（改写自 2024–2025-1 微积分 A 卷第 7 题）</span><h3>例题 1：用 ε-δ 定义验证三角函数极限</h3></div><div class="step-controls"><button type="button" class="btn-ghost step-next-btn">逐步显示</button><button type="button" class="btn-ghost step-all-btn">展开全部</button></div></div><div class="ex-prompt"><p>用“<span class="math-tex">$\varepsilon - \delta$</span>”定义验证：<span class="math-tex">$\lim_{x \to x_0} \sin x = \sin x_0$</span>。</p></div><div class="steps-container" data-visible-steps="3"><div class="steps-hint">点击右上角“显示第 1 步”逐步查看推导，或点“展开全部”查看完整解答。</div><div class="step-row" data-step-idx="1"><div class="step-badge">第 1 步</div><div class="step-content"><div class="step-action"><p>任给 <span class="math-tex">$\varepsilon &gt; 0$</span>，利用和差化积公式整理距离 <span class="math-tex">$|\sin x - \sin x_0|$</span>：</p>
+<div class="math-block">$$|\sin x - \sin x_0| = \left|2\cos\frac{x+x_0}{2}\sin\frac{x-x_0}{2}\right|$$</div></div><div class="step-reason"><strong>理由：</strong><p>直接相减无法分离出 <span class="math-tex">$|x - x_0|$</span>，和差化积是三角函数 <span class="math-tex">$\varepsilon-\delta$</span> 验证的常规起手式。</p></div></div></div><div class="step-row" data-step-idx="2"><div class="step-badge">第 2 步</div><div class="step-content"><div class="step-action"><p>利用 <span class="math-tex">$|\cos u| \le 1$</span> 与 <span class="math-tex">$|\sin u| \le |u|$</span> 进行全局放大：</p>
+<div class="math-block">$$|\sin x - \sin x_0| \le 2 \cdot 1 \cdot \left|\frac{x-x_0}{2}\right| = |x - x_0|$$</div></div><div class="step-reason"><strong>理由：</strong><p>这里放大后的系数为常数 <span class="math-tex">$1$</span>，不含自变量 <span class="math-tex">$x$</span>，因此无需额外设置预选邻域。</p></div></div></div><div class="step-row" data-step-idx="3"><div class="step-badge">第 3 步</div><div class="step-content"><div class="step-action"><p>取 <span class="math-tex">$\delta = \varepsilon &gt; 0$</span>，则当 <span class="math-tex">$0 &lt; |x - x_0| &lt; \delta$</span> 时，恒有 <span class="math-tex">$|\sin x - \sin x_0| \le |x - x_0| &lt; \delta = \varepsilon$</span>，故 <span class="math-tex">$\lim_{x \to x_0} \sin x = \sin x_0$</span>。</p></div><div class="step-reason"><strong>理由：</strong><p>必须显式给出 <span class="math-tex">$\delta$</span> 的取法，并完整复述 <span class="math-tex">$0 &lt; |x-x_0| &lt; \delta \Rightarrow |f(x)-A| &lt; \varepsilon$</span>。</p></div></div></div></div><div class="ex-note"><strong>结果检验：</strong>所取 <span class="math-tex">$\delta = \varepsilon$</span> 仅与 <span class="math-tex">$\varepsilon$</span> 有关，与 <span class="math-tex">$x$</span> 无关，且放大链每一步严格成立。</div><div class="ex-note warn-text"><strong>适用边界：</strong>若换成有理分式（如 <span class="math-tex">$\frac{1}{x}$</span>）或多项式（如 <span class="math-tex">$x^2$</span>），放大后仍残留含 <span class="math-tex">$x$</span> 因子，必须先限预选邻域再取 <span class="math-tex">$\min$</span>（见 Q1）。</div></section><div class="subsection-title"><h3>举一反三</h3></div><div class="stack-tight">
+<article class="exercise-card" data-ex-id="Q1">
+  <div class="ex-head">
+    <div class="ex-title-wrap">
+      <span class="badge-id">Q1</span>
+      <span class="pill">同构填步题</span>
+      <span class="pill pill-subtle">新编题（针对 K01 预选邻域放大训练）</span>
+    </div>
+    <div class="eval-group" role="group" aria-label="作答自评"><button type="button" class="eval-btn" data-eval="独立做对">独立做对</button><button type="button" class="eval-btn" data-eval="看提示做对">看提示做对</button><button type="button" class="eval-btn" data-eval="卡壳/做错">卡壳/做错</button></div>
+  </div>
+  <div class="ex-prompt"><p>用“<span class="math-tex">$\varepsilon - \delta$</span>”定义验证：<span class="math-tex">$\lim_{x \to 2} \frac{1}{x} = \frac{1}{2}$</span>。</p>
+<p>已知起手步骤：任给 <span class="math-tex">$\varepsilon &gt; 0$</span>，先限制 <span class="math-tex">$0 &lt; |x - 2| &lt; 1$</span>（从而 <span class="math-tex">$1 &lt; x &lt; 3$</span>）。请你补全后续放大过程、<span class="math-tex">$\delta$</span> 的取法与规范结论。</p></div>
+  <div class="ex-compare"><strong>变式对照：</strong>与例题 1 相比，本题分母含变量 <span class="math-tex">$x$</span>，无法全局放大，必须利用预选邻域 <span class="math-tex">$1 &lt; x &lt; 3$</span> 将分母 <span class="math-tex">$2|x|$</span> 缩小（从而把整个分式放大）为常数下界。</div>
+  <div class="scratch-wrap">
+    <textarea class="scratch-input" rows="3" placeholder="在这里写下作答与步骤（自动本地保存；输入 $$...$$ 或 $...$ 可直接写 Typst 公式并在下方实时预览）…"></textarea>
+    <div class="scratch-preview" hidden>
+      <div class="scratch-preview-label">Typst 公式预览</div>
+      <div class="scratch-preview-body"></div>
+    </div>
+  </div>
+  <div class="ex-folds">
+    <details class="fold-sub"><summary>提示 1</summary><div class="fold-body"><p>提示 1：先通分写为 <span class="math-tex">$\left|\frac{1}{x} - \frac{1}{2}\right| = \frac{|x - 2|}{2|x|}$</span>。</p></div></details><details class="fold-sub"><summary>提示 2</summary><div class="fold-body"><p>提示 2：当 <span class="math-tex">$1 &lt; x &lt; 3$</span> 时，有 <span class="math-tex">$2|x| &gt; 2$</span>，因此 <span class="math-tex">$\frac{|x-2|}{2|x|} &lt; \frac{|x-2|}{2}$</span>。令其小于 <span class="math-tex">$\varepsilon$</span>，最后别忘取 <span class="math-tex">$\delta = \min\{1, \dots\}$</span>。</p></div></details>
+    <details class="fold-sub solution-fold"><summary>展开逐步解析与答案</summary><div class="fold-body"><ol>
+<li>任给 <span class="math-tex">$\varepsilon &gt; 0$</span>，先限制 <span class="math-tex">$0 &lt; |x - 2| &lt; 1$</span>，此时 <span class="math-tex">$1 &lt; x &lt; 3$</span>，故 <span class="math-tex">$|x| &gt; 1$</span>。</li>
+<li>对距离进行放大：<span class="math-tex">$\left|\frac{1}{x} - \frac{1}{2}\right| = \frac{|x - 2|}{2|x|} &lt; \frac{|x - 2|}{2}$</span>。</li>
+<li>要使 <span class="math-tex">$\frac{|x - 2|}{2} &lt; \varepsilon$</span>，只需 <span class="math-tex">$|x - 2| &lt; 2\varepsilon$</span>。</li>
+<li>取 <span class="math-tex">$\delta = \min\{1, 2\varepsilon\} &gt; 0$</span>。当 <span class="math-tex">$0 &lt; |x - 2| &lt; \delta$</span> 时，同时满足 <span class="math-tex">$0 &lt; |x - 2| &lt; 1$</span> 与 <span class="math-tex">$|x - 2| &lt; 2\varepsilon$</span>，因此 <span class="math-tex">$\left|\frac{1}{x} - \frac{1}{2}\right| &lt; \frac{|x - 2|}{2} &lt; \varepsilon$</span>。由极限定义得 <span class="math-tex">$\lim_{x \to 2} \frac{1}{x} = \frac{1}{2}$</span>。</li>
+</ol></div></details>
+  </div>
+</article>
+
+<article class="exercise-card" data-ex-id="Q2">
+  <div class="ex-head">
+    <div class="ex-title-wrap">
+      <span class="badge-id">Q2</span>
+      <span class="pill">独立变式题</span>
+      <span class="pill pill-subtle">来自用户材料的改写（综合改写自 2022–2023-1 B 卷概念题与 2023–2024-1 B 卷第 1 题）</span>
+    </div>
+    <div class="eval-group" role="group" aria-label="作答自评"><button type="button" class="eval-btn" data-eval="独立做对">独立做对</button><button type="button" class="eval-btn" data-eval="看提示做对">看提示做对</button><button type="button" class="eval-btn" data-eval="卡壳/做错">卡壳/做错</button></div>
+  </div>
+  <div class="ex-prompt"><p>完成以下两小问：</p>
+<ol>
+<li>在括号中填入“<span class="math-tex">$\forall$</span>”或“<span class="math-tex">$\exists$</span>”完善定义：函数 <span class="math-tex">$f(x)$</span> 在区间 <span class="math-tex">$(0, 1)$</span> 上<strong>无界</strong>意味着：（ ① ）<span class="math-tex">$M &gt; 0$</span>，（ ② ）<span class="math-tex">$x \in (0, 1)$</span>，使得 <span class="math-tex">$|f(x)| &gt; M$</span>。</li>
+<li>已知数列 <span class="math-tex">$\{x_n\}$</span> 满足 <span class="math-tex">$x_n &lt; 0$</span> 且 <span class="math-tex">$\lim_{n \to \infty} x_n = a$</span>，则 <span class="math-tex">$a$</span> 与 <span class="math-tex">$0$</span> 的大小关系必为：<span class="math-tex">$a$</span> ____ <span class="math-tex">$0$</span>（选填：<span class="math-tex">$&gt;$</span>，<span class="math-tex">$\ge$</span>，<span class="math-tex">$&lt;$</span>，<span class="math-tex">$\le$</span>，<span class="math-tex">$=$</span>），并举一个最简反例说明为何不能填严格不等号。</li>
+</ol></div>
+  <div class="ex-compare"><strong>变式对照：</strong>把概念量词顺序与保号性边界打包检验，防止考场 3 分概念填空失分。</div>
+  <div class="scratch-wrap">
+    <textarea class="scratch-input" rows="3" placeholder="在这里写下作答与步骤（自动本地保存；输入 $$...$$ 或 $...$ 可直接写 Typst 公式并在下方实时预览）…"></textarea>
+    <div class="scratch-preview" hidden>
+      <div class="scratch-preview-label">Typst 公式预览</div>
+      <div class="scratch-preview-body"></div>
+    </div>
+  </div>
+  <div class="ex-folds">
+    <details class="fold-sub"><summary>提示 1</summary><div class="fold-body"><p>提示 1：无界是“有界（<span class="math-tex">$\exists M &gt; 0, \forall x, |f(x)| \le M$</span>）”的逻辑否定，取否定后 <span class="math-tex">$\exists$</span> 与 <span class="math-tex">$\forall$</span> 互换。</p></div></details><details class="fold-sub"><summary>提示 2</summary><div class="fold-body"><p>提示 2：想一个恒为负数、但趋近于 <span class="math-tex">$0$</span> 的数列。</p></div></details>
+    <details class="fold-sub solution-fold"><summary>展开逐步解析与答案</summary><div class="fold-body"><ol>
+<li>① 填 <span class="math-tex">$\forall$</span>，② 填 <span class="math-tex">$\exists$</span>。即：对任意大的 <span class="math-tex">$M &gt; 0$</span>，总存在区间内某一点 <span class="math-tex">$x \in (0, 1)$</span> 使 <span class="math-tex">$|f(x)| &gt; M$</span>。</li>
+<li>填 <span class="math-tex">$a \le 0$</span>。反例：取 <span class="math-tex">$x_n = -\frac{1}{n}$</span>，对一切 <span class="math-tex">$n \ge 1$</span> 均有 <span class="math-tex">$x_n &lt; 0$</span>，但 <span class="math-tex">$\lim_{n \to \infty} x_n = 0$</span>，故极限值可以取到 <span class="math-tex">$0$</span>，不能填 <span class="math-tex">$&lt;$</span>。</li>
+</ol></div></details>
+  </div>
+</article>
+</div></section><section class="card unit-card" id="unit-U2"><h2>单元 2：极限计算提速、等价无穷小陷阱与幂指型区分（K02）</h2><div class="unit-explain"><p><strong>极限计算三步提速流水线</strong>：</p>
+<ol>
+<li><strong>先判类型 + 提非零因子</strong>：极限中乘除位置的非零极限因子直接先算出数值提出来，能瞬间减半运算量。</li>
+<li><strong>乘除因子放心等价替换，加减项先变形再替换</strong>：<span class="math-tex">$x \to 0$</span> 时熟记 <span class="math-tex">$1 - \cos x \sim \frac{1}{2}x^2$</span>、<span class="math-tex">$(1+x)^\alpha - 1 \sim \alpha x$</span>、<span class="math-tex">$a^x - 1 \sim x\ln a$</span>。遇到根式相减或三角相减（如 <span class="math-tex">$\tan x - \sin x$</span>），若一阶主部相消，<strong>绝不能直接替换</strong>，应先分子有理化、提公因式或和差化积化为乘积形式。</li>
+<li><strong>幂指型严格分流</strong>（设待求极限为 <span class="math-tex">$u^v$</span>）：</li>
+</ol>
+<ul>
+<li><span class="math-tex">$1^\infty$</span> 型（<span class="math-tex">$u \to 1, v \to \infty$</span>）：直接速算 <span class="math-tex">$\lim u^v = e^{\lim v(u-1)}$</span>（本质是 <span class="math-tex">$\ln u = \ln(1+(u-1)) \sim u-1$</span>）。</li>
+<li><span class="math-tex">$0^0$</span> 型或 <span class="math-tex">$\infty^0$</span> 型：<strong>严禁套用</strong> <span class="math-tex">$e^{\lim v(u-1)}$</span>！必须写成 <span class="math-tex">$e^{\lim v \ln u}$</span>，再结合对数拆项或等价变形处理。</li>
+</ul></div><div class="callout warn"><strong>条件与易错点</strong><ul><li>加减项盲目等价替换是最高频错因：例如 <span class="math-tex">$\frac{\tan x - \sin x}{x^3}$</span> 若把 <span class="math-tex">$\tan x, \sin x$</span> 都换成 <span class="math-tex">$x$</span> 会误得 <span class="math-tex">$0$</span>，正确答案是 <span class="math-tex">$\frac{1}{2}$</span>。</li><li>看到幂指函数就无脑套 <span class="math-tex">$e^{\lim v(u-1)}$</span>：一定要先口算底数 <span class="math-tex">$u$</span> 的极限是否真的等于 <span class="math-tex">$1$</span>！</li><li>无穷小比较（<span class="math-tex">$x \to 0$</span>）时，“抓最低阶主导项”与 <span class="math-tex">$x \to \infty$</span> 时的“抓最高次大头”方向正好相反。</li></ul></div><section class="example-box"><div class="ex-head"><div class="ex-title-wrap"><span class="pill pill-accent">例题</span><span class="pill pill-subtle">来自用户材料的改写（对照改写自 2024–2025-1 A 卷第 1 题与 2023–2024-1 B 卷第 7 题）</span><h3>例题 2：<span class="math-tex">$1^\infty$</span> 型速算 vs <span class="math-tex">$0^0$</span> 型对数化简对照</h3></div><div class="step-controls"><button type="button" class="btn-ghost step-next-btn">逐步显示</button><button type="button" class="btn-ghost step-all-btn">展开全部</button></div></div><div class="ex-prompt"><p>对比计算以下两个幂指型极限：</p>
+<ol>
+<li><span class="math-tex">$I = \lim_{x \to 0} \left(\frac{\cos x + \sin 2x}{1 + x}\right)^{\frac{1}{x}}$</span>；</li>
+<li><span class="math-tex">$J = \lim_{x \to +\infty} \left(\frac{1}{x^2 + 1}\right)^{\frac{1}{\ln x}}$</span>。</li>
+</ol></div><div class="steps-container" data-visible-steps="4"><div class="steps-hint">点击右上角“显示第 1 步”逐步查看推导，或点“展开全部”查看完整解答。</div><div class="step-row" data-step-idx="1"><div class="step-badge">第 1 步</div><div class="step-content"><div class="step-action"><p>先判类型：(1) 中当 <span class="math-tex">$x \to 0$</span> 时，底数 <span class="math-tex">$u = \frac{\cos x + \sin 2x}{1+x} \to 1$</span>，指数 <span class="math-tex">$v = \frac{1}{x} \to \infty$</span>，是标准 <span class="math-tex">$1^\infty$</span> 型；(2) 中当 <span class="math-tex">$x \to +\infty$</span> 时，底数 <span class="math-tex">$\frac{1}{x^2+1} \to 0^+$</span>，指数 <span class="math-tex">$\frac{1}{\ln x} \to 0^+$</span>，是 <span class="math-tex">$0^0$</span> 型。</p></div><div class="step-reason"><strong>理由：</strong><p>动笔前先花 3 秒判定类型，决定是否可以使用 <span class="math-tex">$1^\infty$</span> 速算公式。</p></div></div></div><div class="step-row" data-step-idx="2"><div class="step-badge">第 2 步</div><div class="step-content"><div class="step-action"><p>计算 <span class="math-tex">$I$</span>：套用 <span class="math-tex">$1^\infty$</span> 速算公式 <span class="math-tex">$I = e^{\lim_{x \to 0} v(u-1)}$</span>，其中</p>
+<div class="math-block">$$v(u-1) = \frac{1}{x}\left(\frac{\cos x + \sin 2x - 1 - x}{1+x}\right) = \frac{1}{1+x}\left(\frac{\cos x - 1}{x} + \frac{\sin 2x}{x} - 1\right)$$</div></div><div class="step-reason"><strong>理由：</strong><p>先把非零因子 <span class="math-tex">$\frac{1}{1+x} \to 1$</span> 提出，再把分子拆成三项极限均存在的部分，避免直接加减替换。</p></div></div></div><div class="step-row" data-step-idx="3"><div class="step-badge">第 3 步</div><div class="step-content"><div class="step-action"><p>当 <span class="math-tex">$x \to 0$</span> 时，<span class="math-tex">$\frac{\cos x - 1}{x} \sim \frac{-\frac{1}{2}x^2}{x} \to 0$</span>，<span class="math-tex">$\frac{\sin 2x}{x} \to 2$</span>，故指数极限 <span class="math-tex">$= 1 \cdot (0 + 2 - 1) = 1$</span>，从而 <span class="math-tex">$I = e^1 = e$</span>。</p></div><div class="step-reason"><strong>理由：</strong><p>拆开的每一项极限都有限存在，四则运算合法。</p></div></div></div><div class="step-row" data-step-idx="4"><div class="step-badge">第 4 步</div><div class="step-content"><div class="step-action"><p>计算 <span class="math-tex">$J$</span>（<span class="math-tex">$0^0$</span> 型）：改写为 <span class="math-tex">$J = \exp\left(\lim_{x \to +\infty} \frac{-\ln(x^2+1)}{\ln x}\right)$</span>。将分子提取最高次 <span class="math-tex">$x^2$</span>：</p>
+<div class="math-block">$$\frac{-\ln\left[x^2(1 + x^{-2})\right]}{\ln x} = \frac{-2\ln x - \ln(1 + x^{-2})}{\ln x} = -2 - \frac{\ln(1 + x^{-2})}{\ln x} \to -2$$</div>
+<p>故 <span class="math-tex">$J = e^{-2}$</span>。</p></div><div class="step-reason"><strong>理由：</strong><p>提取最高次幂配合对数拆乘为加，比套洛必达更快且更不易算错。</p></div></div></div></div><div class="ex-note"><strong>结果检验：</strong>检验 (2)：对大 <span class="math-tex">$x$</span>，<span class="math-tex">$x^2+1 \approx x^2$</span>，<span class="math-tex">$(x^{-2})^{1/\ln x} = (e^{-2\ln x})^{1/\ln x} = e^{-2}$</span>，完全吻合。</div><div class="ex-note warn-text"><strong>适用边界：</strong>若把 (2) 误当成 <span class="math-tex">$1^\infty$</span> 型去算 <span class="math-tex">$\lim \frac{1}{\ln x}(\frac{1}{x^2+1}-1) = 0$</span>，就会错得 <span class="math-tex">$e^0 = 1$</span>。</div></section><div class="subsection-title"><h3>举一反三</h3></div><div class="stack-tight">
+<article class="exercise-card" data-ex-id="Q3">
+  <div class="ex-head">
+    <div class="ex-title-wrap">
+      <span class="badge-id">Q3</span>
+      <span class="pill">同构填步题</span>
+      <span class="pill pill-subtle">来自用户材料的改写（改写自 2024–2025-1 微积分 A 卷第 1 题）</span>
+    </div>
+    <div class="eval-group" role="group" aria-label="作答自评"><button type="button" class="eval-btn" data-eval="独立做对">独立做对</button><button type="button" class="eval-btn" data-eval="看提示做对">看提示做对</button><button type="button" class="eval-btn" data-eval="卡壳/做错">卡壳/做错</button></div>
+  </div>
+  <div class="ex-prompt"><p>求极限 <span class="math-tex">$\lim_{x \to 0} (\cos 2x + \sin 3x)^{\frac{1}{x}}$</span>。</p>
+<p>已确认本题为 <span class="math-tex">$1^\infty$</span> 型，可化为 <span class="math-tex">$e^{\lim_{x \to 0} \frac{\cos 2x + \sin 3x - 1}{x}}$</span>。请补全指数极限的拆项计算并给出结果。</p></div>
+  <div class="ex-compare"><strong>变式对照：</strong>与例题 2(1) 完全同构，重点练 <span class="math-tex">$1^\infty$</span> 速算及三角项系数不要算丢。</div>
+  <div class="scratch-wrap">
+    <textarea class="scratch-input" rows="3" placeholder="在这里写下作答与步骤（自动本地保存；输入 $$...$$ 或 $...$ 可直接写 Typst 公式并在下方实时预览）…"></textarea>
+    <div class="scratch-preview" hidden>
+      <div class="scratch-preview-label">Typst 公式预览</div>
+      <div class="scratch-preview-body"></div>
+    </div>
+  </div>
+  <div class="ex-folds">
+    <details class="fold-sub"><summary>提示 1</summary><div class="fold-body"><p>提示 1：将分子拆成 <span class="math-tex">$\frac{\cos 2x - 1}{x} + \frac{\sin 3x}{x}$</span>。</p></div></details><details class="fold-sub"><summary>提示 2</summary><div class="fold-body"><p>提示 2：注意 <span class="math-tex">$1 - \cos 2x \sim \frac{1}{2}(2x)^2 = 2x^2$</span>，除以 <span class="math-tex">$x$</span> 后仍趋于 <span class="math-tex">$0$</span>。</p></div></details>
+    <details class="fold-sub solution-fold"><summary>展开逐步解析与答案</summary><div class="fold-body"><ol>
+<li>拆项计算指数极限：<span class="math-tex">$\lim_{x \to 0} \frac{\cos 2x + \sin 3x - 1}{x} = \lim_{x \to 0} \frac{\cos 2x - 1}{x} + \lim_{x \to 0} \frac{\sin 3x}{x}$</span>。</li>
+<li>因为 <span class="math-tex">$\cos 2x - 1 \sim -\frac{1}{2}(2x)^2 = -2x^2$</span>，所以第一项极限为 <span class="math-tex">$\lim_{x\to 0}(-2x) = 0$</span>；第二项极限为 <span class="math-tex">$3$</span>。</li>
+<li>指数极限为 <span class="math-tex">$0 + 3 = 3$</span>，故原极限 <span class="math-tex">$= e^3$</span>。</li>
+</ol></div></details>
+  </div>
+</article>
+
+<article class="exercise-card" data-ex-id="Q4">
+  <div class="ex-head">
+    <div class="ex-title-wrap">
+      <span class="badge-id">Q4</span>
+      <span class="pill">独立变式题</span>
+      <span class="pill pill-subtle">新编题（等价无穷小加减替换陷阱专项）</span>
+    </div>
+    <div class="eval-group" role="group" aria-label="作答自评"><button type="button" class="eval-btn" data-eval="独立做对">独立做对</button><button type="button" class="eval-btn" data-eval="看提示做对">看提示做对</button><button type="button" class="eval-btn" data-eval="卡壳/做错">卡壳/做错</button></div>
+  </div>
+  <div class="ex-prompt"><p>计算极限：</p>
+<div class="math-block">$$\lim_{x \to 0} \frac{\sqrt{1 + \tan x} - \sqrt{1 + \sin x}}{x^3}$$</div></div>
+  <div class="ex-compare"><strong>变式对照：</strong>改变结构为根式差分 + 三角差分，若直接用 <span class="math-tex">$\tan x \sim x, \sin x \sim x$</span> 会触发一阶抵消陷阱；须先有理化再提公因式化为乘积。</div>
+  <div class="scratch-wrap">
+    <textarea class="scratch-input" rows="3" placeholder="在这里写下作答与步骤（自动本地保存；输入 $$...$$ 或 $...$ 可直接写 Typst 公式并在下方实时预览）…"></textarea>
+    <div class="scratch-preview" hidden>
+      <div class="scratch-preview-label">Typst 公式预览</div>
+      <div class="scratch-preview-body"></div>
+    </div>
+  </div>
+  <div class="ex-folds">
+    <details class="fold-sub"><summary>提示 1</summary><div class="fold-body"><p>提示 1：先对分子进行有理化，乘以共轭因式 <span class="math-tex">$\sqrt{1 + \tan x} + \sqrt{1 + \sin x}$</span>。</p></div></details><details class="fold-sub"><summary>提示 2</summary><div class="fold-body"><p>提示 2：分母中的共轭因式当 <span class="math-tex">$x \to 0$</span> 时趋于 <span class="math-tex">$2$</span>（非零因子可直接提出），分子化为 <span class="math-tex">$\tan x - \sin x = \tan x(1 - \cos x)$</span> 后即可放心用等价无穷小。</p></div></details>
+    <details class="fold-sub solution-fold"><summary>展开逐步解析与答案</summary><div class="fold-body"><ol>
+<li>分子有理化并提出非零极限因子 <span class="math-tex">$\frac{1}{\sqrt{1+\tan x}+\sqrt{1+\sin x}} \to \frac{1}{2}$</span>：</li>
+</ol>
+<div class="math-block">$$\text{原式} = \lim_{x \to 0} \frac{\tan x - \sin x}{x^3(\sqrt{1 + \tan x} + \sqrt{1 + \sin x})} = \frac{1}{2} \lim_{x \to 0} \frac{\tan x - \sin x}{x^3}$$</div>
+<ol>
+<li>将分子加减化为乘积：<span class="math-tex">$\tan x - \sin x = \tan x(1 - \cos x)$</span>。</li>
+<li>在乘积中使用等价无穷小 <span class="math-tex">$\tan x \sim x$</span>、<span class="math-tex">$1 - \cos x \sim \frac{1}{2}x^2$</span>：</li>
+</ol>
+<div class="math-block">$$\text{原式} = \frac{1}{2} \lim_{x \to 0} \frac{x \cdot \frac{1}{2}x^2}{x^3} = \frac{1}{4}$$</div></div></details>
+  </div>
+</article>
+</div></section>
+  <section class="card unit-card" id="mixed-section"><h2>跨单元混合练习</h2><div class="stack-tight">
+<article class="exercise-card" data-ex-id="M1">
+  <div class="ex-head">
+    <div class="ex-title-wrap">
+      <span class="badge-id">M1</span>
+      <span class="pill">跨单元混合题</span>
+      <span class="pill pill-subtle">来自用户材料的改写（融合改写自 2024–2025-1 A 卷第 2 题与 2023–2024-1 B 卷第 7 题）</span>
+    </div>
+    <div class="eval-group" role="group" aria-label="作答自评"><button type="button" class="eval-btn" data-eval="独立做对">独立做对</button><button type="button" class="eval-btn" data-eval="看提示做对">看提示做对</button><button type="button" class="eval-btn" data-eval="卡壳/做错">卡壳/做错</button></div>
+  </div>
+  <div class="ex-prompt"><p>综合完成以下两问（全程仅用第一章方法，不依赖洛必达法则）：</p>
+<ol>
+<li>当 <span class="math-tex">$x \to 0$</span> 时，若 <span class="math-tex">$\sqrt[3]{4\sin^2 x + 5x^4}$</span> 与 <span class="math-tex">$x^n$</span> 是同阶无穷小，求 <span class="math-tex">$n$</span> 的值，并求极限 <span class="math-tex">$\lim_{x \to 0} \frac{\sqrt[3]{4\sin^2 x + 5x^4}}{x^n}$</span>；</li>
+<li>计算极限：</li>
+</ol>
+<div class="math-block">$$\lim_{x \to +\infty} \left(\frac{x^2 + 3}{x^2 - 1}\right)^{x^2} \cdot \left(\frac{\pi}{2} - \arctan x\right)^{\frac{1}{\ln x}}$$</div>
+<p>（提示：当 <span class="math-tex">$x &gt; 0$</span> 时有恒等式 <span class="math-tex">$\frac{\pi}{2} - \arctan x = \arctan\frac{1}{x}$</span>）</p></div>
+  <div class="ex-compare"><strong>变式对照：</strong>同时检验无穷小主导阶数提取、<span class="math-tex">$1^\infty$</span> 型速算与 <span class="math-tex">$0^0$</span> 型对数拆项的综合选法能力。</div>
+  <div class="scratch-wrap">
+    <textarea class="scratch-input" rows="3" placeholder="在这里写下作答与步骤（自动本地保存；输入 $$...$$ 或 $...$ 可直接写 Typst 公式并在下方实时预览）…"></textarea>
+    <div class="scratch-preview" hidden>
+      <div class="scratch-preview-label">Typst 公式预览</div>
+      <div class="scratch-preview-body"></div>
+    </div>
+  </div>
+  <div class="ex-folds">
+    <details class="fold-sub"><summary>提示 1</summary><div class="fold-body"><p>提示 1：第 (1) 问当 <span class="math-tex">$x \to 0$</span> 时，<span class="math-tex">$\sin^2 x \sim x^2$</span>，<span class="math-tex">$5x^4$</span> 相对 <span class="math-tex">$4x^2$</span> 是高阶无穷小，先提 <span class="math-tex">$x^2$</span> 出三次根号。</p></div></details><details class="fold-sub"><summary>提示 2</summary><div class="fold-body"><p>提示 2：第 (2) 问把乘积拆成两个独立极限（需分别存在）：第一项是 <span class="math-tex">$1^\infty$</span> 型；第二项是 <span class="math-tex">$0^0$</span> 型，利用 <span class="math-tex">$\arctan\frac{1}{x} = \frac{1}{x} \cdot \frac{\arctan(1/x)}{1/x}$</span> 对其取自然对数再除以 <span class="math-tex">$\ln x$</span>。</p></div></details>
+    <details class="fold-sub solution-fold"><summary>展开逐步解析与答案</summary><div class="fold-body"><p><strong>第 (1) 问</strong>：</p>
+<ol>
+<li>当 <span class="math-tex">$x \to 0$</span> 时，将 <span class="math-tex">$x^2$</span> 从根号内提出：</li>
+</ol>
+<div class="math-block">$$\sqrt[3]{4\sin^2 x + 5x^4} = x^{\frac{2}{3}} \sqrt[3]{4\left(\frac{\sin x}{x}\right)^2 + 5x^2}$$</div>
+<ol>
+<li>当 <span class="math-tex">$x \to 0$</span> 时，根号内趋于 <span class="math-tex">$4 \cdot 1^2 + 0 = 4 \neq 0$</span>，故其与 <span class="math-tex">$x^{\frac{2}{3}}$</span> 同阶，即 <span class="math-tex">$n = \frac{2}{3}$</span>，且比值极限为 <span class="math-tex">$\sqrt[3]{4}$</span>。</li>
+</ol>
+<p><strong>第 (2) 问</strong>：</p>
+<ol>
+<li>先算第一因子（<span class="math-tex">$1^\infty$</span> 型）：</li>
+</ol>
+<div class="math-block">$$\lim_{x \to +\infty} \left(\frac{x^2+3}{x^2-1}\right)^{x^2} = \exp\left(\lim_{x \to +\infty} x^2 \cdot \frac{4}{x^2 - 1}\right) = e^4$$</div>
+<ol>
+<li>再算第二因子（<span class="math-tex">$0^0$</span> 型，不可套 <span class="math-tex">$1^\infty$</span> 公式）：利用 <span class="math-tex">$\frac{\pi}{2} - \arctan x = \arctan\frac{1}{x}$</span>，改写为 <span class="math-tex">$e^L$</span>，其中</li>
+</ol>
+<div class="math-block">$$L = \lim_{x \to +\infty} \frac{\ln\left(\arctan\frac{1}{x}\right)}{\ln x} = \lim_{x \to +\infty} \frac{\ln\left(\frac{1}{x} \cdot \frac{\arctan(1/x)}{1/x}\right)}{\ln x} = \lim_{x \to +\infty} \left(-1 + \frac{\ln\frac{\arctan(1/x)}{1/x}}{\ln x}\right) = -1 + 0 = -1$$</div>
+<p>（因为 <span class="math-tex">$x \to +\infty$</span> 时 <span class="math-tex">$\frac{\arctan(1/x)}{1/x} \to 1$</span>，其对数趋于 <span class="math-tex">$0$</span>）。故第二因子极限为 <span class="math-tex">$e^{-1}$</span>。</p>
+<ol>
+<li>两因子极限均存在，由乘法法则得总极限 <span class="math-tex">$= e^4 \cdot e^{-1} = e^3$</span>。</li>
+</ol></div></details>
+  </div>
+</article>
+</div></section>
+  <section class="card"><h2>今日复习要点</h2><ul><li><span class="math-tex">$\varepsilon-\delta$</span> 验证记住两条铁律：<span class="math-tex">$\delta$</span> 绝不能含 <span class="math-tex">$x$</span>；用了预选邻域 <span class="math-tex">$|x-x_0| &lt; r$</span> 放大后，最终必写 <span class="math-tex">$\delta = \min\{r, \dots\}$</span>。</li><li>等价无穷小只换乘除因子；遇到根式差、三角差先有理化或提公因式，避免一阶相消踩坑。</li><li>幂指型先看底数：底数 <span class="math-tex">$\to 1$</span> 才用 <span class="math-tex">$e^{\lim v(u-1)}$</span>；底数 <span class="math-tex">$\to 0$</span> 或 <span class="math-tex">$\infty$</span> 老老实实取对数 <span class="math-tex">$e^{\lim v \ln u}$</span>。</li><li>今日纸质同步练习册定向抽刷任务：从第一章习题中挑 5–6 道含反三角/根式差分/幂指型的极限题手算到底 + 1 道 <span class="math-tex">$\varepsilon-\delta$</span> 验证题；卡壳题直接拍照或用 Typst 发我入错题本。</li></ul></section>
+</main>
+
+  </div>
+  <script>
+    const STORAGE_KEY = "good-learning:day:6a8694969b";
+    function loadState(fallback) {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? Object.assign({}, fallback, JSON.parse(raw)) : fallback;
+      } catch (_e) {
+        return fallback;
+      }
+    }
+    function saveState(obj) {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(obj)); } catch (_e) {}
+    }
+    function copyText(text, btn) {
+      const orig = btn.textContent;
+      const done = () => {
+        btn.textContent = '已复制到剪贴板';
+        setTimeout(() => { btn.textContent = orig; }, 1500);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopy(text, done));
+      } else {
+        fallbackCopy(text, done);
+      }
+    }
+    function fallbackCopy(text, done) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); } catch (_e) {}
+      document.body.removeChild(ta);
+      done();
+    }
+    function escapeHtml(str) {
+      return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+    function renderTypstSegment(code, displayMode) {
+      const trimmed = code.trim();
+      if (!trimmed) {
+        return '<span class="typst-empty">（在 $$...$$ 内输入 Typst 公式，此处将实时渲染）</span>';
+      }
+      if (typeof window.typst2tex === 'function' && typeof window.katex === 'object' && typeof window.katex.renderToString === 'function') {
+        try {
+          const tex = window.typst2tex(trimmed);
+          const rendered = window.katex.renderToString(tex, { displayMode, throwOnError: false });
+          return displayMode ? `<div class="typst-block">${rendered}</div>` : `<span class="typst-inline">${rendered}</span>`;
+        } catch (_e) {
+          return `<code class="typst-fallback">${escapeHtml(trimmed)}</code>`;
+        }
+      }
+      return `<code class="typst-fallback">${escapeHtml(trimmed)}</code>`;
+    }
+    function renderTypstPreview(ta) {
+      const wrap = ta.closest('.scratch-wrap');
+      if (!wrap) return;
+      const preview = wrap.querySelector('.scratch-preview');
+      const body = wrap.querySelector('.scratch-preview-body');
+      if (!preview || !body) return;
+      const val = (ta.value || '').replace(/\r\n/g, '\n');
+      if (!val.includes('$')) {
+        preview.hidden = true;
+        body.innerHTML = '';
+        return;
+      }
+      preview.hidden = false;
+      const tokenRe = /([$][$][\s\S]*?[$][$]|[$][^$\n]+?[$])/g;
+      let lastIndex = 0;
+      let hasFormula = false;
+      const chunks = [];
+      let m;
+      while ((m = tokenRe.exec(val)) !== null) {
+        if (m.index > lastIndex) {
+          chunks.push(escapeHtml(val.slice(lastIndex, m.index)).replace(/\n/g, '<br>'));
+        }
+        const tok = m[0];
+        hasFormula = true;
+        if (tok.startsWith('$$')) {
+          chunks.push(renderTypstSegment(tok.slice(2, -2), true));
+        } else {
+          chunks.push(renderTypstSegment(tok.slice(1, -1), false));
+        }
+        lastIndex = tokenRe.lastIndex;
+      }
+      if (lastIndex < val.length) {
+        chunks.push(escapeHtml(val.slice(lastIndex)).replace(/\n/g, '<br>'));
+      }
+      if (!hasFormula) {
+        chunks.push('<div class="typst-empty">（请补全配对的 $$...$$ 或 $...$ 以渲染 Typst 公式）</div>');
+      }
+      body.innerHTML = chunks.join('');
+    }
+    function refreshAllTypstPreviews() {
+      document.querySelectorAll('.scratch-input').forEach(ta => renderTypstPreview(ta));
+    }
+    document.addEventListener('DOMContentLoaded', () => {
+      if (typeof renderMathInElement === 'function') {
+        renderMathInElement(document.body, {
+          delimiters: [
+            { left: '$$', right: '$$', display: true },
+            { left: '$', right: '$', display: false }
+          ],
+          throwOnError: false
+        });
+      }
+      refreshAllTypstPreviews();
+    });
+    
+(() => {
+  const state = loadState({ evals: {}, drafts: {} });
+  const exCards = [...document.querySelectorAll('.exercise-card')];
+
+  function refreshProgress() {
+    const done = exCards.filter(c => Boolean(state.evals[c.dataset.exId])).length;
+    const ok = exCards.filter(c => state.evals[c.dataset.exId] === '独立做对').length;
+    const total = exCards.length;
+    const pct = total ? Math.round((done / total) * 100) : 0;
+    document.getElementById('day-progress-text').textContent =
+      `已自评 ${done} / ${total} 题（独立做对 ${ok} 题）`;
+    document.getElementById('day-progress-fill').style.width = `${pct}%`;
+  }
+
+  exCards.forEach(card => {
+    const id = card.dataset.exId;
+    const savedEval = state.evals[id] || '';
+    card.querySelectorAll('.eval-btn').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.eval === savedEval);
+      btn.addEventListener('click', () => {
+        const next = state.evals[id] === btn.dataset.eval ? '' : btn.dataset.eval;
+        if (next) state.evals[id] = next;
+        else delete state.evals[id];
+        saveState(state);
+        card.querySelectorAll('.eval-btn').forEach(b => b.classList.toggle('active', b.dataset.eval === next));
+        refreshProgress();
+      });
+    });
+
+    const ta = card.querySelector('.scratch-input');
+    if (ta) {
+      ta.value = state.drafts[id] || '';
+      renderTypstPreview(ta);
+      ta.addEventListener('input', () => {
+        state.drafts[id] = ta.value;
+        saveState(state);
+        renderTypstPreview(ta);
+      });
+    }
+  });
+
+  document.querySelectorAll('.example-box').forEach(box => {
+    const rows = [...box.querySelectorAll('.step-row')];
+    if (!rows.length) return;
+    const hint = box.querySelector('.steps-hint');
+    const nextBtn = box.querySelector('.step-next-btn');
+    const allBtn = box.querySelector('.step-all-btn');
+    let shown = 0;
+    function renderSteps() {
+      rows.forEach((r, idx) => { r.hidden = idx >= shown; });
+      if (hint) hint.hidden = shown > 0;
+      if (nextBtn) {
+        if (shown === 0) nextBtn.textContent = `显示第 1 步 (0/${rows.length})`;
+        else if (shown < rows.length) nextBtn.textContent = `显示第 ${shown + 1} 步 (${shown}/${rows.length})`;
+        else nextBtn.textContent = `从第 1 步重看 (${rows.length}/${rows.length})`;
+      }
+      if (allBtn) {
+        allBtn.textContent = shown === rows.length ? '收起全部' : '展开全部';
+      }
+    }
+    renderSteps();
+    if (nextBtn) {
+      nextBtn.addEventListener('click', () => {
+        shown = shown < rows.length ? shown + 1 : 1;
+        renderSteps();
+      });
+    }
+    if (allBtn) {
+      allBtn.addEventListener('click', () => {
+        shown = shown === rows.length ? 0 : rows.length;
+        renderSteps();
+      });
+    }
+  });
+
+  document.getElementById('day-copy-btn').addEventListener('click', () => {
+    const lines = [`【${document.title}】今日练习反馈（公式采用 Typst 语法）：`];
+    exCards.forEach(card => {
+      const id = card.dataset.exId;
+      const ev = state.evals[id] || '待完成';
+      const draft = (state.drafts[id] || '').replace(/\r\n/g, '\n').trim();
+      if (!draft) {
+        lines.push(`- ${id}：${ev}`);
+      } else if (draft.includes('\n')) {
+        lines.push(`- ${id}：${ev}`);
+        draft.split('\n').forEach(ln => lines.push(`  ${ln}`));
+      } else {
+        lines.push(`- ${id}：${ev} | 作答：${draft}`);
+      }
+    });
+    copyText(lines.join('\n'), document.getElementById('day-copy-btn'));
+  });
+
+  refreshProgress();
+})();
+
+  </script>
+</body>
+</html>
