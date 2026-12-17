@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>微积分（上）错题本</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/tex2typst@0.6.2/dist/tex2typst.min.js"></script>
+  <style>
+:root {
+  --bg: #F7F6F2;
+  --surface: #FFFFFF;
+  --surface-soft: #F1EFE9;
+  --border: #DFDDD4;
+  --text: #222B26;
+  --muted: #66726B;
+  --accent: #2F5241;
+  --accent-soft: #E6EFEA;
+  --warn: #A95A42;
+  --warn-soft: #F8EAE5;
+  --amber: #9A6B2F;
+  --amber-soft: #FAF1E2;
+  --radius: 14px;
+  --shadow: 0 2px 10px rgba(34, 43, 38, 0.05);
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", system-ui, -apple-system, sans-serif;
+  line-height: 1.7;
+  font-size: 16px;
+}
+.shell { max-width: 980px; margin: 0 auto; padding: 28px 20px 64px; }
+h1 { margin: 8px 0 14px; font-size: 1.85rem; line-height: 1.3; }
+h2 { margin: 0 0 12px; font-size: 1.3rem; line-height: 1.35; }
+h3 { margin: 0; font-size: 1.08rem; line-height: 1.4; }
+h4 { margin: 14px 0 8px; font-size: 0.98rem; }
+p { margin: 0 0 10px; }
+p:last-child { margin-bottom: 0; }
+ul, ol { margin: 6px 0; padding-left: 1.4em; }
+li + li { margin-top: 4px; }
+code {
+  background: var(--surface-soft);
+  padding: 2px 6px;
+  border-radius: 6px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.9em;
+}
+a { color: var(--accent); text-decoration: none; border-bottom: 1px solid rgba(47,82,65,.3); }
+a:hover { border-bottom-color: var(--accent); }
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px 22px;
+  box-shadow: var(--shadow);
+}
+.stack { display: flex; flex-direction: column; gap: 16px; }
+.stack-tight { display: flex; flex-direction: column; gap: 12px; }
+.page-header { margin-bottom: 18px; }
+.header-pills, .filter-row, .tag-row, .nav-links {
+  display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+}
+.pill {
+  display: inline-flex; align-items: center;
+  padding: 3px 10px; border-radius: 999px; font-size: 0.82rem; font-weight: 600;
+  background: var(--surface-soft); color: var(--text);
+}
+.pill-accent { background: var(--accent-soft); color: var(--accent); }
+.pill-warn { background: var(--amber-soft); color: var(--amber); }
+.pill-sim { background: var(--warn-soft); color: var(--warn); }
+.pill-subtle { background: #F4F3EE; color: var(--muted); font-weight: 500; }
+.prio-高 { background: var(--warn-soft); color: var(--warn); }
+.prio-中 { background: var(--amber-soft); color: var(--amber); }
+.prio-低 { background: var(--accent-soft); color: var(--accent); }
+.badge-id {
+  display: inline-block; font-family: ui-monospace, monospace; font-size: 0.82rem;
+  font-weight: 700; padding: 2px 8px; border-radius: 6px;
+  background: var(--accent); color: #fff;
+}
+.callout {
+  background: var(--surface); border-left: 4px solid var(--accent);
+  border-radius: 10px; padding: 12px 16px; margin: 12px 0;
+  border-top: 1px solid var(--border); border-right: 1px solid var(--border); border-bottom: 1px solid var(--border);
+}
+.callout.warn { border-left-color: var(--warn); background: #FCF8F6; }
+.warn-text { color: var(--warn); }
+.muted { color: var(--muted); font-size: 0.92rem; }
+.progress-wrap { margin-top: 12px; }
+.progress-meta { display: flex; justify-content: space-between; font-size: 0.88rem; color: var(--muted); margin-bottom: 6px; }
+.progress-bar { height: 9px; background: var(--border); border-radius: 999px; overflow: hidden; }
+.progress-fill { height: 100%; width: 0%; background: var(--accent); transition: width 0.2s ease; }
+.toolbar { margin-bottom: 16px; display: flex; flex-direction: column; gap: 10px; }
+.toolbar.compact-bar { flex-direction: row; flex-wrap: wrap; align-items: center; }
+.search-input, .select-input, .scratch-input {
+  border: 1px solid var(--border); border-radius: 9px; padding: 8px 12px;
+  font-size: 0.94rem; background: #fff; color: var(--text); font-family: inherit;
+}
+.search-input { flex: 1; min-width: 220px; }
+.scratch-input { width: 100%; resize: vertical; margin-top: 8px; background: #FCFBF8; }
+.scratch-preview {
+  margin-top: 8px; padding: 10px 12px; border: 1px dashed var(--border);
+  border-radius: 9px; background: #FFFFFF;
+}
+.scratch-preview-label { font-size: 0.78rem; font-weight: 600; color: var(--muted); margin-bottom: 4px; }
+.scratch-preview-body { font-size: 0.96rem; line-height: 1.7; overflow-x: auto; }
+.scratch-preview-body .typst-block { margin: 8px 0; text-align: center; overflow-x: auto; }
+.scratch-preview-body .typst-empty { color: var(--muted); font-size: 0.86rem; }
+.scratch-preview-body .typst-fallback { background: var(--warn-soft); color: var(--warn); }
+.chip, .state-btn, .eval-btn, .redo-opt, .btn-primary, .btn-ghost, .ref-link, .nav-pill {
+  border: 1px solid var(--border); background: #fff; color: var(--text);
+  border-radius: 999px; padding: 5px 12px; font-size: 0.85rem; cursor: pointer;
+  font-family: inherit; transition: all 0.15s ease;
+}
+.chip:hover, .state-btn:hover, .eval-btn:hover, .redo-opt:hover, .btn-ghost:hover { border-color: var(--accent); }
+.chip.active, .state-btn.active, .eval-btn.active, .redo-opt.active {
+  background: var(--accent); color: #fff; border-color: var(--accent);
+}
+.eval-btn[data-eval="卡壳/做错"].active, .redo-opt[data-res="未做对"].active, .state-btn[data-mastery="未掌握"].active {
+  background: var(--warn); border-color: var(--warn);
+}
+.btn-primary {
+  background: var(--accent); color: #fff; border-color: var(--accent); font-weight: 600;
+}
+.btn-primary:hover { opacity: 0.92; }
+.toggle-chip {
+  display: inline-flex; align-items: center; gap: 6px; font-size: 0.88rem;
+  padding: 5px 12px; border: 1px solid var(--border); border-radius: 999px; cursor: pointer;
+}
+.kp-top, .ex-head, .section-head {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 10px;
+}
+.kp-title-wrap, .ex-title-wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.state-group, .eval-group, .step-controls { display: flex; flex-wrap: wrap; gap: 6px; }
+.kp-body { margin-top: 12px; display: flex; flex-direction: column; gap: 8px; }
+.kv { display: grid; grid-template-columns: 92px 1fr; gap: 10px; align-items: baseline; }
+.k { font-size: 0.86rem; font-weight: 600; color: var(--muted); }
+.mini-tag {
+  display: inline-block; padding: 2px 8px; border-radius: 6px; font-size: 0.82rem;
+  background: var(--surface-soft); color: var(--text); margin-right: 4px;
+}
+.map-grid, .phase-grid, .path-grid, .meta-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin-top: 12px;
+}
+.map-node, .phase-card {
+  text-align: left; border: 1px solid var(--border); background: #FCFBF8;
+  border-radius: 12px; padding: 12px 14px; cursor: pointer; font-family: inherit;
+}
+.map-node.active, .phase-card.active { border-color: var(--accent); background: var(--accent-soft); }
+.map-node-head, .phase-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; }
+.map-id { font-weight: 700; color: var(--accent); font-size: 0.86rem; }
+.map-title { font-weight: 700; }
+.map-summary, .map-meta, .phase-gate { font-size: 0.88rem; color: var(--muted); margin-top: 4px; }
+.map-tags { margin-top: 8px; display: flex; flex-wrap: wrap; gap: 4px; }
+.meta-box { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; }
+.meta-box span { display: block; font-size: 0.8rem; color: var(--muted); }
+.checklist { display: flex; flex-direction: column; gap: 8px; margin: 12px 0; }
+.check-item { display: flex; gap: 10px; align-items: flex-start; cursor: pointer; }
+.check-item input { margin-top: 5px; accent-color: var(--accent); }
+.day-status-pill { padding: 3px 10px; border-radius: 999px; font-size: 0.8rem; font-weight: 600; background: var(--surface-soft); }
+.day-status-pill.done { background: var(--accent-soft); color: var(--accent); }
+.day-status-pill.doing { background: var(--amber-soft); color: var(--amber); }
+.day-meta { font-size: 0.9rem; color: var(--muted); margin-top: 4px; }
+.sticky-nav {
+  position: sticky; top: 10px; z-index: 20; margin-bottom: 16px;
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
+  padding: 12px 16px;
+}
+.path-node { background: #FCFBF8; border: 1px solid var(--border); border-radius: 12px; padding: 12px; }
+.path-num { font-size: 0.8rem; font-weight: 700; color: var(--accent); }
+.path-title { font-weight: 700; margin: 2px 0 4px; }
+.path-detail { font-size: 0.88rem; color: var(--muted); }
+.example-box {
+  background: #FAF9F5; border: 1px solid var(--border); border-radius: 12px;
+  padding: 16px; margin-top: 14px;
+}
+.steps-container { display: flex; flex-direction: column; gap: 10px; margin: 12px 0; }
+.steps-hint { font-size: 0.88rem; color: var(--muted); background: #fff; border: 1px dashed var(--border); border-radius: 10px; padding: 9px 12px; }
+.step-row { display: flex; gap: 12px; align-items: flex-start; background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; }
+.step-badge { flex: 0 0 auto; font-size: 0.8rem; font-weight: 700; color: var(--accent); background: var(--accent-soft); padding: 2px 8px; border-radius: 6px; }
+.step-reason { margin-top: 4px; font-size: 0.92rem; color: var(--muted); }
+.ex-note { font-size: 0.92rem; margin-top: 8px; }
+.subsection-title { margin: 18px 0 10px; padding-top: 12px; border-top: 1px solid var(--border); }
+.exercise-card {
+  background: #FCFBF8; border: 1px solid var(--border); border-radius: 12px; padding: 15px 16px;
+}
+.ex-prompt { margin-top: 10px; }
+.ex-compare { margin-top: 8px; font-size: 0.9rem; color: var(--muted); }
+.ex-folds { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
+.fold-sub, .fold-card {
+  border: 1px solid var(--border); border-radius: 10px; background: #fff;
+}
+.fold-sub summary, .fold-card summary {
+  padding: 9px 12px; cursor: pointer; font-weight: 600; font-size: 0.92rem; color: var(--accent);
+}
+.solution-fold summary { color: #254334; }
+.fold-body { padding: 0 14px 12px; border-top: 1px solid var(--surface-soft); margin-top: 2px; padding-top: 10px; }
+.custom-widget {
+  margin: 14px 0; border: 1px solid var(--border); border-radius: 12px;
+  padding: 14px 16px; background: #FCFBF8;
+}
+.widget-head { margin-bottom: 10px; }
+.widget-title { font-weight: 700; }
+.widget-caption { font-size: 0.88rem; color: var(--muted); }
+.redo-grid { display: flex; flex-direction: column; gap: 8px; }
+.redo-date-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.redo-date-label { font-family: ui-monospace, monospace; font-size: 0.86rem; min-width: 96px; }
+.redo-opts { display: flex; flex-wrap: wrap; gap: 6px; }
+.table-wrap { overflow-x: auto; margin: 10px 0; }
+table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border); }
+th { background: var(--surface-soft); font-weight: 600; }
+.math-block { overflow-x: auto; margin: 10px 0; text-align: center; }
+.flash { box-shadow: 0 0 0 3px rgba(47, 82, 65, 0.35); }
+@media (max-width: 640px) {
+  .kv { grid-template-columns: 1fr; gap: 2px; }
+  .sticky-nav { position: static; }
+}
+</style>
+</head>
+<body>
+  <div class="shell">
+    
+<section class="toolbar card compact-bar">
+  <input id="err-search" class="search-input" type="search" placeholder="筛选错题、考点、错因…">
+  <select id="err-type-filter" class="select-input"><option value="ALL">全部错因</option><option value="方法/适用条件">方法/适用条件</option><option value="概念/适用条件">概念/适用条件</option><option value="计算/运算法则">计算/运算法则</option></select>
+  <select id="err-mastery-filter" class="select-input">
+    <option value="ALL">全部掌握状态</option>
+    <option value="未掌握">未掌握</option>
+    <option value="巩固中">巩固中</option>
+    <option value="已掌握">已掌握</option>
+  </select>
+  <label class="toggle-chip"><input type="checkbox" id="err-hide-sim"> 隐藏模拟</label>
+  <button type="button" id="err-copy-btn" class="btn-primary">复制复做记录</button>
+</section>
+<main class="stack"><article class="card err-card" data-err-id="ERR-01" data-type="概念/适用条件" data-sim="false" data-default-mastery="未掌握"><div class="kp-top"><div class="kp-title-wrap"><span class="badge-id">ERR-01</span><span class="pill">概念/适用条件</span><span class="pill pill-subtle">K02 无穷小比较与等价替换条件</span><h2>错题 1：x→0 无穷小阶数比较——误套 (1+u)^α 等价公式且抓错主导阶数</h2></div><div class="state-group"><button type="button" class="state-btn" data-mastery="未掌握">未掌握</button><button type="button" class="state-btn" data-mastery="巩固中">巩固中</button><button type="button" class="state-btn" data-mastery="已掌握">已掌握</button></div></div><div class="kp-body"><div class="kv"><span class="k">原题出处</span><div class="v muted">D001 跨单元混合题 M1(1)（改写自 2024–2025-1 微积分 A 卷第 2 题）</div></div><div class="kv"><span class="k">原题</span><div class="v"><p>当 <span class="math-tex">$x \to 0$</span> 时，若 <span class="math-tex">$\sqrt[3]{4\sin^2 x + 5x^4}$</span> 与 <span class="math-tex">$x^n$</span> 是同阶无穷小，求 <span class="math-tex">$n$</span> 的值，并求极限 <span class="math-tex">$\lim_{x \to 0} \frac{\sqrt[3]{4\sin^2 x + 5x^4}}{x^n}$</span>。</p></div></div><div class="kv"><span class="k">作答原貌</span><div class="v"><p>将 <span class="math-tex">$\sqrt[3]{4\sin^2 x + 5x^4}$</span> 改写为 <span class="math-tex">$\frac{4}{3}\sin^2 x + \frac{5}{3}x^4 - \frac{1}{3} + 1$</span>，再在 <span class="math-tex">$4x^2 + 5x^4$</span> 中取高次得 <span class="math-tex">$n = 4, a = \frac{5}{3}$</span>。</p></div></div><div class="kv"><span class="k">具体错步</span><div class="v warn-text"><p>两处错误：① 对 <span class="math-tex">$(4\sin^2 x + 5x^4)^{1/3}$</span> 强套 <span class="math-tex">$(1+u)^{1/3} \approx 1 + \frac{1}{3}u$</span>，但此时 <span class="math-tex">$u = 4\sin^2 x + 5x^4 - 1 \to -1 \neq 0$</span>，不满足 <span class="math-tex">$u \to 0$</span> 前提；② <span class="math-tex">$x \to 0$</span> 时误按 <span class="math-tex">$x \to \infty$</span> 习惯抓最高次 <span class="math-tex">$x^4$</span>，漏看了低阶项 <span class="math-tex">$x^2$</span> 才是主导项。</p></div></div><div class="kv"><span class="k">错因分析</span><div class="v"><p>未核查 <span class="math-tex">$(1+u)^\alpha - 1 \sim \alpha u$</span> 要求 <span class="math-tex">$u \to 0$</span> 的适用边界，且将 <span class="math-tex">$x \to 0$</span>（抓最低阶）与 <span class="math-tex">$x \to \infty$</span>（抓最高次）的主导方向混淆。</p></div></div><div class="kv"><span class="k">正确第一步</span><div class="v"><p>判断极限过程是 <span class="math-tex">$x \to 0$</span>，先找出根号内部最低阶项 <span class="math-tex">$4\sin^2 x \sim 4x^2$</span>，直接把公因子 <span class="math-tex">$x^2$</span> 从三次根号中提出。</p></div></div><div class="kv"><span class="k">完整订正</span><div class="v"><ol>
+<li>提取最低阶公因子 <span class="math-tex">$x^2$</span> 出三次根号：</li>
+</ol>
+<div class="math-block">$$\sqrt[3]{4\sin^2 x + 5x^4} = x^{\frac{2}{3}} \sqrt[3]{4\left(\frac{\sin x}{x}\right)^2 + 5x^2}$$</div>
+<ol>
+<li>当 <span class="math-tex">$x \to 0$</span> 时，根号内趋于 <span class="math-tex">$4 \cdot 1^2 + 0 = 4 \neq 0$</span>。</li>
+<li>因此该无穷小与 <span class="math-tex">$x^{\frac{2}{3}}$</span> 同阶，得 <span class="math-tex">$n = \frac{2}{3}$</span>，且 <span class="math-tex">$\lim_{x \to 0} \frac{\sqrt[3]{4\sin^2 x + 5x^4}}{x^{2/3}} = \sqrt[3]{4}$</span>。</li>
+</ol></div></div><div class="kv"><span class="k">复做记录</span><div class="v redo-grid"><div class="redo-date-row"><span class="redo-date-label">2026-12-18</span><div class="redo-opts"><button type="button" class="redo-opt" data-date="2026-12-18" data-res="未复做">未复做</button><button type="button" class="redo-opt" data-date="2026-12-18" data-res="独立做对">独立做对</button><button type="button" class="redo-opt" data-date="2026-12-18" data-res="订正后做对">订正后做对</button><button type="button" class="redo-opt" data-date="2026-12-18" data-res="未做对">未做对</button></div></div><div class="redo-date-row"><span class="redo-date-label">2026-12-20</span><div class="redo-opts"><button type="button" class="redo-opt" data-date="2026-12-20" data-res="未复做">未复做</button><button type="button" class="redo-opt" data-date="2026-12-20" data-res="独立做对">独立做对</button><button type="button" class="redo-opt" data-date="2026-12-20" data-res="订正后做对">订正后做对</button><button type="button" class="redo-opt" data-date="2026-12-20" data-res="未做对">未做对</button></div></div></div></div></div><div class="subsection-title"><h3>再做一题</h3></div>
+<article class="exercise-card" data-ex-id="ERR-01-再做一题">
+  <div class="ex-head">
+    <div class="ex-title-wrap">
+      <span class="badge-id">ERR-01-再做一题</span>
+      <span class="pill">再做一题</span>
+      <span class="pill pill-subtle">变式复做</span>
+    </div>
+    <div class="eval-group" role="group" aria-label="作答自评"><button type="button" class="eval-btn" data-eval="独立做对">独立做对</button><button type="button" class="eval-btn" data-eval="看提示做对">看提示做对</button><button type="button" class="eval-btn" data-eval="卡壳/做错">卡壳/做错</button></div>
+  </div>
+  <div class="ex-prompt"><p>当 <span class="math-tex">$x \to 0$</span> 时，若 <span class="math-tex">$\sqrt[4]{8\tan^2 x + 3x^5}$</span> 与 <span class="math-tex">$x^n$</span> 是同阶无穷小，求 <span class="math-tex">$n$</span> 的值，并求极限 <span class="math-tex">$\lim_{x \to 0} \frac{\sqrt[4]{8\tan^2 x + 3x^5}}{x^n}$</span>。</p></div>
+  
+  <div class="scratch-wrap">
+    <textarea class="scratch-input" rows="3" placeholder="在这里写下作答与步骤（自动本地保存；输入 $$...$$ 或 $...$ 可直接写 Typst 公式并在下方实时预览）…"></textarea>
+    <div class="scratch-preview" hidden>
+      <div class="scratch-preview-label">Typst 公式预览</div>
+      <div class="scratch-preview-body"></div>
+    </div>
+  </div>
+  <div class="ex-folds">
+    <details class="fold-sub"><summary>提示 1</summary><div class="fold-body"><p>提示 1：根号内不是 <span class="math-tex">$1 + \text{无穷小}$</span> 结构，绝对不要套 <span class="math-tex">$(1+u)^\alpha - 1 \sim \alpha u$</span>。</p></div></details><details class="fold-sub"><summary>提示 2</summary><div class="fold-body"><p>提示 2：<span class="math-tex">$x \to 0$</span> 时抓最低阶项 <span class="math-tex">$\tan^2 x \sim x^2$</span>，把 <span class="math-tex">$x^2$</span> 提出四次根号外变成 <span class="math-tex">$x^{2/4} = x^{1/2}$</span>。</p></div></details>
+    <details class="fold-sub solution-fold"><summary>展开逐步解析与答案</summary><div class="fold-body"><ol>
+<li>提取最低阶公因子 <span class="math-tex">$x^2$</span> 出四次根号：<span class="math-tex">$\sqrt[4]{8\tan^2 x + 3x^5} = x^{\frac{1}{2}} \sqrt[4]{8\left(\frac{\tan x}{x}\right)^2 + 3x^3}$</span>。</li>
+<li>当 <span class="math-tex">$x \to 0$</span> 时，根号内趋于 <span class="math-tex">$8 \cdot 1^2 + 0 = 8 \neq 0$</span>。</li>
+<li>故 <span class="math-tex">$n = \frac{1}{2}$</span>，比值极限为 <span class="math-tex">$\sqrt[4]{8}$</span>（或 <span class="math-tex">$2^{\frac{3}{4}}$</span>）。</li>
+</ol></div></details>
+  </div>
+</article>
+</article><article class="card err-card" data-err-id="ERR-02" data-type="计算/运算法则" data-sim="false" data-default-mastery="未掌握"><div class="kp-top"><div class="kp-title-wrap"><span class="badge-id">ERR-02</span><span class="pill">计算/运算法则</span><span class="pill pill-subtle">K02 幂指型未定式与对数化简</span><h2>错题 2：0^0 型幂指极限——指数运算法则误把 exp(A·ln B) 拆成 exp(A) + B</h2></div><div class="state-group"><button type="button" class="state-btn" data-mastery="未掌握">未掌握</button><button type="button" class="state-btn" data-mastery="巩固中">巩固中</button><button type="button" class="state-btn" data-mastery="已掌握">已掌握</button></div></div><div class="kp-body"><div class="kv"><span class="k">原题出处</span><div class="v muted">D001 跨单元混合题 M1(2)（改写自 2023–2024-1 微积分 B 卷第 7 题）</div></div><div class="kv"><span class="k">原题</span><div class="v"><p>计算极限：<span class="math-tex">$$\lim_{x \to +\infty} \left(\frac{x^2 + 3}{x^2 - 1}\right)^{x^2} \cdot \left(\frac{\pi}{2} - \arctan x\right)^{\frac{1}{\ln x}}$$</span></p></div></div><div class="kv"><span class="k">作答原貌</span><div class="v"><p>第一因子正确算出 <span class="math-tex">$e^4$</span>；第二因子先正确写成 <span class="math-tex">$\exp\left[\frac{1}{\ln x} \cdot \ln\left(\frac{\pi}{2} - \arctan x\right)\right]$</span>，下一步却错写成 <span class="math-tex">$\exp\left(\frac{1}{\ln x}\right) + \left(\frac{\pi}{2} - \arctan x\right)$</span>，导致错得 <span class="math-tex">$e^4$</span>。</p></div></div><div class="kv"><span class="k">具体错步</span><div class="v warn-text"><p>从 <span class="math-tex">$\exp\left[\frac{1}{\ln x} \cdot \ln\left(\frac{\pi}{2} - \arctan x\right)\right]$</span> 变形时，误以为 <span class="math-tex">$\exp(A \cdot \ln B) = \exp(A) + B$</span>。</p></div></div><div class="kv"><span class="k">错因分析</span><div class="v"><p>指数运算律混淆：实际上 <span class="math-tex">$\exp(A + \ln B) = e^A \cdot B$</span>，而 <span class="math-tex">$\exp(A \cdot \ln B) = B^A$</span>，无法直接把 <span class="math-tex">$\exp$</span> 分配到乘积的每个因子上。</p></div></div><div class="kv"><span class="k">正确第一步</span><div class="v"><p>保留 <span class="math-tex">$\exp[\cdots]$</span> 外壳不动，专心在指数内部计算分式极限 <span class="math-tex">$L = \lim_{x \to +\infty} \frac{\ln(\frac{\pi}{2} - \arctan x)}{\ln x}$</span>，并用 <span class="math-tex">$\frac{\pi}{2} - \arctan x = \arctan\frac{1}{x}$</span> 转化。</p></div></div><div class="kv"><span class="k">完整订正</span><div class="v"><ol>
+<li>第一因子（<span class="math-tex">$1^\infty$</span> 型）：<span class="math-tex">$\lim_{x \to +\infty} \left(1 + \frac{4}{x^2-1}\right)^{x^2} = e^4$</span>。</li>
+<li>第二因子（<span class="math-tex">$0^0$</span> 型）：设其极限为 <span class="math-tex">$e^L$</span>，利用 <span class="math-tex">$\frac{\pi}{2} - \arctan x = \arctan\frac{1}{x}$</span>，把真数凑成 <span class="math-tex">$\frac{1}{x} \cdot \frac{\arctan(1/x)}{1/x}$</span>：</li>
+</ol>
+<div class="math-block">$$L = \lim_{x \to +\infty} \frac{\ln\left(\frac{1}{x}\right) + \ln\frac{\arctan(1/x)}{1/x}}{\ln x} = \lim_{x \to +\infty} \left(-1 + \frac{\ln\frac{\arctan(1/x)}{1/x}}{\ln x}\right) = -1$$</div>
+<ol>
+<li>第二因子极限为 <span class="math-tex">$e^{-1}$</span>，总极限为 <span class="math-tex">$e^4 \cdot e^{-1} = e^3$</span>。</li>
+</ol></div></div><div class="kv"><span class="k">复做记录</span><div class="v redo-grid"><div class="redo-date-row"><span class="redo-date-label">2026-12-18</span><div class="redo-opts"><button type="button" class="redo-opt" data-date="2026-12-18" data-res="未复做">未复做</button><button type="button" class="redo-opt" data-date="2026-12-18" data-res="独立做对">独立做对</button><button type="button" class="redo-opt" data-date="2026-12-18" data-res="订正后做对">订正后做对</button><button type="button" class="redo-opt" data-date="2026-12-18" data-res="未做对">未做对</button></div></div><div class="redo-date-row"><span class="redo-date-label">2026-12-20</span><div class="redo-opts"><button type="button" class="redo-opt" data-date="2026-12-20" data-res="未复做">未复做</button><button type="button" class="redo-opt" data-date="2026-12-20" data-res="独立做对">独立做对</button><button type="button" class="redo-opt" data-date="2026-12-20" data-res="订正后做对">订正后做对</button><button type="button" class="redo-opt" data-date="2026-12-20" data-res="未做对">未做对</button></div></div></div></div></div><div class="subsection-title"><h3>再做一题</h3></div>
+<article class="exercise-card" data-ex-id="ERR-02-再做一题">
+  <div class="ex-head">
+    <div class="ex-title-wrap">
+      <span class="badge-id">ERR-02-再做一题</span>
+      <span class="pill">再做一题</span>
+      <span class="pill pill-subtle">变式复做</span>
+    </div>
+    <div class="eval-group" role="group" aria-label="作答自评"><button type="button" class="eval-btn" data-eval="独立做对">独立做对</button><button type="button" class="eval-btn" data-eval="看提示做对">看提示做对</button><button type="button" class="eval-btn" data-eval="卡壳/做错">卡壳/做错</button></div>
+  </div>
+  <div class="ex-prompt"><p>计算极限（全程仅用第一章对数拆项方法，不套洛必达）：<span class="math-tex">$$\lim_{x \to +\infty} \left(\frac{2}{x^3 + 5}\right)^{\frac{1}{\ln x}}$$</span></p></div>
+  
+  <div class="scratch-wrap">
+    <textarea class="scratch-input" rows="3" placeholder="在这里写下作答与步骤（自动本地保存；输入 $$...$$ 或 $...$ 可直接写 Typst 公式并在下方实时预览）…"></textarea>
+    <div class="scratch-preview" hidden>
+      <div class="scratch-preview-label">Typst 公式预览</div>
+      <div class="scratch-preview-body"></div>
+    </div>
+  </div>
+  <div class="ex-folds">
+    <details class="fold-sub"><summary>提示 1</summary><div class="fold-body"><p>提示 1：先判类型：<span class="math-tex">$x \to +\infty$</span> 时底数 <span class="math-tex">$\to 0^+$</span>，指数 <span class="math-tex">$\to 0^+$</span>，是 <span class="math-tex">$0^0$</span> 型，写为 <span class="math-tex">$\exp(L)$</span> 后只在指数内部算 <span class="math-tex">$L$</span>。</p></div></details><details class="fold-sub"><summary>提示 2</summary><div class="fold-body"><p>提示 2：把 <span class="math-tex">$\ln\frac{2}{x^3+5}$</span> 写成 <span class="math-tex">$\ln 2 - \ln\left[x^3(1 + 5x^{-3})\right] = \ln 2 - 3\ln x - \ln(1 + 5x^{-3})$</span>，再除以 <span class="math-tex">$\ln x$</span>。</p></div></details>
+    <details class="fold-sub solution-fold"><summary>展开逐步解析与答案</summary><div class="fold-body"><ol>
+<li>改写为 <span class="math-tex">$\exp\left(\lim_{x \to +\infty} \frac{\ln 2 - \ln(x^3 + 5)}{\ln x}\right)$</span>。</li>
+<li>将分母最高次 <span class="math-tex">$x^3$</span> 从对数中提出：<span class="math-tex">$\ln(x^3 + 5) = 3\ln x + \ln(1 + 5x^{-3})$</span>。</li>
+<li>指数极限 <span class="math-tex">$L = \lim_{x \to +\infty} \left(\frac{\ln 2}{\ln x} - 3 - \frac{\ln(1 + 5x^{-3})}{\ln x}\right) = 0 - 3 - 0 = -3$</span>。</li>
+<li>故原极限为 <span class="math-tex">$e^{-3}$</span>。</li>
+</ol></div></details>
+  </div>
+</article>
+</article><article class="card err-card" data-err-id="ERR-03" data-type="方法/适用条件" data-sim="false" data-default-mastery="未掌握"><div class="kp-top"><div class="kp-title-wrap"><span class="badge-id">ERR-03</span><span class="pill">方法/适用条件</span><span class="pill pill-subtle">K02 等价无穷小加减替换陷阱</span><h2>高危隐患 3：根式相减中直接做一阶等价替换（Q4 碰巧算对但方法越界）</h2></div><div class="state-group"><button type="button" class="state-btn" data-mastery="未掌握">未掌握</button><button type="button" class="state-btn" data-mastery="巩固中">巩固中</button><button type="button" class="state-btn" data-mastery="已掌握">已掌握</button></div></div><div class="kp-body"><div class="kv"><span class="k">原题出处</span><div class="v muted">D001 单元 2 变式题 Q4（高危方法隐患预警）</div></div><div class="kv"><span class="k">原题</span><div class="v"><p>计算极限：<span class="math-tex">$$\lim_{x \to 0} \frac{\sqrt{1 + \tan x} - \sqrt{1 + \sin x}}{x^3}$$</span></p></div></div><div class="kv"><span class="k">作答原貌</span><div class="v"><p>第一步直接写成 <span class="math-tex">$\frac{(\frac{1}{2}\tan x + 1) - (\frac{1}{2}\sin x + 1)}{x^3}$</span>，后续化简得出正确答案 <span class="math-tex">$\frac{1}{4}$</span>。</p></div></div><div class="kv"><span class="k">具体错步</span><div class="v warn-text"><p>在减法 <span class="math-tex">$\sqrt{1 + \tan x} - \sqrt{1 + \sin x}$</span> 中直接套用 <span class="math-tex">$\sqrt{1+u} - 1 \sim \frac{1}{2}u$</span>，丢弃了二阶项 <span class="math-tex">$-\frac{1}{8}u^2$</span>。</p></div></div><div class="kv"><span class="k">错因分析</span><div class="v"><p>本题因二阶项之差 <span class="math-tex">$-\frac{1}{8}(\tan^2 x - \sin^2 x) = O(x^4)$</span> 恰好高于分母 <span class="math-tex">$x^3$</span> 才未算错；但一旦题目存在一阶抵消（如再做一题），直接替换会立刻算错且大题易扣步骤分。</p></div></div><div class="kv"><span class="k">正确第一步</span><div class="v"><p>遇到根式相减，第一步一律用<strong>分子有理化</strong>将减法转化为乘除结构，再提出非零共轭因子。</p></div></div><div class="kv"><span class="k">完整订正</span><div class="v"><ol>
+<li>分子有理化：<span class="math-tex">$\frac{\sqrt{1 + \tan x} - \sqrt{1 + \sin x}}{x^3} = \frac{\tan x - \sin x}{x^3(\sqrt{1 + \tan x} + \sqrt{1 + \sin x})}$</span>。</li>
+<li>提出非零因子 <span class="math-tex">$\frac{1}{2}$</span>，再将分子写成乘积 <span class="math-tex">$\frac{\sin x(1 - \cos x)}{\cos x}$</span>。</li>
+<li>在乘除中使用等价无穷小 <span class="math-tex">$\sin x \sim x, 1 - \cos x \sim \frac{1}{2}x^2$</span>，得 <span class="math-tex">$\frac{1}{2} \cdot \frac{1}{2} = \frac{1}{4}$</span>。</li>
+</ol></div></div><div class="kv"><span class="k">复做记录</span><div class="v redo-grid"><div class="redo-date-row"><span class="redo-date-label">2026-12-18</span><div class="redo-opts"><button type="button" class="redo-opt" data-date="2026-12-18" data-res="未复做">未复做</button><button type="button" class="redo-opt" data-date="2026-12-18" data-res="独立做对">独立做对</button><button type="button" class="redo-opt" data-date="2026-12-18" data-res="订正后做对">订正后做对</button><button type="button" class="redo-opt" data-date="2026-12-18" data-res="未做对">未做对</button></div></div><div class="redo-date-row"><span class="redo-date-label">2026-12-20</span><div class="redo-opts"><button type="button" class="redo-opt" data-date="2026-12-20" data-res="未复做">未复做</button><button type="button" class="redo-opt" data-date="2026-12-20" data-res="独立做对">独立做对</button><button type="button" class="redo-opt" data-date="2026-12-20" data-res="订正后做对">订正后做对</button><button type="button" class="redo-opt" data-date="2026-12-20" data-res="未做对">未做对</button></div></div></div></div></div><div class="subsection-title"><h3>再做一题</h3></div>
+<article class="exercise-card" data-ex-id="ERR-03-再做一题">
+  <div class="ex-head">
+    <div class="ex-title-wrap">
+      <span class="badge-id">ERR-03-再做一题</span>
+      <span class="pill">再做一题</span>
+      <span class="pill pill-subtle">变式复做</span>
+    </div>
+    <div class="eval-group" role="group" aria-label="作答自评"><button type="button" class="eval-btn" data-eval="独立做对">独立做对</button><button type="button" class="eval-btn" data-eval="看提示做对">看提示做对</button><button type="button" class="eval-btn" data-eval="卡壳/做错">卡壳/做错</button></div>
+  </div>
+  <div class="ex-prompt"><p>计算极限（体会为何本题直接用 <span class="math-tex">$\sqrt{1+u} \approx 1 + \frac{1}{2}u$</span> 会错得 <span class="math-tex">$0$</span>，请用配凑 + 分子有理化求解）：<span class="math-tex">$$\lim_{x \to 0} \frac{\sqrt{1 + 2x} - \sqrt{1 + x} - \frac{1}{2}x}{x^2}$$</span></p></div>
+  
+  <div class="scratch-wrap">
+    <textarea class="scratch-input" rows="3" placeholder="在这里写下作答与步骤（自动本地保存；输入 $$...$$ 或 $...$ 可直接写 Typst 公式并在下方实时预览）…"></textarea>
+    <div class="scratch-preview" hidden>
+      <div class="scratch-preview-label">Typst 公式预览</div>
+      <div class="scratch-preview-body"></div>
+    </div>
+  </div>
+  <div class="ex-folds">
+    <details class="fold-sub"><summary>提示 1</summary><div class="fold-body"><p>提示 1：把 <span class="math-tex">$-\frac{1}{2}x$</span> 拆成 <span class="math-tex">$-(1 + x) + (1 + \frac{1}{2}x)$</span>，使两个根式各自减去它们的一阶线性主部。</p></div></details><details class="fold-sub"><summary>提示 2</summary><div class="fold-body"><p>提示 2：分别对 <span class="math-tex">$\frac{\sqrt{1+2x}-(1+x)}{x^2}$</span> 与 <span class="math-tex">$\frac{\sqrt{1+x}-(1+\frac{1}{2}x)}{x^2}$</span> 做分子有理化，再相减。</p></div></details>
+    <details class="fold-sub solution-fold"><summary>展开逐步解析与答案</summary><div class="fold-body"><ol>
+<li>配凑拆成两项各自有理化：</li>
+</ol>
+<div class="math-block">$$\frac{\sqrt{1+2x} - (1+x)}{x^2} - \frac{\sqrt{1+x} - (1+\frac{1}{2}x)}{x^2}$$</div>
+<ol>
+<li>第一项分子有理化：<span class="math-tex">$\frac{(1+2x) - (1+2x+x^2)}{x^2(\sqrt{1+2x}+1+x)} = \frac{-1}{\sqrt{1+2x}+1+x} \to -\frac{1}{2}$</span>。</li>
+<li>第二项分子有理化：<span class="math-tex">$\frac{(1+x) - (1+x+\frac{1}{4}x^2)}{x^2(\sqrt{1+x}+1+\frac{1}{2}x)} = \frac{-\frac{1}{4}}{\sqrt{1+x}+1+\frac{1}{2}x} \to -\frac{1}{8}$</span>。</li>
+<li>两项相减得 <span class="math-tex">$-\frac{1}{2} - \left(-\frac{1}{8}\right) = -\frac{3}{8}$</span>。（若误用一阶等价替换会直接算成 <span class="math-tex">$0$</span>！）</li>
+</ol></div></details>
+  </div>
+</article>
+</article></main>
+
+  </div>
+  <script>
+    const STORAGE_KEY = "good-learning:errors:5f9178ce9f";
+    function loadState(fallback) {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? Object.assign({}, fallback, JSON.parse(raw)) : fallback;
+      } catch (_e) {
+        return fallback;
+      }
+    }
+    function saveState(obj) {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(obj)); } catch (_e) {}
+    }
+    function copyText(text, btn) {
+      const orig = btn.textContent;
+      const done = () => {
+        btn.textContent = '已复制到剪贴板';
+        setTimeout(() => { btn.textContent = orig; }, 1500);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopy(text, done));
+      } else {
+        fallbackCopy(text, done);
+      }
+    }
+    function fallbackCopy(text, done) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); } catch (_e) {}
+      document.body.removeChild(ta);
+      done();
+    }
+    function escapeHtml(str) {
+      return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+    function renderTypstSegment(code, displayMode) {
+      const trimmed = code.trim();
+      if (!trimmed) {
+        return '<span class="typst-empty">（在 $$...$$ 内输入 Typst 公式，此处将实时渲染）</span>';
+      }
+      if (typeof window.typst2tex === 'function' && typeof window.katex === 'object' && typeof window.katex.renderToString === 'function') {
+        try {
+          const tex = window.typst2tex(trimmed);
+          const rendered = window.katex.renderToString(tex, { displayMode, throwOnError: false });
+          return displayMode ? `<div class="typst-block">${rendered}</div>` : `<span class="typst-inline">${rendered}</span>`;
+        } catch (_e) {
+          return `<code class="typst-fallback">${escapeHtml(trimmed)}</code>`;
+        }
+      }
+      return `<code class="typst-fallback">${escapeHtml(trimmed)}</code>`;
+    }
+    function renderTypstPreview(ta) {
+      const wrap = ta.closest('.scratch-wrap');
+      if (!wrap) return;
+      const preview = wrap.querySelector('.scratch-preview');
+      const body = wrap.querySelector('.scratch-preview-body');
+      if (!preview || !body) return;
+      const val = (ta.value || '').replace(/\r\n/g, '\n');
+      if (!val.includes('$')) {
+        preview.hidden = true;
+        body.innerHTML = '';
+        return;
+      }
+      preview.hidden = false;
+      const tokenRe = /([$][$][\s\S]*?[$][$]|[$][^$\n]+?[$])/g;
+      let lastIndex = 0;
+      let hasFormula = false;
+      const chunks = [];
+      let m;
+      while ((m = tokenRe.exec(val)) !== null) {
+        if (m.index > lastIndex) {
+          chunks.push(escapeHtml(val.slice(lastIndex, m.index)).replace(/\n/g, '<br>'));
+        }
+        const tok = m[0];
+        hasFormula = true;
+        if (tok.startsWith('$$')) {
+          chunks.push(renderTypstSegment(tok.slice(2, -2), true));
+        } else {
+          chunks.push(renderTypstSegment(tok.slice(1, -1), false));
+        }
+        lastIndex = tokenRe.lastIndex;
+      }
+      if (lastIndex < val.length) {
+        chunks.push(escapeHtml(val.slice(lastIndex)).replace(/\n/g, '<br>'));
+      }
+      if (!hasFormula) {
+        chunks.push('<div class="typst-empty">（请补全配对的 $$...$$ 或 $...$ 以渲染 Typst 公式）</div>');
+      }
+      body.innerHTML = chunks.join('');
+    }
+    function refreshAllTypstPreviews() {
+      document.querySelectorAll('.scratch-input').forEach(ta => renderTypstPreview(ta));
+    }
+    document.addEventListener('DOMContentLoaded', () => {
+      if (typeof renderMathInElement === 'function') {
+        renderMathInElement(document.body, {
+          delimiters: [
+            { left: '$$', right: '$$', display: true },
+            { left: '$', right: '$', display: false }
+          ],
+          throwOnError: false
+        });
+      }
+      refreshAllTypstPreviews();
+    });
+    
+(() => {
+  const state = loadState({ mastery: {}, redoLog: {}, evals: {}, drafts: {} });
+  const errCards = [...document.querySelectorAll('.err-card')];
+  const exCards = [...document.querySelectorAll('.exercise-card')];
+
+  function getMastery(card) {
+    return state.mastery[card.dataset.errId] || card.dataset.defaultMastery || '未掌握';
+  }
+
+  function applyStates() {
+    errCards.forEach(card => {
+      const id = card.dataset.errId;
+      const m = getMastery(card);
+      card.querySelectorAll('[data-mastery]').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.mastery === m);
+      });
+      card.querySelectorAll('.redo-opt').forEach(btn => {
+        const key = `${id}::${btn.dataset.date}`;
+        const cur = state.redoLog[key] || '';
+        btn.classList.toggle('active', btn.dataset.res === cur);
+      });
+    });
+  }
+
+  function filterErrors() {
+    const q = (document.getElementById('err-search').value || '').trim().toLowerCase();
+    const tp = document.getElementById('err-type-filter').value;
+    const ms = document.getElementById('err-mastery-filter').value;
+    const hideSim = document.getElementById('err-hide-sim').checked;
+    errCards.forEach(card => {
+      const okQ = !q || card.textContent.toLowerCase().includes(q);
+      const okTp = tp === 'ALL' || card.dataset.type === tp;
+      const okMs = ms === 'ALL' || getMastery(card) === ms;
+      const okSim = !hideSim || card.dataset.sim !== 'true';
+      card.hidden = !(okQ && okTp && okMs && okSim);
+    });
+  }
+
+  errCards.forEach(card => {
+    const id = card.dataset.errId;
+    card.querySelectorAll('[data-mastery]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.mastery[id] = btn.dataset.mastery;
+        saveState(state);
+        applyStates();
+        filterErrors();
+      });
+    });
+    card.querySelectorAll('.redo-opt').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const key = `${id}::${btn.dataset.date}`;
+        state.redoLog[key] = state.redoLog[key] === btn.dataset.res ? '' : btn.dataset.res;
+        saveState(state);
+        applyStates();
+      });
+    });
+  });
+
+  exCards.forEach(card => {
+    const id = card.dataset.exId;
+    const savedEval = state.evals[id] || '';
+    card.querySelectorAll('.eval-btn').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.eval === savedEval);
+      btn.addEventListener('click', () => {
+        const next = state.evals[id] === btn.dataset.eval ? '' : btn.dataset.eval;
+        if (next) state.evals[id] = next;
+        else delete state.evals[id];
+        saveState(state);
+        card.querySelectorAll('.eval-btn').forEach(b => b.classList.toggle('active', b.dataset.eval === next));
+      });
+    });
+    const ta = card.querySelector('.scratch-input');
+    if (ta) {
+      ta.value = state.drafts[id] || '';
+      renderTypstPreview(ta);
+      ta.addEventListener('input', () => {
+        state.drafts[id] = ta.value;
+        saveState(state);
+        renderTypstPreview(ta);
+      });
+    }
+  });
+
+  document.getElementById('err-search').addEventListener('input', filterErrors);
+  document.getElementById('err-type-filter').addEventListener('change', filterErrors);
+  document.getElementById('err-mastery-filter').addEventListener('change', filterErrors);
+  document.getElementById('err-hide-sim').addEventListener('change', filterErrors);
+
+  document.getElementById('err-copy-btn').addEventListener('click', () => {
+    const lines = [`【${document.title}】复做记录（作答公式采用 Typst 语法）：`];
+    errCards.forEach(card => {
+      const id = card.dataset.errId;
+      const tag = card.dataset.sim === 'true' ? ' [模拟]' : '';
+      const logs = [];
+      card.querySelectorAll('.redo-date-row').forEach(row => {
+        const d = row.querySelector('.redo-date-label').textContent;
+        const val = state.redoLog[`${id}::${d}`] || '未复做';
+        logs.push(`${d}:${val}`);
+      });
+      lines.push(`- ${id}${tag}：${getMastery(card)}` + (logs.length ? `（${logs.join('，')}）` : ''));
+      const redoCard = card.querySelector('.exercise-card');
+      if (redoCard) {
+        const rId = redoCard.dataset.exId;
+        const rEval = state.evals[rId] || '';
+        const rDraft = (state.drafts[rId] || '').replace(/\r\n/g, '\n').trim();
+        if (rEval || rDraft) {
+          const evLabel = rEval || '待自评';
+          if (!rDraft) {
+            lines.push(`  - 再做一题：${evLabel}`);
+          } else if (rDraft.includes('\n')) {
+            lines.push(`  - 再做一题：${evLabel}`);
+            rDraft.split('\n').forEach(ln => lines.push(`    ${ln}`));
+          } else {
+            lines.push(`  - 再做一题：${evLabel} | 作答：${rDraft}`);
+          }
+        }
+      }
+    });
+    copyText(lines.join('\n'), document.getElementById('err-copy-btn'));
+  });
+
+  applyStates();
+})();
+
+  </script>
+</body>
+</html>

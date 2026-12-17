@@ -1,0 +1,80 @@
+{
+  "kind": "errors",
+  "doc_id": "scut-calculus-1-errors-v1",
+  "title": "微积分（上）错题本",
+  "subject": "微积分Ⅰ（一）· 冲 90+",
+  "items": [
+    {
+      "id": "ERR-01",
+      "title": "错题 1：x→0 无穷小阶数比较——误套 (1+u)^α 等价公式且抓错主导阶数",
+      "simulated": false,
+      "source": "D001 跨单元混合题 M1(1)（改写自 2024–2025-1 微积分 A 卷第 2 题）",
+      "topic": "K02 无穷小比较与等价替换条件",
+      "error_type": "概念/适用条件",
+      "prompt": "当 $x \\to 0$ 时，若 $\\sqrt[3]{4\\sin^2 x + 5x^4}$ 与 $x^n$ 是同阶无穷小，求 $n$ 的值，并求极限 $\\lim_{x \\to 0} \\frac{\\sqrt[3]{4\\sin^2 x + 5x^4}}{x^n}$。",
+      "user_attempt": "将 $\\sqrt[3]{4\\sin^2 x + 5x^4}$ 改写为 $\\frac{4}{3}\\sin^2 x + \\frac{5}{3}x^4 - \\frac{1}{3} + 1$，再在 $4x^2 + 5x^4$ 中取高次得 $n = 4, a = \\frac{5}{3}$。",
+      "wrong_step": "两处错误：① 对 $(4\\sin^2 x + 5x^4)^{1/3}$ 强套 $(1+u)^{1/3} \\approx 1 + \\frac{1}{3}u$，但此时 $u = 4\\sin^2 x + 5x^4 - 1 \\to -1 \\neq 0$，不满足 $u \\to 0$ 前提；② $x \\to 0$ 时误按 $x \\to \\infty$ 习惯抓最高次 $x^4$，漏看了低阶项 $x^2$ 才是主导项。",
+      "cause": "未核查 $(1+u)^\\alpha - 1 \\sim \\alpha u$ 要求 $u \\to 0$ 的适用边界，且将 $x \\to 0$（抓最低阶）与 $x \\to \\infty$（抓最高次）的主导方向混淆。",
+      "first_step": "判断极限过程是 $x \\to 0$，先找出根号内部最低阶项 $4\\sin^2 x \\sim 4x^2$，直接把公因子 $x^2$ 从三次根号中提出。",
+      "correction": "1. 提取最低阶公因子 $x^2$ 出三次根号：\n$$\\sqrt[3]{4\\sin^2 x + 5x^4} = x^{\\frac{2}{3}} \\sqrt[3]{4\\left(\\frac{\\sin x}{x}\\right)^2 + 5x^2}$$\n2. 当 $x \\to 0$ 时，根号内趋于 $4 \\cdot 1^2 + 0 = 4 \\neq 0$。\n3. 因此该无穷小与 $x^{\\frac{2}{3}}$ 同阶，得 $n = \\frac{2}{3}$，且 $\\lim_{x \\to 0} \\frac{\\sqrt[3]{4\\sin^2 x + 5x^4}}{x^{2/3}} = \\sqrt[3]{4}$。",
+      "mastery": "未掌握",
+      "redo_dates": ["2026-12-18", "2026-12-20"],
+      "redo": {
+        "prompt": "当 $x \\to 0$ 时，若 $\\sqrt[4]{8\\tan^2 x + 3x^5}$ 与 $x^n$ 是同阶无穷小，求 $n$ 的值，并求极限 $\\lim_{x \\to 0} \\frac{\\sqrt[4]{8\\tan^2 x + 3x^5}}{x^n}$。",
+        "hints": [
+          "提示 1：根号内不是 $1 + \\text{无穷小}$ 结构，绝对不要套 $(1+u)^\\alpha - 1 \\sim \\alpha u$。",
+          "提示 2：$x \\to 0$ 时抓最低阶项 $\\tan^2 x \\sim x^2$，把 $x^2$ 提出四次根号外变成 $x^{2/4} = x^{1/2}$。"
+        ],
+        "solution": "1. 提取最低阶公因子 $x^2$ 出四次根号：$\\sqrt[4]{8\\tan^2 x + 3x^5} = x^{\\frac{1}{2}} \\sqrt[4]{8\\left(\\frac{\\tan x}{x}\\right)^2 + 3x^3}$。\n2. 当 $x \\to 0$ 时，根号内趋于 $8 \\cdot 1^2 + 0 = 8 \\neq 0$。\n3. 故 $n = \\frac{1}{2}$，比值极限为 $\\sqrt[4]{8}$（或 $2^{\\frac{3}{4}}$）。"
+      }
+    },
+    {
+      "id": "ERR-02",
+      "title": "错题 2：0^0 型幂指极限——指数运算法则误把 exp(A·ln B) 拆成 exp(A) + B",
+      "simulated": false,
+      "source": "D001 跨单元混合题 M1(2)（改写自 2023–2024-1 微积分 B 卷第 7 题）",
+      "topic": "K02 幂指型未定式与对数化简",
+      "error_type": "计算/运算法则",
+      "prompt": "计算极限：$$\\lim_{x \\to +\\infty} \\left(\\frac{x^2 + 3}{x^2 - 1}\\right)^{x^2} \\cdot \\left(\\frac{\\pi}{2} - \\arctan x\\right)^{\\frac{1}{\\ln x}}$$",
+      "user_attempt": "第一因子正确算出 $e^4$；第二因子先正确写成 $\\exp\\left[\\frac{1}{\\ln x} \\cdot \\ln\\left(\\frac{\\pi}{2} - \\arctan x\\right)\\right]$，下一步却错写成 $\\exp\\left(\\frac{1}{\\ln x}\\right) + \\left(\\frac{\\pi}{2} - \\arctan x\\right)$，导致错得 $e^4$。",
+      "wrong_step": "从 $\\exp\\left[\\frac{1}{\\ln x} \\cdot \\ln\\left(\\frac{\\pi}{2} - \\arctan x\\right)\\right]$ 变形时，误以为 $\\exp(A \\cdot \\ln B) = \\exp(A) + B$。",
+      "cause": "指数运算律混淆：实际上 $\\exp(A + \\ln B) = e^A \\cdot B$，而 $\\exp(A \\cdot \\ln B) = B^A$，无法直接把 $\\exp$ 分配到乘积的每个因子上。",
+      "first_step": "保留 $\\exp[\\cdots]$ 外壳不动，专心在指数内部计算分式极限 $L = \\lim_{x \\to +\\infty} \\frac{\\ln(\\frac{\\pi}{2} - \\arctan x)}{\\ln x}$，并用 $\\frac{\\pi}{2} - \\arctan x = \\arctan\\frac{1}{x}$ 转化。",
+      "correction": "1. 第一因子（$1^\\infty$ 型）：$\\lim_{x \\to +\\infty} \\left(1 + \\frac{4}{x^2-1}\\right)^{x^2} = e^4$。\n2. 第二因子（$0^0$ 型）：设其极限为 $e^L$，利用 $\\frac{\\pi}{2} - \\arctan x = \\arctan\\frac{1}{x}$，把真数凑成 $\\frac{1}{x} \\cdot \\frac{\\arctan(1/x)}{1/x}$：\n$$L = \\lim_{x \\to +\\infty} \\frac{\\ln\\left(\\frac{1}{x}\\right) + \\ln\\frac{\\arctan(1/x)}{1/x}}{\\ln x} = \\lim_{x \\to +\\infty} \\left(-1 + \\frac{\\ln\\frac{\\arctan(1/x)}{1/x}}{\\ln x}\\right) = -1$$\n3. 第二因子极限为 $e^{-1}$，总极限为 $e^4 \\cdot e^{-1} = e^3$。",
+      "mastery": "未掌握",
+      "redo_dates": ["2026-12-18", "2026-12-20"],
+      "redo": {
+        "prompt": "计算极限（全程仅用第一章对数拆项方法，不套洛必达）：$$\\lim_{x \\to +\\infty} \\left(\\frac{2}{x^3 + 5}\\right)^{\\frac{1}{\\ln x}}$$",
+        "hints": [
+          "提示 1：先判类型：$x \\to +\\infty$ 时底数 $\\to 0^+$，指数 $\\to 0^+$，是 $0^0$ 型，写为 $\\exp(L)$ 后只在指数内部算 $L$。",
+          "提示 2：把 $\\ln\\frac{2}{x^3+5}$ 写成 $\\ln 2 - \\ln\\left[x^3(1 + 5x^{-3})\\right] = \\ln 2 - 3\\ln x - \\ln(1 + 5x^{-3})$，再除以 $\\ln x$。"
+        ],
+        "solution": "1. 改写为 $\\exp\\left(\\lim_{x \\to +\\infty} \\frac{\\ln 2 - \\ln(x^3 + 5)}{\\ln x}\\right)$。\n2. 将分母最高次 $x^3$ 从对数中提出：$\\ln(x^3 + 5) = 3\\ln x + \\ln(1 + 5x^{-3})$。\n3. 指数极限 $L = \\lim_{x \\to +\\infty} \\left(\\frac{\\ln 2}{\\ln x} - 3 - \\frac{\\ln(1 + 5x^{-3})}{\\ln x}\\right) = 0 - 3 - 0 = -3$。\n4. 故原极限为 $e^{-3}$。"
+      }
+    },
+    {
+      "id": "ERR-03",
+      "title": "高危隐患 3：根式相减中直接做一阶等价替换（Q4 碰巧算对但方法越界）",
+      "simulated": false,
+      "source": "D001 单元 2 变式题 Q4（高危方法隐患预警）",
+      "topic": "K02 等价无穷小加减替换陷阱",
+      "error_type": "方法/适用条件",
+      "prompt": "计算极限：$$\\lim_{x \\to 0} \\frac{\\sqrt{1 + \\tan x} - \\sqrt{1 + \\sin x}}{x^3}$$",
+      "user_attempt": "第一步直接写成 $\\frac{(\\frac{1}{2}\\tan x + 1) - (\\frac{1}{2}\\sin x + 1)}{x^3}$，后续化简得出正确答案 $\\frac{1}{4}$。",
+      "wrong_step": "在减法 $\\sqrt{1 + \\tan x} - \\sqrt{1 + \\sin x}$ 中直接套用 $\\sqrt{1+u} - 1 \\sim \\frac{1}{2}u$，丢弃了二阶项 $-\\frac{1}{8}u^2$。",
+      "cause": "本题因二阶项之差 $-\\frac{1}{8}(\\tan^2 x - \\sin^2 x) = O(x^4)$ 恰好高于分母 $x^3$ 才未算错；但一旦题目存在一阶抵消（如再做一题），直接替换会立刻算错且大题易扣步骤分。",
+      "first_step": "遇到根式相减，第一步一律用**分子有理化**将减法转化为乘除结构，再提出非零共轭因子。",
+      "correction": "1. 分子有理化：$\\frac{\\sqrt{1 + \\tan x} - \\sqrt{1 + \\sin x}}{x^3} = \\frac{\\tan x - \\sin x}{x^3(\\sqrt{1 + \\tan x} + \\sqrt{1 + \\sin x})}$。\n2. 提出非零因子 $\\frac{1}{2}$，再将分子写成乘积 $\\frac{\\sin x(1 - \\cos x)}{\\cos x}$。\n3. 在乘除中使用等价无穷小 $\\sin x \\sim x, 1 - \\cos x \\sim \\frac{1}{2}x^2$，得 $\\frac{1}{2} \\cdot \\frac{1}{2} = \\frac{1}{4}$。",
+      "mastery": "未掌握",
+      "redo_dates": ["2026-12-18", "2026-12-20"],
+      "redo": {
+        "prompt": "计算极限（体会为何本题直接用 $\\sqrt{1+u} \\approx 1 + \\frac{1}{2}u$ 会错得 $0$，请用配凑 + 分子有理化求解）：$$\\lim_{x \\to 0} \\frac{\\sqrt{1 + 2x} - \\sqrt{1 + x} - \\frac{1}{2}x}{x^2}$$",
+        "hints": [
+          "提示 1：把 $-\\frac{1}{2}x$ 拆成 $-(1 + x) + (1 + \\frac{1}{2}x)$，使两个根式各自减去它们的一阶线性主部。",
+          "提示 2：分别对 $\\frac{\\sqrt{1+2x}-(1+x)}{x^2}$ 与 $\\frac{\\sqrt{1+x}-(1+\\frac{1}{2}x)}{x^2}$ 做分子有理化，再相减。"
+        ],
+        "solution": "1. 配凑拆成两项各自有理化：\n$$\\frac{\\sqrt{1+2x} - (1+x)}{x^2} - \\frac{\\sqrt{1+x} - (1+\\frac{1}{2}x)}{x^2}$$\n2. 第一项分子有理化：$\\frac{(1+2x) - (1+2x+x^2)}{x^2(\\sqrt{1+2x}+1+x)} = \\frac{-1}{\\sqrt{1+2x}+1+x} \\to -\\frac{1}{2}$。\n3. 第二项分子有理化：$\\frac{(1+x) - (1+x+\\frac{1}{4}x^2)}{x^2(\\sqrt{1+x}+1+\\frac{1}{2}x)} = \\frac{-\\frac{1}{4}}{\\sqrt{1+x}+1+\\frac{1}{2}x} \\to -\\frac{1}{8}$。\n4. 两项相减得 $-\\frac{1}{2} - \\left(-\\frac{1}{8}\\right) = -\\frac{3}{8}$。（若误用一阶等价替换会直接算成 $0$！）"
+      }
+    }
+  ]
+}
