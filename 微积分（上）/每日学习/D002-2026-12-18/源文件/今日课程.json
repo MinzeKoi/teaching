@@ -1,0 +1,253 @@
+{
+  "kind": "day",
+  "doc_id": "scut-calculus-1-d002-2026-12-18",
+  "title": "D002：递推数列极限、连续性与间断点、介值定理证明",
+  "date": "2026-12-18",
+  "mode": "复习模式 · 冲 90+",
+  "duration": "90–120 分钟",
+  "goals": [
+    "【开场 10 分钟错题清零】先打开 `错题本.html` 完成 `ERR-01`、`ERR-02`、`ERR-03` 的首次间隔复做（2026-12-18），确认 $(1+u)^\\alpha$ 前提、$0^0$ 对数拆项与根式有理化彻底清零",
+    "掌握递推数列“证有界 → 证单调 → 交代存在性并解方程舍根”标准三步走，以及夹逼准则两类高频模型（K03）",
+    "能不重不漏定位全部间断点并准确分类（可去/跳跃/无穷/振荡），熟练处理分段函数连续性求参（K04）",
+    "掌握零点定理与介值定理的辅助函数构造及端点严谨讨论，拿下华工期末证明大题（K05）"
+  ],
+  "prerequisites": [
+    "【今日首要热身】打开 `错题本.html` 完成 `ERR-01`、`ERR-02`、`ERR-03` 的首次复做并点击记录结果（约 10 分钟）",
+    "个人笔记 1.2.4、1.6.1、1.6.4、1.8.1–1.8.7 速览",
+    "常用工具：数学归纳法、均值不等式 $\\frac{a+b}{2} \\ge \\sqrt{ab}\\;(a,b>0)$、$e^{1/x}$ 与 $\\arctan(1/x)$ 在 $x\\to 0^\\pm$ 时的单侧极限"
+  ],
+  "completion_criteria": "10 分钟完成错题本 ERR-01~03 首次复做 → 20 分钟速过三单元概念与例题 → 45 分钟独立完成本页 5 道分级练习并复制 Typst 反馈 → 30–40 分钟在纸质同步练习册定向抽刷 2 道递推数列、2 道连续性/间断点与 2 道零点/介值证明。",
+  "map": {
+    "title": "D002 核心方法与第一章收官路径",
+    "steps": [
+      {
+        "title": "10 min 错题热身",
+        "detail": "复做 ERR-01~03 · 巩固根式有理化与 $0^0$ 对数拆项"
+      },
+      {
+        "title": "递推与夹逼（K03）",
+        "detail": "先证有界单调再解不动点 · 必结合首项舍去增根"
+      },
+      {
+        "title": "连续与间断点（K04）",
+        "detail": "分段点 / $e^{1/x}$ / $\\arctan(1/x)$ 必分左右极限"
+      },
+      {
+        "title": "零点与介值（K05）",
+        "detail": "交代闭区间连续 · 构造 $F(x)$ 且莫漏端点为 $0$ 讨论"
+      }
+    ]
+  },
+  "units": [
+    {
+      "id": "U1",
+      "title": "单元 1：递推数列极限与夹逼准则（K03）",
+      "explanation": [
+        "**单调有界准则三步规范模板（华工解答题常客）**：面对递推数列 $x_{n+1} = f(x_n)$，按固定骨架拿满步骤分：\n1. **先算前 3 项探路**：口算 $x_1, x_2, x_3$ 判断单调方向，并在草稿纸上解 $A = f(A)$ 预判极限值（它常是精确上/下界）；\n2. **证明有界 + 单调**（二者顺序可互换）：有界常用数学归纳法、均值不等式或直接放缩；单调常用作差 $x_{n+1} - x_n$、作商 $\\frac{x_{n+1}}{x_n}$（要求 $x_n > 0$），或当 $f(x)$ 单调递增时由 $x_2 \\ge x_1$ 直接归纳传递 $x_{k+2} - x_{k+1}$ 与 $x_{k+1} - x_k$ 同号；\n3. **交代存在性 → 两边取极限 → 舍去增根**：明确写出“由单调有界准则，极限 $\\lim_{n\\to\\infty} x_n = A$ 存在”，再令 $n \\to \\infty$ 得方程 $A = f(A)$，最后**结合有界范围与保号性舍去增根**。",
+        "**夹逼准则两类高频识别特征**：\n- **多项求和放缩型**：如 $\\sum_{k=1}^n \\frac{1}{\\sqrt{n^2+k}}$，保持项数 $n$ 不变，将每一项统一放大为最大项、缩小为最小项，两端夹向同一极限；\n- **最大项主导根号型**：如 $\\sqrt[n]{a_1^n + a_2^n + \\cdots + a_m^n}\\;(a_i > 0)$，夹在最大底数 $M$ 与 $M\\sqrt[n]{m}$ 之间，因 $\\lim_{n\\to\\infty} \\sqrt[n]{m} = 1$，极限直接等于最大底数 $M$。"
+      ],
+      "pitfalls": [
+        "严禁还没证明极限存在就直接设 $\\lim x_n = A$ 两边取极限——存在性证明通常占全题一半以上分值。",
+        "解方程 $A = f(A)$ 出现两个根时，务必写出“由 $x_n \\ge c$ 及极限保号性知 $A \\ge c$，故舍去另一根”，不要只口头划掉。",
+        "算完极限 $A$ 务必顺手代回原方程 $A = f(A)$ 验算一次，防止通分移项写错系数。"
+      ],
+      "widgets": [
+        {
+          "title": "交互演示：递推数列蛛网图（Cobweb Plot）与单调有界收敛",
+          "caption": "以 2023–2024-1 B 卷第 8 题 x_{n+1} = 1 + x_n/(1+x_n) 为例：拖动首项 x₁，观察为何 x₁ < (1+√5)/2 时单调递增、x₁ > (1+√5)/2 时单调递减，且都收敛到唯一正不动点 (1+√5)/2",
+          "html": "<div id='w-cobweb-box' style='display:flex;flex-direction:column;gap:10px;'>\n  <div style='display:flex;flex-wrap:wrap;gap:14px;align-items:center;'>\n    <label style='font-size:0.92rem;'>首项 x₁：<input id='w-x1-slider' type='range' min='0.2' max='2.8' step='0.1' value='1.0' style='vertical-align:middle;'></label>\n    <label style='font-size:0.92rem;'>迭代步数 n：<input id='w-step-slider' type='range' min='1' max='7' step='1' value='5' style='vertical-align:middle;'></label>\n    <span id='w-cobweb-readout' style='font-family:monospace;font-size:0.88rem;background:#fff;padding:4px 10px;border-radius:8px;border:1px solid #DFDDD4;'></span>\n  </div>\n  <svg id='w-cobweb-svg' viewBox='0 0 480 250' style='width:100%;max-width:560px;background:#fff;border:1px solid #DFDDD4;border-radius:10px;'>\n    <line x1='45' y1='215' x2='455' y2='215' stroke='#99A39D' stroke-width='1.5'/>\n    <line x1='45' y1='15' x2='45' y2='215' stroke='#99A39D' stroke-width='1.5'/>\n    <line id='w-diag' stroke='#99A39D' stroke-width='1.3' stroke-dasharray='5 4'/>\n    <path id='w-fx-curve' fill='none' stroke='#2F5241' stroke-width='2.4'/>\n    <path id='w-cobweb-path' fill='none' stroke='#A95A42' stroke-width='1.9'/>\n    <g id='w-cobweb-dots'></g>\n    <circle id='w-fixed-dot' r='4.5' fill='#2F5241'/>\n    <text id='w-fixed-label' font-size='11' fill='#2F5241'></text>\n    <text x='362' y='32' font-size='11' fill='#2F5241'>y = 1 + x/(1+x)</text>\n    <text x='415' y='52' font-size='11' fill='#7A857F'>y = x</text>\n    <text id='w-cobweb-note' x='58' y='32' font-size='11' fill='#A95A42'></text>\n    <text x='446' y='230' font-size='11' fill='#222B26'>x</text>\n    <text x='30' y='24' font-size='11' fill='#222B26'>y</text>\n  </svg>\n  <script>\n    (() => {\n      const x1Slider = document.getElementById('w-x1-slider');\n      const stepSlider = document.getElementById('w-step-slider');\n      const readout = document.getElementById('w-cobweb-readout');\n      const diag = document.getElementById('w-diag');\n      const fxCurve = document.getElementById('w-fx-curve');\n      const cobwebPath = document.getElementById('w-cobweb-path');\n      const dotsGroup = document.getElementById('w-cobweb-dots');\n      const fixedDot = document.getElementById('w-fixed-dot');\n      const fixedLabel = document.getElementById('w-fixed-label');\n      const note = document.getElementById('w-cobweb-note');\n\n      const f = x => 1 + x / (1 + x);\n      const toPx = x => 45 + (x / 3.0) * 400;\n      const toPy = y => 215 - (y / 3.0) * 195;\n\n      diag.setAttribute('x1', toPx(0));\n      diag.setAttribute('y1', toPy(0));\n      diag.setAttribute('x2', toPx(3.0));\n      diag.setAttribute('y2', toPy(3.0));\n\n      let curveD = '';\n      for (let x = 0; x <= 3.001; x += 0.05) {\n        const px = toPx(x), py = toPy(f(x));\n        curveD += (curveD ? ' L ' : 'M ') + px.toFixed(1) + ' ' + py.toFixed(1);\n      }\n      fxCurve.setAttribute('d', curveD);\n\n      const fp = (1 + Math.sqrt(5)) / 2;\n      fixedDot.setAttribute('cx', toPx(fp).toFixed(1));\n      fixedDot.setAttribute('cy', toPy(fp).toFixed(1));\n      fixedLabel.setAttribute('x', (toPx(fp) + 8).toFixed(1));\n      fixedLabel.setAttribute('y', (toPy(fp) + 14).toFixed(1));\n      fixedLabel.textContent = '不动点 (1+√5)/2 ≈ 1.618';\n\n      function update() {\n        const x1 = parseFloat(x1Slider.value);\n        const steps = parseInt(stepSlider.value, 10);\n        const seq = [x1];\n        for (let i = 0; i < steps; i++) seq.push(f(seq[seq.length - 1]));\n\n        let d = `M ${toPx(seq[0]).toFixed(1)} ${toPy(0).toFixed(1)}`;\n        dotsGroup.innerHTML = '';\n        for (let i = 0; i < steps; i++) {\n          const xCur = seq[i], xNext = seq[i + 1];\n          d += ` L ${toPx(xCur).toFixed(1)} ${toPy(xNext).toFixed(1)}`;\n          d += ` L ${toPx(xNext).toFixed(1)} ${toPy(xNext).toFixed(1)}`;\n          const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');\n          c.setAttribute('cx', toPx(xCur).toFixed(1));\n          c.setAttribute('cy', toPy(xNext).toFixed(1));\n          c.setAttribute('r', '3.2');\n          c.setAttribute('fill', '#A95A42');\n          dotsGroup.appendChild(c);\n        }\n        cobwebPath.setAttribute('d', d);\n\n        const dir = Math.abs(x1 - fp) < 0.03 ? '恰在不动点附近（常值数列）' : (x1 < fp ? '单调递增且有上界 (1+√5)/2' : '单调递减且有下界 (1+√5)/2');\n        readout.textContent = `x₁=${x1.toFixed(1)} | x_${steps+1}=${seq[steps].toFixed(4)} | 极限 ≈ 1.6180`;\n        note.textContent = `当前轨迹：${dir}`;\n      }\n\n      x1Slider.addEventListener('input', update);\n      stepSlider.addEventListener('input', update);\n      update();\n    })();\n  </script>\n</div>"
+        }
+      ],
+      "examples": [
+        {
+          "id": "E1",
+          "title": "例题 1：分式递推数列的收敛性证明与求极限",
+          "source": "来自用户材料（2023–2024-1 微积分上期末 B 卷第 8 题原题精讲）",
+          "prompt": "设 $x_1 = 1,\\; x_{n+1} = 1 + \\frac{x_n}{1 + x_n}\\;(n = 1, 2, \\cdots)$。证明数列 $\\{x_n\\}$ 极限存在，并求其极限值。",
+          "steps": [
+            {
+              "action": "**探路与证有界**：由 $x_1 = 1 > 0$ 及递推式归纳知，对一切 $n \\ge 1$ 均有 $x_n > 0$。进一步，\n$$0 < \\frac{x_n}{1 + x_n} < 1 \\implies 1 < x_{n+1} = 1 + \\frac{x_n}{1 + x_n} < 2$$\n结合 $x_1 = 1$，对一切 $n \\ge 1$ 均有 $1 \\le x_n < 2$，故 $\\{x_n\\}$ 有上界 $2$。",
+              "reason": "直接利用真分数 $\\frac{x_n}{1+x_n} < 1$ 一步拿到宽松上界 $2$，省去猜精确极限的麻烦，完全满足单调有界准则要求。"
+            },
+            {
+              "action": "**证单调递增（数学归纳法）**：\n- 当 $n = 1$ 时，$x_2 = 1 + \\frac{1}{2} = \\frac{3}{2} > 1 = x_1$；\n- 假设当 $n = k$ 时有 $x_{k+1} > x_k$，则当 $n = k+1$ 时：\n$$x_{k+2} - x_{k+1} = \\frac{x_{k+1}}{1+x_{k+1}} - \\frac{x_k}{1+x_k} = \\frac{x_{k+1} - x_k}{(1+x_{k+1})(1+x_k)} > 0$$\n故 $x_{k+2} > x_{k+1}$。由数学归纳法可知 $\\{x_n\\}$ 单调递增。",
+              "reason": "用 $x_{k+2}-x_{k+1}$ 归纳传递单调性，不需要提前知道精确上界 $\\frac{1+\\sqrt{5}}{2}$，是考场最稳的通用写法。"
+            },
+            {
+              "action": "**交代存在性并求极限**：因为 $\\{x_n\\}$ 单调递增且有上界，由单调有界准则知 $\\lim_{n \\to \\infty} x_n = A$ 存在。在递推式两边令 $n \\to \\infty$，得\n$$A = 1 + \\frac{A}{1+A} \\implies A(1+A) = 1 + 2A \\implies A^2 - A - 1 = 0$$\n解得 $A = \\frac{1 \\pm \\sqrt{5}}{2}$。又因 $x_n \\ge 1$，由保号性知 $A \\ge 1 > 0$，舍去负根 $\\frac{1 - \\sqrt{5}}{2}$，故\n$$\\lim_{n \\to \\infty} x_n = \\frac{1 + \\sqrt{5}}{2}$$",
+              "reason": "必须先声明极限存在才能两边取极限；最后用 $x_n \\ge 1$ 排除增根。"
+            }
+          ],
+          "check": "将 $A = \\frac{1+\\sqrt{5}}{2}$ 代回右边：$1 + \\frac{A}{1+A} = 1 + \\frac{A}{A^2} = 1 + \\frac{1}{A} = 1 + \\frac{\\sqrt{5}-1}{2} = \\frac{1+\\sqrt{5}}{2} = A$，完全吻合；且 $x_1 = 1 < x_2 = 1.5 < x_3 = 1.6 < 1.618\\cdots$。",
+          "boundaries": "注意若递推式改为 $x_{n+1} = 1 + \\frac{1}{1+x_n}$，由于 $f(x)$ 单调递减，数列会交替振荡而非单调，切忌硬套单调有界准则。"
+        }
+      ],
+      "exercises": [
+        {
+          "id": "Q1",
+          "type": "同构填步题",
+          "source": "来自用户材料的改写（参考 2022–2023-1 微积分 A 卷第 15 题“单调不增且有下界”结构）",
+          "prompt": "设数列 $\\{x_n\\}$ 满足 $x_1 = 3,\\; x_{n+1} = \\frac{1}{2}\\left(x_n + \\frac{2}{x_n}\\right)\\;(n = 1, 2, \\cdots)$。\n\n已知起手步骤：显然对任意 $n \\ge 1$ 有 $x_n > 0$；由均值不等式，对一切 $n \\ge 1$ 均有\n$$x_{n+1} = \\frac{1}{2}\\left(x_n + \\frac{2}{x_n}\\right) \\ge \\sqrt{x_n \\cdot \\frac{2}{x_n}} = \\sqrt{2}$$\n结合 $x_1 = 3 > \\sqrt{2}$，可知对一切 $n \\ge 1$ 均有 $x_n \\ge \\sqrt{2}$（即 $\\{x_n\\}$ 有下界 $\\sqrt{2}$）。\n\n请你补全后续步骤：① 证明 $\\{x_n\\}$ 单调不增（递减）；② 交代存在性并求出 $\\lim_{n \\to \\infty} x_n$（写明舍根理由）。",
+          "comparison": "与例题 1（单调递增 + 有上界）相反，本题是典型的“单调递减 + 有下界”模型，且借助均值不等式拿到精确下界 $\\sqrt{2}$ 后，直接作差 $x_{n+1} - x_n$ 一步即可判号，无需再用数学归纳法。",
+          "hints": [
+            "提示 1：直接计算 $x_{n+1} - x_n = \\frac{1}{2}\\left(x_n + \\frac{2}{x_n}\\right) - x_n$，通分整理成 $\\frac{2 - x_n^2}{2x_n}$。",
+            "提示 2：利用已证结论 $x_n \\ge \\sqrt{2} > 0$ 判断分子 $2 - x_n^2 \\le 0$，最后解 $A = \\frac{1}{2}(A + \\frac{2}{A})$ 并根据 $A \\ge \\sqrt{2}$ 舍去负根。"
+          ],
+          "solution": "1. **证明单调不增**：对任意 $n \\ge 1$，\n$$x_{n+1} - x_n = \\frac{1}{2}\\left(x_n + \\frac{2}{x_n}\\right) - x_n = \\frac{2 - x_n^2}{2x_n}$$\n由已证 $x_n \\ge \\sqrt{2} > 0$，得 $x_n^2 \\ge 2$，故 $x_{n+1} - x_n \\le 0$，即 $x_{n+1} \\le x_n$，$\\{x_n\\}$ 单调不增。\n2. **证明极限存在**：因 $\\{x_n\\}$ 单调不增且有下界 $\\sqrt{2}$，由单调有界准则知 $\\lim_{n \\to \\infty} x_n = A$ 存在。\n3. **求极限并舍根**：在递推式两边令 $n \\to \\infty$，得\n$$A = \\frac{1}{2}\\left(A + \\frac{2}{A}\\right) \\implies A^2 = 2 \\implies A = \\pm\\sqrt{2}$$\n由 $x_n \\ge \\sqrt{2}$ 及保号性知 $A \\ge \\sqrt{2} > 0$，舍去 $A = -\\sqrt{2}$，故 $\\lim_{n \\to \\infty} x_n = \\sqrt{2}$。"
+        },
+        {
+          "id": "Q2",
+          "type": "独立变式题",
+          "source": "新编题（针对 K03 夹逼准则两大高频小题型专项）",
+          "prompt": "用夹逼准则计算以下两个极限：\n1. $\\displaystyle \\lim_{n \\to \\infty} \\left(\\frac{1}{\\sqrt{n^2 + 1}} + \\frac{1}{\\sqrt{n^2 + 2}} + \\cdots + \\frac{1}{\\sqrt{n^2 + n}}\\right)$；\n2. $\\displaystyle \\lim_{n \\to \\infty} \\sqrt[n]{2^n + 3^n + 5^n}$。",
+          "comparison": "与例题 1、Q1 的递推数列不同，这两题分别是“$n$ 项和放缩”与“最大项主导的 $n$ 次根号”，切忌把第 (1) 问误拆成 $n$ 个 $0$ 相加（极限加法法则只适用于有限项！）。",
+          "hints": [
+            "提示 1：第 (1) 问共有 $n$ 项，最小项是 $\\frac{1}{\\sqrt{n^2+n}}$，最大项是 $\\frac{1}{\\sqrt{n^2+1}}$，分别乘以 $n$ 构造左右夹逼。",
+            "提示 2：第 (2) 问最大底数是 $5$，将根号内缩小为 $5^n$、放大为 $3 \\cdot 5^n$，再利用 $\\lim_{n\\to\\infty} \\sqrt[n]{3} = 1$。"
+          ],
+          "solution": [
+            "**第 (1) 问**：设 $S_n = \\sum_{k=1}^n \\frac{1}{\\sqrt{n^2+k}}$。因共有 $n$ 项且分母逐项增大，有\n$$\\frac{n}{\\sqrt{n^2 + n}} \\le S_n \\le \\frac{n}{\\sqrt{n^2 + 1}}$$\n分子分母同除以 $n$，得 $\\lim_{n \\to \\infty} \\frac{1}{\\sqrt{1 + 1/n}} = 1$ 且 $\\lim_{n \\to \\infty} \\frac{1}{\\sqrt{1 + 1/n^2}} = 1$。由夹逼准则得原极限 $= 1$。",
+            "**第 (2) 问**：对任意正整数 $n$，有\n$$5 = \\sqrt[n]{5^n} < \\sqrt[n]{2^n + 3^n + 5^n} < \\sqrt[n]{5^n + 5^n + 5^n} = 5\\sqrt[n]{3}$$\n因为 $\\lim_{n \\to \\infty} 5\\sqrt[n]{3} = 5 \\cdot 1 = 5$，由夹逼准则得原极限 $= 5$。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "U2",
+      "title": "单元 2：函数连续性、间断点分类与分段点求参（K04）",
+      "explanation": [
+        "**连续的充要条件**：$f(x)$ 在 $x_0$ 处连续 $\\iff f(x_0^-) = f(x_0^+) = f(x_0)$（隐含三件事：在 $x_0$ 有定义、左右极限均存在且相等、极限值等于函数值）。",
+        "**间断点四小类速查表**：\n| 类别 | 子类 | 判定标准 | 典型信号 |\n| :--- | :--- | :--- | :--- |\n| 第一类（左右极限均存在） | **可去间断点** | $f(x_0^-) = f(x_0^+) \\neq f(x_0)$ 或无定义 | 分子分母有公因式可约去（$0/0$ 型） |\n| 第一类（左右极限均存在） | **跳跃间断点** | $f(x_0^-) \\neq f(x_0^+)$ | 分段点、$\\frac{\\lvert x \\rvert}{x}$、$e^{1/x}$、$\\arctan\\frac{1}{x}$ |\n| 第二类（至少一侧不存在） | **无穷间断点** | 至少一侧极限为 $\\infty$ | 分母为 $0$ 且分子非零 |\n| 第二类（至少一侧不存在） | **振荡间断点** | 极限振荡不存在 | $\\sin\\frac{1}{x}$ 在 $x=0$ 处 |",
+        "**找间断点固定顺序**：先找**无定义点**（分母为 $0$、对数真数 $\\le 0$、$1/x$ 处）与**分段函数的分界点**，再对每个嫌疑点逐一求极限（遇 $|x|$、$e^{1/x}$、$\\arctan(1/x)$、分段点必须分左右极限）。"
+      ],
+      "pitfalls": [
+        "看到 $e^{1/x}$ 或 $\\arctan(1/x)$ 却不分 $x \\to 0^+$ 与 $x \\to 0^-$：记住 $x \\to 0^+$ 时 $e^{1/x} \\to +\\infty, \\arctan\\frac{1}{x} \\to \\frac{\\pi}{2}$；$x \\to 0^-$ 时 $e^{1/x} \\to 0, \\arctan\\frac{1}{x} \\to -\\frac{\\pi}{2}$。",
+        "遇到带根式差的分段函数求极限（如 $\\sqrt{1+2x}-1$），继续沿用 D001 复盘习惯——**先分子有理化**，不盲目套加减等价替换。",
+        "不要漏写“第一类 / 第二类”大类名称：例如答“$x=1$ 为第一类可去间断点”，表述最稳妥。"
+      ],
+      "examples": [
+        {
+          "id": "E2",
+          "title": "例题 2：一次性定位并分类全部间断点（可去 / 跳跃 / 无穷全覆盖）",
+          "source": "新编经典题（覆盖笔记 1.8.4 全部高频间断点信号）",
+          "prompt": "求函数 $f(x) = \\frac{x - 1}{(x^2 - 1)\\left(1 + e^{\\frac{1}{x}}\\right)}$ 的全部间断点，并判断各间断点的类型。",
+          "steps": [
+            {
+              "action": "**列出全部无定义点（嫌疑点）**：分母为 $0$ 或指数分母为 $0$ 的点为 $x = 1,\\; x = -1,\\; x = 0$。函数在其余点均为初等函数且有定义，故连续。",
+              "reason": "先把全部嫌疑点一次列齐，避免漏点。"
+            },
+            {
+              "action": "**逐点求极限并分类**：\n- 在 $x = 1$ 处（先约去公因式 $x-1$）：\n$$\\lim_{x \\to 1} f(x) = \\lim_{x \\to 1} \\frac{1}{(x + 1)\\left(1 + e^{\\frac{1}{x}}\\right)} = \\frac{1}{2(1 + e)}$$\n极限存在有限，但 $f(1)$ 无定义，故 $x = 1$ 是**第一类可去间断点**。",
+              "reason": "$x \\to 1$ 时 $e^{1/x} \\to e$ 连续且非零，直接约分代入即可。"
+            },
+            {
+              "action": "- 在 $x = -1$ 处：\n$$\\lim_{x \\to -1} f(x) = \\lim_{x \\to -1} \\frac{1}{(x + 1)\\left(1 + e^{\\frac{1}{x}}\\right)} = \\infty$$\n（因 $x+1 \\to 0$ 而 $1 + e^{1/x} \\to 1 + e^{-1} > 0$），故 $x = -1$ 是**第二类无穷间断点**。",
+              "reason": "分子非零、分母趋于 $0$，必为无穷间断点。"
+            },
+            {
+              "action": "- 在 $x = 0$ 处（含 $e^{1/x}$，必须分左右极限）：\n$$f(0^+) = \\lim_{x \\to 0^+} \\frac{1}{(x+1)(1 + e^{1/x})} = 0 \\quad (\\text{因 } e^{1/x} \\to +\\infty)$$\n$$f(0^-) = \\lim_{x \\to 0^-} \\frac{1}{(x+1)(1 + e^{1/x})} = \\frac{1}{1 \\cdot (1 + 0)} = 1 \\quad (\\text{因 } e^{1/x} \\to 0)$$\n左右极限均存在但不相等（$0 \\neq 1$），故 $x = 0$ 是**第一类跳跃间断点**。",
+              "reason": "一看到 $e^{1/x}$ 立刻触发左右极限分流。"
+            }
+          ],
+          "check": "三个嫌疑点全部核查完毕，类型各不相同（$x=1$ 可去、$x=-1$ 无穷、$x=0$ 跳跃），无遗漏。",
+          "boundaries": "若题目把分子改成 $x(x-1)$，则在 $x = 0$ 处 $f(0^+) = 0$ 且 $f(0^-) = 0$，此时 $x = 0$ 会退化为可去间断点——切忌凭直觉看到 $e^{1/x}$ 就直接猜“跳跃”，一定要算具体极限值！"
+        }
+      ],
+      "exercises": [
+        {
+          "id": "Q3",
+          "type": "独立变式题",
+          "source": "新编题（融合分段连续求参与 arctan(1/x) 间断点分类）",
+          "prompt": "完成以下两小问（全程仅用第一章极限方法）：\n1. 设分段函数\n$$f(x) = \\begin{cases} \\dfrac{\\ln(1 + ax)}{x}, & x < 0 \\\\[6pt] b, & x = 0 \\\\[6pt] \\dfrac{\\sqrt{1 + 2x} - 1}{\\sin x}, & x > 0 \\end{cases}$$\n求常数 $a, b$ 的值，使 $f(x)$ 在 $x = 0$ 处连续；\n2. 求函数 $g(x) = \\frac{x - 2}{x^2 - 4}\\arctan\\frac{1}{x}$ 的全部间断点，并说明各自类型。",
+          "comparison": "第 (1) 问考查分段点左右极限与函数值三者相等（右极限顺带检验 D001 的根式有理化习惯）；第 (2) 问把例题 2 的 $e^{1/x}$ 换成了另一高频信号 $\\arctan(1/x)$。",
+          "hints": [
+            "提示 1：第 (1) 问左极限利用 $\\ln(1+u) \\sim u$（注意 $a=0$ 时直接为 $0$ 也成立）；右极限先对分子 $\\sqrt{1+2x}-1$ 有理化再结合 $\\frac{x}{\\sin x} \\to 1$。",
+            "提示 2：第 (2) 问嫌疑点是 $x = 2, -2, 0$；在 $x = 0$ 处分 $0^+$ 与 $0^-$，注意 $\\arctan(+\\infty) = \\frac{\\pi}{2},\\; \\arctan(-\\infty) = -\\frac{\\pi}{2}$。"
+          ],
+          "solution": [
+            "**第 (1) 问**：\n- 左极限：当 $a \\neq 0$ 时，$\\lim_{x \\to 0^-} \\frac{\\ln(1+ax)}{x} = \\lim_{x \\to 0^-} \\frac{ax}{x} = a$；当 $a = 0$ 时极限为 $0 = a$，故恒有 $f(0^-) = a$。\n- 右极限（分子有理化）：\n$$f(0^+) = \\lim_{x \\to 0^+} \\frac{2x}{\\sin x\\left(\\sqrt{1+2x} + 1\\right)} = 2 \\cdot 1 \\cdot \\frac{1}{2} = 1$$\n- 由连续充要条件 $f(0^-) = f(0^+) = f(0)$，得 $a = 1,\\; b = 1$。",
+            "**第 (2) 问**：嫌疑点为 $x = 2,\\; -2,\\; 0$（当 $x \\neq 2$ 时 $g(x) = \\frac{1}{x+2}\\arctan\\frac{1}{x}$）：\n- $x = 2$：$\\lim_{x \\to 2} g(x) = \\frac{1}{4}\\arctan\\frac{1}{2}$ 有限存在但无定义 → **第一类可去间断点**；\n- $x = -2$：因 $\\arctan(-\\frac{1}{2}) \\neq 0$ 而 $x+2 \\to 0$，故 $\\lim_{x \\to -2} g(x) = \\infty$ → **第二类无穷间断点**；\n- $x = 0$：$g(0^+) = \\frac{1}{2} \\cdot \\frac{\\pi}{2} = \\frac{\\pi}{4}$，$g(0^-) = \\frac{1}{2} \\cdot \\left(-\\frac{\\pi}{2}\\right) = -\\frac{\\pi}{4}$，左右极限存在但不相等 → **第一类跳跃间断点**。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "U3",
+      "title": "单元 3：闭区间连续函数性质与零点/介值定理证明（K05）",
+      "explanation": [
+        "**闭区间上连续函数的四大定理**：若 $f(x)$ 在闭区间 $[a, b]$ 上连续，则必有：① **有界性**；② **最值定理**（能取到最大值 $M$ 与最小值 $m$）；③ **零点定理**（$f(a)f(b) < 0 \\implies \\exists c \\in (a, b),\\; f(c) = 0$）；④ **介值定理**（对任意 $\\mu \\in [m, M]$，存在 $\\xi \\in [a, b]$ 使 $f(\\xi) = \\mu$）。",
+        "**华工期末三大高频构造模板**：\n1. **方程有根 / 交点证明**：要证 $f(x) = g(x)$ 有解 $\\implies$ 移项构造 $F(x) = f(x) - g(x)$，验闭区间连续与端点符号；\n2. **弦长平移等值点**：要证 $f(c) = f(c + h)$ $\\implies$ 构造 $F(x) = f(x) - f(x + h)$，并在缩小后的闭区间 $[a, b - h]$ 上验证两端点异号（保证 $x+h$ 不越界！）；\n3. **加权平均介值**：要证 $p f(x_1) + q f(x_2) = (p + q) f(\\xi)\\;(p, q > 0)$ $\\implies$ 两边同除 $p+q$，利用最值 $m \\le f(x_i) \\le M$ 夹出 $\\mu = \\frac{pf(x_1)+qf(x_2)}{p+q} \\in [m, M]$，直接套介值定理！"
+      ],
+      "pitfalls": [
+        "证明开头必须显式写明“$F(x)$ 在闭区间 $[\\cdots]$ 上连续”，漏写“闭区间”或“连续”极易扣步骤分。",
+        "验证端点异号时，务必单独交代“若某端点恰为 $0$ 则直接取该点（或注意题目要求的是开区间还是闭区间！）”，避免逻辑漏洞。",
+        "平移构造 $F(x) = f(x) - f(x+h)$ 时，定义域只能写 $[a, b-h]$，切不可写成 $[a, b]$ 导致 $x+h$ 超出 $[a, b]$。"
+      ],
+      "examples": [
+        {
+          "id": "E3",
+          "title": "例题 3：闭区间内弦长平移等值点证明",
+          "source": "来自用户材料（2023–2024-1 微积分上期末 B 卷第 17 题原题精讲）",
+          "prompt": "设 $f(x)$ 在 $[a, b]$ 上连续，且 $f(a) = f(b)$，证明：存在点 $c \\in (a, b)$，使得 $f(c) = f\\left(c + \\frac{b - a}{2}\\right)$。",
+          "steps": [
+            {
+              "action": "**构造辅助函数并锁定闭区间**：令 $F(x) = f(x) - f\\left(x + \\frac{b - a}{2}\\right)$。当 $x \\in \\left[a, \\frac{a+b}{2}\\right]$ 时，$x + \\frac{b-a}{2} \\in \\left[\\frac{a+b}{2}, b\\right] \\subseteq [a, b]$，故 $F(x)$ 在闭区间 $\\left[a, \\frac{a+b}{2}\\right]$ 上连续。",
+              "reason": "必须把考察区间缩小为 $\\left[a, \\frac{a+b}{2}\\right]$，确保 $x + \\frac{b-a}{2}$ 不越界。"
+            },
+            {
+              "action": "**计算两端点值并化简**：\n$$F(a) = f(a) - f\\left(\\frac{a+b}{2}\\right)$$\n$$F\\left(\\frac{a+b}{2}\\right) = f\\left(\\frac{a+b}{2}\\right) - f(b) = f\\left(\\frac{a+b}{2}\\right) - f(a) = -F(a)$$",
+              "reason": "利用已知条件 $f(a) = f(b)$ 把右端点值变成左端点值的相反数，这是出现异号的关键。"
+            },
+            {
+              "action": "**分情况严谨讨论**（注意题目要求 $c \\in (a, b)$）：\n- **情形 1**：若 $F(a) = 0$，即 $f(a) = f\\left(\\frac{a+b}{2}\\right) = f(b)$，则取 $c = \\frac{a+b}{2} \\in (a, b)$，此时 $f(c) = f\\left(\\frac{a+b}{2}\\right) = f(b) = f\\left(c + \\frac{b-a}{2}\\right)$，结论成立；\n- **情形 2**：若 $F(a) \\neq 0$，则 $F(a) \\cdot F\\left(\\frac{a+b}{2}\\right) = -[F(a)]^2 < 0$。由零点定理，存在 $c \\in \\left(a, \\frac{a+b}{2}\\right) \\subset (a, b)$，使得 $F(c) = 0$，即 $f(c) = f\\left(c + \\frac{b-a}{2}\\right)$。",
+              "reason": "冲 90+ 细节：情形 1 必须取中点 $c = \\frac{a+b}{2}$ 而非左端点 $c = a$，才能严格满足题目要求的开区间 $c \\in (a, b)$！"
+            }
+          ],
+          "check": "两种情形互斥且完备；无论哪种情形，所找 $c$ 都严格落在开区间 $(a, b)$ 内，且 $c + \\frac{b-a}{2} \\in (a, b]$。",
+          "boundaries": "若把 $\\frac{b-a}{2}$ 换成 $\\frac{b-a}{n}$（$n$ 等分），同样构造 $F(x) = f(x) - f(x + \\frac{b-a}{n})$，只需把 $n$ 个分点处的 $F$ 值求和得 $0$，故必不全同号，从而得证。"
+        }
+      ],
+      "exercises": [
+        {
+          "id": "Q4",
+          "type": "同构填步题",
+          "source": "新编题（覆盖 K05 介值定理加权平均与零点定理端点构造）",
+          "prompt": "完成以下两道简短证明：\n1. **（填步证明）** 设 $f(x)$ 在 $[a, b]$ 上连续，$x_1, x_2 \\in [a, b]$，且 $p > 0,\\; q > 0$。证明：存在 $\\xi \\in [a, b]$，使得\n$$p f(x_1) + q f(x_2) = (p + q) f(\\xi)$$\n*起手提示*：由闭区间连续函数的最值定理，$f(x)$ 在 $[a, b]$ 上必有最小值 $m$ 与最大值 $M$，满足 $m \\le f(x_1) \\le M$ 且 $m \\le f(x_2) \\le M$。请你补全后续放缩与介值定理步骤。\n2. **（独立证明）** 设 $f(x)$ 在 $[0, 1]$ 上连续，且 $f(0) = 0,\\; f(1) = 1$。证明：存在 $c \\in (0, 1)$，使得 $f(c) = 1 - c$。",
+          "comparison": "第 (1) 问是介值定理最核心的“夹出加权平均 $\\mu \\in [m, M]$”模型（后续第 3 章和第 5 章证明压轴题也会反复调用！）；第 (2) 问检验零点定理的移项构造与开区间边界。",
+          "hints": [
+            "提示 1：第 (1) 问将两个不等式分别乘以 $p > 0$ 和 $q > 0$ 再相加，两边同除 $p + q$ 得到 $m \\le \\frac{pf(x_1)+qf(x_2)}{p+q} \\le M$。",
+            "提示 2：第 (2) 问构造 $F(x) = f(x) + x - 1$，算 $F(0)$ 与 $F(1)$ 的符号即可直接套零点定理。"
+          ],
+          "solution": [
+            "**第 (1) 问**：\n1. 因为 $p > 0,\\; q > 0$，由 $m \\le f(x_1) \\le M$ 与 $m \\le f(x_2) \\le M$ 得\n$$pm \\le p f(x_1) \\le pM, \\qquad qm \\le q f(x_2) \\le qM$$\n2. 两式相加并同除以 $p + q > 0$：\n$$m \\le \\frac{p f(x_1) + q f(x_2)}{p + q} \\le M$$\n3. 因为 $f(x)$ 在 $[a, b]$ 上连续，由介值定理可知，至少存在一点 $\\xi \\in [a, b]$，使得 $f(\\xi) = \\frac{p f(x_1) + q f(x_2)}{p + q}$，即 $p f(x_1) + q f(x_2) = (p + q) f(\\xi)$。",
+            "**第 (2) 问**：\n1. 构造 $F(x) = f(x) + x - 1$。因为 $f(x)$ 在 $[0, 1]$ 上连续，故 $F(x)$ 在闭区间 $[0, 1]$ 上连续。\n2. 计算端点值：$F(0) = f(0) + 0 - 1 = -1 < 0$，$F(1) = f(1) + 1 - 1 = 1 > 0$。\n3. 因 $F(0)F(1) = -1 < 0$，由零点定理知存在 $c \\in (0, 1)$，使得 $F(c) = 0$，即 $f(c) = 1 - c$。"
+          ]
+        }
+      ]
+    }
+  ],
+  "mixed_exercises": [
+    {
+      "id": "M1",
+      "type": "跨单元混合题",
+      "source": "来自用户材料的改写（融合笔记 1.2.4 根式递推数列与闭区间连续不动点定理）",
+      "prompt": "综合完成以下两问（体会“不动点 $A = f(A)$”在递推数列与连续函数证明中的统一视角）：\n1. 设 $a_1 = 1,\\; a_{n+1} = \\sqrt{2 + a_n}\\;(n = 1, 2, \\cdots)$。证明数列 $\\{a_n\\}$ 收敛，并求 $\\lim_{n \\to \\infty} a_n$；\n2. 设 $f(x)$ 在 $[0, 1]$ 上连续，且对任意 $x \\in [0, 1]$ 均有 $0 \\le f(x) \\le 1$。证明：至少存在一点 $\\xi \\in [0, 1]$，使得 $f(\\xi) = \\xi$。",
+      "comparison": "同时检验 K03 根式递推数列的归纳有界+有理化作差单调（再次强化根式有理化习惯！）与 K05 零点定理的端点分情况讨论。",
+      "hints": [
+        "提示 1：第 (1) 问先用数学归纳法证 $0 < a_n < 2$；证单调时作差 $a_{n+1} - a_n = \\sqrt{2+a_n} - a_n$，做**分子有理化**分解出 $(2 - a_n)(1 + a_n)$ 判正负。",
+        "提示 2：第 (2) 问构造 $F(x) = f(x) - x$，易得 $F(0) \\ge 0$ 且 $F(1) \\le 0$，别忘单独讨论 $F(0)=0$ 或 $F(1)=0$ 的端点情形！"
+      ],
+      "solution": [
+        "**第 (1) 问**：\n1. **数学归纳法证有界**（$0 < a_n < 2$）：当 $n = 1$ 时，$0 < a_1 = 1 < 2$ 成立；假设 $0 < a_k < 2$，则 $a_{k+1} = \\sqrt{2 + a_k} < \\sqrt{2 + 2} = 2$ 且 $a_{k+1} > 0$。故对一切 $n \\ge 1$ 均有 $0 < a_n < 2$。\n2. **证单调递增（分子有理化作差）**：\n$$a_{n+1} - a_n = \\sqrt{2 + a_n} - a_n = \\frac{2 + a_n - a_n^2}{\\sqrt{2 + a_n} + a_n} = \\frac{(2 - a_n)(1 + a_n)}{\\sqrt{2 + a_n} + a_n} > 0$$\n（因为 $0 < a_n < 2$），故 $\\{a_n\\}$ 严格单调递增。\n3. **求极限并舍根**：由单调有界准则，极限 $\\lim_{n \\to \\infty} a_n = A$ 存在。两边取极限得 $A = \\sqrt{2 + A} \\implies A^2 - A - 2 = 0 \\implies (A - 2)(A + 1) = 0$。由 $a_n \\ge 1$ 及保号性知 $A \\ge 1 > 0$，舍去 $A = -1$，故 $\\lim_{n \\to \\infty} a_n = 2$。",
+        "**第 (2) 问**：\n1. 构造辅助函数 $F(x) = f(x) - x$。因为 $f(x)$ 在 $[0, 1]$ 上连续，故 $F(x)$ 在闭区间 $[0, 1]$ 上连续。\n2. 由 $0 \\le f(x) \\le 1$ 可得：$F(0) = f(0) - 0 = f(0) \\ge 0$，$F(1) = f(1) - 1 \\le 0$。\n3. 分情况讨论：\n   - 若 $F(0) = 0$，取 $\\xi = 0 \\in [0, 1]$ 即有 $f(0) = 0$；若 $F(1) = 0$，取 $\\xi = 1 \\in [0, 1]$ 即有 $f(1) = 1$；\n   - 若 $F(0) > 0$ 且 $F(1) < 0$，则 $F(0)F(1) < 0$，由零点定理存在 $\\xi \\in (0, 1) \\subset [0, 1]$ 使 $F(\\xi) = 0$，即 $f(\\xi) = \\xi$。\n综上，必存在 $\\xi \\in [0, 1]$ 使得 $f(\\xi) = \\xi$。"
+      ]
+    }
+  ],
+  "review_points": [
+    "先花 10 分钟清掉 `错题本.html` 里 `ERR-01`、`ERR-02`、`ERR-03` 的 2026-12-18 首次复做，再开始本页新课。",
+    "递推数列拿满分三要素：**有界证明 + 单调证明 + 结合保号性舍去增根**，切忌跳过存在性直接解方程。",
+    "间断点分类见 $e^{1/x}$、$\\arctan(1/x)$、$|x|$ 与分段点一律分左右极限，结果写明大类与小类（如第一类可去/跳跃、第二类无穷/振荡）。",
+    "零点/介值证明必写“**闭区间连续**”，并检查端点恰为 $0$ 时的取点是否落在题目要求的开/闭区间内。",
+    "今日纸质同步练习册定向抽刷：递推数列 2 题 + 含参连续性/间断点 2 题 + 零点/介值证明 2 题；卡壳题拍照或用 Typst 发我入错题本。"
+  ]
+}
