@@ -229,7 +229,7 @@ th { background: var(--surface-soft); font-weight: 600; }
     
 <section class="toolbar card compact-bar">
   <input id="err-search" class="search-input" type="search" placeholder="筛选错题、考点、错因…">
-  <select id="err-type-filter" class="select-input"><option value="ALL">全部错因</option><option value="方法/适用条件">方法/适用条件</option><option value="概念/适用条件">概念/适用条件</option><option value="计算/运算法则">计算/运算法则</option></select>
+  <select id="err-type-filter" class="select-input"><option value="ALL">全部错因</option><option value="方法/适用条件">方法/适用条件</option><option value="方法/逻辑跳跃与方向写反">方法/逻辑跳跃与方向写反</option><option value="概念/漏点与单侧极限误判">概念/漏点与单侧极限误判</option><option value="概念/适用条件">概念/适用条件</option><option value="计算/代数变形错误">计算/代数变形错误</option><option value="计算/有理化漏项">计算/有理化漏项</option><option value="计算/运算法则">计算/运算法则</option></select>
   <select id="err-mastery-filter" class="select-input">
     <option value="ALL">全部掌握状态</option>
     <option value="未掌握">未掌握</option>
@@ -343,6 +343,140 @@ th { background: var(--surface-soft); font-weight: 600; }
 <li>第一项分子有理化：<span class="math-tex">$\frac{(1+2x) - (1+2x+x^2)}{x^2(\sqrt{1+2x}+1+x)} = \frac{-1}{\sqrt{1+2x}+1+x} \to -\frac{1}{2}$</span>。</li>
 <li>第二项分子有理化：<span class="math-tex">$\frac{(1+x) - (1+x+\frac{1}{4}x^2)}{x^2(\sqrt{1+x}+1+\frac{1}{2}x)} = \frac{-\frac{1}{4}}{\sqrt{1+x}+1+\frac{1}{2}x} \to -\frac{1}{8}$</span>。</li>
 <li>两项相减得 <span class="math-tex">$-\frac{1}{2} - \left(-\frac{1}{8}\right) = -\frac{3}{8}$</span>。（若误用一阶等价替换会直接算成 <span class="math-tex">$0$</span>！）</li>
+</ol></div></details>
+  </div>
+</article>
+</article><article class="card err-card" data-err-id="ERR-04" data-type="计算/有理化漏项" data-sim="false" data-default-mastery="未掌握"><div class="kp-top"><div class="kp-title-wrap"><span class="badge-id">ERR-04</span><span class="pill">计算/有理化漏项</span><span class="pill pill-subtle">K04 分段函数连续性求参 / K02 根式有理化</span><h2>错题 4：分段连续性求参——根式极限分子有理化漏除共轭因子</h2></div><div class="state-group"><button type="button" class="state-btn" data-mastery="未掌握">未掌握</button><button type="button" class="state-btn" data-mastery="巩固中">巩固中</button><button type="button" class="state-btn" data-mastery="已掌握">已掌握</button></div></div><div class="kp-body"><div class="kv"><span class="k">原题出处</span><div class="v muted">D002 单元 2 独立变式题 Q3(1)</div></div><div class="kv"><span class="k">原题</span><div class="v"><p>设分段函数 <span class="math-tex">$f(x) = \begin{cases} \frac{\ln(1+ax)}{x}, &amp; x &lt; 0 \\ b, &amp; x = 0 \\ \frac{\sqrt{1+2x}-1}{\sin x}, &amp; x &gt; 0 \end{cases}$</span>，求常数 <span class="math-tex">$a, b$</span> 使 <span class="math-tex">$f(x)$</span> 在 <span class="math-tex">$x = 0$</span> 处连续。</p></div></div><div class="kv"><span class="k">作答原貌</span><div class="v"><p>算出右极限 <span class="math-tex">$b = \lim_{x \to 0^+} \frac{\sqrt{1+2x}-1}{\sin x} = 2$</span>，进而得到 <span class="math-tex">$a = b = 2$</span>。</p></div></div><div class="kv"><span class="k">具体错步</span><div class="v warn-text"><p>计算 <span class="math-tex">$\lim_{x \to 0^+} \frac{\sqrt{1+2x}-1}{\sin x}$</span> 时，分子有理化后漏除以共轭因子 <span class="math-tex">$\sqrt{1+2x}+1$</span>（极限为 <span class="math-tex">$2$</span>），或误把 <span class="math-tex">$\sqrt{1+2x}-1$</span> 记成等价于 <span class="math-tex">$2x$</span>（漏了系数 <span class="math-tex">$\frac{1}{2}$</span>）。</p></div></div><div class="kv"><span class="k">错因分析</span><div class="v"><p>心算根式极限时跳过书写共轭分母 <span class="math-tex">$(\sqrt{1+2x}+1)$</span>，导致结果放大了 <span class="math-tex">$2$</span> 倍。</p></div></div><div class="kv"><span class="k">正确第一步</span><div class="v"><p>写全分子有理化分式：<span class="math-tex">$\frac{\sqrt{1+2x}-1}{\sin x} = \frac{2x}{\sin x(\sqrt{1+2x}+1)}$</span>，再逐因子取极限。</p></div></div><div class="kv"><span class="k">完整订正</span><div class="v"><ol>
+<li>左极限：<span class="math-tex">$f(0^-) = \lim_{x \to 0^-} \frac{\ln(1+ax)}{x} = a$</span>（<span class="math-tex">$a=0$</span> 时亦成立）。</li>
+<li>右极限（分子有理化）：</li>
+</ol>
+<div class="math-block">$$f(0^+) = \lim_{x \to 0^+} \frac{(1+2x)-1}{\sin x(\sqrt{1+2x}+1)} = \lim_{x \to 0^+} \frac{2x}{\sin x} \cdot \frac{1}{\sqrt{1+2x}+1} = 2 \cdot 1 \cdot \frac{1}{2} = 1$$</div>
+<ol>
+<li>由连续充要条件 <span class="math-tex">$f(0^-) = f(0^+) = f(0)$</span>，得 <span class="math-tex">$a = b = 1$</span>。</li>
+</ol></div></div><div class="kv"><span class="k">复做记录</span><div class="v redo-grid"><div class="redo-date-row"><span class="redo-date-label">2026-12-20</span><div class="redo-opts"><button type="button" class="redo-opt" data-date="2026-12-20" data-res="未复做">未复做</button><button type="button" class="redo-opt" data-date="2026-12-20" data-res="独立做对">独立做对</button><button type="button" class="redo-opt" data-date="2026-12-20" data-res="订正后做对">订正后做对</button><button type="button" class="redo-opt" data-date="2026-12-20" data-res="未做对">未做对</button></div></div><div class="redo-date-row"><span class="redo-date-label">2026-12-22</span><div class="redo-opts"><button type="button" class="redo-opt" data-date="2026-12-22" data-res="未复做">未复做</button><button type="button" class="redo-opt" data-date="2026-12-22" data-res="独立做对">独立做对</button><button type="button" class="redo-opt" data-date="2026-12-22" data-res="订正后做对">订正后做对</button><button type="button" class="redo-opt" data-date="2026-12-22" data-res="未做对">未做对</button></div></div></div></div></div><div class="subsection-title"><h3>再做一题</h3></div>
+<article class="exercise-card" data-ex-id="ERR-04-再做一题">
+  <div class="ex-head">
+    <div class="ex-title-wrap">
+      <span class="badge-id">ERR-04-再做一题</span>
+      <span class="pill">再做一题</span>
+      <span class="pill pill-subtle">变式复做</span>
+    </div>
+    <div class="eval-group" role="group" aria-label="作答自评"><button type="button" class="eval-btn" data-eval="独立做对">独立做对</button><button type="button" class="eval-btn" data-eval="看提示做对">看提示做对</button><button type="button" class="eval-btn" data-eval="卡壳/做错">卡壳/做错</button></div>
+  </div>
+  <div class="ex-prompt"><p>设 <span class="math-tex">$f(x) = \begin{cases} \frac{e^{ax}-1}{x}, &amp; x &lt; 0 \\ b, &amp; x = 0 \\ \frac{\sqrt{4+3x}-2}{\tan x}, &amp; x &gt; 0 \end{cases}$</span> 在 <span class="math-tex">$x = 0$</span> 处连续，求 <span class="math-tex">$a, b$</span> 的值。</p></div>
+  
+  <div class="scratch-wrap">
+    <textarea class="scratch-input" rows="3" placeholder="在这里写下作答与步骤（自动本地保存；输入 $$...$$ 或 $...$ 可直接写 Typst 公式并在下方实时预览）…"></textarea>
+    <div class="scratch-preview" hidden>
+      <div class="scratch-preview-label">Typst 公式预览</div>
+      <div class="scratch-preview-body"></div>
+    </div>
+  </div>
+  <div class="ex-folds">
+    <details class="fold-sub"><summary>提示 1</summary><div class="fold-body"><p>提示 1：左极限利用 <span class="math-tex">$e^u - 1 \sim u$</span> 得 <span class="math-tex">$f(0^-) = a$</span>。</p></div></details><details class="fold-sub"><summary>提示 2</summary><div class="fold-body"><p>提示 2：右极限分子有理化，共轭因子是 <span class="math-tex">$\sqrt{4+3x}+2 \to 4$</span>，千万别漏除分母的 <span class="math-tex">$4$</span>！</p></div></details>
+    <details class="fold-sub solution-fold"><summary>展开逐步解析与答案</summary><div class="fold-body"><ol>
+<li>左极限：<span class="math-tex">$f(0^-) = \lim_{x \to 0^-} \frac{e^{ax}-1}{x} = a$</span>。</li>
+<li>右极限：<span class="math-tex">$f(0^+) = \lim_{x \to 0^+} \frac{(4+3x)-4}{\tan x(\sqrt{4+3x}+2)} = \lim_{x \to 0^+} \frac{3x}{\tan x} \cdot \frac{1}{\sqrt{4+3x}+2} = 3 \cdot 1 \cdot \frac{1}{4} = \frac{3}{4}$</span>。</li>
+<li>故 <span class="math-tex">$a = b = \frac{3}{4}$</span>。</li>
+</ol></div></details>
+  </div>
+</article>
+</article><article class="card err-card" data-err-id="ERR-05" data-type="概念/漏点与单侧极限误判" data-sim="false" data-default-mastery="未掌握"><div class="kp-top"><div class="kp-title-wrap"><span class="badge-id">ERR-05</span><span class="pill">概念/漏点与单侧极限误判</span><span class="pill pill-subtle">K04 间断点定位与分类</span><h2>错题 5：间断点分类——先约分漏掉可去间断点 + 误判 arctan(1/x) 为无穷间断点</h2></div><div class="state-group"><button type="button" class="state-btn" data-mastery="未掌握">未掌握</button><button type="button" class="state-btn" data-mastery="巩固中">巩固中</button><button type="button" class="state-btn" data-mastery="已掌握">已掌握</button></div></div><div class="kp-body"><div class="kv"><span class="k">原题出处</span><div class="v muted">D002 单元 2 独立变式题 Q3(2)</div></div><div class="kv"><span class="k">原题</span><div class="v"><p>求函数 <span class="math-tex">$g(x) = \frac{x - 2}{x^2 - 4}\arctan\frac{1}{x}$</span> 的全部间断点，并说明各自类型。</p></div></div><div class="kv"><span class="k">作答原貌</span><div class="v"><p>先约分化简写成 <span class="math-tex">$g(x) = \frac{1}{x+2}\arctan\frac{1}{x}$</span>，只找了 <span class="math-tex">$x=-2$</span> 和 <span class="math-tex">$x=0$</span> 两个无定义点，且把 <span class="math-tex">$x=0$</span> 判成了无穷间断点。</p></div></div><div class="kv"><span class="k">具体错步</span><div class="v warn-text"><p>两处错误：① 找嫌疑点前先约去公因式 <span class="math-tex">$(x-2)$</span>，把原函数无定义的 <span class="math-tex">$x=2$</span>（第一类可去间断点）漏掉了；② 在 <span class="math-tex">$x=0$</span> 处只看到 <span class="math-tex">$\frac{1}{x} \to \infty$</span>，忘了 <span class="math-tex">$\arctan(\pm\infty) = \pm\frac{\pi}{2}$</span> 是有限值，误判为无穷间断点。</p></div></div><div class="kv"><span class="k">错因分析</span><div class="v"><p>未坚持“先对原式找齐全部无定义点，再化简求极限”的顺序；对 <span class="math-tex">$\arctan(1/x)$</span> 与 <span class="math-tex">$e^{1/x}$</span> 的单侧极限条件反射不够熟。</p></div></div><div class="kv"><span class="k">正确第一步</span><div class="v"><p>先不对原式约分，直接列出全部无定义点 <span class="math-tex">$x = 2, -2, 0$</span>；再逐点求极限，遇到 <span class="math-tex">$x=0$</span> 处的 <span class="math-tex">$\arctan(1/x)$</span> 立刻分 <span class="math-tex">$0^+$</span> 与 <span class="math-tex">$0^-$</span>。</p></div></div><div class="kv"><span class="k">完整订正</span><div class="v"><ol>
+<li>原式无定义点（嫌疑点）共 3 个：<span class="math-tex">$x = 2,\; -2,\; 0$</span>。</li>
+<li><span class="math-tex">$x = 2$</span>：约去 <span class="math-tex">$(x-2)$</span> 得 <span class="math-tex">$\lim_{x \to 2} g(x) = \frac{1}{4}\arctan\frac{1}{2}$</span> 有限存在但无定义 → <strong>第一类可去间断点</strong>。</li>
+<li><span class="math-tex">$x = -2$</span>：<span class="math-tex">$\lim_{x \to -2} g(x) = \infty$</span> → <strong>第二类无穷间断点</strong>。</li>
+<li><span class="math-tex">$x = 0$</span>：<span class="math-tex">$g(0^+) = \frac{1}{2}\cdot\frac{\pi}{2} = \frac{\pi}{4}$</span>，<span class="math-tex">$g(0^-) = \frac{1}{2}\cdot(-\frac{\pi}{2}) = -\frac{\pi}{4}$</span>，左右极限均存在但不相等 → <strong>第一类跳跃间断点</strong>。</li>
+</ol></div></div><div class="kv"><span class="k">复做记录</span><div class="v redo-grid"><div class="redo-date-row"><span class="redo-date-label">2026-12-20</span><div class="redo-opts"><button type="button" class="redo-opt" data-date="2026-12-20" data-res="未复做">未复做</button><button type="button" class="redo-opt" data-date="2026-12-20" data-res="独立做对">独立做对</button><button type="button" class="redo-opt" data-date="2026-12-20" data-res="订正后做对">订正后做对</button><button type="button" class="redo-opt" data-date="2026-12-20" data-res="未做对">未做对</button></div></div><div class="redo-date-row"><span class="redo-date-label">2026-12-22</span><div class="redo-opts"><button type="button" class="redo-opt" data-date="2026-12-22" data-res="未复做">未复做</button><button type="button" class="redo-opt" data-date="2026-12-22" data-res="独立做对">独立做对</button><button type="button" class="redo-opt" data-date="2026-12-22" data-res="订正后做对">订正后做对</button><button type="button" class="redo-opt" data-date="2026-12-22" data-res="未做对">未做对</button></div></div></div></div></div><div class="subsection-title"><h3>再做一题</h3></div>
+<article class="exercise-card" data-ex-id="ERR-05-再做一题">
+  <div class="ex-head">
+    <div class="ex-title-wrap">
+      <span class="badge-id">ERR-05-再做一题</span>
+      <span class="pill">再做一题</span>
+      <span class="pill pill-subtle">变式复做</span>
+    </div>
+    <div class="eval-group" role="group" aria-label="作答自评"><button type="button" class="eval-btn" data-eval="独立做对">独立做对</button><button type="button" class="eval-btn" data-eval="看提示做对">看提示做对</button><button type="button" class="eval-btn" data-eval="卡壳/做错">卡壳/做错</button></div>
+  </div>
+  <div class="ex-prompt"><p>求函数 <span class="math-tex">$h(x) = \frac{x + 1}{(x^2 - 1)\left(2 + e^{\frac{1}{x}}\right)}$</span> 的全部间断点，并准确分类（写明第一类/第二类及子类）。</p></div>
+  
+  <div class="scratch-wrap">
+    <textarea class="scratch-input" rows="3" placeholder="在这里写下作答与步骤（自动本地保存；输入 $$...$$ 或 $...$ 可直接写 Typst 公式并在下方实时预览）…"></textarea>
+    <div class="scratch-preview" hidden>
+      <div class="scratch-preview-label">Typst 公式预览</div>
+      <div class="scratch-preview-body"></div>
+    </div>
+  </div>
+  <div class="ex-folds">
+    <details class="fold-sub"><summary>提示 1</summary><div class="fold-body"><p>提示 1：先不约分！原式共有 <span class="math-tex">$x = -1, 1, 0$</span> 三个无定义点，一个都不能漏。</p></div></details><details class="fold-sub"><summary>提示 2</summary><div class="fold-body"><p>提示 2：在 <span class="math-tex">$x = 0$</span> 处分 <span class="math-tex">$0^+$</span>（<span class="math-tex">$e^{1/x} \to +\infty$</span>）与 <span class="math-tex">$0^-$</span>（<span class="math-tex">$e^{1/x} \to 0$</span>）分别算左右极限。</p></div></details>
+    <details class="fold-sub solution-fold"><summary>展开逐步解析与答案</summary><div class="fold-body"><ol>
+<li>无定义点为 <span class="math-tex">$x = -1,\; 1,\; 0$</span>（当 <span class="math-tex">$x \neq -1$</span> 时 <span class="math-tex">$h(x) = \frac{1}{(x-1)(2+e^{1/x})}$</span>）。</li>
+<li><span class="math-tex">$x = -1$</span>：<span class="math-tex">$\lim_{x \to -1} h(x) = \frac{1}{-2(2 + e^{-1})}$</span> 有限存在 → <strong>第一类可去间断点</strong>。</li>
+<li><span class="math-tex">$x = 1$</span>：分母 <span class="math-tex">$(x-1) \to 0$</span> 且 <span class="math-tex">$(2+e) \neq 0$</span>，极限为 <span class="math-tex">$\infty$</span> → <strong>第二类无穷间断点</strong>。</li>
+<li><span class="math-tex">$x = 0$</span>：<span class="math-tex">$h(0^+) = 0$</span>，<span class="math-tex">$h(0^-) = \frac{1}{(-1)(2+0)} = -\frac{1}{2}$</span>，左右极限存在但不相等 → <strong>第一类跳跃间断点</strong>。</li>
+</ol></div></details>
+  </div>
+</article>
+</article><article class="card err-card" data-err-id="ERR-06" data-type="计算/代数变形错误" data-sim="false" data-default-mastery="未掌握"><div class="kp-top"><div class="kp-title-wrap"><span class="badge-id">ERR-06</span><span class="pill">计算/代数变形错误</span><span class="pill pill-subtle">K05 介值定理加权平均模型</span><h2>错题 6：介值定理加权平均证明——错误拆分分母和式 (p+q)</h2></div><div class="state-group"><button type="button" class="state-btn" data-mastery="未掌握">未掌握</button><button type="button" class="state-btn" data-mastery="巩固中">巩固中</button><button type="button" class="state-btn" data-mastery="已掌握">已掌握</button></div></div><div class="kp-body"><div class="kv"><span class="k">原题出处</span><div class="v muted">D002 单元 3 同构填步题 Q4(1)</div></div><div class="kv"><span class="k">原题</span><div class="v"><p>设 <span class="math-tex">$f(x)$</span> 在 <span class="math-tex">$[a, b]$</span> 上连续，<span class="math-tex">$x_1, x_2 \in [a, b]$</span>，<span class="math-tex">$p, q &gt; 0$</span>，证明存在 <span class="math-tex">$\xi \in [a, b]$</span> 使 <span class="math-tex">$p f(x_1) + q f(x_2) = (p+q) f(\xi)$</span>。</p></div></div><div class="kv"><span class="k">作答原貌</span><div class="v"><p>正确写出 <span class="math-tex">$(p+q)m \le p f(x_1) + q f(x_2) \le (p+q)M$</span> 后，两边同除 <span class="math-tex">$(p+q)$</span> 错写成了 <span class="math-tex">$m \le \frac{f(x_1)}{q} + \frac{f(x_2)}{p} \le M$</span>。</p></div></div><div class="kv"><span class="k">具体错步</span><div class="v warn-text"><p>误将 <span class="math-tex">$\frac{p f(x_1) + q f(x_2)}{p + q}$</span> 错约分拆成 <span class="math-tex">$\frac{f(x_1)}{q} + \frac{f(x_2)}{p}$</span>。</p></div></div><div class="kv"><span class="k">错因分析</span><div class="v"><p>分母是加法 <span class="math-tex">$(p+q)$</span> 而非乘法 <span class="math-tex">$pq$</span>，不能分别消去分子的 <span class="math-tex">$p$</span> 或 <span class="math-tex">$q$</span>。</p></div></div><div class="kv"><span class="k">正确第一步</span><div class="v"><p>两边同除以 <span class="math-tex">$p + q &gt; 0$</span> 后<strong>直接保留整体分式</strong> <span class="math-tex">$m \le \frac{p f(x_1) + q f(x_2)}{p + q} \le M$</span>，不要强行拆分。</p></div></div><div class="kv"><span class="k">完整订正</span><div class="v"><ol>
+<li>由最值定理得 <span class="math-tex">$m \le f(x_1) \le M,\; m \le f(x_2) \le M$</span>。</li>
+<li>乘以正数 <span class="math-tex">$p, q$</span> 相加得 <span class="math-tex">$(p+q)m \le p f(x_1) + q f(x_2) \le (p+q)M$</span>。</li>
+<li>两边同除以 <span class="math-tex">$p+q &gt; 0$</span> 得 <span class="math-tex">$m \le \frac{p f(x_1) + q f(x_2)}{p+q} \le M$</span>。</li>
+<li>由闭区间连续函数的介值定理，存在 <span class="math-tex">$\xi \in [a, b]$</span> 使 <span class="math-tex">$f(\xi) = \frac{p f(x_1) + q f(x_2)}{p+q}$</span>，去分母即得证。</li>
+</ol></div></div><div class="kv"><span class="k">复做记录</span><div class="v redo-grid"><div class="redo-date-row"><span class="redo-date-label">2026-12-20</span><div class="redo-opts"><button type="button" class="redo-opt" data-date="2026-12-20" data-res="未复做">未复做</button><button type="button" class="redo-opt" data-date="2026-12-20" data-res="独立做对">独立做对</button><button type="button" class="redo-opt" data-date="2026-12-20" data-res="订正后做对">订正后做对</button><button type="button" class="redo-opt" data-date="2026-12-20" data-res="未做对">未做对</button></div></div><div class="redo-date-row"><span class="redo-date-label">2026-12-22</span><div class="redo-opts"><button type="button" class="redo-opt" data-date="2026-12-22" data-res="未复做">未复做</button><button type="button" class="redo-opt" data-date="2026-12-22" data-res="独立做对">独立做对</button><button type="button" class="redo-opt" data-date="2026-12-22" data-res="订正后做对">订正后做对</button><button type="button" class="redo-opt" data-date="2026-12-22" data-res="未做对">未做对</button></div></div></div></div></div><div class="subsection-title"><h3>再做一题</h3></div>
+<article class="exercise-card" data-ex-id="ERR-06-再做一题">
+  <div class="ex-head">
+    <div class="ex-title-wrap">
+      <span class="badge-id">ERR-06-再做一题</span>
+      <span class="pill">再做一题</span>
+      <span class="pill pill-subtle">变式复做</span>
+    </div>
+    <div class="eval-group" role="group" aria-label="作答自评"><button type="button" class="eval-btn" data-eval="独立做对">独立做对</button><button type="button" class="eval-btn" data-eval="看提示做对">看提示做对</button><button type="button" class="eval-btn" data-eval="卡壳/做错">卡壳/做错</button></div>
+  </div>
+  <div class="ex-prompt"><p>设 <span class="math-tex">$f(x)$</span> 在 <span class="math-tex">$[a, b]$</span> 上连续，<span class="math-tex">$x_1, x_2, x_3 \in [a, b]$</span>，证明存在 <span class="math-tex">$\xi \in [a, b]$</span>，使得 <span class="math-tex">$f(\xi) = \frac{f(x_1) + 2f(x_2) + 3f(x_3)}{6}$</span>。</p></div>
+  
+  <div class="scratch-wrap">
+    <textarea class="scratch-input" rows="3" placeholder="在这里写下作答与步骤（自动本地保存；输入 $$...$$ 或 $...$ 可直接写 Typst 公式并在下方实时预览）…"></textarea>
+    <div class="scratch-preview" hidden>
+      <div class="scratch-preview-label">Typst 公式预览</div>
+      <div class="scratch-preview-body"></div>
+    </div>
+  </div>
+  <div class="ex-folds">
+    <details class="fold-sub"><summary>提示 1</summary><div class="fold-body"><p>提示 1：设最小值 <span class="math-tex">$m$</span>、最大值 <span class="math-tex">$M$</span>，把三个不等式分别乘以 <span class="math-tex">$1, 2, 3$</span> 后相加。</p></div></details><details class="fold-sub"><summary>提示 2</summary><div class="fold-body"><p>提示 2：系数和为 <span class="math-tex">$1+2+3=6$</span>，两边同除以 <span class="math-tex">$6$</span> 直接得 <span class="math-tex">$m \le \frac{f(x_1)+2f(x_2)+3f(x_3)}{6} \le M$</span>，再套介值定理。</p></div></details>
+    <details class="fold-sub solution-fold"><summary>展开逐步解析与答案</summary><div class="fold-body"><ol>
+<li>由最值定理，存在 <span class="math-tex">$m, M$</span> 使对任意 <span class="math-tex">$x \in [a,b]$</span> 有 <span class="math-tex">$m \le f(x) \le M$</span>。</li>
+<li>分别代入 <span class="math-tex">$x_1, x_2, x_3$</span> 并乘以 <span class="math-tex">$1, 2, 3$</span> 相加得 <span class="math-tex">$6m \le f(x_1) + 2f(x_2) + 3f(x_3) \le 6M$</span>。</li>
+<li>两边同除以 <span class="math-tex">$6$</span> 得 <span class="math-tex">$m \le \frac{f(x_1)+2f(x_2)+3f(x_3)}{6} \le M$</span>。由介值定理，存在 <span class="math-tex">$\xi \in [a, b]$</span> 使 <span class="math-tex">$f(\xi) = \frac{f(x_1)+2f(x_2)+3f(x_3)}{6}$</span>。</li>
+</ol></div></details>
+  </div>
+</article>
+</article><article class="card err-card" data-err-id="ERR-07" data-type="方法/逻辑跳跃与方向写反" data-sim="false" data-default-mastery="未掌握"><div class="kp-top"><div class="kp-title-wrap"><span class="badge-id">ERR-07</span><span class="pill">方法/逻辑跳跃与方向写反</span><span class="pill pill-subtle">K03 单调有界准则证明递推数列极限</span><h2>错题 7：根式递推数列——混淆项值与下标、漏证归纳有界且写反单调方向</h2></div><div class="state-group"><button type="button" class="state-btn" data-mastery="未掌握">未掌握</button><button type="button" class="state-btn" data-mastery="巩固中">巩固中</button><button type="button" class="state-btn" data-mastery="已掌握">已掌握</button></div></div><div class="kp-body"><div class="kv"><span class="k">原题出处</span><div class="v muted">D002 跨单元混合题 M1(1)</div></div><div class="kv"><span class="k">原题</span><div class="v"><p>设 <span class="math-tex">$a_1 = 1,\; a_{n+1} = \sqrt{2 + a_n}\;(n = 1, 2, \cdots)$</span>，证明数列 <span class="math-tex">$\{a_n\}$</span> 收敛并求极限。</p></div></div><div class="kv"><span class="k">作答原貌</span><div class="v"><p>解出 <span class="math-tex">$\sqrt{2+x}-x \ge 0 \Rightarrow x \le 2$</span> 后，错写成“当 <span class="math-tex">$n \ge 2$</span> 时 <span class="math-tex">$a_{n+1}-a_n \le 0$</span>，即单调递减”，再用 <span class="math-tex">$a_{n+1}&gt;0$</span> 当下界；最后解方程直接写 <span class="math-tex">$A=2$</span> 未说明舍去 <span class="math-tex">$-1$</span>。</p></div></div><div class="kv"><span class="k">具体错步</span><div class="v warn-text"><p>三处问题：① 把项值范围 <span class="math-tex">$a_n \le 2$</span> 错当成下标 <span class="math-tex">$n \ge 2$</span>，且未用数学归纳法证明 <span class="math-tex">$a_n &lt; 2$</span>；② 明明解出 <span class="math-tex">$\sqrt{2+x}-x \ge 0$</span>，结论却写反成 <span class="math-tex">$a_{n+1}-a_n \le 0$</span>（单调递减），实际上 <span class="math-tex">$a_1=1 &lt; a_2=\sqrt{3} &lt; \cdots &lt; 2$</span> 是单调递增有上界；③ 解 <span class="math-tex">$A^2-A-2=0$</span> 未交代舍去负根 <span class="math-tex">$A=-1$</span> 的理由。</p></div></div><div class="kv"><span class="k">错因分析</span><div class="v"><p>未先算前 3 项（<span class="math-tex">$a_1=1, a_2\approx 1.73, a_3\approx 1.93$</span>）验证单调方向，且跳过了“归纳证有界”这一核心前提。</p></div></div><div class="kv"><span class="k">正确第一步</span><div class="v"><p>先口算 <span class="math-tex">$a_1=1, a_2=\sqrt{3}&gt;a_1$</span> 锁定“单调递增 + 有上界 <span class="math-tex">$2$</span>”，再用数学归纳法严格证明 <span class="math-tex">$0 &lt; a_n &lt; 2$</span>。</p></div></div><div class="kv"><span class="k">完整订正</span><div class="v"><ol>
+<li><strong>归纳证有界</strong>：<span class="math-tex">$n=1$</span> 时 <span class="math-tex">$0 &lt; a_1 = 1 &lt; 2$</span>；设 <span class="math-tex">$0 &lt; a_k &lt; 2$</span>，则 <span class="math-tex">$0 &lt; a_{k+1} = \sqrt{2+a_k} &lt; \sqrt{4} = 2$</span>，故对一切 <span class="math-tex">$n \ge 1$</span> 有 <span class="math-tex">$0 &lt; a_n &lt; 2$</span>。</li>
+<li><strong>作差有理化证单调递增</strong>：<span class="math-tex">$a_{n+1} - a_n = \sqrt{2+a_n} - a_n = \frac{(2-a_n)(1+a_n)}{\sqrt{2+a_n}+a_n} &gt; 0$</span>，故 <span class="math-tex">$\{a_n\}$</span> 单调递增。</li>
+<li><strong>求极限并舍根</strong>：单调递增有上界 <span class="math-tex">$\Rightarrow$</span> 极限 <span class="math-tex">$A$</span> 存在。两边取极限得 <span class="math-tex">$A = \sqrt{2+A} \Rightarrow A^2 - A - 2 = 0 \Rightarrow A = 2$</span> 或 <span class="math-tex">$A = -1$</span>。由 <span class="math-tex">$a_n \ge 1 &gt; 0$</span> 及保号性知 <span class="math-tex">$A \ge 1$</span>，舍去 <span class="math-tex">$A = -1$</span>，得 <span class="math-tex">$\lim_{n \to \infty} a_n = 2$</span>。</li>
+</ol></div></div><div class="kv"><span class="k">复做记录</span><div class="v redo-grid"><div class="redo-date-row"><span class="redo-date-label">2026-12-20</span><div class="redo-opts"><button type="button" class="redo-opt" data-date="2026-12-20" data-res="未复做">未复做</button><button type="button" class="redo-opt" data-date="2026-12-20" data-res="独立做对">独立做对</button><button type="button" class="redo-opt" data-date="2026-12-20" data-res="订正后做对">订正后做对</button><button type="button" class="redo-opt" data-date="2026-12-20" data-res="未做对">未做对</button></div></div><div class="redo-date-row"><span class="redo-date-label">2026-12-22</span><div class="redo-opts"><button type="button" class="redo-opt" data-date="2026-12-22" data-res="未复做">未复做</button><button type="button" class="redo-opt" data-date="2026-12-22" data-res="独立做对">独立做对</button><button type="button" class="redo-opt" data-date="2026-12-22" data-res="订正后做对">订正后做对</button><button type="button" class="redo-opt" data-date="2026-12-22" data-res="未做对">未做对</button></div></div></div></div></div><div class="subsection-title"><h3>再做一题</h3></div>
+<article class="exercise-card" data-ex-id="ERR-07-再做一题">
+  <div class="ex-head">
+    <div class="ex-title-wrap">
+      <span class="badge-id">ERR-07-再做一题</span>
+      <span class="pill">再做一题</span>
+      <span class="pill pill-subtle">变式复做</span>
+    </div>
+    <div class="eval-group" role="group" aria-label="作答自评"><button type="button" class="eval-btn" data-eval="独立做对">独立做对</button><button type="button" class="eval-btn" data-eval="看提示做对">看提示做对</button><button type="button" class="eval-btn" data-eval="卡壳/做错">卡壳/做错</button></div>
+  </div>
+  <div class="ex-prompt"><p>设 <span class="math-tex">$a_1 = 2,\; a_{n+1} = \sqrt{6 + a_n}\;(n = 1, 2, \cdots)$</span>，证明数列 <span class="math-tex">$\{a_n\}$</span> 收敛并求极限（先算 <span class="math-tex">$a_1, a_2$</span> 确认方向，完整写出有界、单调、舍根三步）。</p></div>
+  
+  <div class="scratch-wrap">
+    <textarea class="scratch-input" rows="3" placeholder="在这里写下作答与步骤（自动本地保存；输入 $$...$$ 或 $...$ 可直接写 Typst 公式并在下方实时预览）…"></textarea>
+    <div class="scratch-preview" hidden>
+      <div class="scratch-preview-label">Typst 公式预览</div>
+      <div class="scratch-preview-body"></div>
+    </div>
+  </div>
+  <div class="ex-folds">
+    <details class="fold-sub"><summary>提示 1</summary><div class="fold-body"><p>提示 1：先算 <span class="math-tex">$a_1 = 2,\; a_2 = \sqrt{8} \approx 2.83 &gt; a_1$</span>，解不动点 <span class="math-tex">$A^2 - A - 6 = 0$</span> 得正根 <span class="math-tex">$A = 3$</span>，锁定“单调递增 + 上界 <span class="math-tex">$3$</span>”。</p></div></details><details class="fold-sub"><summary>提示 2</summary><div class="fold-body"><p>提示 2：先用数学归纳法证 <span class="math-tex">$0 &lt; a_n &lt; 3$</span>，再对 <span class="math-tex">$a_{n+1} - a_n = \sqrt{6+a_n} - a_n$</span> 分子有理化分解出 <span class="math-tex">$(3 - a_n)(2 + a_n)$</span>。</p></div></details>
+    <details class="fold-sub solution-fold"><summary>展开逐步解析与答案</summary><div class="fold-body"><ol>
+<li><strong>归纳证有界</strong>：<span class="math-tex">$0 &lt; a_1 = 2 &lt; 3$</span>；设 <span class="math-tex">$0 &lt; a_k &lt; 3$</span>，则 <span class="math-tex">$0 &lt; a_{k+1} = \sqrt{6+a_k} &lt; \sqrt{9} = 3$</span>，故对一切 <span class="math-tex">$n \ge 1$</span> 有 <span class="math-tex">$0 &lt; a_n &lt; 3$</span>。</li>
+<li><strong>证单调递增</strong>：<span class="math-tex">$a_{n+1} - a_n = \frac{6 + a_n - a_n^2}{\sqrt{6+a_n} + a_n} = \frac{(3 - a_n)(2 + a_n)}{\sqrt{6+a_n} + a_n} &gt; 0$</span>，故 <span class="math-tex">$\{a_n\}$</span> 单调递增。</li>
+<li><strong>求极限并舍根</strong>：单调递增有上界 <span class="math-tex">$\Rightarrow$</span> 极限 <span class="math-tex">$A$</span> 存在。由 <span class="math-tex">$A = \sqrt{6+A}$</span> 得 <span class="math-tex">$(A-3)(A+2)=0$</span>，因 <span class="math-tex">$a_n \ge 2 &gt; 0$</span> 及保号性知 <span class="math-tex">$A \ge 2$</span>，舍去 <span class="math-tex">$A = -2$</span>，故 <span class="math-tex">$\lim_{n \to \infty} a_n = 3$</span>。</li>
 </ol></div></details>
   </div>
 </article>
