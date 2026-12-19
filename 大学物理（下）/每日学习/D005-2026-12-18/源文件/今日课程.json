@@ -1,64 +1,269 @@
 {
   "kind": "day",
-  "doc_id": "scut-univ-physics-2-d005",
+  "doc_id": "scut-univ-physics-2-d005-swipe",
   "title": "D005：电介质极化、电位移 D 与有介质高斯定理",
   "date": "2026-12-18",
   "mode": "复习模式",
   "duration": "90–120 分钟",
   "goals": [
-    "区分真空高斯定理与有介质高斯定理，熟练按“先求 D → 再除以 ε₀εᵣ 求 E → 分段积分求 U”的标准流解题（K05）",
-    "掌握电极化强度 P 与极化电荷面密度 σ' = P·n̂ 的计算与正负号判别（包括双层电介质交界面净极化电荷）",
-    "能迅速区分平行板电容器插入电介质时“始终接电源（U 锁定）”与“断开电源（Q 锁定）”两类状态变化，并处理部分填充串联模型",
-    "串联 D004 导体接地边界与 D005 电介质模型，打通含介质与接地外壳的期末 10 分综合大题框架"
+    "分清真空高斯定理与有介质高斯定理，熟练按「先求 D → 再求 E → 分段积分求 U 与 σ'」标准流解题（K05）",
+    "掌握电极化强度 P 与极化电荷面密度 σ' = P·n̂ 的正负号铁律（含双层电介质交界面净极化电荷）",
+    "迅速区分平行板插电介质时「始终接电源（锁 U）」与「先断电源（锁 Q）」状态变化，并攻克部分填充串联模型",
+    "串联 D004 外壳接地边界与 D005 电介质球壳，打通期末静电场 10 分综合大题框架"
   ],
   "prerequisites": [
-    "K02：真空高斯定理的球对称、柱对称、平面对称标准高斯面选取",
-    "K03：分段路径积分求电势（注意从终点积向零电势点，严防 D003 错题 ERR-03 积分上下限写反）",
+    "K02：真空高斯定理的球/柱/平面对称高斯面选取",
+    "K03：分段路径积分求电势（注意从终点积向零电势点，严防 ERR-03 上下限写反）",
     "K04：导体静电平衡与外球壳接地边界（外壳接地 ⇒ 外表面电荷清零、U(R_外)=0）"
   ],
-  "completion_criteria": "独立完成 4 道单元练习（A1、V1、A2、V2）和 2 道跨单元综合题（M1、M2）。每题可选择 Typst 草稿框作答或点击「答案在图片上」占位后另附手写照片；完成后标注自评状态，截图页面并附手写图（或点击底部一键复制反馈）发回对话批改。",
+  "completion_criteria": "刷完本节卡片并独立完成 4 道单元练习（A1、V1、A2、V2）和 2 道跨单元综合题（M1、M2）；卡在哪一句就直接点「? 没懂这句」，完成后支持 Typst 输入或切换「答案在图片上」后截图发回批改。",
   "map": {
-    "title": "今日概念路径（K05 电介质极化、电位移 D 与有介质高斯定理）",
+    "title": "今日闯关路线（K05 电介质与有介质高斯定理）",
     "steps": [
       {
-        "title": "1. 三矢量关系",
-        "detail": "总场强 E = E₀ + E'；电极化强度 P = ε₀(εᵣ-1)E；电位移 D = ε₀E + P = ε₀εᵣE"
+        "title": "1. 为何引入 D",
+        "detail": "绕开未知极化电荷，∮D·dS = ∑q₀ 只看自由电荷"
       },
       {
-        "title": "2. 有介质高斯定理",
-        "detail": "∮D·dS = ∑q₀（只计自由电荷！）→ 先求 D → 再求 E = D/(ε₀εᵣ) → 分段积分求 U"
+        "title": "2. 标准三步流",
+        "detail": "先求 D → 再除以 ε₀εᵣ 求 E → 分段积分求 U & 算 σ'"
       },
       {
-        "title": "3. 极化电荷面密度",
-        "detail": "σ' = P·n̂（n̂ 为介质外法线）；E 穿出介质面 σ'>0，穿入介质面 σ'<0"
+        "title": "3. 接/断电源开关",
+        "detail": "满充锁 U vs 锁 Q，以及部分填充串联双层"
       },
       {
-        "title": "4. 插介质状态开关",
-        "detail": "接电源锁 U（满充时 E 不变、D 变 εᵣ 倍）；断电源锁 Q（D 不变、E 降为 1/εᵣ）"
+        "title": "4. 真题与综合闯关",
+        "detail": "2021B 第 13 题 + 习题 02 核心 + 接地介质球壳大题"
       }
     ]
   },
+  "intro_dialogue": [
+    {
+      "role": "teacher",
+      "emoji": "👋",
+      "text": "嗨，今天进入 D005（K05）：**电介质极化、电位移 $\\vec{D}$ 与有介质高斯定理**！左边黑板只留最干净的公式、实验图和原题，右边我就用聊天的方式一句一句带你过。"
+    },
+    {
+      "role": "teacher",
+      "emoji": "🎯",
+      "text": "这节在期末考里特别爱出「有介质球壳求球心电势（2021B 第 13 题）」和「平行板插介质状态变化（习题 02 第 3 题）」。每张卡我都留了点按挖空和 3 秒快检，准备好了就点下面发车！"
+    }
+  ],
   "units": [
     {
       "id": "U1",
       "title": "单元 1：有介质高斯定理与“先求 D → 再求 E → 求 U 与 σ'”标准流",
       "explanation": [
-        "**为什么不能直接拿自由电荷套真空高斯定理？** 放入电介质后，空间总场强 $\\vec{E}=\\vec{E}_0+\\vec{E}'$ 由自由电荷 $q_0$ 和极化电荷 $q'$ 共同决定。如果直接列 $\\oint_S \\vec{E}\\cdot d\\vec{S}=\\frac{1}{\\varepsilon_0}\\sum(q_0+q')$，未知的 $q'$ 会卡在右边算不出来。",
-        "**引入电位移矢量 $\\vec{D}$ 消去极化电荷**：定义 $\\vec{D}=\\varepsilon_0\\vec{E}+\\vec{P}$，利用 $\\oint_S \\vec{P}\\cdot d\\vec{S}=-\\sum q'$，即可得到**有介质的高斯定理**：$$\\oint_S \\vec{D}\\cdot d\\vec{S} = \\sum q_0$$ 右端**只计闭合面内的自由电荷**，彻底绕开极化电荷。",
-        "**对称题固定三步标准流**（各向同性线性均匀介质 $\\vec{D}=\\varepsilon_0\\varepsilon_r\\vec{E}=\\varepsilon\\vec{E}$）：① 对自由电荷列 $\\oint\\vec{D}\\cdot d\\vec{S}=\\sum q_0$ 求出 $\\vec{D}$；② 按各层介电常数分别除以 $\\varepsilon_0\\varepsilon_r$ 求出 $\\vec{E}$；③ 分区段路径积分求电势 $U$，再用 $\\vec{P}=\\varepsilon_0(\\varepsilon_r-1)\\vec{E}=\\frac{\\varepsilon_r-1}{\\varepsilon_r}\\vec{D}$ 求极化电荷。",
-        "**极化电荷面密度正负号铁律**：在电介质表面上 $\\sigma'=\\vec{P}\\cdot\\hat{n}$，其中 **$\\hat{n}$ 永远是该电介质本身的外法线（从介质指向外部）**。",
-        "**快速判号口诀与双层交界面**：沿电场线方向看，**穿入介质的表面 $\\sigma'<0$，穿出介质的表面 $\\sigma'>0$**；若两层介质紧贴，交界面净极化电荷面密度为两侧代数和 $\\sigma'_{\\text{净}} = \\sigma'_{1\\text{外}} + \\sigma'_{2\\text{内}}$。"
+        {
+          "title": "为什么非要多发明一个电位移矢量 D？",
+          "board": [
+            {
+              "label": "真空高斯定理在介质里遇到的死结",
+              "content": "$$\\oint_S \\vec{E}\\cdot d\\vec{S} = \\frac{1}{\\varepsilon_0}\\sum\\big(q_0 + ==q'==\\big)$$\n空间总场强 $\\vec{E} = \\vec{E}_0 + \\vec{E}'$ 同时受自由电荷 $q_0$ 和未知的 ==极化电荷 $q'$== 影响。",
+              "step": 1
+            },
+            {
+              "label": "有介质高斯定理（核心武器）",
+              "content": "定义 $\\vec{D} = \\varepsilon_0\\vec{E} + \\vec{P}$，消去极化电荷后得到：\n$$\\oint_S \\vec{D}\\cdot d\\vec{S} = ==\\sum q_0==$$\n右端**只计闭合面内的自由电荷**！",
+              "step": 2,
+              "accent": true
+            }
+          ],
+          "dialogue": [
+            {
+              "role": "teacher",
+              "emoji": "🤔",
+              "text": "很多同学学到这章最烦的就是：本来一个电场 $\\vec{E}$ 挺清爽，干嘛非要多造一个 $\\vec{D}$？其实是被逼出来的——放进电介质后，介质自己会极化出大量束缚电荷 $q'$，你要算 $\\vec{E}$ 得先知道 $q'$，要算 $q'$ 又得先知道 $\\vec{E}$，直接死循环了！",
+              "cta": "那怎么打破这个死循环？",
+              "board_step": 1
+            },
+            {
+              "role": "teacher",
+              "emoji": "💡",
+              "text": "物理学家干了一件特别聪明的事：把 $\\varepsilon_0\\vec{E}$ 和电极化强度 $\\vec{P}$ 打包成一个辅助矢量 $\\vec{D} = \\varepsilon_0\\vec{E} + \\vec{P}$。巧的是 $\\vec{P}$ 的通量正好等于 $-\\sum q'$，两项一相加，讨厌的 $q'$ 彻底抵消！",
+              "cta": "所以右端只剩自由电荷了！",
+              "board_step": 2
+            },
+            {
+              "role": "tip",
+              "emoji": "✨",
+              "text": "试着点开左边黑板里的两个绿色挖空卡片自测一下：以后只要题目有电介质且高度对称，第一反应绝对不是硬算 $\\vec{E}$，而是直接对自由电荷列 $\\vec{D}$ 的高斯定理。"
+            }
+          ],
+          "plain": "引入 D 就像记账时先把「别人欠你的（自由电荷）」和「内部互借的（极化电荷）」分开，让你不用管内部极化有多复杂，先凭外部已知的自由电荷把账算清。",
+          "analogy": "就像称一箱带冰块的饮料总净重，D 的高斯定理直接把“融化又结冰”的内部极化抵消掉，只称你亲手放进去的自由电荷。",
+          "takeaway": "有介质高斯定理右端只认自由电荷 ∑q₀，这是绕开未知极化电荷的唯一捷径。"
+        },
+        {
+          "title": "对称题固定三步标准流：先 D → 再 E → 后 U 与 P",
+          "board": [
+            {
+              "label": "各向同性线性均匀介质的本构关系",
+              "content": "$$\\vec{D} = \\varepsilon_0\\varepsilon_r\\vec{E} = \\varepsilon\\vec{E} \\implies \\vec{E} = ==\\frac{\\vec{D}}{\\varepsilon_0\\varepsilon_r}==$$",
+              "step": 1,
+              "accent": true
+            },
+            {
+              "label": "固定三步解题流水线",
+              "content": "1. **先求 $\\vec{D}$**：按球/柱/平面对称取高斯面，用 $\\oint\\vec{D}\\cdot d\\vec{S}=\\sum q_0$ 算出全空间 $\\vec{D}$。\n2. **再求 $\\vec{E}$**：按各层介电常数分别除以 $\\varepsilon_0\\varepsilon_r$（真空层除 $\\varepsilon_0$）。\n3. **求 $U$ 与 $\\vec{P}$**：沿路径从终点积向零电势点求 $U$；用 $\\vec{P} = \\varepsilon_0(\\varepsilon_r-1)\\vec{E} = ==\\frac{\\varepsilon_r-1}{\\varepsilon_r}\\vec{D}==$ 求极化强度。",
+              "step": 2
+            }
+          ],
+          "dialogue": [
+            {
+              "role": "teacher",
+              "emoji": "🧭",
+              "text": "有了 $\\vec{D}$ 之后，所有球对称、柱对称、平面对称的电介质大题，全都变成一条傻瓜式流水线。先问你：算出 $\\vec{D}$ 之后，怎么一秒拿到每一层的真实电场 $\\vec{E}$？",
+              "cta": "直接除以这一层的 ε₀εᵣ！",
+              "board_step": 1
+            },
+            {
+              "role": "teacher",
+              "emoji": "🛠️",
+              "text": "太准了！注意**不同介质层只影响第二步的除法**，在对称情形下 $\\vec{D}$ 本身跨过交界面时纹丝不动（因为界面上没有自由电荷），跳变的是 $\\vec{E}$。",
+              "cta": "那第三步求电势 U 有啥坑？",
+              "board_step": 2
+            },
+            {
+              "role": "warn",
+              "emoji": "⚠️",
+              "text": "还记得 D003 错题 `ERR-03` 吗？分段积分求电势 $U(r) = \\int_r^{r_0} \\vec{E}\\cdot d\\vec{l}$，一定要从**所求点积向零电势点**，跨几层介质就拆成几段积分相加，千万别把上下限写反！"
+            }
+          ],
+          "plain": "第一步无视介质算出 D，第二步按房间门牌号（εᵣ）把 D 换算成各屋的 E，第三步顺着路一段一段把 E 积起来算电势。",
+          "analogy": "就像过海关换汇：手里的自由电荷额度（D）一路不变，但进入不同国家（介质层）要除以当地汇率（εᵣ）才能得到当地真实购买力（E）。",
+          "takeaway": "对称电介质大题铁律：先 D → 再分区除以 ε₀εᵣ 得 E → 分段积分求 U。"
+        },
+        {
+          "title": "极化电荷面密度 σ' = P·n̂ 与正负号铁律",
+          "board": [
+            {
+              "label": "表面极化电荷面密度公式",
+              "content": "$$\\sigma' = \\vec{P}\\cdot\\hat{n}$$\n其中 $\\hat{n}$ 永远是 ==该电介质本身的外法线==（从介质内部指向介质外部）。",
+              "step": 1,
+              "accent": true
+            },
+            {
+              "label": "快速判号口诀 & 双层交界面",
+              "content": "- 沿电场线方向看：电场线**穿入**介质面 $\\implies$ ==$\\sigma' < 0$==；**穿出**介质面 $\\implies$ ==$\\sigma' > 0$==。\n- 双层介质紧贴交界面：净极化电荷面密度为两侧代数和\n$$\\sigma'_{\\text{净}} = \\sigma'_{1\\text{外}} + \\sigma'_{2\\text{内}}$$",
+              "step": 2
+            }
+          ],
+          "dialogue": [
+            {
+              "role": "teacher",
+              "emoji": "🧲",
+              "text": "算极化电荷面密度 $\\sigma'$，公式本身超短：$\\sigma' = \\vec{P}\\cdot\\hat{n}$。全班同学 90% 的失分都卡在一个地方——**$\\hat{n}$ 到底朝哪边指？**",
+              "cta": "是从介质指往外面吗？",
+              "board_step": 1
+            },
+            {
+              "role": "teacher",
+              "emoji": "🎯",
+              "text": "没错！拿包在导体球外面的介质球壳（$R_1 < r < R_2$）来说：外表面 $r=R_2$ 离开介质是径向向外 $+\\hat{e}_r$；但内表面 $r=R_1$ 离开介质其实是**朝球心指**（$-\\hat{e}_r$）！",
+              "cta": "有没有一眼就能判正负的土办法？",
+              "board_step": 2
+            },
+            {
+              "role": "tip",
+              "emoji": "✨",
+              "text": "有！想象介质里的小电偶极子顺着电场线排好队：正头朝前、负尾朝后。所以电场线**扎进介质**的那一面全是负尾巴（$\\sigma'<0$），**穿出介质**的那一面全是正脑袋（$\\sigma'>0$）。如果是双层介质贴在一起，各自算完直接加起来就行！"
+            }
+          ],
+          "plain": "顺着电场线走，撞进介质那面带负电，钻出介质那面带正电；两块介质贴一起就把前一块的正脑袋和后一块的负尾巴加起来看谁多。",
+          "analogy": "一排小磁铁顺着风向头尾相接：迎风面露出来的全是尾巴（负），背风面露出来的全是脑袋（正）。",
+          "takeaway": "n̂ 永远指向“离开该介质”的方向；口诀“穿入为负、穿出为正”。"
+        }
       ],
       "pitfalls": [
-        "高频错因 1（直接套真空公式）：看到带电体在介质里就写 $E=\\frac{q}{4\\pi\\varepsilon_0 r^2}$，漏掉分母上的 $\\varepsilon_r$；或者在求球壳内部电势时，误以为“壳内是真空所以球心电势用 $\\varepsilon_0$”，忘了电势是从无穷远跨过外部电介质积进来的（2021 级 B 卷第 13 题原坑）。",
-        "高频错因 2（法线方向搞反）：把球壳内表面 $r=R_1$ 的电介质外法线误当成径向向外 $+\\hat{e}_r$，导致内表面 $\\sigma'$ 正负号写反。记住：对包覆在 $R_1<r<R_2$ 的介质壳而言，$r=R_1$ 处“离开介质”是向球心指（$-\\hat{e}_r$）！",
-        "高频错因 3（概念误区）：有介质高斯定理说的是 $\\vec{D}$ 的**通量**只取决于面内自由电荷，并不等于说任意非对称情形下 $\\vec{D}$ 的分布都与介质无关。只有高度对称且介质分界面与等势面（或场线）贴合时，才能由对称性把 $D$ 提出积分号。"
+        {
+          "title": "2021B 第 13 题原坑：壳内是真空，球心电势用 ε₀ 还是 ε？",
+          "trap": "看到金属球壳内部是真空，顺手把球心电势写成 $U_O = \\frac{q}{4\\pi\\varepsilon_0 R}$。",
+          "fix": "球壳内 $E=0$ 只是说明 $U_O = U(R)$；算 $U(R)$ 必须从 $R$ 积分到 $\\infty$，而这条路径全程都在 ==电容率为 $\\varepsilon$ 的外部介质== 中，所以分母必须是 ==$\\varepsilon$==（即 $U_O = \\frac{q}{4\\pi\\varepsilon R}$）！",
+          "dialogue": [
+            {
+              "role": "warn",
+              "emoji": "🚨",
+              "text": "这是 2021 级 B 卷第 13 题考过的真实陷阱！很多同学一看“壳内真空”，肌肉记忆直接甩出 $\\frac{q}{4\\pi\\varepsilon_0 R}$，当场丢分。"
+            },
+            {
+              "role": "teacher",
+              "emoji": "🛡️",
+              "text": "记住电势的本质是**移动单位正电荷到无穷远做的功**。从球心走到壳壁 $R$ 这一段 $E=0$ 不做功，真正做功的是从 $R$ 走到 $\\infty$ 穿过外部电介质的那一段——所以决定球心电势的是**外面的 $\\varepsilon$**，跟壳里是真空还是油一毛钱关系都没有！",
+              "plain": "屋子里是空的（E=0），但你走出大楼到无穷远得一路涉水（电介质 ε），电势高低看的是出门后涉的水有多深。"
+            }
+          ],
+          "plain": "壳内真空只保证壳内等势，决定电势高低的积分路径在壳外电介质里，所以分母用 ε 而不是 ε₀。"
+        },
+        {
+          "title": "概念与符号双雷：D 通量 ≠ D 分布，内表面法线别画反",
+          "trap": "① 误以为因为 $\\oint\\vec{D}\\cdot d\\vec{S}=\\sum q_0$，所以空间任意一点的 $\\vec{D}$ 都和电介质无关；② 把介质球壳内表面 $r=R_1$ 的外法线画成 $+\\hat{e}_r$。",
+          "fix": "① 高斯定理只说 $\\vec{D}$ 的 ==总通量== 只取决于面内自由电荷，非对称时 $\\vec{D}$ 分布仍与介质有关；② 介质壳内表面 $r=R_1$ 离开介质的方向是 ==$-\\hat{e}_r$（指向球心）==。",
+          "dialogue": [
+            {
+              "role": "warn",
+              "emoji": "🚨",
+              "text": "选择题特别爱考第一条：“空间某点的电位移 $\\vec{D}$ 仅由自由电荷决定”——这句话是**错**的！只有高度对称（比如同心球、同轴柱、平行板）且界面贴合等势面时，才能把 $D$ 提出积分号。"
+            },
+            {
+              "role": "teacher",
+              "emoji": "🧭",
+              "text": "第二条画个草图就能防住：你站在介质壳的肉里面（$R_1 < r < R_2$），想从内壁 $r=R_1$ 钻出去，是不是得往球心方向迈步？所以内表面法线一定是 $-\\hat{e}_r$。"
+            }
+          ],
+          "plain": "通量不变不代表每一点的 D 都不变；站在介质内部往外迈步，内壁是朝球心迈。"
+        }
+      ],
+      "quick_checks": [
+        {
+          "id": "QC1",
+          "title": "3 秒快检：2021B 第 13 题原坑直觉测试",
+          "lead": "来个 3 秒快检！半径 $R$ 的金属薄球壳带 $+q$，壳内真空，壳外是无限大电容率 $\\varepsilon$ 的均匀电介质，球心电势 $U_O$ 等于？",
+          "prompt": "已知金属薄球壳半径为 $R$、带电荷 $+q$，壳内为真空，壳外充满电容率为 $\\varepsilon$ 的无限大均匀电介质（$U_\\infty = 0$），则球心电势 $U_O$ 为：",
+          "options": [
+            "$\\dfrac{q}{4\\pi\\varepsilon_0 R}$",
+            "$\\dfrac{q}{4\\pi\\varepsilon R}$",
+            "$0$"
+          ],
+          "answer": 1,
+          "explanation": "壳内 $E=0$ 为等势区，故 $U_O = U(R) = \\int_R^{\\infty} \\frac{q}{4\\pi\\varepsilon r^2}\\,dr = \\frac{q}{4\\pi\\varepsilon R}$。积分路径全程在外部电介质中，分母必须是 $\\varepsilon$！",
+          "plain": "从球壳表面走到无穷远全程都在介质里，所以电势分母用 ε。"
+        },
+        {
+          "id": "QC2",
+          "title": "3 秒快检：介质壳内表面极化电荷正负号",
+          "lead": "再测一下法线方向和口诀：正电导体球外紧贴包覆一层均匀电介质球壳，内表面 $r=R_1$ 的极化电荷面密度 $\\sigma'_1$ 是正还是负？",
+          "prompt": "半径为 $R_1$ 的导体球带正电荷 $+Q$，球外紧贴包覆一层电介质球壳（$R_1 < r < R_2$），则电介质内表面 $r=R_1$ 处的极化电荷面密度 $\\sigma'_1$：",
+          "options": [
+            "为负（$\\sigma'_1 < 0$）",
+            "为正（$\\sigma'_1 > 0$）",
+            "为零（$\\sigma'_1 = 0$）"
+          ],
+          "answer": 0,
+          "explanation": "电场线从 $+Q$ 径向向外发出，在 $r=R_1$ 处穿入电介质（且此处介质外法线 $\\hat{n}_1 = -\\hat{e}_r$ 与 $\\vec{P}$ 反向），因此 $\\sigma'_1 = \\vec{P}\\cdot\\hat{n}_1 < 0$。",
+          "plain": "正球吸来负的极化电荷，或者用口诀“电场线穿入介质面为负”。"
+        }
       ],
       "widgets": [
         {
           "title": "交互实验：双层电介质同心球壳的 D(r) 与 E(r) 分布",
-          "caption": "拖动 εr1、εr2 并切换内球电荷正负，观察 D(r) 在分界面如何保持连续、E(r) 如何跳变，以及各表面极化电荷的正负号变化。",
-          "html": "<div id=\"d005-sphere-widget\" style=\"border:1px solid #d6dce5;border-radius:12px;padding:16px;background:#f8fafc;font-family:system-ui,-apple-system,sans-serif;color:#1e293b;\"><div style=\"display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:12px;\"><div style=\"font-weight:700;font-size:15px;\">双层电介质同心球壳：$D(r)$ 与 $E(r)$ 分布演示器</div><div style=\"display:flex;gap:6px;flex-wrap:wrap;\"><button type=\"button\" data-q=\"1\" class=\"d005-q-btn\" style=\"padding:5px 10px;border-radius:6px;border:1px solid #2563eb;background:#2563eb;color:#fff;cursor:pointer;font-size:13px;\">内球带 $+Q$</button><button type=\"button\" data-q=\"-1\" class=\"d005-q-btn\" style=\"padding:5px 10px;border-radius:6px;border:1px solid #cbd5e1;background:#fff;color:#334155;cursor:pointer;font-size:13px;\">内球带 $-Q$</button></div></div><div style=\"display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-bottom:12px;\"><label style=\"font-size:13px;display:block;\">内层介质 $\\varepsilon_{r1}$（$R_1 < r < R_2$）：<strong id=\"d005-er1-val\">4.0</strong><input id=\"d005-er1\" type=\"range\" min=\"1\" max=\"6\" step=\"0.5\" value=\"4\" style=\"width:100%;margin-top:4px;\"></label><label style=\"font-size:13px;display:block;\">外层介质 $\\varepsilon_{r2}$（$R_2 < r < R_3$）：<strong id=\"d005-er2-val\">2.0</strong><input id=\"d005-er2\" type=\"range\" min=\"1\" max=\"6\" step=\"0.5\" value=\"2\" style=\"width:100%;margin-top:4px;\"></label></div><svg id=\"d005-sphere-svg\" viewBox=\"0 0 640 230\" style=\"width:100%;height:auto;background:#fff;border:1px solid #e2e8f0;border-radius:8px;display:block;\"></svg><div id=\"d005-sphere-summary\" style=\"margin-top:10px;font-size:13px;line-height:1.6;background:#fff;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;\"></div></div><script>(function(){const root=document.getElementById('d005-sphere-widget');if(!root)return;const er1Input=root.querySelector('#d005-er1'),er2Input=root.querySelector('#d005-er2'),er1Val=root.querySelector('#d005-er1-val'),er2Val=root.querySelector('#d005-er2-val'),svg=root.querySelector('#d005-sphere-svg'),summary=root.querySelector('#d005-sphere-summary'),qBtns=root.querySelectorAll('.d005-q-btn');let qSign=1;function render(){const er1=parseFloat(er1Input.value),er2=parseFloat(er2Input.value);er1Val.textContent=er1.toFixed(1);er2Val.textContent=er2.toFixed(1);const x0=55,xMax=610,yBase=195,yTop=28,rx=r=>x0+(r/4.0)*(xMax-x0),yScale=v=>yBase-Math.min(v,1.05)*(yBase-yTop);let dPath='';for(let i=0;i<=120;i++){const r=1.0+(i/120)*3.0,val=1.0/(r*r);dPath+=(i===0?'M':'L')+rx(r).toFixed(1)+' '+yScale(val).toFixed(1)+' ';}function segPath(rs,re,er){let p='';for(let i=0;i<=40;i++){const r=rs+(i/40)*(re-rs),val=(1.0/(r*r))/er;p+=(i===0?'M':'L')+rx(r).toFixed(1)+' '+yScale(val).toFixed(1)+' ';}return p;}const e1=segPath(1,2,er1),e2=segPath(2,3,er2),e3=segPath(3,4,1),xR1=rx(1),xR2=rx(2),xR3=rx(3),yE1R2=yScale(0.25/er1),yE2R2=yScale(0.25/er2),yE2R3=yScale((1/9)/er2),yE3R3=yScale(1/9);svg.innerHTML=`<rect x=\"${x0}\" y=\"${yTop}\" width=\"${xR1-x0}\" height=\"${yBase-yTop}\" fill=\"#f1f5f9\"/><rect x=\"${xR1}\" y=\"${yTop}\" width=\"${xR2-xR1}\" height=\"${yBase-yTop}\" fill=\"#eff6ff\"/><rect x=\"${xR2}\" y=\"${yTop}\" width=\"${xR3-xR2}\" height=\"${yBase-yTop}\" fill=\"#ecfdf5\"/><rect x=\"${xR3}\" y=\"${yTop}\" width=\"${xMax-xR3}\" height=\"${yBase-yTop}\" fill=\"#ffffff\"/><line x1=\"${x0}\" y1=\"${yBase}\" x2=\"${xMax}\" y2=\"${yBase}\" stroke=\"#64748b\" stroke-width=\"1.5\"/><line x1=\"${x0}\" y1=\"${yBase}\" x2=\"${x0}\" y2=\"${yTop-8}\" stroke=\"#64748b\" stroke-width=\"1.5\"/><line x1=\"${xR1}\" y1=\"${yTop}\" x2=\"${xR1}\" y2=\"${yBase}\" stroke=\"#94a3b8\" stroke-dasharray=\"4 3\"/><line x1=\"${xR2}\" y1=\"${yTop}\" x2=\"${xR2}\" y2=\"${yBase}\" stroke=\"#94a3b8\" stroke-dasharray=\"4 3\"/><line x1=\"${xR3}\" y1=\"${yTop}\" x2=\"${xR3}\" y2=\"${yBase}\" stroke=\"#94a3b8\" stroke-dasharray=\"4 3\"/><text x=\"${(x0+xR1)/2}\" y=\"${yTop+15}\" text-anchor=\"middle\" font-size=\"11\" fill=\"#475569\">导体球</text><text x=\"${(xR1+xR2)/2}\" y=\"${yTop+15}\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1d4ed8\">介质1 (εr1=${er1.toFixed(1)})</text><text x=\"${(xR2+xR3)/2}\" y=\"${yTop+15}\" text-anchor=\"middle\" font-size=\"11\" fill=\"#047857\">介质2 (εr2=${er2.toFixed(1)})</text><text x=\"${(xR3+xMax)/2}\" y=\"${yTop+15}\" text-anchor=\"middle\" font-size=\"11\" fill=\"#475569\">真空 (εr=1)</text><path d=\"${dPath}\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><path d=\"${e1}\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"2.5\"/><path d=\"${e2}\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"2.5\"/><path d=\"${e3}\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"2.5\"/><line x1=\"${xR2}\" y1=\"${yE1R2.toFixed(1)}\" x2=\"${xR2}\" y2=\"${yE2R2.toFixed(1)}\" stroke=\"#dc2626\" stroke-width=\"1.5\" stroke-dasharray=\"3 2\"/><line x1=\"${xR3}\" y1=\"${yE2R3.toFixed(1)}\" x2=\"${xR3}\" y2=\"${yE3R3.toFixed(1)}\" stroke=\"#dc2626\" stroke-width=\"1.5\" stroke-dasharray=\"3 2\"/><text x=\"${x0}\" y=\"${yBase+16}\" text-anchor=\"middle\" font-size=\"11\" fill=\"#475569\">0</text><text x=\"${xR1}\" y=\"${yBase+16}\" text-anchor=\"middle\" font-size=\"11\" fill=\"#475569\">R₁</text><text x=\"${xR2}\" y=\"${yBase+16}\" text-anchor=\"middle\" font-size=\"11\" fill=\"#475569\">R₂</text><text x=\"${xR3}\" y=\"${yBase+16}\" text-anchor=\"middle\" font-size=\"11\" fill=\"#475569\">R₃</text><text x=\"${xMax-6}\" y=\"${yBase+16}\" text-anchor=\"end\" font-size=\"11\" fill=\"#475569\">r</text><rect x=\"440\" y=\"34\" width=\"160\" height=\"44\" rx=\"6\" fill=\"#ffffffcc\" stroke=\"#e2e8f0\"/><line x1=\"450\" y1=\"49\" x2=\"472\" y2=\"49\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><text x=\"478\" y=\"53\" font-size=\"11\" fill=\"#1e293b\">|D(r)|（界面连续）</text><line x1=\"450\" y1=\"67\" x2=\"472\" y2=\"67\" stroke=\"#dc2626\" stroke-width=\"2.5\"/><text x=\"478\" y=\"71\" font-size=\"11\" fill=\"#1e293b\">ε₀|E(r)|（界面跳变）</text>`;const s1In=-qSign*(er1-1)/er1,sNetR2=qSign*((1/er2)-(1/er1)),s2Out=qSign*(er2-1)/er2,fmt=v=>Math.abs(v)<1e-6?'0（无极化电荷）':(v>0?`+${v.toFixed(3)}（正）`:`${v.toFixed(3)}（负）`);summary.innerHTML=`<div><strong>关键观察</strong>：自由电荷仅在 $r=R_1$，所以 $r>R_1$ 区域 <strong>$|D(r)| = |Q|/(4\\pi r^2)$ 全程光滑连续</strong>；但 $|E(r)| = |D(r)|/(\\varepsilon_0\\varepsilon_r)$ 在 $R_2$ 和 $R_3$ 界面处发生明显跳变。</div><div style=\"margin-top:4px;\">极化电荷面密度系数（相对 $|Q|/(4\\pi r^2)$）：内表面 $r=R_1$ 为 <strong>${fmt(s1In)}</strong>；交界面 $r=R_2$ 净值为 <strong>${fmt(sNetR2)}</strong>；外表面 $r=R_3$ 为 <strong>${fmt(s2Out)}</strong>。</div>`;}er1Input.addEventListener('input',render);er2Input.addEventListener('input',render);qBtns.forEach(btn=>{btn.addEventListener('click',()=>{qSign=parseInt(btn.dataset.q,10);qBtns.forEach(b=>{const a=b===btn;b.style.background=a?'#2563eb':'#fff';b.style.color=a?'#fff':'#334155';b.style.borderColor=a?'#2563eb':'#cbd5e1';});render();});});render();})();</script>"
+          "caption": "拖动 εr1、εr2 并切换内球电荷正负，亲眼观察 D(r) 如何在分界面保持连续、E(r) 如何跳变，以及交界面净极化电荷正负号反转。",
+          "dialogue": [
+            {
+              "role": "teacher",
+              "emoji": "🎛️",
+              "text": "光看公式容易晕，来动手玩一下左边黑板的演示器！现在默认 $\\varepsilon_{r1} = 4.0 > \\varepsilon_{r2} = 2.0$，先看绿线 $|D(r)|$ 和红线 $\\varepsilon_0|E(r)|$ 在 $R_2$ 和 $R_3$ 处有什么不同？",
+              "cta": "绿线丝滑连续，红线断崖跳变！"
+            },
+            {
+              "role": "tip",
+              "emoji": "👀",
+              "text": "再试着把 $\\varepsilon_{r2}$ 拖到比 $\\varepsilon_{r1}$ 更大（比如 $\\varepsilon_{r1}=2.0, \\varepsilon_{r2}=5.0$），盯紧下面读数里**交界面 $r=R_2$ 的净极化电荷**：符号立刻从正翻成了负！等会儿变式题 V1 就会考这个规律。"
+            }
+          ],
+          "plain": "拖动 εr1 和 εr2，看绿线 D(r) 永远光滑连续，而红线 E(r) 在介质分界面处跳变；当 εr1 与 εr2 大小关系反转时，交界面净极化电荷也随之变号。",
+          "html": "<div id=\"d005-sphere-widget\" style=\"border:1px solid var(--border);border-radius:12px;padding:14px;background:var(--surface-soft);color:var(--text);\">\n  <div style=\"display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:10px;\">\n    <div style=\"font-weight:700;font-size:14px;\">双层电介质同心球壳：D(r) 与 E(r) 分布</div>\n    <div style=\"display:flex;gap:6px;flex-wrap:wrap;\">\n      <button type=\"button\" data-q=\"1\" class=\"d005-q-btn\" style=\"padding:4px 10px;border-radius:999px;border:1px solid var(--accent);background:var(--accent);color:#fff;cursor:pointer;font-size:12px;font-weight:600;\">内球带 +Q</button>\n      <button type=\"button\" data-q=\"-1\" class=\"d005-q-btn\" style=\"padding:4px 10px;border-radius:999px;border:1px solid var(--border);background:var(--surface);color:var(--text);cursor:pointer;font-size:12px;font-weight:600;\">内球带 -Q</button>\n    </div>\n  </div>\n  <div style=\"display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin-bottom:10px;\">\n    <label style=\"font-size:12.5px;display:block;\">内层介质 εr1 (R1 &lt; r &lt; R2)：<strong id=\"d005-er1-val\">4.0</strong>\n      <input id=\"d005-er1\" type=\"range\" min=\"1\" max=\"6\" step=\"0.5\" value=\"4\" style=\"width:100%;margin-top:4px;accent-color:var(--accent);\">\n    </label>\n    <label style=\"font-size:12.5px;display:block;\">外层介质 εr2 (R2 &lt; r &lt; R3)：<strong id=\"d005-er2-val\">2.0</strong>\n      <input id=\"d005-er2\" type=\"range\" min=\"1\" max=\"6\" step=\"0.5\" value=\"2\" style=\"width:100%;margin-top:4px;accent-color:var(--accent);\">\n    </label>\n  </div>\n  <svg id=\"d005-sphere-svg\" viewBox=\"0 0 640 230\" style=\"width:100%;height:auto;background:#FFFFFF;border:1px solid var(--border);border-radius:8px;display:block;\"></svg>\n  <div id=\"d005-sphere-readout\" style=\"margin-top:10px;font-size:12.5px;line-height:1.6;background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:9px 11px;color:var(--text);\"></div>\n</div>\n<script>\n(function(){\n  const root = document.getElementById('d005-sphere-widget');\n  if(!root) return;\n  const er1Input = root.querySelector('#d005-er1');\n  const er2Input = root.querySelector('#d005-er2');\n  const er1Val = root.querySelector('#d005-er1-val');\n  const er2Val = root.querySelector('#d005-er2-val');\n  const svg = root.querySelector('#d005-sphere-svg');\n  const summary = root.querySelector('#d005-sphere-readout');\n  const qBtns = root.querySelectorAll('.d005-q-btn');\n  let qSign = 1;\n\n  function render(){\n    const er1 = parseFloat(er1Input.value);\n    const er2 = parseFloat(er2Input.value);\n    er1Val.textContent = er1.toFixed(1);\n    er2Val.textContent = er2.toFixed(1);\n\n    const x0 = 55, xMax = 610, yBase = 195, yTop = 28;\n    const rx = r => x0 + (r / 4.0) * (xMax - x0);\n    const yScale = v => yBase - Math.min(v, 1.05) * (yBase - yTop);\n\n    let dPath = '';\n    for(let i=0;i<=120;i++){\n      const r = 1.0 + (i/120)*3.0;\n      const val = 1.0 / (r * r);\n      const px = rx(r).toFixed(1), py = yScale(val).toFixed(1);\n      dPath += (i===0 ? 'M' : 'L') + px + ' ' + py + ' ';\n    }\n\n    function segPath(rStart, rEnd, er){\n      let p = '';\n      for(let i=0;i<=40;i++){\n        const r = rStart + (i/40)*(rEnd - rStart);\n        const val = (1.0 / (r * r)) / er;\n        const px = rx(r).toFixed(1), py = yScale(val).toFixed(1);\n        p += (i===0 ? 'M' : 'L') + px + ' ' + py + ' ';\n      }\n      return p;\n    }\n    const e1 = segPath(1.0, 2.0, er1);\n    const e2 = segPath(2.0, 3.0, er2);\n    const e3 = segPath(3.0, 4.0, 1.0);\n\n    const xR1 = rx(1), xR2 = rx(2), xR3 = rx(3);\n    const yE1R2 = yScale(0.25 / er1), yE2R2 = yScale(0.25 / er2);\n    const yE2R3 = yScale((1/9) / er2), yE3R3 = yScale(1/9);\n\n    svg.innerHTML = `\n      <rect x=\"${x0}\" y=\"${yTop}\" width=\"${xR1-x0}\" height=\"${yBase-yTop}\" fill=\"#F1EFE9\"/>\n      <rect x=\"${xR1}\" y=\"${yTop}\" width=\"${xR2-xR1}\" height=\"${yBase-yTop}\" fill=\"#E6EFEA\"/>\n      <rect x=\"${xR2}\" y=\"${yTop}\" width=\"${xR3-xR2}\" height=\"${yBase-yTop}\" fill=\"#FAF1E2\"/>\n      <rect x=\"${xR3}\" y=\"${yTop}\" width=\"${xMax-xR3}\" height=\"${yBase-yTop}\" fill=\"#FFFFFF\"/>\n      <line x1=\"${x0}\" y1=\"${yBase}\" x2=\"${xMax}\" y2=\"${yBase}\" stroke=\"#66726B\" stroke-width=\"1.5\"/>\n      <line x1=\"${x0}\" y1=\"${yBase}\" x2=\"${x0}\" y2=\"${yTop-8}\" stroke=\"#66726B\" stroke-width=\"1.5\"/>\n      <line x1=\"${xR1}\" y1=\"${yTop}\" x2=\"${xR1}\" y2=\"${yBase}\" stroke=\"#9BA8A1\" stroke-dasharray=\"4 3\"/>\n      <line x1=\"${xR2}\" y1=\"${yTop}\" x2=\"${xR2}\" y2=\"${yBase}\" stroke=\"#9BA8A1\" stroke-dasharray=\"4 3\"/>\n      <line x1=\"${xR3}\" y1=\"${yTop}\" x2=\"${xR3}\" y2=\"${yBase}\" stroke=\"#9BA8A1\" stroke-dasharray=\"4 3\"/>\n      <text x=\"${(x0+xR1)/2}\" y=\"${yTop+15}\" text-anchor=\"middle\" font-size=\"11\" fill=\"#4B5563\">导体球</text>\n      <text x=\"${(xR1+xR2)/2}\" y=\"${yTop+15}\" text-anchor=\"middle\" font-size=\"11\" fill=\"#234032\">介质1 (εr1=${er1.toFixed(1)})</text>\n      <text x=\"${(xR2+xR3)/2}\" y=\"${yTop+15}\" text-anchor=\"middle\" font-size=\"11\" fill=\"#9A6B2F\">介质2 (εr2=${er2.toFixed(1)})</text>\n      <text x=\"${(xR3+xMax)/2}\" y=\"${yTop+15}\" text-anchor=\"middle\" font-size=\"11\" fill=\"#4B5563\">真空 (εr=1)</text>\n      <path d=\"${dPath}\" fill=\"none\" stroke=\"#2F5241\" stroke-width=\"2.6\"/>\n      <path d=\"${e1}\" fill=\"none\" stroke=\"#A95A42\" stroke-width=\"2.6\"/>\n      <path d=\"${e2}\" fill=\"none\" stroke=\"#A95A42\" stroke-width=\"2.6\"/>\n      <path d=\"${e3}\" fill=\"none\" stroke=\"#A95A42\" stroke-width=\"2.6\"/>\n      <line x1=\"${xR2}\" y1=\"${yE1R2.toFixed(1)}\" x2=\"${xR2}\" y2=\"${yE2R2.toFixed(1)}\" stroke=\"#A95A42\" stroke-width=\"1.5\" stroke-dasharray=\"3 2\"/>\n      <line x1=\"${xR3}\" y1=\"${yE2R3.toFixed(1)}\" x2=\"${xR3}\" y2=\"${yE3R3.toFixed(1)}\" stroke=\"#A95A42\" stroke-width=\"1.5\" stroke-dasharray=\"3 2\"/>\n      <text x=\"${x0}\" y=\"${yBase+16}\" text-anchor=\"middle\" font-size=\"11\" fill=\"#4B5563\">0</text>\n      <text x=\"${xR1}\" y=\"${yBase+16}\" text-anchor=\"middle\" font-size=\"11\" fill=\"#4B5563\">R₁</text>\n      <text x=\"${xR2}\" y=\"${yBase+16}\" text-anchor=\"middle\" font-size=\"11\" fill=\"#4B5563\">R₂</text>\n      <text x=\"${xR3}\" y=\"${yBase+16}\" text-anchor=\"middle\" font-size=\"11\" fill=\"#4B5563\">R₃</text>\n      <text x=\"${xMax-6}\" y=\"${yBase+16}\" text-anchor=\"end\" font-size=\"11\" fill=\"#4B5563\">r</text>\n      <rect x=\"442\" y=\"34\" width=\"158\" height=\"44\" rx=\"6\" fill=\"#ffffffdd\" stroke=\"#DFDDD4\"/>\n      <line x1=\"452\" y1=\"49\" x2=\"474\" y2=\"49\" stroke=\"#2F5241\" stroke-width=\"2.6\"/>\n      <text x=\"480\" y=\"53\" font-size=\"11\" fill=\"#222B26\">|D(r)|（界面连续）</text>\n      <line x1=\"452\" y1=\"67\" x2=\"474\" y2=\"67\" stroke=\"#A95A42\" stroke-width=\"2.6\"/>\n      <text x=\"480\" y=\"71\" font-size=\"11\" fill=\"#222B26\">ε₀|E(r)|（界面跳变）</text>\n    `;\n\n    const s1In = -qSign * (er1 - 1) / er1;\n    const sNetR2 = qSign * ((1 / er2) - (1 / er1));\n    const s2Out = qSign * (er2 - 1) / er2;\n    const fmtSign = v => (Math.abs(v) < 1e-6 ? '0（无极化电荷）' : (v > 0 ? `+${v.toFixed(3)}（正）` : `${v.toFixed(3)}（负）`));\n\n    summary.innerHTML =\n      `<div><strong>实时观察</strong>：自由电荷只在 r = R₁，所以 r &gt; R₁ 区域 <strong>|D(r)| = |Q|/(4πr²) 全程光滑连续</strong>；而 |E(r)| = |D(r)|/(ε₀εᵣ) 在 R₂ 和 R₃ 界面处发生明显跳变。</div>` +\n      `<div style=\"margin-top:4px;\">极化电荷面密度系数（相对 |Q|/(4πr²)）：内表面 r = R₁ 为 <strong>${fmtSign(s1In)}</strong>；交界面 r = R₂ 净值为 <strong>${fmtSign(sNetR2)}</strong>；外表面 r = R₃ 为 <strong>${fmtSign(s2Out)}</strong>。</div>`;\n  }\n\n  er1Input.addEventListener('input', render);\n  er2Input.addEventListener('input', render);\n  qBtns.forEach(btn => {\n    btn.addEventListener('click', () => {\n      qSign = parseInt(btn.dataset.q, 10);\n      qBtns.forEach(b => {\n        const active = b === btn;\n        b.style.background = active ? 'var(--accent)' : 'var(--surface)';\n        b.style.color = active ? '#fff' : 'var(--text)';\n        b.style.borderColor = active ? 'var(--accent)' : 'var(--border)';\n      });\n      render();\n    });\n  });\n  render();\n})();\n</script>"
         }
       ],
       "examples": [
@@ -67,26 +272,40 @@
           "title": "例题 1：无限大均匀电介质包围带电金属球壳（2021B 真题核心）",
           "source": "改编自 2021 级大学物理（二）B 卷第 13 题 & 第 15 章课件",
           "prompt": "一个半径为 $R$ 的金属薄球壳，均匀带有自由电荷 $+q$（$q>0$）。球壳内部为真空，球壳外部充满电容率为 $\\varepsilon = \\varepsilon_0\\varepsilon_r$ 的无限大各向同性均匀电介质（以无穷远处为电势零点）。求：\n（1）空间各处的电位移 $\\vec{D}(r)$ 和电场强度 $\\vec{E}(r)$；\n（2）球壳球心 $O$ 处的电势 $U_O$；\n（3）紧贴金属球壳外表面的电介质内表面上的极化电荷面密度 $\\sigma'$ 及总极化电荷 $q'$。",
+          "opening": "拿到带电介质的球对称大题，咱就按刚学的“三步流水线”走一遍。看左边黑板的题干，第一步先绕开极化电荷求 $\\vec{D}(r)$，你想好高斯面怎么取了吗？点下面跟我核对！",
+          "opening_emoji": "🧭",
           "steps": [
             {
-              "action": "先求 $\\vec{D}(r)$：由于球对称，做半径为 $r$ 的同心球高斯面。当 $r < R$ 时，面内自由电荷 $\\sum q_0 = 0 \\implies D = 0$；当 $r > R$ 时，$D\\cdot 4\\pi r^2 = q \\implies \\vec{D}(r) = \\frac{q}{4\\pi r^2}\\hat{e}_r$。",
-              "reason": "有介质高斯定理 $\\oint \\vec{D}\\cdot d\\vec{S} = \\sum q_0$ 只看面内自由电荷，先求 $\\vec{D}$ 可彻底避开未知的极化电荷。"
+              "action": "先求 $\\vec{D}(r)$：做半径为 $r$ 的同心球高斯面。当 $r < R$ 时 $\\sum q_0 = 0 \\implies D = 0$；当 $r > R$ 时 $D\\cdot 4\\pi r^2 = q \\implies \\vec{D}(r) = \\frac{q}{4\\pi r^2}\\hat{e}_r$。",
+              "board": "$$r < R:\\; D = 0; \\qquad r > R:\\; \\vec{D}(r) = \\frac{q}{4\\pi r^2}\\hat{e}_r$$",
+              "talk": "第一步：球对称，取半径为 $r$ 的同心球高斯面。壳内没自由电荷所以 $D=0$；壳外包住了自由电荷 $+q$，直接 $D\\cdot 4\\pi r^2 = q$，干脆利落！",
+              "reason": "有介质高斯定理 $\\oint \\vec{D}\\cdot d\\vec{S} = \\sum q_0$ 只看面内自由电荷，先求 $\\vec{D}$ 彻底避开未知的极化电荷。",
+              "plain": "先不管介质，只数高斯球面里包了多少自由电荷，直接算出 D。"
             },
             {
-              "action": "再由 $\\vec{E} = \\vec{D}/\\varepsilon$ 分区求 $\\vec{E}(r)$：当 $r < R$（壳内真空且无电荷）时，$E = 0$；当 $r > R$（电容率为 $\\varepsilon$ 的均匀介质）时，$\\vec{E}(r) = \\frac{q}{4\\pi\\varepsilon r^2}\\hat{e}_r$。",
-              "reason": "金属壳静电平衡使壳内场强恒为零；壳外介质极化削弱了总场强，分母是 $\\varepsilon = \\varepsilon_0\\varepsilon_r$ 而非 $\\varepsilon_0$。"
+              "action": "再由 $\\vec{E} = \\vec{D}/\\varepsilon$ 分区求 $\\vec{E}(r)$：当 $r < R$ 时 $E = 0$；当 $r > R$ 时 $\\vec{E}(r) = \\frac{q}{4\\pi\\varepsilon r^2}\\hat{e}_r$。",
+              "board": "$$r < R:\\; E = 0; \\qquad r > R:\\; \\vec{E}(r) = \\frac{q}{4\\pi\\varepsilon r^2}\\hat{e}_r$$",
+              "talk": "第二步换算成真实场强 $\\vec{E}$：壳内还是 $0$，壳外是电容率为 $\\varepsilon$ 的均匀介质，把 $D$ 除以 $\\varepsilon$ 就行，注意分母是 $\\varepsilon = \\varepsilon_0\\varepsilon_r$。",
+              "reason": "金属壳静电平衡使壳内场强恒为零；壳外介质极化削弱了总场强，分母是 $\\varepsilon$ 而非 $\\varepsilon_0$。",
+              "plain": "壳外泡在介质里，场强被削弱了 εᵣ 倍。"
             },
             {
               "action": "积分求球心电势 $U_O$：壳内 $E=0$ 为等势区，故 $U_O = U(R) = \\int_R^{\\infty} E(r)\\,dr = \\int_R^{\\infty} \\frac{q}{4\\pi\\varepsilon r^2}\\,dr = \\frac{q}{4\\pi\\varepsilon R}$。",
-              "reason": "求某点电势必须从该点积分到电势零点（$\\infty$）。虽然球心在真空中，但从 $R$ 到 $\\infty$ 的路径全程都在电容率为 $\\varepsilon$ 的介质中，因此分母必须是 $\\varepsilon$！"
+              "board": "$$U_O = U(R) = \\int_R^{\\infty} \\frac{q}{4\\pi\\varepsilon r^2}\\,dr = \\frac{q}{4\\pi\\varepsilon R}$$",
+              "talk": "第三步算球心电势 $U_O$，这就是 2021B 第 13 题的真题核心！壳内等势所以 $U_O = U(R)$，而从 $R$ 积到 $\\infty$ 全程走的是外部介质，所以结果分母稳稳是 $\\varepsilon$。",
+              "reason": "求某点电势必须从该点积分到电势零点（$\\infty$）；虽然球心在真空中，但积分路径全程在电容率为 $\\varepsilon$ 的介质中。",
+              "plain": "从球心到壳壁不花力气，真正做功的是从壳壁一路穿过外部介质走到无穷远。"
             },
             {
-              "action": "求极化电荷面密度 $\\sigma'$ 与总极化电荷 $q'$：在 $r=R^+$ 处，$\\vec{P} = \\frac{\\varepsilon_r-1}{\\varepsilon_r}\\vec{D} = \\frac{\\varepsilon_r-1}{\\varepsilon_r}\\frac{q}{4\\pi R^2}\\hat{e}_r$。此处电介质的外法线指向球心（$\\hat{n} = -\\hat{e}_r$），故 $\\sigma' = \\vec{P}\\cdot\\hat{n} = -\\frac{\\varepsilon_r-1}{\\varepsilon_r}\\frac{q}{4\\pi R^2}$，总极化电荷 $q' = \\sigma'\\cdot 4\\pi R^2 = -\\left(1-\\frac{1}{\\varepsilon_r}\\right)q$。",
-              "reason": "电场线从正电金属球穿入电介质内表面，必然感应出负的极化电荷；且 $|q'| < q$，它只能部分削弱自由电荷的电场，不能像导体那样完全抵消。"
+              "action": "求极化电荷面密度 $\\sigma'$ 与总极化电荷 $q'$：在 $r=R^+$ 处 $\\vec{P} = \\frac{\\varepsilon_r-1}{\\varepsilon_r}\\frac{q}{4\\pi R^2}\\hat{e}_r$，介质外法线 $\\hat{n} = -\\hat{e}_r$，故 $\\sigma' = -\\frac{\\varepsilon_r-1}{\\varepsilon_r}\\frac{q}{4\\pi R^2}$，$q' = -\\left(1-\\frac{1}{\\varepsilon_r}\\right)q$。",
+              "board": "$$\\sigma' = \\vec{P}\\cdot(-\\hat{e}_r) = -\\frac{\\varepsilon_r-1}{\\varepsilon_r}\\frac{q}{4\\pi R^2}, \\qquad q' = -\\left(1-\\frac{1}{\\varepsilon_r}\\right)q$$",
+              "talk": "最后收尾算极化电荷：在 $r=R^+$ 处，离开介质是指向球心（$-\\hat{e}_r$），点乘带出负号。总极化电荷 $q'$ 的绝对值永远比自由电荷 $q$ 小，因为电介质只能部分削弱电场，不能像导体那样全抵消。",
+              "reason": "电场线从正电金属球穿入电介质内表面，必然感应出负的极化电荷；且 $|q'| < q$。",
+              "plain": "正球壳紧贴着一圈负的极化电荷，但电量没自由电荷多，只是部分削弱。"
             }
           ],
-          "check": "用真空高斯定理反验：把自由电荷 $q$ 与极化电荷 $q'$ 相加，得净电荷 $q+q' = q/\\varepsilon_r$，代入真空高斯定理得 $E = \\frac{q/\\varepsilon_r}{4\\pi\\varepsilon_0 r^2} = \\frac{q}{4\\pi\\varepsilon r^2}$，与第（2）步完全一致！",
-          "boundaries": "若把壳内真空换成另一种电介质，由于壳内始终 $E=0$，所有结论完全不变；但若壳外电介质不是无限大而是有限厚球壳（外半径 $R_2$），则求 $U_O$ 时必须分段积分：$\\int_R^{R_2} E_{\\text{介质}}dr + \\int_{R_2}^{\\infty} E_{\\text{真空}}dr$。"
+          "check": "用真空高斯定理反验：净电荷 $q+q' = q/\\varepsilon_r$，代入真空高斯定理得 $E = \\frac{q/\\varepsilon_r}{4\\pi\\varepsilon_0 r^2} = \\frac{q}{4\\pi\\varepsilon r^2}$，与第（2）步严丝合缝！",
+          "boundaries": "若把壳外电介质改为有限厚球壳（外半径 $R_2$），则求 $U_O$ 必须拆成两段积分：$\\int_R^{R_2} E_{\\text{介质}}dr + \\int_{R_2}^{\\infty} E_{\\text{真空}}dr$（马上的练习 A1 就考这个！）。"
         }
       ],
       "exercises": [
@@ -132,22 +351,156 @@
       "id": "U2",
       "title": "单元 2：平行板插电介质——“接电源”与“断电源”状态变化及部分填充",
       "explanation": [
-        "**第一步永远先找“不变量”**：遇到“平行板电容器插入电介质后各物理量怎么变”，不要死背表格，先看电路开关：**始终接恒压电源 $\\implies U$ 锁定不变**；**充电后断开电源 $\\implies Q$（及 $\\sigma_0=Q/S$）锁定不变**。",
-        "**满充 · 接电源推导链（锁 $U$）**：$U=U_0 \\implies E=U_0/d=E_0$（不变）$\\implies D=\\varepsilon_0\\varepsilon_r E_0 = \\varepsilon_r D_0$（变大 $\\varepsilon_r$ 倍）$\\implies \\sigma = D = \\varepsilon_r\\sigma_0$（电源向极板补充电荷）。",
-        "**满充 · 断电源推导链（锁 $Q$）**：$\\sigma=\\sigma_0 \\implies D=\\sigma_0=D_0$（不变）$\\implies E=D_0/(\\varepsilon_0\\varepsilon_r)=E_0/\\varepsilon_r$（降为 $1/\\varepsilon_r$）$\\implies U=Ed=U_0/\\varepsilon_r$。",
-        "**部分厚度填充（串联双层）核心关系**：只插入厚度 $d_1<d$ 的介质板时，空气与介质交界面无自由电荷，因此无论接不接电源，**两层电位移始终相等：$D_1=D_2=\\sigma$**，即 $E_1=\\varepsilon_r E_2$。",
-        "**部分填充接电源的防坑提醒**：串联插入且始终接电源（$U_0$ 固定）时，总电压 $U_0=E_1(d-d_1)+E_2 d_1$ 重新分配，导致**空气层场强 $E_1$ 变大、介质层场强 $E_2$ 变小**，绝不能机械套用满充时的“$E$ 不变”！"
+        {
+          "title": "平行板插介质别背表：第一步永远先锁“不变量”！",
+          "board": [
+            {
+              "label": "满充 · 始终接恒压电源（锁 U = U₀）",
+              "content": "$U = U_0 \\implies E = \\frac{U_0}{d} = ==E_0\\text{（不变）}== \\implies D = \\varepsilon_0\\varepsilon_r E_0 = ==\\varepsilon_r D_0== \\implies \\sigma = \\varepsilon_r\\sigma_0$",
+              "step": 1,
+              "accent": true
+            },
+            {
+              "label": "满充 · 先断开电源（锁 Q = Q₀）",
+              "content": "$\\sigma = \\sigma_0 \\implies D = \\sigma_0 = ==D_0\\text{（不变）}== \\implies E = \\frac{D_0}{\\varepsilon_0\\varepsilon_r} = ==\\frac{E_0}{\\varepsilon_r}== \\implies U = \\frac{U_0}{\\varepsilon_r}$",
+              "step": 2
+            }
+          ],
+          "dialogue": [
+            {
+              "role": "teacher",
+              "emoji": "🔌",
+              "text": "平行板电容器插电介质是选择题常客，很多人试图死背一张 $2\\times 6$ 的变化表，考场上一紧张全记混了。其实只要抓一个开关：**电源接没接着？**",
+              "cta": "始终接电源锁 U，怎么往下推？",
+              "board_step": 1
+            },
+            {
+              "role": "teacher",
+              "emoji": "⚡",
+              "text": "接电源就锁死 $U = U_0$！满充均匀介质时 $E = U_0/d$ 纹丝不动。为什么介质极化没把 $E$ 削弱？因为**电源立刻往极板补了 $(\\varepsilon_r - 1)\\sigma_0$ 的自由电荷**，把极化电荷的削弱作用刚好抵消，所以 $D$ 和 $\\sigma$ 全都暴涨 $\\varepsilon_r$ 倍！",
+              "cta": "那断开电源呢？",
+              "board_step": 2
+            },
+            {
+              "role": "teacher",
+              "emoji": "🔒",
+              "text": "断电源后极板成了孤岛，自由电荷 $Q$ 跑不掉也补不进来，所以锁死 $D = \\sigma_0$ 不变！没人补电，极化电荷就把板间场强硬生生削成 $E_0 / \\varepsilon_r$，电压 $U$ 也跟着降成 $U_0 / \\varepsilon_r$。"
+            }
+          ],
+          "plain": "接电源就像有人一直帮你稳住水位（U 不变），往里塞海绵（介质）后水泵会自动补水（Q、D 变大）；断电源就像关掉水龙头（Q 不变），海绵一吸水，水位（E、U）直接下降。",
+          "analogy": "接电源 = 恒压水泵自动补水；断电源 = 封死水箱自生自灭。",
+          "takeaway": "永远先找不变量：接电源锁 U（满充 E 不变、D 变 εᵣ 倍）；断电源锁 Q（D 不变、E 降为 1/εᵣ）。"
+        },
+        {
+          "title": "部分厚度填充（串联双层）：千万别套“接电源 E 不变”！",
+          "board": [
+            {
+              "label": "串联双层铁律（空气 + 厚 d₁ 介质）",
+              "content": "空气与介质交界面无自由电荷 $\\implies$ 无论接不接电源，两层电位移始终相等：\n$$==D_1 = D_2 = \\sigma== \\implies E_1 = \\varepsilon_r E_2$$",
+              "step": 1,
+              "accent": true
+            },
+            {
+              "label": "始终接电源（U₀ 固定）时的场强重分配",
+              "content": "由 $U_0 = E_1(d - d_1) + E_2 d_1$ 联立 $E_2 = E_1/\\varepsilon_r$：\n- 空气层场强 $E'_1 = \\frac{U_0}{d - d_1 + d_1/\\varepsilon_r}$ 比原来 $E_0$ ==变大==！\n- 介质层场强 $E'_2 = E'_1/\\varepsilon_r$ 比原来 $E_0$ ==变小==。",
+              "step": 2
+            }
+          ],
+          "dialogue": [
+            {
+              "role": "teacher",
+              "emoji": "🧱",
+              "text": "刚才的“接电源 $E$ 不变”有个前提——电介质必须**充满**整块板间。如果只塞进去一半厚度的介质板（空气层 + 介质层串联），还能说 $E$ 不变吗？",
+              "cta": "不能吧？两层介电常数不一样了！",
+              "board_step": 1
+            },
+            {
+              "role": "teacher",
+              "emoji": "💡",
+              "text": "太敏锐了！因为空气和介质交界面上没有自由电荷，垂直穿过界面的电位移必须连续，所以**$D_1 = D_2$ 才是真正不变的铁律**，换算过来就是空气层场强永远是介质层的 $\\varepsilon_r$ 倍（$E_1 = \\varepsilon_r E_2$）。",
+              "cta": "那总电压 U₀ 不变，空气层场强会变大？",
+              "board_step": 2
+            },
+            {
+              "role": "tip",
+              "emoji": "⚡",
+              "text": "对！介质层把一部分电压“让”了出来，总电压 $U_0$ 又被电源死死按住，结果剩下那段空气层被迫扛下了更陡的电势降——这就是工程里高压绝缘体中一旦混入小气泡，气泡反而最先被击穿的物理原因！"
+            }
+          ],
+          "plain": "串联塞进半块介质后，介质自己分走的电压变少了，剩下的空气层就得顶上更多电压，所以空气层里的电场反而比没插板前更猛。",
+          "analogy": "两个人合抬一根固定高度的担子，高个子（介质）一蹲下，矮个子（空气层）肩膀上的压力反而瞬间暴增。",
+          "takeaway": "部分厚度串联填充：统一用 D₁ = D₂ 和 U = E₁d_空 + E₂d_介 联立，接电源时空气层场强反而变大。"
+        }
       ],
       "pitfalls": [
-        "高频错因 1（接/断电源套反）：没看清题干里的“始终与电源相连”还是“充电后断开电源”，一看到插电介质就默认 $E$ 变为 $E_0/\\varepsilon_r$。",
-        "高频错因 2（部分填充滥用满充结论）：在只插一半厚度电介质且接电源的题目里，误以为空气层和介质层场强还是 $U_0/d$；正确做法是统一利用 $D_1 = D_2$ 和 $U_0 = E_1 d_{\\text{空}} + E_2 d_{\\text{介}}$ 联立求解。",
-        "高频错因 3（极化电荷公式混用）：记住 $\\sigma' = \\vec{P}\\cdot\\hat{n}$ 的两个等价写法：$P = \\varepsilon_0(\\varepsilon_r-1)E$（接电源已知 $E$ 时最好用）与 $P = \\frac{\\varepsilon_r-1}{\\varepsilon_r}D$（断电源已知 $D=\\sigma_0$ 时最好用）。"
+        {
+          "title": "极化电荷面密度 σ' 两个等价写法，怎么挑才不绕弯？",
+          "trap": "接电源的题硬去套 $P = \\frac{\\varepsilon_r-1}{\\varepsilon_r}D$，却忘了此时 $D$ 已经变成 $\\varepsilon_r D_0$，结果漏乘一个 $\\varepsilon_r$。",
+          "fix": "记住 $P$ 的两副面孔：接电源已知 $E = E_0$ 时直接用 ==$P = \\varepsilon_0(\\varepsilon_r - 1)E_0 = (\\varepsilon_r - 1)\\sigma_0$==；断电源已知 $D = D_0$ 时直接用 ==$P = \\frac{\\varepsilon_r - 1}{\\varepsilon_r}D_0 = \\frac{\\varepsilon_r - 1}{\\varepsilon_r}\\sigma_0$==。",
+          "dialogue": [
+            {
+              "role": "warn",
+              "emoji": "🚨",
+              "text": "这两个公式本质完全等价，但考场上选错一个特别容易漏掉倍数！接电源时 $E$ 是现成不变量，选含 $E$ 的那个；断电源时 $D$ 是现成不变量，选含 $D$ 的那个。"
+            },
+            {
+              "role": "teacher",
+              "emoji": "🎯",
+              "text": "顺便再检查一下正负号：靠近**正极板**的那一面电介质，电场线是穿进去的，所以 $\\sigma'$ 永远带**负号**；靠近负极板的那一面带正号。"
+            }
+          ],
+          "plain": "谁不变就用含谁的公式算 P：接电源用 E，断电源用 D，一步到位不绕弯。"
+        }
+      ],
+      "quick_checks": [
+        {
+          "id": "QC3",
+          "title": "3 秒快检：《习题 02》第 3 题秒杀测试",
+          "lead": "直接拿《习题 02》第 3 题热身：平行板电容器**始终接恒压电源**，充满 $\\varepsilon_r$ 均匀电介质后，$E$ 和 $D$ 怎么变？",
+          "prompt": "平行板电容器始终与恒压电源相连，真空时板间为 $E_0, D_0$。现将相对介电常数为 $\\varepsilon_r$ 的均匀电介质充满板间，则变化后的 $E$ 和 $D$ 为：",
+          "options": [
+            "$E = E_0 / \\varepsilon_r,\\; D = D_0$",
+            "$E = E_0,\\; D = \\varepsilon_r D_0$",
+            "$E = \\varepsilon_r E_0,\\; D = \\varepsilon_r D_0$"
+          ],
+          "answer": 1,
+          "explanation": "始终接电源锁定 $U = U_0$，充满单一均匀介质时 $E = U_0/d = E_0$ 不变，于是 $D = \\varepsilon_0\\varepsilon_r E_0 = \\varepsilon_r D_0$。",
+          "plain": "接电源锁 U ⇒ 满充 E 不变 ⇒ D 乘上 εᵣ。"
+        },
+        {
+          "id": "QC4",
+          "title": "3 秒快检：串联插一半介质，空气层场强怎么变？",
+          "lead": "进阶一丢丢：还是**始终接恒压电源**，但这次只插入**一半厚度**的 $\\varepsilon_r > 1$ 电介质板，剩下的空气层场强 $E'_1$ 相比插板前的 $E_0$：",
+          "prompt": "平行板电容器始终接在恒压电源 $U_0$ 上，平行插入一块厚度为 $d/2$ 的均匀电介质板（$\\varepsilon_r > 1$），则剩余空气层中的电场强度 $E'_1$ 与插板前的 $E_0 = U_0/d$ 相比：",
+          "options": [
+            "变大（$E'_1 > E_0$）",
+            "不变（$E'_1 = E_0$）",
+            "变小（$E'_1 < E_0$）"
+          ],
+          "answer": 0,
+          "explanation": "由 $D'_1 = D'_2$ 得 $E'_2 = E'_1/\\varepsilon_r$，代入 $E'_1(d/2) + (E'_1/\\varepsilon_r)(d/2) = U_0$ 得 $E'_1 = \\frac{2\\varepsilon_r}{\\varepsilon_r + 1} E_0 > E_0$，空气层场强变大！",
+          "plain": "介质层分担的电压变少了，总电压不变，空气层被迫扛起更大的场强。"
+        }
       ],
       "widgets": [
         {
           "title": "交互实验：平行板插满电介质的状态变化对比",
-          "caption": "切换“始终接电源”与“先断开电源”，拖动相对介电常数 εr，直观对比各物理量的变化倍数。",
-          "html": "<div id=\"d005-cap-widget\" style=\"border:1px solid #d6dce5;border-radius:12px;padding:16px;background:#f8fafc;font-family:system-ui,-apple-system,sans-serif;color:#1e293b;\"><div style=\"display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:12px;\"><div style=\"font-weight:700;font-size:15px;\">平行板插满电介质：接电源 vs 断电源状态对比器</div><div style=\"display:flex;gap:6px;flex-wrap:wrap;\"><button type=\"button\" data-mode=\"connected\" class=\"d005-c-btn\" style=\"padding:5px 10px;border-radius:6px;border:1px solid #2563eb;background:#2563eb;color:#fff;cursor:pointer;font-size:13px;\">始终接电源（U 锁定）</button><button type=\"button\" data-mode=\"disconnected\" class=\"d005-c-btn\" style=\"padding:5px 10px;border-radius:6px;border:1px solid #cbd5e1;background:#fff;color:#334155;cursor:pointer;font-size:13px;\">先断开电源（Q 锁定）</button></div></div><label style=\"font-size:13px;display:block;margin-bottom:12px;\">插入电介质相对介电常数 $\\varepsilon_r$：<strong id=\"d005-cap-er-val\">3.0</strong>（$\\varepsilon_r=1$ 为真空基准）<input id=\"d005-cap-er\" type=\"range\" min=\"1\" max=\"6\" step=\"0.5\" value=\"3\" style=\"width:100%;margin-top:4px;\"></label><div id=\"d005-cap-bars\" style=\"display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;\"></div><div id=\"d005-cap-note\" style=\"margin-top:10px;font-size:13px;line-height:1.6;background:#fff;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;\"></div></div><script>(function(){const root=document.getElementById('d005-cap-widget');if(!root)return;const erInput=root.querySelector('#d005-cap-er'),erVal=root.querySelector('#d005-cap-er-val'),bars=root.querySelector('#d005-cap-bars'),note=root.querySelector('#d005-cap-note'),btns=root.querySelectorAll('.d005-c-btn');let mode='connected';function render(){const er=parseFloat(erInput.value);erVal.textContent=er.toFixed(1);const items=mode==='connected'?[{name:'电势差 U / U₀',val:1,tag:'不变量',color:'#0f766e'},{name:'电场强度 E / E₀',val:1,tag:'U/d 不变',color:'#0f766e'},{name:'电位移 D / D₀',val:er,tag:'变为 εr 倍',color:'#2563eb'},{name:'自由电荷 Q / Q₀',val:er,tag:'电源补电',color:'#2563eb'},{name:'电容 C / C₀',val:er,tag:'变为 εr 倍',color:'#7c3aed'},{name:'极化电荷 |σ′| / σ₀',val:er-1,tag:'(εr-1)σ₀',color:'#d97706'}]:[{name:'自由电荷 Q / Q₀',val:1,tag:'不变量',color:'#0f766e'},{name:'电位移 D / D₀',val:1,tag:'σ₀ 不变',color:'#0f766e'},{name:'电场强度 E / E₀',val:1/er,tag:'降为 1/εr',color:'#dc2626'},{name:'电势差 U / U₀',val:1/er,tag:'降为 1/εr',color:'#dc2626'},{name:'电容 C / C₀',val:er,tag:'变为 εr 倍',color:'#7c3aed'},{name:'极化电荷 |σ′| / σ₀',val:(er-1)/er,tag:'(1-1/εr)σ₀',color:'#d97706'}];bars.innerHTML=items.map(it=>{const pct=Math.min(100,(it.val/6.0)*100);return `<div style=\"background:#fff;border:1px solid #e2e8f0;border-radius:8px;padding:8px 10px;\"><div style=\"display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px;\"><span style=\"font-weight:600;\">${it.name}</span><span style=\"color:${it.color};font-weight:700;\">${it.val.toFixed(2)}×</span></div><div style=\"height:8px;background:#e2e8f0;border-radius:999px;overflow:hidden;\"><div style=\"height:100%;width:${pct.toFixed(1)}%;background:${it.color};border-radius:999px;\"></div></div><div style=\"font-size:11px;color:#64748b;margin-top:4px;\">${it.tag}</div></div>`;}).join('');note.innerHTML=mode==='connected'?`<strong>接电源口诀</strong>：先锁 $U=U_0 \\Rightarrow E=U_0/d$ 不变；再由 $D=\\varepsilon_0\\varepsilon_r E$ 得 $D$ 变大 $\\varepsilon_r$ 倍，极板从电源吸取自由电荷使 $\\sigma = \\varepsilon_r\\sigma_0$，极化电荷 $|\\sigma'| = (\\varepsilon_r-1)\\sigma_0$。`:`<strong>断电源口诀</strong>：先锁 $Q=Q_0 \\Rightarrow D=\\sigma_0$ 不变；再由 $E=D/(\\varepsilon_0\\varepsilon_r)$ 得 $E$ 与 $U$ 均减小为 $1/\\varepsilon_r$，极化电荷 $|\\sigma'| = (1-1/\\varepsilon_r)\\sigma_0$（永远小于自由电荷 $\\sigma_0$）。`;}erInput.addEventListener('input',render);btns.forEach(btn=>{btn.addEventListener('click',()=>{mode=btn.dataset.mode;btns.forEach(b=>{const a=b===btn;b.style.background=a?'#2563eb':'#fff';b.style.color=a?'#fff':'#334155';b.style.borderColor=a?'#2563eb':'#cbd5e1';});render();});});render();})();</script>"
+          "caption": "点击切换「始终接电源」与「先断开电源」，拖动 εr 滑块，对比 U、E、D、Q、C、|σ'| 的变化倍数。",
+          "dialogue": [
+            {
+              "role": "teacher",
+              "emoji": "🎛️",
+              "text": "来回切一下左边黑板的两个开关按钮，把 $\\varepsilon_r$ 拉到 `4.0` 试试看：接电源时 $U$ 和 $E$ 两条绿杠稳如泰山，$D, Q, C$ 齐刷刷冲到 `4.00×`！",
+              "cta": "切到“先断开电源”看看！"
+            },
+            {
+              "role": "tip",
+              "emoji": "👀",
+              "text": "切到断电源后，稳如泰山的换成了 $Q$ 和 $D$，而 $E$ 和 $U$ 直接跌成 `0.25×`。注意看最后一个指标 $|\\sigma'|/\\sigma_0$：接电源时能超过 `1×`（变成 `3.00×`），断电源时永远小于 `1×`（`0.75×`）！"
+            }
+          ],
+          "plain": "切换电源状态并拖动 εr，一眼对比哪些量锁死不变、哪些量翻倍或缩水。",
+          "html": "<div id=\"d005-cap-widget\" style=\"border:1px solid var(--border);border-radius:12px;padding:14px;background:var(--surface-soft);color:var(--text);\">\n  <div style=\"display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:10px;\">\n    <div style=\"font-weight:700;font-size:14px;\">平行板插满电介质：接电源 vs 断电源</div>\n    <div style=\"display:flex;gap:6px;flex-wrap:wrap;\">\n      <button type=\"button\" data-mode=\"connected\" class=\"d005-c-btn\" style=\"padding:4px 10px;border-radius:999px;border:1px solid var(--accent);background:var(--accent);color:#fff;cursor:pointer;font-size:12px;font-weight:600;\">始终接电源（U 锁定）</button>\n      <button type=\"button\" data-mode=\"disconnected\" class=\"d005-c-btn\" style=\"padding:4px 10px;border-radius:999px;border:1px solid var(--border);background:var(--surface);color:var(--text);cursor:pointer;font-size:12px;font-weight:600;\">先断开电源（Q 锁定）</button>\n    </div>\n  </div>\n  <label style=\"font-size:12.5px;display:block;margin-bottom:10px;\">插入电介质相对介电常数 εr：<strong id=\"d005-cap-er-val\">3.0</strong>（εr = 1 为真空基准）\n    <input id=\"d005-cap-er\" type=\"range\" min=\"1\" max=\"6\" step=\"0.5\" value=\"3\" style=\"width:100%;margin-top:4px;accent-color:var(--accent);\">\n  </label>\n  <div id=\"d005-cap-bars\" style=\"display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px;\"></div>\n  <div id=\"d005-cap-readout\" style=\"margin-top:10px;font-size:12.5px;line-height:1.6;background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:9px 11px;color:var(--text);\"></div>\n</div>\n<script>\n(function(){\n  const root = document.getElementById('d005-cap-widget');\n  if(!root) return;\n  const erInput = root.querySelector('#d005-cap-er');\n  const erVal = root.querySelector('#d005-cap-er-val');\n  const bars = root.querySelector('#d005-cap-bars');\n  const note = root.querySelector('#d005-cap-readout');\n  const btns = root.querySelectorAll('.d005-c-btn');\n  let mode = 'connected';\n\n  function render(){\n    const er = parseFloat(erInput.value);\n    erVal.textContent = er.toFixed(1);\n    const items = mode === 'connected' ? [\n      {name:'电势差 U / U₀', val:1, tag:'不变量', color:'#2F5241'},\n      {name:'电场强度 E / E₀', val:1, tag:'U/d 不变', color:'#2F5241'},\n      {name:'电位移 D / D₀', val:er, tag:'变为 εr 倍', color:'#2563EB'},\n      {name:'自由电荷 Q / Q₀', val:er, tag:'电源补电', color:'#2563EB'},\n      {name:'电容 C / C₀', val:er, tag:'变为 εr 倍', color:'#7C3AED'},\n      {name:'极化电荷 |σ′| / σ₀', val:er - 1, tag:'(εr - 1)σ₀', color:'#9A6B2F'}\n    ] : [\n      {name:'自由电荷 Q / Q₀', val:1, tag:'不变量', color:'#2F5241'},\n      {name:'电位移 D / D₀', val:1, tag:'σ₀ 不变', color:'#2F5241'},\n      {name:'电场强度 E / E₀', val:1/er, tag:'降为 1/εr', color:'#A95A42'},\n      {name:'电势差 U / U₀', val:1/er, tag:'降为 1/εr', color:'#A95A42'},\n      {name:'电容 C / C₀', val:er, tag:'变为 εr 倍', color:'#7C3AED'},\n      {name:'极化电荷 |σ′| / σ₀', val:(er - 1)/er, tag:'(1 - 1/εr)σ₀', color:'#9A6B2F'}\n    ];\n\n    bars.innerHTML = items.map(it => {\n      const pct = Math.min(100, (it.val / 6.0) * 100);\n      return `<div style=\"background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:7px 9px;\">\n        <div style=\"display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px;\">\n          <span style=\"font-weight:600;\">${it.name}</span>\n          <span style=\"color:${it.color};font-weight:700;\">${it.val.toFixed(2)}×</span>\n        </div>\n        <div style=\"height:7px;background:var(--surface-soft);border-radius:999px;overflow:hidden;\">\n          <div style=\"height:100%;width:${pct.toFixed(1)}%;background:${it.color};border-radius:999px;\"></div>\n        </div>\n        <div style=\"font-size:11px;color:var(--muted);margin-top:3px;\">${it.tag}</div>\n      </div>`;\n    }).join('');\n\n    note.innerHTML = mode === 'connected'\n      ? `<strong>接电源口诀</strong>：先锁 U = U₀ ⇒ E = U₀/d 不变；再由 D = ε₀εᵣE 得 D 变大 εᵣ 倍，电源向极板补充电荷使 σ = εᵣσ₀，极化电荷 |σ′| = (εᵣ - 1)σ₀。`\n      : `<strong>断电源口诀</strong>：先锁 Q = Q₀ ⇒ D = σ₀ 不变；再由 E = D/(ε₀εᵣ) 得 E 与 U 均降为 1/εᵣ，极化电荷 |σ′| = (1 - 1/εᵣ)σ₀（永远小于自由电荷 σ₀）。`;\n  }\n\n  erInput.addEventListener('input', render);\n  btns.forEach(btn => {\n    btn.addEventListener('click', () => {\n      mode = btn.dataset.mode;\n      btns.forEach(b => {\n        const active = b === btn;\n        b.style.background = active ? 'var(--accent)' : 'var(--surface)';\n        b.style.color = active ? '#fff' : 'var(--text)';\n        b.style.borderColor = active ? 'var(--accent)' : 'var(--border)';\n      });\n      render();\n    });\n  });\n  render();\n})();\n</script>"
         }
       ],
       "examples": [
@@ -156,26 +509,40 @@
           "title": "例题 2：平行板电容器满充电介质的双状态对比（《习题 02》第 3 题核心）",
           "source": "改编自《习题 02》选择题第 3 题 & 第 15 章课件",
           "prompt": "一面积为 $S$、极板间距为 $d$ 的平行板电容器，板间为真空时电势差为 $U_0$、极板带自由电荷 $\\pm Q_0$（面密度 $\\pm\\sigma_0$）、板间电场强度为 $E_0$、电位移为 $D_0$。现将相对介电常数为 $\\varepsilon_r$ 的各向同性均匀电介质**充满**两极板间，分别求以下两种情况下的 $E$、$D$、极板自由电荷面密度 $\\sigma$ 及靠近正极板一侧电介质表面的极化电荷面密度 $\\sigma'$：\n（1）始终与端电压为 $U_0$ 的电源相连；\n（2）先断开电源，再充满电介质。",
+          "opening": "这道题把两种电源状态放在一起对比，特别适合练“先锁不变量再顺推”的条件反射。先看第（1）问始终接电源，第一步先锁谁？点下面揭晓！",
+          "opening_emoji": "🔌",
           "steps": [
             {
-              "action": "情况（1）始终接电源：先锁不变量 $U = U_0$。因板间为单一均匀介质，电场均匀，故 $E = \\frac{U_0}{d} = E_0$（场强不变）。",
-              "reason": "极板间电势差由电源强行维持，且板间只有一种均匀介质，故 $E=U/d$ 保持不变。"
+              "action": "情况（1）始终接电源：先锁不变量 $U = U_0$。因板间充满单一均匀介质，电场均匀，故 $E = \\frac{U_0}{d} = E_0$（场强不变）。",
+              "board": "情况（1）接电源：$U = U_0 \\implies E = \\frac{U_0}{d} = E_0$",
+              "talk": "第（1）问电源一直连着，先在草稿纸上写大字：**锁 $U = U_0$**。板间全是一种介质，所以 $E = U_0/d = E_0$ 一分不差。",
+              "reason": "极板间电势差由电源强行维持，且板间只有一种均匀介质，故 $E=U/d$ 保持不变。",
+              "plain": "电压和板间距都没变，满充均匀场强 E 就不变。"
             },
             {
-              "action": "在情况（1）中继续求 $D, \\sigma, \\sigma'$：$D = \\varepsilon_0\\varepsilon_r E = \\varepsilon_0\\varepsilon_r E_0 = \\varepsilon_r D_0$；由导体表面边界关系 $\\sigma = D = \\varepsilon_r\\sigma_0$；靠近正极板处电场线穿入电介质（$\\hat{n}$ 与 $\\vec{E}$ 反向），故 $\\sigma' = -\\varepsilon_0(\\varepsilon_r-1)E_0 = -(\\varepsilon_r-1)\\sigma_0$。",
-              "reason": "虽然电介质极化产生了反向附加场，但电源立刻向极板补充了 $(\\varepsilon_r-1)\\sigma_0$ 的自由电荷，恰好抵消了极化电荷的削弱作用，从而维持总场强 $E_0$ 不变！"
+              "action": "情况（1）继续顺推 $D, \\sigma, \\sigma'$：$D = \\varepsilon_0\\varepsilon_r E_0 = \\varepsilon_r D_0$；由导体表面边界关系 $\\sigma = D = \\varepsilon_r\\sigma_0$；靠近正极板一侧 $\\sigma' = -\\varepsilon_0(\\varepsilon_r-1)E_0 = -(\\varepsilon_r-1)\\sigma_0$。",
+              "board": "$$D = \\varepsilon_r D_0, \\quad \\sigma = \\varepsilon_r\\sigma_0, \\quad \\sigma' = -(\\varepsilon_r - 1)\\sigma_0$$",
+              "talk": "顺着 $E = E_0$ 往下推，一气呵成：$D$ 乘 $\\varepsilon_r$，$\\sigma$ 也跟着变 $\\varepsilon_r\\sigma_0$（电源补了电），靠近正极板的 $\\sigma'$ 直接用含 $E_0$ 的公式加负号！",
+              "reason": "电源向极板补充了 $(\\varepsilon_r-1)\\sigma_0$ 的自由电荷，恰好抵消极化电荷的削弱作用，维持总场强 $E_0$ 不变。",
+              "plain": "电源补进来的自由电荷刚好抵消了负的极化电荷，所以净电荷还是 σ₀。"
             },
             {
-              "action": "情况（2）先断开电源：先锁不变量 $Q = Q_0$（即 $\\sigma = \\sigma_0$）。对包含正极板的高斯扁盒列有介质高斯定理，得 $D = \\sigma_0 = D_0$（电位移不变）。",
-              "reason": "断开电源后极板自由电荷无处流走，且板间对称性不变，故 $D = \\sigma_0$ 保持不变。"
+              "action": "情况（2）先断开电源：先锁不变量 $Q = Q_0$（即 $\\sigma = \\sigma_0$）。由有介质高斯定理得 $D = \\sigma_0 = D_0$（电位移不变）。",
+              "board": "情况（2）断电源：$Q = Q_0 \\implies \\sigma = \\sigma_0 \\implies D = D_0$",
+              "talk": "第（2）问断了电源，立刻换口诀：**锁 $Q = Q_0$**。极板电荷走不了，做个扁盒高斯面立得 $D = \\sigma_0 = D_0$ 不变。",
+              "reason": "断开电源后极板自由电荷无处流走，且板间对称性不变，故 $D = \\sigma_0$ 保持不变。",
+              "plain": "电荷被困在极板上，电位移 D 就锁死了。"
             },
             {
-              "action": "在情况（2）中继续求 $E, U, \\sigma'$：$E = \\frac{D}{\\varepsilon_0\\varepsilon_r} = \\frac{D_0}{\\varepsilon_0\\varepsilon_r} = \\frac{E_0}{\\varepsilon_r}$，$U = Ed = \\frac{U_0}{\\varepsilon_r}$；靠近正极板一侧 $\\sigma' = -\\frac{\\varepsilon_r-1}{\\varepsilon_r}D_0 = -\\frac{\\varepsilon_r-1}{\\varepsilon_r}\\sigma_0$。",
-              "reason": "没有电源补电，极化电荷削弱了板间总场强，因此 $E$ 与 $U$ 都降为原来的 $1/\\varepsilon_r$。"
+              "action": "情况（2）继续顺推 $E, U, \\sigma'$：$E = \\frac{D_0}{\\varepsilon_0\\varepsilon_r} = \\frac{E_0}{\\varepsilon_r}$，$U = Ed = \\frac{U_0}{\\varepsilon_r}$；靠近正极板一侧 $\\sigma' = -\\frac{\\varepsilon_r-1}{\\varepsilon_r}D_0 = -\\frac{\\varepsilon_r-1}{\\varepsilon_r}\\sigma_0$。",
+              "board": "$$E = \\frac{E_0}{\\varepsilon_r}, \\quad U = \\frac{U_0}{\\varepsilon_r}, \\quad \\sigma' = -\\frac{\\varepsilon_r - 1}{\\varepsilon_r}\\sigma_0$$",
+              "talk": "顺着 $D = D_0$ 除以 $\\varepsilon_0\\varepsilon_r$，得到 $E$ 和 $U$ 都缩成 $1/\\varepsilon_r$；算 $\\sigma'$ 直接挑含 $D_0$ 的公式加负号，一秒收工！",
+              "reason": "没有电源补电，极化电荷削弱了板间总场强，因此 $E$ 与 $U$ 都降为原来的 $1/\\varepsilon_r$。",
+              "plain": "没人补电，电场和电压都老老实实降为原来的 1/εᵣ。"
             }
           ],
-          "check": "检查净电荷面密度 $\\sigma + \\sigma'$：情况（1）中 $\\varepsilon_r\\sigma_0 - (\\varepsilon_r-1)\\sigma_0 = \\sigma_0$，对应总场强 $E = \\sigma_0/\\varepsilon_0 = E_0$；情况（2）中 $\\sigma_0 - \\frac{\\varepsilon_r-1}{\\varepsilon_r}\\sigma_0 = \\frac{\\sigma_0}{\\varepsilon_r}$，对应总场强 $E = E_0/\\varepsilon_r$。两组结果物理图像完全闭环！",
-          "boundaries": "注意“始终接电源则 $E$ 不变”仅适用于**充满整块空间**（或介质分界面平行于电场线的并联插入）；若沿垂直电场线方向只插部分厚度（串联插入），接电源时各层 $E$ 均会改变（见 V2）。"
+          "check": "检查净电荷面密度 $\\sigma + \\sigma'$：情况（1）中 $\\varepsilon_r\\sigma_0 - (\\varepsilon_r-1)\\sigma_0 = \\sigma_0$（对应 $E=E_0$）；情况（2）中 $\\sigma_0 - \\frac{\\varepsilon_r-1}{\\varepsilon_r}\\sigma_0 = \\frac{\\sigma_0}{\\varepsilon_r}$（对应 $E=E_0/\\varepsilon_r$）。物理图像完全闭环！",
+          "boundaries": "“始终接电源则 $E$ 不变”仅适用于**充满整块空间**（或分界面平行于电场线的并联插入）；若只插部分厚度（串联插入），接电源时各层 $E$ 均会改变（见 V2）。"
         }
       ],
       "exercises": [
@@ -239,22 +606,22 @@
       "prompt": "半径为 $R_1$ 的导体球带有自由电荷 $+Q$（$Q>0$），球外紧贴包覆一层外半径为 $R_2$、相对介电常数为 $\\varepsilon_r$ 的均匀各向同性电介质球壳；在电介质球壳外部再同心套一个半径为 $R_3$（$R_3 > R_2$）的薄导体球壳并**接地**（$R_2 < r < R_3$ 为真空）。以大地为电势零点，求：\n（1）四个区域（$r < R_1$、$R_1 < r < R_2$、$R_2 < r < R_3$、$r > R_3$）的电位移大小 $D(r)$ 与电场强度大小 $E(r)$；\n（2）外薄导体球壳内、外表面上的自由电荷量 $q_{\\text{内}}$ 和 $q_{\\text{外}}$；\n（3）内导体球的电势 $U(R_1)$。",
       "comparison": "把 D004 的“外球壳接地屏蔽”与 D005 的“部分填充介质球壳”直接合体，完整模拟期末静电场综合计算题。",
       "hints": [
-        "提示 1：先处理最外层边界！外导体球壳接地且外部无其他电荷，故外表面 $q_{\\text{外}}=0$，壳外 $r>R_3$ 场强与电位移均为零；再在导体球壳内部做高斯面得 $q_{\\text{内}} = -Q$。",
-        "提示 2：在 $R_1 < r < R_2$ 和 $R_2 < r < R_3$ 内，高斯面只包围内球自由电荷 $+Q$，所以 $D(r)$ 都是 $\\frac{Q}{4\\pi r^2}$，但 $E(r)$ 分别除以 $\\varepsilon_0\\varepsilon_r$ 和 $\\varepsilon_0$。",
-        "提示 3：本题以大地（即外球壳 $r=R_3$）为电势零点，$U(R_3)=0$，所以积分上限到 $R_3$ 为止，不要积到 $\\infty$！（$r>R_3$ 处 $E=0$，其实积到 $\\infty$ 数值一样，但显式写成 $U(R_1)-U(R_3)$ 更规范）。"
+        "提示 1：回顾 D004 外球壳接地结论：外球壳内表面由高斯定理感应出 $q_{\\text{内}} = -Q$；接地使 $U(R_3)=0$，从而外表面自由电荷 $q_{\\text{外}} = 0$，$r > R_3$ 全空间 $D = 0, E = 0$。",
+        "提示 2：在 $R_1 < r < R_3$ 之间，同心高斯球面只包住内导体球自由电荷 $+Q$，因此 $D(r) = \\frac{Q}{4\\pi r^2}$，再分区除以 $\\varepsilon_0\\varepsilon_r$ 和 $\\varepsilon_0$ 得 $E(r)$。",
+        "提示 3：因外球壳接地 $U(R_3)=0$，求 $U(R_1)$ 只需从 $R_1$ 分两段积分到 $R_3$（$R_1 \\to R_2$ 与 $R_2 \\to R_3$），不要再多积 $R_3 \\to \\infty$！"
       ],
       "solution": [
-        "1. **外球壳自由电荷分布（结合 K04）**：在薄导体球壳壁内做高斯球面，导体内 $E=0 \\implies D=0$，由有介质高斯定理得 $Q + q_{\\text{内}} = 0 \\implies q_{\\text{内}} = -Q$。又因外球壳接地且球壳外无其他带电体，外表面自由电荷 $q_{\\text{外}} = 0$（实现完全静电屏蔽）。",
-        "2. **四区域 $D(r)$ 与 $E(r)$**：\n- $r < R_1$（内导体球内部）：$D = 0,\\; E = 0$；\n- $R_1 < r < R_2$（电介质层）：$D = \\frac{Q}{4\\pi r^2},\\; E = \\frac{Q}{4\\pi\\varepsilon_0\\varepsilon_r r^2}$；\n- $R_2 < r < R_3$（真空层）：$D = \\frac{Q}{4\\pi r^2},\\; E = \\frac{Q}{4\\pi\\varepsilon_0 r^2}$；\n- $r > R_3$（外球壳外）：面内总自由电荷 $Q + (-Q) + 0 = 0 \\implies D = 0,\\; E = 0$。",
-        "3. **内导体球电势 $U(R_1)$**：以大地 $U(R_3)=0$ 为零电势点，分段积分：$$U(R_1) = U(R_1) - U(R_3) = \\int_{R_1}^{R_2} \\frac{Q}{4\\pi\\varepsilon_0\\varepsilon_r r^2}\\,dr + \\int_{R_2}^{R_3} \\frac{Q}{4\\pi\\varepsilon_0 r^2}\\,dr = \\frac{Q}{4\\pi\\varepsilon_0\\varepsilon_r}\\left(\\frac{1}{R_1} - \\frac{1}{R_2}\\right) + \\frac{Q}{4\\pi\\varepsilon_0}\\left(\\frac{1}{R_2} - \\frac{1}{R_3}\\right)$$ 检验：若令 $R_3 \\to \\infty$，结果完全退化为 A1 的电势表达式；若令 $\\varepsilon_r = 1$，退化为真空同心球电容器电势差 $\\frac{Q}{4\\pi\\varepsilon_0}\\left(\\frac{1}{R_1}-\\frac{1}{R_3}\\right)$。"
+        "1. **外薄导体球壳电荷分布**：在导体壳内部取高斯面得 $q_{\\text{内}} = -Q$；因外球壳接地 $U(R_3) = 0$，由 $\\int_{R_3}^{\\infty} \\frac{q_{\\text{外}}}{4\\pi\\varepsilon_0 r^2}\\,dr = 0$ 得 $q_{\\text{外}} = 0$（静电屏蔽，外侧无场）。",
+        "2. **四区电位移 $D(r)$ 与场强 $E(r)$**：\n- $r < R_1$（内导体球内）：$D = 0, \\; E = 0$；\n- $R_1 < r < R_2$（电介质层）：$D = \\frac{Q}{4\\pi r^2}, \\; E = \\frac{Q}{4\\pi\\varepsilon_0\\varepsilon_r r^2}$；\n- $R_2 < r < R_3$（真空层）：$D = \\frac{Q}{4\\pi r^2}, \\; E = \\frac{Q}{4\\pi\\varepsilon_0 r^2}$；\n- $r > R_3$（接地外壳外）：$D = 0, \\; E = 0$。",
+        "3. **分段积分求内导体球电势 $U(R_1)$**：以大地 $U(R_3) = 0$ 为零点，$$U(R_1) = \\int_{R_1}^{R_2} \\frac{Q}{4\\pi\\varepsilon_0\\varepsilon_r r^2}\\,dr + \\int_{R_2}^{R_3} \\frac{Q}{4\\pi\\varepsilon_0 r^2}\\,dr = \\frac{Q}{4\\pi\\varepsilon_0\\varepsilon_r}\\left(\\frac{1}{R_1} - \\frac{1}{R_2}\\right) + \\frac{Q}{4\\pi\\varepsilon_0}\\left(\\frac{1}{R_2} - \\frac{1}{R_3}\\right)$$",
+        "4. **自检**：当 $R_3 \\to \\infty$ 时，上式恰好退化为练习 A1 的答案；当 $\\varepsilon_r = 1$ 时，退化为真空同心球形电容器电势差 $\\frac{Q}{4\\pi\\varepsilon_0}\\left(\\frac{1}{R_1} - \\frac{1}{R_3}\\right)$。"
       ]
     }
   ],
   "review_points": [
-    "对称有介质静电场铁律：先对自由电荷列 ∮D·dS = ∑q₀ 求 D，再按各层介电常数求 E = D/(ε₀εᵣ)，最后分段积分求电势 U（绝不把自由电荷直接代入真空 E 的高斯定理）。",
-    "极化电荷面密度 σ' = P·n̂，其中 n̂ 永远是该电介质本身的外法线；电场线穿入介质面 σ' < 0，穿出介质面 σ' > 0；双层交界面净极化电荷 σ'_净 = σ'_1外 + σ'_2内。",
-    "平行板插满电介质先看电路开关：接电源锁 U（E 不变，D 与 Q 变大 εᵣ 倍）；断电源锁 Q（D 不变，E 与 U 降为 1/εᵣ）。",
-    "平行板部分厚度串联填充时，两层界面无自由电荷 ⇒ 始终 D₁ = D₂，但接电源时空气层场强会变大、介质层场强变小，不可机械套用“E 不变”。",
-    "有介质高斯定理只说明 D 的通量仅由自由电荷决定，不代表非对称情形下 D 的分布与介质形状无关。"
+    "对称电介质题固定三步流：先对自由电荷列 ∮D·dS = ∑q₀ 求 D → 再按介质层分别除以 ε₀εᵣ 求 E → 最后从所求点向零电势点分段积分求 U。",
+    "极化电荷面密度 σ' = P·n̂ 中 n̂ 永远是该电介质的外法线；快速判号：电场线穿入介质面 σ' < 0，穿出介质面 σ' > 0；双层交界面取两侧代数和。",
+    "平行板插电介质先锁不变量：始终接电源锁 U（满充 E 不变、D 变 εᵣ 倍）；先断电源锁 Q（D 不变、E 与 U 降为 1/εᵣ）；部分厚度串联填充一律回归 D₁ = D₂ 与分段电势差之和。",
+    "防坑铁律：球壳内真空但壳外无限大电介质时，球心电势分母用 ε 而非 ε₀（2021B 第 13 题）；有介质高斯定理只保证 D 的通量与介质无关，非对称时 D 分布仍与介质有关。"
   ]
 }
