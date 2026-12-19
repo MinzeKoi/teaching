@@ -21,6 +21,7 @@ from pathlib import Path
 from typing import Any
 
 MATH_OR_CODE_RE = re.compile(r"(\$\$[\s\S]+?\$\$|\$[^$\n]+?\$|`[^`\n]+?`)")
+CLOZE_GUARD_RE = re.compile(r"(\$\$[\s\S]+?\$\$|`[^`\n]+?`|==[^=\n](?:[^\n]*?[^=\n])?==)")
 INLINE_MD_RE = re.compile(r"(\*\*[^*]+?\*\*|\*[^*\n]+?\*|\[[^\]]+\]\([^)]*\))")
 HEADING_RE = re.compile(r"^(#{1,3})\s+(.*)$")
 ORDERED_RE = re.compile(r"^(\d+)[.．]\s+(.*)$")
@@ -154,12 +155,37 @@ SCHEMAS: dict[str, dict[str, Any]] = {
                 "id": "U1",
                 "title": "单元 1：双侧极限与分段点判别",
                 "explanation": [
-                    "求 $\\lim_{x \\to x_0} f(x)$ 看的是 $x$ 趋近于 $x_0$ 但**不等于** $x_0$ 时函数值的趋势，与 $f(x_0)$ 本身有没有定义、等于多少无关。",
-                    "遇到分段函数分界点、$|x - x_0|$ 或含阶跃特征的式子，必须把 $x \\to x_0^-$ 与 $x \\to x_0^+$ 分开计算。",
+                    {
+                        "title": "极限只看逼近趋势，不看该点取值",
+                        "body": "求 $\\lim_{x \\to x_0} f(x)$ 考察的是 $x$ 趋近于 $x_0$ 但 ==$x \\neq x_0$== 时函数值的变化趋势，与 $f(x_0)$ 是否存在或等于多少 ==无关==。",
+                        "plain": "就像看一辆车快开到车站时车速是多少，只看进站前后的速度趋势，不管它最后停在站台那一瞬间有没有熄火。",
+                        "analogy": "把 $x_0$ 处挖成一个小洞，站在洞的左右两边往里瞄，看到的高度才是极限。",
+                        "takeaway": "求极限时，先屏蔽 $f(x_0)$ 本身的定义。",
+                    },
+                    {
+                        "title": "分段点必分左右极限",
+                        "body": "遇到分段函数分界点、$|x - x_0|$ 或阶跃特征式子，必须分别计算左极限 $\\lim_{x \\to x_0^-} f(x)$ 与右极限 $\\lim_{x \\to x_0^+} f(x)$。双侧极限存在 $\\iff$ ==左右均存在（有限）且相等==。",
+                        "plain": "从左边走过来的路标和从右边走过来的路标指向同一个数字，双侧极限才算存在。",
+                    },
                 ],
                 "pitfalls": [
-                    "常见误区：直接把分界点代入包含等号那一段的函数值，替代双侧极限。",
-                    "边界条件：只有当左极限和右极限都为有限数且相等时，双侧极限才存在。",
+                    {
+                        "title": "别把分段端点值直接当极限",
+                        "trap": "看到题目给了 $f(1) = 5$，直接代入含等号那一段得到极限为 $5$。",
+                        "fix": "把 $x = 1$ 的等号段先放一边，只用 $x < 1$ 算左极限、$x > 1$ 算右极限。",
+                        "plain": "题目给的 $f(1) = 5$ 常常是故意设下的干扰项。",
+                    }
+                ],
+                "quick_checks": [
+                    {
+                        "id": "QC1",
+                        "title": "3 秒快检：极限与函数值的关系",
+                        "prompt": "若 $\\lim_{x \\to 1^-} f(x) = 2$、$\\lim_{x \\to 1^+} f(x) = 2$，且 $f(1) = 99$，则 $\\lim_{x \\to 1} f(x)$ 等于？",
+                        "options": ["99", "2", "不存在"],
+                        "answer": 1,
+                        "explanation": "左右极限均为有限数 $2$ 且相等，故双侧极限为 $2$，不受 $f(1)=99$ 影响。",
+                        "plain": "极限只看左右逼近的高度，不看 $x=1$ 那个孤立点的高度。",
+                    }
                 ],
                 "widgets": [],
                 "examples": [
@@ -277,7 +303,7 @@ def as_paragraphs(value: Any) -> list[str]:
     return [part.strip() for part in re.split(r"\n\s*\n", text) if part.strip()]
 
 
-def render_inline(text: str) -> str:
+def _render_inline_no_cloze(text: str) -> str:
     """Render inline markdown while keeping $...$, $$...$$, and `...` intact."""
     out: list[str] = []
     pos = 0
@@ -292,6 +318,36 @@ def render_inline(text: str) -> str:
             out.append(f'<span class="math-tex">{html.escape(token, quote=False)}</span>')
         pos = match.end()
     out.append(_render_plain_inline(text[pos:]))
+    return "".join(out)
+
+
+def render_inline(text: str) -> str:
+    """Render inline markdown, math, code, and interactive ==cloze== spans.
+
+    Display math ($$...$$) and inline code (`...`) are matched alongside
+    ==...== in one top-level pass so equality signs inside code or display
+    math are never misread as cloze markers, while ==$...$== safely wraps
+    inline LaTeX formulas.
+    """
+    out: list[str] = []
+    pos = 0
+    for match in CLOZE_GUARD_RE.finditer(text):
+        out.append(_render_inline_no_cloze(text[pos : match.start()]))
+        token = match.group(0)
+        if token.startswith("==") and token.endswith("==") and len(token) > 4:
+            inner = _render_inline_no_cloze(token[2:-2])
+            out.append(
+                '<span class="cloze-chip" role="button" tabindex="0" '
+                'aria-label="点击揭晓挖空内容" data-revealed="false" '
+                'title="点击揭晓（或按空格）">'
+                f'<span class="cloze-inner">{inner}</span></span>'
+            )
+        elif token.startswith("`") and token.endswith("`"):
+            out.append(f"<code>{html.escape(token[1:-1], quote=False)}</code>")
+        else:
+            out.append(f'<span class="math-tex">{html.escape(token, quote=False)}</span>')
+        pos = match.end()
+    out.append(_render_inline_no_cloze(text[pos:]))
     return "".join(out)
 
 
@@ -455,7 +511,7 @@ def render_widgets(widgets: Any) -> str:
 def make_doc_key(kind: str, data: dict[str, Any]) -> str:
     raw = str(data.get("doc_id") or data.get("title") or kind)
     digest = hashlib.sha1(f"{kind}:{raw}".encode("utf-8")).hexdigest()[:10]
-    return f"good-learning:{kind}:{digest}"
+    return f"swipe-review:{kind}:{digest}"
 
 
 def esc_attr(val: Any) -> str:
@@ -587,6 +643,7 @@ def render_knowledge(data: dict[str, Any]) -> tuple[str, str]:
       <option value="已掌握">已掌握</option>
     </select>
     <button type="button" id="kp-copy-btn" class="btn-primary">复制掌握进度摘要</button>
+    <button type="button" class="btn-ghost theme-toggle-btn" data-theme-toggle title="切换浅色/深色主题">🌓</button>
   </div>
 </section>
 <main class="stack" id="kp-list">{"".join(cards_html)}</main>
@@ -807,6 +864,7 @@ def render_plan(data: dict[str, Any]) -> tuple[str, str]:
     {"".join(phase_filter_btns)}
     <label class="toggle-chip"><input type="checkbox" id="plan-only-open"> 仅看未完成</label>
     <button type="button" id="plan-copy-btn" class="btn-primary">复制计划进度摘要</button>
+    <button type="button" class="btn-ghost theme-toggle-btn" data-theme-toggle title="切换浅色/深色主题">🌓</button>
   </div>
 </section>
 <main class="stack">{"".join(day_cards)}</main>
@@ -1311,6 +1369,7 @@ def render_errors(data: dict[str, Any]) -> tuple[str, str]:
   </select>
   <label class="toggle-chip"><input type="checkbox" id="err-hide-sim"> 隐藏模拟</label>
   <button type="button" id="err-copy-btn" class="btn-primary">复制复做记录</button>
+  <button type="button" class="btn-ghost theme-toggle-btn" data-theme-toggle title="切换浅色/深色主题">🌓</button>
 </section>
 <main class="stack">{"".join(cards_html)}</main>
 """
@@ -1470,17 +1529,52 @@ CSS = """
   --bg: #F7F6F2;
   --surface: #FFFFFF;
   --surface-soft: #F1EFE9;
+  --surface-card: #FCFBF8;
+  --surface-elevated: #FFFFFF;
+  --surface-inset: #FAF9F5;
   --border: #DFDDD4;
   --text: #222B26;
   --muted: #66726B;
   --accent: #2F5241;
+  --accent-strong: #234032;
   --accent-soft: #E6EFEA;
   --warn: #A95A42;
   --warn-soft: #F8EAE5;
+  --callout-warn-bg: #FCF8F6;
   --amber: #9A6B2F;
   --amber-soft: #FAF1E2;
+  --pill-subtle-bg: #F4F3EE;
+  --solution-summary: #254334;
+  --cloze-bg: #E6EFEA;
+  --cloze-border: #8EB09D;
   --radius: 14px;
   --shadow: 0 2px 10px rgba(34, 43, 38, 0.05);
+  --shadow-active: 0 14px 36px rgba(47, 82, 65, 0.14);
+}
+:root[data-theme="dark"] {
+  --bg: #141816;
+  --surface: #1D2320;
+  --surface-soft: #252D29;
+  --surface-card: #202723;
+  --surface-elevated: #242C28;
+  --surface-inset: #1A201D;
+  --border: #333E38;
+  --text: #E9EDE9;
+  --muted: #9BA8A1;
+  --accent: #6BB38C;
+  --accent-strong: #87C9A5;
+  --accent-soft: rgba(107, 179, 140, 0.16);
+  --warn: #E2856B;
+  --warn-soft: rgba(226, 133, 107, 0.16);
+  --callout-warn-bg: #2A201E;
+  --amber: #E5AE59;
+  --amber-soft: rgba(229, 174, 89, 0.16);
+  --pill-subtle-bg: #2A332E;
+  --solution-summary: #87C9A5;
+  --cloze-bg: rgba(107, 179, 140, 0.18);
+  --cloze-border: rgba(107, 179, 140, 0.55);
+  --shadow: 0 6px 24px rgba(0, 0, 0, 0.32);
+  --shadow-active: 0 18px 46px rgba(0, 0, 0, 0.52);
 }
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
@@ -1509,7 +1603,7 @@ code {
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   font-size: 0.9em;
 }
-a { color: var(--accent); text-decoration: none; border-bottom: 1px solid rgba(47,82,65,.3); }
+a { color: var(--accent); text-decoration: none; border-bottom: 1px solid color-mix(in srgb, var(--accent) 35%, transparent); }
 a:hover { border-bottom-color: var(--accent); }
 .card {
   background: var(--surface);
@@ -1532,7 +1626,7 @@ a:hover { border-bottom-color: var(--accent); }
 .pill-accent { background: var(--accent-soft); color: var(--accent); }
 .pill-warn { background: var(--amber-soft); color: var(--amber); }
 .pill-sim { background: var(--warn-soft); color: var(--warn); }
-.pill-subtle { background: #F4F3EE; color: var(--muted); font-weight: 500; }
+.pill-subtle { background: var(--pill-subtle-bg); color: var(--muted); font-weight: 500; }
 .prio-高 { background: var(--warn-soft); color: var(--warn); }
 .prio-中 { background: var(--amber-soft); color: var(--amber); }
 .prio-低 { background: var(--accent-soft); color: var(--accent); }
@@ -1546,7 +1640,7 @@ a:hover { border-bottom-color: var(--accent); }
   border-radius: 10px; padding: 12px 16px; margin: 12px 0;
   border-top: 1px solid var(--border); border-right: 1px solid var(--border); border-bottom: 1px solid var(--border);
 }
-.callout.warn { border-left-color: var(--warn); background: #FCF8F6; }
+.callout.warn { border-left-color: var(--warn); background: var(--callout-warn-bg); }
 .warn-text { color: var(--warn); }
 .muted { color: var(--muted); font-size: 0.92rem; }
 .progress-wrap { margin-top: 12px; }
@@ -1557,13 +1651,13 @@ a:hover { border-bottom-color: var(--accent); }
 .toolbar.compact-bar { flex-direction: row; flex-wrap: wrap; align-items: center; }
 .search-input, .select-input, .scratch-input {
   border: 1px solid var(--border); border-radius: 9px; padding: 8px 12px;
-  font-size: 0.94rem; background: #fff; color: var(--text); font-family: inherit;
+  font-size: 0.94rem; background: var(--surface-elevated); color: var(--text); font-family: inherit;
 }
 .search-input { flex: 1; min-width: 220px; }
-.scratch-input { width: 100%; resize: vertical; margin-top: 8px; background: #FCFBF8; }
+.scratch-input { width: 100%; resize: vertical; margin-top: 8px; background: var(--surface-card); }
 .scratch-preview {
   margin-top: 8px; padding: 10px 12px; border: 1px dashed var(--border);
-  border-radius: 9px; background: #FFFFFF;
+  border-radius: 9px; background: var(--surface-elevated);
 }
 .scratch-preview-label { font-size: 0.78rem; font-weight: 600; color: var(--muted); margin-bottom: 4px; }
 .scratch-preview-body { font-size: 0.96rem; line-height: 1.7; overflow-x: auto; }
@@ -1576,7 +1670,7 @@ a:hover { border-bottom-color: var(--accent); }
 }
 .answer-mode-label { font-size: 0.84rem; color: var(--muted); font-weight: 600; }
 .mode-btn {
-  border: 1px solid var(--border); background: #fff; color: var(--text);
+  border: 1px solid var(--border); background: var(--surface-elevated); color: var(--text);
   border-radius: 999px; padding: 4px 11px; font-size: 0.82rem; cursor: pointer;
   font-family: inherit; transition: all 0.15s ease;
 }
@@ -1593,7 +1687,7 @@ a:hover { border-bottom-color: var(--accent); }
 .image-placeholder-badge { font-weight: 700; font-size: 0.96rem; }
 .image-placeholder-hint { font-size: 0.85rem; color: var(--muted); }
 .chip, .state-btn, .eval-btn, .redo-opt, .btn-primary, .btn-ghost, .ref-link, .nav-pill {
-  border: 1px solid var(--border); background: #fff; color: var(--text);
+  border: 1px solid var(--border); background: var(--surface-elevated); color: var(--text);
   border-radius: 999px; padding: 5px 12px; font-size: 0.85rem; cursor: pointer;
   font-family: inherit; transition: all 0.15s ease;
 }
@@ -1628,8 +1722,8 @@ a:hover { border-bottom-color: var(--accent); }
   display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin-top: 12px;
 }
 .map-node, .phase-card {
-  text-align: left; border: 1px solid var(--border); background: #FCFBF8;
-  border-radius: 12px; padding: 12px 14px; cursor: pointer; font-family: inherit;
+  text-align: left; border: 1px solid var(--border); background: var(--surface-card);
+  border-radius: 12px; padding: 12px 14px; cursor: pointer; font-family: inherit; color: var(--text);
 }
 .map-node.active, .phase-card.active { border-color: var(--accent); background: var(--accent-soft); }
 .map-node-head, .phase-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; }
@@ -1651,38 +1745,88 @@ a:hover { border-bottom-color: var(--accent); }
   display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
   padding: 12px 16px;
 }
-.path-node { background: #FCFBF8; border: 1px solid var(--border); border-radius: 12px; padding: 12px; }
+.path-node { background: var(--surface-card); border: 1px solid var(--border); border-radius: 12px; padding: 12px; }
 .path-num { font-size: 0.8rem; font-weight: 700; color: var(--accent); }
 .path-title { font-weight: 700; margin: 2px 0 4px; }
 .path-detail { font-size: 0.88rem; color: var(--muted); }
 .example-box {
-  background: #FAF9F5; border: 1px solid var(--border); border-radius: 12px;
+  background: var(--surface-inset); border: 1px solid var(--border); border-radius: 12px;
   padding: 16px; margin-top: 14px;
 }
 .steps-container { display: flex; flex-direction: column; gap: 10px; margin: 12px 0; }
-.steps-hint { font-size: 0.88rem; color: var(--muted); background: #fff; border: 1px dashed var(--border); border-radius: 10px; padding: 9px 12px; }
-.step-row { display: flex; gap: 12px; align-items: flex-start; background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; }
+.steps-hint { font-size: 0.88rem; color: var(--muted); background: var(--surface-elevated); border: 1px dashed var(--border); border-radius: 10px; padding: 9px 12px; }
+.step-row { display: flex; gap: 12px; align-items: flex-start; background: var(--surface-elevated); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; }
 .step-badge { flex: 0 0 auto; font-size: 0.8rem; font-weight: 700; color: var(--accent); background: var(--accent-soft); padding: 2px 8px; border-radius: 6px; }
 .step-reason { margin-top: 4px; font-size: 0.92rem; color: var(--muted); }
 .ex-note { font-size: 0.92rem; margin-top: 8px; }
 .subsection-title { margin: 18px 0 10px; padding-top: 12px; border-top: 1px solid var(--border); }
 .exercise-card {
-  background: #FCFBF8; border: 1px solid var(--border); border-radius: 12px; padding: 15px 16px;
+  background: var(--surface-card); border: 1px solid var(--border); border-radius: 12px; padding: 15px 16px;
 }
 .ex-prompt { margin-top: 10px; }
 .ex-compare { margin-top: 8px; font-size: 0.9rem; color: var(--muted); }
 .ex-folds { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
 .fold-sub, .fold-card {
-  border: 1px solid var(--border); border-radius: 10px; background: #fff;
+  border: 1px solid var(--border); border-radius: 10px; background: var(--surface-elevated);
 }
 .fold-sub summary, .fold-card summary {
   padding: 9px 12px; cursor: pointer; font-weight: 600; font-size: 0.92rem; color: var(--accent);
 }
-.solution-fold summary { color: #254334; }
+.solution-fold summary { color: var(--solution-summary); }
 .fold-body { padding: 0 14px 12px; border-top: 1px solid var(--surface-soft); margin-top: 2px; padding-top: 10px; }
 .custom-widget {
   margin: 14px 0; border: 1px solid var(--border); border-radius: 12px;
-  padding: 14px 16px; background: #FCFBF8;
+  padding: 14px 16px; background: var(--surface-card);
+}
+:root[data-theme="dark"] .custom-widget svg {
+  background: #F7F6F2 !important;
+  color: #222B26;
+}
+:root[data-theme="dark"] .custom-widget [id*="readout"] {
+  background: #1B211E !important;
+  color: #E9EDE9 !important;
+  border-color: #343F39 !important;
+}
+.cloze-chip {
+  display: inline-flex; align-items: center; padding: 1px 8px; margin: 0 2px;
+  border-radius: 7px; border: 1.5px dashed var(--cloze-border);
+  background: var(--cloze-bg); cursor: pointer; vertical-align: baseline;
+  transition: background 0.18s ease, border-color 0.18s ease;
+  position: relative;
+}
+.cloze-chip .cloze-inner {
+  transition: filter 0.18s ease, opacity 0.18s ease;
+}
+.cloze-chip[data-revealed="false"] .cloze-inner {
+  filter: blur(6px); opacity: 0.22; user-select: none;
+}
+.cloze-chip[data-revealed="false"]::after {
+  content: "点我"; position: absolute; inset: 0; display: flex; align-items: center;
+  justify-content: center; font-size: 0.72rem; font-weight: 700; color: var(--accent);
+  letter-spacing: 0.04em; pointer-events: none;
+}
+.cloze-chip[data-revealed="false"]:hover {
+  border-color: var(--accent);
+}
+.cloze-chip[data-revealed="true"] {
+  border-style: solid; border-color: color-mix(in srgb, var(--accent) 45%, transparent);
+  background: var(--accent-soft);
+}
+.cloze-chip[data-revealed="true"] .cloze-inner {
+  filter: none; opacity: 1;
+}
+.theme-toggle-btn { padding: 4px 10px; font-size: 0.9rem; line-height: 1.2; }
+.badge-id, .btn-primary, .chip.active, .state-btn.active, .eval-btn.active, .redo-opt.active, .mode-btn.active {
+  color: #fff;
+}
+:root[data-theme="dark"] .badge-id,
+:root[data-theme="dark"] .btn-primary,
+:root[data-theme="dark"] .chip.active,
+:root[data-theme="dark"] .state-btn.active,
+:root[data-theme="dark"] .eval-btn.active,
+:root[data-theme="dark"] .redo-opt.active,
+:root[data-theme="dark"] .mode-btn.active {
+  color: #102018;
 }
 .widget-head { margin-bottom: 10px; }
 .widget-title { font-weight: 700; }
@@ -1704,19 +1848,34 @@ th { background: var(--surface-soft); font-weight: 600; }
 """
 
 
-def build_html(kind: str, data: dict[str, Any]) -> str:
-    renderers = {
-        "knowledge": render_knowledge,
-        "plan": render_plan,
-        "day": render_day,
-        "errors": render_errors,
-    }
-    if kind not in renderers:
-        raise ValueError(f"Unsupported kind: {kind}")
+def build_html(
+    kind: str,
+    data: dict[str, Any],
+    *,
+    body_html_override: str | None = None,
+    page_script_override: str | None = None,
+    extra_css: str = "",
+    body_class: str = "",
+    raw_shell: bool = False,
+) -> str:
+    if body_html_override is not None and page_script_override is not None:
+        body_html, page_script = body_html_override, page_script_override
+    else:
+        renderers = {
+            "knowledge": render_knowledge,
+            "plan": render_plan,
+            "day": render_day,
+            "errors": render_errors,
+        }
+        if kind not in renderers:
+            raise ValueError(f"Unsupported kind: {kind}")
+        body_html, page_script = renderers[kind](data)
 
-    body_html, page_script = renderers[kind](data)
-    title = html.escape(str(data.get("title", "Good Learning")))
+    title = html.escape(str(data.get("title", "Swipe-Review")))
     storage_key = json.dumps(make_doc_key(kind, data))
+    combined_css = f"{CSS}\n{extra_css}" if extra_css else CSS
+    body_attr = f' class="{esc_attr(body_class)}"' if body_class else ""
+    wrapped_body = body_html if raw_shell else f'<div class="shell">\n    {body_html}\n  </div>'
 
     return f"""<!DOCTYPE html>
 <html lang="zh-CN">
@@ -1724,18 +1883,42 @@ def build_html(kind: str, data: dict[str, Any]) -> str:
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{title}</title>
+  <script>
+    (() => {{
+      try {{
+        const saved = localStorage.getItem('swipe-review:theme');
+        if (saved === 'dark' || saved === 'light') {{
+          document.documentElement.dataset.theme = saved;
+        }} else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {{
+          document.documentElement.dataset.theme = 'dark';
+        }}
+      }} catch (_e) {{}}
+    }})();
+  </script>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/tex2typst@0.6.2/dist/tex2typst.min.js"></script>
-  <style>{CSS}</style>
+  <style>{combined_css}</style>
 </head>
-<body>
-  <div class="shell">
-    {body_html}
-  </div>
+<body{body_attr}>
+  {wrapped_body}
   <script>
     const STORAGE_KEY = {storage_key};
+    function applySwipeTheme(theme) {{
+      const next = theme === 'dark' ? 'dark' : 'light';
+      document.documentElement.dataset.theme = next;
+      try {{ localStorage.setItem('swipe-review:theme', next); }} catch (_e) {{}}
+      document.querySelectorAll('[data-theme-toggle]').forEach(btn => {{
+        btn.textContent = next === 'dark' ? '☀️' : '🌓';
+        btn.setAttribute('aria-label', next === 'dark' ? '切换到浅色主题' : '切换到深色主题');
+        btn.setAttribute('title', next === 'dark' ? '切换到浅色主题' : '切换到深色主题');
+      }});
+    }}
+    window.toggleSwipeTheme = function() {{
+      const cur = document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
+      applySwipeTheme(cur === 'dark' ? 'light' : 'dark');
+    }};
     function loadState(fallback) {{
       try {{
         const raw = localStorage.getItem(STORAGE_KEY);
@@ -1832,6 +2015,26 @@ def build_html(kind: str, data: dict[str, Any]) -> str:
       document.querySelectorAll('.scratch-input').forEach(ta => renderTypstPreview(ta));
     }}
     document.addEventListener('DOMContentLoaded', () => {{
+      applySwipeTheme(document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light');
+      document.querySelectorAll('[data-theme-toggle]').forEach(btn => {{
+        btn.addEventListener('click', () => window.toggleSwipeTheme());
+      }});
+      document.addEventListener('click', ev => {{
+        const chip = ev.target && ev.target.closest ? ev.target.closest('.cloze-chip') : null;
+        if (!chip) return;
+        const card = chip.closest('.swipe-card');
+        if (card && card.classList.contains('is-inactive')) return;
+        const next = chip.dataset.revealed === 'true' ? 'false' : 'true';
+        chip.dataset.revealed = next;
+        chip.dispatchEvent(new CustomEvent('clozechange', {{ bubbles: true }}));
+      }});
+      document.addEventListener('keydown', ev => {{
+        if (ev.key !== 'Enter' && ev.key !== ' ') return;
+        const chip = ev.target && ev.target.closest ? ev.target.closest('.cloze-chip') : null;
+        if (!chip || document.activeElement !== chip) return;
+        ev.preventDefault();
+        chip.click();
+      }});
       if (typeof renderMathInElement === 'function') {{
         renderMathInElement(document.body, {{
           delimiters: [
@@ -1851,10 +2054,16 @@ def build_html(kind: str, data: dict[str, Any]) -> str:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Render Good Learning JSON to interactive HTML")
+    parser = argparse.ArgumentParser(description="Render Swipe-Review JSON to interactive HTML")
     parser.add_argument("source", nargs="?", type=Path, help="Input JSON file")
     parser.add_argument("output", nargs="?", type=Path, help="Output HTML file")
     parser.add_argument("--kind", choices=["knowledge", "plan", "day", "errors"])
+    parser.add_argument(
+        "--layout",
+        choices=["swipe", "classic"],
+        default="swipe",
+        help="Layout for daily lessons: 'swipe' (default Niri-style card deck) or 'classic' (stacked view)",
+    )
     parser.add_argument("--schema", choices=["knowledge", "plan", "day", "errors"], help="Print sample JSON schema and exit")
     args = parser.parse_args()
 
@@ -1870,10 +2079,21 @@ def main() -> None:
     if not kind:
         raise SystemExit("Document kind missing: supply --kind or top-level 'kind' field in JSON")
 
-    rendered = build_html(kind, data)
+    if kind == "day" and args.layout == "swipe":
+        script_dir = str(Path(__file__).resolve().parent)
+        if script_dir not in sys.path:
+            sys.path.insert(0, script_dir)
+        import render_swipe_day  # noqa: E402
+
+        rendered = render_swipe_day.render_day_swipe_html(data)
+        label = "day · swipe-review deck"
+    else:
+        rendered = build_html(kind, data)
+        label = kind
+
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(rendered, encoding="utf-8")
-    print(f"Rendered {args.output} ({kind})")
+    print(f"Rendered {args.output} ({label})")
 
 
 if __name__ == "__main__":

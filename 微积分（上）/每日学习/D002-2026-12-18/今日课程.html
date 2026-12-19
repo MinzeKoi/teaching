@@ -4,6 +4,18 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>D002：递推数列极限、连续性与间断点、介值定理证明</title>
+  <script>
+    (() => {
+      try {
+        const saved = localStorage.getItem('swipe-review:theme');
+        if (saved === 'dark' || saved === 'light') {
+          document.documentElement.dataset.theme = saved;
+        } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+          document.documentElement.dataset.theme = 'dark';
+        }
+      } catch (_e) {}
+    })();
+  </script>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
@@ -13,17 +25,52 @@
   --bg: #F7F6F2;
   --surface: #FFFFFF;
   --surface-soft: #F1EFE9;
+  --surface-card: #FCFBF8;
+  --surface-elevated: #FFFFFF;
+  --surface-inset: #FAF9F5;
   --border: #DFDDD4;
   --text: #222B26;
   --muted: #66726B;
   --accent: #2F5241;
+  --accent-strong: #234032;
   --accent-soft: #E6EFEA;
   --warn: #A95A42;
   --warn-soft: #F8EAE5;
+  --callout-warn-bg: #FCF8F6;
   --amber: #9A6B2F;
   --amber-soft: #FAF1E2;
+  --pill-subtle-bg: #F4F3EE;
+  --solution-summary: #254334;
+  --cloze-bg: #E6EFEA;
+  --cloze-border: #8EB09D;
   --radius: 14px;
   --shadow: 0 2px 10px rgba(34, 43, 38, 0.05);
+  --shadow-active: 0 14px 36px rgba(47, 82, 65, 0.14);
+}
+:root[data-theme="dark"] {
+  --bg: #141816;
+  --surface: #1D2320;
+  --surface-soft: #252D29;
+  --surface-card: #202723;
+  --surface-elevated: #242C28;
+  --surface-inset: #1A201D;
+  --border: #333E38;
+  --text: #E9EDE9;
+  --muted: #9BA8A1;
+  --accent: #6BB38C;
+  --accent-strong: #87C9A5;
+  --accent-soft: rgba(107, 179, 140, 0.16);
+  --warn: #E2856B;
+  --warn-soft: rgba(226, 133, 107, 0.16);
+  --callout-warn-bg: #2A201E;
+  --amber: #E5AE59;
+  --amber-soft: rgba(229, 174, 89, 0.16);
+  --pill-subtle-bg: #2A332E;
+  --solution-summary: #87C9A5;
+  --cloze-bg: rgba(107, 179, 140, 0.18);
+  --cloze-border: rgba(107, 179, 140, 0.55);
+  --shadow: 0 6px 24px rgba(0, 0, 0, 0.32);
+  --shadow-active: 0 18px 46px rgba(0, 0, 0, 0.52);
 }
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
@@ -52,7 +99,7 @@ code {
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   font-size: 0.9em;
 }
-a { color: var(--accent); text-decoration: none; border-bottom: 1px solid rgba(47,82,65,.3); }
+a { color: var(--accent); text-decoration: none; border-bottom: 1px solid color-mix(in srgb, var(--accent) 35%, transparent); }
 a:hover { border-bottom-color: var(--accent); }
 .card {
   background: var(--surface);
@@ -75,7 +122,7 @@ a:hover { border-bottom-color: var(--accent); }
 .pill-accent { background: var(--accent-soft); color: var(--accent); }
 .pill-warn { background: var(--amber-soft); color: var(--amber); }
 .pill-sim { background: var(--warn-soft); color: var(--warn); }
-.pill-subtle { background: #F4F3EE; color: var(--muted); font-weight: 500; }
+.pill-subtle { background: var(--pill-subtle-bg); color: var(--muted); font-weight: 500; }
 .prio-高 { background: var(--warn-soft); color: var(--warn); }
 .prio-中 { background: var(--amber-soft); color: var(--amber); }
 .prio-低 { background: var(--accent-soft); color: var(--accent); }
@@ -89,7 +136,7 @@ a:hover { border-bottom-color: var(--accent); }
   border-radius: 10px; padding: 12px 16px; margin: 12px 0;
   border-top: 1px solid var(--border); border-right: 1px solid var(--border); border-bottom: 1px solid var(--border);
 }
-.callout.warn { border-left-color: var(--warn); background: #FCF8F6; }
+.callout.warn { border-left-color: var(--warn); background: var(--callout-warn-bg); }
 .warn-text { color: var(--warn); }
 .muted { color: var(--muted); font-size: 0.92rem; }
 .progress-wrap { margin-top: 12px; }
@@ -100,21 +147,43 @@ a:hover { border-bottom-color: var(--accent); }
 .toolbar.compact-bar { flex-direction: row; flex-wrap: wrap; align-items: center; }
 .search-input, .select-input, .scratch-input {
   border: 1px solid var(--border); border-radius: 9px; padding: 8px 12px;
-  font-size: 0.94rem; background: #fff; color: var(--text); font-family: inherit;
+  font-size: 0.94rem; background: var(--surface-elevated); color: var(--text); font-family: inherit;
 }
 .search-input { flex: 1; min-width: 220px; }
-.scratch-input { width: 100%; resize: vertical; margin-top: 8px; background: #FCFBF8; }
+.scratch-input { width: 100%; resize: vertical; margin-top: 8px; background: var(--surface-card); }
 .scratch-preview {
   margin-top: 8px; padding: 10px 12px; border: 1px dashed var(--border);
-  border-radius: 9px; background: #FFFFFF;
+  border-radius: 9px; background: var(--surface-elevated);
 }
 .scratch-preview-label { font-size: 0.78rem; font-weight: 600; color: var(--muted); margin-bottom: 4px; }
 .scratch-preview-body { font-size: 0.96rem; line-height: 1.7; overflow-x: auto; }
 .scratch-preview-body .typst-block { margin: 8px 0; text-align: center; overflow-x: auto; }
 .scratch-preview-body .typst-empty { color: var(--muted); font-size: 0.86rem; }
 .scratch-preview-body .typst-fallback { background: var(--warn-soft); color: var(--warn); }
+.scratch-wrap { margin-top: 10px; }
+.answer-mode-bar {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 6px;
+}
+.answer-mode-label { font-size: 0.84rem; color: var(--muted); font-weight: 600; }
+.mode-btn {
+  border: 1px solid var(--border); background: var(--surface-elevated); color: var(--text);
+  border-radius: 999px; padding: 4px 11px; font-size: 0.82rem; cursor: pointer;
+  font-family: inherit; transition: all 0.15s ease;
+}
+.mode-btn:hover { border-color: var(--accent); }
+.mode-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); font-weight: 600; }
+.mode-btn[data-mode="image"].active { background: var(--amber); border-color: var(--amber); }
+.image-answer-placeholder {
+  margin-top: 8px; padding: 22px 16px; min-height: 92px;
+  border: 2px dashed var(--amber); border-radius: 10px;
+  background: var(--amber-soft); color: var(--amber);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  text-align: center; gap: 6px;
+}
+.image-placeholder-badge { font-weight: 700; font-size: 0.96rem; }
+.image-placeholder-hint { font-size: 0.85rem; color: var(--muted); }
 .chip, .state-btn, .eval-btn, .redo-opt, .btn-primary, .btn-ghost, .ref-link, .nav-pill {
-  border: 1px solid var(--border); background: #fff; color: var(--text);
+  border: 1px solid var(--border); background: var(--surface-elevated); color: var(--text);
   border-radius: 999px; padding: 5px 12px; font-size: 0.85rem; cursor: pointer;
   font-family: inherit; transition: all 0.15s ease;
 }
@@ -149,8 +218,8 @@ a:hover { border-bottom-color: var(--accent); }
   display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin-top: 12px;
 }
 .map-node, .phase-card {
-  text-align: left; border: 1px solid var(--border); background: #FCFBF8;
-  border-radius: 12px; padding: 12px 14px; cursor: pointer; font-family: inherit;
+  text-align: left; border: 1px solid var(--border); background: var(--surface-card);
+  border-radius: 12px; padding: 12px 14px; cursor: pointer; font-family: inherit; color: var(--text);
 }
 .map-node.active, .phase-card.active { border-color: var(--accent); background: var(--accent-soft); }
 .map-node-head, .phase-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; }
@@ -172,38 +241,88 @@ a:hover { border-bottom-color: var(--accent); }
   display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
   padding: 12px 16px;
 }
-.path-node { background: #FCFBF8; border: 1px solid var(--border); border-radius: 12px; padding: 12px; }
+.path-node { background: var(--surface-card); border: 1px solid var(--border); border-radius: 12px; padding: 12px; }
 .path-num { font-size: 0.8rem; font-weight: 700; color: var(--accent); }
 .path-title { font-weight: 700; margin: 2px 0 4px; }
 .path-detail { font-size: 0.88rem; color: var(--muted); }
 .example-box {
-  background: #FAF9F5; border: 1px solid var(--border); border-radius: 12px;
+  background: var(--surface-inset); border: 1px solid var(--border); border-radius: 12px;
   padding: 16px; margin-top: 14px;
 }
 .steps-container { display: flex; flex-direction: column; gap: 10px; margin: 12px 0; }
-.steps-hint { font-size: 0.88rem; color: var(--muted); background: #fff; border: 1px dashed var(--border); border-radius: 10px; padding: 9px 12px; }
-.step-row { display: flex; gap: 12px; align-items: flex-start; background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; }
+.steps-hint { font-size: 0.88rem; color: var(--muted); background: var(--surface-elevated); border: 1px dashed var(--border); border-radius: 10px; padding: 9px 12px; }
+.step-row { display: flex; gap: 12px; align-items: flex-start; background: var(--surface-elevated); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; }
 .step-badge { flex: 0 0 auto; font-size: 0.8rem; font-weight: 700; color: var(--accent); background: var(--accent-soft); padding: 2px 8px; border-radius: 6px; }
 .step-reason { margin-top: 4px; font-size: 0.92rem; color: var(--muted); }
 .ex-note { font-size: 0.92rem; margin-top: 8px; }
 .subsection-title { margin: 18px 0 10px; padding-top: 12px; border-top: 1px solid var(--border); }
 .exercise-card {
-  background: #FCFBF8; border: 1px solid var(--border); border-radius: 12px; padding: 15px 16px;
+  background: var(--surface-card); border: 1px solid var(--border); border-radius: 12px; padding: 15px 16px;
 }
 .ex-prompt { margin-top: 10px; }
 .ex-compare { margin-top: 8px; font-size: 0.9rem; color: var(--muted); }
 .ex-folds { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
 .fold-sub, .fold-card {
-  border: 1px solid var(--border); border-radius: 10px; background: #fff;
+  border: 1px solid var(--border); border-radius: 10px; background: var(--surface-elevated);
 }
 .fold-sub summary, .fold-card summary {
   padding: 9px 12px; cursor: pointer; font-weight: 600; font-size: 0.92rem; color: var(--accent);
 }
-.solution-fold summary { color: #254334; }
+.solution-fold summary { color: var(--solution-summary); }
 .fold-body { padding: 0 14px 12px; border-top: 1px solid var(--surface-soft); margin-top: 2px; padding-top: 10px; }
 .custom-widget {
   margin: 14px 0; border: 1px solid var(--border); border-radius: 12px;
-  padding: 14px 16px; background: #FCFBF8;
+  padding: 14px 16px; background: var(--surface-card);
+}
+:root[data-theme="dark"] .custom-widget svg {
+  background: #F7F6F2 !important;
+  color: #222B26;
+}
+:root[data-theme="dark"] .custom-widget [id*="readout"] {
+  background: #1B211E !important;
+  color: #E9EDE9 !important;
+  border-color: #343F39 !important;
+}
+.cloze-chip {
+  display: inline-flex; align-items: center; padding: 1px 8px; margin: 0 2px;
+  border-radius: 7px; border: 1.5px dashed var(--cloze-border);
+  background: var(--cloze-bg); cursor: pointer; vertical-align: baseline;
+  transition: background 0.18s ease, border-color 0.18s ease;
+  position: relative;
+}
+.cloze-chip .cloze-inner {
+  transition: filter 0.18s ease, opacity 0.18s ease;
+}
+.cloze-chip[data-revealed="false"] .cloze-inner {
+  filter: blur(6px); opacity: 0.22; user-select: none;
+}
+.cloze-chip[data-revealed="false"]::after {
+  content: "点我"; position: absolute; inset: 0; display: flex; align-items: center;
+  justify-content: center; font-size: 0.72rem; font-weight: 700; color: var(--accent);
+  letter-spacing: 0.04em; pointer-events: none;
+}
+.cloze-chip[data-revealed="false"]:hover {
+  border-color: var(--accent);
+}
+.cloze-chip[data-revealed="true"] {
+  border-style: solid; border-color: color-mix(in srgb, var(--accent) 45%, transparent);
+  background: var(--accent-soft);
+}
+.cloze-chip[data-revealed="true"] .cloze-inner {
+  filter: none; opacity: 1;
+}
+.theme-toggle-btn { padding: 4px 10px; font-size: 0.9rem; line-height: 1.2; }
+.badge-id, .btn-primary, .chip.active, .state-btn.active, .eval-btn.active, .redo-opt.active, .mode-btn.active {
+  color: #fff;
+}
+:root[data-theme="dark"] .badge-id,
+:root[data-theme="dark"] .btn-primary,
+:root[data-theme="dark"] .chip.active,
+:root[data-theme="dark"] .state-btn.active,
+:root[data-theme="dark"] .eval-btn.active,
+:root[data-theme="dark"] .redo-opt.active,
+:root[data-theme="dark"] .mode-btn.active {
+  color: #102018;
 }
 .widget-head { margin-bottom: 10px; }
 .widget-title { font-weight: 700; }
@@ -222,42 +341,984 @@ th { background: var(--surface-soft); font-weight: 600; }
   .kv { grid-template-columns: 1fr; gap: 2px; }
   .sticky-nav { position: static; }
 }
+
+
+:root {
+  --topbar-h: 58px;
+  --segbar-h: 22px;
+  --dock-h: 66px;
+  --card-w: min(820px, 68vw);
+  --card-gap: 22px;
+  --stage-h: calc(100dvh - var(--topbar-h) - var(--segbar-h) - var(--dock-h));
+}
+@media (max-width: 1023px) {
+  :root {
+    --card-w: min(680px, 82vw);
+    --card-gap: 14px;
+  }
+}
+@media (max-width: 640px) {
+  :root {
+    --topbar-h: 54px;
+    --dock-h: 64px;
+    --card-w: calc(100vw - 36px);
+    --card-gap: 10px;
+  }
+}
+
+body.swipe-deck-mode {
+  background: var(--bg);
+  color: var(--text);
+  overflow: hidden;
+  height: 100dvh;
+}
+body.swipe-deck-mode.overview-mode {
+  overflow-y: auto;
+  height: auto;
+  min-height: 100dvh;
+}
+
+/* Top bar */
+.swipe-topbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--topbar-h);
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 0 16px;
+  background: color-mix(in srgb, var(--surface) 88%, transparent);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+}
+.topbar-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  flex: 1;
+}
+.topbar-brand {
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+  background: var(--accent-soft);
+  padding: 3px 8px;
+  border-radius: 6px;
+  flex-shrink: 0;
+}
+.topbar-title {
+  font-size: 0.96rem;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.topbar-counter {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--muted);
+  background: var(--surface-soft);
+  padding: 3px 9px;
+  border-radius: 999px;
+  flex-shrink: 0;
+}
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+.topbar-btn {
+  border: 1px solid var(--border);
+  background: var(--surface-elevated);
+  color: var(--text);
+  border-radius: 999px;
+  padding: 5px 11px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: inherit;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  transition: all 0.16s ease;
+  white-space: nowrap;
+}
+.topbar-btn:hover { border-color: var(--accent); color: var(--accent); }
+.topbar-btn.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+:root[data-theme="dark"] .topbar-btn.active { color: #102018; }
+.stuck-pill-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  background: var(--amber);
+  color: #fff;
+}
+:root[data-theme="dark"] .stuck-pill-count { color: #1F1507; }
+
+/* Segmented progress bar */
+.deck-segbar {
+  position: fixed;
+  top: var(--topbar-h);
+  left: 0;
+  right: 0;
+  height: var(--segbar-h);
+  z-index: 39;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0 16px;
+  background: color-mix(in srgb, var(--bg) 92%, transparent);
+  backdrop-filter: blur(8px);
+}
+.deck-seg {
+  flex: 1 1 0;
+  height: 5px;
+  border-radius: 999px;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  background: var(--border);
+  transition: height 0.16s ease, background 0.18s ease, transform 0.16s ease;
+  position: relative;
+}
+.deck-seg:hover { height: 9px; }
+.deck-seg.is-visited { background: color-mix(in srgb, var(--accent) 52%, var(--border)); }
+.deck-seg.is-wrong { background: var(--warn); }
+.deck-seg.is-stuck { background: var(--amber); }
+.deck-seg.is-current {
+  height: 9px;
+  background: var(--accent);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 26%, transparent);
+}
+.deck-seg.is-current.is-stuck { background: var(--amber); }
+
+/* Stage & Niri-style peeking track */
+.deck-viewport {
+  position: fixed;
+  top: calc(var(--topbar-h) + var(--segbar-h));
+  left: 0;
+  right: 0;
+  height: var(--stage-h);
+  overflow: hidden;
+  overflow: clip;
+  touch-action: pan-y;
+}
+.deck-track {
+  display: flex;
+  align-items: stretch;
+  gap: var(--card-gap);
+  height: 100%;
+  padding: 12px 0 16px;
+  transform: translate3d(0, 0, 0);
+  transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+.deck-track.is-dragging {
+  transition: none !important;
+  cursor: grabbing;
+}
+
+.swipe-card {
+  flex: 0 0 var(--card-w);
+  width: var(--card-w);
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: 20px;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  transition: opacity 0.28s ease, transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 0.24s ease, box-shadow 0.28s ease;
+  position: relative;
+}
+.swipe-card.is-active {
+  opacity: 1;
+  transform: scale(1);
+  border-color: color-mix(in srgb, var(--accent) 72%, var(--border));
+  box-shadow: var(--shadow-active);
+  z-index: 2;
+}
+.swipe-card.is-active.is-card-stuck {
+  border-color: var(--amber);
+}
+.swipe-card.is-inactive {
+  opacity: 0.52;
+  transform: scale(0.966);
+  cursor: pointer;
+}
+.swipe-card.is-inactive:hover {
+  opacity: 0.78;
+}
+.swipe-card.is-inactive .swipe-card-inner {
+  pointer-events: none;
+  user-select: none;
+}
+.swipe-card.is-far {
+  opacity: 0.35;
+}
+
+.swipe-card-inner {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 22px 26px 28px;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+}
+.swipe-card-inner::-webkit-scrollbar { width: 6px; }
+.swipe-card-inner::-webkit-scrollbar-thumb { background: var(--border); border-radius: 999px; }
+
+@media (max-width: 640px) {
+  .swipe-card { border-radius: 16px; }
+  .swipe-card-inner { padding: 16px 16px 24px; }
+  .topbar-brand { display: none; }
+  .hide-sm { display: none !important; }
+}
+
+/* Card Header */
+.sc-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--surface-soft);
+}
+.sc-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.sc-index {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.76rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #fff;
+}
+:root[data-theme="dark"] .sc-index { color: #102018; }
+.sc-kind {
+  font-size: 0.76rem;
+  font-weight: 700;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: var(--surface-soft);
+  color: var(--muted);
+}
+.sc-kind-concept { background: var(--accent-soft); color: var(--accent); }
+.sc-kind-pitfall { background: var(--amber-soft); color: var(--amber); }
+.sc-kind-quick_check { background: var(--accent-soft); color: var(--accent); }
+.sc-kind-example { background: var(--pill-subtle-bg); color: var(--text); }
+.sc-kind-exercise { background: var(--warn-soft); color: var(--warn); }
+.sc-kind-widget { background: var(--accent-soft); color: var(--accent); }
+.sc-stuck-tag {
+  font-size: 0.76rem;
+  font-weight: 700;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: var(--amber-soft);
+  color: var(--amber);
+}
+.sc-head-tools {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.sc-mini-btn {
+  border: 1px solid var(--border);
+  background: var(--surface-elevated);
+  color: var(--muted);
+  border-radius: 999px;
+  padding: 3px 10px;
+  font-size: 0.76rem;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: inherit;
+  transition: all 0.15s ease;
+}
+.sc-mini-btn:hover { border-color: var(--accent); color: var(--accent); }
+.sc-title {
+  margin: 0 0 14px;
+  font-size: 1.28rem;
+  line-height: 1.4;
+}
+.sc-body {
+  font-size: 1rem;
+  line-height: 1.85;
+}
+.sc-body p { margin: 0 0 12px; }
+.sc-body p:last-child { margin-bottom: 0; }
+
+/* Intro card */
+.intro-hero {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.intro-title {
+  margin: 4px 0 6px;
+  font-size: 1.62rem;
+  line-height: 1.32;
+}
+.intro-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.intro-goals {
+  background: var(--surface-inset);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--accent);
+  border-radius: 12px;
+  padding: 14px 16px;
+}
+.intro-goals h3 {
+  margin: 0 0 8px;
+  font-size: 0.96rem;
+  color: var(--accent);
+}
+.intro-tips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 0.82rem;
+  color: var(--muted);
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: var(--surface-soft);
+}
+.intro-tips kbd {
+  font-family: ui-monospace, SFMono-Regular, monospace;
+  font-size: 0.78rem;
+  padding: 1px 6px;
+  border-radius: 5px;
+  background: var(--surface-elevated);
+  border: 1px solid var(--border);
+  color: var(--text);
+}
+
+/* Concept card extras */
+.concept-panel {
+  padding: 18px 20px;
+  border-radius: 14px;
+  background: var(--surface-inset);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--accent);
+}
+.takeaway-bar {
+  margin-top: 14px;
+  padding: 11px 14px;
+  border-radius: 11px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 0.94rem;
+  font-weight: 600;
+}
+.plain-fold {
+  margin-top: 14px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface-card);
+  overflow: hidden;
+}
+.plain-fold summary {
+  padding: 10px 14px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--accent);
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.plain-fold summary::-webkit-details-marker { display: none; }
+.plain-fold-body {
+  padding: 2px 14px 14px;
+  font-size: 0.95rem;
+  line-height: 1.78;
+  color: var(--text);
+  border-top: 1px solid var(--surface-soft);
+}
+.analogy-line {
+  margin-top: 8px;
+  padding: 8px 12px;
+  border-radius: 9px;
+  background: var(--surface-soft);
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+/* Pitfall card */
+.pitfall-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.pitfall-box {
+  padding: 14px 16px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  line-height: 1.8;
+}
+.pitfall-trap {
+  background: var(--callout-warn-bg);
+  border-left: 4px solid var(--warn);
+}
+.pitfall-fix {
+  background: var(--accent-soft);
+  border-left: 4px solid var(--accent);
+}
+.pitfall-amber {
+  background: var(--amber-soft);
+  border-left: 4px solid var(--amber);
+}
+.pitfall-label {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 800;
+  margin-bottom: 5px;
+  letter-spacing: 0.02em;
+}
+.pitfall-trap .pitfall-label { color: var(--warn); }
+.pitfall-fix .pitfall-label { color: var(--accent); }
+.pitfall-amber .pitfall-label { color: var(--amber); }
+
+/* Quick check card */
+.qc-options {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 16px;
+}
+.qc-option {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  width: 100%;
+  text-align: left;
+  padding: 13px 16px;
+  border-radius: 12px;
+  border: 1.5px solid var(--border);
+  background: var(--surface-card);
+  color: var(--text);
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 0.96rem;
+  line-height: 1.6;
+  transition: all 0.16s ease;
+}
+.qc-option:hover:not(:disabled) {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+.qc-letter {
+  flex: 0 0 26px;
+  height: 26px;
+  border-radius: 8px;
+  background: var(--surface-soft);
+  color: var(--muted);
+  font-family: ui-monospace, monospace;
+  font-size: 0.82rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 1px;
+}
+.qc-option.is-correct {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+.qc-option.is-correct .qc-letter {
+  background: var(--accent);
+  color: #fff;
+}
+:root[data-theme="dark"] .qc-option.is-correct .qc-letter { color: #102018; }
+.qc-option.is-wrong {
+  border-color: var(--warn);
+  background: var(--warn-soft);
+}
+.qc-option.is-wrong .qc-letter {
+  background: var(--warn);
+  color: #fff;
+}
+.qc-feedback {
+  margin-top: 14px;
+  padding: 13px 16px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--surface-inset);
+  line-height: 1.75;
+}
+.qc-feedback.is-correct { border-left: 4px solid var(--accent); }
+.qc-feedback.is-wrong { border-left: 4px solid var(--warn); }
+.qc-feedback-head {
+  font-weight: 800;
+  margin-bottom: 4px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.qc-feedback.is-correct .qc-feedback-head { color: var(--accent); }
+.qc-feedback.is-wrong .qc-feedback-head { color: var(--warn); }
+
+/* Example card */
+.ex-flat {
+  border: none;
+  background: transparent;
+  padding: 0;
+  margin: 0;
+}
+.ex-prompt-pinned {
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: var(--surface-inset);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--accent);
+  margin-bottom: 14px;
+}
+.step-row-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+.step-row-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+}
+.step-stuck-btn {
+  border: 1px solid color-mix(in srgb, var(--amber) 45%, var(--border));
+  background: var(--amber-soft);
+  color: var(--amber);
+  border-radius: 999px;
+  padding: 2px 9px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: inherit;
+  flex-shrink: 0;
+  transition: all 0.15s ease;
+}
+.step-stuck-btn:hover {
+  background: var(--amber);
+  color: #fff;
+}
+:root[data-theme="dark"] .step-stuck-btn:hover { color: #1F1507; }
+
+/* Exercise card inside deck */
+.swipe-card .exercise-card {
+  background: var(--surface-inset);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 16px 18px;
+}
+
+/* Review card */
+.review-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 10px;
+  margin: 14px 0;
+}
+.stat-tile {
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--surface-inset);
+  border: 1px solid var(--border);
+}
+.stat-num {
+  font-family: ui-monospace, SFMono-Regular, monospace;
+  font-size: 1.38rem;
+  font-weight: 800;
+  color: var(--accent);
+}
+.stat-tile.is-amber .stat-num { color: var(--amber); }
+.stat-label { font-size: 0.8rem; color: var(--muted); }
+.review-stuck-box {
+  margin-top: 14px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: var(--amber-soft);
+  border: 1px solid color-mix(in srgb, var(--amber) 45%, var(--border));
+}
+.review-stuck-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 10px;
+}
+.review-stuck-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 12px;
+  border-radius: 9px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  font-size: 0.9rem;
+}
+.review-actions {
+  margin-top: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* Bottom fixed dock */
+.swipe-dock {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: var(--dock-h);
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 0 16px;
+  background: color-mix(in srgb, var(--surface) 90%, transparent);
+  backdrop-filter: blur(12px);
+  border-top: 1px solid var(--border);
+}
+.dock-btn {
+  height: 42px;
+  padding: 0 18px;
+  border-radius: 999px;
+  border: 1.5px solid var(--border);
+  background: var(--surface-elevated);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 0.92rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.16s ease;
+  white-space: nowrap;
+}
+.dock-btn:hover:not(:disabled) {
+  border-color: var(--accent);
+  transform: translateY(-1px);
+}
+.dock-btn:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+}
+.dock-btn-next {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+  min-width: 128px;
+  justify-content: center;
+}
+:root[data-theme="dark"] .dock-btn-next { color: #102018; }
+.dock-btn-stuck {
+  border-color: color-mix(in srgb, var(--amber) 50%, var(--border));
+  color: var(--amber);
+}
+.dock-btn-stuck.is-marked {
+  background: var(--amber);
+  border-color: var(--amber);
+  color: #fff;
+}
+:root[data-theme="dark"] .dock-btn-stuck.is-marked { color: #1F1507; }
+@media (max-width: 480px) {
+  .dock-btn { padding: 0 13px; font-size: 0.85rem; height: 40px; }
+  .dock-btn-next { min-width: 102px; }
+}
+
+/* Drawers & Backdrop */
+.drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 22, 18, 0.42);
+  backdrop-filter: blur(2px);
+  z-index: 60;
+}
+.drawer-panel {
+  position: fixed;
+  z-index: 61;
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+  box-shadow: 0 20px 56px rgba(0, 0, 0, 0.28);
+  display: flex;
+  flex-direction: column;
+  max-height: 92dvh;
+}
+.drawer-side {
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: min(400px, 92vw);
+  max-height: 100dvh;
+  border-radius: 18px 0 0 18px;
+}
+.drawer-modal {
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: min(640px, 94vw);
+  border-radius: 20px;
+}
+.drawer-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--border);
+}
+.drawer-head h3 { margin: 0; font-size: 1.06rem; }
+.drawer-body {
+  padding: 16px 20px 20px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.drawer-filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+.toc-unit-title {
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: var(--muted);
+  margin: 10px 0 6px;
+  letter-spacing: 0.03em;
+}
+.toc-item {
+  width: 100%;
+  text-align: left;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 9px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface-card);
+  color: var(--text);
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 0.88rem;
+  margin-bottom: 6px;
+  transition: all 0.14s ease;
+}
+.toc-item:hover { border-color: var(--accent); }
+.toc-item.is-current {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  font-weight: 700;
+}
+.toc-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+  background: var(--border);
+  flex-shrink: 0;
+}
+.toc-dot.is-visited { background: var(--accent); }
+.toc-dot.is-stuck { background: var(--amber); }
+.toc-dot.is-wrong { background: var(--warn); }
+.toc-item-title {
+  flex: 1;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.toc-item-kind {
+  font-size: 0.72rem;
+  color: var(--muted);
+  flex-shrink: 0;
+}
+
+/* Rescue drawer tiers */
+.rescue-tier {
+  padding: 14px 16px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--surface-inset);
+}
+.rescue-tier-label {
+  font-size: 0.76rem;
+  font-weight: 800;
+  color: var(--accent);
+  margin-bottom: 6px;
+  letter-spacing: 0.03em;
+}
+.rescue-step-badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  background: var(--amber-soft);
+  color: var(--amber);
+}
+.rescue-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 8px;
+}
+.rescue-chip {
+  border: 1px solid var(--border);
+  background: var(--surface-elevated);
+  color: var(--text);
+  border-radius: 999px;
+  padding: 5px 11px;
+  font-size: 0.82rem;
+  cursor: pointer;
+  font-family: inherit;
+  transition: all 0.14s ease;
+}
+.rescue-chip:hover { border-color: var(--amber); }
+.rescue-chip.active {
+  background: var(--amber);
+  border-color: var(--amber);
+  color: #fff;
+  font-weight: 700;
+}
+:root[data-theme="dark"] .rescue-chip.active { color: #1F1507; }
+.rescue-prompt-preview {
+  width: 100%;
+  min-height: 150px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.8rem;
+  line-height: 1.55;
+  background: var(--surface-elevated);
+  color: var(--text);
+  resize: vertical;
+}
+.rescue-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+/* Overview / Expand-All mode (for full-page screenshots & scanning) */
+body.overview-mode .deck-viewport {
+  position: static;
+  top: auto;
+  height: auto;
+  overflow: visible;
+  margin-top: calc(var(--topbar-h) + var(--segbar-h));
+}
+body.overview-mode .deck-track {
+  flex-direction: column;
+  align-items: center;
+  transform: none !important;
+  height: auto;
+  padding: 20px 16px 64px;
+  gap: 18px;
+}
+body.overview-mode .swipe-card {
+  width: min(880px, 100%);
+  flex: none;
+  height: auto;
+  opacity: 1 !important;
+  transform: none !important;
+  cursor: default !important;
+}
+body.overview-mode .swipe-card-inner {
+  overflow: visible;
+  pointer-events: auto !important;
+  user-select: text !important;
+}
+body.overview-mode .swipe-dock {
+  display: none !important;
+}
+body.overview-mode .deck-segbar {
+  display: none !important;
+}
+body.overview-mode .deck-viewport {
+  margin-top: var(--topbar-h);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .deck-track, .swipe-card, .deck-seg, .cloze-chip .cloze-inner {
+    transition: none !important;
+  }
+}
 </style>
 </head>
-<body>
-  <div class="shell">
-    
-<header class="page-header">
-  <div class="header-pills"><span class="pill">2026-12-18</span><span class="pill pill-accent">复习模式 · 冲 90+</span><span class="pill">90–120 分钟</span></div>
-  <h1>D002：递推数列极限、连续性与间断点、介值定理证明</h1>
-  <div class="callout">
-    <div><strong>今日目标：</strong><ul><li>【开场 10 分钟错题清零】先打开 <code>错题本.html</code> 完成 <code>ERR-01</code>、<code>ERR-02</code>、<code>ERR-03</code> 的首次间隔复做（2026-12-18），确认 <span class="math-tex">$(1+u)^\alpha$</span> 前提、<span class="math-tex">$0^0$</span> 对数拆项与根式有理化彻底清零</li><li>掌握递推数列“证有界 → 证单调 → 交代存在性并解方程舍根”标准三步走，以及夹逼准则两类高频模型（K03）</li><li>能不重不漏定位全部间断点并准确分类（可去/跳跃/无穷/振荡），熟练处理分段函数连续性求参（K04）</li><li>掌握零点定理与介值定理的辅助函数构造及端点严谨讨论，拿下华工期末证明大题（K05）</li></ul></div>
-    <div class="tag-row"><span class="k">前置知识：</span><span class="mini-tag">【今日首要热身】打开 <code>错题本.html</code> 完成 <code>ERR-01</code>、<code>ERR-02</code>、<code>ERR-03</code> 的首次复做并点击记录结果（约 10 分钟）</span><span class="mini-tag">个人笔记 1.2.4、1.6.1、1.6.4、1.8.1–1.8.7 速览</span><span class="mini-tag">常用工具：数学归纳法、均值不等式 <span class="math-tex">$\frac{a+b}{2} \ge \sqrt{ab}\;(a,b&gt;0)$</span>、<span class="math-tex">$e^{1/x}$</span> 与 <span class="math-tex">$\arctan(1/x)$</span> 在 <span class="math-tex">$x\to 0^\pm$</span> 时的单侧极限</span></div>
-    <div><strong>完成标准：</strong>10 分钟完成错题本 ERR-01~03 首次复做 → 20 分钟速过三单元概念与例题 → 45 分钟独立完成本页 5 道分级练习并复制 Typst 反馈 → 30–40 分钟在纸质同步练习册定向抽刷 2 道递推数列、2 道连续性/间断点与 2 道零点/介值证明。</div>
+<body class="swipe-deck-mode">
+  
+<header class="swipe-topbar">
+  <div class="topbar-left">
+    <span class="topbar-brand">Swipe-Review</span>
+    <span class="topbar-title" title="D002：递推数列极限、连续性与间断点、介值定理证明">D002：递推数列极限、连续性与间断点、介值定理证明</span>
+    <span class="topbar-counter" id="topbar-counter">01 / 27</span>
   </div>
-  <div class="progress-wrap">
-    <div class="progress-meta"><span>练习完成与自评</span><span id="day-progress-text">0 / 0</span></div>
-    <div class="progress-bar"><div id="day-progress-fill" class="progress-fill"></div></div>
+  <div class="topbar-actions">
+    <button type="button" class="topbar-btn" id="open-toc-btn">目录 <span class="stuck-pill-count" id="topbar-stuck-count" hidden>0</span></button>
+    <button type="button" class="topbar-btn" id="toggle-overview-btn">展开全部</button>
+    <button type="button" class="topbar-btn theme-toggle-btn" data-theme-toggle title="切换浅色/深色主题">🌓</button>
   </div>
 </header>
-<section class="card"><div class="section-head"><h2>D002 核心方法与第一章收官路径</h2></div><div class="path-grid"><div class="path-node"><div class="path-num">01</div><div class="path-title">10 min 错题热身</div><div class="path-detail">复做 ERR-01~03 · 巩固根式有理化与 <span class="math-tex">$0^0$</span> 对数拆项</div></div><div class="path-node"><div class="path-num">02</div><div class="path-title">递推与夹逼（K03）</div><div class="path-detail">先证有界单调再解不动点 · 必结合首项舍去增根</div></div><div class="path-node"><div class="path-num">03</div><div class="path-title">连续与间断点（K04）</div><div class="path-detail">分段点 / <span class="math-tex">$e^{1/x}$</span> / <span class="math-tex">$\arctan(1/x)$</span> 必分左右极限</div></div><div class="path-node"><div class="path-num">04</div><div class="path-title">零点与介值（K05）</div><div class="path-detail">交代闭区间连续 · 构造 <span class="math-tex">$F(x)$</span> 且莫漏端点为 <span class="math-tex">$0$</span> 讨论</div></div></div></section>
 
-<nav class="sticky-nav card">
-  <div class="nav-links"><a class="nav-pill" href="#unit-U1">单元 1：递推数列极限与夹逼准则（K03）</a><a class="nav-pill" href="#unit-U2">单元 2：函数连续性、间断点分类与分段点求参（K04）</a><a class="nav-pill" href="#unit-U3">单元 3：闭区间连续函数性质与零点/介值定理证明（K05）</a><a class="nav-pill" href="#mixed-section">跨单元混合练习</a></div>
-  <button type="button" id="day-copy-btn" class="btn-primary">复制作答与错题反馈</button>
-</nav>
-<main class="stack">
-  <section class="card unit-card" id="unit-U1"><h2>单元 1：递推数列极限与夹逼准则（K03）</h2><div class="unit-explain"><p><strong>单调有界准则三步规范模板（华工解答题常客）</strong>：面对递推数列 <span class="math-tex">$x_{n+1} = f(x_n)$</span>，按固定骨架拿满步骤分：</p>
+<div class="deck-segbar" id="deck-segbar" role="tablist" aria-label="课程卡片进度">
+  <button type="button" class="deck-seg" data-seg-idx="0" title="01 · D002：递推数列极限、连续性与间断点、介值定理证明" aria-label="跳到第 1 张：D002：递推数列极限、连续性与间断点、介值定理证明"></button><button type="button" class="deck-seg" data-seg-idx="1" title="02 · 单调有界准则三步规范模板（华工解答题常客）" aria-label="跳到第 2 张：单调有界准则三步规范模板（华工解答题常客）"></button><button type="button" class="deck-seg" data-seg-idx="2" title="03 · 夹逼准则两类高频识别特征" aria-label="跳到第 3 张：夹逼准则两类高频识别特征"></button><button type="button" class="deck-seg" data-seg-idx="3" title="04 · 单元 1 · 易错避坑 1" aria-label="跳到第 4 张：单元 1 · 易错避坑 1"></button><button type="button" class="deck-seg" data-seg-idx="4" title="05 · 单元 1 · 易错避坑 2" aria-label="跳到第 5 张：单元 1 · 易错避坑 2"></button><button type="button" class="deck-seg" data-seg-idx="5" title="06 · 单元 1 · 易错避坑 3" aria-label="跳到第 6 张：单元 1 · 易错避坑 3"></button><button type="button" class="deck-seg" data-seg-idx="6" title="07 · 交互演示：递推数列蛛网图（Cobweb Plot）与单调有界收敛" aria-label="跳到第 7 张：交互演示：递推数列蛛网图（Cobweb Plot）与单调有界收敛"></button><button type="button" class="deck-seg" data-seg-idx="7" title="08 · 例题 1：分式递推数列的收敛性证明与求极限" aria-label="跳到第 8 张：例题 1：分式递推数列的收敛性证明与求极限"></button><button type="button" class="deck-seg" data-seg-idx="8" title="09 · Q1｜同构填步题" aria-label="跳到第 9 张：Q1｜同构填步题"></button><button type="button" class="deck-seg" data-seg-idx="9" title="10 · Q2｜独立变式题" aria-label="跳到第 10 张：Q2｜独立变式题"></button><button type="button" class="deck-seg" data-seg-idx="10" title="11 · 连续的充要条件" aria-label="跳到第 11 张：连续的充要条件"></button><button type="button" class="deck-seg" data-seg-idx="11" title="12 · 间断点四小类速查表" aria-label="跳到第 12 张：间断点四小类速查表"></button><button type="button" class="deck-seg" data-seg-idx="12" title="13 · 找间断点固定顺序" aria-label="跳到第 13 张：找间断点固定顺序"></button><button type="button" class="deck-seg" data-seg-idx="13" title="14 · 单元 2 · 易错避坑 1" aria-label="跳到第 14 张：单元 2 · 易错避坑 1"></button><button type="button" class="deck-seg" data-seg-idx="14" title="15 · 单元 2 · 易错避坑 2" aria-label="跳到第 15 张：单元 2 · 易错避坑 2"></button><button type="button" class="deck-seg" data-seg-idx="15" title="16 · 单元 2 · 易错避坑 3" aria-label="跳到第 16 张：单元 2 · 易错避坑 3"></button><button type="button" class="deck-seg" data-seg-idx="16" title="17 · 例题 2：一次性定位并分类全部间断点（可去 / 跳跃 / 无穷全覆盖）" aria-label="跳到第 17 张：例题 2：一次性定位并分类全部间断点（可去 / 跳跃 / 无穷全覆盖）"></button><button type="button" class="deck-seg" data-seg-idx="17" title="18 · Q3｜独立变式题" aria-label="跳到第 18 张：Q3｜独立变式题"></button><button type="button" class="deck-seg" data-seg-idx="18" title="19 · 闭区间上连续函数的四大定理" aria-label="跳到第 19 张：闭区间上连续函数的四大定理"></button><button type="button" class="deck-seg" data-seg-idx="19" title="20 · 华工期末三大高频构造模板" aria-label="跳到第 20 张：华工期末三大高频构造模板"></button><button type="button" class="deck-seg" data-seg-idx="20" title="21 · 单元 3 · 易错避坑 1" aria-label="跳到第 21 张：单元 3 · 易错避坑 1"></button><button type="button" class="deck-seg" data-seg-idx="21" title="22 · 单元 3 · 易错避坑 2" aria-label="跳到第 22 张：单元 3 · 易错避坑 2"></button><button type="button" class="deck-seg" data-seg-idx="22" title="23 · 单元 3 · 易错避坑 3" aria-label="跳到第 23 张：单元 3 · 易错避坑 3"></button><button type="button" class="deck-seg" data-seg-idx="23" title="24 · 例题 3：闭区间内弦长平移等值点证明" aria-label="跳到第 24 张：例题 3：闭区间内弦长平移等值点证明"></button><button type="button" class="deck-seg" data-seg-idx="24" title="25 · Q4｜同构填步题" aria-label="跳到第 25 张：Q4｜同构填步题"></button><button type="button" class="deck-seg" data-seg-idx="25" title="26 · M1｜跨单元混合题" aria-label="跳到第 26 张：M1｜跨单元混合题"></button><button type="button" class="deck-seg" data-seg-idx="26" title="27 · 今日复盘与反馈提交" aria-label="跳到第 27 张：今日复盘与反馈提交"></button>
+</div>
+
+<main class="deck-viewport" id="deck-viewport" aria-label="课程卡片流">
+  <div class="deck-track" id="deck-track">
+    <article class="swipe-card" data-card-idx="0" data-card-id="card-intro" data-card-kind="intro" id="card-intro"><div class="swipe-card-inner"><div class="sc-head"><div class="sc-meta"><span class="sc-index">01 / 27</span><span class="sc-kind sc-kind-intro">今日导览</span><span class="pill pill-subtle">导览</span><span class="sc-stuck-tag" data-stuck-badge="card-intro" hidden>待追问</span></div></div><div class="intro-hero"><div class="intro-meta-row"><span class="pill">2026-12-18</span><span class="pill pill-accent">复习模式 · 冲 90+</span><span class="pill">90–120 分钟</span></div><h1 class="intro-title">D002：递推数列极限、连续性与间断点、介值定理证明</h1><div class="intro-goals"><h3>今日目标</h3><ul><li>【开场 10 分钟错题清零】先打开 <code>错题本.html</code> 完成 <code>ERR-01</code>、<code>ERR-02</code>、<code>ERR-03</code> 的首次间隔复做（2026-12-18），确认 <span class="math-tex">$(1+u)^\alpha$</span> 前提、<span class="math-tex">$0^0$</span> 对数拆项与根式有理化彻底清零</li><li>掌握递推数列“证有界 → 证单调 → 交代存在性并解方程舍根”标准三步走，以及夹逼准则两类高频模型（K03）</li><li>能不重不漏定位全部间断点并准确分类（可去/跳跃/无穷/振荡），熟练处理分段函数连续性求参（K04）</li><li>掌握零点定理与介值定理的辅助函数构造及端点严谨讨论，拿下华工期末证明大题（K05）</li></ul></div><div class="tag-row"><span class="k">前置知识：</span><span class="mini-tag">【今日首要热身】打开 <code>错题本.html</code> 完成 <code>ERR-01</code>、<code>ERR-02</code>、<code>ERR-03</code> 的首次复做并点击记录结果（约 10 分钟）</span><span class="mini-tag">个人笔记 1.2.4、1.6.1、1.6.4、1.8.1–1.8.7 速览</span><span class="mini-tag">常用工具：数学归纳法、均值不等式 <span class="math-tex">$\frac{a+b}{2} \ge \sqrt{ab}\;(a,b&gt;0)$</span>、<span class="math-tex">$e^{1/x}$</span> 与 <span class="math-tex">$\arctan(1/x)$</span> 在 <span class="math-tex">$x\to 0^\pm$</span> 时的单侧极限</span></div><div class="callout"><strong>完成标准：</strong>10 分钟完成错题本 ERR-01~03 首次复做 → 20 分钟速过三单元概念与例题 → 45 分钟独立完成本页 5 道分级练习并复制 Typst 反馈 → 30–40 分钟在纸质同步练习册定向抽刷 2 道递推数列、2 道连续性/间断点与 2 道零点/介值证明。</div><div><h3 style="margin:6px 0 4px;">D002 核心方法与第一章收官路径</h3><div class="path-grid"><div class="path-node"><div class="path-num">01</div><div class="path-title">10 min 错题热身</div><div class="path-detail">复做 ERR-01~03 · 巩固根式有理化与 <span class="math-tex">$0^0$</span> 对数拆项</div></div><div class="path-node"><div class="path-num">02</div><div class="path-title">递推与夹逼（K03）</div><div class="path-detail">先证有界单调再解不动点 · 必结合首项舍去增根</div></div><div class="path-node"><div class="path-num">03</div><div class="path-title">连续与间断点（K04）</div><div class="path-detail">分段点 / <span class="math-tex">$e^{1/x}$</span> / <span class="math-tex">$\arctan(1/x)$</span> 必分左右极限</div></div><div class="path-node"><div class="path-num">04</div><div class="path-title">零点与介值（K05）</div><div class="path-detail">交代闭区间连续 · 构造 <span class="math-tex">$F(x)$</span> 且莫漏端点为 <span class="math-tex">$0$</span> 讨论</div></div></div></div><div class="intro-tips"><span>🖱️ 点击左右露边卡切卡</span><span>👆 触控左右滑卡</span><span><kbd>←</kbd><kbd>→</kbd> 翻页</span><span><kbd>Space</kbd> 揭晓挖空/下一步</span><span><kbd>U</kbd> 没听懂</span></div></div></div></article><article class="swipe-card" data-card-idx="1" data-card-id="card-U1-concept-1" data-card-kind="concept" id="card-U1-concept-1"><div class="swipe-card-inner"><div class="sc-head"><div class="sc-meta"><span class="sc-index">02 / 27</span><span class="sc-kind sc-kind-concept">核心概念</span><span class="pill pill-subtle">单元 1</span><span class="sc-stuck-tag" data-stuck-badge="card-U1-concept-1" hidden>待追问</span></div><div class="sc-head-tools"><button type="button" class="sc-mini-btn card-stuck-inline" data-card-id="card-U1-concept-1">没懂?</button></div></div><h2 class="sc-title">单调有界准则三步规范模板（华工解答题常客）</h2><div class="concept-panel sc-body"><p><strong>单调有界准则三步规范模板（华工解答题常客）</strong>：面对递推数列 <span class="math-tex">$x_{n+1} = f(x_n)$</span>，按固定骨架拿满步骤分：</p>
 <ol>
 <li><strong>先算前 3 项探路</strong>：口算 <span class="math-tex">$x_1, x_2, x_3$</span> 判断单调方向，并在草稿纸上解 <span class="math-tex">$A = f(A)$</span> 预判极限值（它常是精确上/下界）；</li>
 <li><strong>证明有界 + 单调</strong>（二者顺序可互换）：有界常用数学归纳法、均值不等式或直接放缩；单调常用作差 <span class="math-tex">$x_{n+1} - x_n$</span>、作商 <span class="math-tex">$\frac{x_{n+1}}{x_n}$</span>（要求 <span class="math-tex">$x_n &gt; 0$</span>），或当 <span class="math-tex">$f(x)$</span> 单调递增时由 <span class="math-tex">$x_2 \ge x_1$</span> 直接归纳传递 <span class="math-tex">$x_{k+2} - x_{k+1}$</span> 与 <span class="math-tex">$x_{k+1} - x_k$</span> 同号；</li>
 <li><strong>交代存在性 → 两边取极限 → 舍去增根</strong>：明确写出“由单调有界准则，极限 <span class="math-tex">$\lim_{n\to\infty} x_n = A$</span> 存在”，再令 <span class="math-tex">$n \to \infty$</span> 得方程 <span class="math-tex">$A = f(A)$</span>，最后<strong>结合有界范围与保号性舍去增根</strong>。</li>
-</ol>
-<p><strong>夹逼准则两类高频识别特征</strong>：</p>
+</ol></div></div></article><article class="swipe-card" data-card-idx="2" data-card-id="card-U1-concept-2" data-card-kind="concept" id="card-U1-concept-2"><div class="swipe-card-inner"><div class="sc-head"><div class="sc-meta"><span class="sc-index">03 / 27</span><span class="sc-kind sc-kind-concept">核心概念</span><span class="pill pill-subtle">单元 1</span><span class="sc-stuck-tag" data-stuck-badge="card-U1-concept-2" hidden>待追问</span></div><div class="sc-head-tools"><button type="button" class="sc-mini-btn card-stuck-inline" data-card-id="card-U1-concept-2">没懂?</button></div></div><h2 class="sc-title">夹逼准则两类高频识别特征</h2><div class="concept-panel sc-body"><p><strong>夹逼准则两类高频识别特征</strong>：</p>
 <ul>
 <li><strong>多项求和放缩型</strong>：如 <span class="math-tex">$\sum_{k=1}^n \frac{1}{\sqrt{n^2+k}}$</span>，保持项数 <span class="math-tex">$n$</span> 不变，将每一项统一放大为最大项、缩小为最小项，两端夹向同一极限；</li>
 <li><strong>最大项主导根号型</strong>：如 <span class="math-tex">$\sqrt[n]{a_1^n + a_2^n + \cdots + a_m^n}\;(a_i &gt; 0)$</span>，夹在最大底数 <span class="math-tex">$M$</span> 与 <span class="math-tex">$M\sqrt[n]{m}$</span> 之间，因 <span class="math-tex">$\lim_{n\to\infty} \sqrt[n]{m} = 1$</span>，极限直接等于最大底数 <span class="math-tex">$M$</span>。</li>
-</ul></div><div class="callout warn"><strong>条件与易错点</strong><ul><li>严禁还没证明极限存在就直接设 <span class="math-tex">$\lim x_n = A$</span> 两边取极限——存在性证明通常占全题一半以上分值。</li><li>解方程 <span class="math-tex">$A = f(A)$</span> 出现两个根时，务必写出“由 <span class="math-tex">$x_n \ge c$</span> 及极限保号性知 <span class="math-tex">$A \ge c$</span>，故舍去另一根”，不要只口头划掉。</li><li>算完极限 <span class="math-tex">$A$</span> 务必顺手代回原方程 <span class="math-tex">$A = f(A)$</span> 验算一次，防止通分移项写错系数。</li></ul></div><section class="custom-widget" data-widget-idx="1"><div class="widget-head"><div class="widget-title">交互演示：递推数列蛛网图（Cobweb Plot）与单调有界收敛</div><div class="widget-caption">以 2023–2024-1 B 卷第 8 题 x_{n+1} = 1 + x_n/(1+x_n) 为例：拖动首项 x₁，观察为何 x₁ &lt; (1+√5)/2 时单调递增、x₁ &gt; (1+√5)/2 时单调递减，且都收敛到唯一正不动点 (1+√5)/2</div></div><div class="widget-body"><div id='w-cobweb-box' style='display:flex;flex-direction:column;gap:10px;'>
+</ul></div></div></article><article class="swipe-card" data-card-idx="3" data-card-id="card-U1-pitfall-1" data-card-kind="pitfall" id="card-U1-pitfall-1"><div class="swipe-card-inner"><div class="sc-head"><div class="sc-meta"><span class="sc-index">04 / 27</span><span class="sc-kind sc-kind-pitfall">易错避坑</span><span class="pill pill-subtle">单元 1</span><span class="sc-stuck-tag" data-stuck-badge="card-U1-pitfall-1" hidden>待追问</span></div><div class="sc-head-tools"><button type="button" class="sc-mini-btn card-stuck-inline" data-card-id="card-U1-pitfall-1">没懂?</button></div></div><h2 class="sc-title">单元 1 · 易错避坑 1</h2><div class="pitfall-box pitfall-amber"><div class="pitfall-label">⚠ 适用条件与易错提醒</div><div class="sc-body"><p>严禁还没证明极限存在就直接设 <span class="math-tex">$\lim x_n = A$</span> 两边取极限——存在性证明通常占全题一半以上分值。</p></div></div></div></article><article class="swipe-card" data-card-idx="4" data-card-id="card-U1-pitfall-2" data-card-kind="pitfall" id="card-U1-pitfall-2"><div class="swipe-card-inner"><div class="sc-head"><div class="sc-meta"><span class="sc-index">05 / 27</span><span class="sc-kind sc-kind-pitfall">易错避坑</span><span class="pill pill-subtle">单元 1</span><span class="sc-stuck-tag" data-stuck-badge="card-U1-pitfall-2" hidden>待追问</span></div><div class="sc-head-tools"><button type="button" class="sc-mini-btn card-stuck-inline" data-card-id="card-U1-pitfall-2">没懂?</button></div></div><h2 class="sc-title">单元 1 · 易错避坑 2</h2><div class="pitfall-box pitfall-amber"><div class="pitfall-label">⚠ 适用条件与易错提醒</div><div class="sc-body"><p>解方程 <span class="math-tex">$A = f(A)$</span> 出现两个根时，务必写出“由 <span class="math-tex">$x_n \ge c$</span> 及极限保号性知 <span class="math-tex">$A \ge c$</span>，故舍去另一根”，不要只口头划掉。</p></div></div></div></article><article class="swipe-card" data-card-idx="5" data-card-id="card-U1-pitfall-3" data-card-kind="pitfall" id="card-U1-pitfall-3"><div class="swipe-card-inner"><div class="sc-head"><div class="sc-meta"><span class="sc-index">06 / 27</span><span class="sc-kind sc-kind-pitfall">易错避坑</span><span class="pill pill-subtle">单元 1</span><span class="sc-stuck-tag" data-stuck-badge="card-U1-pitfall-3" hidden>待追问</span></div><div class="sc-head-tools"><button type="button" class="sc-mini-btn card-stuck-inline" data-card-id="card-U1-pitfall-3">没懂?</button></div></div><h2 class="sc-title">单元 1 · 易错避坑 3</h2><div class="pitfall-box pitfall-amber"><div class="pitfall-label">⚠ 适用条件与易错提醒</div><div class="sc-body"><p>算完极限 <span class="math-tex">$A$</span> 务必顺手代回原方程 <span class="math-tex">$A = f(A)$</span> 验算一次，防止通分移项写错系数。</p></div></div></div></article><article class="swipe-card" data-card-idx="6" data-card-id="card-U1-widget-1" data-card-kind="widget" id="card-U1-widget-1"><div class="swipe-card-inner"><div class="sc-head"><div class="sc-meta"><span class="sc-index">07 / 27</span><span class="sc-kind sc-kind-widget">交互实验</span><span class="pill pill-subtle">单元 1</span><span class="sc-stuck-tag" data-stuck-badge="card-U1-widget-1" hidden>待追问</span></div><div class="sc-head-tools"><button type="button" class="sc-mini-btn card-stuck-inline" data-card-id="card-U1-widget-1">没懂?</button></div></div><h2 class="sc-title">交互演示：递推数列蛛网图（Cobweb Plot）与单调有界收敛</h2><section class="custom-widget" data-widget-idx="1"><div class="widget-head"><div class="widget-title">交互演示：递推数列蛛网图（Cobweb Plot）与单调有界收敛</div><div class="widget-caption">以 2023–2024-1 B 卷第 8 题 x_{n+1} = 1 + x_n/(1+x_n) 为例：拖动首项 x₁，观察为何 x₁ &lt; (1+√5)/2 时单调递增、x₁ &gt; (1+√5)/2 时单调递减，且都收敛到唯一正不动点 (1+√5)/2</div></div><div class="widget-body"><div id='w-cobweb-box' style='display:flex;flex-direction:column;gap:10px;'>
   <div style='display:flex;flex-wrap:wrap;gap:14px;align-items:center;'>
     <label style='font-size:0.92rem;'>首项 x₁：<input id='w-x1-slider' type='range' min='0.2' max='2.8' step='0.1' value='1.0' style='vertical-align:middle;'></label>
     <label style='font-size:0.92rem;'>迭代步数 n：<input id='w-step-slider' type='range' min='1' max='7' step='1' value='5' style='vertical-align:middle;'></label>
@@ -345,18 +1406,18 @@ th { background: var(--surface-soft); font-weight: 600; }
       update();
     })();
   </script>
-</div></div></section><section class="example-box"><div class="ex-head"><div class="ex-title-wrap"><span class="pill pill-accent">例题</span><span class="pill pill-subtle">来自用户材料（2023–2024-1 微积分上期末 B 卷第 8 题原题精讲）</span><h3>例题 1：分式递推数列的收敛性证明与求极限</h3></div><div class="step-controls"><button type="button" class="btn-ghost step-next-btn">逐步显示</button><button type="button" class="btn-ghost step-all-btn">展开全部</button></div></div><div class="ex-prompt"><p>设 <span class="math-tex">$x_1 = 1,\; x_{n+1} = 1 + \frac{x_n}{1 + x_n}\;(n = 1, 2, \cdots)$</span>。证明数列 <span class="math-tex">$\{x_n\}$</span> 极限存在，并求其极限值。</p></div><div class="steps-container" data-visible-steps="3"><div class="steps-hint">点击右上角“显示第 1 步”逐步查看推导，或点“展开全部”查看完整解答。</div><div class="step-row" data-step-idx="1"><div class="step-badge">第 1 步</div><div class="step-content"><div class="step-action"><p><strong>探路与证有界</strong>：由 <span class="math-tex">$x_1 = 1 &gt; 0$</span> 及递推式归纳知，对一切 <span class="math-tex">$n \ge 1$</span> 均有 <span class="math-tex">$x_n &gt; 0$</span>。进一步，</p>
+</div></div></section></div></article><article class="swipe-card" data-card-idx="7" data-card-id="card-E1" data-card-kind="example" id="card-E1"><div class="swipe-card-inner"><div class="sc-head"><div class="sc-meta"><span class="sc-index">08 / 27</span><span class="sc-kind sc-kind-example">分步例题</span><span class="pill pill-subtle">单元 1</span><span class="sc-stuck-tag" data-stuck-badge="card-E1" hidden>待追问</span></div><div class="sc-head-tools"><button type="button" class="sc-mini-btn card-stuck-inline" data-card-id="card-E1">没懂?</button></div></div><div class="example-box ex-flat"><div class="ex-head"><div class="ex-title-wrap"><span class="pill pill-accent">分步例题</span><span class="pill pill-subtle">来自用户材料（2023–2024-1 微积分上期末 B 卷第 8 题原题精讲）</span></div><div class="step-controls"><button type="button" class="btn-ghost step-next-btn">逐步显示</button><button type="button" class="btn-ghost step-all-btn">展开全部</button></div></div><h2 class="sc-title" style="margin-top:10px;">例题 1：分式递推数列的收敛性证明与求极限</h2><div class="ex-prompt-pinned sc-body"><p>设 <span class="math-tex">$x_1 = 1,\; x_{n+1} = 1 + \frac{x_n}{1 + x_n}\;(n = 1, 2, \cdots)$</span>。证明数列 <span class="math-tex">$\{x_n\}$</span> 极限存在，并求其极限值。</p></div><div class="steps-container" data-visible-steps="3"><div class="steps-hint">先自己想一想第一步怎么起手，再按 <kbd>Space</kbd> 或点右上角「显示第 1 步」推进；哪步卡住了直接点该步右上角「? 这步没懂」。</div><div class="step-row" data-step-idx="1"><div class="step-row-body"><div class="step-row-head"><span class="step-badge">第 1 步</span><button type="button" class="step-stuck-btn" data-card-id="card-E1" data-step-num="1">? 这步没懂</button></div><div class="step-action"><p><strong>探路与证有界</strong>：由 <span class="math-tex">$x_1 = 1 &gt; 0$</span> 及递推式归纳知，对一切 <span class="math-tex">$n \ge 1$</span> 均有 <span class="math-tex">$x_n &gt; 0$</span>。进一步，</p>
 <div class="math-block">$$0 &lt; \frac{x_n}{1 + x_n} &lt; 1 \implies 1 &lt; x_{n+1} = 1 + \frac{x_n}{1 + x_n} &lt; 2$$</div>
-<p>结合 <span class="math-tex">$x_1 = 1$</span>，对一切 <span class="math-tex">$n \ge 1$</span> 均有 <span class="math-tex">$1 \le x_n &lt; 2$</span>，故 <span class="math-tex">$\{x_n\}$</span> 有上界 <span class="math-tex">$2$</span>。</p></div><div class="step-reason"><strong>理由：</strong><p>直接利用真分数 <span class="math-tex">$\frac{x_n}{1+x_n} &lt; 1$</span> 一步拿到宽松上界 <span class="math-tex">$2$</span>，省去猜精确极限的麻烦，完全满足单调有界准则要求。</p></div></div></div><div class="step-row" data-step-idx="2"><div class="step-badge">第 2 步</div><div class="step-content"><div class="step-action"><p><strong>证单调递增（数学归纳法）</strong>：</p>
+<p>结合 <span class="math-tex">$x_1 = 1$</span>，对一切 <span class="math-tex">$n \ge 1$</span> 均有 <span class="math-tex">$1 \le x_n &lt; 2$</span>，故 <span class="math-tex">$\{x_n\}$</span> 有上界 <span class="math-tex">$2$</span>。</p></div><div class="step-reason"><strong>理由：</strong><p>直接利用真分数 <span class="math-tex">$\frac{x_n}{1+x_n} &lt; 1$</span> 一步拿到宽松上界 <span class="math-tex">$2$</span>，省去猜精确极限的麻烦，完全满足单调有界准则要求。</p></div></div></div><div class="step-row" data-step-idx="2"><div class="step-row-body"><div class="step-row-head"><span class="step-badge">第 2 步</span><button type="button" class="step-stuck-btn" data-card-id="card-E1" data-step-num="2">? 这步没懂</button></div><div class="step-action"><p><strong>证单调递增（数学归纳法）</strong>：</p>
 <ul>
 <li>当 <span class="math-tex">$n = 1$</span> 时，<span class="math-tex">$x_2 = 1 + \frac{1}{2} = \frac{3}{2} &gt; 1 = x_1$</span>；</li>
 <li>假设当 <span class="math-tex">$n = k$</span> 时有 <span class="math-tex">$x_{k+1} &gt; x_k$</span>，则当 <span class="math-tex">$n = k+1$</span> 时：</li>
 </ul>
 <div class="math-block">$$x_{k+2} - x_{k+1} = \frac{x_{k+1}}{1+x_{k+1}} - \frac{x_k}{1+x_k} = \frac{x_{k+1} - x_k}{(1+x_{k+1})(1+x_k)} &gt; 0$$</div>
-<p>故 <span class="math-tex">$x_{k+2} &gt; x_{k+1}$</span>。由数学归纳法可知 <span class="math-tex">$\{x_n\}$</span> 单调递增。</p></div><div class="step-reason"><strong>理由：</strong><p>用 <span class="math-tex">$x_{k+2}-x_{k+1}$</span> 归纳传递单调性，不需要提前知道精确上界 <span class="math-tex">$\frac{1+\sqrt{5}}{2}$</span>，是考场最稳的通用写法。</p></div></div></div><div class="step-row" data-step-idx="3"><div class="step-badge">第 3 步</div><div class="step-content"><div class="step-action"><p><strong>交代存在性并求极限</strong>：因为 <span class="math-tex">$\{x_n\}$</span> 单调递增且有上界，由单调有界准则知 <span class="math-tex">$\lim_{n \to \infty} x_n = A$</span> 存在。在递推式两边令 <span class="math-tex">$n \to \infty$</span>，得</p>
+<p>故 <span class="math-tex">$x_{k+2} &gt; x_{k+1}$</span>。由数学归纳法可知 <span class="math-tex">$\{x_n\}$</span> 单调递增。</p></div><div class="step-reason"><strong>理由：</strong><p>用 <span class="math-tex">$x_{k+2}-x_{k+1}$</span> 归纳传递单调性，不需要提前知道精确上界 <span class="math-tex">$\frac{1+\sqrt{5}}{2}$</span>，是考场最稳的通用写法。</p></div></div></div><div class="step-row" data-step-idx="3"><div class="step-row-body"><div class="step-row-head"><span class="step-badge">第 3 步</span><button type="button" class="step-stuck-btn" data-card-id="card-E1" data-step-num="3">? 这步没懂</button></div><div class="step-action"><p><strong>交代存在性并求极限</strong>：因为 <span class="math-tex">$\{x_n\}$</span> 单调递增且有上界，由单调有界准则知 <span class="math-tex">$\lim_{n \to \infty} x_n = A$</span> 存在。在递推式两边令 <span class="math-tex">$n \to \infty$</span>，得</p>
 <div class="math-block">$$A = 1 + \frac{A}{1+A} \implies A(1+A) = 1 + 2A \implies A^2 - A - 1 = 0$$</div>
 <p>解得 <span class="math-tex">$A = \frac{1 \pm \sqrt{5}}{2}$</span>。又因 <span class="math-tex">$x_n \ge 1$</span>，由保号性知 <span class="math-tex">$A \ge 1 &gt; 0$</span>，舍去负根 <span class="math-tex">$\frac{1 - \sqrt{5}}{2}$</span>，故</p>
-<div class="math-block">$$\lim_{n \to \infty} x_n = \frac{1 + \sqrt{5}}{2}$$</div></div><div class="step-reason"><strong>理由：</strong><p>必须先声明极限存在才能两边取极限；最后用 <span class="math-tex">$x_n \ge 1$</span> 排除增根。</p></div></div></div></div><div class="ex-note"><strong>结果检验：</strong>将 <span class="math-tex">$A = \frac{1+\sqrt{5}}{2}$</span> 代回右边：<span class="math-tex">$1 + \frac{A}{1+A} = 1 + \frac{A}{A^2} = 1 + \frac{1}{A} = 1 + \frac{\sqrt{5}-1}{2} = \frac{1+\sqrt{5}}{2} = A$</span>，完全吻合；且 <span class="math-tex">$x_1 = 1 &lt; x_2 = 1.5 &lt; x_3 = 1.6 &lt; 1.618\cdots$</span>。</div><div class="ex-note warn-text"><strong>适用边界：</strong>注意若递推式改为 <span class="math-tex">$x_{n+1} = 1 + \frac{1}{1+x_n}$</span>，由于 <span class="math-tex">$f(x)$</span> 单调递减，数列会交替振荡而非单调，切忌硬套单调有界准则。</div></section><div class="subsection-title"><h3>举一反三</h3></div><div class="stack-tight">
+<div class="math-block">$$\lim_{n \to \infty} x_n = \frac{1 + \sqrt{5}}{2}$$</div></div><div class="step-reason"><strong>理由：</strong><p>必须先声明极限存在才能两边取极限；最后用 <span class="math-tex">$x_n \ge 1$</span> 排除增根。</p></div></div></div></div><div class="callout" style="margin-top:12px;"><strong>结果检验：</strong>将 <span class="math-tex">$A = \frac{1+\sqrt{5}}{2}$</span> 代回右边：<span class="math-tex">$1 + \frac{A}{1+A} = 1 + \frac{A}{A^2} = 1 + \frac{1}{A} = 1 + \frac{\sqrt{5}-1}{2} = \frac{1+\sqrt{5}}{2} = A$</span>，完全吻合；且 <span class="math-tex">$x_1 = 1 &lt; x_2 = 1.5 &lt; x_3 = 1.6 &lt; 1.618\cdots$</span>。</div><div class="callout warn" style="margin-top:10px;"><strong>适用边界：</strong>注意若递推式改为 <span class="math-tex">$x_{n+1} = 1 + \frac{1}{1+x_n}$</span>，由于 <span class="math-tex">$f(x)$</span> 单调递减，数列会交替振荡而非单调，切忌硬套单调有界准则。</div></div></div></article><article class="swipe-card" data-card-idx="8" data-card-id="card-Q1" data-card-kind="exercise" id="card-Q1"><div class="swipe-card-inner"><div class="sc-head"><div class="sc-meta"><span class="sc-index">09 / 27</span><span class="sc-kind sc-kind-exercise">实战练习</span><span class="pill pill-subtle">单元 1</span><span class="sc-stuck-tag" data-stuck-badge="card-Q1" hidden>待追问</span></div><div class="sc-head-tools"><button type="button" class="sc-mini-btn card-stuck-inline" data-card-id="card-Q1">没懂?</button></div></div><h2 class="sc-title">Q1｜同构填步题</h2>
 <article class="exercise-card" data-ex-id="Q1">
   <div class="ex-head">
     <div class="ex-title-wrap">
@@ -373,10 +1434,21 @@ th { background: var(--surface-soft); font-weight: 600; }
 <p>请你补全后续步骤：① 证明 <span class="math-tex">$\{x_n\}$</span> 单调不增（递减）；② 交代存在性并求出 <span class="math-tex">$\lim_{n \to \infty} x_n$</span>（写明舍根理由）。</p></div>
   <div class="ex-compare"><strong>变式对照：</strong>与例题 1（单调递增 + 有上界）相反，本题是典型的“单调递减 + 有下界”模型，且借助均值不等式拿到精确下界 <span class="math-tex">$\sqrt{2}$</span> 后，直接作差 <span class="math-tex">$x_{n+1} - x_n$</span> 一步即可判号，无需再用数学归纳法。</div>
   <div class="scratch-wrap">
-    <textarea class="scratch-input" rows="3" placeholder="在这里写下作答与步骤（自动本地保存；输入 $$...$$ 或 $...$ 可直接写 Typst 公式并在下方实时预览）…"></textarea>
-    <div class="scratch-preview" hidden>
-      <div class="scratch-preview-label">Typst 公式预览</div>
-      <div class="scratch-preview-body"></div>
+    <div class="answer-mode-bar" role="group" aria-label="作答方式">
+      <span class="answer-mode-label">作答方式：</span>
+      <button type="button" class="mode-btn active" data-mode="typst">Typst 输入</button>
+      <button type="button" class="mode-btn" data-mode="image">答案在图片上</button>
+    </div>
+    <div class="typst-pane">
+      <textarea class="scratch-input" rows="3" placeholder="在这里写下作答与步骤（自动本地保存；输入 $$...$$ 或 $...$ 可直接写 Typst 公式并在下方实时预览）…"></textarea>
+      <div class="scratch-preview" hidden>
+        <div class="scratch-preview-label">Typst 公式预览</div>
+        <div class="scratch-preview-body"></div>
+      </div>
+    </div>
+    <div class="image-answer-placeholder" hidden>
+      <div class="image-placeholder-badge">答案在图片上 · Q1</div>
+      <div class="image-placeholder-hint">本题已留空占位，完成后请随 HTML 截图一并发送本题的手写 / 图片答案。</div>
     </div>
   </div>
   <div class="ex-folds">
@@ -394,7 +1466,7 @@ th { background: var(--surface-soft); font-weight: 600; }
 <p>由 <span class="math-tex">$x_n \ge \sqrt{2}$</span> 及保号性知 <span class="math-tex">$A \ge \sqrt{2} &gt; 0$</span>，舍去 <span class="math-tex">$A = -\sqrt{2}$</span>，故 <span class="math-tex">$\lim_{n \to \infty} x_n = \sqrt{2}$</span>。</p></div></details>
   </div>
 </article>
-
+</div></article><article class="swipe-card" data-card-idx="9" data-card-id="card-Q2" data-card-kind="exercise" id="card-Q2"><div class="swipe-card-inner"><div class="sc-head"><div class="sc-meta"><span class="sc-index">10 / 27</span><span class="sc-kind sc-kind-exercise">实战练习</span><span class="pill pill-subtle">单元 1</span><span class="sc-stuck-tag" data-stuck-badge="card-Q2" hidden>待追问</span></div><div class="sc-head-tools"><button type="button" class="sc-mini-btn card-stuck-inline" data-card-id="card-Q2">没懂?</button></div></div><h2 class="sc-title">Q2｜独立变式题</h2>
 <article class="exercise-card" data-ex-id="Q2">
   <div class="ex-head">
     <div class="ex-title-wrap">
@@ -411,10 +1483,21 @@ th { background: var(--surface-soft); font-weight: 600; }
 </ol></div>
   <div class="ex-compare"><strong>变式对照：</strong>与例题 1、Q1 的递推数列不同，这两题分别是“<span class="math-tex">$n$</span> 项和放缩”与“最大项主导的 <span class="math-tex">$n$</span> 次根号”，切忌把第 (1) 问误拆成 <span class="math-tex">$n$</span> 个 <span class="math-tex">$0$</span> 相加（极限加法法则只适用于有限项！）。</div>
   <div class="scratch-wrap">
-    <textarea class="scratch-input" rows="3" placeholder="在这里写下作答与步骤（自动本地保存；输入 $$...$$ 或 $...$ 可直接写 Typst 公式并在下方实时预览）…"></textarea>
-    <div class="scratch-preview" hidden>
-      <div class="scratch-preview-label">Typst 公式预览</div>
-      <div class="scratch-preview-body"></div>
+    <div class="answer-mode-bar" role="group" aria-label="作答方式">
+      <span class="answer-mode-label">作答方式：</span>
+      <button type="button" class="mode-btn active" data-mode="typst">Typst 输入</button>
+      <button type="button" class="mode-btn" data-mode="image">答案在图片上</button>
+    </div>
+    <div class="typst-pane">
+      <textarea class="scratch-input" rows="3" placeholder="在这里写下作答与步骤（自动本地保存；输入 $$...$$ 或 $...$ 可直接写 Typst 公式并在下方实时预览）…"></textarea>
+      <div class="scratch-preview" hidden>
+        <div class="scratch-preview-label">Typst 公式预览</div>
+        <div class="scratch-preview-body"></div>
+      </div>
+    </div>
+    <div class="image-answer-placeholder" hidden>
+      <div class="image-placeholder-badge">答案在图片上 · Q2</div>
+      <div class="image-placeholder-hint">本题已留空占位，完成后请随 HTML 截图一并发送本题的手写 / 图片答案。</div>
     </div>
   </div>
   <div class="ex-folds">
@@ -427,24 +1510,22 @@ th { background: var(--surface-soft); font-weight: 600; }
 <p>因为 <span class="math-tex">$\lim_{n \to \infty} 5\sqrt[n]{3} = 5 \cdot 1 = 5$</span>，由夹逼准则得原极限 <span class="math-tex">$= 5$</span>。</p></div></details>
   </div>
 </article>
-</div></section><section class="card unit-card" id="unit-U2"><h2>单元 2：函数连续性、间断点分类与分段点求参（K04）</h2><div class="unit-explain"><p><strong>连续的充要条件</strong>：<span class="math-tex">$f(x)$</span> 在 <span class="math-tex">$x_0$</span> 处连续 <span class="math-tex">$\iff f(x_0^-) = f(x_0^+) = f(x_0)$</span>（隐含三件事：在 <span class="math-tex">$x_0$</span> 有定义、左右极限均存在且相等、极限值等于函数值）。</p>
-<p><strong>间断点四小类速查表</strong>：</p>
-<div class="table-wrap"><table><thead><tr><th>类别</th><th>子类</th><th>判定标准</th><th>典型信号</th></tr></thead><tbody><tr><td>第一类（左右极限均存在）</td><td><strong>可去间断点</strong></td><td><span class="math-tex">$f(x_0^-) = f(x_0^+) \neq f(x_0)$</span> 或无定义</td><td>分子分母有公因式可约去（<span class="math-tex">$0/0$</span> 型）</td></tr><tr><td>第一类（左右极限均存在）</td><td><strong>跳跃间断点</strong></td><td><span class="math-tex">$f(x_0^-) \neq f(x_0^+)$</span></td><td>分段点、<span class="math-tex">$\frac{\lvert x \rvert}{x}$</span>、<span class="math-tex">$e^{1/x}$</span>、<span class="math-tex">$\arctan\frac{1}{x}$</span></td></tr><tr><td>第二类（至少一侧不存在）</td><td><strong>无穷间断点</strong></td><td>至少一侧极限为 <span class="math-tex">$\infty$</span></td><td>分母为 <span class="math-tex">$0$</span> 且分子非零</td></tr><tr><td>第二类（至少一侧不存在）</td><td><strong>振荡间断点</strong></td><td>极限振荡不存在</td><td><span class="math-tex">$\sin\frac{1}{x}$</span> 在 <span class="math-tex">$x=0$</span> 处</td></tr></tbody></table></div>
-<p><strong>找间断点固定顺序</strong>：先找<strong>无定义点</strong>（分母为 <span class="math-tex">$0$</span>、对数真数 <span class="math-tex">$\le 0$</span>、<span class="math-tex">$1/x$</span> 处）与<strong>分段函数的分界点</strong>，再对每个嫌疑点逐一求极限（遇 <span class="math-tex">$|x|$</span>、<span class="math-tex">$e^{1/x}$</span>、<span class="math-tex">$\arctan(1/x)$</span>、分段点必须分左右极限）。</p></div><div class="callout warn"><strong>条件与易错点</strong><ul><li>看到 <span class="math-tex">$e^{1/x}$</span> 或 <span class="math-tex">$\arctan(1/x)$</span> 却不分 <span class="math-tex">$x \to 0^+$</span> 与 <span class="math-tex">$x \to 0^-$</span>：记住 <span class="math-tex">$x \to 0^+$</span> 时 <span class="math-tex">$e^{1/x} \to +\infty, \arctan\frac{1}{x} \to \frac{\pi}{2}$</span>；<span class="math-tex">$x \to 0^-$</span> 时 <span class="math-tex">$e^{1/x} \to 0, \arctan\frac{1}{x} \to -\frac{\pi}{2}$</span>。</li><li>遇到带根式差的分段函数求极限（如 <span class="math-tex">$\sqrt{1+2x}-1$</span>），继续沿用 D001 复盘习惯——<strong>先分子有理化</strong>，不盲目套加减等价替换。</li><li>不要漏写“第一类 / 第二类”大类名称：例如答“<span class="math-tex">$x=1$</span> 为第一类可去间断点”，表述最稳妥。</li></ul></div><section class="example-box"><div class="ex-head"><div class="ex-title-wrap"><span class="pill pill-accent">例题</span><span class="pill pill-subtle">新编经典题（覆盖笔记 1.8.4 全部高频间断点信号）</span><h3>例题 2：一次性定位并分类全部间断点（可去 / 跳跃 / 无穷全覆盖）</h3></div><div class="step-controls"><button type="button" class="btn-ghost step-next-btn">逐步显示</button><button type="button" class="btn-ghost step-all-btn">展开全部</button></div></div><div class="ex-prompt"><p>求函数 <span class="math-tex">$f(x) = \frac{x - 1}{(x^2 - 1)\left(1 + e^{\frac{1}{x}}\right)}$</span> 的全部间断点，并判断各间断点的类型。</p></div><div class="steps-container" data-visible-steps="4"><div class="steps-hint">点击右上角“显示第 1 步”逐步查看推导，或点“展开全部”查看完整解答。</div><div class="step-row" data-step-idx="1"><div class="step-badge">第 1 步</div><div class="step-content"><div class="step-action"><p><strong>列出全部无定义点（嫌疑点）</strong>：分母为 <span class="math-tex">$0$</span> 或指数分母为 <span class="math-tex">$0$</span> 的点为 <span class="math-tex">$x = 1,\; x = -1,\; x = 0$</span>。函数在其余点均为初等函数且有定义，故连续。</p></div><div class="step-reason"><strong>理由：</strong><p>先把全部嫌疑点一次列齐，避免漏点。</p></div></div></div><div class="step-row" data-step-idx="2"><div class="step-badge">第 2 步</div><div class="step-content"><div class="step-action"><p><strong>逐点求极限并分类</strong>：</p>
+</div></article><article class="swipe-card" data-card-idx="10" data-card-id="card-U2-concept-1" data-card-kind="concept" id="card-U2-concept-1"><div class="swipe-card-inner"><div class="sc-head"><div class="sc-meta"><span class="sc-index">11 / 27</span><span class="sc-kind sc-kind-concept">核心概念</span><span class="pill pill-subtle">单元 2</span><span class="sc-stuck-tag" data-stuck-badge="card-U2-concept-1" hidden>待追问</span></div><div class="sc-head-tools"><button type="button" class="sc-mini-btn card-stuck-inline" data-card-id="card-U2-concept-1">没懂?</button></div></div><h2 class="sc-title">连续的充要条件</h2><div class="concept-panel sc-body"><p><strong>连续的充要条件</strong>：<span class="math-tex">$f(x)$</span> 在 <span class="math-tex">$x_0$</span> 处连续 <span class="math-tex">$\iff f(x_0^-) = f(x_0^+) = f(x_0)$</span>（隐含三件事：在 <span class="math-tex">$x_0$</span> 有定义、左右极限均存在且相等、极限值等于函数值）。</p></div></div></article><article class="swipe-card" data-card-idx="11" data-card-id="card-U2-concept-2" data-card-kind="concept" id="card-U2-concept-2"><div class="swipe-card-inner"><div class="sc-head"><div class="sc-meta"><span class="sc-index">12 / 27</span><span class="sc-kind sc-kind-concept">核心概念</span><span class="pill pill-subtle">单元 2</span><span class="sc-stuck-tag" data-stuck-badge="card-U2-concept-2" hidden>待追问</span></div><div class="sc-head-tools"><button type="button" class="sc-mini-btn card-stuck-inline" data-card-id="card-U2-concept-2">没懂?</button></div></div><h2 class="sc-title">间断点四小类速查表</h2><div class="concept-panel sc-body"><p><strong>间断点四小类速查表</strong>：</p>
+<div class="table-wrap"><table><thead><tr><th>类别</th><th>子类</th><th>判定标准</th><th>典型信号</th></tr></thead><tbody><tr><td>第一类（左右极限均存在）</td><td><strong>可去间断点</strong></td><td><span class="math-tex">$f(x_0^-) = f(x_0^+) \neq f(x_0)$</span> 或无定义</td><td>分子分母有公因式可约去（<span class="math-tex">$0/0$</span> 型）</td></tr><tr><td>第一类（左右极限均存在）</td><td><strong>跳跃间断点</strong></td><td><span class="math-tex">$f(x_0^-) \neq f(x_0^+)$</span></td><td>分段点、<span class="math-tex">$\frac{\lvert x \rvert}{x}$</span>、<span class="math-tex">$e^{1/x}$</span>、<span class="math-tex">$\arctan\frac{1}{x}$</span></td></tr><tr><td>第二类（至少一侧不存在）</td><td><strong>无穷间断点</strong></td><td>至少一侧极限为 <span class="math-tex">$\infty$</span></td><td>分母为 <span class="math-tex">$0$</span> 且分子非零</td></tr><tr><td>第二类（至少一侧不存在）</td><td><strong>振荡间断点</strong></td><td>极限振荡不存在</td><td><span class="math-tex">$\sin\frac{1}{x}$</span> 在 <span class="math-tex">$x=0$</span> 处</td></tr></tbody></table></div></div></div></article><article class="swipe-card" data-card-idx="12" data-card-id="card-U2-concept-3" data-card-kind="concept" id="card-U2-concept-3"><div class="swipe-card-inner"><div class="sc-head"><div class="sc-meta"><span class="sc-index">13 / 27</span><span class="sc-kind sc-kind-concept">核心概念</span><span class="pill pill-subtle">单元 2</span><span class="sc-stuck-tag" data-stuck-badge="card-U2-concept-3" hidden>待追问</span></div><div class="sc-head-tools"><button type="button" class="sc-mini-btn card-stuck-inline" data-card-id="card-U2-concept-3">没懂?</button></div></div><h2 class="sc-title">找间断点固定顺序</h2><div class="concept-panel sc-body"><p><strong>找间断点固定顺序</strong>：先找<strong>无定义点</strong>（分母为 <span class="math-tex">$0$</span>、对数真数 <span class="math-tex">$\le 0$</span>、<span class="math-tex">$1/x$</span> 处）与<strong>分段函数的分界点</strong>，再对每个嫌疑点逐一求极限（遇 <span class="math-tex">$|x|$</span>、<span class="math-tex">$e^{1/x}$</span>、<span class="math-tex">$\arctan(1/x)$</span>、分段点必须分左右极限）。</p></div></div></article><article class="swipe-card" data-card-idx="13" data-card-id="card-U2-pitfall-1" data-card-kind="pitfall" id="card-U2-pitfall-1"><div class="swipe-card-inner"><div class="sc-head"><div class="sc-meta"><span class="sc-index">14 / 27</span><span class="sc-kind sc-kind-pitfall">易错避坑</span><span class="pill pill-subtle">单元 2</span><span class="sc-stuck-tag" data-stuck-badge="card-U2-pitfall-1" hidden>待追问</span></div><div class="sc-head-tools"><button type="button" class="sc-mini-btn card-stuck-inline" data-card-id="card-U2-pitfall-1">没懂?</button></div></div><h2 class="sc-title">单元 2 · 易错避坑 1</h2><div class="pitfall-box pitfall-amber"><div class="pitfall-label">⚠ 适用条件与易错提醒</div><div class="sc-body"><p>看到 <span class="math-tex">$e^{1/x}$</span> 或 <span class="math-tex">$\arctan(1/x)$</span> 却不分 <span class="math-tex">$x \to 0^+$</span> 与 <span class="math-tex">$x \to 0^-$</span>：记住 <span class="math-tex">$x \to 0^+$</span> 时 <span class="math-tex">$e^{1/x} \to +\infty, \arctan\frac{1}{x} \to \frac{\pi}{2}$</span>；<span class="math-tex">$x \to 0^-$</span> 时 <span class="math-tex">$e^{1/x} \to 0, \arctan\frac{1}{x} \to -\frac{\pi}{2}$</span>。</p></div></div></div></article><article class="swipe-card" data-card-idx="14" data-card-id="card-U2-pitfall-2" data-card-kind="pitfall" id="card-U2-pitfall-2"><div class="swipe-card-inner"><div class="sc-head"><div class="sc-meta"><span class="sc-index">15 / 27</span><span class="sc-kind sc-kind-pitfall">易错避坑</span><span class="pill pill-subtle">单元 2</span><span class="sc-stuck-tag" data-stuck-badge="card-U2-pitfall-2" hidden>待追问</span></div><div class="sc-head-tools"><button type="button" class="sc-mini-btn card-stuck-inline" data-card-id="card-U2-pitfall-2">没懂?</button></div></div><h2 class="sc-title">单元 2 · 易错避坑 2</h2><div class="pitfall-box pitfall-amber"><div class="pitfall-label">⚠ 适用条件与易错提醒</div><div class="sc-body"><p>遇到带根式差的分段函数求极限（如 <span class="math-tex">$\sqrt{1+2x}-1$</span>），继续沿用 D001 复盘习惯——<strong>先分子有理化</strong>，不盲目套加减等价替换。</p></div></div></div></article><article class="swipe-card" data-card-idx="15" data-card-id="card-U2-pitfall-3" data-card-kind="pitfall" id="card-U2-pitfall-3"><div class="swipe-card-inner"><div class="sc-head"><div class="sc-meta"><span class="sc-index">16 / 27</span><span class="sc-kind sc-kind-pitfall">易错避坑</span><span class="pill pill-subtle">单元 2</span><span class="sc-stuck-tag" data-stuck-badge="card-U2-pitfall-3" hidden>待追问</span></div><div class="sc-head-tools"><button type="button" class="sc-mini-btn card-stuck-inline" data-card-id="card-U2-pitfall-3">没懂?</button></div></div><h2 class="sc-title">单元 2 · 易错避坑 3</h2><div class="pitfall-box pitfall-amber"><div class="pitfall-label">⚠ 适用条件与易错提醒</div><div class="sc-body"><p>不要漏写“第一类 / 第二类”大类名称：例如答“<span class="math-tex">$x=1$</span> 为第一类可去间断点”，表述最稳妥。</p></div></div></div></article><article class="swipe-card" data-card-idx="16" data-card-id="card-E2" data-card-kind="example" id="card-E2"><div class="swipe-card-inner"><div class="sc-head"><div class="sc-meta"><span class="sc-index">17 / 27</span><span class="sc-kind sc-kind-example">分步例题</span><span class="pill pill-subtle">单元 2</span><span class="sc-stuck-tag" data-stuck-badge="card-E2" hidden>待追问</span></div><div class="sc-head-tools"><button type="button" class="sc-mini-btn card-stuck-inline" data-card-id="card-E2">没懂?</button></div></div><div class="example-box ex-flat"><div class="ex-head"><div class="ex-title-wrap"><span class="pill pill-accent">分步例题</span><span class="pill pill-subtle">新编经典题（覆盖笔记 1.8.4 全部高频间断点信号）</span></div><div class="step-controls"><button type="button" class="btn-ghost step-next-btn">逐步显示</button><button type="button" class="btn-ghost step-all-btn">展开全部</button></div></div><h2 class="sc-title" style="margin-top:10px;">例题 2：一次性定位并分类全部间断点（可去 / 跳跃 / 无穷全覆盖）</h2><div class="ex-prompt-pinned sc-body"><p>求函数 <span class="math-tex">$f(x) = \frac{x - 1}{(x^2 - 1)\left(1 + e^{\frac{1}{x}}\right)}$</span> 的全部间断点，并判断各间断点的类型。</p></div><div class="steps-container" data-visible-steps="4"><div class="steps-hint">先自己想一想第一步怎么起手，再按 <kbd>Space</kbd> 或点右上角「显示第 1 步」推进；哪步卡住了直接点该步右上角「? 这步没懂」。</div><div class="step-row" data-step-idx="1"><div class="step-row-body"><div class="step-row-head"><span class="step-badge">第 1 步</span><button type="button" class="step-stuck-btn" data-card-id="card-E2" data-step-num="1">? 这步没懂</button></div><div class="step-action"><p><strong>列出全部无定义点（嫌疑点）</strong>：分母为 <span class="math-tex">$0$</span> 或指数分母为 <span class="math-tex">$0$</span> 的点为 <span class="math-tex">$x = 1,\; x = -1,\; x = 0$</span>。函数在其余点均为初等函数且有定义，故连续。</p></div><div class="step-reason"><strong>理由：</strong><p>先把全部嫌疑点一次列齐，避免漏点。</p></div></div></div><div class="step-row" data-step-idx="2"><div class="step-row-body"><div class="step-row-head"><span class="step-badge">第 2 步</span><button type="button" class="step-stuck-btn" data-card-id="card-E2" data-step-num="2">? 这步没懂</button></div><div class="step-action"><p><strong>逐点求极限并分类</strong>：</p>
 <ul>
 <li>在 <span class="math-tex">$x = 1$</span> 处（先约去公因式 <span class="math-tex">$x-1$</span>）：</li>
 </ul>
 <div class="math-block">$$\lim_{x \to 1} f(x) = \lim_{x \to 1} \frac{1}{(x + 1)\left(1 + e^{\frac{1}{x}}\right)} = \frac{1}{2(1 + e)}$$</div>
-<p>极限存在有限，但 <span class="math-tex">$f(1)$</span> 无定义，故 <span class="math-tex">$x = 1$</span> 是<strong>第一类可去间断点</strong>。</p></div><div class="step-reason"><strong>理由：</strong><p><span class="math-tex">$x \to 1$</span> 时 <span class="math-tex">$e^{1/x} \to e$</span> 连续且非零，直接约分代入即可。</p></div></div></div><div class="step-row" data-step-idx="3"><div class="step-badge">第 3 步</div><div class="step-content"><div class="step-action"><ul>
+<p>极限存在有限，但 <span class="math-tex">$f(1)$</span> 无定义，故 <span class="math-tex">$x = 1$</span> 是<strong>第一类可去间断点</strong>。</p></div><div class="step-reason"><strong>理由：</strong><p><span class="math-tex">$x \to 1$</span> 时 <span class="math-tex">$e^{1/x} \to e$</span> 连续且非零，直接约分代入即可。</p></div></div></div><div class="step-row" data-step-idx="3"><div class="step-row-body"><div class="step-row-head"><span class="step-badge">第 3 步</span><button type="button" class="step-stuck-btn" data-card-id="card-E2" data-step-num="3">? 这步没懂</button></div><div class="step-action"><ul>
 <li>在 <span class="math-tex">$x = -1$</span> 处：</li>
 </ul>
 <div class="math-block">$$\lim_{x \to -1} f(x) = \lim_{x \to -1} \frac{1}{(x + 1)\left(1 + e^{\frac{1}{x}}\right)} = \infty$$</div>
-<p>（因 <span class="math-tex">$x+1 \to 0$</span> 而 <span class="math-tex">$1 + e^{1/x} \to 1 + e^{-1} &gt; 0$</span>），故 <span class="math-tex">$x = -1$</span> 是<strong>第二类无穷间断点</strong>。</p></div><div class="step-reason"><strong>理由：</strong><p>分子非零、分母趋于 <span class="math-tex">$0$</span>，必为无穷间断点。</p></div></div></div><div class="step-row" data-step-idx="4"><div class="step-badge">第 4 步</div><div class="step-content"><div class="step-action"><ul>
+<p>（因 <span class="math-tex">$x+1 \to 0$</span> 而 <span class="math-tex">$1 + e^{1/x} \to 1 + e^{-1} &gt; 0$</span>），故 <span class="math-tex">$x = -1$</span> 是<strong>第二类无穷间断点</strong>。</p></div><div class="step-reason"><strong>理由：</strong><p>分子非零、分母趋于 <span class="math-tex">$0$</span>，必为无穷间断点。</p></div></div></div><div class="step-row" data-step-idx="4"><div class="step-row-body"><div class="step-row-head"><span class="step-badge">第 4 步</span><button type="button" class="step-stuck-btn" data-card-id="card-E2" data-step-num="4">? 这步没懂</button></div><div class="step-action"><ul>
 <li>在 <span class="math-tex">$x = 0$</span> 处（含 <span class="math-tex">$e^{1/x}$</span>，必须分左右极限）：</li>
 </ul>
 <div class="math-block">$$f(0^+) = \lim_{x \to 0^+} \frac{1}{(x+1)(1 + e^{1/x})} = 0 \quad (\text{因 } e^{1/x} \to +\infty)$$</div>
 <div class="math-block">$$f(0^-) = \lim_{x \to 0^-} \frac{1}{(x+1)(1 + e^{1/x})} = \frac{1}{1 \cdot (1 + 0)} = 1 \quad (\text{因 } e^{1/x} \to 0)$$</div>
-<p>左右极限均存在但不相等（<span class="math-tex">$0 \neq 1$</span>），故 <span class="math-tex">$x = 0$</span> 是<strong>第一类跳跃间断点</strong>。</p></div><div class="step-reason"><strong>理由：</strong><p>一看到 <span class="math-tex">$e^{1/x}$</span> 立刻触发左右极限分流。</p></div></div></div></div><div class="ex-note"><strong>结果检验：</strong>三个嫌疑点全部核查完毕，类型各不相同（<span class="math-tex">$x=1$</span> 可去、<span class="math-tex">$x=-1$</span> 无穷、<span class="math-tex">$x=0$</span> 跳跃），无遗漏。</div><div class="ex-note warn-text"><strong>适用边界：</strong>若题目把分子改成 <span class="math-tex">$x(x-1)$</span>，则在 <span class="math-tex">$x = 0$</span> 处 <span class="math-tex">$f(0^+) = 0$</span> 且 <span class="math-tex">$f(0^-) = 0$</span>，此时 <span class="math-tex">$x = 0$</span> 会退化为可去间断点——切忌凭直觉看到 <span class="math-tex">$e^{1/x}$</span> 就直接猜“跳跃”，一定要算具体极限值！</div></section><div class="subsection-title"><h3>举一反三</h3></div><div class="stack-tight">
+<p>左右极限均存在但不相等（<span class="math-tex">$0 \neq 1$</span>），故 <span class="math-tex">$x = 0$</span> 是<strong>第一类跳跃间断点</strong>。</p></div><div class="step-reason"><strong>理由：</strong><p>一看到 <span class="math-tex">$e^{1/x}$</span> 立刻触发左右极限分流。</p></div></div></div></div><div class="callout" style="margin-top:12px;"><strong>结果检验：</strong>三个嫌疑点全部核查完毕，类型各不相同（<span class="math-tex">$x=1$</span> 可去、<span class="math-tex">$x=-1$</span> 无穷、<span class="math-tex">$x=0$</span> 跳跃），无遗漏。</div><div class="callout warn" style="margin-top:10px;"><strong>适用边界：</strong>若题目把分子改成 <span class="math-tex">$x(x-1)$</span>，则在 <span class="math-tex">$x = 0$</span> 处 <span class="math-tex">$f(0^+) = 0$</span> 且 <span class="math-tex">$f(0^-) = 0$</span>，此时 <span class="math-tex">$x = 0$</span> 会退化为可去间断点——切忌凭直觉看到 <span class="math-tex">$e^{1/x}$</span> 就直接猜“跳跃”，一定要算具体极限值！</div></div></div></article><article class="swipe-card" data-card-idx="17" data-card-id="card-Q3" data-card-kind="exercise" id="card-Q3"><div class="swipe-card-inner"><div class="sc-head"><div class="sc-meta"><span class="sc-index">18 / 27</span><span class="sc-kind sc-kind-exercise">实战练习</span><span class="pill pill-subtle">单元 2</span><span class="sc-stuck-tag" data-stuck-badge="card-Q3" hidden>待追问</span></div><div class="sc-head-tools"><button type="button" class="sc-mini-btn card-stuck-inline" data-card-id="card-Q3">没懂?</button></div></div><h2 class="sc-title">Q3｜独立变式题</h2>
 <article class="exercise-card" data-ex-id="Q3">
   <div class="ex-head">
     <div class="ex-title-wrap">
@@ -465,10 +1546,21 @@ th { background: var(--surface-soft); font-weight: 600; }
 </ol></div>
   <div class="ex-compare"><strong>变式对照：</strong>第 (1) 问考查分段点左右极限与函数值三者相等（右极限顺带检验 D001 的根式有理化习惯）；第 (2) 问把例题 2 的 <span class="math-tex">$e^{1/x}$</span> 换成了另一高频信号 <span class="math-tex">$\arctan(1/x)$</span>。</div>
   <div class="scratch-wrap">
-    <textarea class="scratch-input" rows="3" placeholder="在这里写下作答与步骤（自动本地保存；输入 $$...$$ 或 $...$ 可直接写 Typst 公式并在下方实时预览）…"></textarea>
-    <div class="scratch-preview" hidden>
-      <div class="scratch-preview-label">Typst 公式预览</div>
-      <div class="scratch-preview-body"></div>
+    <div class="answer-mode-bar" role="group" aria-label="作答方式">
+      <span class="answer-mode-label">作答方式：</span>
+      <button type="button" class="mode-btn active" data-mode="typst">Typst 输入</button>
+      <button type="button" class="mode-btn" data-mode="image">答案在图片上</button>
+    </div>
+    <div class="typst-pane">
+      <textarea class="scratch-input" rows="3" placeholder="在这里写下作答与步骤（自动本地保存；输入 $$...$$ 或 $...$ 可直接写 Typst 公式并在下方实时预览）…"></textarea>
+      <div class="scratch-preview" hidden>
+        <div class="scratch-preview-label">Typst 公式预览</div>
+        <div class="scratch-preview-body"></div>
+      </div>
+    </div>
+    <div class="image-answer-placeholder" hidden>
+      <div class="image-placeholder-badge">答案在图片上 · Q3</div>
+      <div class="image-placeholder-hint">本题已留空占位，完成后请随 HTML 截图一并发送本题的手写 / 图片答案。</div>
     </div>
   </div>
   <div class="ex-folds">
@@ -490,19 +1582,18 @@ th { background: var(--surface-soft); font-weight: 600; }
 </ul></div></details>
   </div>
 </article>
-</div></section><section class="card unit-card" id="unit-U3"><h2>单元 3：闭区间连续函数性质与零点/介值定理证明（K05）</h2><div class="unit-explain"><p><strong>闭区间上连续函数的四大定理</strong>：若 <span class="math-tex">$f(x)$</span> 在闭区间 <span class="math-tex">$[a, b]$</span> 上连续，则必有：① <strong>有界性</strong>；② <strong>最值定理</strong>（能取到最大值 <span class="math-tex">$M$</span> 与最小值 <span class="math-tex">$m$</span>）；③ <strong>零点定理</strong>（<span class="math-tex">$f(a)f(b) &lt; 0 \implies \exists c \in (a, b),\; f(c) = 0$</span>）；④ <strong>介值定理</strong>（对任意 <span class="math-tex">$\mu \in [m, M]$</span>，存在 <span class="math-tex">$\xi \in [a, b]$</span> 使 <span class="math-tex">$f(\xi) = \mu$</span>）。</p>
-<p><strong>华工期末三大高频构造模板</strong>：</p>
+</div></article><article class="swipe-card" data-card-idx="18" data-card-id="card-U3-concept-1" data-card-kind="concept" id="card-U3-concept-1"><div class="swipe-card-inner"><div class="sc-head"><div class="sc-meta"><span class="sc-index">19 / 27</span><span class="sc-kind sc-kind-concept">核心概念</span><span class="pill pill-subtle">单元 3</span><span class="sc-stuck-tag" data-stuck-badge="card-U3-concept-1" hidden>待追问</span></div><div class="sc-head-tools"><button type="button" class="sc-mini-btn card-stuck-inline" data-card-id="card-U3-concept-1">没懂?</button></div></div><h2 class="sc-title">闭区间上连续函数的四大定理</h2><div class="concept-panel sc-body"><p><strong>闭区间上连续函数的四大定理</strong>：若 <span class="math-tex">$f(x)$</span> 在闭区间 <span class="math-tex">$[a, b]$</span> 上连续，则必有：① <strong>有界性</strong>；② <strong>最值定理</strong>（能取到最大值 <span class="math-tex">$M$</span> 与最小值 <span class="math-tex">$m$</span>）；③ <strong>零点定理</strong>（<span class="math-tex">$f(a)f(b) &lt; 0 \implies \exists c \in (a, b),\; f(c) = 0$</span>）；④ <strong>介值定理</strong>（对任意 <span class="math-tex">$\mu \in [m, M]$</span>，存在 <span class="math-tex">$\xi \in [a, b]$</span> 使 <span class="math-tex">$f(\xi) = \mu$</span>）。</p></div></div></article><article class="swipe-card" data-card-idx="19" data-card-id="card-U3-concept-2" data-card-kind="concept" id="card-U3-concept-2"><div class="swipe-card-inner"><div class="sc-head"><div class="sc-meta"><span class="sc-index">20 / 27</span><span class="sc-kind sc-kind-concept">核心概念</span><span class="pill pill-subtle">单元 3</span><span class="sc-stuck-tag" data-stuck-badge="card-U3-concept-2" hidden>待追问</span></div><div class="sc-head-tools"><button type="button" class="sc-mini-btn card-stuck-inline" data-card-id="card-U3-concept-2">没懂?</button></div></div><h2 class="sc-title">华工期末三大高频构造模板</h2><div class="concept-panel sc-body"><p><strong>华工期末三大高频构造模板</strong>：</p>
 <ol>
 <li><strong>方程有根 / 交点证明</strong>：要证 <span class="math-tex">$f(x) = g(x)$</span> 有解 <span class="math-tex">$\implies$</span> 移项构造 <span class="math-tex">$F(x) = f(x) - g(x)$</span>，验闭区间连续与端点符号；</li>
 <li><strong>弦长平移等值点</strong>：要证 <span class="math-tex">$f(c) = f(c + h)$</span> <span class="math-tex">$\implies$</span> 构造 <span class="math-tex">$F(x) = f(x) - f(x + h)$</span>，并在缩小后的闭区间 <span class="math-tex">$[a, b - h]$</span> 上验证两端点异号（保证 <span class="math-tex">$x+h$</span> 不越界！）；</li>
 <li><strong>加权平均介值</strong>：要证 <span class="math-tex">$p f(x_1) + q f(x_2) = (p + q) f(\xi)\;(p, q &gt; 0)$</span> <span class="math-tex">$\implies$</span> 两边同除 <span class="math-tex">$p+q$</span>，利用最值 <span class="math-tex">$m \le f(x_i) \le M$</span> 夹出 <span class="math-tex">$\mu = \frac{pf(x_1)+qf(x_2)}{p+q} \in [m, M]$</span>，直接套介值定理！</li>
-</ol></div><div class="callout warn"><strong>条件与易错点</strong><ul><li>证明开头必须显式写明“<span class="math-tex">$F(x)$</span> 在闭区间 <span class="math-tex">$[\cdots]$</span> 上连续”，漏写“闭区间”或“连续”极易扣步骤分。</li><li>验证端点异号时，务必单独交代“若某端点恰为 <span class="math-tex">$0$</span> 则直接取该点（或注意题目要求的是开区间还是闭区间！）”，避免逻辑漏洞。</li><li>平移构造 <span class="math-tex">$F(x) = f(x) - f(x+h)$</span> 时，定义域只能写 <span class="math-tex">$[a, b-h]$</span>，切不可写成 <span class="math-tex">$[a, b]$</span> 导致 <span class="math-tex">$x+h$</span> 超出 <span class="math-tex">$[a, b]$</span>。</li></ul></div><section class="example-box"><div class="ex-head"><div class="ex-title-wrap"><span class="pill pill-accent">例题</span><span class="pill pill-subtle">来自用户材料（2023–2024-1 微积分上期末 B 卷第 17 题原题精讲）</span><h3>例题 3：闭区间内弦长平移等值点证明</h3></div><div class="step-controls"><button type="button" class="btn-ghost step-next-btn">逐步显示</button><button type="button" class="btn-ghost step-all-btn">展开全部</button></div></div><div class="ex-prompt"><p>设 <span class="math-tex">$f(x)$</span> 在 <span class="math-tex">$[a, b]$</span> 上连续，且 <span class="math-tex">$f(a) = f(b)$</span>，证明：存在点 <span class="math-tex">$c \in (a, b)$</span>，使得 <span class="math-tex">$f(c) = f\left(c + \frac{b - a}{2}\right)$</span>。</p></div><div class="steps-container" data-visible-steps="3"><div class="steps-hint">点击右上角“显示第 1 步”逐步查看推导，或点“展开全部”查看完整解答。</div><div class="step-row" data-step-idx="1"><div class="step-badge">第 1 步</div><div class="step-content"><div class="step-action"><p><strong>构造辅助函数并锁定闭区间</strong>：令 <span class="math-tex">$F(x) = f(x) - f\left(x + \frac{b - a}{2}\right)$</span>。当 <span class="math-tex">$x \in \left[a, \frac{a+b}{2}\right]$</span> 时，<span class="math-tex">$x + \frac{b-a}{2} \in \left[\frac{a+b}{2}, b\right] \subseteq [a, b]$</span>，故 <span class="math-tex">$F(x)$</span> 在闭区间 <span class="math-tex">$\left[a, \frac{a+b}{2}\right]$</span> 上连续。</p></div><div class="step-reason"><strong>理由：</strong><p>必须把考察区间缩小为 <span class="math-tex">$\left[a, \frac{a+b}{2}\right]$</span>，确保 <span class="math-tex">$x + \frac{b-a}{2}$</span> 不越界。</p></div></div></div><div class="step-row" data-step-idx="2"><div class="step-badge">第 2 步</div><div class="step-content"><div class="step-action"><p><strong>计算两端点值并化简</strong>：</p>
+</ol></div></div></article><article class="swipe-card" data-card-idx="20" data-card-id="card-U3-pitfall-1" data-card-kind="pitfall" id="card-U3-pitfall-1"><div class="swipe-card-inner"><div class="sc-head"><div class="sc-meta"><span class="sc-index">21 / 27</span><span class="sc-kind sc-kind-pitfall">易错避坑</span><span class="pill pill-subtle">单元 3</span><span class="sc-stuck-tag" data-stuck-badge="card-U3-pitfall-1" hidden>待追问</span></div><div class="sc-head-tools"><button type="button" class="sc-mini-btn card-stuck-inline" data-card-id="card-U3-pitfall-1">没懂?</button></div></div><h2 class="sc-title">单元 3 · 易错避坑 1</h2><div class="pitfall-box pitfall-amber"><div class="pitfall-label">⚠ 适用条件与易错提醒</div><div class="sc-body"><p>证明开头必须显式写明“<span class="math-tex">$F(x)$</span> 在闭区间 <span class="math-tex">$[\cdots]$</span> 上连续”，漏写“闭区间”或“连续”极易扣步骤分。</p></div></div></div></article><article class="swipe-card" data-card-idx="21" data-card-id="card-U3-pitfall-2" data-card-kind="pitfall" id="card-U3-pitfall-2"><div class="swipe-card-inner"><div class="sc-head"><div class="sc-meta"><span class="sc-index">22 / 27</span><span class="sc-kind sc-kind-pitfall">易错避坑</span><span class="pill pill-subtle">单元 3</span><span class="sc-stuck-tag" data-stuck-badge="card-U3-pitfall-2" hidden>待追问</span></div><div class="sc-head-tools"><button type="button" class="sc-mini-btn card-stuck-inline" data-card-id="card-U3-pitfall-2">没懂?</button></div></div><h2 class="sc-title">单元 3 · 易错避坑 2</h2><div class="pitfall-box pitfall-amber"><div class="pitfall-label">⚠ 适用条件与易错提醒</div><div class="sc-body"><p>验证端点异号时，务必单独交代“若某端点恰为 <span class="math-tex">$0$</span> 则直接取该点（或注意题目要求的是开区间还是闭区间！）”，避免逻辑漏洞。</p></div></div></div></article><article class="swipe-card" data-card-idx="22" data-card-id="card-U3-pitfall-3" data-card-kind="pitfall" id="card-U3-pitfall-3"><div class="swipe-card-inner"><div class="sc-head"><div class="sc-meta"><span class="sc-index">23 / 27</span><span class="sc-kind sc-kind-pitfall">易错避坑</span><span class="pill pill-subtle">单元 3</span><span class="sc-stuck-tag" data-stuck-badge="card-U3-pitfall-3" hidden>待追问</span></div><div class="sc-head-tools"><button type="button" class="sc-mini-btn card-stuck-inline" data-card-id="card-U3-pitfall-3">没懂?</button></div></div><h2 class="sc-title">单元 3 · 易错避坑 3</h2><div class="pitfall-box pitfall-amber"><div class="pitfall-label">⚠ 适用条件与易错提醒</div><div class="sc-body"><p>平移构造 <span class="math-tex">$F(x) = f(x) - f(x+h)$</span> 时，定义域只能写 <span class="math-tex">$[a, b-h]$</span>，切不可写成 <span class="math-tex">$[a, b]$</span> 导致 <span class="math-tex">$x+h$</span> 超出 <span class="math-tex">$[a, b]$</span>。</p></div></div></div></article><article class="swipe-card" data-card-idx="23" data-card-id="card-E3" data-card-kind="example" id="card-E3"><div class="swipe-card-inner"><div class="sc-head"><div class="sc-meta"><span class="sc-index">24 / 27</span><span class="sc-kind sc-kind-example">分步例题</span><span class="pill pill-subtle">单元 3</span><span class="sc-stuck-tag" data-stuck-badge="card-E3" hidden>待追问</span></div><div class="sc-head-tools"><button type="button" class="sc-mini-btn card-stuck-inline" data-card-id="card-E3">没懂?</button></div></div><div class="example-box ex-flat"><div class="ex-head"><div class="ex-title-wrap"><span class="pill pill-accent">分步例题</span><span class="pill pill-subtle">来自用户材料（2023–2024-1 微积分上期末 B 卷第 17 题原题精讲）</span></div><div class="step-controls"><button type="button" class="btn-ghost step-next-btn">逐步显示</button><button type="button" class="btn-ghost step-all-btn">展开全部</button></div></div><h2 class="sc-title" style="margin-top:10px;">例题 3：闭区间内弦长平移等值点证明</h2><div class="ex-prompt-pinned sc-body"><p>设 <span class="math-tex">$f(x)$</span> 在 <span class="math-tex">$[a, b]$</span> 上连续，且 <span class="math-tex">$f(a) = f(b)$</span>，证明：存在点 <span class="math-tex">$c \in (a, b)$</span>，使得 <span class="math-tex">$f(c) = f\left(c + \frac{b - a}{2}\right)$</span>。</p></div><div class="steps-container" data-visible-steps="3"><div class="steps-hint">先自己想一想第一步怎么起手，再按 <kbd>Space</kbd> 或点右上角「显示第 1 步」推进；哪步卡住了直接点该步右上角「? 这步没懂」。</div><div class="step-row" data-step-idx="1"><div class="step-row-body"><div class="step-row-head"><span class="step-badge">第 1 步</span><button type="button" class="step-stuck-btn" data-card-id="card-E3" data-step-num="1">? 这步没懂</button></div><div class="step-action"><p><strong>构造辅助函数并锁定闭区间</strong>：令 <span class="math-tex">$F(x) = f(x) - f\left(x + \frac{b - a}{2}\right)$</span>。当 <span class="math-tex">$x \in \left[a, \frac{a+b}{2}\right]$</span> 时，<span class="math-tex">$x + \frac{b-a}{2} \in \left[\frac{a+b}{2}, b\right] \subseteq [a, b]$</span>，故 <span class="math-tex">$F(x)$</span> 在闭区间 <span class="math-tex">$\left[a, \frac{a+b}{2}\right]$</span> 上连续。</p></div><div class="step-reason"><strong>理由：</strong><p>必须把考察区间缩小为 <span class="math-tex">$\left[a, \frac{a+b}{2}\right]$</span>，确保 <span class="math-tex">$x + \frac{b-a}{2}$</span> 不越界。</p></div></div></div><div class="step-row" data-step-idx="2"><div class="step-row-body"><div class="step-row-head"><span class="step-badge">第 2 步</span><button type="button" class="step-stuck-btn" data-card-id="card-E3" data-step-num="2">? 这步没懂</button></div><div class="step-action"><p><strong>计算两端点值并化简</strong>：</p>
 <div class="math-block">$$F(a) = f(a) - f\left(\frac{a+b}{2}\right)$$</div>
-<div class="math-block">$$F\left(\frac{a+b}{2}\right) = f\left(\frac{a+b}{2}\right) - f(b) = f\left(\frac{a+b}{2}\right) - f(a) = -F(a)$$</div></div><div class="step-reason"><strong>理由：</strong><p>利用已知条件 <span class="math-tex">$f(a) = f(b)$</span> 把右端点值变成左端点值的相反数，这是出现异号的关键。</p></div></div></div><div class="step-row" data-step-idx="3"><div class="step-badge">第 3 步</div><div class="step-content"><div class="step-action"><p><strong>分情况严谨讨论</strong>（注意题目要求 <span class="math-tex">$c \in (a, b)$</span>）：</p>
+<div class="math-block">$$F\left(\frac{a+b}{2}\right) = f\left(\frac{a+b}{2}\right) - f(b) = f\left(\frac{a+b}{2}\right) - f(a) = -F(a)$$</div></div><div class="step-reason"><strong>理由：</strong><p>利用已知条件 <span class="math-tex">$f(a) = f(b)$</span> 把右端点值变成左端点值的相反数，这是出现异号的关键。</p></div></div></div><div class="step-row" data-step-idx="3"><div class="step-row-body"><div class="step-row-head"><span class="step-badge">第 3 步</span><button type="button" class="step-stuck-btn" data-card-id="card-E3" data-step-num="3">? 这步没懂</button></div><div class="step-action"><p><strong>分情况严谨讨论</strong>（注意题目要求 <span class="math-tex">$c \in (a, b)$</span>）：</p>
 <ul>
 <li><strong>情形 1</strong>：若 <span class="math-tex">$F(a) = 0$</span>，即 <span class="math-tex">$f(a) = f\left(\frac{a+b}{2}\right) = f(b)$</span>，则取 <span class="math-tex">$c = \frac{a+b}{2} \in (a, b)$</span>，此时 <span class="math-tex">$f(c) = f\left(\frac{a+b}{2}\right) = f(b) = f\left(c + \frac{b-a}{2}\right)$</span>，结论成立；</li>
 <li><strong>情形 2</strong>：若 <span class="math-tex">$F(a) \neq 0$</span>，则 <span class="math-tex">$F(a) \cdot F\left(\frac{a+b}{2}\right) = -[F(a)]^2 &lt; 0$</span>。由零点定理，存在 <span class="math-tex">$c \in \left(a, \frac{a+b}{2}\right) \subset (a, b)$</span>，使得 <span class="math-tex">$F(c) = 0$</span>，即 <span class="math-tex">$f(c) = f\left(c + \frac{b-a}{2}\right)$</span>。</li>
-</ul></div><div class="step-reason"><strong>理由：</strong><p>冲 90+ 细节：情形 1 必须取中点 <span class="math-tex">$c = \frac{a+b}{2}$</span> 而非左端点 <span class="math-tex">$c = a$</span>，才能严格满足题目要求的开区间 <span class="math-tex">$c \in (a, b)$</span>！</p></div></div></div></div><div class="ex-note"><strong>结果检验：</strong>两种情形互斥且完备；无论哪种情形，所找 <span class="math-tex">$c$</span> 都严格落在开区间 <span class="math-tex">$(a, b)$</span> 内，且 <span class="math-tex">$c + \frac{b-a}{2} \in (a, b]$</span>。</div><div class="ex-note warn-text"><strong>适用边界：</strong>若把 <span class="math-tex">$\frac{b-a}{2}$</span> 换成 <span class="math-tex">$\frac{b-a}{n}$</span>（<span class="math-tex">$n$</span> 等分），同样构造 <span class="math-tex">$F(x) = f(x) - f(x + \frac{b-a}{n})$</span>，只需把 <span class="math-tex">$n$</span> 个分点处的 <span class="math-tex">$F$</span> 值求和得 <span class="math-tex">$0$</span>，故必不全同号，从而得证。</div></section><div class="subsection-title"><h3>举一反三</h3></div><div class="stack-tight">
+</ul></div><div class="step-reason"><strong>理由：</strong><p>冲 90+ 细节：情形 1 必须取中点 <span class="math-tex">$c = \frac{a+b}{2}$</span> 而非左端点 <span class="math-tex">$c = a$</span>，才能严格满足题目要求的开区间 <span class="math-tex">$c \in (a, b)$</span>！</p></div></div></div></div><div class="callout" style="margin-top:12px;"><strong>结果检验：</strong>两种情形互斥且完备；无论哪种情形，所找 <span class="math-tex">$c$</span> 都严格落在开区间 <span class="math-tex">$(a, b)$</span> 内，且 <span class="math-tex">$c + \frac{b-a}{2} \in (a, b]$</span>。</div><div class="callout warn" style="margin-top:10px;"><strong>适用边界：</strong>若把 <span class="math-tex">$\frac{b-a}{2}$</span> 换成 <span class="math-tex">$\frac{b-a}{n}$</span>（<span class="math-tex">$n$</span> 等分），同样构造 <span class="math-tex">$F(x) = f(x) - f(x + \frac{b-a}{n})$</span>，只需把 <span class="math-tex">$n$</span> 个分点处的 <span class="math-tex">$F$</span> 值求和得 <span class="math-tex">$0$</span>，故必不全同号，从而得证。</div></div></div></article><article class="swipe-card" data-card-idx="24" data-card-id="card-Q4" data-card-kind="exercise" id="card-Q4"><div class="swipe-card-inner"><div class="sc-head"><div class="sc-meta"><span class="sc-index">25 / 27</span><span class="sc-kind sc-kind-exercise">实战练习</span><span class="pill pill-subtle">单元 3</span><span class="sc-stuck-tag" data-stuck-badge="card-Q4" hidden>待追问</span></div><div class="sc-head-tools"><button type="button" class="sc-mini-btn card-stuck-inline" data-card-id="card-Q4">没懂?</button></div></div><h2 class="sc-title">Q4｜同构填步题</h2>
 <article class="exercise-card" data-ex-id="Q4">
   <div class="ex-head">
     <div class="ex-title-wrap">
@@ -523,10 +1614,21 @@ th { background: var(--surface-soft); font-weight: 600; }
 </ol></div>
   <div class="ex-compare"><strong>变式对照：</strong>第 (1) 问是介值定理最核心的“夹出加权平均 <span class="math-tex">$\mu \in [m, M]$</span>”模型（后续第 3 章和第 5 章证明压轴题也会反复调用！）；第 (2) 问检验零点定理的移项构造与开区间边界。</div>
   <div class="scratch-wrap">
-    <textarea class="scratch-input" rows="3" placeholder="在这里写下作答与步骤（自动本地保存；输入 $$...$$ 或 $...$ 可直接写 Typst 公式并在下方实时预览）…"></textarea>
-    <div class="scratch-preview" hidden>
-      <div class="scratch-preview-label">Typst 公式预览</div>
-      <div class="scratch-preview-body"></div>
+    <div class="answer-mode-bar" role="group" aria-label="作答方式">
+      <span class="answer-mode-label">作答方式：</span>
+      <button type="button" class="mode-btn active" data-mode="typst">Typst 输入</button>
+      <button type="button" class="mode-btn" data-mode="image">答案在图片上</button>
+    </div>
+    <div class="typst-pane">
+      <textarea class="scratch-input" rows="3" placeholder="在这里写下作答与步骤（自动本地保存；输入 $$...$$ 或 $...$ 可直接写 Typst 公式并在下方实时预览）…"></textarea>
+      <div class="scratch-preview" hidden>
+        <div class="scratch-preview-label">Typst 公式预览</div>
+        <div class="scratch-preview-body"></div>
+      </div>
+    </div>
+    <div class="image-answer-placeholder" hidden>
+      <div class="image-placeholder-badge">答案在图片上 · Q4</div>
+      <div class="image-placeholder-hint">本题已留空占位，完成后请随 HTML 截图一并发送本题的手写 / 图片答案。</div>
     </div>
   </div>
   <div class="ex-folds">
@@ -551,8 +1653,7 @@ th { background: var(--surface-soft); font-weight: 600; }
 </ol></div></details>
   </div>
 </article>
-</div></section>
-  <section class="card unit-card" id="mixed-section"><h2>跨单元混合练习</h2><div class="stack-tight">
+</div></article><article class="swipe-card" data-card-idx="25" data-card-id="card-M1" data-card-kind="exercise" id="card-M1"><div class="swipe-card-inner"><div class="sc-head"><div class="sc-meta"><span class="sc-index">26 / 27</span><span class="sc-kind sc-kind-exercise">跨单元综合</span><span class="pill pill-subtle">综合</span><span class="sc-stuck-tag" data-stuck-badge="card-M1" hidden>待追问</span></div><div class="sc-head-tools"><button type="button" class="sc-mini-btn card-stuck-inline" data-card-id="card-M1">没懂?</button></div></div><h2 class="sc-title">M1｜跨单元混合题</h2>
 <article class="exercise-card" data-ex-id="M1">
   <div class="ex-head">
     <div class="ex-title-wrap">
@@ -569,10 +1670,21 @@ th { background: var(--surface-soft); font-weight: 600; }
 </ol></div>
   <div class="ex-compare"><strong>变式对照：</strong>同时检验 K03 根式递推数列的归纳有界+有理化作差单调（再次强化根式有理化习惯！）与 K05 零点定理的端点分情况讨论。</div>
   <div class="scratch-wrap">
-    <textarea class="scratch-input" rows="3" placeholder="在这里写下作答与步骤（自动本地保存；输入 $$...$$ 或 $...$ 可直接写 Typst 公式并在下方实时预览）…"></textarea>
-    <div class="scratch-preview" hidden>
-      <div class="scratch-preview-label">Typst 公式预览</div>
-      <div class="scratch-preview-body"></div>
+    <div class="answer-mode-bar" role="group" aria-label="作答方式">
+      <span class="answer-mode-label">作答方式：</span>
+      <button type="button" class="mode-btn active" data-mode="typst">Typst 输入</button>
+      <button type="button" class="mode-btn" data-mode="image">答案在图片上</button>
+    </div>
+    <div class="typst-pane">
+      <textarea class="scratch-input" rows="3" placeholder="在这里写下作答与步骤（自动本地保存；输入 $$...$$ 或 $...$ 可直接写 Typst 公式并在下方实时预览）…"></textarea>
+      <div class="scratch-preview" hidden>
+        <div class="scratch-preview-label">Typst 公式预览</div>
+        <div class="scratch-preview-body"></div>
+      </div>
+    </div>
+    <div class="image-answer-placeholder" hidden>
+      <div class="image-placeholder-badge">答案在图片上 · M1</div>
+      <div class="image-placeholder-hint">本题已留空占位，完成后请随 HTML 截图一并发送本题的手写 / 图片答案。</div>
     </div>
   </div>
   <div class="ex-folds">
@@ -600,13 +1712,86 @@ th { background: var(--surface-soft); font-weight: 600; }
 <p>综上，必存在 <span class="math-tex">$\xi \in [0, 1]$</span> 使得 <span class="math-tex">$f(\xi) = \xi$</span>。</p></div></details>
   </div>
 </article>
-</div></section>
-  <section class="card"><h2>今日复习要点</h2><ul><li>先花 10 分钟清掉 <code>错题本.html</code> 里 <code>ERR-01</code>、<code>ERR-02</code>、<code>ERR-03</code> 的 2026-12-18 首次复做，再开始本页新课。</li><li>递推数列拿满分三要素：<strong>有界证明 + 单调证明 + 结合保号性舍去增根</strong>，切忌跳过存在性直接解方程。</li><li>间断点分类见 <span class="math-tex">$e^{1/x}$</span>、<span class="math-tex">$\arctan(1/x)$</span>、<span class="math-tex">$|x|$</span> 与分段点一律分左右极限，结果写明大类与小类（如第一类可去/跳跃、第二类无穷/振荡）。</li><li>零点/介值证明必写“<strong>闭区间连续</strong>”，并检查端点恰为 <span class="math-tex">$0$</span> 时的取点是否落在题目要求的开/闭区间内。</li><li>今日纸质同步练习册定向抽刷：递推数列 2 题 + 含参连续性/间断点 2 题 + 零点/介值证明 2 题；卡壳题拍照或用 Typst 发我入错题本。</li></ul></section>
+</div></article><article class="swipe-card" data-card-idx="26" data-card-id="card-review" data-card-kind="review" id="card-review"><div class="swipe-card-inner"><div class="sc-head"><div class="sc-meta"><span class="sc-index">27 / 27</span><span class="sc-kind sc-kind-review">收尾复盘</span><span class="pill pill-subtle">复盘</span><span class="sc-stuck-tag" data-stuck-badge="card-review" hidden>待追问</span></div></div><h2 class="sc-title">今日复盘与反馈提交</h2><div class="review-stats-grid"><div class="stat-tile"><div class="stat-num" id="stat-visited">0</div><div class="stat-label">已刷卡片</div></div><div class="stat-tile"><div class="stat-num" id="stat-qc">-</div><div class="stat-label">快检答对</div></div><div class="stat-tile"><div class="stat-num" id="stat-ex">0</div><div class="stat-label">已自评练习</div></div><div class="stat-tile is-amber"><div class="stat-num" id="stat-stuck">0</div><div class="stat-label">没听懂 / 待追问</div></div></div><div><h3 style="margin:12px 0 8px;">核心要点速记</h3><div class="concept-panel" style="padding:12px 15px;margin-bottom:8px;"><strong>01</strong> · 先花 10 分钟清掉 <code>错题本.html</code> 里 <code>ERR-01</code>、<code>ERR-02</code>、<code>ERR-03</code> 的 2026-12-18 首次复做，再开始本页新课。</div><div class="concept-panel" style="padding:12px 15px;margin-bottom:8px;"><strong>02</strong> · 递推数列拿满分三要素：<strong>有界证明 + 单调证明 + 结合保号性舍去增根</strong>，切忌跳过存在性直接解方程。</div><div class="concept-panel" style="padding:12px 15px;margin-bottom:8px;"><strong>03</strong> · 间断点分类见 <span class="math-tex">$e^{1/x}$</span>、<span class="math-tex">$\arctan(1/x)$</span>、<span class="math-tex">$|x|$</span> 与分段点一律分左右极限，结果写明大类与小类（如第一类可去/跳跃、第二类无穷/振荡）。</div><div class="concept-panel" style="padding:12px 15px;margin-bottom:8px;"><strong>04</strong> · 零点/介值证明必写“<strong>闭区间连续</strong>”，并检查端点恰为 <span class="math-tex">$0$</span> 时的取点是否落在题目要求的开/闭区间内。</div><div class="concept-panel" style="padding:12px 15px;margin-bottom:8px;"><strong>05</strong> · 今日纸质同步练习册定向抽刷：递推数列 2 题 + 含参连续性/间断点 2 题 + 零点/介值证明 2 题；卡壳题拍照或用 Typst 发我入错题本。</div></div><div class="review-stuck-box" id="review-stuck-box" hidden><strong>🤔 本节标记「没听懂 / 待追问」的卡片</strong><div class="review-stuck-list" id="review-stuck-list"></div></div><div class="review-actions"><button type="button" class="btn-primary day-copy-trigger">复制今日完整学习反馈</button><button type="button" class="btn-ghost" id="review-overview-btn">展开全部（便于截图）</button></div><p class="muted" style="margin-top:10px;font-size:0.86rem;">复制结果会保留全部 Typst 公式、图片作答占位标注、快检错题以及「没听懂」卡片清单，直接粘贴给 AI 即可继续答疑或批改。</p></div></article>
+  </div>
 </main>
 
+<footer class="swipe-dock" id="swipe-dock">
+  <button type="button" class="dock-btn" id="dock-prev-btn">← <span class="hide-sm">上一张</span></button>
+  <button type="button" class="dock-btn dock-btn-stuck" id="dock-stuck-btn">🤔 没听懂</button>
+  <button type="button" class="dock-btn dock-btn-next" id="dock-next-btn">开始刷卡 →</button>
+</footer>
+
+<div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
+
+<aside class="drawer-panel drawer-side" id="deck-drawer" hidden aria-label="课程目录">
+  <div class="drawer-head">
+    <h3>课程目录（27 张）</h3>
+    <button type="button" class="sc-mini-btn" data-close-drawer>关闭 Esc</button>
   </div>
+  <div class="drawer-body">
+    <div class="drawer-filter-row">
+      <button type="button" class="chip active" id="toc-filter-all">全部</button>
+      <button type="button" class="chip" id="toc-filter-stuck">仅看没听懂 (<span id="toc-stuck-num">0</span>)</button>
+    </div>
+    <div id="toc-list"><div class="toc-unit-title">课程导览</div><button type="button" class="toc-item" data-toc-idx="0" data-card-id="card-intro"><span class="toc-dot"></span><span class="toc-item-title">01 · D002：递推数列极限、连续性与间断点、介值定理证明</span><span class="toc-item-kind">今日导览</span></button><div class="toc-unit-title">单元 1：递推数列极限与夹逼准则（K03）</div><button type="button" class="toc-item" data-toc-idx="1" data-card-id="card-U1-concept-1"><span class="toc-dot"></span><span class="toc-item-title">02 · 单调有界准则三步规范模板（华工解答题常客）</span><span class="toc-item-kind">核心概念</span></button><button type="button" class="toc-item" data-toc-idx="2" data-card-id="card-U1-concept-2"><span class="toc-dot"></span><span class="toc-item-title">03 · 夹逼准则两类高频识别特征</span><span class="toc-item-kind">核心概念</span></button><button type="button" class="toc-item" data-toc-idx="3" data-card-id="card-U1-pitfall-1"><span class="toc-dot"></span><span class="toc-item-title">04 · 单元 1 · 易错避坑 1</span><span class="toc-item-kind">易错避坑</span></button><button type="button" class="toc-item" data-toc-idx="4" data-card-id="card-U1-pitfall-2"><span class="toc-dot"></span><span class="toc-item-title">05 · 单元 1 · 易错避坑 2</span><span class="toc-item-kind">易错避坑</span></button><button type="button" class="toc-item" data-toc-idx="5" data-card-id="card-U1-pitfall-3"><span class="toc-dot"></span><span class="toc-item-title">06 · 单元 1 · 易错避坑 3</span><span class="toc-item-kind">易错避坑</span></button><button type="button" class="toc-item" data-toc-idx="6" data-card-id="card-U1-widget-1"><span class="toc-dot"></span><span class="toc-item-title">07 · 交互演示：递推数列蛛网图（Cobweb Plot）与单调有界收敛</span><span class="toc-item-kind">交互实验</span></button><button type="button" class="toc-item" data-toc-idx="7" data-card-id="card-E1"><span class="toc-dot"></span><span class="toc-item-title">08 · 例题 1：分式递推数列的收敛性证明与求极限</span><span class="toc-item-kind">分步例题</span></button><button type="button" class="toc-item" data-toc-idx="8" data-card-id="card-Q1"><span class="toc-dot"></span><span class="toc-item-title">09 · Q1｜同构填步题</span><span class="toc-item-kind">实战练习</span></button><button type="button" class="toc-item" data-toc-idx="9" data-card-id="card-Q2"><span class="toc-dot"></span><span class="toc-item-title">10 · Q2｜独立变式题</span><span class="toc-item-kind">实战练习</span></button><div class="toc-unit-title">单元 2：函数连续性、间断点分类与分段点求参（K04）</div><button type="button" class="toc-item" data-toc-idx="10" data-card-id="card-U2-concept-1"><span class="toc-dot"></span><span class="toc-item-title">11 · 连续的充要条件</span><span class="toc-item-kind">核心概念</span></button><button type="button" class="toc-item" data-toc-idx="11" data-card-id="card-U2-concept-2"><span class="toc-dot"></span><span class="toc-item-title">12 · 间断点四小类速查表</span><span class="toc-item-kind">核心概念</span></button><button type="button" class="toc-item" data-toc-idx="12" data-card-id="card-U2-concept-3"><span class="toc-dot"></span><span class="toc-item-title">13 · 找间断点固定顺序</span><span class="toc-item-kind">核心概念</span></button><button type="button" class="toc-item" data-toc-idx="13" data-card-id="card-U2-pitfall-1"><span class="toc-dot"></span><span class="toc-item-title">14 · 单元 2 · 易错避坑 1</span><span class="toc-item-kind">易错避坑</span></button><button type="button" class="toc-item" data-toc-idx="14" data-card-id="card-U2-pitfall-2"><span class="toc-dot"></span><span class="toc-item-title">15 · 单元 2 · 易错避坑 2</span><span class="toc-item-kind">易错避坑</span></button><button type="button" class="toc-item" data-toc-idx="15" data-card-id="card-U2-pitfall-3"><span class="toc-dot"></span><span class="toc-item-title">16 · 单元 2 · 易错避坑 3</span><span class="toc-item-kind">易错避坑</span></button><button type="button" class="toc-item" data-toc-idx="16" data-card-id="card-E2"><span class="toc-dot"></span><span class="toc-item-title">17 · 例题 2：一次性定位并分类全部间断点（可去 / 跳跃 / 无穷全覆盖）</span><span class="toc-item-kind">分步例题</span></button><button type="button" class="toc-item" data-toc-idx="17" data-card-id="card-Q3"><span class="toc-dot"></span><span class="toc-item-title">18 · Q3｜独立变式题</span><span class="toc-item-kind">实战练习</span></button><div class="toc-unit-title">单元 3：闭区间连续函数性质与零点/介值定理证明（K05）</div><button type="button" class="toc-item" data-toc-idx="18" data-card-id="card-U3-concept-1"><span class="toc-dot"></span><span class="toc-item-title">19 · 闭区间上连续函数的四大定理</span><span class="toc-item-kind">核心概念</span></button><button type="button" class="toc-item" data-toc-idx="19" data-card-id="card-U3-concept-2"><span class="toc-dot"></span><span class="toc-item-title">20 · 华工期末三大高频构造模板</span><span class="toc-item-kind">核心概念</span></button><button type="button" class="toc-item" data-toc-idx="20" data-card-id="card-U3-pitfall-1"><span class="toc-dot"></span><span class="toc-item-title">21 · 单元 3 · 易错避坑 1</span><span class="toc-item-kind">易错避坑</span></button><button type="button" class="toc-item" data-toc-idx="21" data-card-id="card-U3-pitfall-2"><span class="toc-dot"></span><span class="toc-item-title">22 · 单元 3 · 易错避坑 2</span><span class="toc-item-kind">易错避坑</span></button><button type="button" class="toc-item" data-toc-idx="22" data-card-id="card-U3-pitfall-3"><span class="toc-dot"></span><span class="toc-item-title">23 · 单元 3 · 易错避坑 3</span><span class="toc-item-kind">易错避坑</span></button><button type="button" class="toc-item" data-toc-idx="23" data-card-id="card-E3"><span class="toc-dot"></span><span class="toc-item-title">24 · 例题 3：闭区间内弦长平移等值点证明</span><span class="toc-item-kind">分步例题</span></button><button type="button" class="toc-item" data-toc-idx="24" data-card-id="card-Q4"><span class="toc-dot"></span><span class="toc-item-title">25 · Q4｜同构填步题</span><span class="toc-item-kind">实战练习</span></button><div class="toc-unit-title">跨单元综合</div><button type="button" class="toc-item" data-toc-idx="25" data-card-id="card-M1"><span class="toc-dot"></span><span class="toc-item-title">26 · M1｜跨单元混合题</span><span class="toc-item-kind">跨单元综合</span></button><div class="toc-unit-title">收尾复盘</div><button type="button" class="toc-item" data-toc-idx="26" data-card-id="card-review"><span class="toc-dot"></span><span class="toc-item-title">27 · 今日复盘与反馈提交</span><span class="toc-item-kind">收尾复盘</span></button></div>
+  </div>
+</aside>
+
+<section class="drawer-panel drawer-modal" id="rescue-drawer" hidden aria-label="没听懂救援抽屉">
+  <div class="drawer-head">
+    <h3 id="rescue-heading">🤔 这张卡没听懂？</h3>
+    <button type="button" class="sc-mini-btn" data-close-drawer>关闭 Esc</button>
+  </div>
+  <div class="drawer-body">
+    <div id="rescue-step-banner" hidden></div>
+    <div class="rescue-tier" id="rescue-tier-1" hidden>
+      <div class="rescue-tier-label">第 1 层 · 先看大白话 / 直觉解释（离线秒懂）</div>
+      <div id="rescue-plain-content"></div>
+      <div class="rescue-actions" style="margin-top:12px;">
+        <button type="button" class="btn-primary" id="rescue-got-it-btn">哦懂了，继续</button>
+        <button type="button" class="btn-ghost" id="rescue-show-tier2-btn">还是没懂 → 生成 AI 追问提示词</button>
+      </div>
+    </div>
+    <div class="rescue-tier" id="rescue-tier-2">
+      <div class="rescue-tier-label">第 2 层 · 一键复制带完整上下文的 AI 追问提示词</div>
+      <div class="muted" style="font-size:0.84rem;">选择你卡住的点（可多选），自动打包原文 LaTeX 公式与前后文：</div>
+      <div class="rescue-chips" id="rescue-chips">
+        <button type="button" class="rescue-chip" data-chip="换个更通俗的大白话和生活类比再讲一遍">大白话/类比</button>
+        <button type="button" class="rescue-chip" data-chip="补全每一步的中间推导细节，不要跳步">补全中间推导</button>
+        <button type="button" class="rescue-chip" data-chip="给一个最简单的数字例子带我走一遍">最简数字例子</button>
+        <button type="button" class="rescue-chip" data-chip="讲清楚这个结论的适用条件、反例和容易踩坑的边界">适用条件与边界</button>
+        <button type="button" class="rescue-chip" data-chip="对比前面容易混淆的概念，告诉我怎么快速区分">对比易混概念</button>
+        <button type="button" class="rescue-chip" data-chip="告诉我考试里通常怎么出题、第一步怎么识别信号">考试怎么考</button>
+      </div>
+      <input type="text" class="search-input" id="rescue-custom-note" style="width:100%;margin-top:10px;" placeholder="可选：补一句你具体困惑的地方…">
+      <textarea class="rescue-prompt-preview" id="rescue-prompt-preview" style="margin-top:10px;" readonly></textarea>
+      <div class="rescue-actions" style="margin-top:10px;">
+        <button type="button" class="btn-ghost" id="rescue-unmark-btn" hidden>取消「待追问」标记</button>
+        <button type="button" class="btn-primary" id="rescue-copy-btn">复制提示词并标记待追问</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script type="application/json" id="deck-context-data">{"card-intro": {"id": "card-intro", "lessonTitle": "D002：递推数列极限、连续性与间断点、介值定理证明", "kind": "intro", "kindLabel": "今日导览", "unitTitle": "课程导览", "title": "D002：递推数列极限、连续性与间断点、介值定理证明", "rawText": "【开场 10 分钟错题清零】先打开 `错题本.html` 完成 `ERR-01`、`ERR-02`、`ERR-03` 的首次间隔复做（2026-12-18），确认 $(1+u)^\\alpha$ 前提、$0^0$ 对数拆项与根式有理化彻底清零\n掌握递推数列“证有界 → 证单调 → 交代存在性并解方程舍根”标准三步走，以及夹逼准则两类高频模型（K03）\n能不重不漏定位全部间断点并准确分类（可去/跳跃/无穷/振荡），熟练处理分段函数连续性求参（K04）\n掌握零点定理与介值定理的辅助函数构造及端点严谨讨论，拿下华工期末证明大题（K05）", "plain": "", "analogy": "", "prevTitle": "", "prevSummary": ""}, "card-U1-concept-1": {"id": "card-U1-concept-1", "lessonTitle": "D002：递推数列极限、连续性与间断点、介值定理证明", "kind": "concept", "kindLabel": "核心概念", "unitTitle": "单元 1：递推数列极限与夹逼准则（K03）", "title": "单调有界准则三步规范模板（华工解答题常客）", "rawText": "**单调有界准则三步规范模板（华工解答题常客）**：面对递推数列 $x_{n+1} = f(x_n)$，按固定骨架拿满步骤分：\n1. **先算前 3 项探路**：口算 $x_1, x_2, x_3$ 判断单调方向，并在草稿纸上解 $A = f(A)$ 预判极限值（它常是精确上/下界）；\n2. **证明有界 + 单调**（二者顺序可互换）：有界常用数学归纳法、均值不等式或直接放缩；单调常用作差 $x_{n+1} - x_n$、作商 $\\frac{x_{n+1}}{x_n}$（要求 $x_n > 0$），或当 $f(x)$ 单调递增时由 $x_2 \\ge x_1$ 直接归纳传递 $x_{k+2} - x_{k+1}$ 与 $x_{k+1} - x_k$ 同号；\n3. **交代存在性 → 两边取极限 → 舍去增根**：明确写出“由单调有界准则，极限 $\\lim_{n\\to\\infty} x_n = A$ 存在”，再令 $n \\to \\infty$ 得方程 $A = f(A)$，最后**结合有界范围与保号性舍去增根**。", "plain": "", "analogy": "", "prevTitle": "D002：递推数列极限、连续性与间断点、介值定理证明", "prevSummary": "【开场 10 分钟错题清零】先打开 `错题本.html` 完成 `ERR-01`、`ERR-02`、`ERR-03` 的首次间隔复做（2026-12-18），确认 $(1+u)^\\alpha$ 前提、$0^0$ 对数拆项与根式有理化彻底清零 掌握递推数列“证有界 → 证单调 → "}, "card-U1-concept-2": {"id": "card-U1-concept-2", "lessonTitle": "D002：递推数列极限、连续性与间断点、介值定理证明", "kind": "concept", "kindLabel": "核心概念", "unitTitle": "单元 1：递推数列极限与夹逼准则（K03）", "title": "夹逼准则两类高频识别特征", "rawText": "**夹逼准则两类高频识别特征**：\n- **多项求和放缩型**：如 $\\sum_{k=1}^n \\frac{1}{\\sqrt{n^2+k}}$，保持项数 $n$ 不变，将每一项统一放大为最大项、缩小为最小项，两端夹向同一极限；\n- **最大项主导根号型**：如 $\\sqrt[n]{a_1^n + a_2^n + \\cdots + a_m^n}\\;(a_i > 0)$，夹在最大底数 $M$ 与 $M\\sqrt[n]{m}$ 之间，因 $\\lim_{n\\to\\infty} \\sqrt[n]{m} = 1$，极限直接等于最大底数 $M$。", "plain": "", "analogy": "", "prevTitle": "单调有界准则三步规范模板（华工解答题常客）", "prevSummary": "**单调有界准则三步规范模板（华工解答题常客）**：面对递推数列 $x_{n+1} = f(x_n)$，按固定骨架拿满步骤分： 1. **先算前 3 项探路**：口算 $x_1, x_2, x_3$ 判断单调方向，并在草稿纸上解 $A = f(A)$ 预判极限值（它常是精确上/下"}, "card-U1-pitfall-1": {"id": "card-U1-pitfall-1", "lessonTitle": "D002：递推数列极限、连续性与间断点、介值定理证明", "kind": "pitfall", "kindLabel": "易错避坑", "unitTitle": "单元 1：递推数列极限与夹逼准则（K03）", "title": "单元 1 · 易错避坑 1", "rawText": "严禁还没证明极限存在就直接设 $\\lim x_n = A$ 两边取极限——存在性证明通常占全题一半以上分值。", "plain": "", "analogy": "", "prevTitle": "夹逼准则两类高频识别特征", "prevSummary": "**夹逼准则两类高频识别特征**： - **多项求和放缩型**：如 $\\sum_{k=1}^n \\frac{1}{\\sqrt{n^2+k}}$，保持项数 $n$ 不变，将每一项统一放大为最大项、缩小为最小项，两端夹向同一极限； - **最大项主导根号型**：如 $\\sqrt[n]"}, "card-U1-pitfall-2": {"id": "card-U1-pitfall-2", "lessonTitle": "D002：递推数列极限、连续性与间断点、介值定理证明", "kind": "pitfall", "kindLabel": "易错避坑", "unitTitle": "单元 1：递推数列极限与夹逼准则（K03）", "title": "单元 1 · 易错避坑 2", "rawText": "解方程 $A = f(A)$ 出现两个根时，务必写出“由 $x_n \\ge c$ 及极限保号性知 $A \\ge c$，故舍去另一根”，不要只口头划掉。", "plain": "", "analogy": "", "prevTitle": "单元 1 · 易错避坑 1", "prevSummary": "严禁还没证明极限存在就直接设 $\\lim x_n = A$ 两边取极限——存在性证明通常占全题一半以上分值。"}, "card-U1-pitfall-3": {"id": "card-U1-pitfall-3", "lessonTitle": "D002：递推数列极限、连续性与间断点、介值定理证明", "kind": "pitfall", "kindLabel": "易错避坑", "unitTitle": "单元 1：递推数列极限与夹逼准则（K03）", "title": "单元 1 · 易错避坑 3", "rawText": "算完极限 $A$ 务必顺手代回原方程 $A = f(A)$ 验算一次，防止通分移项写错系数。", "plain": "", "analogy": "", "prevTitle": "单元 1 · 易错避坑 2", "prevSummary": "解方程 $A = f(A)$ 出现两个根时，务必写出“由 $x_n \\ge c$ 及极限保号性知 $A \\ge c$，故舍去另一根”，不要只口头划掉。"}, "card-U1-widget-1": {"id": "card-U1-widget-1", "lessonTitle": "D002：递推数列极限、连续性与间断点、介值定理证明", "kind": "widget", "kindLabel": "交互实验", "unitTitle": "单元 1：递推数列极限与夹逼准则（K03）", "title": "交互演示：递推数列蛛网图（Cobweb Plot）与单调有界收敛", "rawText": "交互演示：递推数列蛛网图（Cobweb Plot）与单调有界收敛\n以 2023–2024-1 B 卷第 8 题 x_{n+1} = 1 + x_n/(1+x_n) 为例：拖动首项 x₁，观察为何 x₁ < (1+√5)/2 时单调递增、x₁ > (1+√5)/2 时单调递减，且都收敛到唯一正不动点 (1+√5)/2", "plain": "", "analogy": "", "prevTitle": "单元 1 · 易错避坑 3", "prevSummary": "算完极限 $A$ 务必顺手代回原方程 $A = f(A)$ 验算一次，防止通分移项写错系数。"}, "card-E1": {"id": "card-E1", "lessonTitle": "D002：递推数列极限、连续性与间断点、介值定理证明", "kind": "example", "kindLabel": "分步例题", "unitTitle": "单元 1：递推数列极限与夹逼准则（K03）", "title": "例题 1：分式递推数列的收敛性证明与求极限", "rawText": "设 $x_1 = 1,\\; x_{n+1} = 1 + \\frac{x_n}{1 + x_n}\\;(n = 1, 2, \\cdots)$。证明数列 $\\{x_n\\}$ 极限存在，并求其极限值。", "plain": "", "analogy": "", "prevTitle": "交互演示：递推数列蛛网图（Cobweb Plot）与单调有界收敛", "prevSummary": "交互演示：递推数列蛛网图（Cobweb Plot）与单调有界收敛 以 2023–2024-1 B 卷第 8 题 x_{n+1} = 1 + x_n/(1+x_n) 为例：拖动首项 x₁，观察为何 x₁ < (1+√5)/2 时单调递增、x₁ > (1+√5)/2 时单调递减，且都", "steps": [{"num": 1, "action": "**探路与证有界**：由 $x_1 = 1 > 0$ 及递推式归纳知，对一切 $n \\ge 1$ 均有 $x_n > 0$。进一步，\n$$0 < \\frac{x_n}{1 + x_n} < 1 \\implies 1 < x_{n+1} = 1 + \\frac{x_n}{1 + x_n} < 2$$\n结合 $x_1 = 1$，对一切 $n \\ge 1$ 均有 $1 \\le x_n < 2$，故 $\\{x_n\\}$ 有上界 $2$。", "reason": "直接利用真分数 $\\frac{x_n}{1+x_n} < 1$ 一步拿到宽松上界 $2$，省去猜精确极限的麻烦，完全满足单调有界准则要求。", "plain": ""}, {"num": 2, "action": "**证单调递增（数学归纳法）**：\n- 当 $n = 1$ 时，$x_2 = 1 + \\frac{1}{2} = \\frac{3}{2} > 1 = x_1$；\n- 假设当 $n = k$ 时有 $x_{k+1} > x_k$，则当 $n = k+1$ 时：\n$$x_{k+2} - x_{k+1} = \\frac{x_{k+1}}{1+x_{k+1}} - \\frac{x_k}{1+x_k} = \\frac{x_{k+1} - x_k}{(1+x_{k+1})(1+x_k)} > 0$$\n故 $x_{k+2} > x_{k+1}$。由数学归纳法可知 $\\{x_n\\}$ 单调递增。", "reason": "用 $x_{k+2}-x_{k+1}$ 归纳传递单调性，不需要提前知道精确上界 $\\frac{1+\\sqrt{5}}{2}$，是考场最稳的通用写法。", "plain": ""}, {"num": 3, "action": "**交代存在性并求极限**：因为 $\\{x_n\\}$ 单调递增且有上界，由单调有界准则知 $\\lim_{n \\to \\infty} x_n = A$ 存在。在递推式两边令 $n \\to \\infty$，得\n$$A = 1 + \\frac{A}{1+A} \\implies A(1+A) = 1 + 2A \\implies A^2 - A - 1 = 0$$\n解得 $A = \\frac{1 \\pm \\sqrt{5}}{2}$。又因 $x_n \\ge 1$，由保号性知 $A \\ge 1 > 0$，舍去负根 $\\frac{1 - \\sqrt{5}}{2}$，故\n$$\\lim_{n \\to \\infty} x_n = \\frac{1 + \\sqrt{5}}{2}$$", "reason": "必须先声明极限存在才能两边取极限；最后用 $x_n \\ge 1$ 排除增根。", "plain": ""}]}, "card-Q1": {"id": "card-Q1", "lessonTitle": "D002：递推数列极限、连续性与间断点、介值定理证明", "kind": "exercise", "kindLabel": "实战练习", "unitTitle": "单元 1：递推数列极限与夹逼准则（K03）", "title": "Q1｜同构填步题", "rawText": "设数列 $\\{x_n\\}$ 满足 $x_1 = 3,\\; x_{n+1} = \\frac{1}{2}\\left(x_n + \\frac{2}{x_n}\\right)\\;(n = 1, 2, \\cdots)$。\n\n已知起手步骤：显然对任意 $n \\ge 1$ 有 $x_n > 0$；由均值不等式，对一切 $n \\ge 1$ 均有\n$$x_{n+1} = \\frac{1}{2}\\left(x_n + \\frac{2}{x_n}\\right) \\ge \\sqrt{x_n \\cdot \\frac{2}{x_n}} = \\sqrt{2}$$\n结合 $x_1 = 3 > \\sqrt{2}$，可知对一切 $n \\ge 1$ 均有 $x_n \\ge \\sqrt{2}$（即 $\\{x_n\\}$ 有下界 $\\sqrt{2}$）。\n\n请你补全后续步骤：① 证明 $\\{x_n\\}$ 单调不增（递减）；② 交代存在性并求出 $\\lim_{n \\to \\infty} x_n$（写明舍根理由）。", "plain": "", "analogy": "", "prevTitle": "例题 1：分式递推数列的收敛性证明与求极限", "prevSummary": "设 $x_1 = 1,\\; x_{n+1} = 1 + \\frac{x_n}{1 + x_n}\\;(n = 1, 2, \\cdots)$。证明数列 $\\{x_n\\}$ 极限存在，并求其极限值。"}, "card-Q2": {"id": "card-Q2", "lessonTitle": "D002：递推数列极限、连续性与间断点、介值定理证明", "kind": "exercise", "kindLabel": "实战练习", "unitTitle": "单元 1：递推数列极限与夹逼准则（K03）", "title": "Q2｜独立变式题", "rawText": "用夹逼准则计算以下两个极限：\n1. $\\displaystyle \\lim_{n \\to \\infty} \\left(\\frac{1}{\\sqrt{n^2 + 1}} + \\frac{1}{\\sqrt{n^2 + 2}} + \\cdots + \\frac{1}{\\sqrt{n^2 + n}}\\right)$；\n2. $\\displaystyle \\lim_{n \\to \\infty} \\sqrt[n]{2^n + 3^n + 5^n}$。", "plain": "", "analogy": "", "prevTitle": "Q1｜同构填步题", "prevSummary": "设数列 $\\{x_n\\}$ 满足 $x_1 = 3,\\; x_{n+1} = \\frac{1}{2}\\left(x_n + \\frac{2}{x_n}\\right)\\;(n = 1, 2, \\cdots)$。 已知起手步骤：显然对任意 $n \\ge 1$ 有 $x_n > 0$；"}, "card-U2-concept-1": {"id": "card-U2-concept-1", "lessonTitle": "D002：递推数列极限、连续性与间断点、介值定理证明", "kind": "concept", "kindLabel": "核心概念", "unitTitle": "单元 2：函数连续性、间断点分类与分段点求参（K04）", "title": "连续的充要条件", "rawText": "**连续的充要条件**：$f(x)$ 在 $x_0$ 处连续 $\\iff f(x_0^-) = f(x_0^+) = f(x_0)$（隐含三件事：在 $x_0$ 有定义、左右极限均存在且相等、极限值等于函数值）。", "plain": "", "analogy": "", "prevTitle": "Q2｜独立变式题", "prevSummary": "用夹逼准则计算以下两个极限： 1. $\\displaystyle \\lim_{n \\to \\infty} \\left(\\frac{1}{\\sqrt{n^2 + 1}} + \\frac{1}{\\sqrt{n^2 + 2}} + \\cdots + \\frac{1}{\\sqrt{n^2"}, "card-U2-concept-2": {"id": "card-U2-concept-2", "lessonTitle": "D002：递推数列极限、连续性与间断点、介值定理证明", "kind": "concept", "kindLabel": "核心概念", "unitTitle": "单元 2：函数连续性、间断点分类与分段点求参（K04）", "title": "间断点四小类速查表", "rawText": "**间断点四小类速查表**：\n| 类别 | 子类 | 判定标准 | 典型信号 |\n| :--- | :--- | :--- | :--- |\n| 第一类（左右极限均存在） | **可去间断点** | $f(x_0^-) = f(x_0^+) \\neq f(x_0)$ 或无定义 | 分子分母有公因式可约去（$0/0$ 型） |\n| 第一类（左右极限均存在） | **跳跃间断点** | $f(x_0^-) \\neq f(x_0^+)$ | 分段点、$\\frac{\\lvert x \\rvert}{x}$、$e^{1/x}$、$\\arctan\\frac{1}{x}$ |\n| 第二类（至少一侧不存在） | **无穷间断点** | 至少一侧极限为 $\\infty$ | 分母为 $0$ 且分子非零 |\n| 第二类（至少一侧不存在） | **振荡间断点** | 极限振荡不存在 | $\\sin\\frac{1}{x}$ 在 $x=0$ 处 |", "plain": "", "analogy": "", "prevTitle": "连续的充要条件", "prevSummary": "**连续的充要条件**：$f(x)$ 在 $x_0$ 处连续 $\\iff f(x_0^-) = f(x_0^+) = f(x_0)$（隐含三件事：在 $x_0$ 有定义、左右极限均存在且相等、极限值等于函数值）。"}, "card-U2-concept-3": {"id": "card-U2-concept-3", "lessonTitle": "D002：递推数列极限、连续性与间断点、介值定理证明", "kind": "concept", "kindLabel": "核心概念", "unitTitle": "单元 2：函数连续性、间断点分类与分段点求参（K04）", "title": "找间断点固定顺序", "rawText": "**找间断点固定顺序**：先找**无定义点**（分母为 $0$、对数真数 $\\le 0$、$1/x$ 处）与**分段函数的分界点**，再对每个嫌疑点逐一求极限（遇 $|x|$、$e^{1/x}$、$\\arctan(1/x)$、分段点必须分左右极限）。", "plain": "", "analogy": "", "prevTitle": "间断点四小类速查表", "prevSummary": "**间断点四小类速查表**： | 类别 | 子类 | 判定标准 | 典型信号 | | :--- | :--- | :--- | :--- | | 第一类（左右极限均存在） | **可去间断点** | $f(x_0^-) = f(x_0^+) \\neq f(x_0)$ 或无定义 |"}, "card-U2-pitfall-1": {"id": "card-U2-pitfall-1", "lessonTitle": "D002：递推数列极限、连续性与间断点、介值定理证明", "kind": "pitfall", "kindLabel": "易错避坑", "unitTitle": "单元 2：函数连续性、间断点分类与分段点求参（K04）", "title": "单元 2 · 易错避坑 1", "rawText": "看到 $e^{1/x}$ 或 $\\arctan(1/x)$ 却不分 $x \\to 0^+$ 与 $x \\to 0^-$：记住 $x \\to 0^+$ 时 $e^{1/x} \\to +\\infty, \\arctan\\frac{1}{x} \\to \\frac{\\pi}{2}$；$x \\to 0^-$ 时 $e^{1/x} \\to 0, \\arctan\\frac{1}{x} \\to -\\frac{\\pi}{2}$。", "plain": "", "analogy": "", "prevTitle": "找间断点固定顺序", "prevSummary": "**找间断点固定顺序**：先找**无定义点**（分母为 $0$、对数真数 $\\le 0$、$1/x$ 处）与**分段函数的分界点**，再对每个嫌疑点逐一求极限（遇 $|x|$、$e^{1/x}$、$\\arctan(1/x)$、分段点必须分左右极限）。"}, "card-U2-pitfall-2": {"id": "card-U2-pitfall-2", "lessonTitle": "D002：递推数列极限、连续性与间断点、介值定理证明", "kind": "pitfall", "kindLabel": "易错避坑", "unitTitle": "单元 2：函数连续性、间断点分类与分段点求参（K04）", "title": "单元 2 · 易错避坑 2", "rawText": "遇到带根式差的分段函数求极限（如 $\\sqrt{1+2x}-1$），继续沿用 D001 复盘习惯——**先分子有理化**，不盲目套加减等价替换。", "plain": "", "analogy": "", "prevTitle": "单元 2 · 易错避坑 1", "prevSummary": "看到 $e^{1/x}$ 或 $\\arctan(1/x)$ 却不分 $x \\to 0^+$ 与 $x \\to 0^-$：记住 $x \\to 0^+$ 时 $e^{1/x} \\to +\\infty, \\arctan\\frac{1}{x} \\to \\frac{\\pi}{2}$；$x "}, "card-U2-pitfall-3": {"id": "card-U2-pitfall-3", "lessonTitle": "D002：递推数列极限、连续性与间断点、介值定理证明", "kind": "pitfall", "kindLabel": "易错避坑", "unitTitle": "单元 2：函数连续性、间断点分类与分段点求参（K04）", "title": "单元 2 · 易错避坑 3", "rawText": "不要漏写“第一类 / 第二类”大类名称：例如答“$x=1$ 为第一类可去间断点”，表述最稳妥。", "plain": "", "analogy": "", "prevTitle": "单元 2 · 易错避坑 2", "prevSummary": "遇到带根式差的分段函数求极限（如 $\\sqrt{1+2x}-1$），继续沿用 D001 复盘习惯——**先分子有理化**，不盲目套加减等价替换。"}, "card-E2": {"id": "card-E2", "lessonTitle": "D002：递推数列极限、连续性与间断点、介值定理证明", "kind": "example", "kindLabel": "分步例题", "unitTitle": "单元 2：函数连续性、间断点分类与分段点求参（K04）", "title": "例题 2：一次性定位并分类全部间断点（可去 / 跳跃 / 无穷全覆盖）", "rawText": "求函数 $f(x) = \\frac{x - 1}{(x^2 - 1)\\left(1 + e^{\\frac{1}{x}}\\right)}$ 的全部间断点，并判断各间断点的类型。", "plain": "", "analogy": "", "prevTitle": "单元 2 · 易错避坑 3", "prevSummary": "不要漏写“第一类 / 第二类”大类名称：例如答“$x=1$ 为第一类可去间断点”，表述最稳妥。", "steps": [{"num": 1, "action": "**列出全部无定义点（嫌疑点）**：分母为 $0$ 或指数分母为 $0$ 的点为 $x = 1,\\; x = -1,\\; x = 0$。函数在其余点均为初等函数且有定义，故连续。", "reason": "先把全部嫌疑点一次列齐，避免漏点。", "plain": ""}, {"num": 2, "action": "**逐点求极限并分类**：\n- 在 $x = 1$ 处（先约去公因式 $x-1$）：\n$$\\lim_{x \\to 1} f(x) = \\lim_{x \\to 1} \\frac{1}{(x + 1)\\left(1 + e^{\\frac{1}{x}}\\right)} = \\frac{1}{2(1 + e)}$$\n极限存在有限，但 $f(1)$ 无定义，故 $x = 1$ 是**第一类可去间断点**。", "reason": "$x \\to 1$ 时 $e^{1/x} \\to e$ 连续且非零，直接约分代入即可。", "plain": ""}, {"num": 3, "action": "- 在 $x = -1$ 处：\n$$\\lim_{x \\to -1} f(x) = \\lim_{x \\to -1} \\frac{1}{(x + 1)\\left(1 + e^{\\frac{1}{x}}\\right)} = \\infty$$\n（因 $x+1 \\to 0$ 而 $1 + e^{1/x} \\to 1 + e^{-1} > 0$），故 $x = -1$ 是**第二类无穷间断点**。", "reason": "分子非零、分母趋于 $0$，必为无穷间断点。", "plain": ""}, {"num": 4, "action": "- 在 $x = 0$ 处（含 $e^{1/x}$，必须分左右极限）：\n$$f(0^+) = \\lim_{x \\to 0^+} \\frac{1}{(x+1)(1 + e^{1/x})} = 0 \\quad (\\text{因 } e^{1/x} \\to +\\infty)$$\n$$f(0^-) = \\lim_{x \\to 0^-} \\frac{1}{(x+1)(1 + e^{1/x})} = \\frac{1}{1 \\cdot (1 + 0)} = 1 \\quad (\\text{因 } e^{1/x} \\to 0)$$\n左右极限均存在但不相等（$0 \\neq 1$），故 $x = 0$ 是**第一类跳跃间断点**。", "reason": "一看到 $e^{1/x}$ 立刻触发左右极限分流。", "plain": ""}]}, "card-Q3": {"id": "card-Q3", "lessonTitle": "D002：递推数列极限、连续性与间断点、介值定理证明", "kind": "exercise", "kindLabel": "实战练习", "unitTitle": "单元 2：函数连续性、间断点分类与分段点求参（K04）", "title": "Q3｜独立变式题", "rawText": "完成以下两小问（全程仅用第一章极限方法）：\n1. 设分段函数\n$$f(x) = \\begin{cases} \\dfrac{\\ln(1 + ax)}{x}, & x < 0 \\\\[6pt] b, & x = 0 \\\\[6pt] \\dfrac{\\sqrt{1 + 2x} - 1}{\\sin x}, & x > 0 \\end{cases}$$\n求常数 $a, b$ 的值，使 $f(x)$ 在 $x = 0$ 处连续；\n2. 求函数 $g(x) = \\frac{x - 2}{x^2 - 4}\\arctan\\frac{1}{x}$ 的全部间断点，并说明各自类型。", "plain": "", "analogy": "", "prevTitle": "例题 2：一次性定位并分类全部间断点（可去 / 跳跃 / 无穷全覆盖）", "prevSummary": "求函数 $f(x) = \\frac{x - 1}{(x^2 - 1)\\left(1 + e^{\\frac{1}{x}}\\right)}$ 的全部间断点，并判断各间断点的类型。"}, "card-U3-concept-1": {"id": "card-U3-concept-1", "lessonTitle": "D002：递推数列极限、连续性与间断点、介值定理证明", "kind": "concept", "kindLabel": "核心概念", "unitTitle": "单元 3：闭区间连续函数性质与零点/介值定理证明（K05）", "title": "闭区间上连续函数的四大定理", "rawText": "**闭区间上连续函数的四大定理**：若 $f(x)$ 在闭区间 $[a, b]$ 上连续，则必有：① **有界性**；② **最值定理**（能取到最大值 $M$ 与最小值 $m$）；③ **零点定理**（$f(a)f(b) < 0 \\implies \\exists c \\in (a, b),\\; f(c) = 0$）；④ **介值定理**（对任意 $\\mu \\in [m, M]$，存在 $\\xi \\in [a, b]$ 使 $f(\\xi) = \\mu$）。", "plain": "", "analogy": "", "prevTitle": "Q3｜独立变式题", "prevSummary": "完成以下两小问（全程仅用第一章极限方法）： 1. 设分段函数 $$f(x) = \\begin{cases} \\dfrac{\\ln(1 + ax)}{x}, & x < 0 \\\\[6pt] b, & x = 0 \\\\[6pt] \\dfrac{\\sqrt{1 + 2x} - 1}{\\"}, "card-U3-concept-2": {"id": "card-U3-concept-2", "lessonTitle": "D002：递推数列极限、连续性与间断点、介值定理证明", "kind": "concept", "kindLabel": "核心概念", "unitTitle": "单元 3：闭区间连续函数性质与零点/介值定理证明（K05）", "title": "华工期末三大高频构造模板", "rawText": "**华工期末三大高频构造模板**：\n1. **方程有根 / 交点证明**：要证 $f(x) = g(x)$ 有解 $\\implies$ 移项构造 $F(x) = f(x) - g(x)$，验闭区间连续与端点符号；\n2. **弦长平移等值点**：要证 $f(c) = f(c + h)$ $\\implies$ 构造 $F(x) = f(x) - f(x + h)$，并在缩小后的闭区间 $[a, b - h]$ 上验证两端点异号（保证 $x+h$ 不越界！）；\n3. **加权平均介值**：要证 $p f(x_1) + q f(x_2) = (p + q) f(\\xi)\\;(p, q > 0)$ $\\implies$ 两边同除 $p+q$，利用最值 $m \\le f(x_i) \\le M$ 夹出 $\\mu = \\frac{pf(x_1)+qf(x_2)}{p+q} \\in [m, M]$，直接套介值定理！", "plain": "", "analogy": "", "prevTitle": "闭区间上连续函数的四大定理", "prevSummary": "**闭区间上连续函数的四大定理**：若 $f(x)$ 在闭区间 $[a, b]$ 上连续，则必有：① **有界性**；② **最值定理**（能取到最大值 $M$ 与最小值 $m$）；③ **零点定理**（$f(a)f(b) < 0 \\implies \\exists c \\in ("}, "card-U3-pitfall-1": {"id": "card-U3-pitfall-1", "lessonTitle": "D002：递推数列极限、连续性与间断点、介值定理证明", "kind": "pitfall", "kindLabel": "易错避坑", "unitTitle": "单元 3：闭区间连续函数性质与零点/介值定理证明（K05）", "title": "单元 3 · 易错避坑 1", "rawText": "证明开头必须显式写明“$F(x)$ 在闭区间 $[\\cdots]$ 上连续”，漏写“闭区间”或“连续”极易扣步骤分。", "plain": "", "analogy": "", "prevTitle": "华工期末三大高频构造模板", "prevSummary": "**华工期末三大高频构造模板**： 1. **方程有根 / 交点证明**：要证 $f(x) = g(x)$ 有解 $\\implies$ 移项构造 $F(x) = f(x) - g(x)$，验闭区间连续与端点符号； 2. **弦长平移等值点**：要证 $f(c) = f(c + h"}, "card-U3-pitfall-2": {"id": "card-U3-pitfall-2", "lessonTitle": "D002：递推数列极限、连续性与间断点、介值定理证明", "kind": "pitfall", "kindLabel": "易错避坑", "unitTitle": "单元 3：闭区间连续函数性质与零点/介值定理证明（K05）", "title": "单元 3 · 易错避坑 2", "rawText": "验证端点异号时，务必单独交代“若某端点恰为 $0$ 则直接取该点（或注意题目要求的是开区间还是闭区间！）”，避免逻辑漏洞。", "plain": "", "analogy": "", "prevTitle": "单元 3 · 易错避坑 1", "prevSummary": "证明开头必须显式写明“$F(x)$ 在闭区间 $[\\cdots]$ 上连续”，漏写“闭区间”或“连续”极易扣步骤分。"}, "card-U3-pitfall-3": {"id": "card-U3-pitfall-3", "lessonTitle": "D002：递推数列极限、连续性与间断点、介值定理证明", "kind": "pitfall", "kindLabel": "易错避坑", "unitTitle": "单元 3：闭区间连续函数性质与零点/介值定理证明（K05）", "title": "单元 3 · 易错避坑 3", "rawText": "平移构造 $F(x) = f(x) - f(x+h)$ 时，定义域只能写 $[a, b-h]$，切不可写成 $[a, b]$ 导致 $x+h$ 超出 $[a, b]$。", "plain": "", "analogy": "", "prevTitle": "单元 3 · 易错避坑 2", "prevSummary": "验证端点异号时，务必单独交代“若某端点恰为 $0$ 则直接取该点（或注意题目要求的是开区间还是闭区间！）”，避免逻辑漏洞。"}, "card-E3": {"id": "card-E3", "lessonTitle": "D002：递推数列极限、连续性与间断点、介值定理证明", "kind": "example", "kindLabel": "分步例题", "unitTitle": "单元 3：闭区间连续函数性质与零点/介值定理证明（K05）", "title": "例题 3：闭区间内弦长平移等值点证明", "rawText": "设 $f(x)$ 在 $[a, b]$ 上连续，且 $f(a) = f(b)$，证明：存在点 $c \\in (a, b)$，使得 $f(c) = f\\left(c + \\frac{b - a}{2}\\right)$。", "plain": "", "analogy": "", "prevTitle": "单元 3 · 易错避坑 3", "prevSummary": "平移构造 $F(x) = f(x) - f(x+h)$ 时，定义域只能写 $[a, b-h]$，切不可写成 $[a, b]$ 导致 $x+h$ 超出 $[a, b]$。", "steps": [{"num": 1, "action": "**构造辅助函数并锁定闭区间**：令 $F(x) = f(x) - f\\left(x + \\frac{b - a}{2}\\right)$。当 $x \\in \\left[a, \\frac{a+b}{2}\\right]$ 时，$x + \\frac{b-a}{2} \\in \\left[\\frac{a+b}{2}, b\\right] \\subseteq [a, b]$，故 $F(x)$ 在闭区间 $\\left[a, \\frac{a+b}{2}\\right]$ 上连续。", "reason": "必须把考察区间缩小为 $\\left[a, \\frac{a+b}{2}\\right]$，确保 $x + \\frac{b-a}{2}$ 不越界。", "plain": ""}, {"num": 2, "action": "**计算两端点值并化简**：\n$$F(a) = f(a) - f\\left(\\frac{a+b}{2}\\right)$$\n$$F\\left(\\frac{a+b}{2}\\right) = f\\left(\\frac{a+b}{2}\\right) - f(b) = f\\left(\\frac{a+b}{2}\\right) - f(a) = -F(a)$$", "reason": "利用已知条件 $f(a) = f(b)$ 把右端点值变成左端点值的相反数，这是出现异号的关键。", "plain": ""}, {"num": 3, "action": "**分情况严谨讨论**（注意题目要求 $c \\in (a, b)$）：\n- **情形 1**：若 $F(a) = 0$，即 $f(a) = f\\left(\\frac{a+b}{2}\\right) = f(b)$，则取 $c = \\frac{a+b}{2} \\in (a, b)$，此时 $f(c) = f\\left(\\frac{a+b}{2}\\right) = f(b) = f\\left(c + \\frac{b-a}{2}\\right)$，结论成立；\n- **情形 2**：若 $F(a) \\neq 0$，则 $F(a) \\cdot F\\left(\\frac{a+b}{2}\\right) = -[F(a)]^2 < 0$。由零点定理，存在 $c \\in \\left(a, \\frac{a+b}{2}\\right) \\subset (a, b)$，使得 $F(c) = 0$，即 $f(c) = f\\left(c + \\frac{b-a}{2}\\right)$。", "reason": "冲 90+ 细节：情形 1 必须取中点 $c = \\frac{a+b}{2}$ 而非左端点 $c = a$，才能严格满足题目要求的开区间 $c \\in (a, b)$！", "plain": ""}]}, "card-Q4": {"id": "card-Q4", "lessonTitle": "D002：递推数列极限、连续性与间断点、介值定理证明", "kind": "exercise", "kindLabel": "实战练习", "unitTitle": "单元 3：闭区间连续函数性质与零点/介值定理证明（K05）", "title": "Q4｜同构填步题", "rawText": "完成以下两道简短证明：\n1. **（填步证明）** 设 $f(x)$ 在 $[a, b]$ 上连续，$x_1, x_2 \\in [a, b]$，且 $p > 0,\\; q > 0$。证明：存在 $\\xi \\in [a, b]$，使得\n$$p f(x_1) + q f(x_2) = (p + q) f(\\xi)$$\n*起手提示*：由闭区间连续函数的最值定理，$f(x)$ 在 $[a, b]$ 上必有最小值 $m$ 与最大值 $M$，满足 $m \\le f(x_1) \\le M$ 且 $m \\le f(x_2) \\le M$。请你补全后续放缩与介值定理步骤。\n2. **（独立证明）** 设 $f(x)$ 在 $[0, 1]$ 上连续，且 $f(0) = 0,\\; f(1) = 1$。证明：存在 $c \\in (0, 1)$，使得 $f(c) = 1 - c$。", "plain": "", "analogy": "", "prevTitle": "例题 3：闭区间内弦长平移等值点证明", "prevSummary": "设 $f(x)$ 在 $[a, b]$ 上连续，且 $f(a) = f(b)$，证明：存在点 $c \\in (a, b)$，使得 $f(c) = f\\left(c + \\frac{b - a}{2}\\right)$。"}, "card-M1": {"id": "card-M1", "lessonTitle": "D002：递推数列极限、连续性与间断点、介值定理证明", "kind": "exercise", "kindLabel": "跨单元综合", "unitTitle": "跨单元综合", "title": "M1｜跨单元混合题", "rawText": "综合完成以下两问（体会“不动点 $A = f(A)$”在递推数列与连续函数证明中的统一视角）：\n1. 设 $a_1 = 1,\\; a_{n+1} = \\sqrt{2 + a_n}\\;(n = 1, 2, \\cdots)$。证明数列 $\\{a_n\\}$ 收敛，并求 $\\lim_{n \\to \\infty} a_n$；\n2. 设 $f(x)$ 在 $[0, 1]$ 上连续，且对任意 $x \\in [0, 1]$ 均有 $0 \\le f(x) \\le 1$。证明：至少存在一点 $\\xi \\in [0, 1]$，使得 $f(\\xi) = \\xi$。", "plain": "", "analogy": "", "prevTitle": "Q4｜同构填步题", "prevSummary": "完成以下两道简短证明： 1. **（填步证明）** 设 $f(x)$ 在 $[a, b]$ 上连续，$x_1, x_2 \\in [a, b]$，且 $p > 0,\\; q > 0$。证明：存在 $\\xi \\in [a, b]$，使得 $$p f(x_1) + q f(x_2) ="}, "card-review": {"id": "card-review", "lessonTitle": "D002：递推数列极限、连续性与间断点、介值定理证明", "kind": "review", "kindLabel": "收尾复盘", "unitTitle": "收尾复盘", "title": "今日复盘与反馈提交", "rawText": "先花 10 分钟清掉 `错题本.html` 里 `ERR-01`、`ERR-02`、`ERR-03` 的 2026-12-18 首次复做，再开始本页新课。\n递推数列拿满分三要素：**有界证明 + 单调证明 + 结合保号性舍去增根**，切忌跳过存在性直接解方程。\n间断点分类见 $e^{1/x}$、$\\arctan(1/x)$、$|x|$ 与分段点一律分左右极限，结果写明大类与小类（如第一类可去/跳跃、第二类无穷/振荡）。\n零点/介值证明必写“**闭区间连续**”，并检查端点恰为 $0$ 时的取点是否落在题目要求的开/闭区间内。\n今日纸质同步练习册定向抽刷：递推数列 2 题 + 含参连续性/间断点 2 题 + 零点/介值证明 2 题；卡壳题拍照或用 Typst 发我入错题本。", "plain": "", "analogy": "", "prevTitle": "M1｜跨单元混合题", "prevSummary": "综合完成以下两问（体会“不动点 $A = f(A)$”在递推数列与连续函数证明中的统一视角）： 1. 设 $a_1 = 1,\\; a_{n+1} = \\sqrt{2 + a_n}\\;(n = 1, 2, \\cdots)$。证明数列 $\\{a_n\\}$ 收敛，并求 $\\lim_{n"}}</script>
+
   <script>
-    const STORAGE_KEY = "good-learning:day:ca98192207";
+    const STORAGE_KEY = "swipe-review:day:ca98192207";
+    function applySwipeTheme(theme) {
+      const next = theme === 'dark' ? 'dark' : 'light';
+      document.documentElement.dataset.theme = next;
+      try { localStorage.setItem('swipe-review:theme', next); } catch (_e) {}
+      document.querySelectorAll('[data-theme-toggle]').forEach(btn => {
+        btn.textContent = next === 'dark' ? '☀️' : '🌓';
+        btn.setAttribute('aria-label', next === 'dark' ? '切换到浅色主题' : '切换到深色主题');
+        btn.setAttribute('title', next === 'dark' ? '切换到浅色主题' : '切换到深色主题');
+      });
+    }
+    window.toggleSwipeTheme = function() {
+      const cur = document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
+      applySwipeTheme(cur === 'dark' ? 'light' : 'dark');
+    };
     function loadState(fallback) {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
@@ -703,6 +1888,26 @@ th { background: var(--surface-soft); font-weight: 600; }
       document.querySelectorAll('.scratch-input').forEach(ta => renderTypstPreview(ta));
     }
     document.addEventListener('DOMContentLoaded', () => {
+      applySwipeTheme(document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light');
+      document.querySelectorAll('[data-theme-toggle]').forEach(btn => {
+        btn.addEventListener('click', () => window.toggleSwipeTheme());
+      });
+      document.addEventListener('click', ev => {
+        const chip = ev.target && ev.target.closest ? ev.target.closest('.cloze-chip') : null;
+        if (!chip) return;
+        const card = chip.closest('.swipe-card');
+        if (card && card.classList.contains('is-inactive')) return;
+        const next = chip.dataset.revealed === 'true' ? 'false' : 'true';
+        chip.dataset.revealed = next;
+        chip.dispatchEvent(new CustomEvent('clozechange', { bubbles: true }));
+      });
+      document.addEventListener('keydown', ev => {
+        if (ev.key !== 'Enter' && ev.key !== ' ') return;
+        const chip = ev.target && ev.target.closest ? ev.target.closest('.cloze-chip') : null;
+        if (!chip || document.activeElement !== chip) return;
+        ev.preventDefault();
+        chip.click();
+      });
       if (typeof renderMathInElement === 'function') {
         renderMathInElement(document.body, {
           delimiters: [
@@ -716,19 +1921,568 @@ th { background: var(--surface-soft); font-weight: 600; }
     });
     
 (() => {
-  const state = loadState({ evals: {}, drafts: {} });
+  const ctxEl = document.getElementById('deck-context-data');
+  const CTX = ctxEl ? JSON.parse(ctxEl.textContent || '{}') : {};
+  const viewport = document.getElementById('deck-viewport');
+  const track = document.getElementById('deck-track');
+  const cards = [...document.querySelectorAll('.swipe-card')];
+  const segs = [...document.querySelectorAll('.deck-seg')];
+  const tocItems = [...document.querySelectorAll('.toc-item')];
   const exCards = [...document.querySelectorAll('.exercise-card')];
+  const total = cards.length;
 
-  function refreshProgress() {
-    const done = exCards.filter(c => Boolean(state.evals[c.dataset.exId])).length;
-    const ok = exCards.filter(c => state.evals[c.dataset.exId] === '独立做对').length;
-    const total = exCards.length;
-    const pct = total ? Math.round((done / total) * 100) : 0;
-    document.getElementById('day-progress-text').textContent =
-      `已自评 ${done} / ${total} 题（独立做对 ${ok} 题）`;
-    document.getElementById('day-progress-fill').style.width = `${pct}%`;
+  const state = loadState({
+    currentIdx: 0,
+    visited: {},
+    stuck: {},
+    quizAnswers: {},
+    evals: {},
+    drafts: {},
+    modes: {},
+    viewMode: 'deck',
+  });
+  if (!state.visited) state.visited = {};
+  if (!state.stuck) state.stuck = {};
+  if (!state.quizAnswers) state.quizAnswers = {};
+  if (!state.evals) state.evals = {};
+  if (!state.drafts) state.drafts = {};
+  if (!state.modes) state.modes = {};
+
+  let currentIdx = Math.min(Math.max(parseInt(state.currentIdx || 0, 10) || 0, 0), Math.max(total - 1, 0));
+  let isOverview = state.viewMode === 'overview';
+  let tocOnlyStuck = false;
+  let activeRescue = { cardId: null, stepNum: null, chips: [] };
+
+  const counterEl = document.getElementById('topbar-counter');
+  const prevBtn = document.getElementById('dock-prev-btn');
+  const nextBtn = document.getElementById('dock-next-btn');
+  const stuckBtn = document.getElementById('dock-stuck-btn');
+  const overviewBtn = document.getElementById('toggle-overview-btn');
+  const topStuckCount = document.getElementById('topbar-stuck-count');
+  const tocStuckNum = document.getElementById('toc-stuck-num');
+  const backdrop = document.getElementById('drawer-backdrop');
+  const deckDrawer = document.getElementById('deck-drawer');
+  const rescueDrawer = document.getElementById('rescue-drawer');
+  const rescueHeading = document.getElementById('rescue-heading');
+  const rescueStepBanner = document.getElementById('rescue-step-banner');
+  const rescueTier1 = document.getElementById('rescue-tier-1');
+  const rescueTier2 = document.getElementById('rescue-tier-2');
+  const rescuePlainContent = document.getElementById('rescue-plain-content');
+  const rescuePromptPreview = document.getElementById('rescue-prompt-preview');
+  const rescueCustomNote = document.getElementById('rescue-custom-note');
+  const rescueUnmarkBtn = document.getElementById('rescue-unmark-btn');
+  const rescueCopyBtn = document.getElementById('rescue-copy-btn');
+
+  function pad2(n) { return String(n).padStart(2, '0'); }
+
+  function renderMathSafe(el) {
+    if (!el || typeof renderMathInElement !== 'function') return;
+    renderMathInElement(el, {
+      delimiters: [
+        { left: '$$', right: '$$', display: true },
+        { left: '$', right: '$', display: false },
+      ],
+      throwOnError: false,
+    });
   }
 
+  function centerCard(idx, animate = true) {
+    if (isOverview || !cards[idx] || !viewport || !track) return;
+    if (viewport.scrollLeft !== 0) viewport.scrollLeft = 0;
+    const card = cards[idx];
+    const targetX = Math.round((viewport.clientWidth - card.offsetWidth) / 2 - card.offsetLeft);
+    if (!animate) {
+      track.classList.add('is-dragging');
+      track.style.transform = `translate3d(${targetX}px, 0, 0)`;
+      void track.offsetWidth;
+      track.classList.remove('is-dragging');
+    } else {
+      track.style.transform = `translate3d(${targetX}px, 0, 0)`;
+    }
+    track.dataset.baseX = String(targetX);
+  }
+
+  function isCardWrong(cardId) {
+    const c = CTX[cardId];
+    if (c && c.kind === 'quick_check' && cardId in state.quizAnswers) {
+      return state.quizAnswers[cardId] !== c.quizAnswer;
+    }
+    const cardEl = document.getElementById(cardId);
+    if (cardEl) {
+      const ex = cardEl.querySelector('.exercise-card');
+      if (ex && state.evals[ex.dataset.exId] === '卡壳/做错') return true;
+    }
+    return false;
+  }
+
+  function refreshIndicators() {
+    const stuckIds = Object.keys(state.stuck).filter(id => Boolean(state.stuck[id]));
+    const stuckCount = stuckIds.length;
+
+    if (counterEl) counterEl.textContent = `${pad2(currentIdx + 1)} / ${pad2(total)}`;
+    if (topStuckCount) {
+      topStuckCount.textContent = String(stuckCount);
+      topStuckCount.hidden = stuckCount === 0;
+    }
+    if (tocStuckNum) tocStuckNum.textContent = String(stuckCount);
+
+    cards.forEach((card, idx) => {
+      const id = card.dataset.cardId;
+      const active = idx === currentIdx;
+      const dist = Math.abs(idx - currentIdx);
+      const isStuck = Boolean(state.stuck[id]);
+      card.classList.toggle('is-active', active);
+      card.classList.toggle('is-inactive', !active);
+      card.classList.toggle('is-far', dist > 1);
+      card.classList.toggle('is-card-stuck', isStuck);
+      const badge = card.querySelector(`[data-stuck-badge="${id}"]`);
+      if (badge) badge.hidden = !isStuck;
+    });
+
+    segs.forEach((seg, idx) => {
+      const id = cards[idx].dataset.cardId;
+      seg.classList.toggle('is-current', idx === currentIdx);
+      seg.classList.toggle('is-visited', Boolean(state.visited[id]));
+      seg.classList.toggle('is-stuck', Boolean(state.stuck[id]));
+      seg.classList.toggle('is-wrong', !state.stuck[id] && isCardWrong(id));
+    });
+
+    tocItems.forEach(item => {
+      const idx = parseInt(item.dataset.tocIdx, 10);
+      const id = item.dataset.cardId;
+      const isStuck = Boolean(state.stuck[id]);
+      const isWrong = isCardWrong(id);
+      item.classList.toggle('is-current', idx === currentIdx);
+      const dot = item.querySelector('.toc-dot');
+      if (dot) {
+        dot.classList.toggle('is-stuck', isStuck);
+        dot.classList.toggle('is-wrong', !isStuck && isWrong);
+        dot.classList.toggle('is-visited', !isStuck && !isWrong && Boolean(state.visited[id]));
+      }
+      item.hidden = tocOnlyStuck && !isStuck;
+    });
+
+    if (prevBtn) prevBtn.disabled = currentIdx === 0;
+    if (nextBtn) {
+      if (currentIdx === 0 && total > 1) {
+        nextBtn.textContent = '开始刷卡 →';
+      } else if (currentIdx >= total - 1) {
+        nextBtn.textContent = '复制今日反馈';
+      } else {
+        nextBtn.textContent = '下一张 →';
+      }
+    }
+    const curId = cards[currentIdx] ? cards[currentIdx].dataset.cardId : '';
+    const curKind = cards[currentIdx] ? cards[currentIdx].dataset.cardKind : '';
+    if (stuckBtn) {
+      const marked = Boolean(state.stuck[curId]);
+      stuckBtn.hidden = curKind === 'intro' || curKind === 'review';
+      stuckBtn.classList.toggle('is-marked', marked);
+      stuckBtn.textContent = marked ? '★ 已标待追问' : '🤔 没听懂';
+    }
+
+    refreshReviewSummary(stuckIds);
+  }
+
+  function refreshReviewSummary(stuckIds) {
+    const visitedCount = Object.keys(state.visited).length;
+    const qcCards = Object.values(CTX).filter(c => c.kind === 'quick_check');
+    const qcDone = qcCards.filter(c => c.id in state.quizAnswers);
+    const qcRight = qcDone.filter(c => state.quizAnswers[c.id] === c.quizAnswer);
+    const exDone = exCards.filter(c => Boolean(state.evals[c.dataset.exId])).length;
+
+    const vEl = document.getElementById('stat-visited');
+    const qEl = document.getElementById('stat-qc');
+    const eEl = document.getElementById('stat-ex');
+    const sEl = document.getElementById('stat-stuck');
+    if (vEl) vEl.textContent = `${visitedCount}/${total}`;
+    if (qEl) qEl.textContent = qcCards.length ? `${qcRight.length}/${qcCards.length}` : '—';
+    if (eEl) eEl.textContent = `${exDone}/${exCards.length}`;
+    if (sEl) sEl.textContent = String(stuckIds.length);
+
+    const box = document.getElementById('review-stuck-box');
+    const list = document.getElementById('review-stuck-list');
+    if (box && list) {
+      box.hidden = stuckIds.length === 0;
+      list.innerHTML = '';
+      stuckIds.forEach(id => {
+        const info = CTX[id];
+        if (!info) return;
+        const meta = state.stuck[id] || {};
+        const stepTag = meta.stepNum ? `（第 ${meta.stepNum} 步）` : '';
+        const row = document.createElement('div');
+        row.className = 'review-stuck-item';
+        const span = document.createElement('span');
+        span.textContent = `${info.unitTitle} · ${info.title}${stepTag}`;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'sc-mini-btn';
+        btn.textContent = '回看';
+        btn.addEventListener('click', () => {
+          const targetIdx = cards.findIndex(c => c.dataset.cardId === id);
+          if (targetIdx >= 0) goToCard(targetIdx);
+        });
+        row.appendChild(span);
+        row.appendChild(btn);
+        list.appendChild(row);
+      });
+    }
+  }
+
+  function goToCard(idx, animate = true) {
+    if (!total) return;
+    currentIdx = Math.min(Math.max(idx, 0), total - 1);
+    state.currentIdx = currentIdx;
+    state.visited[cards[currentIdx].dataset.cardId] = true;
+    saveState(state);
+    refreshIndicators();
+    if (isOverview) {
+      cards[currentIdx].scrollIntoView({ behavior: 'smooth', block: 'start' });
+    } else {
+      centerCard(currentIdx, animate);
+    }
+  }
+
+  function setOverviewMode(enabled) {
+    isOverview = Boolean(enabled);
+    state.viewMode = isOverview ? 'overview' : 'deck';
+    saveState(state);
+    document.body.classList.toggle('overview-mode', isOverview);
+    if (overviewBtn) {
+      overviewBtn.classList.toggle('active', isOverview);
+      overviewBtn.textContent = isOverview ? '返回滑卡流' : '展开全部';
+    }
+    if (!isOverview) {
+      requestAnimationFrame(() => centerCard(currentIdx, false));
+    }
+  }
+
+  // Click peeking inactive card to center it (ignore clicks right after a drag)
+  let justDragged = false;
+  cards.forEach((card, idx) => {
+    card.addEventListener('click', () => {
+      if (isOverview || justDragged) return;
+      if (idx !== currentIdx) goToCard(idx);
+    });
+  });
+
+  segs.forEach(seg => {
+    seg.addEventListener('click', () => {
+      goToCard(parseInt(seg.dataset.segIdx, 10));
+    });
+  });
+
+  tocItems.forEach(item => {
+    item.addEventListener('click', () => {
+      const idx = parseInt(item.dataset.tocIdx, 10);
+      closeAllDrawers();
+      goToCard(idx);
+    });
+  });
+
+  document.getElementById('toc-filter-all').addEventListener('click', e => {
+    tocOnlyStuck = false;
+    e.currentTarget.classList.add('active');
+    document.getElementById('toc-filter-stuck').classList.remove('active');
+    refreshIndicators();
+  });
+  document.getElementById('toc-filter-stuck').addEventListener('click', e => {
+    tocOnlyStuck = true;
+    e.currentTarget.classList.add('active');
+    document.getElementById('toc-filter-all').classList.remove('active');
+    refreshIndicators();
+  });
+
+  if (prevBtn) prevBtn.addEventListener('click', () => goToCard(currentIdx - 1));
+  if (nextBtn) {
+    nextBtn.addEventListener('click', () => {
+      if (currentIdx >= total - 1) {
+        copyFullFeedback(nextBtn);
+      } else {
+        goToCard(currentIdx + 1);
+      }
+    });
+  }
+  if (overviewBtn) overviewBtn.addEventListener('click', () => setOverviewMode(!isOverview));
+  const reviewOvBtn = document.getElementById('review-overview-btn');
+  if (reviewOvBtn) reviewOvBtn.addEventListener('click', () => setOverviewMode(!isOverview));
+
+  // Drawer helpers
+  function closeAllDrawers() {
+    if (backdrop) backdrop.hidden = true;
+    if (deckDrawer) deckDrawer.hidden = true;
+    if (rescueDrawer) rescueDrawer.hidden = true;
+  }
+  if (backdrop) backdrop.addEventListener('click', closeAllDrawers);
+  document.querySelectorAll('[data-close-drawer]').forEach(btn => {
+    btn.addEventListener('click', closeAllDrawers);
+  });
+  document.getElementById('open-toc-btn').addEventListener('click', () => {
+    closeAllDrawers();
+    backdrop.hidden = false;
+    deckDrawer.hidden = false;
+    refreshIndicators();
+  });
+
+  // Two-tier Rescue Drawer
+  function buildRescuePrompt() {
+    const info = CTX[activeRescue.cardId];
+    if (!info) return '';
+    const lines = [
+      `我在复习《${info.lessonTitle}》时这一处没太懂，请用循序渐进、容易理解的方式帮我拆解：`,
+      '',
+      `- 所属单元：${info.unitTitle}`,
+      `- 卡片类型：${info.kindLabel}`,
+      `- 卡片标题：${info.title}`,
+    ];
+    if (activeRescue.stepNum && Array.isArray(info.steps)) {
+      const stepObj = info.steps.find(s => s.num === activeRescue.stepNum);
+      if (stepObj) {
+        lines.push('', `【例题题干】`, info.rawText);
+        lines.push('', `【我卡住的具体步骤：第 ${stepObj.num} 步】`, stepObj.action);
+        if (stepObj.reason) lines.push(`原解析给出的理由：${stepObj.reason}`);
+      }
+    } else if (info.rawText) {
+      lines.push('', '【当前卡片原文】', info.rawText);
+    }
+    if (info.prevTitle && info.prevSummary) {
+      lines.push('', `【上一张卡摘要（供衔接参考）】${info.prevTitle}：${info.prevSummary}`);
+    }
+    if (activeRescue.chips.length) {
+      lines.push('', '【希望你重点帮我】');
+      activeRescue.chips.forEach(c => lines.push(`- ${c}`));
+    }
+    const note = (rescueCustomNote.value || '').trim();
+    if (note) {
+      lines.push('', `【我的补充困惑】${note}`);
+    }
+    lines.push('', '请先一句话点破最关键的直觉，再分小步解释，最后出一道超小的判断问题帮我确认是否真的懂了。');
+    return lines.join('\n');
+  }
+
+  function openRescueDrawer(cardId, stepNum = null) {
+    const info = CTX[cardId];
+    if (!info) return;
+    const saved = state.stuck[cardId] || {};
+    activeRescue = {
+      cardId,
+      stepNum: stepNum || saved.stepNum || null,
+      chips: Array.isArray(saved.chips) ? [...saved.chips] : ['换个更通俗的大白话和生活类比再讲一遍'],
+    };
+    rescueCustomNote.value = saved.note || '';
+
+    rescueHeading.textContent = activeRescue.stepNum
+      ? `🤔 例题第 ${activeRescue.stepNum} 步没听懂`
+      : `🤔 「${info.title}」没听懂`;
+
+    if (activeRescue.stepNum) {
+      rescueStepBanner.hidden = false;
+      rescueStepBanner.innerHTML = `<span class="rescue-step-badge">已精准锁定：第 ${activeRescue.stepNum} 步</span>`;
+    } else {
+      rescueStepBanner.hidden = true;
+      rescueStepBanner.innerHTML = '';
+    }
+
+    let plainText = info.plain || '';
+    let analogyText = info.analogy || '';
+    if (activeRescue.stepNum && Array.isArray(info.steps)) {
+      const sObj = info.steps.find(s => s.num === activeRescue.stepNum);
+      if (sObj && sObj.plain) plainText = sObj.plain;
+    }
+
+    const hasTier1 = Boolean(plainText || analogyText);
+    if (hasTier1) {
+      rescueTier1.hidden = false;
+      rescueTier2.hidden = true;
+      let htmlParts = '';
+      if (plainText) htmlParts += `<p>${escapeHtml(plainText).replace(/\n/g, '<br>')}</p>`;
+      if (analogyText) htmlParts += `<div class="analogy-line"><strong>直觉类比：</strong>${escapeHtml(analogyText)}</div>`;
+      rescuePlainContent.innerHTML = htmlParts;
+      renderMathSafe(rescuePlainContent);
+    } else {
+      rescueTier1.hidden = true;
+      rescueTier2.hidden = false;
+    }
+
+    document.querySelectorAll('#rescue-chips .rescue-chip').forEach(ch => {
+      ch.classList.toggle('active', activeRescue.chips.includes(ch.dataset.chip));
+    });
+    rescueUnmarkBtn.hidden = !state.stuck[cardId];
+    rescuePromptPreview.value = buildRescuePrompt();
+
+    closeAllDrawers();
+    backdrop.hidden = false;
+    rescueDrawer.hidden = false;
+  }
+
+  document.getElementById('rescue-got-it-btn').addEventListener('click', () => {
+    closeAllDrawers();
+  });
+  document.getElementById('rescue-show-tier2-btn').addEventListener('click', () => {
+    rescueTier2.hidden = false;
+    rescuePromptPreview.value = buildRescuePrompt();
+    rescueTier2.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  });
+  document.querySelectorAll('#rescue-chips .rescue-chip').forEach(ch => {
+    ch.addEventListener('click', () => {
+      const val = ch.dataset.chip;
+      const idx = activeRescue.chips.indexOf(val);
+      if (idx >= 0) activeRescue.chips.splice(idx, 1);
+      else activeRescue.chips.push(val);
+      ch.classList.toggle('active', idx < 0);
+      rescuePromptPreview.value = buildRescuePrompt();
+    });
+  });
+  rescueCustomNote.addEventListener('input', () => {
+    rescuePromptPreview.value = buildRescuePrompt();
+  });
+  rescueCopyBtn.addEventListener('click', () => {
+    if (!activeRescue.cardId) return;
+    const text = buildRescuePrompt();
+    rescuePromptPreview.value = text;
+    state.stuck[activeRescue.cardId] = {
+      stepNum: activeRescue.stepNum,
+      chips: [...activeRescue.chips],
+      note: (rescueCustomNote.value || '').trim(),
+      at: new Date().toISOString(),
+    };
+    saveState(state);
+    refreshIndicators();
+    rescueUnmarkBtn.hidden = false;
+    copyText(text, rescueCopyBtn);
+  });
+  rescueUnmarkBtn.addEventListener('click', () => {
+    if (!activeRescue.cardId) return;
+    delete state.stuck[activeRescue.cardId];
+    saveState(state);
+    refreshIndicators();
+    closeAllDrawers();
+  });
+
+  if (stuckBtn) {
+    stuckBtn.addEventListener('click', () => {
+      const curCard = cards[currentIdx];
+      if (curCard) openRescueDrawer(curCard.dataset.cardId, null);
+    });
+  }
+  document.querySelectorAll('.card-stuck-inline').forEach(btn => {
+    btn.addEventListener('click', ev => {
+      ev.stopPropagation();
+      openRescueDrawer(btn.dataset.cardId, null);
+    });
+  });
+  document.querySelectorAll('.step-stuck-btn').forEach(btn => {
+    btn.addEventListener('click', ev => {
+      ev.stopPropagation();
+      openRescueDrawer(btn.dataset.cardId, parseInt(btn.dataset.stepNum, 10));
+    });
+  });
+  document.querySelectorAll('.qc-stuck-btn').forEach(btn => {
+    btn.addEventListener('click', () => openRescueDrawer(btn.dataset.cardId, null));
+  });
+
+  // Per-card cloze reveal-all toggle
+  document.querySelectorAll('.card-cloze-toggle').forEach(btn => {
+    btn.addEventListener('click', ev => {
+      ev.stopPropagation();
+      const card = btn.closest('.swipe-card');
+      if (!card) return;
+      const chips = [...card.querySelectorAll('.cloze-chip')];
+      const revealAll = btn.dataset.revealedAll !== 'true';
+      chips.forEach(ch => { ch.dataset.revealed = revealAll ? 'true' : 'false'; });
+      btn.dataset.revealedAll = revealAll ? 'true' : 'false';
+      btn.textContent = revealAll ? '重新遮罩挖空' : '揭晓全部挖空';
+    });
+  });
+
+  // 3-second Quick Check wiring
+  function applyQuickCheck(box, selectedIdx) {
+    const qcId = box.dataset.qcId;
+    const ansIdx = parseInt(box.dataset.answer, 10);
+    const opts = [...box.querySelectorAll('.qc-option')];
+    const fb = box.querySelector('.qc-feedback');
+    const verdict = box.querySelector('.qc-verdict');
+    const stuckShortcut = box.querySelector('.qc-stuck-btn');
+
+    opts.forEach((opt, i) => {
+      opt.classList.remove('is-correct', 'is-wrong');
+      if (i === ansIdx) opt.classList.add('is-correct');
+      else if (i === selectedIdx) opt.classList.add('is-wrong');
+    });
+    if (fb) {
+      const ok = selectedIdx === ansIdx;
+      fb.hidden = false;
+      fb.classList.toggle('is-correct', ok);
+      fb.classList.toggle('is-wrong', !ok);
+      if (verdict) verdict.textContent = ok ? '✓ 秒答正确！' : `✗ 再瞄一眼，正确答案是 ${String.fromCharCode(65 + ansIdx)}`;
+      if (stuckShortcut) stuckShortcut.hidden = ok;
+    }
+    state.quizAnswers[qcId] = selectedIdx;
+    saveState(state);
+    refreshIndicators();
+  }
+  document.querySelectorAll('.quick-check-box').forEach(box => {
+    const qcId = box.dataset.qcId;
+    if (qcId in state.quizAnswers) {
+      applyQuickCheck(box, state.quizAnswers[qcId]);
+    }
+    box.querySelectorAll('.qc-option').forEach(opt => {
+      opt.addEventListener('click', () => {
+        applyQuickCheck(box, parseInt(opt.dataset.optIdx, 10));
+      });
+    });
+  });
+
+  // Worked examples progressive steps (preserved)
+  const exampleControllers = new Map();
+  document.querySelectorAll('.example-box').forEach(box => {
+    const rows = [...box.querySelectorAll('.step-row')];
+    if (!rows.length) return;
+    const hint = box.querySelector('.steps-hint');
+    const nextB = box.querySelector('.step-next-btn');
+    const allB = box.querySelector('.step-all-btn');
+    let shown = 0;
+    function renderSteps() {
+      rows.forEach((r, idx) => { r.hidden = idx >= shown; });
+      if (hint) hint.hidden = shown > 0;
+      if (nextB) {
+        if (shown === 0) nextB.textContent = `显示第 1 步 (0/${rows.length})`;
+        else if (shown < rows.length) nextB.textContent = `显示第 ${shown + 1} 步 (${shown}/${rows.length})`;
+        else nextB.textContent = `重看第 1 步 (${rows.length}/${rows.length})`;
+      }
+      if (allB) allB.textContent = shown === rows.length ? '收起全部' : '展开全部';
+    }
+    renderSteps();
+    if (nextB) {
+      nextB.addEventListener('click', () => {
+        shown = shown < rows.length ? shown + 1 : 1;
+        renderSteps();
+      });
+    }
+    if (allB) {
+      allB.addEventListener('click', () => {
+        shown = shown === rows.length ? 0 : rows.length;
+        renderSteps();
+      });
+    }
+    const parentCard = box.closest('.swipe-card');
+    if (parentCard) {
+      exampleControllers.set(parentCard.dataset.cardId, {
+        hasMore: () => shown < rows.length,
+        advance: () => {
+          if (shown < rows.length) {
+            shown += 1;
+            renderSteps();
+            rows[shown - 1].scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            return true;
+          }
+          return false;
+        },
+      });
+    }
+  });
+
+  // Exercise cards wiring (100% parity with existing Typst + Image + Self-eval workflow)
   exCards.forEach(card => {
     const id = card.dataset.exId;
     const savedEval = state.evals[id] || '';
@@ -740,7 +2494,7 @@ th { background: var(--surface-soft); font-weight: 600; }
         else delete state.evals[id];
         saveState(state);
         card.querySelectorAll('.eval-btn').forEach(b => b.classList.toggle('active', b.dataset.eval === next));
-        refreshProgress();
+        refreshIndicators();
       });
     });
 
@@ -754,49 +2508,38 @@ th { background: var(--surface-soft); font-weight: 600; }
         renderTypstPreview(ta);
       });
     }
+
+    const typstPane = card.querySelector('.typst-pane');
+    const imgPlaceholder = card.querySelector('.image-answer-placeholder');
+    const modeBtns = [...card.querySelectorAll('.mode-btn')];
+    function applyAnswerMode(mode) {
+      const m = mode === 'image' ? 'image' : 'typst';
+      card.dataset.answerMode = m;
+      modeBtns.forEach(b => b.classList.toggle('active', b.dataset.mode === m));
+      if (typstPane) typstPane.hidden = m === 'image';
+      if (imgPlaceholder) imgPlaceholder.hidden = m !== 'image';
+    }
+    applyAnswerMode(state.modes[id] || 'typst');
+    modeBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.modes[id] = btn.dataset.mode === 'image' ? 'image' : 'typst';
+        saveState(state);
+        applyAnswerMode(state.modes[id]);
+      });
+    });
   });
 
-  document.querySelectorAll('.example-box').forEach(box => {
-    const rows = [...box.querySelectorAll('.step-row')];
-    if (!rows.length) return;
-    const hint = box.querySelector('.steps-hint');
-    const nextBtn = box.querySelector('.step-next-btn');
-    const allBtn = box.querySelector('.step-all-btn');
-    let shown = 0;
-    function renderSteps() {
-      rows.forEach((r, idx) => { r.hidden = idx >= shown; });
-      if (hint) hint.hidden = shown > 0;
-      if (nextBtn) {
-        if (shown === 0) nextBtn.textContent = `显示第 1 步 (0/${rows.length})`;
-        else if (shown < rows.length) nextBtn.textContent = `显示第 ${shown + 1} 步 (${shown}/${rows.length})`;
-        else nextBtn.textContent = `从第 1 步重看 (${rows.length}/${rows.length})`;
-      }
-      if (allBtn) {
-        allBtn.textContent = shown === rows.length ? '收起全部' : '展开全部';
-      }
-    }
-    renderSteps();
-    if (nextBtn) {
-      nextBtn.addEventListener('click', () => {
-        shown = shown < rows.length ? shown + 1 : 1;
-        renderSteps();
-      });
-    }
-    if (allBtn) {
-      allBtn.addEventListener('click', () => {
-        shown = shown === rows.length ? 0 : rows.length;
-        renderSteps();
-      });
-    }
-  });
-
-  document.getElementById('day-copy-btn').addEventListener('click', () => {
+  // Feedback export
+  function copyFullFeedback(triggerBtn) {
     const lines = [`【${document.title}】今日练习反馈（公式采用 Typst 语法）：`];
     exCards.forEach(card => {
       const id = card.dataset.exId;
       const ev = state.evals[id] || '待完成';
+      const mode = state.modes[id] || 'typst';
       const draft = (state.drafts[id] || '').replace(/\r\n/g, '\n').trim();
-      if (!draft) {
+      if (mode === 'image') {
+        lines.push(`- ${id}：${ev} | 作答：答案在图片上（详见另附图片）`);
+      } else if (!draft) {
         lines.push(`- ${id}：${ev}`);
       } else if (draft.includes('\n')) {
         lines.push(`- ${id}：${ev}`);
@@ -805,10 +2548,144 @@ th { background: var(--surface-soft); font-weight: 600; }
         lines.push(`- ${id}：${ev} | 作答：${draft}`);
       }
     });
-    copyText(lines.join('\n'), document.getElementById('day-copy-btn'));
+
+    const wrongQc = Object.values(CTX).filter(c => c.kind === 'quick_check' && c.id in state.quizAnswers && state.quizAnswers[c.id] !== c.quizAnswer);
+    if (wrongQc.length) {
+      lines.push('', '【3 秒快检错题】');
+      wrongQc.forEach(c => {
+        lines.push(`- ${c.title}（我选了 ${String.fromCharCode(65 + state.quizAnswers[c.id])}，正确为 ${String.fromCharCode(65 + c.quizAnswer)}）`);
+      });
+    }
+
+    const stuckIds = Object.keys(state.stuck).filter(id => Boolean(state.stuck[id]));
+    if (stuckIds.length) {
+      lines.push('', '【本节没听懂 / 待追问卡片】');
+      stuckIds.forEach(id => {
+        const info = CTX[id];
+        if (!info) return;
+        const meta = state.stuck[id] || {};
+        const stepPart = meta.stepNum ? ` · 第 ${meta.stepNum} 步` : '';
+        const notePart = meta.note ? ` | 备注：${meta.note}` : '';
+        lines.push(`- ${info.unitTitle}｜${info.title}${stepPart}${notePart}`);
+      });
+    }
+
+    copyText(lines.join('\n'), triggerBtn);
+  }
+  document.querySelectorAll('.day-copy-trigger').forEach(btn => {
+    btn.addEventListener('click', () => copyFullFeedback(btn));
   });
 
-  refreshProgress();
+  // Touch & pointer horizontal swipe with drag-follow & interactive-target guard
+  const DRAG_IGNORE_SELECTOR = 'textarea, input, select, button, summary, label, a, .cloze-chip, .custom-widget, svg, .table-wrap, .math-block';
+  let dragStart = null;
+  let dragging = false;
+  let dragDx = 0;
+
+  viewport.addEventListener('pointerdown', ev => {
+    if (isOverview || ev.pointerType === 'mouse' && ev.button !== 0) return;
+    if (ev.target && ev.target.closest && ev.target.closest(DRAG_IGNORE_SELECTOR)) return;
+    dragStart = { x: ev.clientX, y: ev.clientY, baseX: parseFloat(track.dataset.baseX || '0') };
+    dragging = false;
+    dragDx = 0;
+  });
+
+  viewport.addEventListener('pointermove', ev => {
+    if (!dragStart || isOverview) return;
+    const dx = ev.clientX - dragStart.x;
+    const dy = ev.clientY - dragStart.y;
+    if (!dragging) {
+      if (Math.abs(dx) < 10) return;
+      if (Math.abs(dx) <= Math.abs(dy) * 1.35) {
+        dragStart = null;
+        return;
+      }
+      dragging = true;
+      track.classList.add('is-dragging');
+    }
+    dragDx = dx;
+    track.style.transform = `translate3d(${dragStart.baseX + dx}px, 0, 0)`;
+  });
+
+  function finishDrag() {
+    if (!dragStart) return;
+    const wasDragging = dragging;
+    const dx = dragDx;
+    dragStart = null;
+    dragging = false;
+    dragDx = 0;
+    track.classList.remove('is-dragging');
+    if (wasDragging) {
+      justDragged = true;
+      setTimeout(() => { justDragged = false; }, 60);
+      if (dx < -48 && currentIdx < total - 1) goToCard(currentIdx + 1);
+      else if (dx > 48 && currentIdx > 0) goToCard(currentIdx - 1);
+      else centerCard(currentIdx, true);
+    }
+  }
+  viewport.addEventListener('pointerup', finishDrag);
+  viewport.addEventListener('pointercancel', finishDrag);
+
+  // Keyboard shortcuts
+  document.addEventListener('keydown', ev => {
+    const tag = document.activeElement ? document.activeElement.tagName : '';
+    const isTyping = tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || (document.activeElement && document.activeElement.isContentEditable);
+
+    if (ev.key === 'Escape') {
+      if (!deckDrawer.hidden || !rescueDrawer.hidden) {
+        ev.preventDefault();
+        closeAllDrawers();
+      }
+      return;
+    }
+    if (isTyping || !deckDrawer.hidden || !rescueDrawer.hidden) return;
+
+    if (ev.key === 'ArrowRight' && !isOverview) {
+      ev.preventDefault();
+      goToCard(currentIdx + 1);
+    } else if (ev.key === 'ArrowLeft' && !isOverview) {
+      ev.preventDefault();
+      goToCard(currentIdx - 1);
+    } else if (ev.key === ' ' && !isOverview) {
+      const card = cards[currentIdx];
+      if (!card) return;
+      ev.preventDefault();
+      const hiddenCloze = card.querySelector('.cloze-chip[data-revealed="false"]');
+      if (hiddenCloze) {
+        hiddenCloze.dataset.revealed = 'true';
+        return;
+      }
+      const exCtrl = exampleControllers.get(card.dataset.cardId);
+      if (exCtrl && exCtrl.hasMore()) {
+        exCtrl.advance();
+        return;
+      }
+      if (currentIdx < total - 1) goToCard(currentIdx + 1);
+    } else if ((ev.key === 'u' || ev.key === 'U') && !isOverview) {
+      const card = cards[currentIdx];
+      if (card && card.dataset.cardKind !== 'intro' && card.dataset.cardKind !== 'review') {
+        ev.preventDefault();
+        openRescueDrawer(card.dataset.cardId, null);
+      }
+    } else if (ev.key === 'o' || ev.key === 'O') {
+      ev.preventDefault();
+      setOverviewMode(!isOverview);
+    }
+  });
+
+  window.addEventListener('resize', () => {
+    if (!isOverview) centerCard(currentIdx, false);
+  });
+  viewport.addEventListener('scroll', () => {
+    if (!isOverview && viewport.scrollLeft !== 0) viewport.scrollLeft = 0;
+  });
+
+  // Initial render
+  state.visited[cards[currentIdx].dataset.cardId] = true;
+  saveState(state);
+  setOverviewMode(isOverview);
+  refreshIndicators();
+  requestAnimationFrame(() => centerCard(currentIdx, false));
 })();
 
   </script>
