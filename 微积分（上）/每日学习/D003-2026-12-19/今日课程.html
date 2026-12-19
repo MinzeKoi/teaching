@@ -315,6 +315,28 @@ a:hover { border-bottom-color: var(--accent); }
 .cloze-chip[data-revealed="true"] .cloze-inner {
   filter: none; opacity: 1;
 }
+.katex .cloze-chip.cloze-math {
+  display: inline-block;
+  vertical-align: baseline;
+  padding: 0.06em 0.36em;
+  margin: 0 0.14em;
+  border-radius: 6px;
+  line-height: 1.15;
+  text-align: center;
+}
+.katex .cloze-chip.cloze-math[data-revealed="false"] {
+  min-width: 2.8em;
+}
+.katex .cloze-chip.cloze-math .cloze-inner {
+  display: inline-block;
+}
+.katex .cloze-chip.cloze-math[data-revealed="false"]::after {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-style: normal;
+  font-size: 0.72rem;
+  line-height: 1;
+  white-space: nowrap;
+}
 .theme-toggle-btn { padding: 4px 10px; font-size: 0.9rem; line-height: 1.2; }
 .badge-id, .btn-primary, .chip.active, .state-btn.active, .eval-btn.active, .redo-opt.active, .mode-btn.active {
   color: #fff;
@@ -1831,7 +1853,7 @@ body.overview-mode .deck-segbar {
   </div>
 </article>
 </div></article><article class="swipe-card" data-card-idx="9" data-card-id="card-U2-concept-1" data-card-kind="concept" id="card-U2-concept-1"><div class="swipe-card-shell"><div class="sc-head"><div class="sc-meta"><span class="sc-index">10 / 20</span><span class="sc-kind sc-kind-concept">核心概念</span><span class="pill pill-subtle">单元 2</span><span class="sc-stuck-tag" data-stuck-badge="card-U2-concept-1" hidden>待追问</span></div><div class="sc-head-tools"><button type="button" class="sc-mini-btn card-cloze-toggle" data-revealed-all="false">揭晓全部挖空</button><button type="button" class="sc-mini-btn card-stuck-inline" data-card-id="card-U2-concept-1">没懂?</button></div></div><div class="card-split"><div class="board-pane"><div class="pane-bar"><span class="pane-label">黑板 · 核心板书</span></div><h2 class="sc-title">多层复合像剥洋葱，反函数记得“倒数再回代”</h2><div class="board-stack"><div class="board-wait-hint">板书会跟着右边老师的讲解一步步写出来，先点右侧按钮开讲吧 →</div><div class="board-block is-accent" data-board-step="1"><div class="board-block-label">链式法则（由外到内）</div><div class="sc-body"><div class="math-block">$$\frac{d}{dx}[f(u(x))] = f'(u) \cdot u'(x)$$</div></div></div><div class="board-block" data-board-step="2"><div class="board-block-label">反函数一、二阶导公式</div><div class="sc-body"><p>设 <span class="math-tex">$y = f(x)$</span>，反函数为 <span class="math-tex">$x = f^{-1}(y)$</span>：</p>
-<div class="math-block">$$(f^{-1})'(y) = ==\frac{1}{f'(x)}==,\qquad (f^{-1})''(y) = ==-\frac{f''(x)}{[f'(x)]^3}==$$</div></div></div></div><div class="takeaway-bar">一句话记住：反函数求导：先找对应 <span class="math-tex">$x_0$</span>，一阶倒数、二阶分母三次方加负号。</div></div><div class="chat-pane" data-progressive="true" data-initial-shown="1"><div class="pane-bar"><span class="pane-label pane-label-chat">老师讲解</span><button type="button" class="sc-mini-btn chat-expand-all-btn">展开本页全部</button></div><div class="chat-stream"><div class="chat-msg is-teacher" data-beat-idx="1" data-sync-step="1" data-cta="反函数公式总记混咋办？"><div class="chat-avatar" aria-hidden="true">📌</div><div class="chat-bubble-wrap"><div class="chat-bubble"><p>复合求导没别的秘诀，就是<strong>剥洋葱</strong>：你从最外面那层皮开始撕，每撕一层求一次导，里面的芯子原封不动抄下来，一直剥到最里面的 <span class="math-tex">$x$</span> 为止。</p></div><div class="chat-bubble-foot"><span class="bubble-step-tag">对应黑板 · 第 1 块</span><button type="button" class="bubble-stuck-btn" data-sfx="warn" data-card-id="card-U2-concept-1" data-bubble-idx="1">? 没懂这句</button></div></div></div><div class="chat-msg is-teacher" data-beat-idx="2" data-sync-step="2" data-cta="原来三次方是这么来的"><div class="chat-avatar" aria-hidden="true">⚠️</div><div class="chat-bubble-wrap"><div class="chat-bubble"><p>一阶导好记，就是倒数 <span class="math-tex">$\frac{1}{f'(x)}$</span>；但二阶导千万别直接给 <span class="math-tex">$f''(x)$</span> 取倒数！因为右边还是关于 <span class="math-tex">$x$</span> 的式子，你对 <span class="math-tex">$y$</span> 求导时还得再乘一个 <span class="math-tex">$\frac{dx}{dy} = \frac{1}{f'(x)}$</span>，分母就变成三次方了！</p></div><div class="chat-bubble-foot"><span class="bubble-step-tag">对应黑板 · 第 2 块</span><button type="button" class="bubble-stuck-btn" data-sfx="warn" data-card-id="card-U2-concept-1" data-bubble-idx="2">? 没懂这句</button></div></div></div><div class="chat-msg is-tip" data-beat-idx="3"><div class="chat-avatar" aria-hidden="true">📌</div><div class="chat-bubble-wrap"><div class="chat-bubble"><p>考场给你具体的 <span class="math-tex">$y_0$</span>（比如 <span class="math-tex">$(f^{-1})'(2)$</span>）时，先反解出对应的 <span class="math-tex">$x_0$</span>，再往左边公式里代数字，几秒就完事！</p></div><div class="chat-bubble-foot"><button type="button" class="bubble-stuck-btn" data-sfx="warn" data-card-id="card-U2-concept-1" data-bubble-idx="3">? 没懂这句</button></div></div></div></div><div class="chat-controls"><button type="button" class="chat-next-btn" data-total="3" data-initial="1">继续听讲 (1/3) ↓</button><button type="button" class="chat-done-hint" hidden>本页讲完啦，切下一张 →</button></div><details class="plain-fold"><summary>💡 再看一遍大白话 / 直觉解释</summary><div class="plain-fold-body"><div><p>反函数求二阶导的时候，记得链式法则多乘一次 dx/dy，所以分母是 [f'(x)]³ 而不是平方。</p></div></div></details></div></div></div></article><article class="swipe-card" data-card-idx="10" data-card-id="card-QC2" data-card-kind="quick_check" id="card-QC2"><div class="swipe-card-shell"><div class="sc-head"><div class="sc-meta"><span class="sc-index">11 / 20</span><span class="sc-kind sc-kind-quick_check">3 秒快检</span><span class="pill pill-subtle">单元 2</span><span class="sc-stuck-tag" data-stuck-badge="card-QC2" hidden>待追问</span></div><div class="sc-head-tools"><button type="button" class="sc-mini-btn card-stuck-inline" data-card-id="card-QC2">没懂?</button></div></div><div class="card-split"><div class="board-pane"><div class="pane-bar"><span class="pane-label">黑板 · 快检题面</span></div><h2 class="sc-title">3 秒快检：反函数求导代哪个点？</h2><div class="board-block is-accent sc-body"><p>已知 <span class="math-tex">$y = f(x) = x^3 + x$</span>，要求 <span class="math-tex">$(f^{-1})'(2)$</span>，公式 <span class="math-tex">$\frac{1}{f'(x)}$</span> 里的 <span class="math-tex">$x$</span> 应该代入多少？</p></div></div><div class="chat-pane quick-check-box" data-qc-id="card-QC2" data-answer="1"><div class="pane-bar"><span class="pane-label pane-label-chat">3 秒快问快答</span></div><div class="chat-msg is-teacher"><div class="chat-avatar" aria-hidden="true">⚡</div><div class="chat-bubble-wrap"><div class="chat-bubble"><p>做反函数求导最容易手滑代错坐标！快看左边黑板这道题：</p></div></div></div><div class="qc-options"><button type="button" class="qc-option" data-qc-id="card-QC2" data-opt-idx="0"><span class="qc-letter">A</span><span><span class="math-tex">$x = 2$</span></span></button><button type="button" class="qc-option" data-qc-id="card-QC2" data-opt-idx="1"><span class="qc-letter">B</span><span><span class="math-tex">$x = 1$</span></span></button><button type="button" class="qc-option" data-qc-id="card-QC2" data-opt-idx="2"><span class="qc-letter">C</span><span><span class="math-tex">$x = 10$</span></span></button></div><div class="qc-feedback" hidden><div class="qc-feedback-head"><span class="qc-verdict"></span><button type="button" class="sc-mini-btn qc-stuck-btn" data-sfx="warn" data-card-id="card-QC2" hidden>标记待追问</button></div><div class="qc-exp"><p>括号里的 <span class="math-tex">$2$</span> 是**函数值 <span class="math-tex">$y$</span>**！需要先解 <span class="math-tex">$x^3 + x = 2$</span>，一眼看出 <span class="math-tex">$x = 1$</span>，所以 <span class="math-tex">$(f^{-1})'(2) = \frac{1}{f'(1)} = \frac{1}{4}$</span>。</p></div><details class="plain-fold"><summary>💡 再看一遍大白话 / 直觉解释</summary><div class="plain-fold-body"><div><p>f⁻¹ 的自变量是原来的 y，代进 f'(x) 前一定要先换回对应的 x。</p></div></div></details><button type="button" class="chat-done-hint qc-next-btn">继续下一张 →</button></div></div></div></div></article><article class="swipe-card" data-card-idx="11" data-card-id="card-E2" data-card-kind="example" id="card-E2"><div class="swipe-card-shell"><div class="sc-head"><div class="sc-meta"><span class="sc-index">12 / 20</span><span class="sc-kind sc-kind-example">分步例题</span><span class="pill pill-subtle">单元 2</span><span class="sc-stuck-tag" data-stuck-badge="card-E2" hidden>待追问</span></div><div class="sc-head-tools"><button type="button" class="sc-mini-btn card-stuck-inline" data-card-id="card-E2">没懂?</button></div></div><div class="card-split"><div class="board-pane"><div class="pane-bar"><span class="pane-label">黑板 · 原题与板书</span></div><div class="ex-title-wrap" style="margin-bottom:8px;"><span class="pill pill-accent">分步例题</span><span class="pill pill-subtle">新编题（对照 K07 目标题型）</span></div><h2 class="sc-title">例题 2：抽象复合求导 &amp; 反函数一/二阶导</h2><div class="ex-prompt-pinned sc-body"><p>完成以下两小问：</p>
+<div class="math-block">$$(f^{-1})'(y) = {\swipeCloze{\frac{1}{f'(x)}}},\qquad (f^{-1})''(y) = {\swipeCloze{-\frac{f''(x)}{[f'(x)]^3}}}$$</div></div></div></div><div class="takeaway-bar">一句话记住：反函数求导：先找对应 <span class="math-tex">$x_0$</span>，一阶倒数、二阶分母三次方加负号。</div></div><div class="chat-pane" data-progressive="true" data-initial-shown="1"><div class="pane-bar"><span class="pane-label pane-label-chat">老师讲解</span><button type="button" class="sc-mini-btn chat-expand-all-btn">展开本页全部</button></div><div class="chat-stream"><div class="chat-msg is-teacher" data-beat-idx="1" data-sync-step="1" data-cta="反函数公式总记混咋办？"><div class="chat-avatar" aria-hidden="true">📌</div><div class="chat-bubble-wrap"><div class="chat-bubble"><p>复合求导没别的秘诀，就是<strong>剥洋葱</strong>：你从最外面那层皮开始撕，每撕一层求一次导，里面的芯子原封不动抄下来，一直剥到最里面的 <span class="math-tex">$x$</span> 为止。</p></div><div class="chat-bubble-foot"><span class="bubble-step-tag">对应黑板 · 第 1 块</span><button type="button" class="bubble-stuck-btn" data-sfx="warn" data-card-id="card-U2-concept-1" data-bubble-idx="1">? 没懂这句</button></div></div></div><div class="chat-msg is-teacher" data-beat-idx="2" data-sync-step="2" data-cta="原来三次方是这么来的"><div class="chat-avatar" aria-hidden="true">⚠️</div><div class="chat-bubble-wrap"><div class="chat-bubble"><p>一阶导好记，就是倒数 <span class="math-tex">$\frac{1}{f'(x)}$</span>；但二阶导千万别直接给 <span class="math-tex">$f''(x)$</span> 取倒数！因为右边还是关于 <span class="math-tex">$x$</span> 的式子，你对 <span class="math-tex">$y$</span> 求导时还得再乘一个 <span class="math-tex">$\frac{dx}{dy} = \frac{1}{f'(x)}$</span>，分母就变成三次方了！</p></div><div class="chat-bubble-foot"><span class="bubble-step-tag">对应黑板 · 第 2 块</span><button type="button" class="bubble-stuck-btn" data-sfx="warn" data-card-id="card-U2-concept-1" data-bubble-idx="2">? 没懂这句</button></div></div></div><div class="chat-msg is-tip" data-beat-idx="3"><div class="chat-avatar" aria-hidden="true">📌</div><div class="chat-bubble-wrap"><div class="chat-bubble"><p>考场给你具体的 <span class="math-tex">$y_0$</span>（比如 <span class="math-tex">$(f^{-1})'(2)$</span>）时，先反解出对应的 <span class="math-tex">$x_0$</span>，再往左边公式里代数字，几秒就完事！</p></div><div class="chat-bubble-foot"><button type="button" class="bubble-stuck-btn" data-sfx="warn" data-card-id="card-U2-concept-1" data-bubble-idx="3">? 没懂这句</button></div></div></div></div><div class="chat-controls"><button type="button" class="chat-next-btn" data-total="3" data-initial="1">继续听讲 (1/3) ↓</button><button type="button" class="chat-done-hint" hidden>本页讲完啦，切下一张 →</button></div><details class="plain-fold"><summary>💡 再看一遍大白话 / 直觉解释</summary><div class="plain-fold-body"><div><p>反函数求二阶导的时候，记得链式法则多乘一次 dx/dy，所以分母是 [f'(x)]³ 而不是平方。</p></div></div></details></div></div></div></article><article class="swipe-card" data-card-idx="10" data-card-id="card-QC2" data-card-kind="quick_check" id="card-QC2"><div class="swipe-card-shell"><div class="sc-head"><div class="sc-meta"><span class="sc-index">11 / 20</span><span class="sc-kind sc-kind-quick_check">3 秒快检</span><span class="pill pill-subtle">单元 2</span><span class="sc-stuck-tag" data-stuck-badge="card-QC2" hidden>待追问</span></div><div class="sc-head-tools"><button type="button" class="sc-mini-btn card-stuck-inline" data-card-id="card-QC2">没懂?</button></div></div><div class="card-split"><div class="board-pane"><div class="pane-bar"><span class="pane-label">黑板 · 快检题面</span></div><h2 class="sc-title">3 秒快检：反函数求导代哪个点？</h2><div class="board-block is-accent sc-body"><p>已知 <span class="math-tex">$y = f(x) = x^3 + x$</span>，要求 <span class="math-tex">$(f^{-1})'(2)$</span>，公式 <span class="math-tex">$\frac{1}{f'(x)}$</span> 里的 <span class="math-tex">$x$</span> 应该代入多少？</p></div></div><div class="chat-pane quick-check-box" data-qc-id="card-QC2" data-answer="1"><div class="pane-bar"><span class="pane-label pane-label-chat">3 秒快问快答</span></div><div class="chat-msg is-teacher"><div class="chat-avatar" aria-hidden="true">⚡</div><div class="chat-bubble-wrap"><div class="chat-bubble"><p>做反函数求导最容易手滑代错坐标！快看左边黑板这道题：</p></div></div></div><div class="qc-options"><button type="button" class="qc-option" data-qc-id="card-QC2" data-opt-idx="0"><span class="qc-letter">A</span><span><span class="math-tex">$x = 2$</span></span></button><button type="button" class="qc-option" data-qc-id="card-QC2" data-opt-idx="1"><span class="qc-letter">B</span><span><span class="math-tex">$x = 1$</span></span></button><button type="button" class="qc-option" data-qc-id="card-QC2" data-opt-idx="2"><span class="qc-letter">C</span><span><span class="math-tex">$x = 10$</span></span></button></div><div class="qc-feedback" hidden><div class="qc-feedback-head"><span class="qc-verdict"></span><button type="button" class="sc-mini-btn qc-stuck-btn" data-sfx="warn" data-card-id="card-QC2" hidden>标记待追问</button></div><div class="qc-exp"><p>括号里的 <span class="math-tex">$2$</span> 是**函数值 <span class="math-tex">$y$</span>**！需要先解 <span class="math-tex">$x^3 + x = 2$</span>，一眼看出 <span class="math-tex">$x = 1$</span>，所以 <span class="math-tex">$(f^{-1})'(2) = \frac{1}{f'(1)} = \frac{1}{4}$</span>。</p></div><details class="plain-fold"><summary>💡 再看一遍大白话 / 直觉解释</summary><div class="plain-fold-body"><div><p>f⁻¹ 的自变量是原来的 y，代进 f'(x) 前一定要先换回对应的 x。</p></div></div></details><button type="button" class="chat-done-hint qc-next-btn">继续下一张 →</button></div></div></div></div></article><article class="swipe-card" data-card-idx="11" data-card-id="card-E2" data-card-kind="example" id="card-E2"><div class="swipe-card-shell"><div class="sc-head"><div class="sc-meta"><span class="sc-index">12 / 20</span><span class="sc-kind sc-kind-example">分步例题</span><span class="pill pill-subtle">单元 2</span><span class="sc-stuck-tag" data-stuck-badge="card-E2" hidden>待追问</span></div><div class="sc-head-tools"><button type="button" class="sc-mini-btn card-stuck-inline" data-card-id="card-E2">没懂?</button></div></div><div class="card-split"><div class="board-pane"><div class="pane-bar"><span class="pane-label">黑板 · 原题与板书</span></div><div class="ex-title-wrap" style="margin-bottom:8px;"><span class="pill pill-accent">分步例题</span><span class="pill pill-subtle">新编题（对照 K07 目标题型）</span></div><h2 class="sc-title">例题 2：抽象复合求导 &amp; 反函数一/二阶导</h2><div class="ex-prompt-pinned sc-body"><p>完成以下两小问：</p>
 <ol>
 <li>设 <span class="math-tex">$f$</span> 可导，求 <span class="math-tex">$\frac{d}{dx}\left[f\left(\arctan\frac{1}{x}\right)\right]$</span>（<span class="math-tex">$x \neq 0$</span>）；</li>
 <li>设 <span class="math-tex">$y = f(x) = x^3 + x$</span>，求反函数 <span class="math-tex">$x = f^{-1}(y)$</span> 在 <span class="math-tex">$y = 2$</span> 处的一阶导 <span class="math-tex">$(f^{-1})'(2)$</span> 与二阶导 <span class="math-tex">$(f^{-1})''(2)$</span>。</li>
@@ -2166,6 +2188,39 @@ body.overview-mode .deck-segbar {
     function refreshAllTypstPreviews() {
       document.querySelectorAll('.scratch-input').forEach(ta => renderTypstPreview(ta));
     }
+    const SWIPE_KATEX_OPTIONS = {
+      delimiters: [
+        { left: '$$', right: '$$', display: true },
+        { left: '$', right: '$', display: false }
+      ],
+      throwOnError: false,
+      strict: errorCode => (errorCode === 'htmlExtension' ? 'ignore' : 'warn'),
+      trust: ctx => Boolean(
+        ctx &&
+        ctx.command === '\\htmlClass' &&
+        (ctx.class === 'cloze-chip cloze-math' || ctx.class === 'cloze-inner')
+      ),
+      macros: {
+        '\\swipeCloze': '\\htmlClass{cloze-chip cloze-math}{\\htmlClass{cloze-inner}{#1}}'
+      }
+    };
+    function hydrateMathClozes(root) {
+      const scope = root && root.querySelectorAll ? root : document;
+      scope.querySelectorAll('.katex-html .cloze-chip.cloze-math').forEach(chip => {
+        if (!chip.hasAttribute('data-revealed')) chip.dataset.revealed = 'false';
+        chip.setAttribute('role', 'button');
+        chip.setAttribute('tabindex', '0');
+        chip.setAttribute('aria-label', '点击揭晓挖空内容');
+        chip.setAttribute('title', '点击揭晓（或按空格）');
+      });
+    }
+    window.renderSwipeMath = function(el) {
+      const target = el || document.body;
+      if (typeof renderMathInElement === 'function') {
+        renderMathInElement(target, SWIPE_KATEX_OPTIONS);
+      }
+      hydrateMathClozes(target);
+    };
     document.addEventListener('DOMContentLoaded', () => {
       applySwipeTheme(document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light');
       document.querySelectorAll('[data-theme-toggle]').forEach(btn => {
@@ -2187,15 +2242,7 @@ body.overview-mode .deck-segbar {
         ev.preventDefault();
         chip.click();
       });
-      if (typeof renderMathInElement === 'function') {
-        renderMathInElement(document.body, {
-          delimiters: [
-            { left: '$$', right: '$$', display: true },
-            { left: '$', right: '$', display: false }
-          ],
-          throwOnError: false
-        });
-      }
+      window.renderSwipeMath(document.body);
       refreshAllTypstPreviews();
     });
     
@@ -2392,7 +2439,12 @@ body.overview-mode .deck-segbar {
   function pad2(n) { return String(n).padStart(2, '0'); }
 
   function renderMathSafe(el) {
-    if (!el || typeof renderMathInElement !== 'function') return;
+    if (!el) return;
+    if (typeof window.renderSwipeMath === 'function') {
+      window.renderSwipeMath(el);
+      return;
+    }
+    if (typeof renderMathInElement !== 'function') return;
     renderMathInElement(el, {
       delimiters: [
         { left: '$$', right: '$$', display: true },
