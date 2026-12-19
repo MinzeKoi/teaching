@@ -934,10 +934,21 @@ def render_exercise_card(ex: dict[str, Any], prefix: str) -> str:
   <div class="ex-prompt">{render_rich_block(ex.get("prompt"))}</div>
   {comp_html}
   <div class="scratch-wrap">
-    <textarea class="scratch-input" rows="3" placeholder="在这里写下作答与步骤（自动本地保存；输入 $$...$$ 或 $...$ 可直接写 Typst 公式并在下方实时预览）…"></textarea>
-    <div class="scratch-preview" hidden>
-      <div class="scratch-preview-label">Typst 公式预览</div>
-      <div class="scratch-preview-body"></div>
+    <div class="answer-mode-bar" role="group" aria-label="作答方式">
+      <span class="answer-mode-label">作答方式：</span>
+      <button type="button" class="mode-btn active" data-mode="typst">Typst 输入</button>
+      <button type="button" class="mode-btn" data-mode="image">答案在图片上</button>
+    </div>
+    <div class="typst-pane">
+      <textarea class="scratch-input" rows="3" placeholder="在这里写下作答与步骤（自动本地保存；输入 $$...$$ 或 $...$ 可直接写 Typst 公式并在下方实时预览）…"></textarea>
+      <div class="scratch-preview" hidden>
+        <div class="scratch-preview-label">Typst 公式预览</div>
+        <div class="scratch-preview-body"></div>
+      </div>
+    </div>
+    <div class="image-answer-placeholder" hidden>
+      <div class="image-placeholder-badge">答案在图片上 · {html.escape(ex_id)}</div>
+      <div class="image-placeholder-hint">本题已留空占位，完成后请随 HTML 截图一并发送本题的手写 / 图片答案。</div>
     </div>
   </div>
   <div class="ex-folds">
@@ -1088,7 +1099,8 @@ def render_day(data: dict[str, Any]) -> tuple[str, str]:
 """
     script = """
 (() => {
-  const state = loadState({ evals: {}, drafts: {} });
+  const state = loadState({ evals: {}, drafts: {}, modes: {} });
+  if (!state.modes) state.modes = {};
   const exCards = [...document.querySelectorAll('.exercise-card')];
 
   function refreshProgress() {
@@ -1126,6 +1138,25 @@ def render_day(data: dict[str, Any]) -> tuple[str, str]:
         renderTypstPreview(ta);
       });
     }
+
+    const typstPane = card.querySelector('.typst-pane');
+    const imgPlaceholder = card.querySelector('.image-answer-placeholder');
+    const modeBtns = [...card.querySelectorAll('.mode-btn')];
+    function applyAnswerMode(mode) {
+      const m = mode === 'image' ? 'image' : 'typst';
+      card.dataset.answerMode = m;
+      modeBtns.forEach(b => b.classList.toggle('active', b.dataset.mode === m));
+      if (typstPane) typstPane.hidden = m === 'image';
+      if (imgPlaceholder) imgPlaceholder.hidden = m !== 'image';
+    }
+    applyAnswerMode(state.modes[id] || 'typst');
+    modeBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.modes[id] = btn.dataset.mode === 'image' ? 'image' : 'typst';
+        saveState(state);
+        applyAnswerMode(state.modes[id]);
+      });
+    });
   });
 
   document.querySelectorAll('.example-box').forEach(box => {
@@ -1167,8 +1198,11 @@ def render_day(data: dict[str, Any]) -> tuple[str, str]:
     exCards.forEach(card => {
       const id = card.dataset.exId;
       const ev = state.evals[id] || '待完成';
+      const mode = state.modes[id] || 'typst';
       const draft = (state.drafts[id] || '').replace(/\\r\\n/g, '\\n').trim();
-      if (!draft) {
+      if (mode === 'image') {
+        lines.push(`- ${id}：${ev} | 作答：答案在图片上（详见另附图片）`);
+      } else if (!draft) {
         lines.push(`- ${id}：${ev}`);
       } else if (draft.includes('\\n')) {
         lines.push(`- ${id}：${ev}`);
@@ -1282,7 +1316,8 @@ def render_errors(data: dict[str, Any]) -> tuple[str, str]:
 """
     script = """
 (() => {
-  const state = loadState({ mastery: {}, redoLog: {}, evals: {}, drafts: {} });
+  const state = loadState({ mastery: {}, redoLog: {}, evals: {}, drafts: {}, modes: {} });
+  if (!state.modes) state.modes = {};
   const errCards = [...document.querySelectorAll('.err-card')];
   const exCards = [...document.querySelectorAll('.exercise-card')];
 
@@ -1362,6 +1397,25 @@ def render_errors(data: dict[str, Any]) -> tuple[str, str]:
         renderTypstPreview(ta);
       });
     }
+
+    const typstPane = card.querySelector('.typst-pane');
+    const imgPlaceholder = card.querySelector('.image-answer-placeholder');
+    const modeBtns = [...card.querySelectorAll('.mode-btn')];
+    function applyAnswerMode(mode) {
+      const m = mode === 'image' ? 'image' : 'typst';
+      card.dataset.answerMode = m;
+      modeBtns.forEach(b => b.classList.toggle('active', b.dataset.mode === m));
+      if (typstPane) typstPane.hidden = m === 'image';
+      if (imgPlaceholder) imgPlaceholder.hidden = m !== 'image';
+    }
+    applyAnswerMode(state.modes[id] || 'typst');
+    modeBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.modes[id] = btn.dataset.mode === 'image' ? 'image' : 'typst';
+        saveState(state);
+        applyAnswerMode(state.modes[id]);
+      });
+    });
   });
 
   document.getElementById('err-search').addEventListener('input', filterErrors);
@@ -1385,10 +1439,13 @@ def render_errors(data: dict[str, Any]) -> tuple[str, str]:
       if (redoCard) {
         const rId = redoCard.dataset.exId;
         const rEval = state.evals[rId] || '';
+        const rMode = state.modes[rId] || 'typst';
         const rDraft = (state.drafts[rId] || '').replace(/\\r\\n/g, '\\n').trim();
-        if (rEval || rDraft) {
+        if (rEval || rDraft || rMode === 'image') {
           const evLabel = rEval || '待自评';
-          if (!rDraft) {
+          if (rMode === 'image') {
+            lines.push(`  - 再做一题：${evLabel} | 作答：答案在图片上（详见另附图片）`);
+          } else if (!rDraft) {
             lines.push(`  - 再做一题：${evLabel}`);
           } else if (rDraft.includes('\\n')) {
             lines.push(`  - 再做一题：${evLabel}`);
@@ -1513,6 +1570,28 @@ a:hover { border-bottom-color: var(--accent); }
 .scratch-preview-body .typst-block { margin: 8px 0; text-align: center; overflow-x: auto; }
 .scratch-preview-body .typst-empty { color: var(--muted); font-size: 0.86rem; }
 .scratch-preview-body .typst-fallback { background: var(--warn-soft); color: var(--warn); }
+.scratch-wrap { margin-top: 10px; }
+.answer-mode-bar {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 6px;
+}
+.answer-mode-label { font-size: 0.84rem; color: var(--muted); font-weight: 600; }
+.mode-btn {
+  border: 1px solid var(--border); background: #fff; color: var(--text);
+  border-radius: 999px; padding: 4px 11px; font-size: 0.82rem; cursor: pointer;
+  font-family: inherit; transition: all 0.15s ease;
+}
+.mode-btn:hover { border-color: var(--accent); }
+.mode-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); font-weight: 600; }
+.mode-btn[data-mode="image"].active { background: var(--amber); border-color: var(--amber); }
+.image-answer-placeholder {
+  margin-top: 8px; padding: 22px 16px; min-height: 92px;
+  border: 2px dashed var(--amber); border-radius: 10px;
+  background: var(--amber-soft); color: var(--amber);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  text-align: center; gap: 6px;
+}
+.image-placeholder-badge { font-weight: 700; font-size: 0.96rem; }
+.image-placeholder-hint { font-size: 0.85rem; color: var(--muted); }
 .chip, .state-btn, .eval-btn, .redo-opt, .btn-primary, .btn-ghost, .ref-link, .nav-pill {
   border: 1px solid var(--border); background: #fff; color: var(--text);
   border-radius: 999px; padding: 5px 12px; font-size: 0.85rem; cursor: pointer;
