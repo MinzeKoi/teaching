@@ -1,0 +1,574 @@
+{
+  "kind": "day",
+  "doc_id": "scut-univ-physics-2-d006",
+  "title": "D006：电容器计算与静电场能量密度",
+  "date": "2026-12-19",
+  "mode": "复习模式",
+  "duration": "90–120 分钟",
+  "goals": [
+    "掌握“设 ±Q → 求 D、E → 积分求 U → 算 C = Q/U”四步法，能独立推导平行板、球形、圆柱形三大电容器及复合介质串并联电容",
+    "彻底固化平行板板间 D = Q/S（绝无分母 2，清零 ERR-07），并能用极限退化法 10 秒验算电容表达式",
+    "熟练区分宏观储能公式（Q 恒定用 Q²/2C，U 恒定用 ½CU²）与微观能量密度积分 W = ∭ ½εE² dV，拿稳接/断电源能量变化与极板作用力题"
+  ],
+  "prerequisites": [
+    "K03 分段电势积分（U_ab = ∫ E·dl）",
+    "K05 有介质高斯定理（∮ D·dS = ∑q₀ 与 D = ε₀εᵣE）",
+    "D005 错题复盘（ERR-07 平行板板间 D = σ = Q/S 无分母 2）"
+  ],
+  "completion_criteria": "刷完本节卡片并完成全部 6 道实战练习题（A1、V1、A2、V2、M1、M2），点选每题自评后提交 HTML 截图 + 另附手写图片（或一键复制反馈），即可进入批改与阶段一收口。",
+  "map": {
+    "title": "今日概念路径（K06 电容计算与静电场能量）",
+    "steps": [
+      {
+        "title": "1. 电容四步法",
+        "detail": "设 ±Q → D/E → 积分 U → C = Q/U"
+      },
+      {
+        "title": "2. 复合介质等效",
+        "detail": "叠层串联 · 并排并联 · 极限验算"
+      },
+      {
+        "title": "3. 储能与能量密度",
+        "detail": "W = ½CU² = Q²/(2C) · wₑ = ½D·E"
+      },
+      {
+        "title": "4. 能量变化与受力",
+        "detail": "盯死 Q 或 U 不变 · 虚功算极板力"
+      }
+    ]
+  },
+  "intro_dialogue": [
+    {
+      "role": "teacher",
+      "emoji": "👋",
+      "text": "嗨！昨天 D005 的批改里，你已经把最难的“接地外壳 + 电介质球壳”综合大题（M2）一次拿满啦！今天是静电学阶段最后一块新拼图：**K06 电容计算与静电场能量**。"
+    },
+    {
+      "role": "teacher",
+      "emoji": "🚀",
+      "text": "好消息是：今天几乎没有全新公式，全是把前两天的“高斯定理 + 分段求电势”再往前走一小步。咱们还会顺手把昨天 `ERR-07`（平行板多除 2）彻底锁死，准备好就点下面开刷！"
+    }
+  ],
+  "units": [
+    {
+      "id": "U1",
+      "title": "单元 1：电容通用四步法、三大模型与复合介质串并联",
+      "explanation": [
+        {
+          "title": "电容到底在量什么？以及万能四步法",
+          "board": [
+            {
+              "label": "定义式（只由几何与介质决定）",
+              "content": "孤立导体：$C = \\dfrac{Q}{U}$；电容器：$$C = \\frac{Q}{U_1 - U_2} = \\frac{Q}{U}$$单位：法拉（$\\text{F} = \\text{C/V}$）。$C$ 与带电量 $Q$、电压 $U$ ==无关==。",
+              "step": 1,
+              "accent": true
+            },
+            {
+              "label": "求任意电容器电容的通用四步法",
+              "content": "1. **设电荷**：假设两极板分别带等量异号自由电荷 ==$\\pm Q$==；\n2. **求场强**：用有介质高斯定理先求 $\\vec{D}$，再得 $\\vec{E} = \\vec{D}/(\\varepsilon_0\\varepsilon_r)$；\n3. **求电势差**：沿电场线从正极板积到负极板 $U = \\int_+^- \\vec{E}\\cdot d\\vec{l}$；\n4. **算比值**：代入 $C = Q/U$，最后 ==$Q$ 必须完全约掉==。",
+              "step": 2
+            }
+          ],
+          "dialogue": [
+            {
+              "role": "teacher",
+              "emoji": "🤔",
+              "text": "先别急着背公式，咱们把“电容”的物理画面想透：一个水桶能装多少水，取决于你现在往里倒了多少水吗？",
+              "cta": "不取决于，看桶的粗细！",
+              "board_step": 1
+            },
+            {
+              "role": "teacher",
+              "emoji": "💡",
+              "text": "太准了！水桶的底面积 = 倒进来的水量 ÷ 水位升高量；电容 $C = Q/U$ 就是“电势每升高 1 伏能存多少电荷”。所以 $C$ 只跟极板形状、间距和里面的电介质有关，跟 $Q$ 和 $U$ 没关系。",
+              "cta": "那考题让我推导电容怎么起手？",
+              "board_step": 2
+            },
+            {
+              "role": "tip",
+              "emoji": "📌",
+              "text": "看左边第 2 块板书：只要题目没直接给结构公式，一律走“设 $\\pm Q$ → 求 $D,E$ → 积分求 $U$ → 算 $Q/U$”。算到最后如果 $Q$ 没约掉，立刻停笔检查前面肯定漏写了 $Q$ 或积分出错！"
+            }
+          ],
+          "plain": "电容就像水桶的横截面积，只看容器本身的尺寸和里面装的介质材料，不看你此刻往里装了多少电。",
+          "analogy": "给两个同样电压的充电宝充电，容量大的（$C$ 大）在同样电压 $U$ 下能塞进更多电荷 $Q$。",
+          "takeaway": "求电容四步走：设 ±Q → 求 D、E → 积 U → 除 Q/U（Q 必约掉）。"
+        },
+        {
+          "title": "三大标准电容器速查与“极限退化”验算术",
+          "board": [
+            {
+              "label": "三大高频模型（充满均匀介质 ε = ε₀εᵣ）",
+              "content": "| 模型 | 板间场强 $E$ | 电势差 $U = \\int E\\,dr$ | 电容 $C = Q/U$ |\n| --- | --- | --- | --- |\n| 平行板（面积 $S$，间距 $d$） | $\\dfrac{Q}{\\varepsilon S}$ | $\\dfrac{Qd}{\\varepsilon S}$ | ==$\\dfrac{\\varepsilon S}{d}$== |\n| 同心球形（半径 $R_1 < R_2$） | $\\dfrac{Q}{4\\pi\\varepsilon r^2}$ | $\\dfrac{Q}{4\\pi\\varepsilon}\\left(\\dfrac{1}{R_1}-\\dfrac{1}{R_2}\\right)$ | ==$\\dfrac{4\\pi\\varepsilon R_1 R_2}{R_2 - R_1}$== |\n| 同轴圆柱（半径 $R_1 < R_2$，长 $l$） | $\\dfrac{Q}{2\\pi\\varepsilon l r}$ | $\\dfrac{Q}{2\\pi\\varepsilon l}\\ln\\dfrac{R_2}{R_1}$ | ==$\\dfrac{2\\pi\\varepsilon l}{\\ln(R_2/R_1)}$== |",
+              "step": 1,
+              "accent": true
+            },
+            {
+              "label": "两个超好用的极限检验（顺便帮你查笔记笔误）",
+              "content": "- **球形 → 孤立导体球**：令 $R_2 \\to \\infty$，得 $C = 4\\pi\\varepsilon R_1$；\n- **球形 → 平行板**：令 $R_2 - R_1 = d \\ll R_1$，则 $4\\pi R_1 R_2 \\approx 4\\pi R_1^2 = S$，退化为 $C = \\dfrac{\\varepsilon S}{d}$；\n- **细节纠偏**：积分 $\\int_{R_1}^{R_2} \\frac{dr}{r^2} = \\frac{1}{R_1}-\\frac{1}{R_2}$，算完 $U$ 后分母里**不再有 $r^2$**；圆柱场强分母里**别漏掉 $r$**。",
+              "step": 2
+            }
+          ],
+          "dialogue": [
+            {
+              "role": "teacher",
+              "emoji": "✍️",
+              "text": "这三组公式考试选择填空会直接拿来秒算，大题则是让你用四步法推一遍。你先扫一眼左边黑板的表格，把三个电容的挖空在心里默念一遍。",
+              "cta": "球形和圆柱形老容易背混，怎么验算？",
+              "board_step": 1
+            },
+            {
+              "role": "teacher",
+              "emoji": "💡",
+              "text": "我教你一招考场防背混绝技——看量纲 + 极限退化！所有电容的量纲都是 `[ε] × [长度]`：平行板是面积除长度，球形是 $R_1 R_2/(R_2-R_1)$，圆柱形是长度 $l$ 除以无量纲的 $\\ln(R_2/R_1)$。",
+              "cta": "笔记里好像有地方写漏了符号？",
+              "board_step": 2
+            },
+            {
+              "role": "warn",
+              "emoji": "⚠️",
+              "text": "顺手提醒你一个小细节：你之前 Notebook 里的 `15-3-3` 和 `15-3-5` 笔记里，球形电势差 $U$ 分母多抄了个 $r^2$、圆柱场强分母漏了个 $r$——记得在脑子里顺手改过来：积分变量 $r$ 积完上下限就消失啦！"
+            }
+          ],
+          "plain": "电容永远等于“介电常数 × 一个长度量纲”；算完球形电容器时，让外半径趋于无穷大看是不是退化成孤立导体球 4πεR₁，一秒就能验对错。",
+          "takeaway": "电容永远是 [ε]×[长度]；积分完 $U$ 后，积分变量 $r$ 必须全部变成上下限 $R_1, R_2$。"
+        },
+        {
+          "title": "复合电介质电容器：一眼分清等效串联还是并联",
+          "board": [
+            {
+              "label": "串联 vs 并联判别法则",
+              "content": "- **等效串联**（分界面**平行于极板 / 是等势面**，如叠层平行板、双层同心球壳、双层同轴柱）：各层共用同一电荷量 $Q$（$D$ 连续），总电压 $U = U_1 + U_2 \\implies$ ==$\\dfrac{1}{C} = \\dfrac{1}{C_1} + \\dfrac{1}{C_2}$==。\n- **等效并联**（分界面**垂直于极板 / 平行于电场线**，如平行板左右各半填充）：各区共用同一电压 $U$（$E$ 相同），总电荷 $Q = Q_1 + Q_2 \\implies$ ==$C = C_1 + C_2$==。",
+              "step": 1,
+              "accent": true
+            },
+            {
+              "label": "考场小提醒：别和电阻串并联搞反！",
+              "content": "电容并联像把极板**面积拼大**（$C = C_1 + C_2$ 变大）；电容串联像把极板**间距拉长**（$1/C = 1/C_1 + 1/C_2$ 变小）。",
+              "step": 2
+            }
+          ],
+          "dialogue": [
+            {
+              "role": "teacher",
+              "emoji": "🤔",
+              "text": "遇到一个电容器里塞了两块不同介质，难道每次都要硬算积分吗？其实只要切法规则，就能直接拆成两个小电容器的串并联！",
+              "cta": "怎么一眼判断是串联还是并联？",
+              "board_step": 1
+            },
+            {
+              "role": "teacher",
+              "emoji": "💡",
+              "text": "盯住**两层介质的交界面**就行：如果像三明治一样上下叠着（电场线垂直穿过去），每层电压加起来才等于总电压，那就是**串联**；如果像并排站着的两根柱子（左右都顶着同一对金属板），电压一样、面积平分，那就是**并联**。",
+              "cta": "大题能直接用串并联公式吗？",
+              "board_step": 2
+            },
+            {
+              "role": "tip",
+              "emoji": "📌",
+              "text": "选择填空直接秒杀！大题如果要求用场强推导，就按四步法一步步写，最后用串并联公式**交叉验算**——两种方法算出来一模一样，考场心里就稳了！"
+            }
+          ],
+          "plain": "三明治叠层（电场线依次穿过）是串联，越串越小；左右并排（共用同一对极板电压）是并联，越并越大。",
+          "analogy": "电容并联 = 把两个水桶并排接在同一根水管下接水（总面积相加）；串联 = 把板间距硬生生拉长。",
+          "takeaway": "交界面平行极板 → 串联（倒数相加）；交界面垂直极板 → 并联（直接相加）。"
+        }
+      ],
+      "pitfalls": [
+        {
+          "title": "D005 错题返场（ERR-07）：平行板板间 D = Q/S，绝无分母 2！",
+          "trap": "算平行板电容器时误套单块无限大带电平面公式，写成 $D = \\dfrac{Q}{2S}$、$E = \\dfrac{Q}{2\\varepsilon S}$，导致最终电容错算成 $\\dfrac{2\\varepsilon S}{d}$（翻了一倍）。",
+          "fix": "平行板电容器两块极板是**导体**且带等量异号电荷 $\\pm Q$：取一底面在正极板内部（$D=0$）的高斯扁盒，立刻得板间 ==$D = \\sigma = \\dfrac{Q}{S}$==，==$E = \\dfrac{Q}{\\varepsilon S}$==（绝对没有分母 2！）。",
+          "dialogue": [
+            {
+              "role": "warn",
+              "emoji": "🚨",
+              "text": "停一下！昨天做 D005 的 V2 时，咱们正好在这里踩了一脚（记成了 `ERR-07`）。今天算电容之前，必须再把这颗雷彻底排掉！"
+            },
+            {
+              "role": "teacher",
+              "emoji": "🛡️",
+              "text": "为什么单块绝缘带电平面有分母 2，而平行板电容器没有？因为电容器有**一正一负两块板**，正板往右推 $\\frac{\\sigma}{2\\varepsilon_0}$，负板也往右拉 $\\frac{\\sigma}{2\\varepsilon_0}$，加起来正好把 2 约没了！算完顺手代真空 $\\varepsilon_r=1$ 看是不是 $\\frac{\\varepsilon_0 S}{d}$，立刻就能揪出分母 2。"
+            }
+          ],
+          "plain": "两块异号板在板间同向联手：一半加一半等于一整个 σ/ε₀，所以平行板电容器的 D 和 E 里永远没有 2。"
+        }
+      ],
+      "quick_checks": [
+        {
+          "id": "QC1",
+          "title": "3 秒快检：球形电容器的极限退化",
+          "lead": "来个 3 秒快检！盯着同心球形电容器 $C = \\frac{4\\pi\\varepsilon_0 R_1 R_2}{R_2 - R_1}$，如果把外球壳做得无限大（$R_2 \\to \\infty$），电容会变成什么？",
+          "prompt": "真空同心球形电容器内外半径为 $R_1, R_2$，保持 $R_1$ 不变让 $R_2 \\to \\infty$，其电容 $C$ 趋近于？",
+          "options": [
+            "$0$",
+            "$4\\pi\\varepsilon_0 R_1$（孤立导体球电容）",
+            "$\\infty$"
+          ],
+          "answer": 1,
+          "explanation": "分子分母同除以 $R_2$，得 $C = \\frac{4\\pi\\varepsilon_0 R_1}{1 - R_1/R_2} \\xrightarrow{R_2\\to\\infty} 4\\pi\\varepsilon_0 R_1$，正好退化为半径 $R_1$ 的孤立导体球电容！",
+          "plain": "外球壳搬到无穷远去了，就相当于只剩里面那个半径 R₁ 的孤立金属球自己，电容自然变成孤立球电容。"
+        },
+        {
+          "id": "QC2",
+          "title": "3 秒快检：半填介质哪一种电容更大？",
+          "lead": "同样是把一块相对介电常数为 $\\varepsilon_r = 3$ 的介质填满平行板电容器的一半空间，凭直觉猜猜：左右并排填（各占一半面积）和上下叠层填（各占一半厚度），哪个总电容更大？",
+          "prompt": "真空电容为 $C_0$ 的平行板电容器，一半体积填入 $\\varepsilon_r = 3$ 的介质。方案甲（左右各占面积 $S/2$）与方案乙（上下各占厚度 $d/2$）的电容分别为？",
+          "options": [
+            "方案甲 $2C_0$，方案乙 $1.5C_0$（并联更大）",
+            "方案甲 $1.5C_0$，方案乙 $2C_0$（串联更大）",
+            "两者体积相同，电容都是 $2C_0$"
+          ],
+          "answer": 0,
+          "explanation": "方案甲为并联：$C_{\\text{甲}} = \\frac{1}{2}C_0 + \\frac{3}{2}C_0 = 2C_0$；方案乙为串联：两半真空电容均为 $2C_0$，填介质半层变为 $6C_0$，串联得 $C_{\\text{乙}} = \\frac{2C_0 \\cdot 6C_0}{2C_0 + 6C_0} = 1.5C_0$。并联永远大于串联！",
+          "plain": "并联是直接求算术平均 (1+3)/2 = 2；串联是求调和平均 2/(1 + 1/3) = 1.5，算术平均永远大于调和平均。"
+        }
+      ],
+      "widgets": [
+        {
+          "title": "交互实验：平行板复合介质（串联叠层 vs 并联并排）电容对比",
+          "caption": "拖动滑块调节相对介电常数 εᵣ 与填充比例 f，直观对比“上下叠层（串联）”与“左右并排（并联）”的等效电容 C/C₀",
+          "dialogue": [
+            {
+              "role": "teacher",
+              "emoji": "🎛️",
+              "text": "动手拖一拖左边黑板的滑块！把 $\\varepsilon_r$ 拉到 `3.0`、填充比例拉到 `0.50`，看看刚才快检里的 `2.00 C₀` 和 `1.50 C₀` 是不是立马蹦出来了。",
+              "cta": "再把 εᵣ 拉到很大试试？"
+            },
+            {
+              "role": "tip",
+              "emoji": "👀",
+              "text": "你把 $\\varepsilon_r$ 拉到 `10`（甚至想象成金属板 $\\varepsilon_r \\to \\infty$）看：并联电容会跟着 $\\varepsilon_r$ 飙升，但串联电容被剩下那段空气层“卡脖子”，再怎么加大 $\\varepsilon_r$ 也不可能超过 $C_0/(1-f)$！"
+            }
+          ],
+          "plain": "串联时空气层就像木桶的短板，会限制总电容上限；并联时介质区直接贡献大电容，两者差距随 εᵣ 增大而拉大。",
+          "html": "<div id='w-cap-box' style='display:flex;flex-direction:column;gap:10px;'>\n  <div style='display:flex;flex-wrap:wrap;gap:12px;align-items:center;'>\n    <label style='font-size:0.88rem;'>介质 εᵣ：<input id='w-er' type='range' min='1' max='10' step='0.5' value='3' style='vertical-align:middle;'></label>\n    <label style='font-size:0.88rem;'>填充比例 f：<input id='w-f' type='range' min='0.1' max='0.9' step='0.05' value='0.5' style='vertical-align:middle;'></label>\n  </div>\n  <div id='w-cap-readout' style='font-family:monospace;font-size:0.88rem;background:#fff;padding:6px 10px;border-radius:8px;border:1px solid #DFDDD4;'></div>\n  <svg viewBox='0 0 460 170' style='width:100%;max-width:520px;background:#fff;border:1px solid #DFDDD4;border-radius:10px;'>\n    <text x='45' y='22' font-size='12' font-weight='700' fill='#2F5241'>方案甲：左右并排（并联）</text>\n    <rect x='30' y='34' width='170' height='8' fill='#4B5563'/>\n    <rect x='30' y='122' width='170' height='8' fill='#4B5563'/>\n    <rect id='w-par-diel' x='30' y='42' width='85' height='80' fill='#7FA892' opacity='0.55'/>\n    <rect id='w-par-air' x='115' y='42' width='85' height='80' fill='#F3F4F6'/>\n    <text id='w-par-lbl' x='36' y='152' font-size='12' font-weight='700' fill='#2F5241'>C_并 / C₀ = 2.00</text>\n    <text x='265' y='22' font-size='12' font-weight='700' fill='#A95A42'>方案乙：上下叠层（串联）</text>\n    <rect x='255' y='34' width='170' height='8' fill='#4B5563'/>\n    <rect x='255' y='122' width='170' height='8' fill='#4B5563'/>\n    <rect id='w-ser-air' x='255' y='42' width='170' height='40' fill='#F3F4F6'/>\n    <rect id='w-ser-diel' x='255' y='82' width='170' height='40' fill='#D98A6C' opacity='0.55'/>\n    <text id='w-ser-lbl' x='260' y='152' font-size='12' font-weight='700' fill='#A95A42'>C_串 / C₀ = 1.50</text>\n  </svg>\n  <script>\n    (() => {\n      const erEl = document.getElementById('w-er');\n      const fEl = document.getElementById('w-f');\n      const ro = document.getElementById('w-cap-readout');\n      const parD = document.getElementById('w-par-diel');\n      const parA = document.getElementById('w-par-air');\n      const parL = document.getElementById('w-par-lbl');\n      const serA = document.getElementById('w-ser-air');\n      const serD = document.getElementById('w-ser-diel');\n      const serL = document.getElementById('w-ser-lbl');\n      function update() {\n        const er = parseFloat(erEl.value);\n        const f = parseFloat(fEl.value);\n        const cPar = (1 - f) + f * er;\n        const cSer = 1 / ((1 - f) + f / er);\n        const wD = 170 * f;\n        parD.setAttribute('width', wD.toFixed(1));\n        parA.setAttribute('x', (30 + wD).toFixed(1));\n        parA.setAttribute('width', (170 - wD).toFixed(1));\n        const hD = 80 * f;\n        serA.setAttribute('height', (80 - hD).toFixed(1));\n        serD.setAttribute('y', (42 + (80 - hD)).toFixed(1));\n        serD.setAttribute('height', hD.toFixed(1));\n        parL.textContent = `C_并 / C₀ = ${cPar.toFixed(2)}`;\n        serL.textContent = `C_串 / C₀ = ${cSer.toFixed(2)}`;\n        ro.textContent = `εᵣ = ${er.toFixed(1)} | 填充比 f = ${Math.round(f*100)}% | 并联 ${cPar.toFixed(2)}C₀ vs 串联 ${cSer.toFixed(2)}C₀`;\n      }\n      erEl.addEventListener('input', update);\n      fEl.addEventListener('input', update);\n      update();\n    })();\n  </script>\n</div>"
+        }
+      ],
+      "examples": [
+        {
+          "id": "E1",
+          "title": "例题 1：双层电介质同心球形电容器的电容",
+          "source": "来自第 15 章课件 15-3 与《习题 02》经典模型改写",
+          "prompt": "一个同心球形电容器，内导体球半径为 $R_1$，外导体球壳内半径为 $R_3$。两极板之间同心填满两层均匀各向同性电介质：内层（$R_1 < r < R_2$）相对介电常数为 $\\varepsilon_{r1}$，外层（$R_2 < r < R_3$）相对介电常数为 $\\varepsilon_{r2}$。求该电容器的电容 $C$，并用等效串并联公式交叉验证。",
+          "opening": "看到“双层球形电容器”，别被多层吓到，其实就是把昨天的有介质高斯定理再多走一步 $U$ 和 $C=Q/U$。咱们一步步走完四步法！",
+          "opening_emoji": "🧭",
+          "steps": [
+            {
+              "action": "设电荷并求电位移 $D(r)$：设内球带 $+Q$、外球壳内壁带 $-Q$，作半径为 $r$（$R_1 < r < R_3$）的同心高斯球面，由有介质高斯定理得 $D(r) = \\frac{Q}{4\\pi r^2}$。",
+              "board": "设内外极板带自由电荷 $\\pm Q$，在 $R_1 < r < R_3$ 内由 $\\oint \\vec{D}\\cdot d\\vec{S} = Q$ 得：$$D(r) = \\frac{Q}{4\\pi r^2}$$",
+              "talk": "第一步和第二步合体：设内球 $+Q$、外球壳内壁 $-Q$。由于球对称，两层介质里的电位移 $D$ 只认包围的自由电荷 $+Q$，所以两区共用同一个极简式子 $D(r) = \\frac{Q}{4\\pi r^2}$。",
+              "reason": "球对称分布下，有介质高斯定理中的 $D(r)$ 与介电常数无关。"
+            },
+            {
+              "action": "分区写出电场强度 $E(r)$：$E_1(r) = \\frac{Q}{4\\pi\\varepsilon_0\\varepsilon_{r1}r^2}$（$R_1 < r < R_2$），$E_2(r) = \\frac{Q}{4\\pi\\varepsilon_0\\varepsilon_{r2}r^2}$（$R_2 < r < R_3$）。",
+              "board": "$$E_1(r) = \\frac{Q}{4\\pi\\varepsilon_0\\varepsilon_{r1}r^2} \\ (R_1<r<R_2), \\qquad E_2(r) = \\frac{Q}{4\\pi\\varepsilon_0\\varepsilon_{r2}r^2} \\ (R_2<r<R_3)$$",
+              "talk": "接着除以各自区域的 $\\varepsilon_0\\varepsilon_r$，立马拿到两区的场强 $E_1$ 和 $E_2$。这一步你昨天已经闭着眼都能写对啦！",
+              "reason": "由本构关系 $\\vec{D} = \\varepsilon_0\\varepsilon_r\\vec{E}$ 分区求场强。"
+            },
+            {
+              "action": "分段积分求两极板间电势差 $U = \\int_{R_1}^{R_2} E_1\\,dr + \\int_{R_2}^{R_3} E_2\\,dr$。",
+              "board": "$$U = \\int_{R_1}^{R_2} E_1\\,dr + \\int_{R_2}^{R_3} E_2\\,dr = \\frac{Q}{4\\pi\\varepsilon_0}\\left[\\frac{1}{\\varepsilon_{r1}}\\left(\\frac{1}{R_1}-\\frac{1}{R_2}\\right) + \\frac{1}{\\varepsilon_{r2}}\\left(\\frac{1}{R_2}-\\frac{1}{R_3}\\right)\\right]$$",
+              "talk": "第三步积分求电压 $U$：从正极板 $R_1$ 积到负极板 $R_3$，在交界面 $R_2$ 处拆成两段。注意 $\\int \\frac{dr}{r^2} = -\\frac{1}{r}$，代完上下限正好是“小半径倒数减大半径倒数”，正值妥妥的！",
+              "reason": "电场线由内向外，沿径向积分直接得正的电势差 $U_{13} = U_1 - U_3$。"
+            },
+            {
+              "action": "代入 $C = Q/U$ 得最终电容，并用串联公式交叉验证。",
+              "board": "$$C = \\frac{Q}{U} = \\frac{4\\pi\\varepsilon_0}{\\dfrac{1}{\\varepsilon_{r1}}\\left(\\dfrac{1}{R_1}-\\dfrac{1}{R_2}\\right) + \\dfrac{1}{\\varepsilon_{r2}}\\left(\\dfrac{1}{R_2}-\\dfrac{1}{R_3}\\right)}$$",
+              "talk": "最后一步算 $C = Q/U$，$Q$ 干净利落地约掉了！咱们拿串联公式验证一下：交界面 $r=R_2$ 是等势球面，所以等效于 $C_1$ 和 $C_2$ 串联，$\\frac{1}{C} = \\frac{1}{C_1} + \\frac{1}{C_2}$，倒过来一写，和上面结果一个符号不差！",
+              "reason": "等势面处可以假想插一层极薄导体壳而不改变电场，故严格等效为两球形电容器串联。"
+            }
+          ],
+          "check": "令 $\\varepsilon_{r1} = \\varepsilon_{r2} = \\varepsilon_r$，分母中 $-\\frac{1}{R_2}$ 与 $+\\frac{1}{R_2}$ 抵消，立即退化为单层球形电容器 $C = \\frac{4\\pi\\varepsilon_0\\varepsilon_r R_1 R_3}{R_3 - R_1}$。",
+          "boundaries": "若两层介质不是内外同心球壳，而是**上下两半球**分别填 $\\varepsilon_{r1}, \\varepsilon_{r2}$，交界面垂直于等势球面，则变为**并联**，$C = \\frac{1}{2}(C_1 + C_2) = \\frac{2\\pi\\varepsilon_0(\\varepsilon_{r1}+\\varepsilon_{r2})R_1 R_3}{R_3 - R_1}$！"
+        }
+      ],
+      "exercises": [
+        {
+          "id": "A1",
+          "type": "同构填步题",
+          "source": "新编题（同轴电缆双层介质电容标准模型）",
+          "prompt": "一段长为 $l$ 的同轴圆柱形电容器（忽略边缘效应），内导体圆柱半径为 $R_1$，外导体圆筒内半径为 $R_3$。其间同轴填满两层均匀电介质：内层（$R_1 < r < R_2$）为 $\\varepsilon_{r1}$，外层（$R_2 < r < R_3$）为 $\\varepsilon_{r2}$。\n\n假设内外极板带自由电荷 $\\pm Q$，已由有介质高斯定理得两层中的电位移均为 $D(r) = \\dfrac{Q}{2\\pi l r}$。请你补全：\n1. 两区域电场强度 $E_1(r), E_2(r)$；\n2. 两极板间电势差 $U$ 的分段积分过程；\n3. 电容器的电容 $C$，并用 $\\varepsilon_{r1} = \\varepsilon_{r2} = 1$ 做极限检验。",
+          "comparison": "与例题 1 结构完全一致，仅把球对称 $1/r^2$ 换为柱对称 $1/r$（积分结果变为自然对数 $\\ln$）。",
+          "hints": [
+            "提示 1：$E_i(r) = \\dfrac{D(r)}{\\varepsilon_0\\varepsilon_{ri}}$，注意分母里保留 $r$（不要漏写！）。",
+            "提示 2：$\\int_{R_1}^{R_2} \\dfrac{dr}{r} = \\ln\\dfrac{R_2}{R_1}$，分两段相加得到 $U$ 后再算 $C = Q/U$。"
+          ],
+          "solution": [
+            "1. 两区场强：$E_1(r) = \\dfrac{Q}{2\\pi\\varepsilon_0\\varepsilon_{r1} l r}$（$R_1 < r < R_2$），$E_2(r) = \\dfrac{Q}{2\\pi\\varepsilon_0\\varepsilon_{r2} l r}$（$R_2 < r < R_3$）。",
+            "2. 电势差分段积分：$$U = \\int_{R_1}^{R_2} E_1\\,dr + \\int_{R_2}^{R_3} E_2\\,dr = \\frac{Q}{2\\pi\\varepsilon_0 l}\\left(\\frac{1}{\\varepsilon_{r1}}\\ln\\frac{R_2}{R_1} + \\frac{1}{\\varepsilon_{r2}}\\ln\\frac{R_3}{R_2}\\right)$$",
+            "3. 电容：$$C = \\frac{Q}{U} = \\frac{2\\pi\\varepsilon_0 l}{\\dfrac{1}{\\varepsilon_{r1}}\\ln\\dfrac{R_2}{R_1} + \\dfrac{1}{\\varepsilon_{r2}}\\ln\\dfrac{R_3}{R_2}}$$",
+            "4. 极限检验：当 $\\varepsilon_{r1}=\\varepsilon_{r2}=1$ 时，$\\ln\\frac{R_2}{R_1} + \\ln\\frac{R_3}{R_2} = \\ln\\frac{R_3}{R_1}$，退化为真空同轴圆柱电容器 $C = \\frac{2\\pi\\varepsilon_0 l}{\\ln(R_3/R_1)}$，正确。"
+          ]
+        },
+        {
+          "id": "V1",
+          "type": "独立变式题",
+          "source": "新编题（巩固 ERR-07 与串并联等效）",
+          "prompt": "面积为 $S$、间距为 $d$ 的平行板电容器，现将一块厚度为 $\\dfrac{d}{3}$、面积为 $S$、相对介电常数为 $\\varepsilon_r = 2$ 的均匀电介质板平行于极板插入其中（其余 $\\dfrac{2d}{3}$ 为空气）。\n\n1. 请用**四步法**（从设自由电荷 $\\pm Q$ 开始，注意板间 $D$ 的正确表达式！）求此时电容器的电容 $C$（用真空电容 $C_0 = \\frac{\\varepsilon_0 S}{d}$ 表示）；\n2. 如果改为将厚度为 $d$、面积为 $\\dfrac{S}{3}$、同样 $\\varepsilon_r = 2$ 的介质块垂直插入占去左边 $\\frac{1}{3}$ 面积，此时电容 $C'$ 又是 $C_0$ 的多少倍？",
+          "comparison": "第 1 问直击 ERR-07 易错点（板间 $D=Q/S$ 无分母 2）并演练叠层串联；第 2 问切换为并排并联，做直接对比。",
+          "hints": [
+            "提示 1：平行板板间 $D_1 = D_2 = \\dfrac{Q}{S}$（绝无分母 2！），空气层厚 $\\frac{2d}{3}$，介质层厚 $\\frac{d}{3}$。",
+            "提示 2：第 2 问左右两区共用同一电压 $U$，等效并联：$C' = C_{\\text{左}} + C_{\\text{右}}$。"
+          ],
+          "solution": [
+            "1. **四步法（叠层串联）**：设极板带 $\\pm Q$，板间 $D = \\dfrac{Q}{S}$；空气层 $E_1 = \\dfrac{Q}{\\varepsilon_0 S}$，介质层 $E_2 = \\dfrac{Q}{2\\varepsilon_0 S}$。",
+            "   电势差：$U = E_1\\cdot\\dfrac{2d}{3} + E_2\\cdot\\dfrac{d}{3} = \\dfrac{Qd}{\\varepsilon_0 S}\\left(\\dfrac{2}{3} + \\dfrac{1}{6}\\right) = \\dfrac{5Qd}{6\\varepsilon_0 S}$。",
+            "   故电容：$C = \\dfrac{Q}{U} = \\dfrac{6}{5}\\dfrac{\\varepsilon_0 S}{d} = 1.2 C_0$。",
+            "2. **并排并联**：左侧介质区 $C_{\\text{左}} = \\dfrac{2\\varepsilon_0 (S/3)}{d} = \\dfrac{2}{3}C_0$，右侧空气区 $C_{\\text{右}} = \\dfrac{\\varepsilon_0 (2S/3)}{d} = \\dfrac{2}{3}C_0$，总电容 $C' = C_{\\text{左}} + C_{\\text{右}} = \\dfrac{4}{3}C_0 \\approx 1.33 C_0$（并联大于串联，符合规律）。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "U2",
+      "title": "单元 2：静电场能量、能量密度积分与接/断电源能量变化",
+      "explanation": [
+        {
+          "title": "静电能量存在哪儿？宏观三连与微观能量密度",
+          "board": [
+            {
+              "label": "宏观公式（已知 C、Q、U 时直接用）",
+              "content": "$$W = \\frac{1}{2}QU = \\frac{1}{2}CU^2 = \\frac{Q^2}{2C}$$",
+              "step": 1,
+              "accent": true
+            },
+            {
+              "label": "微观公式（能量定域在电场所在的全部空间）",
+              "content": "静电场能量密度（单位体积的能量，单位 $\\text{J/m}^3$）：$$w_e = \\frac{1}{2}\\vec{D}\\cdot\\vec{E} = ==\\frac{1}{2}\\varepsilon E^2== = \\frac{D^2}{2\\varepsilon}$$空间总静电能：$$W = \\iiint_V w_e\\,dV$$",
+              "step": 2
+            }
+          ],
+          "dialogue": [
+            {
+              "role": "teacher",
+              "emoji": "🤔",
+              "text": "给电容器充电的过程，相当于把正电荷一点点从负极板搬到正极板。因为电压从 $0$ 线性升到 $U$，平均电压是一半 $\\frac{1}{2}U$，所以总功就是 $\\frac{1}{2}QU$——这 3 个宏观公式用 $Q=CU$ 互相一换就全出来了。",
+              "cta": "那这些能量到底藏在哪里？",
+              "board_step": 1
+            },
+            {
+              "role": "teacher",
+              "emoji": "💡",
+              "text": "法拉第和麦克斯韦告诉我们：能量不是贴在金属板表面，而是**弥漫在有电场的空间里**！只要某处有电场 $E$，单位体积就存着 $\\frac{1}{2}\\varepsilon E^2$ 的能量。",
+              "cta": "什么时候该用积分算，什么时候用宏观公式？",
+              "board_step": 2
+            },
+            {
+              "role": "tip",
+              "emoji": "📌",
+              "text": "记住这个分工：求电容器总能量且已知 $C$ 时直接套宏观公式；求**某局部区域**的能量、或者题目压根不是标准电容器（比如均匀带电实心球）时，就用 $W = \\iiint \\frac{1}{2}\\varepsilon E^2\\,dV$ 积分！"
+            }
+          ],
+          "plain": "有电场的地方就有能量，能量密度就是 ½εE²；把全空间有电场的地方都积起来，就得到和 ½CU² 一模一样的总能量。",
+          "analogy": "宏观公式像直接看水库总库容，微观能量密度积分像把水库切成一层层薄片，算每一层的水体积再加起来。",
+          "takeaway": "宏观三连 W = ½QU = ½CU² = Q²/(2C)；微观密度 wₑ = ½D·E = ½εE² = D²/(2ε)。"
+        },
+        {
+          "title": "插拔介质或改间距时能量怎么变？盯死不变量秒杀！",
+          "board": [
+            {
+              "label": "两大状态对照（插入电介质使 C 增大为 εᵣC₀ 为例）",
+              "content": "| 开关状态 | 不变量 | 首选能量公式 | 电容 $C$ 变化 | 静电能 $W$ 变化 | 物理原因 |\n| --- | --- | --- | --- | --- | --- |\n| **断开电源** | ==$Q$ 恒定== | ==$W = \\dfrac{Q^2}{2C}$== | $C \\uparrow$（$\\varepsilon_r$ 倍） | **$W \\downarrow$**（变为 $1/\\varepsilon_r$） | 电场力把介质往里吸，对外做正功，消耗自身静电能 |\n| **接恒压电源** | ==$U$ 恒定== | ==$W = \\dfrac{1}{2}CU^2$== | $C \\uparrow$（$\\varepsilon_r$ 倍） | **$W \\uparrow$**（变为 $\\varepsilon_r$ 倍） | 电源补充电荷做正功 $A_{\\text{源}} = \\Delta Q \\cdot U$，一半增能、一半被介质吸走 |",
+              "step": 1,
+              "accent": true
+            },
+            {
+              "label": "极板间相互作用力（虚功原理 + 避坑 ½）",
+              "content": "两极板带 $\\pm Q$ 时，正极板处在**只有负极板产生的场强** $E_- = \\frac{\\sigma}{2\\varepsilon_0} = \\frac{1}{2}E_{\\text{合}}$ 中，故吸引力大小为：$$F = Q E_- = ==\\frac{1}{2}QE== = \\frac{Q^2}{2\\varepsilon_0 S} = \\frac{CU^2}{2d}$$",
+              "step": 2
+            }
+          ],
+          "dialogue": [
+            {
+              "role": "teacher",
+              "emoji": "🤔",
+              "text": "选择填空里最爱考一类题：“把电介质插进电容器，静电场能量变大还是变小？”很多同学只背了一句“能量减小”，一进考场就掉坑！",
+              "cta": "为什么有时变大、有时变小？",
+              "board_step": 1
+            },
+            {
+              "role": "teacher",
+              "emoji": "💡",
+              "text": "关键就看**电源断没断开**！断开电源时 $Q$ 锁死了，用 $W = Q^2/(2C)$，$C$ 在分母上，所以 $C$ 变大、$W$ 反而变小；接电源时 $U$ 锁死了，用 $W = \\frac{1}{2}CU^2$，$C$ 在分子上，所以 $C$ 变大、$W$ 也跟着变大！",
+              "cta": "那极板之间的吸引力为什么有个 ½？",
+              "board_step": 2
+            },
+            {
+              "role": "warn",
+              "emoji": "⚠️",
+              "text": "千万别写 $F = QE$！板间合场强 $E$ 有一半是正极板自己产生的，电荷不能自己推自己，它只受另一块板那一半场强 $\\frac{1}{2}E$ 的拉力，所以永远是 $F = \\frac{1}{2}QE = \\frac{CU^2}{2d}$！（用虚功 $F = |\\frac{dW}{dd}|_Q$ 算出来也一模一样。）"
+            }
+          ],
+          "plain": "断电看 Q²/(2C)，通电看 ½CU²；算极板吸引力永远记住“自己不能拉自己”，只吃对方那一半场强，所以必带系数 ½。",
+          "takeaway": "断电 $Q$ 定用 $Q^2/(2C)$；通电 $U$ 定用 $\\frac{1}{2}CU^2$；极板力 $F = \\frac{1}{2}QE = \\frac{CU^2}{2d}$。"
+        }
+      ],
+      "pitfalls": [
+        {
+          "title": "审题雷区：把“接在电路中”当成“断开电源”，答案正好倒数！",
+          "trap": "看到“把电介质插入平行板电容器”就条件反射答“能量变为原来的 $\\frac{1}{\\varepsilon_r}$ 倍”，完全没看清题干写着“**接在电路（恒压电源）中**”。",
+          "fix": "动笔前先圈出题干关键词：**“接电源 / 保持电压 $U$ 不变”** $\\implies$ 选 $W = \\frac{1}{2}CU^2$（能量变为 ==$\\varepsilon_r$ 倍==）；**“充电后断开电源 / 保持电荷 $Q$ 不变”** $\\implies$ 选 $W = \\frac{Q^2}{2C}$（能量变为 ==$1/\\varepsilon_r$ 倍==）。",
+          "dialogue": [
+            {
+              "role": "warn",
+              "emoji": "🚨",
+              "text": "2021 级 B 卷填空题第 14 题就考过原模原样的题眼！题干只轻轻写了一句“接在电路中”，少看这五个字，3 分直接飞走。"
+            },
+            {
+              "role": "teacher",
+              "emoji": "🛡️",
+              "text": "以后只要看到电容器状态变化题，第一秒别管介质，先找“电源还在不在”：在就写 $U$ 恒定、不在就写 $Q$ 恒定，保你 100% 不翻车。"
+            }
+          ],
+          "plain": "电源在不在，决定电容 C 出现在分子还是分母上，结果正好差一个倒数。"
+        }
+      ],
+      "quick_checks": [
+        {
+          "id": "QC3",
+          "title": "3 秒快检：通电插介质，能量怎么变？",
+          "lead": "趁热打铁！一道真题同源 3 秒快检：平行板电容器一直连着恒压电源，把相对介电常数为 $\\varepsilon_r$ 的介质塞满板间，电场能量变成原来的多少倍？",
+          "prompt": "电容为 $C_0$ 的平板电容器始终与恒压电源相连，现将相对介电常数为 $\\varepsilon_r$ 的均匀电介质填满极板间，此时电容器储存的静电场能量是原来的？",
+          "options": [
+            "$\\varepsilon_r$ 倍",
+            "$1/\\varepsilon_r$ 倍",
+            "$\\varepsilon_r^2$ 倍"
+          ],
+          "answer": 0,
+          "explanation": "接恒压电源 → $U$ 不变，选用 $W = \\frac{1}{2}CU^2$；充满介质后 $C = \\varepsilon_r C_0$，故 $W = \\varepsilon_r W_0$（也可从能量密度 $w_e = \\frac{1}{2}\\varepsilon_0\\varepsilon_r (U/d)^2$ 一眼看出增大为 $\\varepsilon_r$ 倍）。",
+          "plain": "电压 U 不变，电容变成 εᵣ 倍，½CU² 自然直接变成 εᵣ 倍。"
+        },
+        {
+          "id": "QC4",
+          "title": "3 秒快检：带电导体球的静电能从哪儿积到哪儿？",
+          "lead": "如果要用能量密度 $w_e = \\frac{1}{2}\\varepsilon_0 E^2$ 积分求半径为 $R$、带电 $Q$ 的真空孤立导体球的总静电能，积分区间该怎么选？",
+          "prompt": "真空中半径为 $R$、带电量 $Q$ 的孤立导体球，用 $W = \\int w_e\\,dV$ 计算全空间静电场总能量时，径向积分上下限应为？",
+          "options": [
+            "$0$ 到 $R$（球内部）",
+            "$R$ 到 $\\infty$（球外部）",
+            "$0$ 到 $\\infty$（且两段场强非零）"
+          ],
+          "answer": 1,
+          "explanation": "静电平衡导体球内部 $E = 0$，能量密度 $w_e = 0$，全部静电能都储存在球外 $r \\in [R, \\infty)$ 的空间中！",
+          "plain": "导体内部没电场，自然也没能量；电场全在球外面，所以从球面 R 一直积到无穷远。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "E2",
+          "title": "例题 2：用能量密度积分求孤立带电导体球的总能量（并与宏观公式互验）",
+          "source": "来自第 15 章课件 15-4 经典模型改写",
+          "prompt": "真空中有一半径为 $R$、带电荷 $Q$ 的孤立导体球。请分别用：（1）**静电场能量密度体积分**；（2）**孤立导体电容宏观公式**，求该导体球周围静电场的静电能 $W$，并求一半能量分布在多大的半径 $r_0$ 以内。",
+          "opening": "这道题把微观积分和宏观公式放在一块儿演练，还顺带问了“一半能量分布在哪儿”——这种局部空间能量题只能用能量密度积分，咱们一起拆！",
+          "opening_emoji": "🧭",
+          "steps": [
+            {
+              "action": "写出空间场强分布与球壳体元：$r < R$ 时 $E = 0$；$r > R$ 时 $E(r) = \\frac{Q}{4\\pi\\varepsilon_0 r^2}$；取半径 $r$、厚 $dr$ 的同心薄球壳体元 $dV = 4\\pi r^2\\,dr$。",
+              "board": "$$E(r) = \\begin{cases} 0, & r < R \\\\ \\dfrac{Q}{4\\pi\\varepsilon_0 r^2}, & r > R \\end{cases}, \\qquad dV = 4\\pi r^2\\,dr$$",
+              "talk": "第一步先画清“哪里有电场”和“怎么切体元”：导体内部没电场，球外是点电荷形式；因为球对称，把球外空间切成一层层像洋葱皮一样的薄球壳，每层体积 $dV = 4\\pi r^2\\,dr$。",
+              "reason": "球对称场中 $w_e$ 仅是 $r$ 的函数，选球壳体元 $dV = 4\\pi r^2\\,dr$ 可把三重积分降为一重积分。"
+            },
+            {
+              "action": "写出能量密度并从 $R$ 积到 $\\infty$ 求总能量。",
+              "board": "$$w_e(r) = \\frac{1}{2}\\varepsilon_0 E^2 = \\frac{Q^2}{32\\pi^2\\varepsilon_0 r^4}$$\n$$W = \\int_R^\\infty w_e\\,4\\pi r^2\\,dr = \\frac{Q^2}{8\\pi\\varepsilon_0}\\int_R^\\infty \\frac{dr}{r^2} = \\frac{Q^2}{8\\pi\\varepsilon_0 R}$$",
+              "talk": "第二步代入 $w_e = \\frac{1}{2}\\varepsilon_0 E^2$ 再乘 $4\\pi r^2\\,dr$：$r^2$ 和 $r^4$ 一约剩 $1/r^2$，从 $R$ 积到 $\\infty$ 直接得出 $\\frac{Q^2}{8\\pi\\varepsilon_0 R}$！",
+              "reason": "$\\int_R^\\infty r^{-2}\\,dr = [-r^{-1}]_R^\\infty = 1/R$。"
+            },
+            {
+              "action": "用宏观公式交叉验证：孤立导体球电容 $C = 4\\pi\\varepsilon_0 R$，代入 $W = \\frac{Q^2}{2C}$。",
+              "board": "$$C = 4\\pi\\varepsilon_0 R \\implies W = \\frac{Q^2}{2C} = \\frac{Q^2}{8\\pi\\varepsilon_0 R}$$",
+              "talk": "第三步用宏观公式一验：孤立球电容 $C = 4\\pi\\varepsilon_0 R$，套进 $Q^2/(2C)$ 瞬间也是 $\\frac{Q^2}{8\\pi\\varepsilon_0 R}$——严丝合缝！",
+              "reason": "两种独立方法结果完全一致，验证积分与系数无误。"
+            },
+            {
+              "action": "求包含一半能量的球面半径 $r_0$：令 $\\int_R^{r_0} w_e\\,4\\pi r^2\\,dr = \\frac{1}{2}W$。",
+              "board": "$$\\frac{Q^2}{8\\pi\\varepsilon_0}\\left(\\frac{1}{R} - \\frac{1}{r_0}\\right) = \\frac{1}{2}\\cdot\\frac{Q^2}{8\\pi\\varepsilon_0 R} \\implies \\frac{1}{r_0} = \\frac{1}{2R} \\implies r_0 = 2R$$",
+              "talk": "最后看这个有意思的结论：把积分上限改成 $r_0$，令它等于总能量的一半，算出来居然是 $r_0 = 2R$！也就是说，全宇宙一半的静电能，都挤在紧贴球面厚度只有 $R$ 的这一小圈里。",
+              "reason": "因为 $w_e \\propto 1/r^4$ 衰减极快，静电能高度集中在强场区。"
+            }
+          ],
+          "check": "当 $r_0 \\to \\infty$ 时能量比例 $1 - R/r_0 \\to 1$；当 $r_0 = R$ 时能量为 $0$，边界完全自洽。",
+          "boundaries": "若是**均匀带电绝缘实心球**（体电荷密度 $\\rho$ 恒定），球内 $E(r) = \\frac{Qr}{4\\pi\\varepsilon_0 R^3} \\neq 0$，必须把 $0 \\to R$ 的球内能量 $\\frac{Q^2}{40\\pi\\varepsilon_0 R}$ 和球外能量 $\\frac{Q^2}{8\\pi\\varepsilon_0 R}$ 相加，总能量为 $\\frac{3Q^2}{20\\pi\\varepsilon_0 R}$！"
+        }
+      ],
+      "exercises": [
+        {
+          "id": "A2",
+          "type": "同构填步题",
+          "source": "新编题（同轴电缆静电场能量密度积分）",
+          "prompt": "一段长为 $l$、充满相对介电常数为 $\\varepsilon_r$ 的均匀介质的同轴圆柱形电容器，内圆柱半径 $R_1$，外圆筒内半径 $R_2$，极板带自由电荷 $\\pm Q$。\n\n已知两极板间场强为 $E(r) = \\dfrac{Q}{2\\pi\\varepsilon_0\\varepsilon_r l r}$（$R_1 < r < R_2$），请你补全：\n1. 写出圆柱壳体元 $dV$ 与能量密度 $w_e(r)$；\n2. 通过积分 $W = \\int_{R_1}^{R_2} w_e\\,dV$ 求出总静电场能量 $W$；\n3. 用宏观公式 $W = \\dfrac{Q^2}{2C}$ 与圆柱形电容公式交叉验证结果一致。",
+          "comparison": "与例题 2 逻辑完全同构，仅把球壳体元 $4\\pi r^2\\,dr$ 换成圆柱壳体元 $2\\pi r l\\,dr$。",
+          "hints": [
+            "提示 1：长为 $l$、半径 $r$、厚 $dr$ 的薄圆柱壳体积 $dV = 2\\pi r l\\,dr$。",
+            "提示 2：化简 $w_e\\,dV$ 时注意分子分母的 $r$ 约分后只剩 $\\dfrac{dr}{r}$，积分得 $\\ln\\dfrac{R_2}{R_1}$。"
+          ],
+          "solution": [
+            "1. 圆柱壳体元 $dV = 2\\pi r l\\,dr$；能量密度：$$w_e(r) = \\frac{1}{2}\\varepsilon_0\\varepsilon_r E^2 = \\frac{Q^2}{8\\pi^2\\varepsilon_0\\varepsilon_r l^2 r^2}$$",
+            "2. 体积分求总能量：$$W = \\int_{R_1}^{R_2} w_e\\,2\\pi r l\\,dr = \\frac{Q^2}{4\\pi\\varepsilon_0\\varepsilon_r l}\\int_{R_1}^{R_2} \\frac{dr}{r} = \\frac{Q^2}{4\\pi\\varepsilon_0\\varepsilon_r l}\\ln\\frac{R_2}{R_1}$$",
+            "3. 宏观验算：圆柱形电容 $C = \\dfrac{2\\pi\\varepsilon_0\\varepsilon_r l}{\\ln(R_2/R_1)}$，代入 $W = \\dfrac{Q^2}{2C} = \\dfrac{Q^2}{4\\pi\\varepsilon_0\\varepsilon_r l}\\ln\\dfrac{R_2}{R_1}$，完全一致！"
+          ]
+        },
+        {
+          "id": "V2",
+          "type": "独立变式题",
+          "source": "来自《习题 02》填空第 4 题改写",
+          "prompt": "一空气平行板电容器，电容为 $C$，两极板间距离为 $d$。充电后断开电源，测得两极板间的相互吸引力大小为 $F$。\n\n请用 $C, d, F$ 表示：\n1. 两极板间的电势差 $U$；\n2. 极板上所带的电荷量 $Q$；\n3. 简要说明为什么不能直接用 $F = QE = Q\\cdot\\frac{U}{d}$ 来求 $U$ 和 $Q$。",
+          "comparison": "直接对应《习题 02》高频填空原题型，重点检验极板相互作用力中的因子 $\\frac{1}{2}$ 与能量-虚功关系。",
+          "hints": [
+            "提示 1：极板间吸引力 $F = \\dfrac{1}{2}QE = \\dfrac{1}{2}Q\\cdot\\dfrac{U}{d} = \\dfrac{CU^2}{2d}$（也可用虚功 $F = \\left|\\frac{dW}{dd}\\right|_Q = \\frac{d}{dd}\\left(\\frac{Q^2 d}{2\\varepsilon_0 S}\\right)$ 推出）。",
+            "提示 2：由 $F = \\dfrac{CU^2}{2d}$ 反解 $U$，再由 $Q = CU$ 求 $Q$。"
+          ],
+          "solution": [
+            "1. 由极板间相互作用力公式 $F = \\dfrac{1}{2}QE = \\dfrac{1}{2}(CU)\\dfrac{U}{d} = \\dfrac{CU^2}{2d}$，反解得电势差：$$U = \\sqrt{\\frac{2Fd}{C}}$$",
+            "2. 极板电荷量：$$Q = CU = \\sqrt{2FCd}$$",
+            "3. **为什么不能用 $F = QE$**：板间合场强 $E = \\frac{U}{d}$ 是正、负两块极板各自产生的场强（各为 $\\frac{E}{2}$）叠加而成；正极板自身产生的电场不能对自己施力，它只受到负极板产生的场强 $\\frac{E}{2}$ 的作用，因此 $F = Q\\cdot\\frac{E}{2} = \\frac{1}{2}QE$。"
+          ]
+        }
+      ]
+    }
+  ],
+  "mixed_exercises": [
+    {
+      "id": "M1",
+      "type": "跨单元综合题",
+      "source": "新编题（K05 介质 + K06 串联电容与能量变化综合）",
+      "prompt": "一空气平行板电容器电容为 $C_0$，极板面积 $S$、间距 $d$。现向板间平行插入一块厚为 $\\dfrac{d}{2}$、面积为 $S$、相对介电常数为 $\\varepsilon_r = 3$ 的均匀电介质板。\n\n1. 求插入介质后的新电容 $C$（用 $C_0$ 表示）；\n2. **情况甲（充电至 $U_0$ 后断开电源再插入介质）**：求插入后静电场能量的变化量 $\\Delta W_1 = W_1 - W_0$（用 $C_0, U_0$ 表示），并判断能量增加还是减少；\n3. **情况乙（始终接在恒压电源 $U_0$ 上插入介质）**：求插入后静电场能量的变化量 $\\Delta W_2 = W_2 - W_0$（用 $C_0, U_0$ 表示），并求此过程中电源额外输送的电荷量 $\\Delta Q$。",
+      "comparison": "把“部分填充串联电容 + 断电/通电能量变化 + 电荷变化”完整串起来，一题检验 K05 与 K06 全部核心开关。",
+      "hints": [
+        "提示 1：上下叠层各占一半厚度，相当于 $2C_0$（空气半层）与 $6C_0$（介质半层）串联，先算出 $C = 1.5C_0$。",
+        "提示 2：情况甲 $Q = C_0 U_0$ 恒定，用 $W_1 = \\dfrac{Q^2}{2C}$；情况乙 $U = U_0$ 恒定，用 $W_2 = \\dfrac{1}{2}CU_0^2$。"
+      ],
+      "solution": [
+        "1. **新电容**：空气半层 $C_1 = 2C_0$，介质半层 $C_2 = 3\\cdot 2C_0 = 6C_0$，串联得：$$C = \\frac{C_1 C_2}{C_1 + C_2} = \\frac{12}{8}C_0 = \\frac{3}{2}C_0$$",
+        "2. **情况甲（断电，$Q = C_0 U_0$ 不变）**：初始能量 $W_0 = \\dfrac{1}{2}C_0 U_0^2$，插入后 $W_1 = \\dfrac{Q^2}{2C} = \\dfrac{C_0^2 U_0^2}{2\\cdot\\frac{3}{2}C_0} = \\dfrac{1}{3}C_0 U_0^2$。",
+        "   能量变化：$\\Delta W_1 = \\left(\\dfrac{1}{3} - \\dfrac{1}{2}\\right)C_0 U_0^2 = -\\dfrac{1}{6}C_0 U_0^2 < 0$（静电能**减少**）。",
+        "3. **情况乙（通电，$U_0$ 不变）**：插入后 $W_2 = \\dfrac{1}{2}CU_0^2 = \\dfrac{3}{4}C_0 U_0^2$。",
+        "   能量变化：$\\Delta W_2 = \\left(\\dfrac{3}{4} - \\dfrac{1}{2}\\right)C_0 U_0^2 = +\\dfrac{1}{4}C_0 U_0^2 > 0$（静电能**增加**）；电源输送电荷量 $\\Delta Q = (C - C_0)U_0 = \\dfrac{1}{2}C_0 U_0$。"
+      ]
+    },
+    {
+      "id": "M2",
+      "type": "跨单元综合题",
+      "source": "来自第 15 章电容器并联电荷重分配经典模型改写",
+      "prompt": "电容为 $C_1$ 的电容器充电至电压 $U_0$ 后与电源断开，再用导线将其与另一个原来不带电、电容为 $C_2$ 的电容器并联（两正极板相连、两负极板相连）。\n\n1. 求达到静电平衡后的共同电压 $U$ 与两电容器各自所带电荷量 $Q_1, Q_2$；\n2. 求并联前后系统总静电场能量的变化量 $\\Delta W = W_{\\text{后}} - W_{\\text{前}}$（用 $C_1, C_2, U_0$ 表示），并简要说明损失的能量去哪儿了。",
+      "comparison": "经典电荷守恒 + 能量不守恒陷阱题：检验并联等势条件与为什么静电能一定减少。",
+      "hints": [
+        "提示 1：并联后总电荷守恒 $Q_1 + Q_2 = C_1 U_0$，且两电容器共电压 $U$，即 $Q_{\\text{总}} = (C_1 + C_2)U$。",
+        "提示 2：分别写出 $W_{\\text{前}} = \\dfrac{1}{2}C_1 U_0^2$ 与 $W_{\\text{后}} = \\dfrac{1}{2}(C_1 + C_2)U^2$ 作差化简。"
+      ],
+      "solution": [
+        "1. **电荷守恒与共同电压**：总电荷 $Q_0 = C_1 U_0$，并联后总电容 $C_{\\text{总}} = C_1 + C_2$，故共同电压：$$U = \\frac{Q_0}{C_1 + C_2} = \\frac{C_1}{C_1 + C_2}U_0$$各自电量：$Q_1 = C_1 U = \\dfrac{C_1^2}{C_1 + C_2}U_0$，$Q_2 = C_2 U = \\dfrac{C_1 C_2}{C_1 + C_2}U_0$。",
+        "2. **能量变化**：$W_{\\text{前}} = \\dfrac{1}{2}C_1 U_0^2$，$W_{\\text{后}} = \\dfrac{1}{2}(C_1 + C_2)U^2 = \\dfrac{C_1^2}{2(C_1 + C_2)}U_0^2$。",
+        "   作差得：$$\\Delta W = W_{\\text{后}} - W_{\\text{前}} = -\\frac{C_1 C_2}{2(C_1 + C_2)}U_0^2 < 0$$",
+        "3. **能量去向**：导线接通瞬间有瞬态电流，损失的静电能转化为导线的**焦耳热**（以及极少量的电磁辐射能量）。"
+      ]
+    }
+  ],
+  "review_points": [
+    "电容通用四步法：设 ±Q → 求 D、E → 积分求 U → 算 C = Q/U（Q 必约掉）；平行板板间 D = Q/S 绝无分母 2。",
+    "三大电容量纲均为 [ε]×[长度]：平行板 εS/d、球形 4πεR₁R₂/(R₂-R₁)、圆柱形 2πεl/ln(R₂/R₁)；交界面平行极板为串联、垂直极板为并联。",
+    "判断能量变化先盯不变量：断电 Q 恒定用 Q²/(2C)（C 增 W 减），通电 U 恒定用 ½CU²（C 增 W 增）。",
+    "局部空间或非标准带电体用能量密度积分 W = ∭ ½εE² dV（球壳体元 4πr²dr，圆柱壳体元 2πrldr）；极板吸引力 F = ½QE = CU²/(2d) 别漏 ½。"
+  ]
+}
