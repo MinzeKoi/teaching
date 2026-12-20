@@ -180,6 +180,74 @@
           "3. 外球壳电势 $U_2=\\frac{q_1+(-4Q)}{4\\pi\\varepsilon_0(2R)}=\\frac{-2Q}{8\\pi\\varepsilon_0 R}=-\\frac{Q}{4\\pi\\varepsilon_0 R}$。"
         ]
       }
+    },
+    {
+      "id": "ERR-06",
+      "title": "错题 6：双层电介质交界面求外层内表面极化电荷漏写负号（内表面外法线方向搞反）",
+      "simulated": false,
+      "source": "D005 单元 1 独立变式题 V1（2026-12-20）",
+      "topic": "K05 电介质极化、电位移 D 与有介质高斯定理",
+      "error_type": "符号/法线方向失误",
+      "prompt": "一根半径为 $R_1$ 的无限长直金属圆柱，单位长度均匀带有自由电荷 $+\\lambda$（$\\lambda > 0$）。外部同轴紧贴包覆两层均匀各向同性电介质：内层（$R_1 < r < R_2$）相对介电常数为 $\\varepsilon_{r1}$，外层（$R_2 < r < R_3$）相对介电常数为 $\\varepsilon_{r2}$，$r > R_3$ 为真空。求：（1）各区域 $D(r), E(r)$；（2）交界面 $r = R_2$ 处的 $\\sigma'_{1\\text{外}}$、$\\sigma'_{2\\text{内}}$ 与净极化电荷面密度 $\\sigma'_{\\text{净}}$；（3）$\\varepsilon_{r1} > \\varepsilon_{r2}$ 时判断交界面净极化电荷正负。",
+      "user_attempt": "正确求出 $D(r)=\\frac{\\lambda}{2\\pi r}$、$E_1, E_2$ 及 $\\sigma'_{1\\text{外}} = \\frac{(\\varepsilon_{r1}-1)\\lambda}{2\\pi\\varepsilon_{r1}R_2}$；但写外层内表面时漏写负号，写成 $\\sigma'_{2\\text{内}} = \\frac{(\\varepsilon_{r2}-1)\\lambda}{2\\pi\\varepsilon_{r2}R_2}$，且未化简 $\\sigma'_{\\text{净}}$；第（1）问初列高斯面曾把自由电荷写成 $\\pi R_1^2 h \\lambda$（混用体密度公式）并漏写真空区 $r > R_3$ 的 $E_3(r)$。",
+      "wrong_step": "计算外层电介质内表面（$r = R_2$）极化电荷面密度 $\\sigma'_{2\\text{内}} = \\vec{P}_2\\cdot\\hat{n}_2$ 时，未把外法线取为指向轴心的 $-\\hat{e}_r$，导致 $\\sigma'_{2\\text{内}}$ 漏掉负号。",
+      "cause": "对“外法线 $\\hat{n}$ 永远从该电介质内部指向外部”的空间方向不够敏感：对包覆在 $R_2 < r < R_3$ 的外层介质而言，$r = R_2$ 是它的内壁，离开介质必须指向轴心（$-\\hat{e}_r$），与径向向外的 $\\vec{P}_2$ 反向。",
+      "first_step": "算任意介质表面 $\\sigma'$ 前，先标出电场线是“穿入”还是“穿出”该介质面：穿入必为负（$-P$），穿出必为正（$+P$）。",
+      "correction": [
+        "1. 高斯面（半径 $r$、高 $h$）内自由电荷为线密度乘长度 $\\sum q_0 = \\lambda h$，得 $D(r) = \\frac{\\lambda}{2\\pi r}$，三区场强分别为 $E_1 = \\frac{\\lambda}{2\\pi\\varepsilon_0\\varepsilon_{r1}r}$、$E_2 = \\frac{\\lambda}{2\\pi\\varepsilon_0\\varepsilon_{r2}r}$、$E_3 = \\frac{\\lambda}{2\\pi\\varepsilon_0 r}$。",
+        "2. 在交界面 $r=R_2$：内层外表面电场线穿出（$\\hat{n}_1 = +\\hat{e}_r$），$\\sigma'_{1\\text{外}} = +\\frac{\\varepsilon_{r1}-1}{\\varepsilon_{r1}}\\frac{\\lambda}{2\\pi R_2}$；外层内表面电场线穿入（$\\hat{n}_2 = -\\hat{e}_r$），$\\sigma'_{2\\text{内}} = -\\frac{\\varepsilon_{r2}-1}{\\varepsilon_{r2}}\\frac{\\lambda}{2\\pi R_2}$。",
+        "3. 净极化电荷面密度：$$\\sigma'_{\\text{净}} = \\sigma'_{1\\text{外}} + \\sigma'_{2\\text{内}} = \\left(\\frac{1}{\\varepsilon_{r2}} - \\frac{1}{\\varepsilon_{r1}}\\right)\\frac{\\lambda}{2\\pi R_2}$$ 当 $\\varepsilon_{r1} > \\varepsilon_{r2}$ 时 $\\sigma'_{\\text{净}} > 0$（且 $E_2 > E_1$，电场线变密，印证交界面带正电）。"
+      ],
+      "mastery": "未掌握",
+      "redo_dates": [
+        "2026-12-22",
+        "2026-12-26"
+      ],
+      "redo": {
+        "prompt": "半径为 $R_1$ 的导体球带自由电荷 $+Q$，球外紧贴两层同心均匀电介质球壳：内层（$R_1 < r < R_2$）相对介电常数 $\\varepsilon_{r1} = 2$，外层（$R_2 < r < R_3$）相对介电常数 $\\varepsilon_{r2} = 5$。求交界面 $r = R_2$ 处的 $\\sigma'_{1\\text{外}}$、$\\sigma'_{2\\text{内}}$ 与净极化电荷面密度 $\\sigma'_{\\text{净}}$，并判断其正负。",
+        "hints": [
+          "提示 1：在 $r = R_2$ 处，电场线从内层穿出（$\\sigma'_{1\\text{外}} > 0$），同时穿入外层（$\\sigma'_{2\\text{内}} < 0$）。",
+          "提示 2：直接套 $\\sigma'_{\\text{净}} = \\left(\\frac{1}{\\varepsilon_{r2}} - \\frac{1}{\\varepsilon_{r1}}\\right)\\frac{Q}{4\\pi R_2^2}$ 复核正负号。"
+        ],
+        "solution": [
+          "1. $D(R_2) = \\frac{Q}{4\\pi R_2^2}$。内层外表面 $\\sigma'_{1\\text{外}} = +\\frac{2-1}{2}\\frac{Q}{4\\pi R_2^2} = +\\frac{Q}{8\\pi R_2^2}$；外层内表面 $\\sigma'_{2\\text{内}} = -\\frac{5-1}{5}\\frac{Q}{4\\pi R_2^2} = -\\frac{Q}{5\\pi R_2^2}$。",
+          "2. 交界面净极化电荷：$\\sigma'_{\\text{净}} = \\left(\\frac{1}{5} - \\frac{1}{2}\\right)\\frac{Q}{4\\pi R_2^2} = -\\frac{3Q}{40\\pi R_2^2} < 0$（带负极化电荷；因 $\\varepsilon_{r2} > \\varepsilon_{r1}$，穿过界面后场强变小、电场线变疏，印证交界面吸收电场线带负电）。"
+        ]
+      }
+    },
+    {
+      "id": "ERR-07",
+      "title": "错题 7：平行板电容器板间电位移误套单板公式 D = Q/(2S)（多除因子 2）",
+      "simulated": false,
+      "source": "D005 单元 2 独立变式题 V2（2026-12-20）",
+      "topic": "K05 电介质极化、电位移 D 与有介质高斯定理",
+      "error_type": "概念/模型混淆",
+      "prompt": "面积为 $S$、间距为 $d$ 的平行板电容器，断开电源且极板带固定自由电荷 $+Q$ 和 $-Q$，板间平行插入厚 $d_1$、相对介电常数为 $\\varepsilon_r$ 的均匀电介质板（其余 $d - d_1$ 为空气）。求空气层 $D_1, E_1$、介质层 $D_2, E_2$ 及两极板电势差 $U$。",
+      "user_attempt": "写为 $D_1 = \\frac{Q}{2S}$、$E_1 = \\frac{Q}{2S\\varepsilon_0}$、$D_2 = \\frac{Q}{2S}$、$E_2 = \\frac{Q}{2S\\varepsilon_0\\varepsilon_r}$，进而得出 $U = \\frac{Q}{2S\\varepsilon_0}\\left(d - d_1 + \\frac{d_1}{\\varepsilon_r}\\right)$。",
+      "wrong_step": "把平行板电容器板间的电位移写成了 $D = \\frac{Q}{2S}$ 而非 $D = \\frac{Q}{S}$，全题（1）问结果整体少了一倍。",
+      "cause": "将“单块无限大带电平面两侧场强 $E = \\frac{\\sigma}{2\\varepsilon_0}$”与“平行板电容器两异号导体板之间的叠加场强 $E = \\frac{\\sigma}{\\varepsilon_0}$（或导体内侧高斯扁盒 $D = \\sigma$）”混淆。",
+      "first_step": "对平行板电容器永远记住：两块异号板在板间同向叠加（$\\frac{\\sigma}{2}+\\frac{\\sigma}{2}=\\sigma$），或取一底面在导体板内部（$D=0$）的高斯扁盒，立得 $D = \\sigma = \\frac{Q}{S}$，**绝对没有分母 2**。",
+      "correction": [
+        "1. 取一底面在正导体极板内部（$D=0$）、另一底面在板间的高斯扁盒，由有介质高斯定理 $D\\cdot\\Delta S = \\sigma\\Delta S$ 得 $D_1 = D_2 = \\sigma = \\frac{Q}{S}$。",
+        "2. 空气层 $E_1 = \\frac{Q}{\\varepsilon_0 S}$，介质层 $E_2 = \\frac{Q}{\\varepsilon_0\\varepsilon_r S}$。",
+        "3. 两极板电势差：$$U = E_1(d - d_1) + E_2 d_1 = \\frac{Q}{\\varepsilon_0 S}\\left(d - d_1 + \\frac{d_1}{\\varepsilon_r}\\right)$$ 极限检验：当 $d_1 = 0$ 时退化为真空平行板电容器 $U = \\frac{Qd}{\\varepsilon_0 S} = \\frac{Q}{C_0}$。"
+      ],
+      "mastery": "未掌握",
+      "redo_dates": [
+        "2026-12-22",
+        "2026-12-26"
+      ],
+      "redo": {
+        "prompt": "面积为 $S$、间距为 $d$ 的平行板电容器带固定自由电荷 $\\pm Q$，板间紧贴填满两层不同均匀电介质：厚 $d_1$ 的 $\\varepsilon_{r1}$ 与厚 $d_2$（$d_1 + d_2 = d$）的 $\\varepsilon_{r2}$。求两层中的 $D_1, D_2, E_1, E_2$ 及电容 $C = Q/U$。",
+        "hints": [
+          "提示 1：板间由两块异号极板共同产生，高斯扁盒一端在导体内（$D=0$），故 $D_1 = D_2 = \\frac{Q}{S}$（没有分母 2！）。",
+          "提示 2：写出 $U = E_1 d_1 + E_2 d_2$ 后代入 $C = Q/U$，再用 $\\varepsilon_{r1}=\\varepsilon_{r2}=1$ 验证是否退化为 $\\frac{\\varepsilon_0 S}{d}$。"
+        ],
+        "solution": [
+          "1. $D_1 = D_2 = \\frac{Q}{S}$，$E_1 = \\frac{Q}{\\varepsilon_0\\varepsilon_{r1} S}$，$E_2 = \\frac{Q}{\\varepsilon_0\\varepsilon_{r2} S}$。",
+          "2. $U = \\frac{Q}{\\varepsilon_0 S}\\left(\\frac{d_1}{\\varepsilon_{r1}} + \\frac{d_2}{\\varepsilon_{r2}}\\right)$，故 $C = \\frac{Q}{U} = \\frac{\\varepsilon_0 S}{d_1/\\varepsilon_{r1} + d_2/\\varepsilon_{r2}}$（极限检验 $\\varepsilon_{r1}=\\varepsilon_{r2}=1 \\Rightarrow C = \\frac{\\varepsilon_0 S}{d}$，完全正确）。"
+        ]
+      }
     }
   ]
 }
