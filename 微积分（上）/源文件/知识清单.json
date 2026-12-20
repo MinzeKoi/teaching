@@ -181,7 +181,7 @@
       "module": "导数与微分",
       "title": "导数定义、单侧导数、可导与连续关系及分段函数求参数",
       "priority": "高",
-      "status": "掌握待测",
+      "status": "学习中",
       "prerequisites": [
         "K04"
       ],
@@ -199,7 +199,7 @@
       "module": "导数与微分",
       "title": "基本求导公式、复合函数链式法则与反函数求导",
       "priority": "高",
-      "status": "掌握待测",
+      "status": "学习中",
       "prerequisites": [
         "K06"
       ],
@@ -217,7 +217,7 @@
       "module": "导数与微分",
       "title": "隐函数求导、对数求导法与微分形式不变性",
       "priority": "高",
-      "status": "掌握待测",
+      "status": "已掌握",
       "prerequisites": [
         "K07"
       ],
