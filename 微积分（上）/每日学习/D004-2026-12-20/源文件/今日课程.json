@@ -1,0 +1,513 @@
+{
+  "kind": "day",
+  "doc_id": "calc-d004-2026-12-20",
+  "title": "D004：参数方程/极坐标二阶导、高阶导数与阶段一验收",
+  "date": "2026-12-20",
+  "mode": "复习模式 · 冲 90+",
+  "duration": "90–120 分钟",
+  "goals": [
+    "彻底钉死参数方程二阶导必须「再除以 $x'(t)$」的铁律，拿到星形线/摆线/对数参数方程能一次算对",
+    "掌握极坐标曲线 $r=r(\\theta)$ 转参数方程求直角坐标切线的完整流程（攻克华工真题高频三叶玫瑰线）",
+    "熟记常用 $n$ 阶导数公式，会用「裂项」与「莱布尼茨低次多项式截断」速算高阶导数",
+    "完成阶段一（第 1–2 章）综合小测，顺手验收 D003 反函数二阶导与极限配凑边界"
+  ],
+  "prerequisites": [
+    "K07 复合求导与反函数二阶导",
+    "初等函数导数表与三角恒等变形",
+    "D003 错题复盘（ERR-08 / ERR-09）"
+  ],
+  "completion_criteria": "刷完本节卡片并完成全部 6 道实战/综合题（支持 Typst / LaTeX / 答案在图片上）；切「展开全部」截图并附图发回即可批改并正式为阶段一收官。",
+  "map": {
+    "title": "今日复习路线（阶段一收官）",
+    "steps": [
+      {
+        "title": "参数方程二阶导",
+        "detail": "先算 y'_x，再对 t 求导并除以 x'(t)"
+      },
+      {
+        "title": "极坐标切线",
+        "detail": "r(θ) → (r cosθ, r sinθ) 无缝套参数"
+      },
+      {
+        "title": "高阶导数与莱布尼茨",
+        "detail": "四大公式 + 裂项 + 低次多项式截断"
+      },
+      {
+        "title": "阶段一综合验收",
+        "detail": "星形线/玫瑰线真题 + 第 1–2 章联动"
+      }
+    ]
+  },
+  "intro_dialogue": [
+    {
+      "role": "teacher",
+      "emoji": "👋",
+      "text": "欢迎来到阶段一（第 1–2 章）的收官日！昨天 D003 的隐函数和对数求导你已经稳拿「已掌握」了，今天咱们把第二章最后两块硬骨头——**参数方程/极坐标求导（K09）**和**高阶导数（K10）**一口气啃下来。"
+    },
+    {
+      "role": "teacher",
+      "emoji": "🎯",
+      "text": "先透个底：华工历年微积分（上）真题几乎年年考**参数方程二阶导**或**极坐标三叶玫瑰线切线**，计算量不大但特别容易在「漏除 $x'(t)$」上白白丢分。左边黑板放干净公式和真题，右边我一步步带你过，卡住随时点「? 没懂这句」！"
+    }
+  ],
+  "units": [
+    {
+      "id": "U1",
+      "title": "单元 1：参数方程二阶导与极坐标切线（K09）",
+      "explanation": [
+        {
+          "title": "参数方程二阶导：为什么必须再除以一个 x'(t)？",
+          "board": [
+            {
+              "label": "一阶导数（斜率）",
+              "content": "设 $\\begin{cases} x = \\varphi(t) \\\\ y = \\psi(t) \\end{cases}$（$\\varphi'(t) \\neq 0$），则\n$$\\frac{dy}{dx} = \\frac{dy/dt}{dx/dt} = ==\\frac{\\psi'(t)}{\\varphi'(t)}==$$",
+              "step": 1,
+              "accent": true
+            },
+            {
+              "label": "二阶导数（铁律公式）",
+              "content": "把一阶导数 $y'_x$ 看成关于 $t$ 的新函数，再对 $x$ 求导：\n$$\\frac{d^2y}{dx^2} = \\frac{d}{dx}\\left(\\frac{dy}{dx}\\right) = \\frac{\\frac{d}{dt}\\left(\\frac{dy}{dx}\\right)}{==\\varphi'(t)==} = \\frac{\\psi''(t)\\varphi'(t) - \\psi'(t)\\varphi''(t)}{[\\varphi'(t)]^3}$$",
+              "step": 2
+            }
+          ],
+          "dialogue": [
+            {
+              "role": "teacher",
+              "emoji": "🤔",
+              "text": "一阶导数 $\\frac{dy}{dx} = \\frac{y'_t}{x'_t}$ 大家闭着眼都会，但一到二阶导就很容易顺手把 $y'_x$ 直接对 $t$ 求导交卷——你想想，对 $t$ 求导算出来的是啥？",
+              "cta": "那是斜率对时间 t 的变化率",
+              "board_step": 1
+            },
+            {
+              "role": "teacher",
+              "emoji": "💡",
+              "text": "没错！题目要的是斜率对**横坐标 $x$** 的变化率 $\\frac{d(y'_x)}{dx}$，不是对 $t$ 的变化率！按链式法则 $\\frac{d}{dx} = \\frac{d}{dt} \\cdot \\frac{dt}{dx}$，所以对 $t$ 求完导后，**必须再除以 $x'(t)$**。",
+              "cta": "好像和昨天反函数二阶导很像？",
+              "board_step": 2
+            },
+            {
+              "role": "tip",
+              "emoji": "✨",
+              "text": "太敏锐了！昨天 D003 咱们补讲反函数二阶导 $(f^{-1})''(y) = -\\frac{f''(x)}{[f'(x)]^3}$ 时，那个「三次方」就是因为对 $y$ 求导多乘了 $\\frac{dx}{dy} = \\frac{1}{f'(x)}$。本质和今天参数二阶导分母变成 $[x'(t)]^3$ **完全是同一个底层逻辑**！考场上直接记「先化简 $y'_x$，再对 $t$ 求导，最后除以 $x'(t)$」，比硬背分子展开式快一倍。"
+            }
+          ],
+          "plain": "一阶导数算完之后是一个关于 t 的式子；求二阶导就是把它当成新的 y，再套一遍参数求导公式：分子对 t 求导，分母照样除以 x'(t)。",
+          "analogy": "把 t 当成时间，x 是你走的水平距离。斜率每秒变多少（对 t 求导），除以你每秒水平走多远（x'(t)），才是每米水平距离斜率变多少（对 x 求导）。",
+          "takeaway": "求参数二阶导：先把 y'_x 化到最简，对 t 求导后千万记得除以 x'(t)！"
+        },
+        {
+          "title": "极坐标曲线求切线：零新公式，直接变参数方程",
+          "board": [
+            {
+              "label": "极坐标 → 参数方程（以 θ 为参数）",
+              "content": "给定极坐标曲线 $r = r(\\theta)$，利用坐标变换写成参数方程：\n$$\\begin{cases} x(\\theta) = ==r(\\theta)\\cos\\theta== \\\\ y(\\theta) = ==r(\\theta)\\sin\\theta== \\end{cases}$$",
+              "step": 1,
+              "accent": true
+            },
+            {
+              "label": "切点与切线斜率（直角坐标形式）",
+              "content": "在 $\\theta = \\theta_0$ 处：\n1. 切点：$(x_0, y_0) = (r(\\theta_0)\\cos\\theta_0,\\; r(\\theta_0)\\sin\\theta_0)$\n2. 斜率：$k = \\left.\\frac{dy}{dx}\\right|_{\\theta=\\theta_0} = \\frac{r'(\\theta_0)\\sin\\theta_0 + r(\\theta_0)\\cos\\theta_0}{r'(\\theta_0)\\cos\\theta_0 - r(\\theta_0)\\sin\\theta_0}$\n3. 切线方程：$y - y_0 = k(x - x_0)$",
+              "step": 2
+            }
+          ],
+          "dialogue": [
+            {
+              "role": "teacher",
+              "emoji": "🧭",
+              "text": "华工期末卷特别喜欢考极坐标切线，比如三叶玫瑰线 $r = a\\sin 3\\theta$ 或心形线。很多人看到 $r$ 和 $\\theta$ 就慌，以为要背一套新公式。",
+              "cta": "其实不用背新公式？",
+              "board_step": 1
+            },
+            {
+              "role": "teacher",
+              "emoji": "✍️",
+              "text": "完全不用！你只需要写下 $x = r(\\theta)\\cos\\theta, y = r(\\theta)\\sin\\theta$，把 $\\theta$ 当成刚才的参数 $t$，用乘法法则分别算出 $x'(\\theta)$ 和 $y'(\\theta)$，一除就是斜率 $k$！",
+              "cta": "算具体点的时候有什么提速技巧？",
+              "board_step": 2
+            },
+            {
+              "role": "tip",
+              "emoji": "📌",
+              "text": "小技巧：如果题目只求某一个具体点（比如 $\\theta = \\frac{\\pi}{4}$）的切线，**别费劲把 $y'(\\theta)/x'(\\theta)$ 化简成复杂的三角恒等式**！直接把 $\\theta_0$ 代进 $x'(\\theta_0)$ 和 $y'(\\theta_0)$ 算出两个纯数字再相除，又快又不容易算错。"
+            }
+          ],
+          "plain": "极坐标方程求切线就是披了马甲的参数方程：把 r(θ) 分别乘 cosθ 和 sinθ 变成 x(θ)、y(θ)，算出切点坐标和斜率 y'/x'，套点斜式收工。",
+          "analogy": "就像把导航里的「东偏北 45° 走 3 公里」翻译成「往东走 x、往北走 y」，翻译完就能直接用直角坐标的尺子量斜率。",
+          "takeaway": "极坐标求切线三步：写 (x,y) 参数式 → 代 θ₀ 算切点与 y'(θ₀)/x'(θ₀) → 写点斜式。"
+        }
+      ],
+      "pitfalls": [
+        {
+          "title": "参数方程二阶导的三大高频翻车现场",
+          "trap": "1. **直接上下各求二阶导**：误写成 $\\frac{d^2y}{dx^2} = \\frac{y''(t)}{x''(t)}$（彻底错！）；\n2. **忘记除以 $x'(t)$**：算出 $y'_x$ 后直接对 $t$ 求导就当成 $\\frac{d^2y}{dx^2}$ 交卷；\n3. **极坐标切线只算了斜率没算直角切点**，或把 $(r_0, \\theta_0)$ 当成 $(x_0, y_0)$ 代入点斜式。",
+          "fix": "1. 每次写二阶导前，先在草稿纸上默写骨架：$\\frac{d^2y}{dx^2} = \\frac{(y'_x)'_t}{==x'(t)==}$；\n2. 算出 $y'_x$ 后**先化简**再求二阶导（如约去公因式、化为 $\\tan t$ 或 $\\cot\\frac{t}{2}$）；\n3. 极坐标切点必须老老实实算 $x_0 = r_0\\cos\\theta_0,\\; y_0 = r_0\\sin\\theta_0$。",
+          "dialogue": [
+            {
+              "role": "warn",
+              "emoji": "🚨",
+              "text": "这三条踩坑里，第 2 条（忘除 $x'(t)$）是考场失分率最高的！因为你算完 $(y'_x)'_t$ 之后式子看着已经挺像答案了，一顺手就画句号。"
+            },
+            {
+              "role": "teacher",
+              "emoji": "🛡️",
+              "text": "防呆办法特别简单：写完 $\\frac{d^2y}{dx^2} =$ 的一瞬间，**先把大分数线和分母 $x'(t)$ 写上**，再去填分子 $(y'_x)'_t$，这样绝对不会漏。"
+            }
+          ],
+          "plain": "先画分数线、先填分母 x'(t)，再对一阶导数求导填分子，养成肌肉记忆就不可能漏除。"
+        }
+      ],
+      "quick_checks": [
+        {
+          "id": "QC1",
+          "title": "3 秒快检：参数方程二阶导防漏除测试",
+          "lead": "来，3 秒验一下肌肉记忆！瞄一眼左边黑板，这个参数方程在 $t=1$ 处的二阶导数是多少？",
+          "prompt": "设参数方程 $\\begin{cases} x = t^2 \\\\ y = t^3 \\end{cases}$（$t > 0$），则 $\\left.\\frac{d^2y}{dx^2}\\right|_{t=1}$ 等于？",
+          "options": [
+            "$\\frac{3}{2}$（忘了除以 $x'(t)$）",
+            "$3$（误用 $y''(t)/x''(t)$）",
+            "$\\frac{3}{4}$"
+          ],
+          "answer": 2,
+          "explanation": "一阶导 $\\frac{dy}{dx} = \\frac{3t^2}{2t} = \\frac{3}{2}t$；二阶导 $\\frac{d^2y}{dx^2} = \\frac{(\\frac{3}{2}t)'_t}{x'(t)} = \\frac{3/2}{2t} = \\frac{3}{4t}$。代入 $t=1$ 得 $\\frac{3}{4}$。",
+          "plain": "y'_x = 3t/2 对 t 求导是 3/2，再除以 x'(t) = 2t，在 t=1 时就是 (3/2)/2 = 3/4。"
+        },
+        {
+          "id": "QC2",
+          "title": "3 秒快检：顺手验收 D003 反函数二阶导",
+          "lead": "昨天 D003 咱们专门补讲了反函数二阶导的「负号 + 三次方」，趁热打铁 3 秒验收一下！",
+          "prompt": "已知可逆函数 $y = f(x)$ 满足 $f(0) = 1,\\; f'(0) = 2,\\; f''(0) = 4$，则反函数 $x = f^{-1}(y)$ 在 $y = 1$ 处的二阶导数 $(f^{-1})''(1)$ 等于？",
+          "options": [
+            "$-1$",
+            "$-\\frac{1}{2}$",
+            "$\\frac{1}{2}$"
+          ],
+          "answer": 1,
+          "explanation": "由 $y=1$ 反解得 $x=0$。套公式 $(f^{-1})''(y) = -\\frac{f''(x)}{[f'(x)]^3}$，代入 $x=0$ 得 $-\\frac{4}{2^3} = -\\frac{4}{8} = -\\frac{1}{2}$。",
+          "plain": "别忘了分母是 f'(0) 的三次方 2³=8，且前面带负号，所以是 -4/8 = -1/2。"
+        }
+      ],
+      "widgets": [
+        {
+          "title": "交互实验：拖动 θ 观察三叶玫瑰线 r = sin(3θ) 的切点与切线",
+          "caption": "拖动滑块改变极角 θ（特别留意 θ = 45° = π/4 处），实时观察极坐标点 (x, y) 与直角坐标切线斜率 k = y'(θ)/x'(θ)",
+          "dialogue": [
+            {
+              "role": "teacher",
+              "emoji": "🎛️",
+              "text": "三叶玫瑰线 $r = \\sin(3\\theta)$ 在华工真题里出现过至少三次！你先把左边黑板的滑块拖到 `θ = 45° (π/4)`，看看切点是不是正好落在 `(0.50, 0.50)`、斜率是不是刚好等于 `0.50`？",
+              "cta": "看到了！再拖到 30° 试试"
+            },
+            {
+              "role": "tip",
+              "emoji": "👀",
+              "text": "拖到 `θ = 30° (π/6)` 时 $r = \\sin 90^\\circ = 1$ 是花瓣尖端，切线刚好垂直于极径方向；再拖到 `θ = 60° (π/3)` 时花瓣回到原点。亲眼看过这朵花，待会儿做真题算斜率心里就特别有数！"
+            }
+          ],
+          "plain": "三叶玫瑰线 r = sin(3θ) 在 θ = π/4 处，r = √2/2，切点 (1/2, 1/2)，切线斜率 k = 1/2。",
+          "html": "<div id='w-rose-box' style='display:flex;flex-direction:column;gap:10px;'>\n  <style>\n    :root[data-theme='dark'] .custom-widget #w-rose-svg { background: var(--surface) !important; }\n    :root[data-theme='dark'] .custom-widget #w-rose-readout { background: var(--surface) !important; color: var(--text) !important; border-color: var(--border) !important; }\n  </style>\n  <div style='display:flex;flex-wrap:wrap;gap:10px;align-items:center;'>\n    <label style='font-size:0.9rem;color:var(--text);'>极角 θ：<input id='w-rose-slider' type='range' min='5' max='175' step='1' value='45' style='vertical-align:middle;accent-color:var(--accent);'></label>\n    <button type='button' id='w-rose-snap' style='border:1px solid var(--border);background:var(--accent-soft);color:var(--accent);border-radius:999px;padding:3px 10px;font-size:0.8rem;font-weight:700;cursor:pointer;'>定位 θ = π/4 (45°)</button>\n  </div>\n  <div id='w-rose-readout' style='font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:0.84rem;color:var(--text);background:var(--surface);padding:6px 10px;border-radius:8px;border:1px solid var(--border);line-height:1.5;'></div>\n  <svg id='w-rose-svg' viewBox='0 0 360 280' role='img' aria-label='三叶玫瑰线 r=sin(3θ) 切线演示' style='width:100%;max-width:440px;background:var(--surface);border:1px solid var(--border);border-radius:10px;'>\n    <line x1='20' y1='150' x2='340' y2='150' style='stroke:var(--muted);stroke-width:1.2;stroke-opacity:0.6;'/>\n    <line x1='180' y1='15' x2='180' y2='265' style='stroke:var(--muted);stroke-width:1.2;stroke-opacity:0.6;'/>\n    <text x='328' y='144' font-size='11' style='fill:var(--muted);'>x</text>\n    <text x='186' y='26' font-size='11' style='fill:var(--muted);'>y</text>\n    <path id='w-rose-curve' fill='none' style='stroke:var(--accent);stroke-width:2.2;'/>\n    <line id='w-rose-ray' stroke-dasharray='4 4' style='stroke:var(--amber);stroke-width:1.4;'/>\n    <line id='w-rose-tan' style='stroke:var(--warn);stroke-width:2.2;'/>\n    <circle id='w-rose-pt' r='5.5' style='fill:var(--warn);stroke:var(--surface);stroke-width:1.5;'/>\n  </svg>\n  <script>\n    (() => {\n      const cx = 180, cy = 150, scale = 110;\n      const curve = document.getElementById('w-rose-curve');\n      const ray = document.getElementById('w-rose-ray');\n      const tanLine = document.getElementById('w-rose-tan');\n      const pt = document.getElementById('w-rose-pt');\n      const slider = document.getElementById('w-rose-slider');\n      const snap = document.getElementById('w-rose-snap');\n      const readout = document.getElementById('w-rose-readout');\n      let d = '';\n      for (let deg = 0; deg <= 180; deg += 1) {\n        const th = deg * Math.PI / 180;\n        const r = Math.sin(3 * th);\n        const sx = cx + r * Math.cos(th) * scale;\n        const sy = cy - r * Math.sin(th) * scale;\n        d += (deg === 0 ? 'M ' : ' L ') + sx.toFixed(1) + ' ' + sy.toFixed(1);\n      }\n      curve.setAttribute('d', d + ' Z');\n      function update() {\n        const deg = parseFloat(slider.value);\n        const th = deg * Math.PI / 180;\n        const r = Math.sin(3 * th);\n        const dr = 3 * Math.cos(3 * th);\n        const x = r * Math.cos(th);\n        const y = r * Math.sin(th);\n        const dx = dr * Math.cos(th) - r * Math.sin(th);\n        const dy = dr * Math.sin(th) + r * Math.cos(th);\n        const sx = cx + x * scale;\n        const sy = cy - y * scale;\n        pt.setAttribute('cx', sx.toFixed(1));\n        pt.setAttribute('cy', sy.toFixed(1));\n        ray.setAttribute('x1', cx);\n        ray.setAttribute('y1', cy);\n        ray.setAttribute('x2', sx.toFixed(1));\n        ray.setAttribute('y2', sy.toFixed(1));\n        const len = Math.hypot(dx, dy) || 1;\n        const ux = (dx / len) * 68;\n        const uy = (-dy / len) * 68;\n        tanLine.setAttribute('x1', (sx - ux).toFixed(1));\n        tanLine.setAttribute('y1', (sy - uy).toFixed(1));\n        tanLine.setAttribute('x2', (sx + ux).toFixed(1));\n        tanLine.setAttribute('y2', (sy + uy).toFixed(1));\n        const kStr = Math.abs(dx) < 1e-4 ? '∞（竖直切线）' : (dy / dx).toFixed(2);\n        readout.textContent = `θ = ${deg}° | r = ${r.toFixed(2)} | 切点 (${x.toFixed(2)}, ${y.toFixed(2)}) | 斜率 k = ${kStr}`;\n      }\n      slider.addEventListener('input', update);\n      snap.addEventListener('click', () => { slider.value = '45'; update(); });\n      update();\n    })();\n  </script>\n</div>"
+        }
+      ],
+      "examples": [
+        {
+          "id": "E1",
+          "title": "例题 1：星形线的参数方程二阶导",
+          "source": "来自 2023–2024-1 B 卷第 10 题真题",
+          "prompt": "已知参数方程 $\\begin{cases} x = a\\cos^3 t \\\\ y = a\\sin^3 t \\end{cases}$（$a > 0,\\; t \\in (0, \\frac{\\pi}{2})$），求 $\\left.\\frac{d^2y}{dx^2}\\right|_{t=\\frac{\\pi}{4}}$。",
+          "opening": "这是华工 2023–2024-1 B 卷第 10 题原题！记住咱们刚才的策略：**一阶导先化简到最干净，二阶导先写分母 $x'(t)$**。想好第一步后点下面跟我核对！",
+          "opening_emoji": "🧭",
+          "steps": [
+            {
+              "emoji": "🔍",
+              "action": "先求一阶导数并化简：$\\frac{dy}{dx} = \\frac{3a\\sin^2 t \\cos t}{-3a\\cos^2 t \\sin t} = -\\tan t$。",
+              "board": "$$x'(t) = -3a\\cos^2 t\\sin t, \\quad y'(t) = 3a\\sin^2 t\\cos t$$\n$$\\frac{dy}{dx} = \\frac{y'(t)}{x'(t)} = \\frac{3a\\sin^2 t\\cos t}{-3a\\cos^2 t\\sin t} = -\\tan t$$",
+              "talk": "第一步分别对 $t$ 求导（别忘了 $\\cos t$ 求导带负号），上下约掉 $3a\\sin t\\cos t$，立刻化简成一个清爽到极点的 $-\\tan t$！",
+              "reason": "先化简一阶导数，能大幅降低二阶求导的计算量。",
+              "plain": "分子分母同时约掉 3a·sin t·cos t，剩下的就是 -sin t / cos t = -tan t。"
+            },
+            {
+              "emoji": "✍️",
+              "action": "套二阶导公式（千万别漏除以 $x'(t)$）：$\\frac{d^2y}{dx^2} = \\frac{(-\\tan t)'_t}{x'(t)} = \\frac{-\\sec^2 t}{-3a\\cos^2 t\\sin t} = \\frac{1}{3a\\cos^4 t\\sin t}$。",
+              "board": "$$\\frac{d^2y}{dx^2} = \\frac{\\frac{d}{dt}(-\\tan t)}{x'(t)} = \\frac{-\\sec^2 t}{-3a\\cos^2 t\\sin t} = \\frac{1}{3a\\cos^4 t\\sin t}$$",
+              "talk": "第二步最关键：先把分母 $x'(t) = -3a\\cos^2 t\\sin t$ 抄下来，分子写 $(-\\tan t)' = -\\sec^2 t = -\\frac{1}{\\cos^2 t}$。两个负号抵消，合并成 $\\frac{1}{3a\\cos^4 t\\sin t}$！",
+              "reason": "对 $x$ 再求导必须除以 $x'(t)$；$\\sec^2 t = 1/\\cos^2 t$ 与分母 $\\cos^2 t$ 合并为 $\\cos^4 t$。",
+              "plain": "负负得正，sec²t 挪到分母就是 cos²t，和原来的 cos²t 乘一块变成 cos⁴t。"
+            },
+            {
+              "emoji": "✅",
+              "action": "代入 $t = \\frac{\\pi}{4}$：$\\cos\\frac{\\pi}{4} = \\sin\\frac{\\pi}{4} = \\frac{\\sqrt{2}}{2}$，算得 $\\left.\\frac{d^2y}{dx^2}\\right|_{t=\\frac{\\pi}{4}} = \\frac{4\\sqrt{2}}{3a}$。",
+              "board": "$$\\left.\\frac{d^2y}{dx^2}\\right|_{t=\\frac{\\pi}{4}} = \\frac{1}{3a \\cdot (\\frac{\\sqrt{2}}{2})^4 \\cdot \\frac{\\sqrt{2}}{2}} = \\frac{1}{3a \\cdot \\frac{1}{4} \\cdot \\frac{\\sqrt{2}}{2}} = \\frac{8}{3\\sqrt{2}a} = \\frac{4\\sqrt{2}}{3a}$$",
+              "talk": "最后代入 $t = \\frac{\\pi}{4}$：$(\frac{\\sqrt{2}}{2})^4 = \\frac{1}{4}$，再乘 $\\frac{\\sqrt{2}}{2}$ 是 $\\frac{\\sqrt{2}}{8}$，取倒数有理化得 $\\frac{4\\sqrt{2}}{3a}$，稳拿满分！",
+              "reason": "最后一步统一化简有理化分母。",
+              "plain": "8 除以 √2 等于 4√2，所以最终答案是 4√2 / (3a)。"
+            }
+          ],
+          "check": "星形线第一象限呈向下凸（凹向上）形态，故二阶导数必为正值，$\\frac{4\\sqrt{2}}{3a} > 0$ 符号合理。",
+          "boundaries": "若题目给的 $t$ 落在第二象限（如 $t = \\frac{3\\pi}{4}$），需注意 $\\cos t$ 和 $\\sin t$ 的符号，切勿盲目去绝对值。"
+        }
+      ],
+      "exercises": [
+        {
+          "id": "Q1",
+          "type": "同构填步题",
+          "source": "新编题（摆线经典款）",
+          "prompt": "设摆线的参数方程为 $\\begin{cases} x = 2(t - \\sin t) \\\\ y = 2(1 - \\cos t) \\end{cases}$（$t \\in (0, 2\\pi)$）。\n(1) 求 $\\frac{dy}{dx}$ 并利用半角公式化简为 $\\cot\\frac{t}{2}$；\n(2) 求 $\\frac{d^2y}{dx^2}$ 及其在 $t = \\frac{\\pi}{2}$ 处的值。",
+          "comparison": "与例题 1 同构，先化简一阶导再套二阶导公式，重点检验是否记得除以 $x'(t)$。",
+          "hints": [
+            "提示 1：$x'(t) = 2(1 - \\cos t) = 4\\sin^2\\frac{t}{2}$，$y'(t) = 2\\sin t = 4\\sin\\frac{t}{2}\\cos\\frac{t}{2}$。",
+            "提示 2：$\\frac{d}{dt}\\left(\\cot\\frac{t}{2}\\right) = -\\frac{1}{2}\\csc^2\\frac{t}{2}$，别忘了再除以 $x'(t) = 4\\sin^2\\frac{t}{2}$！"
+          ],
+          "solution": [
+            "1. $x'(t) = 2(1-\\cos t) = 4\\sin^2\\frac{t}{2}$，$y'(t) = 2\\sin t = 4\\sin\\frac{t}{2}\\cos\\frac{t}{2}$，故 $\\frac{dy}{dx} = \\frac{4\\sin\\frac{t}{2}\\cos\\frac{t}{2}}{4\\sin^2\\frac{t}{2}} = \\cot\\frac{t}{2}$。",
+            "2. $\\frac{d^2y}{dx^2} = \\frac{\\frac{d}{dt}(\\cot\\frac{t}{2})}{x'(t)} = \\frac{-\\frac{1}{2}\\csc^2\\frac{t}{2}}{4\\sin^2\\frac{t}{2}} = -\\frac{1}{8\\sin^4\\frac{t}{2}}$。",
+            "3. 当 $t = \\frac{\\pi}{2}$ 时，$\\sin\\frac{\\pi}{4} = \\frac{\\sqrt{2}}{2}$，$\\sin^4\\frac{\\pi}{4} = \\frac{1}{4}$，故 $\\left.\\frac{d^2y}{dx^2}\\right|_{t=\\frac{\\pi}{2}} = -\\frac{1}{8 \\cdot \\frac{1}{4}} = -\\frac{1}{2}$。"
+          ]
+        },
+        {
+          "id": "Q2",
+          "type": "独立变式题",
+          "source": "来自 2021–2022-1 B 卷第 3 题 & 2022–2023-1 B 卷第 11 题真题",
+          "prompt": "求极坐标方程给出的三叶玫瑰线 $r = a\\sin(3\\theta)$（$a > 0$）上对应于 $\\theta = \\frac{\\pi}{4}$ 的点处的切线方程（直角坐标形式）。",
+          "comparison": "华工真题原题！把极坐标写成参数方程后，直接代入 $\\theta = \\frac{\\pi}{4}$ 算切点和斜率最快。",
+          "hints": [
+            "提示 1：写出 $x(\\theta) = a\\sin(3\\theta)\\cos\\theta$，$y(\\theta) = a\\sin(3\\theta)\\sin\\theta$，先代入 $\\theta = \\frac{\\pi}{4}$ 算出切点 $(x_0, y_0)$。",
+            "提示 2：注意 $\\sin\\frac{3\\pi}{4} = \\frac{\\sqrt{2}}{2}$，而 $\\cos\\frac{3\\pi}{4} = -\\frac{\\sqrt{2}}{2}$（负号别漏！）；分别算出 $x'(\\frac{\\pi}{4})$ 与 $y'(\\frac{\\pi}{4})$ 再相除得斜率 $k$。"
+          ],
+          "solution": [
+            "1. 转化为参数方程：$x(\\theta) = a\\sin(3\\theta)\\cos\\theta$，$y(\\theta) = a\\sin(3\\theta)\\sin\\theta$。",
+            "2. 求切点：当 $\\theta = \\frac{\\pi}{4}$ 时，$\\sin\\frac{3\\pi}{4} = \\frac{\\sqrt{2}}{2}$，$\\cos\\frac{\\pi}{4} = \\sin\\frac{\\pi}{4} = \\frac{\\sqrt{2}}{2}$，故 $x_0 = \\frac{a}{2},\\; y_0 = \\frac{a}{2}$。",
+            "3. 求斜率：$x'(\\theta) = a[3\\cos(3\\theta)\\cos\\theta - \\sin(3\\theta)\\sin\\theta]$，$y'(\\theta) = a[3\\cos(3\\theta)\\sin\\theta + \\sin(3\\theta)\\cos\\theta]$。代入 $\\theta = \\frac{\\pi}{4}$（$\\cos\\frac{3\\pi}{4} = -\\frac{\\sqrt{2}}{2}$）得：$x'(\\frac{\\pi}{4}) = a(-\\frac{3}{2} - \\frac{1}{2}) = -2a$，$y'(\\frac{\\pi}{4}) = a(-\\frac{3}{2} + \\frac{1}{2}) = -a$，故斜率 $k = \\frac{-a}{-2a} = \\frac{1}{2}$。",
+            "4. 切线方程：$y - \\frac{a}{2} = \\frac{1}{2}\\left(x - \\frac{a}{2}\\right)$，化简得 $y = \\frac{1}{2}x + \\frac{a}{4}$（或 $2x - 4y + a = 0$）。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "U2",
+      "title": "单元 2：高阶导数与莱布尼茨公式（K10）",
+      "explanation": [
+        {
+          "title": "四大核心 n 阶导公式 + 裂项/降幂预处理",
+          "board": [
+            {
+              "label": "必背 4 组 n 阶导数公式（顺手纠偏你笔记 2.4.4 一处小漏）",
+              "content": "1. $(e^{ax})^{(n)} = ==a^n== e^{ax}$\n2. $(\\sin(kx+b))^{(n)} = ==k^n== \\sin\\left(kx + b + n\\frac{\\pi}{2}\\right)$（$\\cos$ 同理）\n3. $\\left(\\frac{1}{ax+b}\\right)^{(n)} = \\frac{==(-1)^n n! a^n==}{(ax+b)^{n+1}}$\n4. $[\\ln(ax+b)]^{(n)} = \\left(\\frac{a}{ax+b}\\right)^{(n-1)} = \\frac{(-1)^{n-1}(n-1)! a^n}{(ax+b)^n}$",
+              "step": 1,
+              "accent": true
+            },
+            {
+              "label": "高阶导数两大预处理招式",
+              "content": "- **有理分式先裂项**：例如 $\\frac{1}{x^2-1} = \\frac{1}{2}\\left(\\frac{1}{x-1} - \\frac{1}{x+1}\\right)$，再套公式 3。\n- **三角高次先降幂**：例如 $\\sin^2 x = \\frac{1 - \\cos 2x}{2}$，再套公式 2。",
+              "step": 2
+            }
+          ],
+          "dialogue": [
+            {
+              "role": "teacher",
+              "emoji": "📌",
+              "text": "求 $n$ 阶导数千万别傻傻地一次次硬求！90% 的题都能靠左边黑板这 4 组母公式一步出通项。顺便帮你抓个小虫：你 Obsidian 笔记 2.4.4 里写 $(\\sin kx)^{(n)}$ 时，括号里面漏写了个 $k$，记得补成 $\\sin(kx + n\\frac{\\pi}{2})$ 哦！",
+              "cta": "好险！那碰到复杂分式或 sin²x 呢？",
+              "board_step": 1
+            },
+            {
+              "role": "teacher",
+              "emoji": "💡",
+              "text": "遇到分母能因式分解的分式（比如 $\\frac{1}{x^2-3x+2}$），先**裂项成一次分母的和差**；遇到 $\\sin^2 x$、$\\cos^3 x$，先**降幂成一次三角函数**。拆完直接套上面 4 条公式，两行秒杀！",
+              "board_step": 2
+            }
+          ],
+          "plain": "高阶导数的本质是「变形 + 套母表」：分式先裂项、三角先降幂，变成 ax+b 的一次线性结构后直接套四大公式。",
+          "analogy": "就像叠乐高：把怪模怪样的积木拆成 4 种标准基础块，每块都有现成的 n 阶导说明书。",
+          "takeaway": "求 n 阶导先看能不能裂项或降幂；链式系数每次求导掉出一个 a，n 阶就掉出 aⁿ。"
+        },
+        {
+          "title": "莱布尼茨公式：把低次多项式当 u，3 项直接截断！",
+          "board": [
+            {
+              "label": "莱布尼茨乘积求导公式",
+              "content": "$$(u \\cdot v)^{(n)} = \\sum_{k=0}^{n} ==C_n^k==\\, u^{(k)} v^{(n-k)}$$\n记忆法：完全长得像二项式展开 $(u+v)^n$，只不过把「乘方」换成「求导阶数」（$0$ 阶导即函数本身）。",
+              "step": 1,
+              "accent": true
+            },
+            {
+              "label": "选 u 铁律：谁容易求导归零，谁当 u！",
+              "content": "若 $u(x)$ 是 $m$ 次多项式（如 $x^2$），则 $k > m$ 时 $u^{(k)} \\equiv ==0==$。\n例如 $u = x^2$ 时，无论 $n$ 是 $10$ 还是 $100$，展开式最多只剩 **$k=0, 1, 2$ 这 3 项**！",
+              "step": 2
+            }
+          ],
+          "dialogue": [
+            {
+              "role": "teacher",
+              "emoji": "🤔",
+              "text": "遇到两个函数相乘求 $n$ 阶导，比如 $x^2 e^{2x}$ 或者 $x^2 \\ln(1+x)$，没法裂项也没法降幂怎么办？这时候莱布尼茨公式就出场了。",
+              "cta": "那那么多求和项怎么算得完？",
+              "board_step": 1
+            },
+            {
+              "role": "teacher",
+              "emoji": "💡",
+              "text": "妙就妙在**截断**！把低次多项式（比如 $x^2$）设为 $u$：求一次是 $2x$，求两次是 $2$，从三次往后全是 $0$！所以哪怕题目要你求 100 阶导数，实际真正要写的也就前 3 项！",
+              "board_step": 2
+            },
+            {
+              "role": "tip",
+              "emoji": "🎯",
+              "text": "如果题目更仁慈，只让你求**某一点（比如 $x=0$）**的 $n$ 阶导数 $y^{(n)}(0)$，那 $x^2$ 在 $x=0$ 时 $u(0)=0, u'(0)=0$，连 $k=0, 1$ 都死了，**只剩 $k=2$ 一项**，三秒出答案！"
+            }
+          ],
+          "plain": "莱布尼茨公式就是把多项式挑出来当 u，让它求几次导自己归零，剩下的另一半 v 套四大公式就行。",
+          "analogy": "就像接力赛：u 是个跑三步就自动下场的短跑选手，所以整场接力永远只需要算前 3 棒。",
+          "takeaway": "莱布尼茨公式永远把低次多项式设成 u；求 x=0 处的 n 阶导只留常数非零项。"
+        }
+      ],
+      "pitfalls": [
+        {
+          "title": "高阶导数的两个阴沟翻船点",
+          "trap": "1. 对 $\\frac{1}{1-2x}$ 求 $n$ 阶导时，套公式忘了内层系数 $a = -2$ 也要带负号，错写成 $\\frac{(-1)^n n! 2^n}{(1-2x)^{n+1}}$；\n2. 算 $[\\ln(1+x)]^{(n)}$ 时把阶数搞混，错写成 $(-1)^n n!$（其实第一次求导已经变成 $\\frac{1}{1+x}$，后面只剩 $n-1$ 次求导！）。",
+          "fix": "1. 记死 $\\left(\\frac{1}{ax+b}\\right)^{(n)} = \\frac{(-1)^n n! \\cdot ==a^n==}{(ax+b)^{n+1}}$，当 $a = -2$ 时 $(-1)^n (-2)^n = ==2^n==$（负负得正！）；\n2. $\\ln(1+x)$ 求 $n$ 阶导 = $\\frac{1}{1+x}$ 求 ==$n-1$== 阶导，所以阶乘是 $(n-1)!$、符号是 $(-1)^{n-1}$。",
+          "dialogue": [
+            {
+              "role": "warn",
+              "emoji": "🚨",
+              "text": "特别是 $\\frac{1}{1-x}$ 和 $\\frac{1}{1-2x}$ 这种带负号的，很多同学背熟了 $\\frac{1}{x}$ 的 $(-1)^n$，结果忘了内层求导还会再吐出一个负号！"
+            },
+            {
+              "role": "teacher",
+              "emoji": "🛡️",
+              "text": "最稳的防错验算方法：**顺手代 $n=1$ 验一下一阶导**！比如 $\\left(\\frac{1}{1-2x}\\right)' = \\frac{2}{(1-2x)^2}$ 是正的，如果你写出来的通项代 $n=1$ 是负的，立刻就能抓出符号错！"
+            }
+          ],
+          "plain": "写完任何 n 阶导通项后，花 2 秒代入 n=1 和 n=2 核对符号和系数，能拦截 99% 的低级错误。"
+        }
+      ],
+      "quick_checks": [
+        {
+          "id": "QC3",
+          "title": "3 秒快检：带负号的分式 n 阶导",
+          "lead": "用刚才教的「代 $n=1$ 秒验符号」法，3 秒选出 $\\left(\\frac{1}{1-2x}\\right)^{(n)}$ 的正确结果！",
+          "prompt": "函数 $y = \\frac{1}{1 - 2x}$ 的 $n$ 阶导数 $y^{(n)}$ 等于？",
+          "options": [
+            "$\\frac{(-1)^n 2^n n!}{(1-2x)^{n+1}}$",
+            "$\\frac{2^n n!}{(1-2x)^{n+1}}$",
+            "$\\frac{2^n (n-1)!}{(1-2x)^{n+1}}$"
+          ],
+          "answer": 1,
+          "explanation": "取 $a = -2$，$(-1)^n a^n = (-1)^n (-2)^n = 2^n$。也可以代 $n=1$ 秒验：$y' = \\frac{2}{(1-2x)^2} > 0$，立刻排除带 $(-1)^n$ 的 A。",
+          "plain": "代 n=1 一眼看出一阶导是正的 +2/(1-2x)²，所以通项前面不可能带 (-1)^n。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "E2",
+          "title": "例题 2：莱布尼茨公式求乘积的 n 阶导数",
+          "source": "新编题（真题高频款）",
+          "prompt": "设 $y = x^2 e^{2x}$，求 $y^{(n)}$，并求 $y^{(20)}(0)$。",
+          "opening": "看到「二次多项式 × 指数函数」求 $n$ 阶导，条件反射就是莱布尼茨公式！先把谁设为 $u$、谁设为 $v$？想好点下面对答案。",
+          "opening_emoji": "🧭",
+          "steps": [
+            {
+              "emoji": "🔍",
+              "action": "令 $u = x^2,\\; v = e^{2x}$，列出 $u$ 的非零各阶导与 $v$ 的 $m$ 阶导。",
+              "board": "令 $u = x^2,\\; v = e^{2x}$：\n- $u^{(0)} = x^2,\\; u' = 2x,\\; u'' = 2,\\; u^{(k)} = 0\\;(k \\ge 3)$\n- $v^{(m)} = 2^m e^{2x}$",
+              "talk": "第一步选 $u = x^2$（因为求到三阶就归零），$v = e^{2x}$（每求一次导吐出一个 $2$）。把前 3 项列整齐，接下来直接往公式里填！",
+              "reason": "低次多项式作 $u$ 可在 $k=2$ 后截断。",
+              "plain": "u 只有 0 阶、1 阶、2 阶活下来，v 的 m 阶导就是 2^m e^(2x)。"
+            },
+            {
+              "emoji": "✍️",
+              "action": "套莱布尼茨公式展开 $k = 0, 1, 2$ 三项并提取公因式 $2^{n-2}e^{2x}$。",
+              "board": "$$\\begin{aligned} y^{(n)} &= C_n^0 x^2 \\cdot 2^n e^{2x} + C_n^1 (2x) \\cdot 2^{n-1} e^{2x} + C_n^2 \\cdot 2 \\cdot 2^{n-2} e^{2x} \\\\ &= 2^{n-2} e^{2x} \\left[ 4x^2 + 4nx + n(n-1) \\right] \\quad (n \\ge 2) \\end{aligned}$$",
+              "talk": "第二步代入 $k=0,1,2$：注意 $C_n^0=1,\\; C_n^1=n,\\; C_n^2=\\frac{n(n-1)}{2}$。第三项里的 $\\frac{n(n-1)}{2}$ 刚好和 $u''=2$ 约掉分母 $2$，提个 $2^{n-2}e^{2x}$ 出来就非常漂亮！",
+              "reason": "组合数与 $2$ 的幂次合并化简，避免凌乱。",
+              "plain": "把三项里共同的 2^(n-2)·e^(2x) 提出来，括号里就剩 4x² + 4nx + n(n-1)。"
+            },
+            {
+              "emoji": "✅",
+              "action": "代入 $n = 20,\\; x = 0$ 得 $y^{(20)}(0) = 2^{18} \\cdot 20 \\cdot 19 = 380 \\cdot 2^{18}$。",
+              "board": "$$y^{(20)}(0) = 2^{18} \\cdot e^0 \\cdot [0 + 0 + 20 \\times 19] = 380 \\cdot 2^{18}$$",
+              "talk": "最后求 $y^{(20)}(0)$ 时，前两项含 $x$ 全变成 $0$，只剩常数项 $n(n-1) = 380$ 乘外面的 $2^{18}$。保留 $380 \\cdot 2^{18}$ 即可，不用硬算大数！",
+              "reason": "$x=0$ 使 $k=0,1$ 项消失，仅保留 $k=2$ 项。",
+              "plain": "x=0 时 4x² 和 4nx 都归零，只剩 20×19×2^18。"
+            }
+          ],
+          "check": "代 $n=2$ 核对：$y' = (2x+2x^2)e^{2x}$，$y'' = (2+8x+4x^2)e^{2x}$；通项代 $n=2$ 得 $2^0 e^{2x}(4x^2+8x+2)$，完全吻合！",
+          "boundaries": "若题目只问 $y^{(20)}(0)$ 而没问一般 $y^{(n)}(x)$，考场上可以直接只算 $k=2$ 那一项，省去写前两项的时间。"
+        }
+      ],
+      "exercises": [
+        {
+          "id": "Q3",
+          "type": "同构填步题",
+          "source": "新编题（裂项求高阶导）",
+          "prompt": "设 $f(x) = \\frac{1}{x^2 - 3x + 2}$，先将 $f(x)$ 拆成部分分式，再求其 $n$ 阶导数 $f^{(n)}(x)$。",
+          "comparison": "典型的「先裂项再套母表」题型，最后记得代 $n=1$ 验符号。",
+          "hints": [
+            "提示 1：分母因式分解 $x^2 - 3x + 2 = (x-1)(x-2)$，裂项为 $\\frac{1}{x-2} - \\frac{1}{x-1}$。",
+            "提示 2：直接套 $\\left(\\frac{1}{x-a}\\right)^{(n)} = \\frac{(-1)^n n!}{(x-a)^{n+1}}$。"
+          ],
+          "solution": [
+            "1. 裂项：$f(x) = \\frac{1}{(x-2)(x-1)} = \\frac{1}{x-2} - \\frac{1}{x-1}$。",
+            "2. 分别套公式求 $n$ 阶导：$f^{(n)}(x) = (-1)^n n! \\left[ \\frac{1}{(x-2)^{n+1}} - \\frac{1}{(x-1)^{n+1}} \\right]$。",
+            "3. 检验 $n=1$：$f'(x) = -\\frac{1}{(x-2)^2} + \\frac{1}{(x-1)^2} = \\frac{-(x-1)^2+(x-2)^2}{(x-2)^2(x-1)^2} = \\frac{-2x+3}{(x^2-3x+2)^2}$，与直接求导完全一致。"
+          ]
+        },
+        {
+          "id": "Q4",
+          "type": "独立变式题",
+          "source": "新编题（莱布尼茨求特定点高阶导）",
+          "prompt": "设 $y = x^2 \\ln(1 + x)$，求 $y^{(n)}(0)$（其中 $n \\ge 3$）。",
+          "comparison": "与例题 2 同样把 $x^2$ 设为 $u$，但只求 $x=0$ 处的值，可直接锁定唯一非零项！",
+          "hints": [
+            "提示 1：令 $u = x^2,\\; v = \\ln(1+x)$。在 $x=0$ 处，$u(0) = 0,\\; u'(0) = 0,\\; u''(0) = 2$，其余高阶导全为 $0$。",
+            "提示 2：只剩 $k=2$ 项 $C_n^2 \\cdot 2 \\cdot v^{(n-2)}(0)$，再注意 $[\\ln(1+x)]^{(m)} = \\frac{(-1)^{m-1}(m-1)!}{(1+x)^m}$，这里 $m = n-2$。"
+          ],
+          "solution": [
+            "1. 令 $u = x^2,\\; v = \\ln(1+x)$，由莱布尼茨公式 $y^{(n)}(x) = \\sum_{k=0}^{2} C_n^k u^{(k)} v^{(n-k)}$。",
+            "2. 在 $x = 0$ 处，$u(0)=0,\\; u'(0)=0,\\; u''(0)=2$，故仅剩 $k=2$ 一项：$y^{(n)}(0) = C_n^2 \\cdot 2 \\cdot v^{(n-2)}(0) = n(n-1) v^{(n-2)}(0)$。",
+            "3. 由 $[\\ln(1+x)]^{(m)} = \\frac{(-1)^{m-1}(m-1)!}{(1+x)^m}$，取 $m = n-2 \\ge 1$ 得 $v^{(n-2)}(0) = (-1)^{n-3}(n-3)!$。",
+            "4. 合并得 $y^{(n)}(0) = (-1)^{n-3} n(n-1)(n-3)! = \\frac{(-1)^{n-1} n!}{n-2}$（写 $(-1)^{n-3}$ 与 $(-1)^{n-1}$ 等价）。"
+          ]
+        }
+      ]
+    }
+  ],
+  "mixed_exercises": [
+    {
+      "id": "M1",
+      "type": "阶段一综合验收 · 参数方程二阶导",
+      "source": "新编题（华工高频对数/反三角参数款）",
+      "prompt": "设参数方程 $\\begin{cases} x = \\ln(1 + t^2) \\\\ y = t - \\arctan t \\end{cases}$（$t > 0$），求：\n(1) $\\frac{dy}{dx}$；\n(2) $\\frac{d^2y}{dx^2}$ 及其在 $t = 1$ 处的值。",
+      "comparison": "综合复合求导（K07）与参数方程二阶导（K09），一阶导化简后会极其清爽，最怕二阶导忘除 $x'(t)$。",
+      "hints": [
+        "提示 1：$x'(t) = \\frac{2t}{1+t^2}$，$y'(t) = 1 - \\frac{1}{1+t^2} = \\frac{t^2}{1+t^2}$，上下同乘 $(1+t^2)$ 即可秒化简。",
+        "提示 2：一阶导化简得 $\\frac{t}{2}$，再对 $t$ 求导得 $\\frac{1}{2}$，千万记得再除以 $x'(t) = \\frac{2t}{1+t^2}$！"
+      ],
+      "solution": [
+        "1. $x'(t) = \\frac{2t}{1+t^2}$，$y'(t) = 1 - \\frac{1}{1+t^2} = \\frac{t^2}{1+t^2}$，故 $\\frac{dy}{dx} = \\frac{y'(t)}{x'(t)} = \\frac{t^2}{2t} = \\frac{t}{2}$（$t > 0$）。",
+        "2. $\\frac{d^2y}{dx^2} = \\frac{\\frac{d}{dt}(\\frac{t}{2})}{x'(t)} = \\frac{\\frac{1}{2}}{\\frac{2t}{1+t^2}} = \\frac{1 + t^2}{4t}$。",
+        "3. 代入 $t = 1$，得 $\\left.\\frac{d^2y}{dx^2}\\right|_{t=1} = \\frac{1 + 1}{4} = \\frac{1}{2}$。"
+      ]
+    },
+    {
+      "id": "M2",
+      "type": "阶段一综合验收 · 极限与导数定义联动（防复发）",
+      "source": "来自 2021–2022-1 B 卷第十题真题改写",
+      "prompt": "设 $f(x)$ 在 $x = 0$ 处可导，且 $\\lim_{x \\to 0} \\left( \\frac{\\sin 3x}{x^3} + \\frac{f(x)}{x^2} \\right) = 0$，求 $f(0)$ 与 $f'(0)$。（提示：回顾 D003 的 `ERR-09`，切勿在抽象函数或减法里乱做等价替换！）",
+      "comparison": "跨第一章极限与第二章导数定义的华工经典压轴填空/解答母题，同时为明天 D005 泰勒展开求 $f''(0)$ 埋伏笔。",
+      "hints": [
+        "提示 1：两边同乘 $x^2$（当 $x \\to 0$ 时 $x^2 \\to 0$），先把 $\\frac{f(x)}{x^2}$ 解放出来，利用 $\\lim_{x \\to 0} \\frac{\\sin 3x}{x} = 3$ 算出 $f(0)$。",
+        "提示 2：把 $f(0) = -3$ 代回去，原式两边同乘 $x$，拆成 $\\frac{\\sin 3x - 3x}{x^2} + \\frac{f(x) - f(0)}{x}$。注意 $\\lim_{x \\to 0} \\frac{\\sin 3x - 3x}{x^2} = 0$（可用洛必达或夹逼/二倍角验证），从而直接得到 $f'(0)$。"
+      ],
+      "solution": [
+        "1. 求 $f(0)$：因为 $f(x)$ 在 $x=0$ 处可导必连续，且原极限为 $0$，两边同乘 $x^2$ 得\n$$\\lim_{x \\to 0} \\left( \\frac{\\sin 3x}{x} + f(x) \\right) = 0 \\implies 3 + f(0) = 0 \\implies f(0) = -3$$",
+        "2. 求 $f'(0)$：原极限两边同乘 $x$，并配凑 $f(0) = -3$：\n$$\\lim_{x \\to 0} \\left( \\frac{\\sin 3x - 3x}{x^2} + \\frac{f(x) - f(0)}{x} \\right) = 0$$\n因为 $\\lim_{x \\to 0} \\frac{\\sin 3x - 3x}{x^2} = 0$，且 $\\lim_{x \\to 0} \\frac{f(x) - f(0)}{x} = f'(0)$，故 $0 + f'(0) = 0 \\implies f'(0) = 0$。",
+        "（彩蛋预告：如果题目多给「二阶可导」并追问 $f''(0)$，明天 D005 学完泰勒展开就能 3 秒算出 $f''(0) = 9$！）"
+      ]
+    }
+  ],
+  "review_points": [
+    "参数方程二阶导铁律：先化简 y'_x，再写分数线与分母 x'(t)，最后填分子 (y'_x)'_t。",
+    "极坐标求切线无需新公式：写 x = r(θ)cosθ, y = r(θ)sinθ，代 θ₀ 算切点和 y'(θ₀)/x'(θ₀) 最稳。",
+    "高阶导数三板斧：四大母公式 + 裂项/降幂预处理 + 莱布尼茨把低次多项式设成 u（记得代 n=1 验符号）。",
+    "阶段一收官自检：做完本节 6 题并抽刷同步练习册 3 道参数二阶导 + 2 道高阶导数，明天 D005 正式进入第三章（补齐 3.2 洛必达法则与泰勒求极限）。"
+  ]
+}
