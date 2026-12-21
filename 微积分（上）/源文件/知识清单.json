@@ -235,7 +235,7 @@
       "module": "导数与微分",
       "title": "参数方程与极坐标曲线的一阶、二阶导数及切线方程",
       "priority": "高",
-      "status": "掌握待测",
+      "status": "学习中",
       "prerequisites": [
         "K07"
       ],
@@ -253,7 +253,7 @@
       "module": "导数与微分",
       "title": "高阶导数与莱布尼茨公式",
       "priority": "中",
-      "status": "掌握待测",
+      "status": "学习中",
       "prerequisites": [
         "K07"
       ],

@@ -265,6 +265,128 @@
           "3. 故原式 $= (-4) \\times 2 = -8$。"
         ]
       }
+    },
+    {
+      "id": "ERR-10",
+      "title": "错题 10：摆线参数方程二阶导——半角公式写反、链式求导乘反且分母抄成 y'(t)",
+      "simulated": false,
+      "source": "D004 每日课程 Q1（2026-12-20）",
+      "topic": "K09 参数方程二阶导",
+      "error_type": "公式记忆/计算失误",
+      "prompt": "设摆线 $\\begin{cases} x = 2(t - \\sin t) \\\\ y = 2(1 - \\cos t) \\end{cases}$（$t \\in (0, 2\\pi)$），求 $\\frac{dy}{dx}$ 与 $\\left.\\frac{d^2y}{dx^2}\\right|_{t=\\frac{\\pi}{2}}$。",
+      "user_attempt": "(1) 将 $1-\\cos t$ 误写成 $2\\cos^2\\frac{t}{2}$ 后直接写 $\\cot\\frac{t}{2}$；(2) 将 $(\\cot\\frac{t}{2})'$ 错算成 $-2\\csc^2\\frac{t}{2}$，且分母 $dx/dt$ 误抄成 $y'(t)=2\\sin t$，得到 $-2$。",
+      "wrong_step": "三处连环失误：① 混淆半角公式 $1-\\cos t = 2\\sin^2\\frac{t}{2}$ 与 $1+\\cos t = 2\\cos^2\\frac{t}{2}$；② $(\\cot\\frac{t}{2})'$ 链式法则内层导数是 $\\frac{1}{2}$ 而非 $2$；③ 二阶导分母 $dx/dt$ 误抄成了 $y'(t)=2\\sin t$。",
+      "cause": "基本三角半角公式不熟，且求参数方程二阶导时未先写清 $x'(t)$ 并核对分母来源。",
+      "first_step": "先在旁边框出 $x'(t) = 2(1-\\cos t) = 4\\sin^2\\frac{t}{2}$ 备用，写二阶导时先画分数线填分母 $x'(t)$。",
+      "correction": "1. $x'(t)=4\\sin^2\\frac{t}{2},\\; y'(t)=4\\sin\\frac{t}{2}\\cos\\frac{t}{2} \\implies \\frac{dy}{dx}=\\cot\\frac{t}{2}$。\n2. $\\frac{d^2y}{dx^2} = \\frac{-\\frac{1}{2}\\csc^2\\frac{t}{2}}{4\\sin^2\\frac{t}{2}} = -\\frac{1}{8\\sin^4\\frac{t}{2}}$。\n3. 代入 $t=\\frac{\\pi}{2}$ 得 $-\\frac{1}{8\\cdot\\frac{1}{4}} = -\\frac{1}{2}$。",
+      "mastery": "未掌握",
+      "redo_dates": [
+        "2026-12-23",
+        "2026-12-26"
+      ],
+      "redo": {
+        "prompt": "设摆线 $\\begin{cases} x = a(t - \\sin t) \\\\ y = a(1 - \\cos t) \\end{cases}$（$a>0$），求 $\\left.\\frac{d^2y}{dx^2}\\right|_{t=\\frac{\\pi}{2}}$。",
+        "hints": [
+          "提示 1：牢记 $1-\\cos t = 2\\sin^2\\frac{t}{2}$，先框出 $x'(t) = 2a\\sin^2\\frac{t}{2}$。",
+          "提示 2：$(\\cot\\frac{t}{2})' = -\\frac{1}{2}\\csc^2\\frac{t}{2}$，再除以 $x'(t)$。"
+        ],
+        "solution": [
+          "1. $\\frac{dy}{dx} = \\frac{a\\sin t}{a(1-\\cos t)} = \\cot\\frac{t}{2}$。",
+          "2. $\\frac{d^2y}{dx^2} = \\frac{-\\frac{1}{2}\\csc^2\\frac{t}{2}}{2a\\sin^2\\frac{t}{2}} = -\\frac{1}{4a\\sin^4\\frac{t}{2}}$。",
+          "3. 代入 $t=\\frac{\\pi}{2}$ 得 $-\\frac{1}{a}$。"
+        ]
+      }
+    },
+    {
+      "id": "ERR-11",
+      "title": "错题 11：极坐标三叶玫瑰线切线——斜率公式把 x'(θ) 与 y'(θ) 分子分母颠倒",
+      "simulated": false,
+      "source": "D004 每日课程 Q2（2021–2022-1 / 2022–2023-1 B 卷真题）",
+      "topic": "K09 极坐标曲线切线",
+      "error_type": "公式套用/符号计算失误",
+      "prompt": "求三叶玫瑰线 $r = a\\sin(3\\theta)$（$a>0$）上对应于 $\\theta = \\frac{\\pi}{4}$ 处的直角坐标切线方程。",
+      "user_attempt": "参数式与切点 $(\\frac{a}{2}, \\frac{a}{2})$ 均正确，但计算 $\\frac{dy}{dx}$ 时把 $x'(\\theta)$ 写到分子、$y'(\\theta)$ 写到分母，且代值时误算出斜率 $-2$，得 $y-\\frac{a}{2}=-2(x-\\frac{a}{2})$。",
+      "wrong_step": "写 $\\frac{dy}{dx}=\\frac{dy/d\\theta}{dx/d\\theta}$ 时顺手把 $x'(\\theta)$ 放到了分子、$y'(\\theta)$ 放到了分母，且代值时符号出错。",
+      "cause": "参数式里 $x$ 写在上面、$y$ 写在下面，求导合并时受视觉顺序干扰导致分子分母写反。",
+      "first_step": "先分开算出两个纯数字 $x'(\\theta_0)$ 和 $y'(\\theta_0)$ 并标清字母，最后再做「y 在上、x 在下」的除法。",
+      "correction": "$x(\\frac{\\pi}{4})=\\frac{a}{2},\\; y(\\frac{\\pi}{4})=\\frac{a}{2}$；$x'(\\frac{\\pi}{4})=a[3(-\\frac{\\sqrt{2}}{2})\\frac{\\sqrt{2}}{2}-\\frac{\\sqrt{2}}{2}\\cdot\\frac{\\sqrt{2}}{2}]=-2a$，$y'(\\frac{\\pi}{4})=a[3(-\\frac{\\sqrt{2}}{2})\\frac{\\sqrt{2}}{2}+\\frac{\\sqrt{2}}{2}\\cdot\\frac{\\sqrt{2}}{2}]=-a$；故 $k=\\frac{y'}{x'}=\\frac{-a}{-2a}=\\frac{1}{2}$，切线为 $y=\\frac{1}{2}x+\\frac{a}{4}$。",
+      "mastery": "未掌握",
+      "redo_dates": [
+        "2026-12-23",
+        "2026-12-26"
+      ],
+      "redo": {
+        "prompt": "求心形线 $r = 1 + \\cos\\theta$ 上对应于 $\\theta = \\frac{\\pi}{2}$ 处的直角坐标切线方程。",
+        "hints": [
+          "提示 1：写 $x=(1+\\cos\\theta)\\cos\\theta,\\; y=(1+\\cos\\theta)\\sin\\theta$，先算 $\\theta=\\frac{\\pi}{2}$ 处的切点 $(0, 1)$。",
+          "提示 2：分开算出 $x'(\\frac{\\pi}{2}) = -1$ 和 $y'(\\frac{\\pi}{2}) = -1$，再算 $k = y'/x'$。"
+        ],
+        "solution": [
+          "1. 切点：$\\theta=\\frac{\\pi}{2}$ 时 $r=1$，故 $x_0=0,\\; y_0=1$。",
+          "2. $x'(\\theta)=-\\sin\\theta\\cos\\theta-(1+\\cos\\theta)\\sin\\theta \\Rightarrow x'(\\frac{\\pi}{2})=-1$；$y'(\\theta)=-\\sin^2\\theta+(1+\\cos\\theta)\\cos\\theta \\Rightarrow y'(\\frac{\\pi}{2})=-1$。",
+          "3. 斜率 $k=\\frac{-1}{-1}=1$，切线方程为 $y = x + 1$。"
+        ]
+      }
+    },
+    {
+      "id": "ERR-12",
+      "title": "错题 12：裂项求 n 阶导——误把外层负号与 (-1)^n 直接抵消成 +1",
+      "simulated": false,
+      "source": "D004 每日课程 Q3（2026-12-20）",
+      "topic": "K10 高阶导数",
+      "error_type": "符号处理失误",
+      "prompt": "设 $f(x) = \\frac{1}{x^2 - 3x + 2}$，求 $f^{(n)}(x)$。",
+      "user_attempt": "裂项 $\\frac{1}{x-2}-\\frac{1}{x-1}$ 正确，但第二项 $\\left(\\frac{-1}{x-1}\\right)^{(n)}$ 错写成 $+\\frac{n!}{(x-1)^{n+1}}$（把外层负号和 $(-1)^n$ 直接消掉了）。",
+      "wrong_step": "误认为 $-(-1)^n = +1$，实际上 $-(-1)^n = (-1)^{n+1}$，符号仍随 $n$ 的奇偶性交替变化。",
+      "cause": "看到两个负号习惯性“负负得正”，未把 $(-1)^n$ 当作整体提公因式，也未代 $n=2$ 验算。",
+      "first_step": "遇到线性组合求 $n$ 阶导，先把 $(-1)^n n!$ 作为整体提取到中括号外。",
+      "correction": "$f(x) = \\frac{1}{x-2} - \\frac{1}{x-1}$，故 $f^{(n)}(x) = (-1)^n n! \\left[\\frac{1}{(x-2)^{n+1}} - \\frac{1}{(x-1)^{n+1}}\\right]$。",
+      "mastery": "未掌握",
+      "redo_dates": [
+        "2026-12-23",
+        "2026-12-26"
+      ],
+      "redo": {
+        "prompt": "设 $g(x) = \\frac{1}{x^2 - 1}$，求 $g^{(n)}(x)$ 并代入 $n=1, 2$ 核对符号。",
+        "hints": [
+          "提示 1：裂项为 $\\frac{1}{2}\\left(\\frac{1}{x-1} - \\frac{1}{x+1}\\right)$。",
+          "提示 2：把 $\\frac{(-1)^n n!}{2}$ 提到最外面，括号内保持减号。"
+        ],
+        "solution": [
+          "1. $g(x) = \\frac{1}{2}\\left(\\frac{1}{x-1} - \\frac{1}{x+1}\\right)$。",
+          "2. $g^{(n)}(x) = \\frac{(-1)^n n!}{2}\\left[\\frac{1}{(x-1)^{n+1}} - \\frac{1}{(x+1)^{n+1}}\\right]$。"
+        ]
+      }
+    },
+    {
+      "id": "ERR-13",
+      "title": "错题 13：由极限反求导数——在极限内部把 f(x) 直接代换为常数 f(0)",
+      "simulated": false,
+      "source": "D004 每日课程 M2（2021–2022-1 B 卷第十题改写）",
+      "topic": "K06 导数定义 / K02 极限运算",
+      "error_type": "极限运算边界越界",
+      "prompt": "设 $f(x)$ 在 $x=0$ 处可导，且 $\\lim_{x \\to 0} \\left(\\frac{\\sin 3x}{x^3} + \\frac{f(x)}{x^2}\\right) = 0$，求 $f(0)$ 与 $f'(0)$。",
+      "user_attempt": "准确求出 $f(0) = -3$；但第二步把原式里的 $f(x)$ 直接替换成常数 $-3$，写成 $\\lim_{x\\to 0}(\\frac{\\sin 3x}{x^3} - \\frac{3}{x^2}) = 0$ 导致 $f'(0)$ 消失而卡壳。",
+      "wrong_step": "在非乘除结构（加减未定式）中提前对局部项 $f(x)$ 取极限代换成 $-3$，丢掉了 $f(x) - f(0) = f'(0)x + o(x)$ 的一阶项。",
+      "cause": "拿到 $f(0)=-3$ 后急于“代入原式”，忘了求 $f'(0)$ 必须保留 $f(x)$ 并通过「加减 $f(0)$」配凑出导数定义式 $\\frac{f(x)-f(0)}{x}$。",
+      "first_step": "求 $f'(0)$ 时原式两边同乘 $x$，把 $+\\frac{f(x)}{x}$ 配凑成 $+\\frac{f(x)-f(0)}{x} + \\frac{f(0)}{x}$，再把 $\\frac{f(0)}{x}$ 合并到 $\\frac{\\sin 3x}{x^2}$ 中。",
+      "correction": "1. 两边同乘 $x^2$ 得 $\\lim_{x\\to 0}(\\frac{\\sin 3x}{x}+f(x))=0 \\implies f(0)=-3$。\n2. 两边同乘 $x$ 并加减 $\\frac{3}{x}$ 得 $\\lim_{x\\to 0}\\left(\\frac{\\sin 3x - 3x}{x^2} + \\frac{f(x) - (-3)}{x}\\right) = 0$。\n3. 因 $\\lim_{x\\to 0}\\frac{\\sin 3x - 3x}{x^2} = 0$，故 $0 + f'(0) = 0 \\implies f'(0) = 0$。",
+      "mastery": "未掌握",
+      "redo_dates": [
+        "2026-12-23",
+        "2026-12-26"
+      ],
+      "redo": {
+        "prompt": "设 $g(x)$ 在 $x=0$ 处可导，且 $\\lim_{x\\to 0}\\frac{e^{2x} - 1 + g(x)}{x^2} = 1$，求 $g(0)$ 与 $g'(0)$。",
+        "hints": [
+          "提示 1：两边同乘 $x^2$ 得分子极限为 $0$，算出 $g(0)=0$。",
+          "提示 2：两边同乘 $x$，拆成 $\\frac{e^{2x}-1}{x} + \\frac{g(x)-g(0)}{x} \\to 0$，直接算出 $g'(0)$。"
+        ],
+        "solution": [
+          "1. 由分母 $x^2 \\to 0$ 且极限存在，得分子极限 $0 + g(0) = 0 \\implies g(0) = 0$。",
+          "2. 两边同乘 $x$ 得 $\\lim_{x\\to 0}\\left(\\frac{e^{2x}-1}{x} + \\frac{g(x)-g(0)}{x}\\right) = 0 \\implies 2 + g'(0) = 0 \\implies g'(0) = -2$。"
+        ]
+      }
     }
   ]
 }
