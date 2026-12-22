@@ -1,0 +1,514 @@
+{
+  "kind": "day",
+  "doc_id": "scut-calculus-1-d006",
+  "title": "D006：罗尔/拉格朗日/柯西中值定理与辅助函数构造专题",
+  "date": "2026-12-22",
+  "mode": "复习（含 D005 降速补底热身）",
+  "duration": "90 分钟",
+  "goals": [
+    "5 分钟热身加固：分组默写 7 个麦克劳林展开式，彻底分清带 $n!$ 与直接除 $n$，牢记 $\\tan x - \\sin x \\sim \\frac{1}{2}x^3$",
+    "吃透三大中值定理（罗尔 / 拉格朗日 / 柯西）的几何直觉与严格条件链，考场证明零漏写",
+    "掌握微分方程还原法构造罗尔辅助函数，以及拉格朗日证不等式、双中值拆分的起手信号"
+  ],
+  "prerequisites": [
+    "K05 闭区间连续函数性质（零点/介值/最值）",
+    "K06 导数定义与求导法则",
+    "D005 错题提示：ERR-14 / ERR-15 / ERR-16"
+  ],
+  "completion_criteria": "刷完本节卡片并独立尝试 5 道练习（Q1–Q4 + M1），支持 Typst / LaTeX 或「答案在图片上」手写拍照提交；同步练习册按昨日降速补底规则压缩至 3 题以内。",
+  "map": {
+    "title": "今天怎么一步步学",
+    "steps": [
+      {
+        "title": "5 分钟热身",
+        "detail": "回补 7 个麦克劳林展开与 tan x - sin x"
+      },
+      {
+        "title": "三大定理",
+        "detail": "几何画面 → 严格条件 → 拖动实验"
+      },
+      {
+        "title": "辅助函数",
+        "detail": "ξ 换 x → 移到同侧 → 逆推原函数"
+      },
+      {
+        "title": "双中值与实战",
+        "detail": "拉格朗日不等式 + 拆分/柯西压轴"
+      }
+    ]
+  },
+  "intro_dialogue": [
+    {
+      "role": "teacher",
+      "emoji": "👋",
+      "text": "嗨，今天是第 6 天啦！咱们主攻第 3 章最拉分的一块——**三大中值定理和辅助函数构造**。"
+    },
+    {
+      "role": "teacher",
+      "emoji": "🧩",
+      "text": "不过别急着直接冲新题！昨天 D005 独立做对率 `2/5`，触发了咱们的降速补底规则：开场先花 5 分钟把 **7 个麦克劳林展开式** 的分母和符号分组钉牢，再顺顺当当切入中值定理。"
+    },
+    {
+      "role": "teacher",
+      "emoji": "🚀",
+      "text": "另外今天同步练习册咱们也减负到 **≤ 3 题**，重质不重量。左边黑板留干净的公式、图和原题，右边我一步步带你聊明白。准备好了就点下面开刷！"
+    }
+  ],
+  "units": [
+    {
+      "id": "U0",
+      "title": "热身（5 分钟）：7 个麦克劳林展开式防串台分组",
+      "explanation": [
+        {
+          "title": "分组记牢 7 个展开式：先分“带 $n!$”还是“不带 $n!$”",
+          "board": [
+            {
+              "label": "第一组 · 分母带阶乘 $n!$（重点防 ERR-15）",
+              "content": "$e^x = 1 + x + \\frac{x^2}{2!} + \\frac{x^3}{3!} + o(x^3)$\n\n$\\sin x = x - \\frac{x^3}{3!} + \\frac{x^5}{5!} + o(x^5)$\n\n$\\cos x = 1 - \\frac{x^2}{2!} + \\frac{x^4}{4!} + o(x^4)$\n\n$(1+x)^\\alpha = 1 + \\alpha x + ==\\frac{\\alpha(\\alpha-1)}{2!}== x^2 + o(x^2)$",
+              "step": 1,
+              "accent": true
+            },
+            {
+              "label": "第二组 · 分母不带阶乘，直接除 $n$",
+              "content": "$\\ln(1+x) = x - \\frac{x^2}{2} + \\frac{x^3}{3} + o(x^3)$\n\n$\\arctan x = x - \\frac{x^3}{3} + \\frac{x^5}{5} + o(x^5)$",
+              "step": 2
+            },
+            {
+              "label": "第三组 · 特例必背（重点防 ERR-16）",
+              "content": "$\\tan x = x + ==\\frac{x^3}{3}== + o(x^3)$\n\n高频组合：$\\tan x - \\sin x \\sim ==\\frac{1}{2}x^3==$",
+              "step": 3
+            }
+          ],
+          "dialogue": [
+            {
+              "role": "teacher",
+              "emoji": "🔥",
+              "text": "咱们花 3 分钟把昨天的 `ERR-15` 和 `ERR-16` 彻底掐灭！你仔细看，之前容易记串台，是因为把这 7 个公式混成一锅背了。",
+              "cta": "那怎么分组最快？",
+              "board_step": 1
+            },
+            {
+              "role": "teacher",
+              "emoji": "💡",
+              "text": "记住第一组都是**带阶乘 $n!$** 的！尤其是二项式 $(1+x)^{1/2}$，二阶系数是 $\\frac{\\frac{1}{2}(-\\frac{1}{2})}{2!} = -\\frac{1}{8}$，千万别再漏除那个 $2!$。",
+              "cta": "那 ln 和 arctan 呢？",
+              "board_step": 2
+            },
+            {
+              "role": "teacher",
+              "emoji": "📌",
+              "text": "第二组 `ln(1+x)` 和 `arctan x` 是**直接除 $n$**（没有阶乘！），而且一个全次方交错、一个只取奇次交错。",
+              "cta": "还有 tan x 那个高频坑！",
+              "board_step": 3
+            },
+            {
+              "role": "warn",
+              "emoji": "⚠️",
+              "text": "最后单拎出 `tan x` 记死：$\\tan x = x + \\frac{x^3}{3} + o(x^3)$。考场上遇到 $\\tan x - \\sin x$ 直接秒写 $\\left(\\frac{1}{3} - (-\\frac{1}{6})\\right)x^3 = \\frac{1}{2}x^3$，又快又不容易错！"
+            }
+          ],
+          "plain": "带阶乘 $n!$ 的有 $e^x, \\sin x, \\cos x, (1+x)^\\alpha$；直接除 $n$ 的有 $\\ln(1+x), \\arctan x$；特例 $\\tan x$ 是 $+\\frac{1}{3}x^3$。",
+          "analogy": "把 7 个展开式分成“有感叹号队”和“没感叹号队”，考试写到分母先问自己：它站哪一队？",
+          "takeaway": "二项式二阶必除 $2!$；$\\tan x - \\sin x \\sim \\frac{1}{2}x^3$。"
+        }
+      ],
+      "quick_checks": [
+        {
+          "id": "QC1",
+          "title": "3 秒快检：二项式展开的 2! 坑",
+          "lead": "来检验一下昨天的 `ERR-15`！瞄一眼左边黑板，$(1+u)^{1/2}$ 展开到 $u^2$ 项系数是多少？",
+          "prompt": "当 $u \\to 0$ 时，$(1 + u)^{1/2}$ 的麦克劳林展开到 $u^2$ 项为？",
+          "options": [
+            "$1 + \\frac{1}{2}u - \\frac{1}{4}u^2 + o(u^2)$",
+            "$1 + \\frac{1}{2}u - \\frac{1}{8}u^2 + o(u^2)$",
+            "$1 + \\frac{1}{2}u + \\frac{1}{8}u^2 + o(u^2)$"
+          ],
+          "answer": 1,
+          "explanation": "二阶系数是 $\\frac{\\alpha(\\alpha-1)}{2!} = \\frac{\\frac{1}{2} \\cdot (-\\frac{1}{2})}{2} = -\\frac{1}{8}$；选 A 就是漏除了 $2!$。",
+          "plain": "分子乘出来是 $-1/4$，再除以 $2!$（也就是 2）才得到 $-1/8$。"
+        },
+        {
+          "id": "QC2",
+          "title": "3 秒快检：tan x - sin x 等价无穷小",
+          "lead": "再防一下 `ERR-16`！当 $x \\to 0$ 时，$\\tan x - \\sin x$ 是几阶无穷小、系数是多少？",
+          "prompt": "当 $x \\to 0$ 时，$\\tan x - \\sin x$ 等价于？",
+          "options": [
+            "$\\frac{1}{6}x^3$",
+            "$\\frac{1}{2}x^3$",
+            "$-\\frac{1}{6}x^2$"
+          ],
+          "answer": 1,
+          "explanation": "$\\tan x = x + \\frac{1}{3}x^3 + o(x^3)$，$\\sin x = x - \\frac{1}{6}x^3 + o(x^3)$，相减得 $\\left(\\frac{1}{3}+\\frac{1}{6}\\right)x^3 = \\frac{1}{2}x^3$。",
+          "plain": "三分之一减负六分之一，等于六分之三，也就是二分之一！"
+        }
+      ]
+    },
+    {
+      "id": "U1",
+      "title": "单元 1：三大中值定理（罗尔 / 拉格朗日 / 柯西）与条件链",
+      "explanation": [
+        {
+          "title": "别死背三个公式，其实它们都是同一幅几何画",
+          "board": [
+            {
+              "label": "1. 罗尔定理（弦水平）",
+              "content": "条件：① $[a,b]$ 连续；② $(a,b)$ 可导；③ ==$f(a) = f(b)$==。\n\n结论：$\\exists\\,\\xi \\in (a,b)$，使 $f'(\\xi) = 0$。",
+              "step": 1,
+              "accent": true
+            },
+            {
+              "label": "2. 拉格朗日中值定理（弦斜）",
+              "content": "条件：① $[a,b]$ 连续；② $(a,b)$ 可导。\n\n结论：$\\exists\\,\\xi \\in (a,b)$，使 $f(b) - f(a) = f'(\\xi)(b - a)$。\n\n（也常写成 $\\frac{f(b)-f(a)}{b-a} = f'(\\xi)$）",
+              "step": 2
+            },
+            {
+              "label": "3. 柯西中值定理（参数曲线）",
+              "content": "条件：① $f,g$ 在 $[a,b]$ 连续；② $(a,b)$ 可导；③ ==$g'(x) \\neq 0$==（$\\forall x \\in (a,b)$）。\n\n结论：$\\exists\\,\\xi \\in (a,b)$，使 $\\frac{f(b)-f(a)}{g(b)-g(a)} = \\frac{f'(\\xi)}{g'(\\xi)}$。",
+              "step": 3
+            }
+          ],
+          "dialogue": [
+            {
+              "role": "teacher",
+              "emoji": "🎨",
+              "text": "咱们对照你在笔记本里画的那幅图来理解：罗尔就是两头一样高（$f(a)=f(b)$），中间平滑连过去，总得有个地方**切线躺平**（$f'(\\xi)=0$）。",
+              "cta": "那把画布歪着看呢？",
+              "board_step": 1
+            },
+            {
+              "role": "teacher",
+              "emoji": "📐",
+              "text": "对！把连接端点的那条斜弦当成“新水平线”，拉格朗日说的是：总有一个点，**切线跟弦平行**，瞬时速度等于平均速度。",
+              "cta": "柯西又是干嘛的？",
+              "board_step": 2
+            },
+            {
+              "role": "teacher",
+              "emoji": "🔗",
+              "text": "柯西就是把自变量 $x$ 换成了另一个函数 $g(t)$——相当于参数曲线的切线平行于弦。记住千万别写成“两个拉格朗日直接相除”！因为两个 $\\xi$ 不一定相同，必须用柯西才能保证上下是**同一个 $\\xi$**。",
+              "board_step": 3
+            }
+          ],
+          "plain": "罗尔 = 两头一样高，必有水平切线；拉格朗日 = 必有切线平行弦；柯西 = 参数曲线版拉格朗日，保证上下同用同一个 $\\xi$。",
+          "analogy": "开车从 A 到 B 平均时速 60，拉格朗日保证路上某瞬间仪表盘一定正好指向 60；如果 A 和 B 海拔一样，罗尔保证途中最高点或最低点那一瞬竖直速度一定是 0。",
+          "takeaway": "三兄弟共用底盘：闭区间连续 + 开区间可导；写漏半个区间直接扣步骤分。"
+        }
+      ],
+      "pitfalls": [
+        {
+          "title": "写条件漏“闭/开区间” & 柯西误当拉格朗日相除",
+          "trap": "写“因为 $f(x)$ 连续可导，所以……”；或者在证明 $\\frac{f(b)-f(a)}{g(b)-g(a)}=\\frac{f'(\\xi)}{g'(\\xi)}$ 时分别对 $f, g$ 用拉格朗日再相除。",
+          "fix": "固定模板写满三件事：==在 $[a,b]$ 上连续==、==在 $(a,b)$ 内可导==、（若用柯西）==$g'(x) \\neq 0$== 且保证分母 $g(b) - g(a) \\neq 0$（可由罗尔反证）。",
+          "dialogue": [
+            {
+              "role": "warn",
+              "emoji": "🚨",
+              "text": "阅卷老师批证明题，第一眼扫的就是你的条件写没写全！只写“连续可导”不标闭区间、开区间，经常被扣 1 分。"
+            },
+            {
+              "role": "teacher",
+              "emoji": "🛡️",
+              "text": "另外柯西题里如果题目只给了 $g'(x) \\neq 0$，记得顺手补一句：由罗尔定理可知 $g(b) \\neq g(a)$，所以分母不会为零。这一句写在试卷上特别加分。"
+            }
+          ],
+          "plain": "分别对 $f$ 和 $g$ 用拉格朗日会得到 $\\xi_1$ 和 $\\xi_2$，它们未必相等，不能强行写成同一个 $\\xi$！"
+        }
+      ],
+      "quick_checks": [
+        {
+          "id": "QC3",
+          "title": "3 秒快检：端点不光滑能用拉格朗日吗？",
+          "lead": "看看左边黑板这个函数，在端点 $x = 0$ 处切线是竖直的（不可导），拉格朗日还能用吗？",
+          "prompt": "函数 $f(x) = \\sqrt{x}$ 在区间 $[0, 1]$ 上是否满足拉格朗日中值定理的条件？",
+          "options": [
+            "不满足，因为 $x = 0$ 处不可导",
+            "满足，因为定理只要求开区间 $(0, 1)$ 内可导"
+          ],
+          "answer": 1,
+          "explanation": "$\\sqrt{x}$ 在闭区间 $[0, 1]$ 上连续，在开区间 $(0, 1)$ 内可导（$f'(x) = \\frac{1}{2\\sqrt{x}}$），端点是否可导完全不影响！",
+          "plain": "这就是为什么必须背“闭连续、开可导”——端点可以有竖直切线，只要连着没断就行。"
+        }
+      ],
+      "widgets": [
+        {
+          "title": "交互实验：拖动点 x 寻找与弦 AB 平行的切线位置 ξ",
+          "caption": "在 f(x) = x³ - 3x（区间 [-1, 2]）上拖动 x，观察切线斜率 f'(x) 何时等于弦 AB 的平均斜率",
+          "dialogue": [
+            {
+              "role": "teacher",
+              "emoji": "🎛️",
+              "text": "咱们来玩个小实验！左边这条曲线上，A(-1, 2) 到 B(2, 2) 恰好是水平弦（平均斜率 = 0，其实就是罗尔定理！）。",
+              "cta": "我拖到哪个位置斜率变 0？"
+            },
+            {
+              "role": "tip",
+              "emoji": "👀",
+              "text": "把滑块往 `x = 1.00` 拖过去！你会看到绿色的切线瞬间变成水平线，和红虚线完全平行——这就是定理帮我们“保证存在”的那个中值点 $\\xi$。"
+            }
+          ],
+          "plain": "在 x = 1.00 处 f'(1) = 3(1)² - 3 = 0，刚好等于弦 AB 的斜率 0。",
+          "html": "<div id='w-mvt-box' style='display:flex;flex-direction:column;gap:10px;'>\n  <div style='display:flex;flex-wrap:wrap;gap:12px;align-items:center;'>\n    <label style='font-size:0.92rem;color:var(--text);'>移动切点 x：<input id='w-mvt-x' type='range' min='-1' max='2' step='0.05' value='-0.2' style='vertical-align:middle;accent-color:var(--accent);'></label>\n    <span id='w-mvt-readout' style='font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:0.86rem;color:var(--text);background:var(--surface);padding:4px 10px;border-radius:8px;border:1px solid var(--border);'></span>\n  </div>\n  <svg id='w-mvt-svg' viewBox='0 0 460 220' role='img' aria-label='中值定理切线与弦平行示意图' style='width:100%;max-width:520px;background:var(--surface);border:1px solid var(--border);border-radius:10px;'>\n    <line x1='30' y1='120' x2='430' y2='120' style='stroke:var(--muted);stroke-opacity:0.45;stroke-width:1.2;'/>\n    <line x1='155' y1='18' x2='155' y2='204' style='stroke:var(--muted);stroke-opacity:0.45;stroke-width:1.2;'/>\n    <path id='w-mvt-curve' fill='none' style='stroke:var(--accent);stroke-width:2.5;'/>\n    <line x1='65' y1='56' x2='335' y2='56' stroke-dasharray='6 4' style='stroke:var(--warn);stroke-width:2;'/>\n    <line id='w-mvt-tan' style='stroke:#2F855A;stroke-width:2.4;'/>\n    <circle cx='65' cy='56' r='4.5' style='fill:var(--warn);'/>\n    <circle cx='335' cy='56' r='4.5' style='fill:var(--warn);'/>\n    <circle id='w-mvt-pt' r='6' style='fill:var(--accent);'/>\n    <text x='42' y='46' font-size='11' style='fill:var(--warn);'>A(-1, 2)</text>\n    <text x='342' y='46' font-size='11' style='fill:var(--warn);'>B(2, 2)</text>\n    <text x='185' y='48' font-size='11' style='fill:var(--warn);'>弦斜率 k_AB = 0</text>\n  </svg>\n  <script>\n    (() => {\n      const slider = document.getElementById('w-mvt-x');\n      const readout = document.getElementById('w-mvt-readout');\n      const curve = document.getElementById('w-mvt-curve');\n      const tan = document.getElementById('w-mvt-tan');\n      const pt = document.getElementById('w-mvt-pt');\n      const f = x => x * x * x - 3 * x;\n      const df = x => 3 * x * x - 3;\n      const tx = x => 155 + x * 90;\n      const ty = y => 120 - y * 32;\n      let d = '';\n      for (let i = 0; i <= 60; i++) {\n        const x = -1 + (3 * i) / 60;\n        const y = f(x);\n        d += (i === 0 ? 'M ' : 'L ') + tx(x).toFixed(1) + ' ' + ty(y).toFixed(1) + ' ';\n      }\n      curve.setAttribute('d', d);\n      function update() {\n        const x = parseFloat(slider.value);\n        const y = f(x);\n        const k = df(x);\n        const px = tx(x), py = ty(y);\n        pt.setAttribute('cx', px.toFixed(1));\n        pt.setAttribute('cy', py.toFixed(1));\n        const dx = 0.55;\n        tan.setAttribute('x1', tx(x - dx).toFixed(1));\n        tan.setAttribute('y1', ty(y - k * dx).toFixed(1));\n        tan.setAttribute('x2', tx(x + dx).toFixed(1));\n        tan.setAttribute('y2', ty(y + k * dx).toFixed(1));\n        const hit = Math.abs(k) < 0.08;\n        tan.style.stroke = hit ? '#2F855A' : '#9A6B2F';\n        readout.textContent = `x = ${x.toFixed(2)} | f'(x) = ${k.toFixed(2)}` + (hit ? '  ✓ 找到 ξ！' : '');\n      }\n      slider.addEventListener('input', update);\n      update();\n    })();\n  </script>\n</div>"
+        }
+      ]
+    },
+    {
+      "id": "U2",
+      "title": "单元 2：罗尔辅助函数构造（微分方程还原法）",
+      "explanation": [
+        {
+          "title": "遇到证明 $f'(\\xi)$ 和 $f(\\xi)$ 的等式，别靠灵光一闪！",
+          "board": [
+            {
+              "label": "三步还原法（通用流水线）",
+              "content": "1. 把结论中的 $\\xi$ 全部换成 $x$，整理成一边为 $0$；\n2. 视为微分方程，解出通解或凑成 ==$[F(x)]' = 0$== 的导数形式；\n3. 令辅助函数 $F(x)$，验证 $[a,b]$ 连续、$(a,b)$ 可导且 ==$F(a) = F(b)$==。",
+              "step": 1,
+              "accent": true
+            },
+            {
+              "label": "四大高频模板（一眼秒认）",
+              "content": "| 结论特征 | 辅助函数 $F(x)$ |\n|---|---|\n| $f' + g'\\cdot f = 0$ | $F(x) = ==f(x)e^{g(x)}==$ |\n| $x f' + n f = 0$ | $F(x) = ==x^n f(x)==$ |\n| $f' g + f g' = 0$ | $F(x) = f(x)g(x)$ |\n| $f' g - f g' = 0$ | $F(x) = \\dfrac{f(x)}{g(x)}$ |",
+              "step": 2
+            }
+          ],
+          "dialogue": [
+            {
+              "role": "teacher",
+              "emoji": "🤔",
+              "text": "以前大家觉得构造辅助函数像变魔术——老师一写 `令 F(x) = e^{2x}f(x)`，你心里狂喊：这谁想得到啊？！",
+              "cta": "对！到底怎么想出来的？",
+              "board_step": 1
+            },
+            {
+              "role": "teacher",
+              "emoji": "🔑",
+              "text": "其实根本不用猜！只要结论只含**一个**中值 $\\xi$ 且有 $f'(\\xi)$、$f(\\xi)$，直接把 $\\xi$ 改回 $x$，反过来找“谁求导能得到左边”。",
+              "cta": "有速查模板吗？",
+              "board_step": 2
+            },
+            {
+              "role": "tip",
+              "emoji": "📌",
+              "text": "最常考的就是左边表格这 4 行！特别是第一行 $f' + g' f = 0$：只要看到加号和 $f$、$f'$，无脑乘积分因子 $e^{\\int g'(x)\\,dx}$。平时多练两遍，考场 5 秒就能写出来。"
+            }
+          ],
+          "plain": "看到证明 $f'(\\xi) + k f(\\xi) = 0$ 别慌，本质就是一阶线性微分方程找原函数；乘一个 $e^{kx}$ 就能打包成 $[e^{kx}f(x)]' = 0$。",
+          "analogy": "就像玩“逆向拆礼物”：平时求导是把乘积拆开，构造辅助函数是把拆开的包装盒重新合回原来的样子。",
+          "takeaway": "单 $\\xi$ 等式先换 $x$ 再积分还原；$f' + g'f \\to f e^g$。"
+        }
+      ],
+      "quick_checks": [
+        {
+          "id": "QC4",
+          "title": "3 秒快检：一眼识别积分因子",
+          "lead": "用刚刚那张表试一试！看到 $f'(\\xi) + 2f(\\xi) = 0$，辅助函数应该选哪个？",
+          "prompt": "若要证明存在 $\\xi \\in (a, b)$ 使得 $f'(\\xi) + 2f(\\xi) = 0$，最合适的辅助函数 $F(x)$ 是？",
+          "options": [
+            "$F(x) = e^{-2x} f(x)$",
+            "$F(x) = e^{2x} f(x)$",
+            "$F(x) = x^2 f(x)$"
+          ],
+          "answer": 1,
+          "explanation": "求导验证：$(e^{2x}f(x))' = e^{2x}[f'(x) + 2f(x)]$。因为 $e^{2x} > 0$ 恒成立，所以 $F'(\\xi)=0 \\iff f'(\\xi)+2f(\\xi)=0$。",
+          "plain": "正的 $+2$ 配正的 $e^{2x}$，求导出来刚好是 $f' + 2f$。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "E1",
+          "title": "例题 1：还原法构造含 $f'(\\xi)$ 与 $f(\\xi)$ 的证明",
+          "source": "经典真题型（新编示例）",
+          "prompt": "设 $f(x)$ 在 $[0, 1]$ 上连续，在 $(0, 1)$ 内可导，且 $f(0) = f(1) = 0$。证明：存在 $\\xi \\in (0, 1)$，使得 $f'(\\xi) + f(\\xi)\\cos\\xi = 0$。",
+          "opening": "先别急着动笔，瞄一眼左边黑板结论里的特征：$f'(\\xi) + f(\\xi)\\cos\\xi = 0$。想一想谁求导是 $\\cos x$？想好点下面跟我核对！",
+          "opening_emoji": "🧭",
+          "steps": [
+            {
+              "board": "将 $\\xi$ 换为 $x$：$f'(x) + f(x)\\cos x = 0$，识别 $g'(x) = \\cos x \\implies g(x) = \\sin x$。\n令辅助函数：$F(x) = e^{\\sin x} f(x)$。",
+              "talk": "第一步：把 $\\xi$ 换成 $x$，套咱们刚学的 $f' + g'f \\to fe^g$。这里 $g'(x) = \\cos x$，积分就是 $\\sin x$，所以辅助函数直接写 $F(x) = e^{\\sin x} f(x)$！"
+            },
+            {
+              "board": "验证条件：\n1. $F(x)$ 在 $[0, 1]$ 上连续；\n2. $F(x)$ 在 $(0, 1)$ 内可导；\n3. $F(0) = e^0 f(0) = 0$，$F(1) = e^{\\sin 1} f(1) = 0$，故 $F(0) = F(1)$。",
+              "talk": "第二步把罗尔三大条件工工整整写满！$e^{\\sin x}$ 处处连续可导，乘上 $f(x)$ 后条件照样继承，再代两端点正好都是 $0$。"
+            },
+            {
+              "board": "由罗尔定理，存在 $\\xi \\in (0, 1)$，使\n$$F'(\\xi) = e^{\\sin\\xi}[f'(\\xi) + f(\\xi)\\cos\\xi] = 0.$$\n因 $e^{\\sin\\xi} > 0$，故 $f'(\\xi) + f(\\xi)\\cos\\xi = 0$。证毕。",
+              "talk": "最后收尾别忘了点一句 **$e^{\\sin\\xi} > 0$**（不为零才能约掉！），这样阅卷老师挑不出任何毛病。"
+            }
+          ],
+          "check": "逆向求导核对：$(e^{\\sin x} f(x))' = e^{\\sin x}\\cos x\\,f(x) + e^{\\sin x} f'(x)$，完全一致。",
+          "boundaries": "若结论换成 $f'(\\xi) - f(\\xi)\\cos\\xi = 0$，辅助函数立刻改成 $F(x) = e^{-\\sin x} f(x)$。"
+        }
+      ]
+    },
+    {
+      "id": "U3",
+      "title": "单元 3：双中值拆分与拉格朗日不等式",
+      "explanation": [
+        {
+          "title": "什么时候用双中值？看到 $\\xi, \\eta$ 就马上分清两类",
+          "board": [
+            {
+              "label": "类型 A · 不同中值 $\\xi, \\eta$（通常要求 $\\xi \\neq \\eta$）",
+              "content": "常把区间 $[a, b]$ 找一个中间点 $c$ 拆成 $[a, c]$ 与 $[c, b]$，在两个子区间上**分别**用拉格朗日或罗尔定理，天然保证 $\\xi \\in (a, c)$、$\\eta \\in (c, b)$ 且 ==$\\xi \\neq \\eta$==。",
+              "step": 1,
+              "accent": true
+            },
+            {
+              "label": "类型 B · 拉格朗日证不等式",
+              "content": "看到 $f(b) - f(a)$ 夹在两个表达式之间，直接写 $f(b) - f(a) = f'(\\xi)(b - a)$，再由 $a < \\xi < b$ 放大缩小 $f'(\\xi)$。",
+              "step": 2
+            }
+          ],
+          "dialogue": [
+            {
+              "role": "teacher",
+              "emoji": "🔀",
+              "text": "如果题目里出现了两个中值 $\\xi$ 和 $\\eta$（比如要求证 $\\frac{1}{f'(\\xi)} + \\frac{1}{f'(\\eta)} = 2$），这反而是好消息——思路非常固定！",
+              "cta": "那怎么拆区间？",
+              "board_step": 1
+            },
+            {
+              "role": "teacher",
+              "emoji": "✂️",
+              "text": "找一个中间点 $c$（常见就是中点 $\\frac{a+b}{2}$，或者题目给的函数值点如 $f(c) = \\frac{1}{2}$），左半段产 $\\xi$、右半段产 $\\eta$，自动就不相等！",
+              "cta": "那不等式怎么证？",
+              "board_step": 2
+            },
+            {
+              "role": "tip",
+              "emoji": "✨",
+              "text": "而像 $\\frac{x}{1+x} < \\ln(1+x) < x$ 这种不等式，看到 $\\ln(1+x) = \\ln(1+x) - \\ln 1$，套拉格朗日把增量变成 $\\frac{x}{1+\\xi}$，再利用 $0 < \\xi < x$ 瞬间秒杀！"
+            }
+          ],
+          "plain": "双中值 = 切一刀分两段各自用定理（或对两个函数分别用）；拉格朗日证不等式 = 把差值化成 $f'(\\xi)(b-a)$ 再按区间范围放缩。",
+          "takeaway": "要证 $\\xi \\neq \\eta$，先找分界点 $c$ 把 $[a,b]$ 切两半。"
+        }
+      ],
+      "pitfalls": [
+        {
+          "title": "对两个不同条件乱共用同一个 $\\xi$",
+          "trap": "在同一个大区间 $[a,b]$ 上连续两次写“由拉格朗日定理存在 $\\xi \\in (a,b)$……”，然后直接把两次的 $f'(\\xi)$ 相加或相消。",
+          "fix": "每次独立调用中值定理都必须给新字母（如 $\\xi_1, \\xi_2$ 或 $\\xi, \\eta$），或者先拆成不重叠的子区间 $[a,c]$ 与 $[c,b]$。",
+          "plain": "两次调用定理是两次独立的“保证存在”，就像两次抽奖抽到的未必是同一个人。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "E2",
+          "title": "例题 2：利用拉格朗日中值定理秒证经典对数不等式",
+          "source": "教材常见题型（新编示例）",
+          "prompt": "证明：当 $x > 0$ 时，$\\dfrac{x}{1+x} < \\ln(1+x) < x$。",
+          "opening": "盯着中间那项 $\\ln(1+x)$ 看！能不能把它写成某个函数在区间 $[0, x]$ 上的差值？点下面一步步走。",
+          "opening_emoji": "🔍",
+          "steps": [
+            {
+              "board": "令 $f(t) = \\ln(1+t)$，考虑闭区间 $[0, x]$（$x > 0$）。\n$f(t)$ 在 $[0, x]$ 上连续，在 $(0, x)$ 内可导，且 $f'(t) = \\frac{1}{1+t}$。",
+              "talk": "第一步选好函数 $f(t) = \\ln(1+t)$ 和区间 $[0, x]$，注意这里最好换个字母 $t$，免得和端点 $x$ 撞车！"
+            },
+            {
+              "board": "由拉格朗日中值定理，存在 $\\xi \\in (0, x)$，使\n$$\\ln(1+x) - \\ln 1 = f'(\\xi)(x - 0) = \\frac{x}{1+\\xi}.$$",
+              "talk": "第二步直接套公式，因为 $\\ln 1 = 0$，左边瞬间变成 $\\ln(1+x)$，右边变成 $\\frac{x}{1+\\xi}$。"
+            },
+            {
+              "board": "因 $0 < \\xi < x$，有 $1 < 1+\\xi < 1+x$，取倒数得\n$$\\frac{1}{1+x} < \\frac{1}{1+\\xi} < 1.$$ \n两边同乘 $x > 0$，即得 $\\dfrac{x}{1+x} < \\ln(1+x) < x$。证毕。",
+              "talk": "第三步利用 $0 < \\xi < x$ 夹逼倒数，最后同乘正数 $x$，不等号方向不变，干净利落收工！"
+            }
+          ],
+          "check": "代入 $x = 1$：$\\frac{1}{2} = 0.5 < \\ln 2 \\approx 0.693 < 1$，完全成立。",
+          "boundaries": "因为 $x > 0$ 乘正数不变号；如果题目改成 $-1 < x < 0$，乘负数要记得翻号（且此时结论需要重新核对方向）。"
+        }
+      ],
+      "exercises": [
+        {
+          "id": "Q1",
+          "type": "热身规范题（罗尔定理基础）",
+          "source": "新编题（关联 K12）",
+          "prompt": "不求导解方程，说明方程 $f'(x) = 0$ 在 $(0, 3)$ 内至少有两个实根，其中 $f(x) = x(x-1)(x-3)$（写出完整的罗尔定理条件与区间）。",
+          "comparison": "检验罗尔定理“闭连续、开可导、端点相等”三件套的规范书写。",
+          "hints": [
+            "提示 1：先找出 $f(x) = 0$ 的三个根：$0, 1, 3$。",
+            "提示 2：分别在 $[0, 1]$ 与 $[1, 3]$ 两个区间上应用罗尔定理。"
+          ],
+          "solution": [
+            "1. $f(x)$ 为多项式函数，在 $[0, 1]$ 和 $[1, 3]$ 上均连续，在 $(0, 1)$ 和 $(1, 3)$ 内均可导。",
+            "2. 计算端点值：$f(0) = f(1) = f(3) = 0$。",
+            "3. 在 $[0, 1]$ 上由罗尔定理得 $\\exists\\,\\xi_1 \\in (0, 1)$ 使 $f'(\\xi_1) = 0$；在 $[1, 3]$ 上同理得 $\\exists\\,\\xi_2 \\in (1, 3)$ 使 $f'(\\xi_2) = 0$。因 $\\xi_1 < 1 < \\xi_2$，至少有两个不同实根。"
+          ]
+        },
+        {
+          "id": "Q2",
+          "type": "同构填步题（还原法构造）",
+          "source": "新编题（关联 E1）",
+          "prompt": "设 $f(x)$ 在 $[0, 1]$ 上连续，在 $(0, 1)$ 内可导，且 $f(0) = f(1) = 0$。证明：存在 $\\xi \\in (0, 1)$，使得 $f'(\\xi) + 2\\xi f(\\xi) = 0$。",
+          "comparison": "与例题 E1 同构，只需找出 $g'(x) = 2x$ 对应的原函数 $g(x)$。",
+          "hints": [
+            "提示 1：套用 $f' + g'f \\to f e^g$，这里 $g'(x) = 2x$，所以 $g(x) = x^2$。",
+            "提示 2：验证 $F(x) = e^{x^2}f(x)$ 在 $[0,1]$ 上的连续、可导及 $F(0)=F(1)=0$，最后说明 $e^{\\xi^2} > 0$。"
+          ],
+          "solution": [
+            "1. 令辅助函数 $F(x) = e^{x^2} f(x)$。",
+            "2. $F(x)$ 在 $[0, 1]$ 上连续，在 $(0, 1)$ 内可导，且 $F(0) = e^0 f(0) = 0 = e^1 f(1) = F(1)$。",
+            "3. 由罗尔定理，存在 $\\xi \\in (0, 1)$ 使 $F'(\\xi) = e^{\\xi^2}[f'(\\xi) + 2\\xi f(\\xi)] = 0$。因 $e^{\\xi^2} > 0$，故 $f'(\\xi) + 2\\xi f(\\xi) = 0$。"
+          ]
+        },
+        {
+          "id": "Q3",
+          "type": "独立变式题（$x^n f$ 特征构造）",
+          "source": "新编题（关联 K12）",
+          "prompt": "设 $f(x)$ 在 $[0, 1]$ 上连续，在 $(0, 1)$ 内可导，且 $f(1) = 0$。证明：存在 $\\xi \\in (0, 1)$，使得 $\\xi f'(\\xi) + 2f(\\xi) = 0$。",
+          "comparison": "注意题干只给了 $f(1) = 0$ 没给 $f(0) = 0$！靠乘上 $x^2$ 在 $x=0$ 处自动清零。",
+          "hints": [
+            "提示 1：观察 $x f'(x) + 2f(x)$，对照速查表第 2 行 $x f' + n f \\to x^n f$。",
+            "提示 2：令 $F(x) = x^2 f(x)$，检查 $F(0)$ 与 $F(1)$ 是否都为 $0$，最后别忘了用 $\\xi > 0$ 约去 $\\xi$。"
+          ],
+          "solution": [
+            "1. 令辅助函数 $F(x) = x^2 f(x)$。",
+            "2. $F(x)$ 在 $[0, 1]$ 上连续，在 $(0, 1)$ 内可导，且 $F(0) = 0^2 f(0) = 0$，$F(1) = 1^2 f(1) = 0$。",
+            "3. 由罗尔定理，存在 $\\xi \\in (0, 1)$ 使 $F'(\\xi) = 2\\xi f(\\xi) + \\xi^2 f'(\\xi) = \\xi[\\xi f'(\\xi) + 2f(\\xi)] = 0$。",
+            "4. 因 $\\xi \\in (0, 1)$ 故 $\\xi \\neq 0$，约去 $\\xi$ 得 $\\xi f'(\\xi) + 2f(\\xi) = 0$。"
+          ]
+        },
+        {
+          "id": "Q4",
+          "type": "独立变式题（拉格朗日证不等式）",
+          "source": "新编题（关联 E2）",
+          "prompt": "证明：当 $x > 0$ 时，$\\dfrac{x}{1+x^2} < \\arctan x < x$。",
+          "comparison": "结构与例题 E2 完全相同，把 $\\ln(1+t)$ 换成 $\\arctan t$ 即可。",
+          "hints": [
+            "提示 1：设 $f(t) = \\arctan t$，在 $[0, x]$ 上用拉格朗日中值定理。",
+            "提示 2：利用 $0 < \\xi < x \\implies 1 < 1 + \\xi^2 < 1 + x^2$ 取倒数夹逼。"
+          ],
+          "solution": [
+            "1. 设 $f(t) = \\arctan t$，在 $[0, x]$（$x > 0$）上连续，在 $(0, x)$ 内可导，且 $f'(t) = \\frac{1}{1+t^2}$。",
+            "2. 由拉格朗日中值定理，存在 $\\xi \\in (0, x)$ 使 $\\arctan x - \\arctan 0 = \\frac{x}{1+\\xi^2}$。",
+            "3. 因 $0 < \\xi < x$，有 $1 < 1+\\xi^2 < 1+x^2$，即 $\\frac{1}{1+x^2} < \\frac{1}{1+\\xi^2} < 1$。同乘 $x > 0$ 得证。"
+          ]
+        }
+      ]
+    }
+  ],
+  "mixed_exercises": [
+    {
+      "id": "M1",
+      "type": "跨单元综合压轴（双中值拆分 + 介值定理）",
+      "source": "华工经典真题难度（新编题）",
+      "prompt": "设 $f(x)$ 在 $[0, 1]$ 上连续，在 $(0, 1)$ 内可导，且 $f(0) = 0$，$f(1) = 1$。证明：存在两个不同的点 $\\xi, \\eta \\in (0, 1)$，使得\n$$\\frac{1}{f'(\\xi)} + \\frac{1}{f'(\\eta)} = 2.$$",
+      "comparison": "综合 K05 介值定理（先找分界点 $c$）与 K12 拉格朗日中值定理（拆成两段产生不同的 $\\xi, \\eta$）。",
+      "hints": [
+        "提示 1：结论里有倒数 $\\frac{1}{f'(\\xi)}$，反过来就是 $\\frac{c - 0}{f(c) - 0} + \\frac{1 - c}{1 - f(c)} = 2$！",
+        "提示 2：想让 $f(c) - 0$ 和 $1 - f(c)$ 对称，可以先用介值定理找到 $c \\in (0, 1)$ 使得 $f(c) = \\frac{1}{2}$。"
+      ],
+      "solution": [
+        "1. 由 $f(0) = 0 < \\frac{1}{2} < 1 = f(1)$ 及 $f(x)$ 在 $[0,1]$ 上连续，根据介值定理，存在 $c \\in (0, 1)$ 使得 $f(c) = \\frac{1}{2}$。",
+        "2. 在 $[0, c]$ 上对 $f(x)$ 应用拉格朗日中值定理，存在 $\\xi \\in (0, c)$ 使 $f'(\\xi) = \\frac{f(c) - f(0)}{c - 0} = \\frac{1}{2c} \\neq 0$，故 $\\frac{1}{f'(\\xi)} = 2c$。",
+        "3. 在 $[c, 1]$ 上对 $f(x)$ 应用拉格朗日中值定理，存在 $\\eta \\in (c, 1)$ 使 $f'(\\eta) = \\frac{f(1) - f(c)}{1 - c} = \\frac{1}{2(1-c)} \\neq 0$，故 $\\frac{1}{f'(\\eta)} = 2(1-c)$。",
+        "4. 因 $\\xi < c < \\eta$，故 $\\xi \\neq \\eta$，且 $\\frac{1}{f'(\\xi)} + \\frac{1}{f'(\\eta)} = 2c + 2(1-c) = 2$。证毕。"
+      ]
+    }
+  ],
+  "review_points": [
+    "热身防错：$(1+x)^\\alpha$ 二阶必除 $2!$；$\\tan x = x + \\frac{1}{3}x^3 + o(x^3)$，记住 $\\tan x - \\sin x \\sim \\frac{1}{2}x^3$。",
+    "条件模板：闭区间 $[a,b]$ 连续、开区间 $(a,b)$ 可导；柯西多补 $g'(x) \\neq 0$。",
+    "构造口诀：$f' + g'f \\to fe^g$，$x f' + n f \\to x^n f$，最后别忘说明 $e^{g(\\xi)} > 0$ 或 $\\xi \\neq 0$。",
+    "双中值思路：要证 $\\xi \\neq \\eta$，先找分界点 $c$（常借介值定理），拆成 $[a,c]$ 与 $[c,b]$ 各用一次拉格朗日。"
+  ]
+}
