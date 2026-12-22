@@ -1,0 +1,351 @@
+{
+  "kind": "day",
+  "doc_id": "univ-physics-2-d007-2026-12-20",
+  "title": "D007：静电学阶段验收、错题复盘与机动补漏",
+  "date": "2026-12-20",
+  "mode": "阶段验收（复习模式 · 限时小测 + 错题清零）",
+  "duration": "90–120 分钟（排雷 15 分钟 + 限时小测 60 分钟 + 订正复盘 20 分钟）",
+  "goals": [
+    "15 分钟串通静电学 K01–K06 总路线，把前期错题本里的 6 个高频雷区（ERR-01 / 03 / 04 / 05 / 06 / 07）在开考前一次性排掉",
+    "限时 60 分钟独立完成静电学阶段验收卷：6 道选填/短计算（T1–T6）+ 2 道 10 分真题级综合大题（B1–B2），同步完成 K06 首次实战验收",
+    "汇总作答截图 / 手写图片与自评结果，核算是否达到阶段一通关标准，决定明天 D008 是否按期切换至阶段二（稳恒磁场）"
+  ],
+  "prerequisites": [
+    "K01 场强微元积分",
+    "K02 真空高斯定理",
+    "K03 环路定理与电势",
+    "K04 静电平衡与接地",
+    "K05 电介质与 D 矢量",
+    "K06 电容与静电能"
+  ],
+  "completion_criteria": "限时 60 分钟独立完成 T1–T6 与 B1–B2；全部点选三态自评后，用「展开全部」截图并附上手写图片（或直接复制 Typst/LaTeX 反馈）发回批改。验收通过即可把 K01–K06 集体转绿，迈入稳恒磁场！",
+  "map": {
+    "title": "今日阶段验收路线",
+    "steps": [
+      {
+        "title": "考前排雷",
+        "detail": "K01–K06 决策树 + 6 条历史错因对照"
+      },
+      {
+        "title": "3 秒快检",
+        "detail": "2 道秒杀题热身：球壳接地 & 通电插介质"
+      },
+      {
+        "title": "限时选填",
+        "detail": "T1–T6 覆盖 K01–K06 + 到期错题清零"
+      },
+      {
+        "title": "真题大题",
+        "detail": "B1(22级A卷21) + B2(21级B卷21综合)"
+      }
+    ]
+  },
+  "intro_dialogue": [
+    {
+      "role": "teacher",
+      "emoji": "🎯",
+      "text": "恭喜刷到静电学收官日！前六天咱们已经把 K01–K06 全部过完一遍，今天不学新公式，就干两件事：**考前排雷**和**限时验收**。"
+    },
+    {
+      "role": "teacher",
+      "emoji": "📋",
+      "text": "我把你错题本里今天（12-20）到期的 **ERR-01、03、04、05**，以及昨天 K05/K06 刚遇到的 **ERR-06、07** 全编进了今天的避坑卡和验收卷里。前 15 分钟快速热身排雷，然后打开计时器 60 分钟一口气写完 `T1–T6` 和 `B1–B2`！"
+    }
+  ],
+  "units": [
+    {
+      "id": "U1",
+      "title": "单元 1：静电学全景排雷（K01–K06 考前速刷）",
+      "explanation": [
+        {
+          "title": "拿到一道静电学题，前 5 秒怎么选工具？",
+          "board": [
+            {
+              "label": "① 求场强 E / 电位移 D（先看对称性）",
+              "content": "- **无高度对称**（直棒、圆弧、非均匀圆环）：老老实实微元投影积分，先判对称抵消，再积 ==$dE = \\frac{dq}{4\\pi\\varepsilon_0 r^2}$==。\n- **球 / 轴 / 面对称（真空）**：直接套高斯定理 $\\oint \\vec{E}\\cdot d\\vec{S} = \\frac{1}{\\varepsilon_0}\\sum q_{\\text{内}}$。\n- **有电介质参与**：绝不用真空 $E$ 高斯！先用 ==$\\oint \\vec{D}\\cdot d\\vec{S} = \\sum q_0$== 求 $D$，再除以 $\\varepsilon_0\\varepsilon_r$ 得 $E$。",
+              "step": 1,
+              "accent": true
+            },
+            {
+              "label": "② 求电势 U、导体接地与电容储能",
+              "content": "- **求电势**：有限分布优先点电荷叠加 $U=\\sum\\frac{q_i}{4\\pi\\varepsilon_0 r_i}$；有分段场强则按路径 $r\\to\\text{边界}\\to\\infty$ 分段积分 $U(r)=\\int_r^\\infty \\vec{E}\\cdot d\\vec{l}$。\n- **导体接地**：看到“接地”立刻写 ==$U=0$==（绝不是净电荷为 0！）。\n- **电容与能量**：四步法 $Q \\to D,E \\to U \\to C=Q/U$；能量变化看恒定条件（$Q$ 恒定用 $\\frac{Q^2}{2C}$，$U$ 恒定用 $\\frac{1}{2}CU^2$）。",
+              "step": 2
+            }
+          ],
+          "dialogue": [
+            {
+              "role": "teacher",
+              "emoji": "🗺️",
+              "text": "静电学公式看着多，其实考场上只考一条判断链：**先看对称性选积分还是高斯，再看有没有导体和介质**。",
+              "cta": "具体怎么切工具？",
+              "board_step": 1
+            },
+            {
+              "role": "teacher",
+              "emoji": "💡",
+              "text": "算完场强之后，后面求电势、接地、电容、能量其实是一条龙：场强积出来就是电势，电势等于 0 就是接地边界，$Q/U$ 就是电容！",
+              "cta": "明白了，看下高频雷区",
+              "board_step": 2
+            },
+            {
+              "role": "tip",
+              "emoji": "✨",
+              "text": "小技巧：做完任何一道分段场强或分段电势题，花 5 秒做两个自检——**边界连续性检验**和**量纲检验**，能救回 80% 的粗心扣分！"
+            }
+          ],
+          "plain": "求场强看对称（没对称积分、有对称高斯、有介质先求 D）；求电势看路径；接地只认 U=0；电容按 Q→D→E→U→C 四步走。",
+          "takeaway": "对称高斯、非对称积分、介质先 D、接地写 U=0、储能看 Q/U 谁恒定。"
+        }
+      ],
+      "pitfalls": [
+        {
+          "title": "排雷 1（直击 ERR-01 & ERR-03）：场强漏平方 & 分段电势上下限写反",
+          "trap": "- **ERR-01**：写直棒场强微元写成 $1/r$（漏平方，算成了电势量纲），或在方向已确定为 $+x$ 时积分前多塞一个负号。\n- **ERR-03**：算实心球内电势 $U(r)$ 时把球内段写成 $\\int_0^r E_{\\text{内}}dr'$，导致 $U(r)$ 往外越走越高、在 $r=R$ 处不连续。",
+          "fix": "- 写微元前默念：**场强 ==$1/r^2$==、电势 ==$1/r$==**；先定方向正负，再把 $dE$ 标量大小写正。\n- 分段求电势永远画箭头 $r \\to R \\to \\infty$：**下限 = 待求点 $r$，上限 = 零点**，写成 ==$U(r)=\\int_r^R E_{\\text{内}}dr' + \\int_R^\\infty E_{\\text{外}}dr'$==，算完立刻验 $U(R^-)=U(R^+)$ 与 $-\\frac{dU}{dr}=E$！",
+          "dialogue": [
+            {
+              "role": "warn",
+              "emoji": "🚨",
+              "text": "这是你在 D001 和 D003 踩过的两个最痛的坑，今天 T1 和 T3 会专门回头验收它们！"
+            },
+            {
+              "role": "teacher",
+              "emoji": "🛡️",
+              "text": "记住一个最省脑子的防错动作：只要算出了 $U(r)$，顺手对 $r$ 求个负导数 $-dU/dr$，如果还原不出原来的 $E(r)$，或者代入 $r=R$ 接不上，立刻就知道上下限写反了！"
+            }
+          ],
+          "plain": "场强分母有平方，电势分母没平方；电势积分永远从待求点 r 积到无穷远，绝不从 0 积到 r。"
+        },
+        {
+          "title": "排雷 2（直击 ERR-04 & ERR-05）：平板接地 vs 球壳接地，千万别串台！",
+          "trap": "- **ERR-04（三板双侧接地）**：对中板 $B$ 列静电平衡时漏掉 $A、C$ 板在 $B$ 内部产生的电场，误推出 $q_1=q_2$。\n- **ERR-05（内球接地同心球壳）**：把平板的 $q_1+q_{\\text{内}}-q_{\\text{外}}=0$ 错搬到球壳上，忘了均匀球壳在内部场强恒为 0！",
+          "fix": "- **双侧接地三板**：最外侧清零、相对面等量异号后，立刻列 ==电势降落相等==：$U_B-U_A=U_B-U_C \\implies E_1 d_{AB} = E_2 d_{BC}$。\n- **内球接地同心球壳**：直接写内球电势叠加方程 ==$U(R_1)=\\frac{q_1}{4\\pi\\varepsilon_0 R_1}+\\frac{Q}{4\\pi\\varepsilon_0 R_2}=0$==，一行解出 $q_1$！",
+          "dialogue": [
+            {
+              "role": "warn",
+              "emoji": "🚨",
+              "text": "平板和球壳的接地思路完全不同，考试最怕把平板公式硬套到球壳上。"
+            },
+            {
+              "role": "teacher",
+              "emoji": "💡",
+              "text": "平板看**间距与电势降落**（$E_1 d_1 = E_2 d_2$，哪边近哪边电荷多）；球壳看**球面电势叠加**（内球电势 = 自己贡献 + 外壳贡献 = 0）。今天 T4 和 B2(3) 会考到这两个核心动作！"
+            }
+          ],
+          "plain": "平行板接地靠 E1·d1 = E2·d2 分配电荷；同心球接地直接列 U(内球)=0 一行解出感应电荷。"
+        },
+        {
+          "title": "排雷 3（直击 ERR-06 & ERR-07）：平行板 D 不除以 2 & 介质面“穿入负、穿出正”",
+          "trap": "- **ERR-07**：把平行板电容器板间电位移写成 $D=\\frac{Q}{2S}$（误套单板公式，结果整题少一半）。\n- **ERR-06**：算外层介质内表面的极化电荷 $\\sigma'_{2\\text{内}}$ 时，把外法线方向当成径向向外，漏写负号。",
+          "fix": "- **平行板电容器板间**：两异号板同向叠加，==$D = \\sigma = \\frac{Q}{S}$==，**绝对没有分母 2**。\n- **介质表面极化电荷**：先看电场线是穿入还是穿出该介质——**穿入必为负（==$-P$==），穿出必为正（==$+P$==）**。",
+          "dialogue": [
+            {
+              "role": "warn",
+              "emoji": "⚠️",
+              "text": "昨天 D005/D006 刚遇到的两个“手滑杀手”，顺手在开考前再按一遍确认键！"
+            },
+            {
+              "role": "tip",
+              "emoji": "📌",
+              "text": "一句话口诀：单板才有 $1/2$，双板同向叠成 $1$；场线穿入负、穿出正，交界面直接把两层一加就出净极化电荷。"
+            }
+          ],
+          "plain": "平行板电容器板间 D 就是 Q/S 没有 2；算介质表面极化电荷，电场线扎进去的那一面带负电，钻出来的那一面带正电。"
+        }
+      ],
+      "quick_checks": [
+        {
+          "id": "QC1",
+          "title": "3 秒快检 1（直击 ERR-05）：内球壳接地带多少电？",
+          "lead": "开考前热个身！看左边黑板，别套平板公式，直接心算 $U(R_1)=0$，你选哪个？",
+          "prompt": "两个同心薄导体球壳，半径 $R_1 = R$、$R_2 = 2R$。现将**内球壳接地**，外球壳孤立并带总电荷 $-4Q$（$Q>0$）。静电平衡时，内球壳上的电荷 $q_1$ 为：",
+          "options": [
+            "$q_1 = 0$",
+            "$q_1 = +2Q$",
+            "$q_1 = +4Q$"
+          ],
+          "answer": 1,
+          "explanation": "由内球壳接地条件 $U(R_1) = \\frac{q_1}{4\\pi\\varepsilon_0 R} + \\frac{-4Q}{4\\pi\\varepsilon_0 (2R)} = 0$，立刻得 $q_1 - 2Q = 0 \\implies q_1 = +2Q$。外球壳内表面感应 $-2Q$，外表面剩 $-4Q - (-2Q) = -2Q$。",
+          "plain": "内球接地是电势为 0，不是把外球电荷全部吸过来抵消；因为外球半径是内球的 2 倍，所以内球只需带一半异号电荷 +2Q 就能把电势拉回 0。"
+        },
+        {
+          "id": "QC2",
+          "title": "3 秒快检 2（2021 级 B 卷填空改写）：通电插介质能量怎么变？",
+          "lead": "华工期末高频填空题！看清前提是“接在电源上”，3 秒选出能量倍数：",
+          "prompt": "电容为 $C_0$ 的平行板电容器**始终接在恒压电源上**。若将相对介电常数为 $\\varepsilon_r$ 的均匀电介质插满极板间，则此时电容器储存的静电场能量是原来的：",
+          "options": [
+            "$1/\\varepsilon_r$ 倍",
+            "$1$ 倍（不变）",
+            "$\\varepsilon_r$ 倍"
+          ],
+          "answer": 2,
+          "explanation": "始终接电源 $\\implies$ 电压 $U$ 恒定。插满介质后电容 $C = \\varepsilon_r C_0$，选 $W = \\frac{1}{2}CU^2$，故能量变为原来的 $\\varepsilon_r$ 倍（电源对电容器做了正功）。若是断开电源（$Q$ 恒定），选 $W = \\frac{Q^2}{2C}$ 才会变为 $1/\\varepsilon_r$ 倍。",
+          "plain": "接电源盯 U 恒定，用 ½CU²，C 变大 εr 倍能量就变大 εr 倍。"
+        }
+      ],
+      "widgets": [
+        {
+          "title": "验收考场工具：60 分钟倒计时器 & 通/断电速查器",
+          "caption": "点击「开始计时」后切到下一张正式进入 T1–T6 + B1–B2 限时小测；下方可切换核对通电/断电变化规律",
+          "dialogue": [
+            {
+              "role": "teacher",
+              "emoji": "⏱️",
+              "text": "排雷完毕！准备好草稿纸和笔，点左边黑板上的「开始计时」，咱们就正式进入 **60 分钟静电学阶段验收小测**。"
+            },
+            {
+              "role": "tip",
+              "emoji": "✍️",
+              "text": "做题规矩：尽量先不点开「提示」，实在卡超过 5 分钟再看提示 1；如果手写在草稿纸上，右侧切到「答案在图片上」并标好自评，全部写完后切「展开全部」截图 + 拍照发我批改！"
+            }
+          ],
+          "plain": "倒计时 60 分钟：前 25 分钟做完 T1–T6，后 35 分钟攻克 B1、B2 两道 10 分大题。",
+          "html": "<div id='w-d007-box' style='display:flex;flex-direction:column;gap:12px;'>\n  <style>\n    .w-d007-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; }\n    .w-d007-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }\n    .w-d007-timer { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 1.75rem; font-weight: 800; color: var(--accent); letter-spacing: 0.04em; }\n    .w-d007-timer.is-low { color: var(--warn); }\n    .w-d007-btn { border: 1px solid var(--border); background: var(--surface-elevated); color: var(--text); border-radius: 999px; padding: 5px 12px; font-size: 0.84rem; font-weight: 600; cursor: pointer; font-family: inherit; }\n    .w-d007-btn:hover { border-color: var(--accent); color: var(--accent); }\n    .w-d007-btn.is-primary { background: var(--accent); border-color: var(--accent); color: #fff; }\n    :root[data-theme='dark'] .w-d007-btn.is-primary { color: #102018; }\n    .w-d007-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 10px; }\n    .w-d007-cell { padding: 8px 10px; border-radius: 9px; background: var(--surface-soft); border: 1px solid var(--border); text-align: center; }\n    .w-d007-cell .k { font-size: 0.76rem; color: var(--muted); display: block; }\n    .w-d007-cell .v { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.94rem; font-weight: 800; color: var(--accent); margin-top: 2px; display: block; }\n    .w-d007-cell.is-warn .v { color: var(--warn); }\n  </style>\n  <div class='w-d007-card'>\n    <div class='w-d007-row'>\n      <div>\n        <div style='font-size:0.78rem;color:var(--muted);font-weight:700;'>阶段验收限时计时器（建议 60 分钟）</div>\n        <div id='w-timer-display' class='w-d007-timer'>60:00</div>\n      </div>\n      <div style='display:flex;gap:6px;flex-wrap:wrap;'>\n        <button type='button' id='w-timer-start' class='w-d007-btn is-primary'>开始计时</button>\n        <button type='button' id='w-timer-reset' class='w-d007-btn'>重置 60:00</button>\n      </div>\n    </div>\n  </div>\n  <div class='w-d007-card'>\n    <div class='w-d007-row' style='margin-bottom:6px;'>\n      <span style='font-size:0.84rem;font-weight:700;color:var(--text);'>考前速查：平行板插满电介质（εr）</span>\n      <div style='display:flex;gap:6px;'>\n        <button type='button' class='w-d007-btn is-primary' data-cap-mode='U'>接电源（U 恒定）</button>\n        <button type='button' class='w-d007-btn' data-cap-mode='Q'>断电源（Q 恒定）</button>\n      </div>\n    </div>\n    <div id='w-cap-readout' class='w-d007-grid'></div>\n  </div>\n  <script>\n    (() => {\n      const disp = document.getElementById('w-timer-display');\n      const startBtn = document.getElementById('w-timer-start');\n      const resetBtn = document.getElementById('w-timer-reset');\n      let remain = 60 * 60;\n      let timerId = null;\n\n      function fmt(sec) {\n        const m = String(Math.floor(sec / 60)).padStart(2, '0');\n        const s = String(sec % 60).padStart(2, '0');\n        return m + ':' + s;\n      }\n      function renderTimer() {\n        disp.textContent = fmt(remain);\n        disp.classList.toggle('is-low', remain <= 300);\n      }\n      startBtn.addEventListener('click', () => {\n        if (timerId) {\n          clearInterval(timerId);\n          timerId = null;\n          startBtn.textContent = '继续计时';\n        } else {\n          startBtn.textContent = '暂停';\n          timerId = setInterval(() => {\n            if (remain > 0) { remain -= 1; renderTimer(); }\n            else { clearInterval(timerId); timerId = null; startBtn.textContent = '时间到'; }\n          }, 1000);\n        }\n      });\n      resetBtn.addEventListener('click', () => {\n        if (timerId) { clearInterval(timerId); timerId = null; }\n        remain = 60 * 60;\n        startBtn.textContent = '开始计时';\n        renderTimer();\n      });\n      renderTimer();\n\n      const capBox = document.getElementById('w-cap-readout');\n      const modeBtns = [...document.querySelectorAll('[data-cap-mode]')];\n      const MAP = {\n        U: [\n          ['电容 C', '× εr', false],\n          ['电压 U', '不变', false],\n          ['电荷 Q', '× εr', false],\n          ['场强 E', '不变', false],\n          ['电位移 D', '× εr', false],\n          ['能量 W', '× εr (↑)', false],\n        ],\n        Q: [\n          ['电容 C', '× εr', false],\n          ['电荷 Q', '不变', false],\n          ['电压 U', '÷ εr', true],\n          ['场强 E', '÷ εr', true],\n          ['电位移 D', '不变', false],\n          ['能量 W', '÷ εr (↓)', true],\n        ],\n      };\n      function renderCap(mode) {\n        modeBtns.forEach(b => b.classList.toggle('is-primary', b.dataset.capMode === mode));\n        capBox.innerHTML = MAP[mode].map(([k, v, warn]) =>\n          `<div class='w-d007-cell ${warn ? \"is-warn\" : \"\"}'><span class='k'>${k}</span><span class='v'>${v}</span></div>`\n        ).join('');\n      }\n      modeBtns.forEach(b => b.addEventListener('click', () => renderCap(b.dataset.capMode)));\n      renderCap('U');\n    })();\n  </script>\n</div>"
+        }
+      ]
+    },
+    {
+      "id": "U2",
+      "title": "单元 2：限时小测 · 第一部分（6 道选填 / 短计算 T1–T6）",
+      "exercises": [
+        {
+          "id": "T1",
+          "type": "短计算（K01 · ERR-01 复做清零）",
+          "source": "来自用户错题本 ERR-01 变式",
+          "prompt": "一根长为 $L$ 的细直棒沿 $x$ 轴放置在 $[0, L]$ 上，电荷线密度非均匀分布为 $\\lambda(x) = kx$（$k > 0$ 为常数）。求 $x$ 轴延长线上点 $P(L+a, 0)$（$a > 0$）处的电场强度大小，并检查量纲。",
+          "comparison": "直击 ERR-01：检验是否彻底改掉分母漏平方与多余负号。",
+          "hints": [
+            "提示 1：在 $x$ 处取线元 $dx$，电荷元 $dq = kx\\,dx$，到 $P$ 点距离 $r = L + a - x$，场强微元 $dE = \\frac{dq}{4\\pi\\varepsilon_0 r^2}$（方向均沿 $+x$）。",
+            "提示 2：做换元 $u = L + a - x$，将 $\\frac{L+a-u}{u^2}$ 拆成 $\\frac{L+a}{u^2} - \\frac{1}{u}$ 再积分。"
+          ],
+          "solution": [
+            "1. 所有正电荷元在 $P$ 点产生的场强均沿 $+x$ 方向，直接对大小积分：\n$$E = \\int_0^L \\frac{kx\\,dx}{4\\pi\\varepsilon_0 (L+a-x)^2}$$",
+            "2. 令 $u = L+a-x$，则 $x = L+a-u$，$dx = -du$；积分限由 $x: 0\\to L$ 变为 $u: L+a \\to a$：\n$$E = \\frac{k}{4\\pi\\varepsilon_0}\\int_a^{L+a}\\left(\\frac{L+a}{u^2} - \\frac{1}{u}\\right)du = \\frac{k}{4\\pi\\varepsilon_0}\\left[-\\frac{L+a}{u} - \\ln u\\right]_a^{L+a}$$",
+            "3. 代入上下限得：\n$$E = \\frac{k}{4\\pi\\varepsilon_0}\\left(\\frac{L}{a} - \\ln\\frac{L+a}{a}\\right)$$\n方向沿 $+x$ 轴。量纲检查：$[k]=\\text{C/m}^2$，括号内无量纲，故 $[E]=\\frac{\\text{C}}{\\varepsilon_0\\text{m}^2}$，正确。"
+          ]
+        },
+        {
+          "id": "T2",
+          "type": "填空/短计算（K02 · 挖空法无提示验收）",
+          "source": "新编题（对标 D002 验收标准）",
+          "prompt": "半径为 $R$ 的均匀带电绝缘实心球（体密度 $\\rho > 0$），内部挖去一个半径为 $R/2$、与大球内切的小球腔（小腔心 $O'$ 距大球心 $O$ 为 $R/2$）。求小球腔内任意一点的电场强度大小与方向。",
+          "comparison": "检验 D002 留待阶段验收的“非对称挖空 → 叠加填补法”是否已完全独立掌握。",
+          "hints": [
+            "提示 1：把带腔大球看作“完整正球（$+\\rho$）”与“同位置负小球（$-\\rho$）”的叠加。",
+            "提示 2：均匀带电实心球内部场强矢量公式为 $\\vec{E}(\\vec{r}) = \\frac{\\rho}{3\\varepsilon_0}\\vec{r}$，用矢量减法 $\\vec{r} - \\vec{r}' = \\overrightarrow{OO'}$。"
+          ],
+          "solution": [
+            "1. 利用填补法，空腔内任一点 $P$ 的场强等于完整大球（$+\\rho$）与填补小球（$-\\rho$）在该点场强的矢量和：\n$$\\vec{E}_P = \\vec{E}_1 + \\vec{E}_2 = \\frac{\\rho}{3\\varepsilon_0}\\overrightarrow{OP} + \\frac{-\\rho}{3\\varepsilon_0}\\overrightarrow{O'P}$$",
+            "2. 由矢量三角形 $\\overrightarrow{OP} - \\overrightarrow{O'P} = \\overrightarrow{OO'}$，得：\n$$\\vec{E}_P = \\frac{\\rho}{3\\varepsilon_0}\\overrightarrow{OO'}$$",
+            "3. 因 $|\\overrightarrow{OO'}| = R/2$，故腔内为匀强电场，大小恒为 $E = \\frac{\\rho R}{6\\varepsilon_0}$，方向由大球心 $O$ 指向小腔心 $O'$。"
+          ]
+        },
+        {
+          "id": "T3",
+          "type": "短计算（K03 · ERR-03 复做清零）",
+          "source": "来自用户错题本 ERR-03 变式",
+          "prompt": "半径为 $R$ 的绝缘实心球体电荷体密度 $\\rho(r) = Ar$（$A > 0$），已知球内场强 $E_{\\text{内}}(r) = \\frac{Ar^2}{4\\varepsilon_0}$、球外场强 $E_{\\text{外}}(r) = \\frac{AR^4}{4\\varepsilon_0 r^2}$。取无穷远为电势零点，求球内任一点（$r < R$）的电势 $U(r)$ 及比值 $U(0)/U(R)$。",
+          "comparison": "直击 ERR-03：严格按路径 $r \\to R \\to \\infty$ 写上下限，并自行做连续性与负导数检验。",
+          "hints": [
+            "提示 1：按路径 $r \\to R \\to \\infty$ 分段列式：$U(r) = \\int_r^R E_{\\text{内}}(r')\\,dr' + \\int_R^\\infty E_{\\text{外}}(r')\\,dr'$。",
+            "提示 2：算完立刻检查 $U(R)$ 是否接得上，以及 $-\\frac{dU}{dr}$ 是否等于 $\\frac{Ar^2}{4\\varepsilon_0}$。"
+          ],
+          "solution": [
+            "1. 先算球面电势（球外段）：\n$$U(R) = \\int_R^\\infty \\frac{AR^4}{4\\varepsilon_0 r'^2}\\,dr' = \\frac{AR^3}{4\\varepsilon_0}$$",
+            "2. 再算球内任一点 $r < R$ 的电势（下限 $r$、上限 $R$）：\n$$U(r) = \\int_r^R \\frac{Ar'^2}{4\\varepsilon_0}\\,dr' + U(R) = \\frac{A}{12\\varepsilon_0}(R^3 - r^3) + \\frac{AR^3}{4\\varepsilon_0} = \\frac{A}{12\\varepsilon_0}(4R^3 - r^3)$$",
+            "3. 检验：$-\\frac{dU}{dr} = \\frac{Ar^2}{4\\varepsilon_0} = E_{\\text{内}}(r)$ 且 $U(R^-) = \\frac{AR^3}{4\\varepsilon_0} = U(R^+)$，完全吻合。比值 $U(0)/U(R) = \\frac{4/12}{3/12} = \\frac{4}{3}$。"
+          ]
+        },
+        {
+          "id": "T4",
+          "type": "短计算（K04 · ERR-04 复做清零）",
+          "source": "来自用户错题本 ERR-04 变式",
+          "prompt": "三块面积均为 $S$ 的平行大导体板 $A、B、C$ 依次平行放置，间距 $d_{AB} = 2d$、$d_{BC} = 3d$。$A、C$ 两板均接地，中间 $B$ 板孤立带总电荷 $+5Q$（$Q > 0$）。求：（1）$B$ 板左右表面电量 $q_1、q_2$；（2）$B$ 板电势 $U_B$。",
+          "comparison": "直击 ERR-04：利用“电荷守恒 + 左右电势降落相等”两行求解，避免漏计外板电场。",
+          "hints": [
+            "提示 1：$A$ 左表面与 $C$ 右表面均接地清零，$A$ 右表面感应 $-q_1$，$C$ 左表面感应 $-q_2$，且 $q_1 + q_2 = 5Q$。",
+            "提示 2：因 $U_A = U_C = 0$，故 $U_B - U_A = U_B - U_C \\implies E_1 d_{AB} = E_2 d_{BC}$，其中 $E_1 = \\frac{q_1}{\\varepsilon_0 S}$、$E_2 = \\frac{q_2}{\\varepsilon_0 S}$。"
+          ],
+          "solution": [
+            "1. 由静电平衡与双侧接地，最外两侧无电荷，相对面等量异号，电荷守恒得：\n$$q_1 + q_2 = 5Q$$",
+            "2. 由 $U_A = U_C = 0$，两间隙电势降落相等：\n$$E_1 d_{AB} = E_2 d_{BC} \\implies \\frac{q_1}{\\varepsilon_0 S}(2d) = \\frac{q_2}{\\varepsilon_0 S}(3d) \\implies 2q_1 = 3q_2$$",
+            "3. 联立解得 $q_1 = 3Q$、$q_2 = 2Q$；$B$ 板电势 $U_B = E_1 d_{AB} = \\frac{3Q}{\\varepsilon_0 S}\\cdot 2d = \\frac{6Qd}{\\varepsilon_0 S}$。"
+          ]
+        },
+        {
+          "id": "T5",
+          "type": "短计算（K05 · ERR-06 提前验收）",
+          "source": "来自用户错题本 ERR-06 变式",
+          "prompt": "半径为 $R_1$ 的导体球带自由电荷 $+Q$，球外紧贴两层同心均匀电介质球壳：内层（$R_1 < r < R_2$）相对介电常数 $\\varepsilon_{r1} = 2$，外层（$R_2 < r < R_3$）相对介电常数 $\\varepsilon_{r2} = 5$。求交界面 $r = R_2$ 处的 $\\sigma'_{1\\text{外}}$、$\\sigma'_{2\\text{内}}$ 与净极化电荷面密度 $\\sigma'_{\\text{净}}$。",
+          "comparison": "直击 ERR-06：专门检验交界面处“穿出为正、穿入为负”的符号判断。",
+          "hints": [
+            "提示 1：先由有介质高斯定理得两层中 $D(r) = \\frac{Q}{4\\pi r^2}$，再由 $P = \\frac{\\varepsilon_r - 1}{\\varepsilon_r} D$ 算两层极化强度大小。",
+            "提示 2：在 $r = R_2$ 处，电场线从内层**穿出**（$\\sigma'_{1\\text{外}} = +P_1$），向着外层**穿入**（$\\sigma'_{2\\text{内}} = -P_2$）。"
+          ],
+          "solution": [
+            "1. 由有介质高斯定理，两层介质中电位移大小均为 $D(r) = \\frac{Q}{4\\pi r^2}$。在 $r = R_2$ 处，极化强度大小分别为：\n$$P_1(R_2) = \\frac{\\varepsilon_{r1}-1}{\\varepsilon_{r1}}D(R_2) = \\frac{1}{2}\\cdot\\frac{Q}{4\\pi R_2^2} = \\frac{Q}{8\\pi R_2^2}, \\quad P_2(R_2) = \\frac{4}{5}\\cdot\\frac{Q}{4\\pi R_2^2} = \\frac{Q}{5\\pi R_2^2}$$",
+            "2. 内层外表面外法线朝外（穿出）：$\\sigma'_{1\\text{外}} = +P_1(R_2) = +\\frac{Q}{8\\pi R_2^2}$；外层内表面外法线朝内（穿入）：$\\sigma'_{2\\text{内}} = -P_2(R_2) = -\\frac{Q}{5\\pi R_2^2}$。",
+            "3. 交界面净极化电荷面密度：\n$$\\sigma'_{\\text{净}} = \\sigma'_{1\\text{外}} + \\sigma'_{2\\text{内}} = \\left(\\frac{1}{8} - \\frac{1}{5}\\right)\\frac{Q}{\\pi R_2^2} = -\\frac{3Q}{40\\pi R_2^2} < 0$$"
+          ]
+        },
+        {
+          "id": "T6",
+          "type": "短计算（K06 首次验收 · ERR-07 复做）",
+          "source": "来自用户错题本 ERR-07 与 2021 级 B 卷改写",
+          "prompt": "面积为 $S$、间距为 $d$ 的平行板电容器带固定自由电荷 $\\pm Q$（已断开电源），板间紧贴填满两层不同均匀电介质：厚 $d_1$ 的 $\\varepsilon_{r1}$ 与厚 $d_2$（$d_1 + d_2 = d$）的 $\\varepsilon_{r2}$。求：（1）两层中的 $D_1, D_2$ 与 $E_1, E_2$；（2）等效电容 $C$ 与总静电场能量 $W$。",
+          "comparison": "同时验收 K06（复合介质电容 + 储能）与 ERR-07（平行板 D 不除以 2）。",
+          "hints": [
+            "提示 1：平行板电容器板间 $D_1 = D_2 = \\sigma = \\frac{Q}{S}$（绝没有分母 2！），再除以 $\\varepsilon_0\\varepsilon_{ri}$ 得 $E_i$。",
+            "提示 2：由 $U = E_1 d_1 + E_2 d_2$ 求 $C = Q/U$；因 $Q$ 固定，总能量直接用 $W = \\frac{Q^2}{2C}$（也可用能量密度分两层相加核对）。"
+          ],
+          "solution": [
+            "1. 两层中的电位移相同：$D_1 = D_2 = \\frac{Q}{S}$；场强分别为 $E_1 = \\frac{Q}{\\varepsilon_0\\varepsilon_{r1}S}$、$E_2 = \\frac{Q}{\\varepsilon_0\\varepsilon_{r2}S}$。",
+            "2. 极板间电势差 $U = E_1 d_1 + E_2 d_2 = \\frac{Q}{\\varepsilon_0 S}\\left(\\frac{d_1}{\\varepsilon_{r1}} + \\frac{d_2}{\\varepsilon_{r2}}\\right)$，故等效电容：\n$$C = \\frac{Q}{U} = \\frac{\\varepsilon_0 S}{\\dfrac{d_1}{\\varepsilon_{r1}} + \\dfrac{d_2}{\\varepsilon_{r2}}}$$",
+            "3. 静电场总能量：\n$$W = \\frac{Q^2}{2C} = \\frac{Q^2}{2\\varepsilon_0 S}\\left(\\frac{d_1}{\\varepsilon_{r1}} + \\frac{d_2}{\\varepsilon_{r2}}\\right)$$"
+          ]
+        }
+      ]
+    }
+  ],
+  "mixed_exercises": [
+    {
+      "id": "B1",
+      "type": "10 分真题大题（K01 + K03）",
+      "source": "来自 2022 级 A 卷第 21 题的改写",
+      "prompt": "半径为 $R$ 的绝缘细圆环置于 $xOy$ 平面内，圆心在原点 $O$，环上电荷线密度为 $\\lambda = \\lambda_0 \\sin\\varphi$（$\\lambda_0 > 0$ 为常数，$\\varphi$ 为半径 $R$ 与 $x$ 轴正方向的夹角）。设无穷远处为电势零点，求：\n（1）环心 $O$ 处的电场强度 $\\vec{E}_O$ 的大小与方向；\n（2）环心 $O$ 处的电势 $U_O$；\n（3）若将检验电荷 $+q_0$ 从环心 $O$ 移到无穷远处，电场力做功多少？",
+      "comparison": "2022 级期末真题原题级难度：检验非均匀带电体矢量投影积分与标量电势叠加的区分。",
+      "hints": [
+        "提示 1：取弧长元 $dl = R\\,d\\varphi$，$dq = \\lambda_0 R \\sin\\varphi\\,d\\varphi$。位于 $\\varphi$ 处的正电荷元在圆心产生的场强指向圆心，分量带负号：$dE_x = -dE\\cos\\varphi$、$dE_y = -dE\\sin\\varphi$。",
+        "提示 2：用到三角积分 $\\int_0^{2\\pi}\\sin\\varphi\\cos\\varphi\\,d\\varphi = 0$ 与 $\\int_0^{2\\pi}\\sin^2\\varphi\\,d\\varphi = \\pi$。",
+        "提示 3：电势是标量，环上所有点到圆心距离均为 $R$，直接对 $dq$ 积分即可。"
+      ],
+      "solution": [
+        "1. 在角度 $\\varphi$ 处取线元 $dl = R\\,d\\varphi$，电荷元 $dq = \\lambda_0 R\\sin\\varphi\\,d\\varphi$，在圆心 $O$ 产生的场强大小 $dE = \\frac{dq}{4\\pi\\varepsilon_0 R^2} = \\frac{\\lambda_0\\sin\\varphi\\,d\\varphi}{4\\pi\\varepsilon_0 R}$，方向由圆环指向圆心 $(-\\cos\\varphi, -\\sin\\varphi)$：\n$$E_x = -\\frac{\\lambda_0}{4\\pi\\varepsilon_0 R}\\int_0^{2\\pi}\\sin\\varphi\\cos\\varphi\\,d\\varphi = 0$$\n$$E_y = -\\frac{\\lambda_0}{4\\pi\\varepsilon_0 R}\\int_0^{2\\pi}\\sin^2\\varphi\\,d\\varphi = -\\frac{\\lambda_0}{4\\pi\\varepsilon_0 R}\\cdot\\pi = -\\frac{\\lambda_0}{4\\varepsilon_0 R}$$\n故环心场强大小 $E_O = \\frac{\\lambda_0}{4\\varepsilon_0 R}$，方向沿 $y$ 轴负方向（$-\\hat{j}$）。",
+        "2. 环上各点到 $O$ 距离均为 $R$，由电势叠加原理：\n$$U_O = \\int_0^{2\\pi}\\frac{\\lambda_0 R\\sin\\varphi\\,d\\varphi}{4\\pi\\varepsilon_0 R} = \\frac{\\lambda_0}{4\\pi\\varepsilon_0}\\int_0^{2\\pi}\\sin\\varphi\\,d\\varphi = 0$$",
+        "3. 电场力做功 $A_{O\\to\\infty} = q_0(U_O - U_\\infty) = q_0(0 - 0) = 0$。"
+      ]
+    },
+    {
+      "id": "B2",
+      "type": "10 分真题综合大题（K02 + K03 + K04）",
+      "source": "来自 2021 级 B 卷第 21 题的综合改写",
+      "prompt": "一个均匀带电的绝缘球层，电荷体密度为 $\\rho > 0$，内表面半径为 $R_1$，外表面半径为 $R_2$，设无穷远处为电势零点。\n（1）用高斯定理求全空间三个区域（$r < R_1$、$R_1 \\le r \\le R_2$、$r > R_2$）的电场强度 $E(r)$；\n（2）分段积分求空腔内任一点（$r < R_1$）的电势 $U_0$；\n（3）若在空腔内同心放入一个原本不带电、半径为 $a$（$a < R_1$）的导体球，并将该导体球**接地**，求导体球上感应出的净电荷 $q_{\\text{感}}$。",
+      "comparison": "把 2021 级真题第 21 题（高斯 + 分段电势）与 ERR-05（内球接地电势叠加）串成压轴大题！",
+      "hints": [
+        "提示 1：第（1）问 $R_1 \\le r \\le R_2$ 区域内，高斯面包含的电荷是 $q_{\\text{内}} = \\frac{4}{3}\\pi\\rho(r^3 - R_1^3)$。",
+        "提示 2：第（2）问空腔内 $E=0$，故 $U_0 = U(R_1) = \\int_{R_1}^{R_2} E_2(r)\\,dr + \\int_{R_2}^{\\infty} E_3(r)\\,dr$，计算时 $\\pm\\frac{R_1^3}{R_2}$ 会正好抵消！",
+        "提示 3：第（3）问绝缘球层电荷不能移动，导体球面电势由“绝缘球层产生的原电势 $U_0$”与“自身感应电荷 $q_{\\text{感}}$ 产生的电势 $\\frac{q_{\\text{感}}}{4\\pi\\varepsilon_0 a}$”直接叠加为 $0$。"
+      ],
+      "solution": [
+        "1. 由球对称性与高斯定理 $4\\pi r^2 E(r) = q_{\\text{内}}/\\varepsilon_0$：\n- $r < R_1$：$q_{\\text{内}} = 0 \\implies E_1 = 0$；\n- $R_1 \\le r \\le R_2$：$q_{\\text{内}} = \\frac{4}{3}\\pi\\rho(r^3 - R_1^3) \\implies E_2(r) = \\frac{\\rho(r^3 - R_1^3)}{3\\varepsilon_0 r^2}$；\n- $r > R_2$：$q_{\\text{内}} = \\frac{4}{3}\\pi\\rho(R_2^3 - R_1^3) \\implies E_3(r) = \\frac{\\rho(R_2^3 - R_1^3)}{3\\varepsilon_0 r^2}$。",
+        "2. 空腔内场强为零，是等势区，$U_0 = U(R_1)$：\n$$U_0 = \\int_{R_1}^{R_2}\\frac{\\rho}{3\\varepsilon_0}\\left(r - \\frac{R_1^3}{r^2}\\right)dr + \\int_{R_2}^{\\infty}\\frac{\\rho(R_2^3 - R_1^3)}{3\\varepsilon_0 r^2}\\,dr$$\n$$= \\frac{\\rho}{3\\varepsilon_0}\\left(\\frac{R_2^2 - R_1^2}{2} + \\frac{R_1^3}{R_2} - R_1^2\\right) + \\frac{\\rho}{3\\varepsilon_0}\\left(R_2^2 - \\frac{R_1^3}{R_2}\\right) = \\frac{\\rho}{2\\varepsilon_0}(R_2^2 - R_1^2)$$",
+        "3. 放入半径为 $a$ 的同心接地导体球后，绝缘球层电荷分布不变，球面电势叠加为零：\n$$U(a) = U_0 + \\frac{q_{\\text{感}}}{4\\pi\\varepsilon_0 a} = 0 \\implies q_{\\text{感}} = -4\\pi\\varepsilon_0 a U_0 = -2\\pi\\rho a(R_2^2 - R_1^2)$$"
+      ]
+    }
+  ],
+  "review_points": [
+    "阶段一通关线：T1–T6 独立做对 ≥ 4/6 且 B1–B2 核心步骤走通、历史错因（ERR-01/03/04/05/06/07）不再复发，即可按期在 D008 切入阶段二（稳恒磁场）。",
+    "写完所有题后，记得在每张题卡点好三态自评；手写题切到「答案在图片上」，再点右上角「展开全部」截图并附上手写照片发我批改。",
+    "只要有任意一步卡住，直接点「? 这步没懂」或「🤔 没听懂」，系统会自动把你标为待追问并汇总到本页清单里。"
+  ]
+}
