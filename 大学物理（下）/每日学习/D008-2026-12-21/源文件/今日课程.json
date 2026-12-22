@@ -1,0 +1,535 @@
+{
+  "kind": "day",
+  "doc_id": "univ-physics-2-d008-2026-12-21",
+  "title": "D008：毕奥-萨伐尔定律与组合载流导线磁场",
+  "date": "2026-12-21",
+  "mode": "复习模式（阶段二开篇 · 稳恒磁场）",
+  "duration": "90–120 分钟",
+  "goals": [
+    "吃透毕奥-萨伐尔定律的矢量叉乘结构，秒判延长线归零与右手螺旋方向",
+    "熟记有限长/无限长/半无限长直导线、圆弧/圆环与长直螺线管 5 类标准结论，独立完成平面与立体组合导线的矢量叠加",
+    "打通“无限长载流薄带拆成细直导线微元”的积分套路，为明天 D009 半圆筒电流 10 分计算大题热身"
+  ],
+  "prerequisites": [
+    "K01 连续带电体场强微元叠加与对称性投影",
+    "三维矢量叉乘与右手螺旋定则",
+    "基本积分（ln 与 arctan 形式）"
+  ],
+  "completion_criteria": "刷完本节卡片并独立完成 5 道练习题（A1、V1、A2、V2、M1）；全部点选三态自评后，用「展开全部」截图并附上手写图片（或直接复制 Typst / LaTeX 反馈）发回批改。",
+  "map": {
+    "title": "今日稳恒磁场开篇路线",
+    "steps": [
+      {
+        "title": "毕-萨与方向",
+        "detail": "叉乘定方向 + 延长线必为零"
+      },
+      {
+        "title": "5 类标准件",
+        "detail": "直导线、圆弧、螺线管公式速记"
+      },
+      {
+        "title": "组合叠加",
+        "detail": "平面折线 + 空间正交矢量合成"
+      },
+      {
+        "title": "面电流预热",
+        "detail": "薄带切细条，铺路 D009 大题"
+      }
+    ]
+  },
+  "intro_dialogue": [
+    {
+      "role": "teacher",
+      "emoji": "🧲",
+      "text": "欢迎进入阶段二「稳恒磁场」！好消息是，今天学的 **K07 毕奥-萨伐尔定律**，本质上就是静电学 **K01 库仑定律微元叠加**的“磁场孪生兄弟”——套路一模一样，只不过多了一个叉乘。"
+    },
+    {
+      "role": "teacher",
+      "emoji": "🧭",
+      "text": "咱们今天不硬啃冗长推导，直接按考场高频拆法来：先拿下 5 类能直接套用的标准件，再练平面/立体组合导线叠加，最后花 15 分钟预热「载流薄带切细条」，明天拿下半圆筒 10 分大题就会轻松很多！"
+    }
+  ],
+  "units": [
+    {
+      "id": "U1",
+      "title": "单元 1：毕奥-萨伐尔定律与 5 类标准电流结论",
+      "explanation": [
+        {
+          "title": "为什么磁场微元多了一个叉乘？先看懂两条黄金推论",
+          "board": [
+            {
+              "label": "毕奥-萨伐尔定律（电流元磁场）",
+              "content": "$$d\\vec{B} = \\frac{\\mu_0}{4\\pi} \\frac{I\\,d\\vec{l} \\times \\hat{r}}{r^2}, \\qquad dB = \\frac{\\mu_0}{4\\pi} \\frac{I\\,dl\\sin\\theta}{r^2}$$\n其中 $\\hat{r}$ 是 ==从电流元指向场点 $P$== 的单位矢量，$\\theta$ 为 $d\\vec{l}$ 与 $\\hat{r}$ 的夹角。",
+              "step": 1,
+              "accent": true
+            },
+            {
+              "label": "考场秒杀推论（做题前先看）",
+              "content": "1. **延长线归零**：若场点 $P$ 在某直导线的延长线上，$\\theta = 0$ 或 $\\pi \\implies \\sin\\theta = 0 \\implies$ ==$d\\vec{B} = 0$==。\n2. **方向垂直平面**：$d\\vec{B}$ 永远同时垂直于 $d\\vec{l}$ 和 $\\vec{r}$，用右手螺旋定则判定。",
+              "step": 2
+            }
+          ],
+          "dialogue": [
+            {
+              "role": "teacher",
+              "emoji": "🤔",
+              "text": "静电学里点电荷的电场沿着连线向外射，但电流产生的磁场不是“射”出来的，而是**绕着电流打转**的——这就是为什么公式里冒出一个 $d\\vec{l}\\times\\hat{r}$。",
+              "cta": "那个方向箭头怎么记不乱？",
+              "board_step": 1
+            },
+            {
+              "role": "teacher",
+              "emoji": "💡",
+              "text": "记住两点就够了：$\\hat{r}$ 永远从**源（电流元）**指向**场点 $P$**；而且只要 $P$ 点落在直导线的延长线上，夹角是 $0^\\circ$ 或 $180^\\circ$，叉乘直接归零！",
+              "cta": "延长线归零能省好多事！",
+              "board_step": 2
+            },
+            {
+              "role": "tip",
+              "emoji": "✨",
+              "text": "以后拿到弯折组合导线题，第一秒先拿眼睛扫一遍：**哪几段直导线的延长线正好穿过待求点？直接划掉记 0！**"
+            }
+          ],
+          "plain": "磁场是绕着导线转圈的，所以公式带叉乘；凡是待求点落在直导线延长线上的段，对磁场零贡献，直接划掉。",
+          "analogy": "就像拧螺丝：沿着螺丝轴线正前方（延长线）没有旋转切向力，只有侧面绕着轴转。",
+          "takeaway": "看到组合导线，先划掉延长线过场点的直导线。"
+        },
+        {
+          "title": "5 类标准件（上）：有限长直导线与圆弧/圆环",
+          "board": [
+            {
+              "label": "① 载流直导线（考频最高）",
+              "content": "$$B = \\frac{\\mu_0 I}{4\\pi a}(==\\cos\\theta_1 - \\cos\\theta_2==)$$\n- $a$：场点 $P$ 到直导线（或其延长线）的**垂直距离**。\n- 无限长直导线（$\\theta_1=0, \\theta_2=\\pi$）：$B = ==\\frac{\\mu_0 I}{2\\pi a}==$\n- 半无限长直导线（$P$ 在端点正垂线上，$\\theta_1=0, \\theta_2=\\frac{\\pi}{2}$）：$B = \\frac{\\mu_0 I}{4\\pi a}$",
+              "step": 1,
+              "accent": true
+            },
+            {
+              "label": "② 载流圆弧与圆环",
+              "content": "- 完整圆环圆心处：$B = ==\\frac{\\mu_0 I}{2R}==$\n- 圆心角为 $\\alpha$（弧度）的圆弧圆心处：$B = \\frac{\\alpha}{2\\pi}\\cdot\\frac{\\mu_0 I}{2R} = \\frac{\\mu_0 I\\alpha}{4\\pi R}$\n- 圆环轴线上距圆心 $x$ 处：$B = \\frac{\\mu_0 I R^2}{2(R^2 + x^2)^{3/2}}$",
+              "step": 2
+            }
+          ],
+          "dialogue": [
+            {
+              "role": "teacher",
+              "emoji": "🧱",
+              "text": "考场上没人会让你每次都从毕-萨定律从头积分，大家都是把复杂导线拆成“乐高积木”，直接拼这几个标准件。第一个核心积木是**有限长直导线**。",
+              "cta": "半无限长正好是无限长的一半？",
+              "board_step": 1
+            },
+            {
+              "role": "teacher",
+              "emoji": "🎯",
+              "text": "没错！从对称性看，一条无限长直导线劈成两半，在劈开点正垂线上各贡献一半，所以半无限长就是 $\\frac{\\mu_0 I}{4\\pi a}$。第二个积木是**圆弧**，更简单：圆环是 $\\frac{\\mu_0 I}{2R}$，圆弧占几分之几圆周就乘几分之几！",
+              "cta": "半圆弧就是 1/4，90° 圆弧就是 1/8？",
+              "board_step": 2
+            },
+            {
+              "role": "tip",
+              "emoji": "✨",
+              "text": "对极了！半圆弧 $\\alpha=\\pi$ 得 $\\frac{\\mu_0 I}{4R}$，四分之一圆弧 $\\alpha=\\frac{\\pi}{2}$ 得 $\\frac{\\mu_0 I}{8R}$。注意区分直导线分母有 $\\pi$，而完整圆环圆心公式分母**没有 $\\pi$**！"
+            }
+          ],
+          "plain": "直导线记通用式 (cosθ₁ - cosθ₂)，无限长除以 2πa、半无限长除以 4πa；圆弧按圆心角占 2π 的比例乘圆环公式 μ₀I/(2R)。",
+          "takeaway": "直导线分母带 π（2πa / 4πa），完整圆环圆心分母不带 π（2R）。"
+        },
+        {
+          "title": "5 类标准件（下）：长直螺线管与右手定则双口诀",
+          "board": [
+            {
+              "label": "③ 长直螺线管（单位长度匝数 n = N / L）",
+              "content": "- 无限长螺线管内部均匀磁场：$B = ==\\mu_0 n I==$\n- 半无限长螺线管端口轴线上：$B = ==\\frac{1}{2}\\mu_0 n I==$\n- 有限长螺线管轴线上：$B = \\frac{1}{2}\\mu_0 n I(\\cos\\beta_1 - \\cos\\beta_2)$",
+              "step": 1,
+              "accent": true
+            },
+            {
+              "label": "右手螺旋定则双口诀（定方向不手抖）",
+              "content": "- **直导线**：右手**大拇指**指电流 $I$，四指环绕方向即 $\\vec{B}$（点 $\\odot$ 穿出，叉 $\\otimes$ 穿入）。\n- **圆弧 / 螺线管**：右手**四指**顺电流绕向，大拇指指中心轴线 $\\vec{B}$ 方向。",
+              "step": 2
+            }
+          ],
+          "dialogue": [
+            {
+              "role": "teacher",
+              "emoji": "🌀",
+              "text": "第三个常客是**长直螺线管**，选填题经常考“管内中点”和“管口端点”的比值——和无限长/半无限长直导线一模一样，端口正好是内部的一半！",
+              "cta": "注意 n 是单位长度匝数对吧？",
+              "board_step": 1
+            },
+            {
+              "role": "teacher",
+              "emoji": "✋",
+              "text": "对！题目如果给总匝数 $N$ 和总长度 $L$，千万别忘了先算 $n = N/L$。最后，方向判断永远只用**右手**：直的看大拇指，弯的看四指，两个动作别搞混。",
+              "board_step": 2
+            }
+          ],
+          "plain": "螺线管内部 μ₀nI、端口少一半；直导线大拇指指电流，圆弧螺线管四指顺电流。",
+          "takeaway": "n 必须是单位长度匝数 N/L；端口磁场为内部一半。"
+        }
+      ],
+      "pitfalls": [
+        {
+          "title": "cosθ₁ - cosθ₂ 两个角量反，中垂线算出 0！",
+          "trap": "算有限长直导线中垂线上磁场时，把两端夹角都当成锐角 $\\theta$，直接代入 $\\cos\\theta - \\cos\\theta = 0$。",
+          "fix": "$\\theta_1, \\theta_2$ 必须**沿电流同一方向**量取（起点是锐角 $\\theta_1$，终点是钝角 $\\theta_2 = \\pi - \\theta_1$），于是 $\\cos\\theta_1 - \\cos(\\pi - \\theta_1) = ==2\\cos\\theta_1==$！实战速记：垂足落在线段内部用锐角**相加**，落在延长线上用锐角**相减**。",
+          "dialogue": [
+            {
+              "role": "warn",
+              "emoji": "🚨",
+              "text": "这是直导线公式第一大坑！很多人背了 $\\cos\\theta_1 - \\cos\\theta_2$，但画图时顺手把两边都标成锐角，一相减直接把自己算没了。"
+            },
+            {
+              "role": "teacher",
+              "emoji": "🛡️",
+              "text": "教你一个防翻车口诀：先找 $P$ 点向导线作的**垂足**。垂足落在线段**中间**，两边电流元都在同一侧帮忙，两锐角余弦**相加**；垂足落在线段**外面**，两锐角余弦**大减小**！",
+              "plain": "垂足在内加，垂足在外减，算完看一眼结果必须大于 0。"
+            }
+          ],
+          "plain": "垂足落在线段中间时两个锐角余弦相加，落在延长线上时相减。"
+        },
+        {
+          "title": "只顾着算大小，忘了磁场是三维矢量！",
+          "trap": "遇到空间弯折导线（比如一段在 xy 平面、一段沿 z 轴），算出 $B_1, B_2$ 后直接写 $B = B_1 + B_2$。",
+          "fix": "每算完一段立刻标出方向（$\\odot / \\otimes$ 或 $\\hat{i},\\hat{j},\\hat{k}$）：同向相加、反向相减、互相垂直必须用 ==$\\sqrt{B_1^2 + B_2^2}$== 合成。",
+          "dialogue": [
+            {
+              "role": "warn",
+              "emoji": "🚨",
+              "text": "和静电学 K01 一样，磁场是矢量！而且磁场经常“立体转弯”，不同段的磁场可能一个冲着纸外、一个指着右边。"
+            },
+            {
+              "role": "teacher",
+              "emoji": "🧭",
+              "text": "养成铁习惯：每写出一段 $B_i$，括号里马上跟一个方向符号（$\\odot$、$\\otimes$ 或 $\\hat{i},\\hat{j},\\hat{k}$），最后再合并同类项。"
+            }
+          ],
+          "plain": "先标方向再加减：同向加、反向减、正交勾股算。"
+        }
+      ],
+      "quick_checks": [
+        {
+          "id": "QC1",
+          "title": "3 秒快检：半无限长直导线端点正垂线",
+          "lead": "来热个身：一条半无限长直导线从原点沿 $+x$ 轴伸向无穷远，在 $y$ 轴上距原点 $a$ 处的磁感应强度是多少？",
+          "prompt": "半无限长直导线通有电流 $I$，场点 $P$ 位于其端点正垂线上、距端点距离为 $a$，则 $P$ 点磁感应强度大小为？",
+          "options": [
+            "$\\dfrac{\\mu_0 I}{2\\pi a}$",
+            "$\\dfrac{\\mu_0 I}{4\\pi a}$",
+            "$0$"
+          ],
+          "answer": 1,
+          "explanation": "端点处 $\\theta_1 = \\frac{\\pi}{2}$（$\\cos\\theta_1 = 0$），无穷远处 $\\theta_2 = \\pi$（$\\cos\\theta_2 = -1$），故 $B = \\frac{\\mu_0 I}{4\\pi a}(0 - (-1)) = \\frac{\\mu_0 I}{4\\pi a}$，恰好是无限长直导线的一半。",
+          "plain": "把无限长直导线从垂足处劈开，留一半电流，磁场刚好剩一半：μ₀I/(4πa)。"
+        },
+        {
+          "id": "QC2",
+          "title": "3 秒快检：哪些段在圆心 O 处“白干活”？",
+          "lead": "看一眼题干别急着算：两段直导线和一个圆弧连在一起，哪些段可以直接划掉？",
+          "prompt": "一条载流导线由两段直导线与一段半径为 $R$、圆心角为 $90^\\circ$ 的圆弧连接而成，且两段直导线的延长线恰好都通过圆弧圆心 $O$。则圆心 $O$ 处的磁感应强度大小为？",
+          "options": [
+            "$\\dfrac{\\mu_0 I}{8R}$",
+            "$\\dfrac{\\mu_0 I}{8R} + \\dfrac{\\mu_0 I}{2\\pi R}$",
+            "$\\dfrac{\\mu_0 I}{4R}$"
+          ],
+          "answer": 0,
+          "explanation": "两段直导线的延长线均过圆心 $O$（$\\theta = 0$ 或 $\\pi$），对 $O$ 点磁场贡献均为 $0$；仅 $90^\\circ$（即 $\\frac{1}{4}$ 圆周）圆弧有贡献，$B = \\frac{1}{4}\\cdot\\frac{\\mu_0 I}{2R} = \\frac{\\mu_0 I}{8R}$。",
+          "plain": "延长线过 O 的两段直导线直接归零，只算四分之一圆弧：μ₀I/(8R)。"
+        }
+      ],
+      "widgets": [
+        {
+          "title": "交互实验：拖动观测点，看懂直导线的 cosθ₁ - cosθ₂ 怎么变",
+          "caption": "左右拖动场点 P 的水平位置 x（导线固定在 [-L/2, L/2]），实时观察 θ₁、θ₂ 与 B / B∞ 的比值变化",
+          "dialogue": [
+            {
+              "role": "teacher",
+              "emoji": "🎛️",
+              "text": "把滑块先停在正中间 `x = 0`，看左图里 $\\theta_1$ 是锐角、$\\theta_2$ 是钝角（$\\cos\\theta_2 < 0$），所以 $\\cos\\theta_1 - \\cos\\theta_2$ 其实是两个正数相加！",
+              "cta": "再拖到端点 x = 1.0 看看！"
+            },
+            {
+              "role": "tip",
+              "emoji": "👀",
+              "text": "拖到右端点 `x = 1.0` 时 $\\theta_2 = 90^\\circ$（$\\cos\\theta_2 = 0$）；继续拖到导线外面（比如 `x = 1.6`），两个角都变成锐角，这时才是真正的相减，磁场迅速衰减！"
+            }
+          ],
+          "plain": "拖滑块对比 P 在中垂线、端点正上方和导线外侧三种位置，彻底记住 θ₁ 和 θ₂ 怎么量。",
+          "html": "<div id='w-bs-wire' style='display:flex;flex-direction:column;gap:10px;'>\n  <style>\n    :root[data-theme='dark'] .custom-widget #w-bs-svg { background: var(--surface) !important; }\n    :root[data-theme='dark'] .custom-widget #w-bs-readout { background: var(--surface) !important; color: var(--text) !important; border-color: var(--border) !important; }\n  </style>\n  <div style='display:flex;flex-wrap:wrap;gap:12px;align-items:center;'>\n    <label style='font-size:0.92rem;color:var(--text);'>观测点水平位置 x/L：<input id='w-bs-slider' type='range' min='-1.6' max='1.6' step='0.05' value='0' style='vertical-align:middle;accent-color:var(--accent);'></label>\n    <span id='w-bs-readout' style='font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:0.86rem;color:var(--text);background:var(--surface);padding:4px 10px;border-radius:8px;border:1px solid var(--border);'></span>\n  </div>\n  <svg id='w-bs-svg' viewBox='0 0 460 200' role='img' aria-label='有限长载流直导线视角与磁场关系示意图' style='width:100%;max-width:540px;background:var(--surface);border:1px solid var(--border);border-radius:10px;'>\n    <line x1='25' y1='150' x2='435' y2='150' stroke-dasharray='4 4' style='stroke:var(--muted);stroke-opacity:0.45;'/>\n    <line x1='150' y1='150' x2='310' y2='150' style='stroke:var(--accent);stroke-width:4;stroke-linecap:round;'/>\n    <polygon points='238,150 226,144 226,156' style='fill:var(--accent);'/>\n    <text x='222' y='172' font-size='12' style='fill:var(--accent);font-weight:700;'>I →</text>\n    <text x='138' y='170' font-size='11' style='fill:var(--muted);'>起点 A</text>\n    <text x='298' y='170' font-size='11' style='fill:var(--muted);'>终点 B</text>\n    <line id='w-bs-r1' x1='150' y1='150' x2='230' y2='60' style='stroke:var(--warn);stroke-width:1.8;stroke-dasharray:5 3;'/>\n    <line id='w-bs-r2' x1='310' y1='150' x2='230' y2='60' style='stroke:var(--warn);stroke-width:1.8;stroke-dasharray:5 3;'/>\n    <line id='w-bs-a' x1='230' y1='150' x2='230' y2='60' stroke-dasharray='3 3' style='stroke:var(--muted);stroke-width:1.4;'/>\n    <circle id='w-bs-p' cx='230' cy='60' r='6' style='fill:var(--warn);'/>\n    <text id='w-bs-plabel' x='240' y='56' font-size='12' style='fill:var(--text);font-weight:700;'>P（a = 0.6L）</text>\n    <text id='w-bs-ang' x='18' y='24' font-size='11.5' style='fill:var(--text);'></text>\n  </svg>\n  <script>\n    (() => {\n      const slider = document.getElementById('w-bs-slider');\n      const readout = document.getElementById('w-bs-readout');\n      const r1 = document.getElementById('w-bs-r1');\n      const r2 = document.getElementById('w-bs-r2');\n      const aline = document.getElementById('w-bs-a');\n      const pt = document.getElementById('w-bs-p');\n      const plabel = document.getElementById('w-bs-plabel');\n      const angText = document.getElementById('w-bs-ang');\n      function update() {\n        const u = parseFloat(slider.value); // x / (L/2), wire is [-1, 1]\n        const a = 1.125; // normalized to L/2 (so 90px / 80px)\n        const px = 230 + u * 80;\n        const py = 60;\n        pt.setAttribute('cx', px.toFixed(1));\n        pt.setAttribute('cy', py.toFixed(1));\n        r1.setAttribute('x2', px.toFixed(1));\n        r1.setAttribute('y2', py.toFixed(1));\n        r2.setAttribute('x2', px.toFixed(1));\n        r2.setAttribute('y2', py.toFixed(1));\n        aline.setAttribute('x1', px.toFixed(1));\n        aline.setAttribute('x2', px.toFixed(1));\n        plabel.setAttribute('x', Math.min(345, px + 10).toFixed(1));\n        const dx1 = u - (-1);\n        const dx2 = u - 1;\n        const c1 = dx1 / Math.hypot(dx1, a);\n        const c2 = dx2 / Math.hypot(dx2, a);\n        const t1 = Math.acos(c1) * 180 / Math.PI;\n        const t2 = Math.acos(c2) * 180 / Math.PI;\n        const diff = c1 - c2;\n        const ratio = diff / 2;\n        const zone = Math.abs(u) <= 1 ? '垂足在线段内（相助）' : '垂足在延长线（相减）';\n        angText.textContent = `θ₁ = ${t1.toFixed(0)}° (cos=${c1.toFixed(2)})  |  θ₂ = ${t2.toFixed(0)}° (cos=${c2.toFixed(2)})  |  ${zone}`;\n        readout.textContent = `cosθ₁ - cosθ₂ = ${diff.toFixed(2)}  |  B / B∞ = ${(ratio*100).toFixed(0)}%`;\n      }\n      slider.addEventListener('input', update);\n      update();\n    })();\n  </script>\n</div>"
+        }
+      ],
+      "examples": [
+        {
+          "id": "E1",
+          "title": "例题 1：两平行半无限长直导线 + 半圆弧（发卡型导线）",
+          "source": "新编示例（《习题 03》经典组合模型）",
+          "prompt": "两根相互平行的半无限长直导线与一个半径为 $R$ 的半圆弧平滑连接成“发卡”形，位于同一平面内，通有稳恒电流 $I$（上直导线向右流至半圆弧，沿顺时针绕过半圆弧后，由下直导线向左流出）。求半圆弧圆心 $O$ 处的磁感应强度 $\\vec{B}$。",
+          "opening": "看到这种弯弯绕绕的导线，千万别慌！先数清楚它由几块标准积木拼成，再逐块算大小、标方向。第一步咱们先拆段，点下面核对！",
+          "opening_emoji": "🧩",
+          "steps": [
+            {
+              "action": "拆分为三段标准电流：上半无限长直导线（段 1）、顺时针半圆弧（段 2）、下半无限长直导线（段 3）。",
+              "board": "拆成 3 段：① 上半无限长直导线（距 $O$ 垂直距离 $a=R$，端点垂足正好在 $O$）；② 半径 $R$ 顺时针半圆弧；③ 下半无限长直导线（距 $O$ 垂直距离 $a=R$）。",
+              "talk": "第一步先拆积木：上下两段直导线**延长线都不经过圆心 $O$**，而是刚好在端点处与 $O$ 垂直，距离都是 $a=R$，所以两段都是标准的“半无限长直导线端点正垂线”！",
+              "reason": "明确各段几何参数（距离 $a$、半径 $R$、圆心角 $\\alpha$）后再套公式。",
+              "plain": "两段直导线离圆心距离都是 R，且圆心刚好在它们的端点正下方/正上方。"
+            },
+            {
+              "action": "逐段套公式并由右手定则判方向：三段在 O 点磁场方向均为垂直纸面向里（⊗）。",
+              "board": "$$B_1 = \\frac{\\mu_0 I}{4\\pi R}\\;(\\otimes), \\quad B_2 = \\frac{1}{2}\\cdot\\frac{\\mu_0 I}{2R} = \\frac{\\mu_0 I}{4R}\\;(\\otimes), \\quad B_3 = \\frac{\\mu_0 I}{4\\pi R}\\;(\\otimes)$$",
+              "talk": "第二步逐个算并伸出右手比划一下：上段电流向右，$O$ 在下方 $\\implies$ 向里 $\\otimes$；半圆弧顺时针 $\\implies$ 大拇指向里 $\\otimes$；下段电流向左，$O$ 在上方 $\\implies$ 还是向里 $\\otimes$！",
+              "reason": "三段电流绕着圆心 O 都是顺时针趋势，故磁场同向。",
+              "plain": "三段都在帮着把磁场往纸里推（全是 ⊗），所以最后直接相加。"
+            },
+            {
+              "action": "同向矢量叠加合并结果。",
+              "board": "$$B = B_1 + B_2 + B_3 = \\frac{\\mu_0 I}{2\\pi R} + \\frac{\\mu_0 I}{4R} = \\frac{\\mu_0 I}{4R}\\left(1 + \\frac{2}{\\pi}\\right)\\quad (\\text{方向垂直纸面向里 }\\otimes)$$",
+              "talk": "最后把两个半无限长合成一个 $\\frac{\\mu_0 I}{2\\pi R}$，加上半圆弧 $\\frac{\\mu_0 I}{4R}$，收工！注意把方向写完整，考场少写方向会扣 1–2 分。",
+              "reason": "磁感应强度是矢量，最终答案必须给出大小与方向。",
+              "plain": "两个半无限长凑出一个无限长，再加上半圆弧，方向统一向里。"
+            }
+          ],
+          "check": "量纲均为 $\\mu_0 I / R$；若把两段直导线反向折成延长线过 $O$，则 $B_1=B_3=0$，只剩半圆弧 $\\frac{\\mu_0 I}{4R}$。",
+          "boundaries": "若两直导线无限长但并非端点正垂线（例如起点不在 $O$ 正上方），则必须回退到 $\\frac{\\mu_0 I}{4\\pi a}(\\cos\\theta_1 - \\cos\\theta_2)$ 精确求角。"
+        }
+      ],
+      "exercises": [
+        {
+          "id": "A1",
+          "type": "同构填步题",
+          "source": "新编题",
+          "prompt": "一根无限长细直导线在坐标原点 $O(0,0)$ 处弯折成 $90^\\circ$ 直角：电流 $I$ 沿 $+x$ 方向从 $x = -\\infty$ 流至原点 $O$（段 1），再沿 $+y$ 方向从原点 $O$ 流至 $y = +\\infty$（段 2）。求第一象限点 $P(a, a)$（$a > 0$）处的合磁感应强度 $\\vec{B}$。\n\n**已给出段 1 的结果**：点 $P$ 到 $x$ 轴距离为 $a$，段 1 起点 $\\theta_1 = 0$、终点 $O$ 处 $\\theta_2 = 45^\\circ$，故\n$$B_1 = \\frac{\\mu_0 I}{4\\pi a}\\left(1 - \\frac{\\sqrt{2}}{2}\\right)\\quad (\\text{方向垂直纸面向外 }\\odot)$$\n请你补全**段 2 的磁感应强度大小与方向**，并叠加求出 $P$ 点合磁场 $\\vec{B}$。",
+          "comparison": "检验有限长/半无限长直导线在非正垂线位置的夹角 $\\theta_1, \\theta_2$ 判定，以及反向磁场相减。",
+          "hints": [
+            "提示 1：对段 2（沿 $+y$ 轴从 $O$ 到 $+\\infty$），$P(a,a)$ 到 $y$ 轴垂直距离仍为 $a$；从起点 $O$ 指向 $P$ 与 $+y$ 方向夹角 $\\theta_1 = 45^\\circ$，终点在 $+\\infty$ 处 $\\theta_2 = 180^\\circ$。",
+            "提示 2：伸右手！大拇指指 $+y$，$P$ 在导线右侧（$+x$），四指在 $P$ 点指向纸面内（$\\otimes$）还是纸面外（$\\odot$）？"
+          ],
+          "solution": [
+            "1. **段 2 磁场**：$P(a,a)$ 到 $y$ 轴距离为 $a$。沿电流方向（$+y$），起点 $O$ 到 $P$ 夹角 $\\theta_1 = 45^\\circ$，终点 $+\\infty$ 处 $\\theta_2 = 180^\\circ$，故：$$B_2 = \\frac{\\mu_0 I}{4\\pi a}(\\cos 45^\\circ - \\cos 180^\\circ) = \\frac{\\mu_0 I}{4\\pi a}\\left(\\frac{\\sqrt{2}}{2} + 1\\right)$$由右手定则，大拇指指 $+y$，右侧点 $P$ 处磁场方向**垂直纸面向里（$\\otimes$）**。",
+            "2. **矢量叠加**：$\\vec{B}_1$ 向外（$\\odot$）、$\\vec{B}_2$ 向里（$\\otimes$），两者反向且 $B_2 > B_1$，故：$$B = B_2 - B_1 = \\frac{\\mu_0 I}{4\\pi a}\\left[\\left(1 + \\frac{\\sqrt{2}}{2}\\right) - \\left(1 - \\frac{\\sqrt{2}}{2}\\right)\\right] = \\frac{\\sqrt{2}\\,\\mu_0 I}{4\\pi a}$$方向**垂直纸面向里（$\\otimes$）**。"
+          ]
+        },
+        {
+          "id": "V1",
+          "type": "独立变式题",
+          "source": "新编题（《习题 03》高频扇形回路题型）",
+          "prompt": "如图所示（可自行在草稿纸画扇环）：两段同心圆弧的半径分别为 $R_1$ 和 $R_2$（$R_1 < R_2$），所对圆心角均为 $\\theta$（弧度），用两段沿半径方向的直导线首尾相连组成一个闭合扇形回路。回路中通有稳恒电流 $I$，外圆弧 $R_2$ 上的电流沿顺时针方向，内圆弧 $R_1$ 上的电流沿逆时针方向。求圆心 $O$ 处的磁感应强度 $\\vec{B}$ 的大小与方向。",
+          "comparison": "结合“延长线归零”与“双圆弧反向叠加”，是期末选填题常客。",
+          "hints": [
+            "提示 1：先检查两段径向直导线的延长线是否通过圆心 $O$。",
+            "提示 2：分别写出内外两段圆弧（圆心角均为 $\\theta$）的磁场大小，用右手定则判方向后比较谁更大。"
+          ],
+          "solution": [
+            "1. 两段沿半径方向的直导线延长线均通过圆心 $O$，故对 $O$ 点的磁场贡献均为 $0$。",
+            "2. 内圆弧（半径 $R_1$，逆时针电流）：$B_1 = \\frac{\\mu_0 I \\theta}{4\\pi R_1}$，方向垂直纸面向外（$\\odot$）。",
+            "3. 外圆弧（半径 $R_2$，顺时针电流）：$B_2 = \\frac{\\mu_0 I \\theta}{4\\pi R_2}$，方向垂直纸面向里（$\\otimes$）。",
+            "4. 因 $R_1 < R_2 \\implies B_1 > B_2$，两者反向相减得：$$B = B_1 - B_2 = \\frac{\\mu_0 I \\theta}{4\\pi}\\left(\\frac{1}{R_1} - \\frac{1}{R_2}\\right)$$方向**垂直纸面向外（$\\odot$）**。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "U2",
+      "title": "单元 2：空间正交叠加与带状面电流微元拆分（预热 D009）",
+      "explanation": [
+        {
+          "title": "立体弯折导线怎么拆？建系写分量，正交用勾股",
+          "board": [
+            {
+              "label": "立体叠加标准流程",
+              "content": "1. 建立右手直角坐标系 $(x, y, z)$，写出每段标准件的矢量：$\\vec{B}_i = B_{ix}\\hat{i} + B_{iy}\\hat{j} + B_{iz}\\hat{k}$。\n2. 分量各自代数相加：$B_x = \\sum B_{ix},\\; B_y = \\sum B_{iy},\\; B_z = \\sum B_{iz}$。\n3. 合磁场大小：$B = ==\\sqrt{B_x^2 + B_y^2 + B_z^2}==$。",
+              "step": 1,
+              "accent": true
+            }
+          ],
+          "dialogue": [
+            {
+              "role": "teacher",
+              "emoji": "🧊",
+              "text": "刚才的题都在一张纸平面里，只要区分 $\\odot$ 和 $\\otimes$ 就行。但如果题目把其中一段导线竖起来穿出纸面，纸面符号就不够用了。",
+              "cta": "那怎么写才不会乱？",
+              "board_step": 1
+            },
+            {
+              "role": "teacher",
+              "emoji": "💡",
+              "text": "老规矩：用 $\\hat{i},\\hat{j},\\hat{k}$！对直导线甚至可以直接用叉乘口算方向（比如电流 $+z$ 即 $\\hat{k}$，从导线指向场点是 $-\\hat{i}$，那么 $\\hat{k}\\times(-\\hat{i}) = -\\hat{j}$），又快又准，绝不手忙脚乱！"
+            }
+          ],
+          "plain": "立体题用 i、j、k 写清每段方向，最后同轴相加、正交轴用勾股定理合起来。",
+          "takeaway": "空间直导线方向 = 电流单位矢量 × 径向单位矢量。"
+        },
+        {
+          "title": "预热明天 10 分大题：无限长载流薄带怎么切微元？",
+          "board": [
+            {
+              "label": "降维打击：面电流 → 无限长细直导线微元",
+              "content": "对无限长、宽为 $b$、均匀通有总电流 $I$ 的薄导体带（线电流密度 $j_s = I/b$）：\n1. 沿宽度切出宽 $dx$ 的无限长细条，微元电流 ==$dI = \\frac{I}{b}\\,dx$==。\n2. 每条细直导线在距其 $r$ 处产生的微元磁场直接套用无限长直导线结论：\n$$dB = ==\\frac{\\mu_0\\,dI}{2\\pi r}== = \\frac{\\mu_0 I\\,dx}{2\\pi b r}$$",
+              "step": 1,
+              "accent": true
+            },
+            {
+              "label": "下一步：先看对称性，再投影积分",
+              "content": "- 若所有微元 $d\\vec{B}$ 方向相同 $\\implies$ 直接标量积分。\n- 若方向随位置变化（如中垂线或明天的半圆筒）$\\implies$ 先判抵消分量，对非零分量乘 $\\cos\\alpha$ 或 $\\sin\\alpha$ 再积分！",
+              "step": 2
+            }
+          ],
+          "dialogue": [
+            {
+              "role": "teacher",
+              "emoji": "🔪",
+              "text": "明天 D009 我们要啃 2021 级 B 卷 10 分大题「无限长半圆筒电流」。今天先拿它的简化版——**无限长载流薄带**热个身！",
+              "cta": "难道要列二重积分吗？",
+              "board_step": 1
+            },
+            {
+              "role": "teacher",
+              "emoji": "😎",
+              "text": "完全不用！既然它沿长度方向是“无限长”的，咱们就像切面条一样，把它顺着电流方向切成无数根**无限长细直导线**！每根细面条的磁场直接套 $\\frac{\\mu_0 dI}{2\\pi r}$，瞬间降成一维积分！",
+              "cta": "妙啊！然后再按方向叠加？",
+              "board_step": 2
+            },
+            {
+              "role": "tip",
+              "emoji": "✨",
+              "text": "对！如果各根细条磁场方向一致就直接积；如果像中垂线或半圆筒那样方向歪来歪去，就和 K01 静电学一样先看对称抵消，再投影积分！"
+            }
+          ],
+          "plain": "遇到无限长薄带或半圆筒，顺着电流切成无限长细直导线微元 dI，直接套 μ₀dI/(2πr) 积分，不用从毕-萨定律重头积。",
+          "analogy": "就像把一条宽面皮切成无数根挂面，每根挂面都是你最熟的无限长直导线。",
+          "takeaway": "无限长面电流 = 无限长细直导线微元叠加。"
+        }
+      ],
+      "pitfalls": [
+        {
+          "title": "算面电流微元时，把到场点的距离 r 写成常数忘了随 x 变化",
+          "trap": "在薄带中垂线或侧边求磁场时，把分母 $r$ 直接提出积分号，或者把投影角 $\\cos\\alpha$ 漏掉。",
+          "fix": "画一张清晰截面图！标出微元坐标 $x$、到场点距离 $r(x)$ 以及 $d\\vec{B}$ 与投影轴夹角 $\\cos\\alpha = ==h / r(x)==$，全部统一成变量 $x$ 再积分，算完立刻做 $h \\gg b$ 极限检验（必须退化为无限长直导线 $\\frac{\\mu_0 I}{2\\pi h}$）。",
+          "dialogue": [
+            {
+              "role": "warn",
+              "emoji": "🚨",
+              "text": "切面条很容易，但真正扣分全在写 $r(x)$ 和投影角的时候——尤其是把 $x$ 和 $h$ 写混，或者忘了给 $dB$ 乘 $\\cos\\alpha$。"
+            },
+            {
+              "role": "teacher",
+              "emoji": "🛡️",
+              "text": "记住静电学救过你好几次的绝招：**极限检验**！算完薄带磁场，令观测距离远大于带宽（$a \\gg b$ 或 $h \\gg b$），薄带看起来就该像一根细直导线，结果必须退化成 $\\frac{\\mu_0 I}{2\\pi r}$！"
+            }
+          ],
+          "plain": "画截面图标清 r(x) 和投影角，算完用远距离极限检验是否退化为无限长直导线。"
+        }
+      ],
+      "quick_checks": [
+        {
+          "id": "QC3",
+          "title": "3 秒快检：薄带侧边微元怎么列？",
+          "lead": "练一下切面条的手感：宽为 $b$ 的无限长薄带在侧边距近边 $a$ 处有一点 $P$，取距近边 $x$ 处宽 $dx$ 的细条，它的 $dB$ 怎么写？",
+          "prompt": "无限长薄导体带宽为 $b$，均匀通有总电流 $I$。点 $P$ 在薄带平面内、距近边距离为 $a$。取距近边 $x$（$0 \\le x \\le b$）处宽为 $dx$ 的细条，该细条在 $P$ 点产生的 $dB$ 为？",
+          "options": [
+            "$\\dfrac{\\mu_0 I\\,dx}{2\\pi b(a+x)}$",
+            "$\\dfrac{\\mu_0 I\\,dx}{4\\pi b(a+x)^2}$",
+            "$\\dfrac{\\mu_0 I\\,dx}{2\\pi b x}$"
+          ],
+          "answer": 0,
+          "explanation": "细条电流 $dI = \\frac{I}{b}dx$，它到 $P$ 点的垂直距离是 $r = a + x$，套无限长直导线公式 $dB = \\frac{\\mu_0 dI}{2\\pi r} = \\frac{\\mu_0 I\\,dx}{2\\pi b(a+x)}$。",
+          "plain": "距近边 x 的细条，到近边外侧距离 a 的 P 点，总距离是 a + x，套无限长直导线公式（分母是一次方，不是平方！）。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "E2",
+          "title": "例题 2：无限长载流薄带在共面侧边一点的磁场",
+          "source": "新编示例（《习题 03》面电流经典模型）",
+          "prompt": "一块无限长、宽为 $b$ 的薄金属带，沿带长方向均匀通有总电流 $I$（设电流垂直纸面向外 $\\odot$）。求在金属带所在平面内、距金属带右边缘距离为 $a$ 的点 $P$ 处的磁感应强度 $\\vec{B}$。",
+          "opening": "刚才 3 秒快检你已经把最关键的微元写出来了！咱们趁热打铁把整道题走一遍，顺便看一眼远距离极限检验有多爽。",
+          "opening_emoji": "🚀",
+          "steps": [
+            {
+              "action": "沿宽度切出宽 dx 的无限长细直导线微元，写出 dI 与 dB。",
+              "board": "以右边缘为原点向左建立 $x$ 轴（$0 \\le x \\le b$），宽 $dx$ 细条的电流 $dI = \\frac{I}{b}\\,dx$，到 $P$ 点距离 $r = a + x$：\n$$dB = \\frac{\\mu_0\\,dI}{2\\pi (a+x)} = \\frac{\\mu_0 I\\,dx}{2\\pi b(a+x)}$$",
+              "talk": "第一步切细条：选右边缘为 $x=0$ 向左量，距离 $P$ 点就是 $a+x$，干净利落。每根细条都是无限长直导线，直接套 $\\frac{\\mu_0 dI}{2\\pi r}$。",
+              "reason": "用 $x$ 表示距近边的距离可使积分上下限简明为 $[0, b]$。",
+              "plain": "距近边 x 的细条离 P 点距离是 a + x。"
+            },
+            {
+              "action": "判方向并直接标量积分。",
+              "board": "电流向外（$\\odot$），由右手定则，所有细条在右侧 $P$ 点产生的 $d\\vec{B}$ 均竖直向上（同向），直接积分：\n$$B = \\int_0^b \\frac{\\mu_0 I}{2\\pi b}\\frac{dx}{a+x} = \\frac{\\mu_0 I}{2\\pi b}\\ln\\left(\\frac{a+b}{a}\\right)$$",
+              "talk": "第二步看方向：所有细条都在 $P$ 点左边、电流都向外 $\\odot$，右手大拇指冲着自己，右边四指全部**竖直向上**！方向完全一致，不用投影，直接积出 $\\ln$！",
+              "reason": "同向矢量可直接对大小积分。",
+              "plain": "所有细条的磁场都朝同一个方向（向上），直接把 1/(a+x) 积成 ln。"
+            },
+            {
+              "action": "做远距离极限检验（a ≫ b）。",
+              "board": "当 $a \\gg b$ 时，利用 $\\ln(1 + t) \\approx t$：\n$$B = \\frac{\\mu_0 I}{2\\pi b}\\ln\\left(1 + \\frac{b}{a}\\right) \\approx \\frac{\\mu_0 I}{2\\pi b}\\cdot\\frac{b}{a} = \\frac{\\mu_0 I}{2\\pi a}$$",
+              "talk": "最后花 5 秒做个极限检验：退到很远处看，这条宽带缩成一根细导线，果然退化成 $\\frac{\\mu_0 I}{2\\pi a}$！量纲、系数 $2\\pi$ 全都严丝合缝。",
+              "reason": "利用已知极限模型验证积分系数与量纲无误。",
+              "plain": "退远了看就该像一根无限长直导线，验证完美通过！"
+            }
+          ],
+          "check": "$a \\gg b$ 时退化为无限长直导线磁场 $\\frac{\\mu_0 I}{2\\pi a}$；$b \\to 0$ 亦然。",
+          "boundaries": "若点 $P$ 不在薄带平面内（而在中垂线上方高 $h$ 处），各细条产生的 $d\\vec{B}$ 方向不再一致，必须先对称抵消再做投影积分（见练习 V2）。"
+        }
+      ],
+      "exercises": [
+        {
+          "id": "A2",
+          "type": "同构填步题",
+          "source": "新编题",
+          "prompt": "在右手直角坐标系中，一个半径为 $R$ 的圆形细导线线圈位于 $xy$ 平面内、圆心在原点 $O$，从 $+z$ 轴俯视通有逆时针电流 $I_1$；另有一根无限长直导线平行于 $z$ 轴、垂直穿过 $x$ 轴上的点 $(R, 0, 0)$，通有沿 $+z$ 方向的电流 $I_2$。\n\n**已给出圆线圈在原点 $O$ 的磁场**：$\\vec{B}_1 = \\dfrac{\\mu_0 I_1}{2R}\\hat{k}$。\n请你求出**直导线在原点 $O$ 产生的磁场矢量 $\\vec{B}_2$**（注意正负方向！），并合成原点 $O$ 处的合磁感应强度矢量 $\\vec{B}$ 与大小 $B$。",
+          "comparison": "训练空间三维坐标系下的右手定则（叉乘判方向）与正交矢量合成。",
+          "hints": [
+            "提示 1：直导线过 $(R,0,0)$ 且沿 $+z$，它到原点 $O$ 的垂直距离 $a = R$；从导线指向原点 $O$ 的单位矢量为 $-\\hat{i}$。",
+            "提示 2：方向按 $\\hat{k} \\times (-\\hat{i})$ 计算（或右手大拇指沿 $+z$ 放在 $(R,0,0)$ 处，看左边原点处四指指向 $+y$ 还是 $-y$）。"
+          ],
+          "solution": [
+            "1. **直导线磁场**：距原点 $a = R$，大小 $B_2 = \\frac{\\mu_0 I_2}{2\\pi R}$。电流方向 $\\hat{k}$，由 $(R,0,0)$ 指向原点 $O$ 为 $-\\hat{i}$，故方向沿 $\\hat{k} \\times (-\\hat{i}) = -\\hat{j}$，即：$$\\vec{B}_2 = -\\frac{\\mu_0 I_2}{2\\pi R}\\hat{j}$$",
+            "2. **正交合成**：$\\vec{B}_1$ 沿 $+z$ 轴，$\\vec{B}_2$ 沿 $-y$ 轴，二者互相垂直：$$\\vec{B} = -\\frac{\\mu_0 I_2}{2\\pi R}\\hat{j} + \\frac{\\mu_0 I_1}{2R}\\hat{k}$$合磁场大小：$$B = \\sqrt{B_1^2 + B_2^2} = \\frac{\\mu_0}{2R}\\sqrt{I_1^2 + \\frac{I_2^2}{\\pi^2}}$$"
+          ]
+        },
+        {
+          "id": "V2",
+          "type": "独立变式题",
+          "source": "新编题（预热 D009 半圆筒对称投影积分）",
+          "prompt": "一块无限长、宽为 $b$ 的薄导体带位于 $xz$ 平面内（$x \\in [-b/2, b/2]$），沿 $+z$ 方向均匀通有总电流 $I$。求薄带中垂线上、距带面高度为 $h$（$h > 0$）的点 $P(0, h, 0)$ 处的磁感应强度 $\\vec{B}$ 的大小与方向，并检验 $h \\gg b$ 与 $b \\to \\infty$ 两个极限。",
+          "comparison": "相比例题 2，各细条的 $d\\vec{B}$ 不再同向，需要像明天 D009 半圆筒一样做“对称抵消 + 投影积分”。",
+          "hints": [
+            "提示 1：在 $x$ 处取宽 $dx$ 细条，$dI = \\frac{I}{b}dx$，到 $P(0,h,0)$ 距离 $r = \\sqrt{x^2 + h^2}$。",
+            "提示 2：画 $xy$ 截面图！由对称性，左右对称细条的 $dB_y$ 抵消，$dB_x$ 均沿 $-x$ 方向，且投影因子 $\\cos\\alpha = \\frac{h}{\\sqrt{x^2 + h^2}}$。",
+            "提示 3：利用标准积分 $\\int \\frac{dx}{x^2 + h^2} = \\frac{1}{h}\\arctan\\frac{x}{h} + C$。"
+          ],
+          "solution": [
+            "1. **微元磁场**：在 $x \\in [-b/2, b/2]$ 处取宽 $dx$ 的无限长细条，$dI = \\frac{I}{b}\\,dx$，到 $P(0,h,0)$ 距离 $r = \\sqrt{x^2 + h^2}$，故：$$dB = \\frac{\\mu_0 I\\,dx}{2\\pi b\\sqrt{x^2 + h^2}}$$",
+            "2. **对称性与投影**：电流沿 $+z$，从 $(x,0,0)$ 到 $(0,h,0)$ 的矢量为 $(-x, h, 0)$，叉乘 $\\hat{k}\\times(-x\\hat{i}+h\\hat{j}) = -h\\hat{i} - x\\hat{j}$。对称位置 $\\pm x$ 处 $dB_y$ 大小相等、方向相反，积分抵消；非零分量全沿 $-x$ 方向，投影因子 $\\cos\\alpha = \\frac{h}{\\sqrt{x^2+h^2}}$：",
+            "3. **积分求合场**：$$B = \\int_{-b/2}^{b/2} \\frac{\\mu_0 I}{2\\pi b\\sqrt{x^2+h^2}}\\cdot\\frac{h}{\\sqrt{x^2+h^2}}\\,dx = \\frac{\\mu_0 I h}{2\\pi b}\\cdot\\frac{1}{h}\\left[\\arctan\\frac{x}{h}\\right]_{-b/2}^{b/2} = \\frac{\\mu_0 I}{\\pi b}\\arctan\\left(\\frac{b}{2h}\\right)$$方向沿 **$-x$ 轴**（$\\vec{B} = -\\frac{\\mu_0 I}{\\pi b}\\arctan\\left(\\frac{b}{2h}\\right)\\hat{i}$）。",
+            "4. **双极限检验**：① $h \\gg b$ 时 $\\arctan\\frac{b}{2h} \\approx \\frac{b}{2h} \\implies B \\approx \\frac{\\mu_0 I}{2\\pi h}$（退化为无限长直导线）；② $b \\to \\infty$（面电流密度 $j_s = I/b$ 恒定）时 $\\arctan(+\\infty)=\\frac{\\pi}{2} \\implies B = \\frac{1}{2}\\mu_0 j_s$（无限大载流平面结论），完全自洽！"
+          ]
+        }
+      ]
+    }
+  ],
+  "mixed_exercises": [
+    {
+      "id": "M1",
+      "type": "跨单元混合题",
+      "source": "新编题（三维弯折组合导线综合验收）",
+      "prompt": "一根很长的细导线由三段平滑连接而成并通有稳恒电流 $I$：\n- **段 1**：沿 $+x$ 方向，从 $x = -\\infty$ 延伸至原点 $O(0, 0, 0)$ 的半无限长直导线；\n- **段 2**：位于 $xy$ 平面内、以点 $C(0, R, 0)$ 为圆心、半径为 $R$ 的半圆弧，电流从 $O(0,0,0)$ 经 $(R, R, 0)$ 逆时针流至点 $A(0, 2R, 0)$；\n- **段 3**：从点 $A(0, 2R, 0)$ 沿 $+z$ 方向垂直 $xy$ 平面向上延伸至 $z = +\\infty$ 的半无限长直导线。\n\n求圆心 $C(0, R, 0)$ 处的合磁感应强度矢量 $\\vec{B}$ 与大小 $B$。",
+      "comparison": "综合考查半无限长直导线、半圆弧、三维右手定则与正交矢量合成，一次验收本节全部核心套路。",
+      "hints": [
+        "提示 1：分别检查段 1、段 3 的端点到圆心 $C(0, R, 0)$ 是否都是“端点正垂线”且距离均为 $R$。",
+        "提示 2：先定三段各自的单位矢量方向（段 1、段 2 在 $+z$ 方向，段 3 按 $\\hat{k}\\times(-\\hat{j})$ 判定）。",
+        "提示 3：把同向的段 1、段 2 先相加，再与正交的段 3 用勾股定理合成。"
+      ],
+      "solution": [
+        "1. **段 1（半无限长直导线，沿 $+x$ 至原点 $O$）**：圆心 $C(0,R,0)$ 位于端点 $O$ 的正垂线上，距离 $a=R$，大小 $B_1 = \\frac{\\mu_0 I}{4\\pi R}$；右手定则（拇指 $+x$，场点在 $+y$）得方向沿 $+z$：$$\\vec{B}_1 = \\frac{\\mu_0 I}{4\\pi R}\\hat{k}$$",
+        "2. **段 2（$xy$ 平面内逆时针半圆弧）**：圆心角 $\\alpha = \\pi$，大小 $B_2 = \\frac{1}{2}\\cdot\\frac{\\mu_0 I}{2R} = \\frac{\\mu_0 I}{4R}$；四指逆时针绕行，拇指沿 $+z$：$$\\vec{B}_2 = \\frac{\\mu_0 I}{4R}\\hat{k}$$",
+        "3. **段 3（半无限长直导线，从 $A(0,2R,0)$ 沿 $+z$ 至 $+\\infty$）**：圆心 $C(0,R,0)$ 位于端点 $A$ 的正垂线上，距离 $a=R$，大小 $B_3 = \\frac{\\mu_0 I}{4\\pi R}$；电流沿 $+z$（$\\hat{k}$），从 $A$ 指向 $C$ 为 $-\\hat{j}$，方向沿 $\\hat{k}\\times(-\\hat{j}) = +\\hat{i}$：$$\\vec{B}_3 = \\frac{\\mu_0 I}{4\\pi R}\\hat{i}$$",
+        "4. **矢量叠加与大小**：$$\\vec{B} = \\vec{B}_1 + \\vec{B}_2 + \\vec{B}_3 = \\frac{\\mu_0 I}{4\\pi R}\\hat{i} + \\frac{\\mu_0 I}{4R}\\left(1 + \\frac{1}{\\pi}\\right)\\hat{k}$$$$B = \\frac{\\mu_0 I}{4\\pi R}\\sqrt{1 + (\\pi + 1)^2}$$"
+      ]
+    }
+  ],
+  "review_points": [
+    "组合导线三步法：先划延长线归零段 → 逐段套标准件并标方向（⊙/⊗ 或 i,j,k）→ 同向加减、正交勾股。",
+    "有限长直导线 B = μ₀I/(4πa)·(cosθ₁ - cosθ₂)，垂足在线段内两锐角余弦相加，在延长线上相减；无限长直导线分母带 π（2πa），圆环圆心分母不带 π（2R）。",
+    "无限长载流薄带/半圆筒降维切法：沿电流方向切成无限长细直导线微元 dI，套 dB = μ₀dI/(2πr) 结合对称投影积分，算完必做远距离极限检验。"
+  ]
+}
