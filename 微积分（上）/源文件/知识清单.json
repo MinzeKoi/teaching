@@ -271,7 +271,7 @@
       "module": "中值定理与导数应用",
       "title": "【补笔记缺口】洛必达法则与七类未定式综合求极限",
       "priority": "高",
-      "status": "掌握待测",
+      "status": "学习中",
       "prerequisites": [
         "K02",
         "K07"
@@ -309,7 +309,7 @@
       "module": "中值定理与导数应用",
       "title": "泰勒公式（皮亚诺/拉格朗日余项）求极限、高阶导与证明",
       "priority": "高",
-      "status": "掌握待测",
+      "status": "学习中",
       "prerequisites": [
         "K10",
         "K12"

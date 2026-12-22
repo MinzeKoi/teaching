@@ -387,6 +387,110 @@
           "2. 两边同乘 $x$ 得 $\\lim_{x\\to 0}\\left(\\frac{e^{2x}-1}{x} + \\frac{g(x)-g(0)}{x}\\right) = 0 \\implies 2 + g'(0) = 0 \\implies g'(0) = -2$。"
         ]
       }
+    },
+    {
+      "id": "ERR-14",
+      "title": "错题 14：变限积分洛必达极限——未先化简分母导致连导三次算漏系数",
+      "simulated": false,
+      "source": "D005 每日课程 Q2（2026-12-21）",
+      "topic": "K11 洛必达法则与先化简原则",
+      "error_type": "计算/策略失误",
+      "prompt": "计算极限：$$\\lim_{x \\to 0} \\frac{\\int_0^{x^2} \\ln(1+t)\\,dt}{x^2(1-\\cos x)}$$",
+      "user_attempt": "未先替换分母 $1-\\cos x$，直接连用三次洛必达；前两步正确化至 $\\lim_{x\\to 0}\\frac{4x}{3\\sin x + x\\cos x}$，最后一步对分母求导漏掉了 $3\\cos x$，错写成 $\\lim_{x\\to 0}\\frac{4}{\\cos x} = 4$。",
+      "wrong_step": "对 $3\\sin x + x\\cos x$ 求导时应得 $4\\cos x - x\\sin x \\to 4$，却误算成了 $\\cos x \\to 1$；且更早一步没有对分母乘除因子做等价替换，平白多做了两次求导。",
+      "cause": "洛必达前未执行“乘除因子先等价替换”策略，连导多次导致算式膨胀、最后一步漏项。",
+      "first_step": "分母是纯乘积结构，第一步先把 $1-\\cos x \\sim \\frac{1}{2}x^2$ 替换掉，把分母压成 $\\frac{1}{2}x^4$ 再用一次洛必达。",
+      "correction": [
+        "1. 分母乘除因子先等价替换：$x^2(1-\\cos x) \\sim \\frac{1}{2}x^4$。",
+        "2. 仅需一次洛必达法则（变限积分求导别忘乘上限导数 $2x$）：$$\\lim_{x\\to 0}\\frac{\\int_0^{x^2}\\ln(1+t)\\,dt}{\\frac{1}{2}x^4} = \\lim_{x\\to 0}\\frac{\\ln(1+x^2)\\cdot 2x}{2x^3} = \\lim_{x\\to 0}\\frac{x^2}{x^2} = 1$$"
+      ],
+      "mastery": "未掌握",
+      "redo_dates": [
+        "2026-12-24",
+        "2026-12-27"
+      ],
+      "redo": {
+        "prompt": "计算极限（先化简分母再用一次洛必达）：$$\\lim_{x \\to 0} \\frac{\\int_0^{\\sin x} \\arctan(t^2)\\,dt}{x^2 \\ln(1+x)}$$",
+        "hints": [
+          "提示 1：分母是乘积结构，先把 $\\ln(1+x) \\sim x$ 替换，分母立刻变成 $x^3$。",
+          "提示 2：分子求导得 $\\arctan(\\sin^2 x) \\cdot \\cos x$，再用等价无穷小 $\\arctan(\\sin^2 x) \\sim x^2$。"
+        ],
+        "solution": [
+          "1. 分母等价替换：$x^2\\ln(1+x) \\sim x^3$。",
+          "2. 一次洛必达：$\\lim_{x\\to 0}\\frac{\\arctan(\\sin^2 x)\\cdot \\cos x}{3x^2} = \\lim_{x\\to 0}\\frac{x^2 \\cdot 1}{3x^2} = \\frac{1}{3}$。"
+        ]
+      }
+    },
+    {
+      "id": "ERR-15",
+      "title": "错题 15：根式差分泰勒求极限——(1+u)^α 二阶展开项漏除 2!",
+      "simulated": false,
+      "source": "D005 每日课程 Q3（关联 ERR-03，2026-12-21）",
+      "topic": "K13 泰勒展开求极限",
+      "error_type": "公式记忆失误",
+      "prompt": "计算极限：$$\\lim_{x \\to 0} \\frac{\\sqrt{1+2x} - \\sqrt{1+x} - \\frac{1}{2}x}{x^2}$$",
+      "user_attempt": "展开到 $x^2$ 阶写成 $\\frac{(1+x-x^2) - (1+\\frac{1}{2}x-\\frac{1}{4}x^2) - \\frac{1}{2}x}{x^2} = -\\frac{3}{4}$。",
+      "wrong_step": "套用 $(1+u)^{1/2}$ 的二阶项时漏除以 $2!$，把 $\\frac{\\frac{1}{2}(-\\frac{1}{2})}{2!}u^2 = -\\frac{1}{8}u^2$ 错记成了 $-\\frac{1}{4}u^2$，导致最终结果放大了 2 倍。",
+      "cause": "记 $(1+u)^\\alpha = 1 + \\alpha u + \\frac{\\alpha(\\alpha-1)}{2!}u^2 + o(u^2)$ 时只算了分子 $\\alpha(\\alpha-1)$，漏了分母阶乘 $2!$。",
+      "first_step": "在草稿纸先写出完整基准式 $\\sqrt{1+u} = 1 + \\frac{1}{2}u - \\frac{1}{8}u^2 + o(u^2)$，再分别代入 $u=2x$ 与 $u=x$。",
+      "correction": [
+        "1. $\\sqrt{1+2x} = 1 + x - \\frac{1}{8}(2x)^2 + o(x^2) = 1 + x - \\frac{1}{2}x^2 + o(x^2)$。",
+        "2. $\\sqrt{1+x} = 1 + \\frac{1}{2}x - \\frac{1}{8}x^2 + o(x^2)$。",
+        "3. 代入分子相减得 $\\frac{(-\\frac{1}{2}+\\frac{1}{8})x^2 + o(x^2)}{x^2} \\to -\\frac{3}{8}$。"
+      ],
+      "mastery": "未掌握",
+      "redo_dates": [
+        "2026-12-24",
+        "2026-12-27"
+      ],
+      "redo": {
+        "prompt": "计算极限：$$\\lim_{x \\to 0} \\frac{\\sqrt[3]{1+3x} - \\sqrt{1+2x}}{x^2}$$",
+        "hints": [
+          "提示 1：$(1+u)^{1/3} = 1 + \\frac{1}{3}u + \\frac{\\frac{1}{3}(-\\frac{2}{3})}{2!}u^2 + o(u^2) = 1 + \\frac{1}{3}u - \\frac{1}{9}u^2 + o(u^2)$，千万别漏 $2!$。",
+          "提示 2：代入 $u=3x$ 得 $1+x-x^2+o(x^2)$；$\\sqrt{1+2x} = 1+x-\\frac{1}{2}x^2+o(x^2)$。"
+        ],
+        "solution": [
+          "1. $\\sqrt[3]{1+3x} = 1 + x - \\frac{1}{9}(3x)^2 + o(x^2) = 1 + x - x^2 + o(x^2)$。",
+          "2. $\\sqrt{1+2x} = 1 + x - \\frac{1}{8}(2x)^2 + o(x^2) = 1 + x - \\frac{1}{2}x^2 + o(x^2)$。",
+          "3. 相减除以 $x^2$ 得 $-1 - (-\\frac{1}{2}) = -\\frac{1}{2}$。"
+        ]
+      }
+    },
+    {
+      "id": "ERR-16",
+      "title": "错题 16：泰勒展开反求参数——记错 sin x 与 tan x 展开导致分母阶数判错",
+      "simulated": false,
+      "source": "D005 每日课程 M1（2026-12-21）",
+      "topic": "K13 泰勒展开与待定参数求极限",
+      "error_type": "公式记串台",
+      "prompt": "已知 $a > 0$，且 $\\lim_{x \\to 0} \\frac{e^{ax} - 1 - bx - 2x^2}{\\tan x - \\sin x} = c$（$c$ 为有限常数），求 $a, b, c$ 的值。",
+      "user_attempt": "通过一次洛必达正确得出 $a=b$；但回代展开分母 $\\tan x - \\sin x$ 时错写成 $x - (x + \\frac{1}{6}x^2) = -\\frac{1}{6}x^2$，导致把三阶分母判成二阶，仅得到 $c = 12 - 3a^2$ 而无法解出 $a$。",
+      "wrong_step": "两处公式串台：① $\\sin x = x - \\frac{x^3}{6} + o(x^3)$（奇函数只有奇次幂且三阶为负号），误记成了 $x + \\frac{1}{6}x^2$；② $\\tan x = x + \\frac{x^3}{3} + o(x^3)$ 漏写了三阶项。",
+      "cause": "7 个麦克劳林展开式的奇偶性与系数尚未背牢，且未养成优先把 $\\tan x - \\sin x$ 提公因式化为 $\\tan x(1-\\cos x) \\sim \\frac{1}{2}x^3$ 的习惯。",
+      "first_step": "先定分母阶数：$\\tan x - \\sin x = \\tan x(1-\\cos x) \\sim \\frac{1}{2}x^3$（三阶），再把分子 $e^{ax}$ 展开到 $x^3$，令 $x$ 与 $x^2$ 系数同时为 $0$。",
+      "correction": [
+        "1. 分母阶数：$\\tan x - \\sin x = \\tan x(1-\\cos x) \\sim \\frac{1}{2}x^3$。",
+        "2. 分子按三阶展开：$e^{ax} - 1 - bx - 2x^2 = (a-b)x + \\left(\\frac{a^2}{2}-2\\right)x^2 + \\frac{a^3}{6}x^3 + o(x^3)$。",
+        "3. 极限为有限常数要求低阶项全归零：$a - b = 0$ 且 $\\frac{a^2}{2} - 2 = 0$，结合 $a>0$ 得 $a = 2, b = 2$。",
+        "4. 比较 $x^3$ 系数：$c = \\frac{a^3/6}{1/2} = \\frac{8}{3}$。"
+      ],
+      "mastery": "未掌握",
+      "redo_dates": [
+        "2026-12-24",
+        "2026-12-27"
+      ],
+      "redo": {
+        "prompt": "已知 $\\lim_{x \\to 0} \\frac{\\ln(1+ax) - bx + \\frac{1}{2}x^2}{x - \\sin x} = c$（$c$ 为有限常数），求 $a, b, c$ 的值。",
+        "hints": [
+          "提示 1：分母 $x - \\sin x \\sim \\frac{1}{6}x^3$（三阶），先把分子 $\\ln(1+ax)$ 展开到 $x^3$ 阶。",
+          "提示 2：$\\ln(1+u) = u - \\frac{u^2}{2} + \\frac{u^3}{3} + o(u^3)$，令 $x$ 与 $x^2$ 系数同时为 $0$ 即可解出 $a, b$。"
+        ],
+        "solution": [
+          "1. 分母 $x - \\sin x \\sim \\frac{1}{6}x^3$；分子 $\\ln(1+ax) - bx + \\frac{1}{2}x^2 = (a-b)x + \\left(-\\frac{a^2}{2} + \\frac{1}{2}\\right)x^2 + \\frac{a^3}{3}x^3 + o(x^3)$。",
+          "2. 令低阶系数为 $0$：$a^2 = 1 \\implies a = \\pm 1$，且 $b = a$。",
+          "3. 若 $a = b = 1$，则 $c = \\frac{1/3}{1/6} = 2$；若 $a = b = -1$，则 $c = \\frac{-1/3}{1/6} = -2$。"
+        ]
+      }
     }
   ]
 }
