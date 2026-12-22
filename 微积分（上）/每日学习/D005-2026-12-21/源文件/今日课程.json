@@ -1,0 +1,499 @@
+{
+  "kind": "day",
+  "doc_id": "scut-calculus-1-d005-2026-12-21",
+  "title": "D005：【补笔记缺口】洛必达法则与泰勒展开求极限综合",
+  "date": "2026-12-21",
+  "mode": "复习模式（含 3.2 洛必达笔记缺口补齐）",
+  "duration": "90–120 分钟",
+  "goals": [
+    "补齐 3.2 洛必达法则笔记缺口：钉死 3 条生效条件、七类未定式转化与振荡失效反例",
+    "熟背 7 个高频麦克劳林展开，掌握“上下同阶”截断原则，彻底根治加减替换丢阶隐患（如 ERR-03）",
+    "能秒判何时用“等价替换 + 洛必达”、何时切“泰勒展开”，打通华工高阶抵消与反求参数综合题"
+  ],
+  "prerequisites": [
+    "K02 常用等价无穷小与 $1^\\infty / 0^0$ 型化简（结合 ERR-02、ERR-03 复盘）",
+    "K07 基本求导公式与复合函数链式法则"
+  ],
+  "completion_criteria": "刷完本节卡片并独立完成 5 道练习题（Q1–Q4 + M1），同步练习册再定向抽刷 6 道综合未定式极限（至少 3 道强制用泰勒展开）。提交 HTML 截图 + 附图或 Typst 反馈后解锁下一天。",
+  "map": {
+    "title": "D005 补缺与提速路线",
+    "steps": [
+      {
+        "title": "补齐洛必达",
+        "detail": "三大条件 + 减负两步 + 失效反例"
+      },
+      {
+        "title": "七类未定式",
+        "detail": "统一归约到 $0/0$ 或 $\\infty/\\infty$"
+      },
+      {
+        "title": "泰勒展开",
+        "detail": "7 个必背公式 + 上下同阶截断"
+      },
+      {
+        "title": "综合验收",
+        "detail": "变限洛必达 + 高阶抵消 + 反求参数"
+      }
+    ]
+  },
+  "intro_dialogue": [
+    {
+      "role": "teacher",
+      "emoji": "👋",
+      "text": "欢迎进入阶段二！今天是 D005，咱们要干两件超级提分的事：第一，把你笔记里缺的 **3.2 洛必达法则** 一次性补齐；第二，把 **泰勒展开求极限** 练成肌肉记忆。"
+    },
+    {
+      "role": "teacher",
+      "emoji": "🎯",
+      "text": "还记得前面错题本里的 ERR-02（$0^0$ 型误拆指数）和 ERR-03（根式相减乱用一阶等价替换）吗？学完今天的「洛必达 + 泰勒」组合拳，这类坑以后直接降维打击。准备好了就点下面开干！"
+    }
+  ],
+  "units": [
+    {
+      "id": "U1",
+      "title": "单元 1：【补笔记缺口】洛必达法则与七类未定式",
+      "explanation": [
+        {
+          "title": "为什么需要洛必达？哪 3 条底线缺一不可？",
+          "board": [
+            {
+              "label": "3.2 洛必达法则核心结论（$0/0$ 或 $\\infty/\\infty$ 型）",
+              "content": "若满足以下 3 条，则 $$\\lim \\frac{f(x)}{g(x)} = \\lim \\frac{==f'(x)==}{==g'(x)==}$$",
+              "step": 1,
+              "accent": true
+            },
+            {
+              "label": "三大生效条件（缺一不可）",
+              "content": "1. 必须是 ==$0/0$ 或 $\\infty/\\infty$== 型未定式；\n2. 在 $x_0$ 的某去心邻域内 $f, g$ 可导且 $g'(x) \\neq 0$；\n3. 求导后的极限 $\\lim \\frac{f'(x)}{g'(x)}$ ==存在或为 $\\infty$==（**充分不必要**）。",
+              "step": 2
+            }
+          ],
+          "dialogue": [
+            {
+              "role": "teacher",
+              "emoji": "🤔",
+              "text": "先想一个问题：以前算 $0/0$ 型极限，分母和分子都在往 $0$ 掉，咱们只能靠约分、有理化或者背等价无穷小。那如果遇到 $\\frac{\\ln(1+x) - x}{x^2}$ 或者带变限积分的分式，约不动了怎么办？",
+              "cta": "看谁掉得更快？",
+              "board_step": 1
+            },
+            {
+              "role": "teacher",
+              "emoji": "💡",
+              "text": "太准了！两个量都奔向 $0$ 时，比值的极限其实就是比它们「奔向 $0$ 的速度」——也就是导数之比！这就是洛必达法则的直觉：上下**分别**求导（千万别套商的求导法则！）。",
+              "cta": "那什么时候不能用？",
+              "board_step": 2
+            },
+            {
+              "role": "warn",
+              "emoji": "⚠️",
+              "text": "盯紧黑板第 3 条：它是**充分不必要**条件！如果求完导极限**振荡不存在**，绝对不能说原极限不存在，只能说明“洛必达这把刀钝了，换别的方法”。"
+            }
+          ],
+          "plain": "两辆车同时冲向终点 0，谁离 0 的比值是多少，就看冲线那一瞬间的速度比（导数比）；但如果速度表剧烈抖动读不出来，不代表两车位置比不存在。",
+          "analogy": "洛必达像一把快刀：只切 0/0 和 ∞/∞ 这两种食材，切完发现糊了（振荡），得换剪刀（抓大头/泰勒），不能直接宣布菜没法做。",
+          "takeaway": "一检未定式、二上下分别求导、三看求导后是否振荡。"
+        },
+        {
+          "title": "七类未定式转化流水线 + 洛必达前必做的两步减负",
+          "board": [
+            {
+              "label": "洛必达前“两步减负”（防算炸）",
+              "content": "① 先提出 ==非零乘除因子== 直接代入数值；\n② 乘除因子先做 ==等价无穷小替换==，再动刀求导！",
+              "step": 1,
+              "accent": true
+            },
+            {
+              "label": "其余五类未定式的标准转化",
+              "content": "- $0 \\cdot \\infty$：把简单项翻到分母化为 $0/0$ 或 $\\infty/\\infty$（优先把 ==$\\ln x, \\arctan x$== 留在分子）；\n- $\\infty - \\infty$：通分、提公因式或分子有理化；\n- $1^\\infty, 0^0, \\infty^0$：统一写为 ==$e^{v \\ln u}$==，只算指数部分（严禁把 $e^{A\\ln B}$ 拆成 $e^A + B$！）。",
+              "step": 2
+            }
+          ],
+          "dialogue": [
+            {
+              "role": "teacher",
+              "emoji": "✂️",
+              "text": "很多人学完洛必达就变成“无脑求导机器”，结果越求越长、最后算错符号。考场冲 90+ 的秘诀是：**能不求导就先化简**。",
+              "cta": "具体怎么减负？",
+              "board_step": 1
+            },
+            {
+              "role": "teacher",
+              "emoji": "🧭",
+              "text": "只要是乘除关系里的非零因子，直接先代入数字拎出去；乘除里的等价无穷小先换掉，把分式瘦身到最简再求一次导，往往一步出答案。",
+              "cta": "那 0·∞ 和幂指型怎么转？",
+              "board_step": 2
+            },
+            {
+              "role": "tip",
+              "emoji": "🛡️",
+              "text": "遇到 $x^2 \\ln x$ 这种 $0\\cdot\\infty$，千万把 $\\ln x$ 留在分子、把 $x^2$ 翻成 $x^{-2}$ 放分母，因为 $(\\ln x)' = 1/x$ 越求越干净！幂指型记住 ERR-02 的教训：稳稳保住 $e^{[\\cdots]}$ 外壳，只在指数里算分式。"
+            }
+          ],
+          "plain": "先瘦身（提非零常数 + 乘除等价替换），再把七类未定式统一塞进 0/0 或 ∞/∞ 的入口；翻分母时永远留“求导变简单”的 ln x、arctan x 在分子。",
+          "takeaway": "先瘦身再洛必达；幂指统一取指数，0·∞ 留对数在分子。"
+        }
+      ],
+      "pitfalls": [
+        {
+          "title": "洛必达两大翻车现场：非未定式硬求导 & 振荡误判不存在",
+          "trap": "① 连续用洛必达时忘检第 2 步是否还是 $0/0$，对着 $\\frac{1+x}{2+x}$ 继续求导；\n② 算 $\\lim_{x\\to\\infty}\\frac{x+\\sin x}{x}$ 时求导得 $1+\\cos x$ 振荡，就下结论“原极限不存在”。",
+          "fix": "① 每次画 $\\stackrel{\\text{L'H}}{=}$ 前必默念检验 ==是否为 $0/0$ 或 $\\infty/\\infty$==；\n② 求导后出现 $\\sin x, \\cos x$ 振荡立刻停手，改用 ==同除最高次（抓大头）==：$\\lim_{x\\to\\infty}(1+\\frac{\\sin x}{x}) = 1$。",
+          "dialogue": [
+            {
+              "role": "warn",
+              "emoji": "🚨",
+              "text": "这是华工概念填空和计算题最爱的双杀陷阱！连续求导时，上一步还是 $0/0$，下一步分子突然变成非零常数了，顺手再求一次导直接全盘皆输。"
+            },
+            {
+              "role": "teacher",
+              "emoji": "🧠",
+              "text": "还有 $\\frac{x+\\sin x}{x}$ 这个经典反例，一定要刻进 DNA：洛必达失效 ≠ 极限不存在，直接拆成 $1 + \\frac{\\sin x}{x}$，无穷小乘有界函数趋于 $0$，答案稳稳是 $1$！"
+            }
+          ],
+          "plain": "每求一次导都要重新检查是不是 0/0 或 ∞/∞；求导后震荡就说明工具选错了，换抓大头。"
+        }
+      ],
+      "quick_checks": [
+        {
+          "id": "QC1",
+          "title": "3 秒快检：这步能继续洛必达吗？",
+          "lead": "火眼金睛检验一下，面对下面这个极限，第一步该干嘛？",
+          "prompt": "计算 $\\lim_{x \\to 0} \\frac{\\cos x}{x + 1}$ 时，若直接用洛必达法则写成 $\\lim_{x \\to 0} \\frac{-\\sin x}{1} = 0$，这样做对吗？",
+          "options": ["对，分子分母都可导且分母导数为 1", "错，这不是 $0/0$ 型未定式，直接代入得 $1$"],
+          "answer": 1,
+          "explanation": "当 $x \\to 0$ 时，分子 $\\cos x \\to 1$、分母 $x+1 \\to 1$，属于定式 $1/1 = 1$，根本不满足洛必达法则的未定式前提！",
+          "plain": "人家本来就能直接代入算出 1，硬用洛必达反而算成了 0。"
+        },
+        {
+          "id": "QC2",
+          "title": "3 秒快检：洛必达振荡失效反例",
+          "lead": "如果洛必达求完导发现极限在震荡，原极限是不是就不存在？",
+          "prompt": "已知 $\\lim_{x \\to +\\infty} \\frac{2x - \\cos x}{x + \\sin x}$ 使用洛必达法则后得到 $\\lim_{x \\to +\\infty} \\frac{2 + \\sin x}{1 + \\cos x}$ 振荡不存在，则原极限：",
+          "options": ["不存在", "存在，且等于 $2$", "存在，且等于 $0$"],
+          "answer": 1,
+          "explanation": "分子分母同除以 $x$ 得 $\\lim_{x \\to +\\infty} \\frac{2 - \\frac{\\cos x}{x}}{1 + \\frac{\\sin x}{x}} = \\frac{2 - 0}{1 + 0} = 2$。洛必达失效不能反推原极限不存在。",
+          "plain": "把最高次 x 约掉，剩下的 cos x / x 和 sin x / x 全都趋于 0，原极限稳稳等于 2。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "E1",
+          "title": "例题 1：变限积分 + 洛必达 + 等价替换组合拳",
+          "source": "来自用户材料的改写（2023–2024-1 B 卷第 11 题同源思路）",
+          "prompt": "计算极限：$$\\lim_{x \\to 0} \\frac{\\int_0^x (e^{t^2} - 1)\\,dt}{x - \\sin x}$$",
+          "opening": "看到分子带变限积分 $\\int_0^x$，第一反应就是用洛必达把积分号“求导扒掉”！但别急着一路求导求到底，咱们看怎么配合等价替换两步秒杀。",
+          "opening_emoji": "🧭",
+          "steps": [
+            {
+              "emoji": "🔍",
+              "action": "检验未定式类型并用一次洛必达法则。",
+              "board": "原式为 $\\frac{0}{0}$ 型，由洛必达法则与变限积分求导：\n$$\\text{原式} = \\lim_{x \\to 0} \\frac{e^{x^2} - 1}{1 - \\cos x}$$",
+              "talk": "先确认 $x \\to 0$ 时上下限重合分子为 $0$，分母 $0 - 0 = 0$，是标准 $0/0$ 型。上下分别求导，积分号瞬间消失，变成 $\\frac{e^{x^2}-1}{1-\\cos x}$。",
+              "reason": "变限积分 $\\frac{d}{dx}\\int_0^x f(t)dt = f(x)$，一次洛必达即可脱去积分号。",
+              "plain": "变限积分求导就是直接把上限 x 塞进被积函数里替换 t。"
+            },
+            {
+              "emoji": "⚡",
+              "action": "立刻改用乘除等价无穷小替换收尾，不再继续求导。",
+              "board": "当 $x \\to 0$ 时，$e^{x^2} - 1 \\sim x^2$，$1 - \\cos x \\sim \\frac{1}{2}x^2$：\n$$\\text{原式} = \\lim_{x \\to 0} \\frac{x^2}{\\frac{1}{2}x^2} = 2$$",
+              "talk": "关键一步来了！此时分子分母已经是纯乘除结构，完全没必要再求两次导！直接等价替换 $x^2 / (\\frac{1}{2}x^2) = 2$，又快又不容易算错。",
+              "reason": "乘除因子满足等价无穷小替换条件，比继续洛必达省两步计算。",
+              "plain": "脱掉积分号后马上切回等价替换，这就是“组合拳”的省力之处。"
+            }
+          ],
+          "check": "分子被积函数 $e^{t^2}-1 \\sim t^2$，积分 $\\int_0^x t^2 dt = \\frac{1}{3}x^3$；分母 $x - \\sin x \\sim \\frac{1}{6}x^3$，比值 $\\frac{1/3}{1/6} = 2$，完全吻合！",
+          "boundaries": "若变限积分上限不是 $x$ 而是 $\\varphi(x)$（如 $x^2$），求导时务必按链式法则乘上 $\\varphi'(x)$！"
+        }
+      ],
+      "exercises": [
+        {
+          "id": "Q1",
+          "type": "同构填步题",
+          "source": "新编题",
+          "prompt": "按“化为 $0/0$ 或 $\\infty/\\infty$ → 减负化简 → 洛必达”的流程，计算以下两道极限：\n(1) $\\lim_{x \\to 0^+} x^2 \\ln x$；\n(2) $\\lim_{x \\to 0^+} (1 + \\sin 2x)^{\\cot x}$。",
+          "comparison": "重点训练 $0\\cdot\\infty$ 型翻分母选择（留 $\\ln x$ 在分子）与 $1^\\infty$ 型规范取指数（呼应 ERR-02）。",
+          "hints": [
+            "提示 1：第 (1) 题把 $x^2$ 翻到分母写成 $\\frac{\\ln x}{x^{-2}}$（$\\infty/\\infty$ 型），再用一次洛必达。",
+            "提示 2：第 (2) 题先写为 $\\exp\\left(\\lim_{x\\to 0^+} \\frac{\\ln(1+\\sin 2x)}{\\tan x}\\right)$，分子分母直接做乘除等价无穷小替换即可出答案。"
+          ],
+          "solution": [
+            "(1) 化为 $\\frac{\\infty}{\\infty}$ 型并用洛必达：$\\lim_{x \\to 0^+} \\frac{\\ln x}{x^{-2}} = \\lim_{x \\to 0^+} \\frac{1/x}{-2x^{-3}} = \\lim_{x \\to 0^+} \\left(-\\frac{1}{2}x^2\\right) = 0$。",
+            "(2) $1^\\infty$ 型取指数：$\\exp\\left(\\lim_{x \\to 0^+} \\cot x \\cdot \\ln(1 + \\sin 2x)\\right) = \\exp\\left(\\lim_{x \\to 0^+} \\frac{\\ln(1 + \\sin 2x)}{\\tan x}\\right)$。由 $\\ln(1+\\sin 2x) \\sim \\sin 2x \\sim 2x$、$\\tan x \\sim x$，指数极限为 $2$，故原极限为 $e^2$。"
+          ]
+        },
+        {
+          "id": "Q2",
+          "type": "独立变式题",
+          "source": "来自用户材料的改写（2023–2024-1 B 卷第 11 题变式）",
+          "prompt": "计算极限：$$\\lim_{x \\to 0} \\frac{\\int_0^{x^2} \\ln(1 + t)\\,dt}{x^2(1 - \\cos x)}$$",
+          "comparison": "相比例题 1，本题同时考查“先对分母做等价替换减负”和“变限积分上限为 $x^2$ 时的链式求导”。",
+          "hints": [
+            "提示 1：分母是乘积结构，先把 $1 - \\cos x$ 替换为 $\\frac{1}{2}x^2$，分母立刻瘦身为 $\\frac{1}{2}x^4$！",
+            "提示 2：再用一次洛必达，注意 $\\frac{d}{dx}\\int_0^{x^2} \\ln(1+t)\\,dt = \\ln(1+x^2) \\cdot (x^2)' = 2x\\ln(1+x^2)$，千万别漏乘 $2x$。"
+          ],
+          "solution": [
+            "1. 先对分母做等价无穷小替换减负：$x^2(1 - \\cos x) \\sim \\frac{1}{2}x^4$，原式 $= \\lim_{x \\to 0} \\frac{\\int_0^{x^2} \\ln(1+t)\\,dt}{\\frac{1}{2}x^4}$。",
+            "2. 此时为 $\\frac{0}{0}$ 型，使用洛必达法则（上限 $x^2$ 链式求导）：$\\lim_{x \\to 0} \\frac{\\ln(1+x^2) \\cdot 2x}{2x^3} = \\lim_{x \\to 0} \\frac{\\ln(1+x^2)}{x^2} = 1$。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "U2",
+      "title": "单元 2：泰勒展开求极限与 7 个必背麦克劳林公式",
+      "explanation": [
+        {
+          "title": "什么时候果断放弃洛必达，切泰勒展开？",
+          "board": [
+            {
+              "label": "切换泰勒展开的 2 个强烈信号",
+              "content": "1. 分母是高次幂（如 $x^3, x^4$）且分子是多个函数 ==加减相消==；\n2. 出现幂指/复合相减（如 $\\cos x - e^{-x^2/2}$），洛必达求导两次以上会越求越长。",
+              "step": 1,
+              "accent": true
+            },
+            {
+              "label": "带皮亚诺余项的泰勒公式（求极限专用）",
+              "content": "$$f(x) = f(0) + f'(0)x + \\frac{f''(0)}{2!}x^2 + \\cdots + \\frac{f^{(n)}(0)}{n!}x^n + ==o(x^n)==$$",
+              "step": 2
+            }
+          ],
+          "dialogue": [
+            {
+              "role": "teacher",
+              "emoji": "🤯",
+              "text": "还记得错题本 ERR-03 里，根式相减一用一阶等价替换就丢掉二阶项的坑吗？如果碰到 $\\frac{\\ln(1+x) - \\sin x + \\frac{1}{2}x^2}{x^3}$，用等价替换不敢替、用洛必达要求三次导还容易算错，怎么办？",
+              "cta": "直接泰勒展开！",
+              "board_step": 1
+            },
+            {
+              "role": "teacher",
+              "emoji": "🧰",
+              "text": "对！泰勒展开（带皮亚诺余项 $o(x^n)$）本质上是把弯弯曲曲的超越函数，在 $x=0$ 附近精准拆成「多项式 + 高阶垃圾桶 $o(x^n)$」。一旦全变成多项式，加减法随便合并同类项，永远不会丢阶！",
+              "board_step": 2
+            },
+            {
+              "role": "tip",
+              "emoji": "✨",
+              "text": "记住分工：求极限一律用**皮亚诺余项** $o(x^n)$（只管阶数）；D007 做二阶导证明题时才用**拉格朗日余项** $R_n(x)$。"
+            }
+          ],
+          "plain": "等价无穷小只是泰勒展开的“第 1 项”；遇到加减抵消，第 1 项消没了，泰勒展开直接把第 2、3 项端上桌让你合并同类项。",
+          "analogy": "等价替换像只看两栋楼的“百米级高度”，两栋楼一样高时就分不出胜负；泰勒展开直接拿出卷尺量到“厘米级”，谁高谁低一眼看穿。",
+          "takeaway": "乘除用等价，加减抵消上泰勒。"
+        },
+        {
+          "title": "7 个必背麦克劳林展开 + “上下同阶”截断原则",
+          "board": [
+            {
+              "label": "有阶乘三兄弟（分母带 $n!$）",
+              "content": "- $e^x = 1 + x + \\frac{x^2}{2!} + \\frac{x^3}{3!} + o(x^3)$\n- $\\sin x = x - ==\\frac{x^3}{3!}== + \\frac{x^5}{5!} + o(x^5)$\n- $\\cos x = 1 - \\frac{x^2}{2!} + ==\\frac{x^4}{4!}== + o(x^4)$",
+              "step": 1,
+              "accent": true
+            },
+            {
+              "label": "无阶乘三兄弟 + 二项式展开",
+              "content": "- $\\ln(1+x) = x - \\frac{x^2}{2} + \\frac{x^3}{3} + o(x^3)$\n- $\\arctan x = x - \\frac{x^3}{3} + \\frac{x^5}{5} + o(x^5)$\n- $\\tan x = x ==+ \\frac{x^3}{3}== + o(x^3)$（注意是**加号**！）\n- $(1+x)^\\alpha = 1 + \\alpha x + \\frac{\\alpha(\\alpha-1)}{2!}x^2 + o(x^2)$",
+              "step": 2
+            },
+            {
+              "label": "“上下同阶”截断原则",
+              "content": "分母是 $x^k$，分子加减的每一项都展开到 ==$x^k$== 为止；高出 $k$ 阶的项全扔进 $o(x^k)$。",
+              "step": 3
+            }
+          ],
+          "dialogue": [
+            {
+              "role": "teacher",
+              "emoji": "📝",
+              "text": "这 7 个公式是冲 90+ 的绝对硬通货，不要死记硬背，分两组记瞬间省一半脑细胞！第一组是**有阶乘三兄弟**：$e^x, \\sin x, \\cos x$，分母都老老实实带阶乘。",
+              "cta": "那第二组呢？",
+              "board_step": 1
+            },
+            {
+              "role": "teacher",
+              "emoji": "🔑",
+              "text": "第二组是**无阶乘三兄弟**：$\\ln(1+x), \\arctan x, \\tan x$，分母全都没有阶乘！特别盯紧 $\\tan x = x + \\frac{x^3}{3} + o(x^3)$，它是**加号**，和 $\\sin x, \\arctan x$ 刚好相反。",
+              "cta": "展开到第几项最合适？",
+              "board_step": 2
+            },
+            {
+              "role": "teacher",
+              "emoji": "🎯",
+              "text": "遵循**上下同阶**：分母是 $x^3$，分子每一项都只展到 $x^3$；分母是 $x^4$ 就展到 $x^4$。少展一项会算成 $0$，多展一项纯浪费时间！",
+              "board_step": 3
+            }
+          ],
+          "plain": "记住“e/sin/cos 有阶乘，ln/arctan/tan 无阶乘，tan 是加号”，展开阶数跟分母对齐即可。",
+          "takeaway": "7 个公式分两组背，加减展开看分母次数（上下同阶）。"
+        }
+      ],
+      "pitfalls": [
+        {
+          "title": "泰勒展开三大低级失误：多写阶乘、符号写反、复合代换漏次方",
+          "trap": "① 把 $\\ln(1+x)$ 的三次项错写成 $\\frac{x^3}{6}$；把 $\\tan x$ 错写成 $x - \\frac{x^3}{3}$；\n② 展 $e^{-x^2/2}$ 到 $x^4$ 时，二次项忘平方写成 $\\frac{1}{2}(-\\frac{x^2}{2})$。",
+          "fix": "① 用求导口算秒验：$\\left(\\ln(1+x)\\right)' = 1 - x + x^2 - \\cdots$ 积分回来系数必是 ==$\\frac{1}{1}, -\\frac{1}{2}, +\\frac{1}{3}$==（无阶乘）；\n② 复合展开先设 $u = -\\frac{x^2}{2}$，写出 $1 + u + \\frac{1}{2}u^2$ 再整体代入 $u$，绝不跳步心算。",
+          "dialogue": [
+            {
+              "role": "warn",
+              "emoji": "🚨",
+              "text": "在考场上紧张时，最容易把 $\\ln(1+x)$ 和 $\\sin x$ 串台——一个没阶乘、一个有阶乘。只要花 2 秒想一下 $\\frac{1}{1+x} = 1 - x + x^2$ 积分回来就是 $x - \\frac{x^2}{2} + \\frac{x^3}{3}$，绝对不会错！"
+            },
+            {
+              "role": "teacher",
+              "emoji": "✍️",
+              "text": "碰到 $e^{-x^2/2}$ 或 $\\ln(1+2x)$ 这类复合展开，草稿纸上乖乖多写一行 $u = \\dots$，把括号括全再平方，能保住至少 6 分计算分。"
+            }
+          ],
+          "plain": "拿不准有没有阶乘就求导倒推；遇到复合括号先令 u 整体代换再展开。"
+        }
+      ],
+      "quick_checks": [
+        {
+          "id": "QC3",
+          "title": "3 秒快检：7 个展开式防串台抽查",
+          "lead": "来，趁热抽查一下“阶乘”和“正负号”有没有串台！",
+          "prompt": "当 $x \\to 0$ 时，以下哪个麦克劳林展开式**完全正确**？",
+          "options": [
+            "$\\ln(1+x) = x - \\frac{x^2}{2!} + \\frac{x^3}{3!} + o(x^3)$",
+            "$\\tan x = x - \\frac{x^3}{3} + o(x^3)$",
+            "$\\arctan x = x - \\frac{x^3}{3} + o(x^3)$"
+          ],
+          "answer": 2,
+          "explanation": "$\\ln(1+x)$ 分母无阶乘（应为 $+\\frac{x^3}{3}$）；$\\tan x$ 三次项为正号（$+\\frac{x^3}{3}$）；只有 $\\arctan x = x - \\frac{x^3}{3} + o(x^3)$ 完全正确。",
+          "plain": "ln 和 arctan 都没阶乘，tan 是加号，所以只有第三个是对的。"
+        },
+        {
+          "id": "QC4",
+          "title": "3 秒快检：“上下同阶”该展到几次？",
+          "lead": "瞄一眼分母次数，立刻决定展开阶数！",
+          "prompt": "用泰勒展开计算 $\\lim_{x \\to 0} \\frac{\\cos x - e^{-x^2/2}}{x^4}$ 时，分子两项至少应展开到 $x$ 的几次幂？",
+          "options": ["$x^2$（2 次）", "$x^4$（4 次）", "$x^6$（6 次）"],
+          "answer": 1,
+          "explanation": "分母是 $x^4$，且分子两项的常数项 $1$ 与二次项 $-\\frac{1}{2}x^2$ 恰好完全抵消，按“上下同阶”原则必须展开到 $x^4$。",
+          "plain": "分母是 4 次，前两项相减全抵消了，不展到 4 次就会算成 0。"
+        }
+      ],
+      "widgets": [
+        {
+          "title": "交互实验：为什么加减抵消时一阶近似会失灵？",
+          "caption": "拖动 x 靠近 0 并切换展开阶数，直观对比 sin(x) 与不同阶泰勒多项式的贴合度，看清 (sin x - x) / x³ 的真实主部",
+          "dialogue": [
+            {
+              "role": "teacher",
+              "emoji": "🎛️",
+              "text": "点一下左边黑板的「1 阶近似」再切到「3 阶近似」，盯着蓝线（$\\sin x$）和橙线（泰勒多项式）的差距，再把滑块往 $x = 0$ 附近拖。",
+              "cta": "看懂差距在哪了！"
+            },
+            {
+              "role": "tip",
+              "emoji": "👀",
+              "text": "1 阶近似 $x$ 把 $\\sin x - x$ 直接抹成了 $0$；而 3 阶近似 $x - \\frac{x^3}{6}$ 刚好留住了决定极限 $-\\frac{1}{6}$ 的那块“弯度”！"
+            }
+          ],
+          "plain": "1 阶直线切掉的弯度，正好就是分母 x³ 要测量的核心主部 -x³/6。",
+          "html": "<div id='w-taylor-box' style='display:flex;flex-direction:column;gap:10px;'>\n  <style>\n    .wt-btn { padding:4px 10px; border-radius:8px; border:1px solid var(--border); background:var(--surface); color:var(--text); cursor:pointer; font-size:0.86rem; }\n    .wt-btn.active { background:var(--accent); color:#fff; border-color:var(--accent); }\n  </style>\n  <div style='display:flex;flex-wrap:wrap;gap:8px;align-items:center;'>\n    <button type='button' class='wt-btn active' data-ord='1'>1 阶：$x$</button>\n    <button type='button' class='wt-btn' data-ord='3'>3 阶：$x - x³/6$</button>\n    <button type='button' class='wt-btn' data-ord='5'>5 阶：$x - x³/6 + x⁵/120$</button>\n  </div>\n  <div style='display:flex;flex-wrap:wrap;gap:10px;align-items:center;'>\n    <label style='font-size:0.9rem;color:var(--text);'>观察点 x：<input id='wt-x' type='range' min='0.1' max='1.8' step='0.05' value='1.0' style='vertical-align:middle;accent-color:var(--accent);'></label>\n    <span id='wt-read' style='font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:0.84rem;color:var(--text);background:var(--surface);padding:4px 8px;border-radius:8px;border:1px solid var(--border);'></span>\n  </div>\n  <svg id='wt-svg' viewBox='0 0 460 190' role='img' aria-label='sin(x) 与泰勒展开多项式对比图' style='width:100%;max-width:540px;background:var(--surface);border:1px solid var(--border);border-radius:10px;'>\n    <line x1='30' y1='155' x2='435' y2='155' style='stroke:var(--muted);stroke-width:1.2;'/>\n    <line x1='45' y1='15' x2='45' y2='175' style='stroke:var(--muted);stroke-width:1.2;'/>\n    <path id='wt-sin' fill='none' style='stroke:var(--accent);stroke-width:2.6;'/>\n    <path id='wt-poly' fill='none' stroke-dasharray='6 4' style='stroke:var(--warn);stroke-width:2.4;'/>\n    <line id='wt-err' stroke-dasharray='3 3' style='stroke:var(--muted);stroke-width:1.5;'/>\n    <circle id='wt-p1' r='4.5' style='fill:var(--accent);'/>\n    <circle id='wt-p2' r='4.5' style='fill:var(--warn);'/>\n    <text x='275' y='28' font-size='11' style='fill:var(--accent);'>实线：sin(x)</text>\n    <text x='275' y='44' font-size='11' style='fill:var(--warn);'>虚线：泰勒多项式 P(x)</text>\n  </svg>\n  <script>\n    (() => {\n      const box = document.getElementById('w-taylor-box');\n      const btns = box.querySelectorAll('.wt-btn');\n      const slider = document.getElementById('wt-x');\n      const read = document.getElementById('wt-read');\n      const pSin = document.getElementById('wt-sin');\n      const pPoly = document.getElementById('wt-poly');\n      const lErr = document.getElementById('wt-err');\n      const c1 = document.getElementById('wt-p1');\n      const c2 = document.getElementById('wt-p2');\n      let ord = 1;\n      const px = x => 45 + x * 190;\n      const py = y => 155 - y * 70;\n      const poly = (x, n) => {\n        let s = x;\n        if (n >= 3) s -= Math.pow(x, 3) / 6;\n        if (n >= 5) s += Math.pow(x, 5) / 120;\n        return s;\n      };\n      function buildPath(fn) {\n        let d = '';\n        for (let i = 0; i <= 40; i++) {\n          const x = i * 2.0 / 40;\n          const y = Math.max(-0.2, Math.min(2.0, fn(x)));\n          d += (i === 0 ? 'M ' : ' L ') + px(x).toFixed(1) + ' ' + py(y).toFixed(1);\n        }\n        return d;\n      }\n      pSin.setAttribute('d', buildPath(Math.sin));\n      function render() {\n        pPoly.setAttribute('d', buildPath(x => poly(x, ord)));\n        const x = parseFloat(slider.value);\n        const y1 = Math.sin(x);\n        const y2 = poly(x, ord);\n        const ratio = (y1 - x) / Math.pow(x, 3);\n        const sx = px(x).toFixed(1);\n        const sy1 = py(y1).toFixed(1);\n        const sy2 = py(Math.max(-0.2, Math.min(2.0, y2))).toFixed(1);\n        c1.setAttribute('cx', sx); c1.setAttribute('cy', sy1);\n        c2.setAttribute('cx', sx); c2.setAttribute('cy', sy2);\n        lErr.setAttribute('x1', sx); lErr.setAttribute('y1', sy1);\n        lErr.setAttribute('x2', sx); lErr.setAttribute('y2', sy2);\n        read.textContent = `x=${x.toFixed(2)} | 误差 |sin-P|=${Math.abs(y1-y2).toFixed(4)} | (sin x - x)/x³=${ratio.toFixed(4)}`;\n      }\n      btns.forEach(b => b.addEventListener('click', () => {\n        btns.forEach(x => x.classList.remove('active'));\n        b.classList.add('active');\n        ord = parseInt(b.dataset.ord, 10);\n        render();\n      }));\n      slider.addEventListener('input', render);\n      render();\n    })();\n  </script>\n</div>"
+        }
+      ],
+      "examples": [
+        {
+          "id": "E2",
+          "title": "例题 2：高阶抵消极限（泰勒展开 30 秒速算）",
+          "source": "来自用户材料的改写（2024–2025-1 A 卷第 8 题同源）",
+          "prompt": "计算极限：$$\\lim_{x \\to 0} \\frac{\\ln(1 + x) - \\sin x + \\frac{1}{2}x^2}{x^3}$$",
+          "opening": "看左边黑板：分母是 $x^3$，分子是三个式子加减。要是用洛必达得连求三次导，咱们直接请出泰勒展开，按“上下同阶”展到 $x^3$！",
+          "opening_emoji": "⚡",
+          "steps": [
+            {
+              "emoji": "1️⃣",
+              "action": "按分母次数 $x^3$，把分子中的 $\\ln(1+x)$ 与 $\\sin x$ 均展开到 $x^3$。",
+              "board": "$$\\ln(1+x) = x - \\frac{1}{2}x^2 + \\frac{1}{3}x^3 + o(x^3)$$\n$$\\sin x = x - \\frac{1}{6}x^3 + o(x^3)$$",
+              "talk": "第一步背公式别串台：$\\ln(1+x)$ 没阶乘，三次项是 $+\\frac{1}{3}x^3$；$\\sin x$ 有阶乘，三次项是 $-\\frac{1}{6}x^3$。",
+              "reason": "上下同阶原则：分母为 $x^3$，分子各项展到 $x^3$ 即可。",
+              "plain": "分母是 3 次，分子两个超越函数统统展到 3 次就停手。"
+            },
+            {
+              "emoji": "2️⃣",
+              "action": "代入分子合并同类项，观察低次项完美抵消。",
+              "board": "分子 $= \\left(x - \\frac{1}{2}x^2 + \\frac{1}{3}x^3\\right) - \\left(x - \\frac{1}{6}x^3\\right) + \\frac{1}{2}x^2 + o(x^3)$\n$= \\left(\\frac{1}{3} + \\frac{1}{6}\\right)x^3 + o(x^3) = \\frac{1}{2}x^3 + o(x^3)$",
+              "talk": "合并同类项超级爽：$x - x = 0$，$-\\frac{1}{2}x^2 + \\frac{1}{2}x^2 = 0$，只剩下 $(\\frac{1}{3} + \\frac{1}{6})x^3 = \\frac{1}{2}x^3$！注意减号后面 $-(-\\frac{1}{6}x^3)$ 变正号。",
+              "reason": "一阶与二阶项全部抵消，三阶主部决定极限值。",
+              "plain": "低次项全抵消了，千万别把减负六分之一算成减六分之一。"
+            },
+            {
+              "emoji": "3️⃣",
+              "action": "除以分母 $x^3$ 并取极限。",
+              "board": "$$\\text{原式} = \\lim_{x \\to 0} \\frac{\\frac{1}{2}x^3 + o(x^3)}{x^3} = \\frac{1}{2}$$",
+              "talk": "最后约掉 $x^3$，$\\frac{o(x^3)}{x^3} \\to 0$，答案 $\\frac{1}{2}$ 稳稳到手！是不是比连求三次导轻松十倍？",
+              "reason": "由皮亚诺余项定义，$\\lim_{x\\to 0}\\frac{o(x^3)}{x^3} = 0$。",
+              "plain": "高阶垃圾桶除以 x³ 趋于 0，直接读出 x³ 的系数 1/2。"
+            }
+          ],
+          "check": "用三次洛必达核验：一次 $\\frac{\\frac{1}{1+x}-\\cos x+x}{3x^2}$，二次 $\\frac{-\\frac{1}{(1+x)^2}+\\sin x+1}{6x}$，三次 $\\frac{\\frac{2}{(1+x)^3}+\\cos x}{6} \\to \\frac{2+1}{6} = \\frac{1}{2}$，一致！",
+          "boundaries": "若分子变成 $\\ln(1+x) - x + \\frac{1}{2}x^2$，不要漏写 $-x$ 的展开（本身就是一次项）。"
+        }
+      ],
+      "exercises": [
+        {
+          "id": "Q3",
+          "type": "同构填步题",
+          "source": "来自用户材料的改写（ERR-03 再做题的泰勒降维打击版）",
+          "prompt": "用泰勒展开（二项式展开 $(1+u)^{1/2}$）计算极限：$$\\lim_{x \\to 0} \\frac{\\sqrt{1 + 2x} - \\sqrt{1 + x} - \\frac{1}{2}x}{x^2}$$",
+          "comparison": "这道题在错题本 ERR-03 里需要拆项做两次分子有理化；今天用泰勒展开 20 秒就能一步算完，顺便根治“根式相减丢二阶项”的隐患。",
+          "hints": [
+            "提示 1：写出 $(1+u)^{1/2} = 1 + \\frac{1}{2}u - \\frac{1}{8}u^2 + o(u^2)$。",
+            "提示 2：分别令 $u = 2x$ 和 $u = x$ 代入展开到 $x^2$，注意 $(2x)^2 = 4x^2$！"
+          ],
+          "solution": [
+            "1. 由 $(1+u)^{1/2} = 1 + \\frac{1}{2}u - \\frac{1}{8}u^2 + o(u^2)$，按上下同阶展开到 $x^2$：",
+            "   $\\sqrt{1+2x} = 1 + x - \\frac{1}{2}x^2 + o(x^2)$；$\\sqrt{1+x} = 1 + \\frac{1}{2}x - \\frac{1}{8}x^2 + o(x^2)$。",
+            "2. 分子 $= \\left(1 + x - \\frac{1}{2}x^2\\right) - \\left(1 + \\frac{1}{2}x - \\frac{1}{8}x^2\\right) - \\frac{1}{2}x + o(x^2) = -\\frac{3}{8}x^2 + o(x^2)$。",
+            "3. 故原极限 $= -\\frac{3}{8}$。"
+          ]
+        },
+        {
+          "id": "Q4",
+          "type": "独立变式题",
+          "source": "新编题（华工高频高阶抵消模型）",
+          "prompt": "计算极限：$$\\lim_{x \\to 0} \\frac{\\cos x - e^{-\\frac{x^2}{2}}}{x^4}$$",
+          "comparison": "结合前面 QC4 的判阶训练，重点检验 $e^u$ 复合展开到 $x^4$ 时的系数与符号准确性。",
+          "hints": [
+            "提示 1：分母为 $x^4$，两项都展开到 $x^4$：$\\cos x = 1 - \\frac{1}{2}x^2 + \\frac{1}{24}x^4 + o(x^4)$。",
+            "提示 2：对 $e^{-x^2/2}$ 令 $u = -\\frac{x^2}{2}$，展开 $1 + u + \\frac{1}{2!}u^2 + o(u^2)$，注意 $u^2 = +\\frac{x^4}{4}$。"
+          ],
+          "solution": [
+            "1. 分别展开到 $x^4$：$\\cos x = 1 - \\frac{1}{2}x^2 + \\frac{1}{24}x^4 + o(x^4)$；$e^{-x^2/2} = 1 - \\frac{1}{2}x^2 + \\frac{1}{2}\\left(-\\frac{x^2}{2}\\right)^2 + o(x^4) = 1 - \\frac{1}{2}x^2 + \\frac{1}{8}x^4 + o(x^4)$。",
+            "2. 分子 $= \\left(\\frac{1}{24} - \\frac{1}{8}\\right)x^4 + o(x^4) = -\\frac{1}{12}x^4 + o(x^4)$。",
+            "3. 故原极限 $= -\\frac{1}{12}$。"
+          ]
+        }
+      ]
+    }
+  ],
+  "mixed_exercises": [
+    {
+      "id": "M1",
+      "type": "跨单元混合题",
+      "source": "来自用户材料的改写（华工期末高阶展开反求参数综合题）",
+      "prompt": "已知常数 $a > 0$，且极限 $$\\lim_{x \\to 0} \\frac{e^{ax} - 1 - bx - 2x^2}{\\tan x - \\sin x} = c$$ 为有限常数，求 $a, b, c$ 的值。",
+      "comparison": "综合考查“分母先提取公因子/泰勒确定阶数（$\\frac{1}{2}x^3$）”+“分子泰勒展开逐阶令低次系数为 $0$ 反求参数”，顺便彻底告别 ERR-13 中丢低阶项的错误。",
+      "hints": [
+        "提示 1：先算分母主部：$\\tan x - \\sin x = \\tan x(1 - \\cos x) \\sim x \\cdot \\frac{1}{2}x^2 = \\frac{1}{2}x^3$（或直接用泰勒展到 $x^3$）。",
+        "提示 2：把分子 $e^{ax}$ 展开到 $x^3$：$1 + ax + \\frac{a^2}{2}x^2 + \\frac{a^3}{6}x^3 + o(x^3)$，因分母是 $x^3$ 且极限有限，分子的 $x$ 项与 $x^2$ 项系数必须同时为 $0$！"
+      ],
+      "solution": [
+        "1. 分母化简：$\\tan x - \\sin x = \\tan x(1 - \\cos x) \\sim \\frac{1}{2}x^3$（也可泰勒展开 $(x + \\frac{1}{3}x^3) - (x - \\frac{1}{6}x^3) = \\frac{1}{2}x^3 + o(x^3)$）。",
+        "2. 分子展开到 $x^3$：$e^{ax} - 1 - bx - 2x^2 = (a - b)x + \\left(\\frac{a^2}{2} - 2\\right)x^2 + \\frac{a^3}{6}x^3 + o(x^3)$。",
+        "3. 因为分母为 $\\frac{1}{2}x^3$ 且极限 $c$ 有限，分子中低于 $3$ 次的项系数必须为 $0$：",
+        "   - 由 $\\frac{a^2}{2} - 2 = 0$ 且 $a > 0$，得 $a = 2$；",
+        "   - 由 $a - b = 0$，得 $b = 2$。",
+        "4. 此时分子 $= \\frac{2^3}{6}x^3 + o(x^3) = \\frac{4}{3}x^3 + o(x^3)$，故 $c = \\frac{4/3}{1/2} = \\frac{8}{3}$。综上，$a = 2,\\; b = 2,\\; c = \\frac{8}{3}$。"
+      ]
+    }
+  ],
+  "review_points": [
+    "洛必达三底线：先检 $0/0$ 或 $\\infty/\\infty$、先做非零因子/乘除等价减负、遇振荡改抓大头（失效≠极限不存在）。",
+    "七类未定式：$0\\cdot\\infty$ 留 $\\ln x, \\arctan x$ 在分子；幂指型统一保住 $e^{[\\cdots]}$ 外壳算指数。",
+    "7 个麦克劳林公式分两组背：$e^x, \\sin x, \\cos x$ 带阶乘；$\\ln(1+x), \\arctan x, \\tan x$ 无阶乘且 $\\tan x$ 为 $+\\frac{x^3}{3}$。",
+    "乘除用等价，加减抵消上泰勒，严格按分母次数“上下同阶”截断。"
+  ]
+}
