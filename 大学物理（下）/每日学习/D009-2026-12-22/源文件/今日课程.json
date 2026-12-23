@@ -1,0 +1,644 @@
+{
+  "kind": "day",
+  "doc_id": "scut-univ-physics-2-d009-2026-12-22",
+  "title": "D009：面电流微元积分与安培环路定理分段求 B",
+  "date": "2026-12-22",
+  "mode": "复习模式（P2 稳恒磁场 · 10 分计算大题双模板 + ERR-08 复做）",
+  "duration": "90–120 分钟",
+  "goals": [
+    "拿下「无限长半圆筒 / 载流薄板」拆分细直导线微元并按对称性积分的 10 分大题模板（K07 收口）",
+    "掌握磁场高斯定理与非均匀磁场中的磁通量微元积分，避免直接套用 Φ = B·S（K08）",
+    "熟练运用安培环路定理「四步法」分段求同轴电缆 B(r)，并用挖空叠加法秒杀偏心空腔圆柱（K08）",
+    "完成静电学错题 ERR-08 首轮间隔复做（球层空腔电势下限代入 + 内球接地复用 U₀）"
+  ],
+  "prerequisites": [
+    "K07 无限长直导线磁场公式 B = μ₀I / (2πr) 与右手螺旋定则",
+    "矢量对称性分解与单变量定积分",
+    "静电学高斯定理分段求 E(r) 与挖空叠加法（直接类比迁移）"
+  ],
+  "completion_criteria": "刷完 2 个核心单元的卡片与 2 个交互实验，独立完成 5 道稳恒磁场实战题（A1、V1、A2、V2、M1）+ 1 道 ERR-08 间隔复做题（M2）；完成后发送「HTML 截图 + 手写解题图」即可触发逐题批改并同步更新知识清单与错题本。",
+  "map": {
+    "title": "今天怎么一步步学",
+    "steps": [
+      {
+        "title": "面电流拆微元",
+        "detail": "把半圆筒/薄板切成无限长细直导线"
+      },
+      {
+        "title": "对称性投影积分",
+        "detail": "先判抵消分量，再积非零分量"
+      },
+      {
+        "title": "磁通量与安培环路",
+        "detail": "四步分段求同轴电缆 B(r)"
+      },
+      {
+        "title": "偏心空腔 & 错题复做",
+        "detail": "挖空叠加秒杀 + ERR-08 清零"
+      }
+    ]
+  },
+  "intro_dialogue": [
+    {
+      "role": "teacher",
+      "emoji": "👋",
+      "text": "欢迎来到 D009！昨天 D008 你已经稳稳拿下了常规组合导线（V1、V2、M1 全过），今天咱们直接攻克稳恒磁场最核心的**两大 10 分计算大题模板**：**无限长半圆筒面电流积分**，以及**安培环路定理分段求 $B(r)$**。"
+    },
+    {
+      "role": "teacher",
+      "emoji": "🎯",
+      "text": "顺手提醒两件事：一是咱们今天会顺带把昨天暴露的两个小坑（$2\\pi$ 别写成 $4\\pi$、微元别漏写 $dx/d\\theta$、反向电流之间磁场是同向相加）彻底踩实；二是最后留了 1 道 **ERR-08 首轮复做题**，趁热把静电学唯一剩的尾巴也清掉。准备好就翻卡片吧！"
+    }
+  ],
+  "units": [
+    {
+      "id": "U1",
+      "title": "单元 1：无限长半圆筒与载流薄板的微元积分（K07 进阶）",
+      "explanation": [
+        {
+          "title": "怎么把“面电流”切成无数根无限长细直导线？",
+          "board": [
+            {
+              "label": "核心微元公式（无限长细直导线）",
+              "content": "每一条无限长细直导线微元在距其 $r$ 处产生的磁感应强度大小为：$$dB = \\frac{\\mu_0\\, dI}{==2\\pi r==}$$",
+              "step": 1,
+              "accent": true
+            },
+            {
+              "label": "两种高频面电流的 dI 写法",
+              "content": "1. **宽为 $a$ 的无限长扁平薄板**：面电流密度 $j_s = \\dfrac{I}{a}$，取宽 $dx$ 的长条 $\\implies dI = ==j_s\\,dx = \\frac{I}{a}\\,dx==$。\n2. **半径为 $R$ 的无限长半圆筒**：半圆周长为 $\\pi R$，面电流密度 $j_s = \\dfrac{I}{\\pi R}$，取圆心角 $d\\theta$ 的细条（弧宽 $R\\,d\\theta$）$\\implies dI = ==j_s R\\,d\\theta = \\frac{I}{\\pi}\\,d\\theta==$。",
+              "step": 2
+            }
+          ],
+          "dialogue": [
+            {
+              "role": "teacher",
+              "emoji": "🔪",
+              "text": "遇到扁平铜片或者半圆筒这种“有宽度的面电流”，毕奥-萨伐尔定律不能直接整体套用——最省心的办法是**顺着电流方向，把它切成无数根极细的无限长直导线**！",
+              "cta": "每根细导线用哪个公式？",
+              "board_step": 1
+            },
+            {
+              "role": "teacher",
+              "emoji": "⚡",
+              "text": "直接调用咱们背熟的无限长直导线结论：$dB = \\frac{\\mu_0\\,dI}{2\\pi r}$。千万盯紧分母是 **$2\\pi r$**（无限长），不是半无限长的 $4\\pi r$！",
+              "cta": "那 dI 怎么写成 dx 或 dθ？",
+              "board_step": 2
+            },
+            {
+              "role": "tip",
+              "emoji": "📌",
+              "text": "半圆筒最容易顺手写错的是周长：**半圆周长是 $\\pi R$ 不是 $2\\pi R$**，所以 $dI = \\frac{I}{\\pi R}\\cdot R\\,d\\theta = \\frac{I}{\\pi}\\,d\\theta$，$R$ 刚好约掉！另外写 $dB$ 时一定把 $dx$ 或 $d\\theta$ 写全，别像昨天 V2 那样漏掉微元符号。"
+            }
+          ],
+          "plain": "把宽板或半圆筒想象成一排紧紧挨在一起的无限长吸管，每根吸管流过一小份电流 dI，先算一根吸管的磁场 dB，再把所有吸管的磁场按矢量加起来。",
+          "analogy": "就像把一卷宽胶带竖着剪成无数根极细的丝线，每根丝线都是我们已经会算的“无限长直导线”。",
+          "takeaway": "面电流积分起手式：先写面电流密度 $j_s$，再写 $dI$，最后套 $dB = \\frac{\\mu_0 dI}{2\\pi r}$。"
+        },
+        {
+          "title": "半圆筒轴线上的对称性投影：为什么不能直接对 dB 积分？",
+          "board": [
+            {
+              "label": "矢量投影（以上半圆 0 ≤ θ ≤ π，电流 ⊙ 为例）",
+              "content": "微元位于 $(R\\cos\\theta, R\\sin\\theta)$，在轴心 $O$ 处的 $d\\vec{B}$ 垂直于半径，与 $+x$ 轴夹角为 $\\theta - \\frac{\\pi}{2}$：\n- $y$ 分量：$dB_y = -dB\\cos\\theta$，由左右对称性（$\\theta$ 与 $\\pi-\\theta$）==相互抵消==，$B_y = 0$；\n- $x$ 分量：$dB_x = ==dB\\sin\\theta==$（沿 $+x$ 方向叠加）。",
+              "step": 1,
+              "accent": true
+            },
+            {
+              "label": "积分结果与极限直觉",
+              "content": "$$B = B_x = \\int_0^{\\pi} \\frac{\\mu_0 (I/\\pi)\\,d\\theta}{2\\pi R}\\sin\\theta = \\frac{\\mu_0 I}{2\\pi^2 R}[-\\cos\\theta]_0^{\\pi} = ==\\frac{\\mu_0 I}{\\pi^2 R}==$$\n方向沿 $+x$ 轴（水平向右）；若是整圆筒，上下抵消得 $B = 0$。",
+              "step": 2
+            }
+          ],
+          "dialogue": [
+            {
+              "role": "teacher",
+              "emoji": "🧭",
+              "text": "注意看半圆筒上不同角度的细条：它们在圆心 $O$ 产生的 $d\\vec{B}$ **方向各不相同**（每个都垂直于自己的半径）！所以绝对不能把大小 $dB$ 直接相加，必须像静电学带电圆弧一样先投影！",
+              "cta": "怎么判断哪个分量抵消？",
+              "board_step": 1
+            },
+            {
+              "role": "teacher",
+              "emoji": "💡",
+              "text": "取上半圆左右对称的一对微元（$\\theta$ 和 $\\pi-\\theta$），用右手螺旋定则一比划：电流垂直纸面向外（$\\odot$），磁感线逆时针绕着细条转，所以在圆心 $O$ 处两根箭头一个斜向右下、一个斜向右上——**上下分量一正一负全抵消，水平向右分量全叠加**！",
+              "cta": "积分结果好记吗？",
+              "board_step": 2
+            },
+            {
+              "role": "tip",
+              "emoji": "✨",
+              "text": "结果 $\\frac{\\mu_0 I}{\\pi^2 R}$ 非常清爽！有个极好的直觉验证：如果把全部电流 $I$ 捏成一根直导线放在最顶点，磁场是 $\\frac{\\mu_0 I}{2\\pi R}$；现在摊开成半圆，因为投影系数平均只有 $\\frac{2}{\\pi} \\approx 0.637$，所以合磁场刚好是 $\\frac{2}{\\pi}\\cdot\\frac{\\mu_0 I}{2\\pi R} = \\frac{\\mu_0 I}{\\pi^2 R}$！"
+            }
+          ],
+          "plain": "半圆筒各段产生的磁场方向像扇子一样散开，竖直方向左右打架抵消了，只有水平方向同心协力，所以积分里必须乘上 sinθ。",
+          "analogy": "就像一群人站在半圆弧上同时往切线方向推圆心的小球，往上下推的力互相顶消，只剩往同一侧推的合力。",
+          "takeaway": "半圆筒轴心磁场 $B = \\frac{\\mu_0 I}{\\pi^2 R}$；记住「对称抵消 + 投影 $\\sin\\theta$（或 $\\cos\\varphi$）」两步，任意圆心角 $\\alpha$ 都能秒算。"
+        }
+      ],
+      "pitfalls": [
+        {
+          "title": "无限长微元分母错写成 4πr，或忘记做矢量投影",
+          "trap": "写微元时套成 $dB = \\frac{\\mu_0 dI}{4\\pi R}$（混淆了半无限长导线），或者把 $dB$ 直接从 $0$ 积到 $\\pi$ 算出 $\\frac{\\mu_0 I}{2\\pi R}$。",
+          "fix": "无限长细直导线分母永远是 ==$2\\pi r$==；只要各微元在场点产生的 $d\\vec{B}$ 方向不同，就必须先投影（乘 ==$\\sin\\theta$== 或 ==$\\cos\\varphi$==）再积分。",
+          "dialogue": [
+            {
+              "role": "warn",
+              "emoji": "🚨",
+              "text": "昨天 ERR-10 刚踩过 $2\\pi$ 和 $4\\pi$ 的坑，连教材笔记里都有人手滑写成 $4\\pi$！一看到“无限长直导线微元”，脑子里立刻锁定分母 $2\\pi r$。"
+            },
+            {
+              "role": "teacher",
+              "emoji": "🛡️",
+              "text": "如果直接不投影就积出来 $\\frac{\\mu_0 I}{2\\pi R}$，用直觉一检验就穿帮了：摊开成半圆后彼此有夹角，合磁场**一定小于**把所有电流聚在一点时的 $\\frac{\\mu_0 I}{2\\pi R}$！",
+              "plain": "矢量相加一定比标量直接相加小，算出来刚好等于单根导线磁场时就要立刻警觉：肯定忘乘投影三角函数了。"
+            }
+          ],
+          "plain": "矢量相加一定比标量直接相加小，算出来刚好等于单根导线磁场时就要立刻警觉：肯定忘乘投影三角函数了。"
+        },
+        {
+          "title": "半圆筒面电流密度错用 2πR，或漏写微分符号",
+          "trap": "惯性把圆筒周长写成 $2\\pi R$，导致 $j_s = \\frac{I}{2\\pi R}$ 少了一倍；或者式子里只写 $dB = \\frac{\\mu_0 j_s}{2\\pi r}$ 漏了 $dx$。",
+          "fix": "先看清是**半圆（$\\pi R$）**、**四分之一圆（$\\frac{\\pi}{2}R$）**还是**任意角 $\\alpha$（$\\alpha R$）**，一般化记法：$dI = ==\\frac{I}{\\alpha}\\,d\\theta==$。",
+          "dialogue": [
+            {
+              "role": "warn",
+              "emoji": "🚨",
+              "text": "考场改卷对 $dI$ 这一步给 2 分：如果半圆筒写成 $\\frac{I}{2\\pi R}$，后面全盘少一半，非常亏。"
+            },
+            {
+              "role": "teacher",
+              "emoji": "🛡️",
+              "text": "最稳的记法是按比例分配：总电流 $I$ 均匀分在总圆心角 $\\alpha$ 上，那占了 $d\\theta$ 角度的微元电流就是 $\\frac{d\\theta}{\\alpha}I$，连 $R$ 都不用绕弯子！",
+              "plain": "按角度占比分电流：半圆总角 π，所以 dI = (dθ/π)I；四分之一圆总角 π/2，所以 dI = (2dθ/π)I。"
+            }
+          ],
+          "plain": "按角度占比分电流：半圆总角 π，所以 dI = (dθ/π)I；四分之一圆总角 π/2，所以 dI = (2dθ/π)I。"
+        }
+      ],
+      "quick_checks": [
+        {
+          "id": "QC1",
+          "title": "3 秒快检：半圆筒电流微元 dI",
+          "lead": "先热身！一个半径为 $R$ 的无限长半圆筒沿轴向均匀通以电流 $I$，取圆心角微元 $d\\theta$，它的电流微元 $dI$ 是？",
+          "prompt": "半径为 $R$ 的无限长半圆筒沿轴向均匀通以总电流 $I$，圆心角微元 $d\\theta$ 对应的电流微元 $dI$ 等于：",
+          "options": [
+            "$\\dfrac{I}{2\\pi}\\,d\\theta$",
+            "$\\dfrac{I}{\\pi}\\,d\\theta$",
+            "$\\dfrac{I}{\\pi R}\\,d\\theta$"
+          ],
+          "answer": 1,
+          "explanation": "半圆弧长为 $\\pi R$，面电流密度 $j_s = \\frac{I}{\\pi R}$，弧宽 $dl = R\\,d\\theta$，故 $dI = j_s R\\,d\\theta = \\frac{I}{\\pi}\\,d\\theta$（也可以直接按角度占比 $\\frac{d\\theta}{\\pi}I$ 得出）。",
+          "plain": "半圆总共占了 π 弧度，所以 dθ 这一小份分到的电流就是 (dθ / π) × I。"
+        },
+        {
+          "id": "QC2",
+          "title": "3 秒快检：半圆筒轴心合磁场方向",
+          "lead": "伸出你的右手比划一下！上半圆筒（$0 \\le \\theta \\le \\pi$）通垂直纸面向外（$\\odot$）的电流，圆心 $O$ 处合磁场 $\\vec{B}$ 指向哪边？",
+          "prompt": "无限长半圆筒横截面位于上半圆（$0 \\le \\theta \\le \\pi$），电流方向垂直纸面向外（$\\odot$），则轴心 $O$ 处合磁感应强度 $\\vec{B}$ 的方向为：",
+          "options": [
+            "水平向右（$+x$ 方向）",
+            "水平向左（$-x$ 方向）",
+            "竖直向上（$+y$ 方向）",
+            "竖直向下（$-y$ 方向）"
+          ],
+          "answer": 0,
+          "explanation": "只看最顶点（$\\theta = \\pi/2$）的一根细条即可速判：电流 $\\odot$（拇指朝向自己），四指逆时针环绕；在细条正下方的圆心 $O$ 处，逆时针切线指向**水平向右（$+x$）**。其余左右对称微元的竖直分量互相抵消，水平分量均向右叠加。",
+          "plain": "看最顶上那一根就够了：电流冲出纸面，磁感线逆时针转，在它正下方的圆心处正好向右扫过去。"
+        }
+      ],
+      "widgets": [
+        {
+          "title": "交互实验：拖动微元角 θ，观察半圆筒对称抵消与合场方向",
+          "caption": "拖动滑块改变微元位置 θ（红色）及其对称微元 π−θ（绿色），观察圆心 O 处竖直分量抵消、水平分量同向叠加的过程",
+          "dialogue": [
+            {
+              "role": "teacher",
+              "emoji": "🎛️",
+              "text": "拖动左边黑板的滑块改变角度 $\\theta$，盯紧圆心 $O$ 处的红、绿两根箭头：左边和右边这对镜像微元，在竖直方向是不是永远一上一下刚好扯平？",
+              "cta": "把 θ 拖到 90° 看看！",
+              "board_step": 1
+            },
+            {
+              "role": "tip",
+              "emoji": "👀",
+              "text": "拖到 $\\theta = 90^\\circ$ 时，微元就在正顶上，此时 $\\sin 90^\\circ = 1$，全部贡献都在水平向右；越靠近两端（$0^\\circ$ 或 $180^\\circ$），箭头越竖直，对水平合场的贡献 $\\sin\\theta$ 就越小！"
+            }
+          ],
+          "plain": "对称的一对电流元在竖直方向互相抵消，只有水平向右的分量 dB·sinθ 留了下来。",
+          "html": "<div id='w-semi-box' style='display:flex;flex-direction:column;gap:10px;'>\n  <style>\n    :root[data-theme='dark'] .custom-widget #w-semi-svg { background: var(--surface) !important; color: var(--text); }\n    :root[data-theme='dark'] .custom-widget #w-semi-readout { background: var(--surface) !important; color: var(--text) !important; border-color: var(--border) !important; }\n  </style>\n  <div style='display:flex;flex-wrap:wrap;gap:12px;align-items:center;'>\n    <label style='font-size:0.92rem;color:var(--text);'>微元角 θ：<input id='w-theta-slider' type='range' min='10' max='90' step='2' value='40' style='vertical-align:middle;accent-color:var(--accent);'></label>\n    <span id='w-semi-readout' style='font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:0.86rem;color:var(--text);background:var(--surface);padding:4px 10px;border-radius:8px;border:1px solid var(--border);'></span>\n  </div>\n  <svg id='w-semi-svg' viewBox='0 0 460 220' role='img' aria-label='无限长半圆筒对称微元磁场分解图' style='width:100%;max-width:540px;background:var(--surface);border:1px solid var(--border);border-radius:10px;'>\n    <defs>\n      <marker id='arr-r' viewBox='0 0 10 10' refX='8' refY='5' markerWidth='6' markerHeight='6' orient='auto-start-reverse'><path d='M0 0 L10 5 L0 10 z' fill='#dc2626'/></marker>\n      <marker id='arr-g' viewBox='0 0 10 10' refX='8' refY='5' markerWidth='6' markerHeight='6' orient='auto-start-reverse'><path d='M0 0 L10 5 L0 10 z' fill='#16a34a'/></marker>\n      <marker id='arr-b' viewBox='0 0 10 10' refX='8' refY='5' markerWidth='7' markerHeight='7' orient='auto-start-reverse'><path d='M0 0 L10 5 L0 10 z' fill='#2563eb'/></marker>\n    </defs>\n    <line x1='50' y1='155' x2='410' y2='155' style='stroke:var(--muted);stroke-width:1.2;stroke-dasharray:4 4;'/>\n    <line x1='230' y1='20' x2='230' y2='205' style='stroke:var(--muted);stroke-width:1.2;stroke-dasharray:4 4;'/>\n    <path d='M 120 155 A 110 110 0 0 1 340 155' fill='none' style='stroke:var(--text);stroke-width:4;stroke-opacity:0.35;'/>\n    <text x='348' y='159' font-size='11' style='fill:var(--muted);'>+x</text>\n    <text x='236' y='30' font-size='11' style='fill:var(--muted);'>+y (电流 ⊙ 向外)</text>\n    <line id='w-rad1' x1='230' y1='155' x2='314' y2='84' stroke='#dc2626' stroke-width='1.3' stroke-dasharray='3 3'/>\n    <line id='w-rad2' x1='230' y1='155' x2='146' y2='84' stroke='#16a34a' stroke-width='1.3' stroke-dasharray='3 3'/>\n    <circle id='w-el1' cx='314' cy='84' r='6.5' fill='#dc2626'/>\n    <circle id='w-el2' cx='146' cy='84' r='6.5' fill='#16a34a'/>\n    <circle cx='230' cy='155' r='3.5' style='fill:var(--text);'/>\n    <text x='214' y='170' font-size='11' style='fill:var(--text);'>O</text>\n    <line id='w-db1' x1='230' y1='155' x2='270' y2='200' stroke='#dc2626' stroke-width='2.4' marker-end='url(#arr-r)'/>\n    <line id='w-db2' x1='230' y1='155' x2='270' y2='110' stroke='#16a34a' stroke-width='2.4' marker-end='url(#arr-g)'/>\n    <line id='w-bsum' x1='230' y1='155' x2='310' y2='155' stroke='#2563eb' stroke-width='3.2' marker-end='url(#arr-b)'/>\n    <text x='18' y='204' font-size='11' fill='#dc2626'>红: dB(θ)</text>\n    <text x='100' y='204' font-size='11' fill='#16a34a'>绿: dB(π−θ)</text>\n    <text x='280' y='204' font-size='11' fill='#2563eb'>蓝: 合分量 2dB·sinθ (+x)</text>\n  </svg>\n  <script>\n    (() => {\n      const slider = document.getElementById('w-theta-slider');\n      const readout = document.getElementById('w-semi-readout');\n      const cx = 230, cy = 155, R = 110, L = 62;\n      const rad1 = document.getElementById('w-rad1'), rad2 = document.getElementById('w-rad2');\n      const el1 = document.getElementById('w-el1'), el2 = document.getElementById('w-el2');\n      const db1 = document.getElementById('w-db1'), db2 = document.getElementById('w-db2');\n      const bsum = document.getElementById('w-bsum');\n      function update() {\n        const deg = parseFloat(slider.value);\n        const th = deg * Math.PI / 180;\n        const x1 = cx + R * Math.cos(th), y1 = cy - R * Math.sin(th);\n        const x2 = cx - R * Math.cos(th), y2 = cy - R * Math.sin(th);\n        el1.setAttribute('cx', x1.toFixed(1)); el1.setAttribute('cy', y1.toFixed(1));\n        el2.setAttribute('cx', x2.toFixed(1)); el2.setAttribute('cy', y2.toFixed(1));\n        rad1.setAttribute('x2', x1.toFixed(1)); rad1.setAttribute('y2', y1.toFixed(1));\n        rad2.setAttribute('x2', x2.toFixed(1)); rad2.setAttribute('y2', y2.toFixed(1));\n        const dx = L * Math.sin(th);\n        const dy = L * Math.cos(th);\n        db1.setAttribute('x2', (cx + dx).toFixed(1)); db1.setAttribute('y2', (cy + dy).toFixed(1));\n        db2.setAttribute('x2', (cx + dx).toFixed(1)); db2.setAttribute('y2', (cy - dy).toFixed(1));\n        bsum.setAttribute('x2', (cx + 1.6 * dx).toFixed(1)); bsum.setAttribute('y2', cy.toFixed(1));\n        readout.textContent = `θ = ${deg}° & ${180-deg}° | sinθ = ${Math.sin(th).toFixed(2)} | 竖直分量抵消, 水平合场 ∝ 2sinθ`;\n      }\n      slider.addEventListener('input', update);\n      update();\n    })();\n  </script>\n</div>"
+        }
+      ],
+      "examples": [
+        {
+          "id": "E1",
+          "title": "例题 1：无限长半圆筒载流导体在轴线处的磁感应强度（10 分大题模板）",
+          "source": "来自用户材料的改写",
+          "prompt": "一半径为 $R$ 的无限长半圆柱面薄导体壳（横截面为上半圆 $0 \\le \\theta \\le \\pi$），沿轴向均匀通有总电流 $I$，方向垂直纸面向外（$\\odot$）。求轴心 $O$ 处的磁感应强度 $\\vec{B}$ 的大小和方向。",
+          "opening": "这道题就是期末 10 分计算大题的标准模板！看左边黑板，咱们按考场阅卷的 4 个采分点一步步走，先想想第一步怎么切微元？",
+          "opening_emoji": "🧭",
+          "steps": [
+            {
+              "action": "写出面电流密度与电流微元：$j_s = \\frac{I}{\\pi R}$，$dI = j_s R\\,d\\theta = \\frac{I}{\\pi}\\,d\\theta$。",
+              "board": "$$j_s = \\frac{I}{\\pi R}, \\qquad dI = j_s\\,dl = \\frac{I}{\\pi R}\\cdot R\\,d\\theta = \\frac{I}{\\pi}\\,d\\theta$$",
+              "talk": "第 1 步（2 分）：先交代面电流密度 $j_s = I/(\\pi R)$，再取圆心角 $d\\theta$ 对应的长直细条，算出电流微元 $dI = \\frac{I}{\\pi}\\,d\\theta$。",
+              "reason": "将连续面电流转化为可套用无限长直导线公式的线电流微元。",
+              "plain": "半圆周长是 πR，按比例切出 dθ 这一小条，电流就是 (I/π)dθ。"
+            },
+            {
+              "action": "写出微元产生的磁感应强度大小：$dB = \\frac{\\mu_0 dI}{2\\pi R} = \\frac{\\mu_0 I}{2\\pi^2 R}\\,d\\theta$。",
+              "board": "$$dB = \\frac{\\mu_0\\,dI}{2\\pi R} = \\frac{\\mu_0 I}{2\\pi^2 R}\\,d\\theta$$",
+              "talk": "第 2 步（2 分）：把这根无限长细条当成直导线，直接写 $dB = \\frac{\\mu_0 dI}{2\\pi R}$。记住把 $d\\theta$ 写全，分母稳稳写 $2\\pi R$！",
+              "reason": "所有微元到轴心 $O$ 的距离均为 $R$。",
+              "plain": "每根细条离圆心距离都是 R，直接套无限长直导线公式。"
+            },
+            {
+              "action": "利用对称性分解并投影：$B_y = 0$，$dB_x = dB\\sin\\theta$。",
+              "board": "由对称性：$B_y = 0$；\\quad $dB_x = dB\\sin\\theta$（沿 $+x$ 方向）",
+              "talk": "第 3 步（3 分）：关键采分点！说明由左右对称性，$y$ 分量抵消（$B_y = 0$）；用右手螺旋定则判断，各微元在 $O$ 点的 $x$ 分量均沿 $+x$ 方向，且 $dB_x = dB\\sin\\theta$。",
+              "reason": "矢量叠加必须先投影到坐标轴再做标量积分。",
+              "plain": "上下分量左右抵消，水平向右的分量全都是 dB·sinθ。"
+            },
+            {
+              "action": "积分求合磁感应强度：$B = \\int_0^\\pi \\frac{\\mu_0 I}{2\\pi^2 R}\\sin\\theta\\,d\\theta = \\frac{\\mu_0 I}{\\pi^2 R}$，方向沿 $+x$ 轴。",
+              "board": "$$B = B_x = \\int_0^{\\pi} \\frac{\\mu_0 I}{2\\pi^2 R}\\sin\\theta\\,d\\theta = \\frac{\\mu_0 I}{2\\pi^2 R}[-\\cos\\theta]_0^{\\pi} = \\frac{\\mu_0 I}{\\pi^2 R}$$ 方向沿 $+x$ 轴（水平向右）。",
+              "talk": "第 4 步（3 分）：定积分 $\\int_0^\\pi \\sin\\theta\\,d\\theta = 2$，约掉分母的 2，漂亮得出 $B = \\frac{\\mu_0 I}{\\pi^2 R}$！考场上千万别忘了补一句“方向沿 $+x$ 轴”。",
+              "reason": "磁感应强度是矢量，大小与方向缺一不可。",
+              "plain": "sinθ 从 0 积到 π 刚好等于 2，消掉分母里的 2 就出答案了。"
+            }
+          ],
+          "check": "量纲与 $\\frac{\\mu_0 I}{R}$ 一致；且 $\\frac{1}{\\pi^2} \\approx 0.101 < \\frac{1}{2\\pi} \\approx 0.159$，小于单根导线，符合物理直觉。",
+          "boundaries": "若推广到任意圆心角 $\\alpha$ 的无限长圆弧柱面，公式为 $B = \\frac{\\mu_0 I}{\\pi \\alpha R}\\sin\\frac{\\alpha}{2}$：令 $\\alpha \\to 0$ 退化为 $\\frac{\\mu_0 I}{2\\pi R}$，令 $\\alpha = 2\\pi$ 退化为 $0$。"
+        }
+      ],
+      "exercises": [
+        {
+          "id": "A1",
+          "type": "同构填步题",
+          "source": "来自用户材料的改写",
+          "prompt": "一半径为 $R$ 的无限长**四分之一圆柱面**薄导体（横截面位于第一象限 $0 \\le \\theta \\le \\frac{\\pi}{2}$），沿轴向均匀通有总电流 $I$，方向垂直纸面向里（$\\otimes$）。求轴心 $O$ 处的磁感应强度 $\\vec{B}$ 的大小和方向，并说明你的对称性投影角如何选取。",
+          "comparison": "与例题 1 完全同构，将半圆（$\\alpha = \\pi$）改为四分之一圆（$\\alpha = \\frac{\\pi}{2}$）并反转电流方向（$\\otimes$），检验 $j_s$、投影角与右手定则。",
+          "hints": [
+            "提示 1：四分之一圆弧长为 $\\frac{\\pi}{2}R$，故 $dI = \\frac{2I}{\\pi}\\,d\\theta$。",
+            "提示 2：以角平分线 $\\theta = \\frac{\\pi}{4}$ 为对称轴，令 $\\varphi = \\theta - \\frac{\\pi}{4} \\in [-\\frac{\\pi}{4}, \\frac{\\pi}{4}]$，或者直接分别积分 $B_x = \\int_0^{\\pi/2}(-dB\\sin\\theta)$ 和 $B_y = \\int_0^{\\pi/2}(dB\\cos\\theta)$。"
+          ],
+          "solution": [
+            "1. 面电流密度 $j_s = \\frac{I}{(\\pi/2)R} = \\frac{2I}{\\pi R}$，取圆心角微元 $d\\theta$，得 $dI = j_s R\\,d\\theta = \\frac{2I}{\\pi}\\,d\\theta$。",
+            "2. 微元在轴心 $O$ 处的磁感应强度大小：$dB = \\frac{\\mu_0 dI}{2\\pi R} = \\frac{\\mu_0 I}{\\pi^2 R}\\,d\\theta$。",
+            "3. 电流 $\\otimes$（沿 $-z$），由右手螺旋定则，以 $\\theta = \\frac{\\pi}{4}$ 为对称轴，令 $\\varphi = \\theta - \\frac{\\pi}{4} \\in [-\\frac{\\pi}{4}, \\frac{\\pi}{4}]$，沿对称轴方向的分量抵消，垂直于对称轴指向左上方（与 $+x$ 轴成 $135^\\circ$）的分量叠加：$dB_\\perp = dB\\cos\\varphi$。",
+            "4. 积分得：$$B = \\int_{-\\pi/4}^{\\pi/4} \\frac{\\mu_0 I}{\\pi^2 R}\\cos\\varphi\\,d\\varphi = \\frac{\\mu_0 I}{\\pi^2 R}[\\sin\\varphi]_{-\\pi/4}^{\\pi/4} = \\frac{\\sqrt{2}\\,\\mu_0 I}{\\pi^2 R}$$ 方向沿第二象限角平分线（与 $+x$ 轴成 $135^\\circ$，即左上方）。"
+          ]
+        },
+        {
+          "id": "V1",
+          "type": "独立变式题",
+          "source": "来自用户材料的改写",
+          "prompt": "有一无限长扁平薄铜片，宽度为 $a$、厚度不计，沿长度方向均匀通有总电流 $I$。在铜片平面内、距离铜片右边缘为 $b$ 的 $P$ 点处：（1）通过微元积分求 $P$ 点的磁感应强度大小 $B$；（2）做极限检验：当 $b \\gg a$ 时，验证结果是否退化为无限长细直导线公式。",
+          "comparison": "教材《16-3-3》与《习题 03》第 7 题经典原型：各微元在 $P$ 点磁场同向无需投影，但到 $P$ 点的距离 $r$ 随坐标变化，重点防范把 $2\\pi$ 写成 $4\\pi$。",
+          "hints": [
+            "提示 1：以铜片右边缘为原点向左建立坐标 $x \\in [0, a]$，则微元 $dx$ 到 $P$ 点的距离为 $b + x$，电流微元 $dI = \\frac{I}{a}\\,dx$。",
+            "提示 2：利用 $\\ln(1 + u) \\approx u$（$|u| \\ll 1$）做 $b \\gg a$ 的极限检验。"
+          ],
+          "solution": [
+            "1. 取距铜片右边缘 $x$ 处宽为 $dx$ 的无限长细条，$dI = \\frac{I}{a}\\,dx$，到 $P$ 点距离为 $b + x$。所有细条在 $P$ 点产生的 $d\\vec{B}$ 方向相同（均垂直于铜片平面），故可直接标量积分：",
+            "$$B = \\int_0^a \\frac{\\mu_0 (I/a)\\,dx}{2\\pi (b + x)} = \\frac{\\mu_0 I}{2\\pi a}\\left[\\ln(b + x)\\right]_0^a = \\frac{\\mu_0 I}{2\\pi a}\\ln\\frac{a + b}{b}$$",
+            "2. 极限检验：当 $b \\gg a$ 时，$\\frac{a}{b} \\ll 1$，$\\ln\\frac{a+b}{b} = \\ln\\left(1 + \\frac{a}{b}\\right) \\approx \\frac{a}{b}$，代入得 $B \\approx \\frac{\\mu_0 I}{2\\pi a}\\cdot\\frac{a}{b} = \\frac{\\mu_0 I}{2\\pi b}$，与无限长细直导线公式完全吻合。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "U2",
+      "title": "单元 2：磁场高斯定理、磁通量积分与安培环路定理分段求 B（K08 核心）",
+      "explanation": [
+        {
+          "title": "磁场高斯定理 & 非均匀磁场的磁通量积分",
+          "board": [
+            {
+              "label": "磁场高斯定理（无源场）",
+              "content": "通过任意闭合曲面 $S$ 的磁通量恒为零：$$\\oint_S \\vec{B}\\cdot d\\vec{S} = ==0==$$",
+              "step": 1,
+              "accent": true
+            },
+            {
+              "label": "非均匀磁场磁通量微元法",
+              "content": "穿过非闭合曲面 $S$ 的磁通量：$$\\Phi_m = \\iint_S \\vec{B}\\cdot d\\vec{S}$$\n当 $B = B(r)$ 随距离变化（如长直导线旁共面矩形框）时，取平行于导线的细长条 $dS = ==l\\,dr==$，再对 $r$ 积分。",
+              "step": 2
+            }
+          ],
+          "dialogue": [
+            {
+              "role": "teacher",
+              "emoji": "🧲",
+              "text": "切入单元 2！先用 30 秒搞定磁场高斯定理：因为自然界没有单独的“磁单极子”，磁感线永远首尾相连闭合，穿进一个封闭盒子的磁感线必定全数穿出，所以闭合面总磁通量永远是 $0$。",
+              "cta": "那考题怎么考磁通量？",
+              "board_step": 1
+            },
+            {
+              "role": "teacher",
+              "emoji": "📐",
+              "text": "考试最爱考的是**非闭合平面**（比如长直导线旁边的矩形线圈）的磁通量！因为导线旁边的 $B = \\frac{\\mu_0 I}{2\\pi r}$ 越远越弱，绝对不能直接 $B \\cdot S$，必须切成等距的细长条 $dS = l\\,dr$ 再积分！",
+              "cta": "这个到后面电磁感应也要用吧？",
+              "board_step": 2
+            },
+            {
+              "role": "tip",
+              "emoji": "🚀",
+              "text": "太敏锐了！下一阶段学法拉第电磁感应定律 $\\mathcal{E} = -\\frac{d\\Phi_m}{dt}$ 时，第一步全都要算这个 $\\ln\\frac{a+b}{a}$ 型磁通量积分，今天彻底练熟等于提前拿下一半电磁感应分！"
+            }
+          ],
+          "plain": "封闭曲面磁通量必为 0；非均匀磁场算线圈磁通量，必须按“同一条细带上 B 相同”的原则切条积分。",
+          "analogy": "就像计算一条越往河中心水流越急的河的总流量，不能用河边流速乘以总河宽，必须把河面切成很多竖条逐条加起来。",
+          "takeaway": "闭合面 $\\oint \\vec{B}\\cdot d\\vec{S}=0$；直导线旁共面线圈切条 $dS = l\\,dr$ 积分得对数式 $\\Phi_m$。"
+        },
+        {
+          "title": "安培环路定理与“四步法”分段求同轴电缆 B(r)",
+          "board": [
+            {
+              "label": "安培环路定理",
+              "content": "$$\\oint_L \\vec{B}\\cdot d\\vec{l} = ==\\mu_0 \\sum I_{\\text{内}}==$$\n符号规定：右手四指沿环路 $L$ 绕行方向，大拇指同向的电流取 ==$+$==，反向取 ==$-$==。",
+              "step": 1,
+              "accent": true
+            },
+            {
+              "label": "高对称分段求 B(r) 四步法",
+              "content": "1. **判对称性**：无限长轴对称 $\\implies B$ 仅与 $r$ 有关、沿切向；\n2. **分区域**：按导体内外表面半径划分区间（同轴电缆分 4 区）；\n3. **算 $\\sum I_{\\text{内}}$**：实心柱内按面积比 ==$\\frac{r^2}{R_1^2}$==，厚圆筒内按圆环面积比 ==$\\frac{r^2-R_2^2}{R_3^2-R_2^2}$==；\n4. **解 $B(r)$ + 边界连续性检验**：检查 $r=R_1, R_2, R_3$ 处左右表达式是否无缝衔接！",
+              "step": 2
+            }
+          ],
+          "dialogue": [
+            {
+              "role": "teacher",
+              "emoji": "⭕",
+              "text": "安培环路定理在磁场里的地位，就等于静电学里的**高斯定理**！只要看到“无限长圆柱 / 同轴电缆 / 螺绕环 / 无限大平面”，别傻傻去积毕奥-萨伐尔，直接画对称环路秒杀！",
+              "cta": "四步里最容易错哪一步？",
+              "board_step": 1
+            },
+            {
+              "role": "teacher",
+              "emoji": "🔍",
+              "text": "最容易丢分的是**厚外导体壳内部（$R_2 < r < R_3$）的 $\\sum I_{\\text{内}}$**！别忘了外筒电流是和内芯**反向**的，所以环路包住的净电流是「内芯全电流 $I$ 减去外筒被包住的那一圈环面积电流」：$I - I\\frac{r^2-R_2^2}{R_3^2-R_2^2} = I\\frac{R_3^2-r^2}{R_3^2-R_2^2}$。",
+              "cta": "有没有防错自检大招？",
+              "board_step": 2
+            },
+            {
+              "role": "tip",
+              "emoji": "🛡️",
+              "text": "有！跟静电学一样做**边界连续性检验**：在体电流分布（没有无穷薄面电流）的边界 $R_1, R_2, R_3$ 上，$B(r)$ 必须**左右相等**！把 $r = R_2$ 和 $r = R_3$ 代进去一验，符号写反马上露馅！"
+            }
+          ],
+          "plain": "画一个同心圆环，把圆环里面包住的电流按正负加起来乘以 μ₀，再除以圆周长 2πr，就是该处的磁场大小。",
+          "analogy": "就像静电学画高斯球面包电荷一样，只不过这里画的是“同心圆环”去套电流，且反向电流会互相抵消。",
+          "takeaway": "安培环路定理 = 找对称圆环 + 算净包围电流 $\\sum I_{\\text{内}}$ + 边界连续性自检。"
+        },
+        {
+          "title": "偏心空腔圆柱的“挖空叠加法”：为什么空腔内是匀强磁场？",
+          "board": [
+            {
+              "label": "无限长均匀载流圆柱内部磁场（矢量式）",
+              "content": "体电流密度为 $\\vec{J}$ 的无限长实心圆柱，内部距轴线矢径 $\\vec{r}$ 处的磁场：$$\\vec{B}_{\\text{内}} = ==\\frac{1}{2}\\mu_0 (\\vec{J} \\times \\vec{r})==$$",
+              "step": 1,
+              "accent": true
+            },
+            {
+              "label": "偏心空腔叠加结论（大圆心指小圆心矢量 d）",
+              "content": "挖空 = 完整大圆柱（$+\\vec{J}$）+ 偏心小圆柱（$-\\vec{J}$）：\n$$\\vec{B}_P = \\frac{1}{2}\\mu_0 \\vec{J}\\times\\vec{r}_1 + \\frac{1}{2}\\mu_0 (-\\vec{J})\\times\\vec{r}_2 = \\frac{1}{2}\\mu_0 \\vec{J}\\times(\\vec{r}_1 - \\vec{r}_2) = ==\\frac{1}{2}\\mu_0 (\\vec{J}\\times\\vec{d})==$$\n结果与点 $P$ 位置无关，空腔内为**匀强磁场**！",
+              "step": 2
+            }
+          ],
+          "dialogue": [
+            {
+              "role": "teacher",
+              "emoji": "🕳️",
+              "text": "记得你 D007 阶段验收 T2 拿满分的“挖空带电球”吗？稳恒磁场里有一个完全孪生的兄弟——**偏心空腔载流圆柱**！",
+              "cta": "为什么不能直接用安培环路定理？",
+              "board_step": 1
+            },
+            {
+              "role": "teacher",
+              "emoji": "✨",
+              "text": "因为空腔偏心了，轴对称性被破坏，画圆环 $B$ 不再处处相等！但把它拆成「$+\\vec{J}$ 大实心柱」叠加上「$-\\vec{J}$ 小实心柱」，两个各自都高度对称，套一次 $\\vec{B}_{\\text{内}} = \\frac{1}{2}\\mu_0(\\vec{J}\\times\\vec{r})$，一减就把场点坐标消掉了！",
+              "board_step": 2
+            },
+            {
+              "role": "tip",
+              "emoji": "🎯",
+              "text": "注意题干如果给的是**总电流 $I$**（而不是直接给 $J$），一定要用剩余实心截面积算 $J = \\frac{I}{\\pi(R^2 - a^2)}$，千万别错写成 $\\frac{I}{\\pi R^2}$！"
+            }
+          ],
+          "plain": "把挖洞看成“填满正电流再叠一个等大反向的负电流”，两套圆柱内部磁场线性叠加后，位置坐标刚好抵消，空腔里处处磁场一模一样。",
+          "analogy": "就像静电学挖空带电球空腔内是匀强电场 $\\frac{\\rho \\vec{d}}{3\\varepsilon_0}$ 一样，挖空载流圆柱空腔内是匀强磁场 $\\frac{1}{2}\\mu_0(\\vec{J}\\times\\vec{d})$。",
+          "takeaway": "偏心空腔三步走：先求 $J = \\frac{I}{\\pi(R^2-a^2)}$ → 写 $\\frac{1}{2}\\mu_0(\\vec{J}\\times\\vec{r})$ → 相减得匀强磁场 $\\frac{1}{2}\\mu_0(\\vec{J}\\times\\vec{d})$。"
+        }
+      ],
+      "pitfalls": [
+        {
+          "title": "厚外导体壳内漏算减号或用错圆环面积比",
+          "trap": "在 $R_2 < r < R_3$ 区域，把外筒被包住的电流写成 $I\\frac{r^2}{R_3^2}$（忘了减去中空部分 $R_2^2$），或者直接加起来而不是相减。",
+          "fix": "外筒截面积是圆环 $\\pi(R_3^2 - R_2^2)$，环路包住的是 $\\pi(r^2 - R_2^2)$；且外筒电流与内芯反向，故 $\\sum I_{\\text{内}} = ==I - I\\frac{r^2-R_2^2}{R_3^2-R_2^2} = I\\frac{R_3^2-r^2}{R_3^2-R_2^2}==$。",
+          "dialogue": [
+            {
+              "role": "warn",
+              "emoji": "🚨",
+              "text": "这一步是同轴电缆 10 分题里挂人最多的地方！只要忘了减去 $R_2^2$，代入 $r = R_2$ 时磁场就会突然跳变，连续性检验直接亮红灯。"
+            },
+            {
+              "role": "teacher",
+              "emoji": "🛡️",
+              "text": "记住一个极简画面：在 $r = R_2$ 时还没包到外筒，净电流是 $I$；到 $r = R_3$ 时全包完了，净电流掉到 $0$。所以分子一定是 $R_3^2 - r^2$，分母是 $R_3^2 - R_2^2$！",
+              "plain": "r=R₂ 时分数等于 1，r=R₃ 时分数等于 0，一秒钟就能核对分子分母写没写反。"
+            }
+          ],
+          "plain": "r=R₂ 时分数等于 1，r=R₃ 时分数等于 0，一秒钟就能核对分子分母写没写反。"
+        },
+        {
+          "title": "非均匀磁场硬套 Φ = B·S，或偏心空腔总电流错除以 πR²",
+          "trap": "长直导线旁矩形框直接拿中点磁场乘以面积 $S$；或者偏心空腔题给总电流 $I$，直接写 $J = I/(\\pi R^2)$。",
+          "fix": "直导线磁场 $B \\propto 1/r$ 非线性变化，**必须积分** $\\int_a^{a+b} \\frac{\\mu_0 I}{2\\pi r}l\\,dr$；偏心空腔电流只流过实心部分，体电流密度必为 ==$J = \\frac{I}{\\pi(R^2-a^2)}$==。",
+          "dialogue": [
+            {
+              "role": "warn",
+              "emoji": "🚨",
+              "text": "因为 $1/r$ 不是线性函数，中点的磁场并不等于平均磁场！用中点乘面积一定会算偏。"
+            },
+            {
+              "role": "teacher",
+              "emoji": "🛡️",
+              "text": "偏心空腔那个 $J = \\frac{I}{\\pi(R^2 - a^2)}$ 也一样，跟静电学挖空球给总电荷 $Q$ 时算 $\\rho = \\frac{Q}{\\frac{4}{3}\\pi(R^3-a^3)}$ 是同一个逻辑——洞里没有电流！",
+              "plain": "洞里是空的，电流只能从实心圆环面积 π(R² − a²) 里挤过去。"
+            }
+          ],
+          "plain": "洞里是空的，电流只能从实心圆环面积 π(R² − a²) 里挤过去。"
+        }
+      ],
+      "quick_checks": [
+        {
+          "id": "QC3",
+          "title": "3 秒快检：同轴电缆外部的磁场",
+          "lead": "同轴电缆之所以抗干扰能力强（磁屏蔽），就靠下面这条结论——选出 $r > R_3$ 时的磁感应强度！",
+          "prompt": "无限长同轴电缆，内芯通电流 $I$（垂直纸面向外），外导体壳通等大反向电流 $I$（垂直纸面向里），则电缆外部（$r > R_3$）任意点的磁感应强度 $B$ 为：",
+          "options": [
+            "$\\dfrac{\\mu_0 I}{\\pi r}$",
+            "$\\dfrac{\\mu_0 I}{2\\pi r}$",
+            "$0$"
+          ],
+          "answer": 2,
+          "explanation": "在 $r > R_3$ 处作同心圆安培环路，包围的净电流 $\\sum I_{\\text{内}} = I - I = 0$，由对称性 $B\\cdot 2\\pi r = 0 \\implies B = 0$。磁场完全被锁在电缆内部！",
+          "plain": "一进一出两股等大电流全被圈在里面，代数和为 0，所以外面完全没有磁场。"
+        },
+        {
+          "id": "QC4",
+          "title": "3 秒快检：偏心圆柱空腔内的磁场特征",
+          "lead": "套用 $\\vec{B} = \\frac{1}{2}\\mu_0(\\vec{J}\\times\\vec{d})$，3 秒定方向和性质！",
+          "prompt": "均匀载流大圆柱体（体电流密度 $\\vec{J}$ 沿 $+z$ 轴）内挖去一偏心圆柱空腔，大圆心指向小圆心的矢量 $\\vec{d}$ 沿 $+x$ 轴，则空腔内各点的磁感应强度 $\\vec{B}$ 为：",
+          "options": [
+            "大小为 $\\frac{1}{2}\\mu_0 J d$、方向沿 $+y$ 轴的匀强磁场",
+            "大小为 $\\frac{1}{2}\\mu_0 J d$、方向沿 $-y$ 轴的匀强磁场",
+            "随场点到小圆心距离线性增大的非均匀磁场"
+          ],
+          "answer": 0,
+          "explanation": "由 $\\vec{B} = \\frac{1}{2}\\mu_0(\\vec{J}\\times\\vec{d})$，大小 $\\frac{1}{2}\\mu_0 J d$（与位置无关，是匀强磁场）；方向由 $\\hat{z} \\times \\hat{x} = +\\hat{y}$ 确定。",
+          "plain": "叉乘 z 轴与 x 轴指向 +y 轴，而且式子里根本没有场点坐标，所以整个空腔磁场处处相等。"
+        }
+      ],
+      "widgets": [
+        {
+          "title": "交互实验：拖动半径 r，查看同轴电缆四区 B(r) 分布与安培环路",
+          "caption": "设定 R₁ = 1、R₂ = 2、R₃ = 3，拖动半径 r 观察左侧安培环路包住的净电流比例与右侧 B(r) 连续曲线",
+          "dialogue": [
+            {
+              "role": "teacher",
+              "emoji": "🎛️",
+              "text": "拖动左边黑板的滑块，从 $r = 0$ 一路往外拉到 $r = 4$：注意看曲线在 $R_1=1$ 处先冲到最高峰，然后按 $1/r$ 下降。",
+              "cta": "再拉进外导体壳 (2 < r < 3) 看看！",
+              "board_step": 1
+            },
+            {
+              "role": "tip",
+              "emoji": "👀",
+              "text": "进了外导体壳（$2 < r < 3$）之后，因为反向电流越包越多，$B(r)$ 加速掉到 $0$；过了 $r = 3$ 就彻底贴地为 $0$！三个边界点全都光滑接上，没有断点！"
+            }
+          ],
+          "plain": "先线性爬坡到 R₁，再按 1/r 缓降到 R₂，进外筒后迅速归零，外侧恒为 0。",
+          "html": "<div id='w-coax-box' style='display:flex;flex-direction:column;gap:10px;'>\n  <style>\n    :root[data-theme='dark'] .custom-widget #w-coax-svg { background: var(--surface) !important; color: var(--text); }\n    :root[data-theme='dark'] .custom-widget #w-coax-readout { background: var(--surface) !important; color: var(--text) !important; border-color: var(--border) !important; }\n  </style>\n  <div style='display:flex;flex-wrap:wrap;gap:12px;align-items:center;'>\n    <label style='font-size:0.92rem;color:var(--text);'>安培环路半径 r：<input id='w-r-slider' type='range' min='0.1' max='3.8' step='0.05' value='1.4' style='vertical-align:middle;accent-color:var(--accent);'></label>\n    <span id='w-coax-readout' style='font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:0.85rem;color:var(--text);background:var(--surface);padding:4px 10px;border-radius:8px;border:1px solid var(--border);'></span>\n  </div>\n  <svg id='w-coax-svg' viewBox='0 0 480 210' role='img' aria-label='同轴电缆截面与 B(r) 分布曲线' style='width:100%;max-width:560px;background:var(--surface);border:1px solid var(--border);border-radius:10px;'>\n    <!-- Left: cross section centered at (105, 105), scale 24px per unit -->\n    <circle cx='105' cy='105' r='72' fill='rgba(37,99,235,0.16)' stroke='#2563eb' stroke-width='1.5'/>\n    <circle cx='105' cy='105' r='48' style='fill:var(--surface);' stroke='#2563eb' stroke-width='1.5'/>\n    <circle cx='105' cy='105' r='24' fill='rgba(220,38,38,0.22)' stroke='#dc2626' stroke-width='1.5'/>\n    <circle id='w-loop' cx='105' cy='105' r='33.6' fill='none' stroke='#16a34a' stroke-width='2.2' stroke-dasharray='5 3'/>\n    <text x='98' y='109' font-size='10' fill='#dc2626'>+I</text>\n    <text x='158' y='109' font-size='10' fill='#2563eb'>−I</text>\n    <text x='42' y='198' font-size='10.5' style='fill:var(--muted);'>截面 (R₁=1, R₂=2, R₃=3)</text>\n    <!-- Right: B(r) plot, origin at (230, 170), x-scale 58px/unit, y-scale 120px/unit -->\n    <line x1='225' y1='170' x2='462' y2='170' style='stroke:var(--muted);stroke-width:1.4;'/>\n    <line x1='230' y1='25' x2='230' y2='175' style='stroke:var(--muted);stroke-width:1.4;'/>\n    <line x1='288' y1='35' x2='288' y2='170' stroke-dasharray='3 3' style='stroke:var(--muted);stroke-opacity:0.4;'/>\n    <line x1='346' y1='35' x2='346' y2='170' stroke-dasharray='3 3' style='stroke:var(--muted);stroke-opacity:0.4;'/>\n    <line x1='404' y1='35' x2='404' y2='170' stroke-dasharray='3 3' style='stroke:var(--muted);stroke-opacity:0.4;'/>\n    <text x='282' y='184' font-size='10' style='fill:var(--muted);'>R₁</text>\n    <text x='340' y='184' font-size='10' style='fill:var(--muted);'>R₂</text>\n    <text x='398' y='184' font-size='10' style='fill:var(--muted);'>R₃</text>\n    <text x='236' y='36' font-size='10.5' style='fill:var(--muted);'>B(r)</text>\n    <path id='w-curve' fill='none' style='stroke:var(--accent);stroke-width:2.6;'/>\n    <circle id='w-bpt' cx='311' cy='84' r='5.5' fill='#16a34a'/>\n  </svg>\n  <script>\n    (() => {\n      const slider = document.getElementById('w-r-slider');\n      const readout = document.getElementById('w-coax-readout');\n      const loop = document.getElementById('w-loop');\n      const bpt = document.getElementById('w-bpt');\n      const curve = document.getElementById('w-curve');\n      const R1 = 1, R2 = 2, R3 = 3;\n      function calc(r) {\n        if (r <= R1) return { iNet: (r*r)/(R1*R1), b: r/(R1*R1), reg: '内芯 r < R₁' };\n        if (r <= R2) return { iNet: 1, b: 1/r, reg: '间隙 R₁ < r < R₂' };\n        if (r <= R3) { const iNet = (R3*R3 - r*r)/(R3*R3 - R2*R2); return { iNet, b: iNet/r, reg: '外筒 R₂ < r < R₃' }; }\n        return { iNet: 0, b: 0, reg: '外部 r > R₃' };\n      }\n      let d = '';\n      for (let i = 0; i <= 190; i++) {\n        const r = i * 0.02;\n        const { b } = calc(r);\n        const px = 230 + r * 58;\n        const py = 170 - b * 120;\n        d += (i === 0 ? 'M ' : ' L ') + px.toFixed(1) + ' ' + py.toFixed(1);\n      }\n      curve.setAttribute('d', d);\n      function update() {\n        const r = parseFloat(slider.value);\n        const { iNet, b, reg } = calc(r);\n        loop.setAttribute('r', (r * 24).toFixed(1));\n        bpt.setAttribute('cx', (230 + r * 58).toFixed(1));\n        bpt.setAttribute('cy', (170 - b * 120).toFixed(1));\n        readout.textContent = `${reg} | r=${r.toFixed(2)} | ∑I内/I=${iNet.toFixed(2)} | B/Bmax=${b.toFixed(2)}`;\n      }\n      slider.addEventListener('input', update);\n      update();\n    })();\n  </script>\n</div>"
+        }
+      ],
+      "examples": [
+        {
+          "id": "E2",
+          "title": "例题 2：无限长同轴电缆（实心内芯 + 厚外导体壳）分段求 B(r)（10 分大题模板）",
+          "source": "来自用户材料的改写",
+          "prompt": "一无限长同轴电缆，内芯是半径为 $R_1$ 的实心圆柱导体，外导体是内半径 $R_2$、外半径 $R_3$ 的厚圆柱壳。内芯通有均匀分布的电流 $I$，外导体壳通有等大反向且均匀分布的电流 $I$。求空间各处（$r < R_1$、$R_1 < r < R_2$、$R_2 < r < R_3$、$r > R_3$）的磁感应强度大小 $B(r)$。",
+          "opening": "这是稳恒磁场另一道必考的 10 分压轴模板！看左边黑板，咱们严格按「对称性 → 四区逐个算 $\\sum I_{\\text{内}}$ → 边界检验」来拿满分。",
+          "opening_emoji": "🧭",
+          "steps": [
+            {
+              "action": "对称性分析：以轴线为圆心作半径为 $r$ 的同心圆安培环路，$\\oint_L \\vec{B}\\cdot d\\vec{l} = B\\cdot 2\\pi r = \\mu_0 \\sum I_{\\text{内}}$。",
+              "board": "由轴对称性，作半径为 $r$ 的同心圆环路：$$B\\cdot 2\\pi r = \\mu_0 \\sum I_{\\text{内}}$$",
+              "talk": "第 1 步（1 分）：先亮明对称性，把左边环路积分化简成 $B\\cdot 2\\pi r$，后面四个区全部复用这同一条左边！",
+              "reason": "轴对称电流分布使同心圆上 $B$ 处处相等且沿切线方向。",
+              "plain": "四个区的左边都是 B·2πr，真正的任务只是算每个区圈住了多少净电流。"
+            },
+            {
+              "action": "区 1（$r < R_1$）与区 2（$R_1 < r < R_2$）：分别得出 $B_1 = \\frac{\\mu_0 I r}{2\\pi R_1^2}$、$B_2 = \\frac{\\mu_0 I}{2\\pi r}$。",
+              "board": "① $r < R_1$：$\\sum I_{\\text{内}} = I\\dfrac{r^2}{R_1^2} \\implies B = \\dfrac{\\mu_0 I r}{2\\pi R_1^2}$\n② $R_1 < r < R_2$：$\\sum I_{\\text{内}} = I \\implies B = \\dfrac{\\mu_0 I}{2\\pi r}$",
+              "talk": "第 2 步（4 分）：内芯里按面积比 $\\frac{r^2}{R_1^2}$ 算电流，得出 $B$ 随 $r$ 线性增长；到了两导体间隙，内芯电流全包住了，直接得 $\\frac{\\mu_0 I}{2\\pi r}$。",
+              "reason": "均匀体电流密度下，包围电流与截面积成正比。",
+              "plain": "内芯里越往外圈住的电流越多；间隙里圈住的电流固定是 I。"
+            },
+            {
+              "action": "区 3（$R_2 < r < R_3$）：扣除反向外筒电流，得 $B_3 = \\frac{\\mu_0 I}{2\\pi r}\\cdot\\frac{R_3^2 - r^2}{R_3^2 - R_2^2}$。",
+              "board": "③ $R_2 < r < R_3$：$$\\sum I_{\\text{内}} = I - I\\frac{r^2 - R_2^2}{R_3^2 - R_2^2} = I\\frac{R_3^2 - r^2}{R_3^2 - R_2^2} \\implies B = \\frac{\\mu_0 I}{2\\pi r}\\cdot\\frac{R_3^2 - r^2}{R_3^2 - R_2^2}$$",
+              "talk": "第 3 步（3 分）：最关键的厚壳区！外筒截面积是 $\\pi(R_3^2-R_2^2)$，被环路圈住的是 $\\pi(r^2-R_2^2)$，因为方向相反，必须用 $I$ 减去它，化简得 $I\\frac{R_3^2-r^2}{R_3^2-R_2^2}$！",
+              "reason": "外筒电流与内芯反向，按右手螺旋定则取负号。",
+              "plain": "内芯正电流 I 减去外筒被圈住的那圈负电流，剩下还没被抵消的净电流。"
+            },
+            {
+              "action": "区 4（$r > R_3$）与边界连续性检验：$B_4 = 0$，且 $R_1, R_2, R_3$ 三处全部连续。",
+              "board": "④ $r > R_3$：$\\sum I_{\\text{内}} = I - I = 0 \\implies B = 0$\n检验：$r=R_1$ 时 $B_1=B_2=\\frac{\\mu_0 I}{2\\pi R_1}$；$r=R_2$ 时 $B_2=B_3=\\frac{\\mu_0 I}{2\\pi R_2}$；$r=R_3$ 时 $B_3=B_4=0$。",
+              "talk": "第 4 步（2 分）：外部净电流为 $0$，故 $B = 0$。最后花 10 秒把 $R_1, R_2, R_3$ 代进去检查连续性——三处无缝衔接，稳拿 10 分！",
+              "reason": "无面电流突变时，磁感应强度在导体分界面处必然连续。",
+              "plain": "三个交界点左右两边代进去数字完全一致，说明中间一步都没算错。"
+            }
+          ],
+          "check": "三处边界 $r = R_1, R_2, R_3$ 全部连续，且与上方交互实验曲线完全一致。",
+          "boundaries": "若题目改为外导体是**极薄圆柱壳**（$R_2 = R_3 = R$），则区 3 消失，在 $r = R$ 处因存在面电流 $j_s = I/(2\\pi R)$，$B$ 从 $\\frac{\\mu_0 I}{2\\pi R}$ 跃变为 $0$（跃变量恰为 $\\mu_0 j_s$）。"
+        }
+      ],
+      "exercises": [
+        {
+          "id": "A2",
+          "type": "同构填步题",
+          "source": "来自用户材料的改写",
+          "prompt": "一半径为 $R$ 的无限长实心圆柱体，沿轴向通有非均匀电流，其体电流密度大小随径向距离 $r$ 变化的关系为 $J(r) = k r$（$k$ 为正常数）。（1）求圆柱体内的总电流 $I$（用 $k, R$ 表示）；（2）用安培环路定理求柱内（$r < R$）与柱外（$r > R$）的磁感应强度 $B(r)$（结果用 $I, R, r$ 表示），并做 $r = R$ 边界连续性检验。",
+          "comparison": "将例题 2 的均匀体电流升级为非均匀 $J(r) = kr$，重点检验在安培环路中用圆环微元积分 $I_{\\text{内}} = \\int_0^r J(r')\\cdot 2\\pi r'\\,dr'$ 的基本功。",
+          "hints": [
+            "提示 1：非均匀圆柱体不能直接乘面积，取圆环微元 $dS = 2\\pi r'\\,dr'$，则 $I_{\\text{内}}(r) = \\int_0^r k r'\\cdot 2\\pi r'\\,dr'$。",
+            "提示 2：先算出总电流 $I = I_{\\text{内}}(R)$，从而消去常数 $k$，再代入 $B\\cdot 2\\pi r = \\mu_0 I_{\\text{内}}(r)$。"
+          ],
+          "solution": [
+            "1. 取半径 $r'$、宽 $dr'$ 的圆环微元 $dS = 2\\pi r'\\,dr'$，在半径 $r \\le R$ 内包围的电流为：$$I_{\\text{内}}(r) = \\int_0^r (k r')\\cdot 2\\pi r'\\,dr' = \\frac{2}{3}\\pi k r^3$$ 令 $r = R$ 得总电流 $I = \\frac{2}{3}\\pi k R^3$（故 $k = \\frac{3I}{2\\pi R^3}$，且 $I_{\\text{内}}(r) = I\\frac{r^3}{R^3}$）。",
+            "2. 由轴对称性与安培环路定理 $B\\cdot 2\\pi r = \\mu_0 I_{\\text{内}}$：",
+            "- 柱内（$r < R$）：$B(r)\\cdot 2\\pi r = \\mu_0 I\\frac{r^3}{R^3} \\implies B(r) = \\frac{\\mu_0 I r^2}{2\\pi R^3}$；",
+            "- 柱外（$r > R$）：$B(r)\\cdot 2\\pi r = \\mu_0 I \\implies B(r) = \\frac{\\mu_0 I}{2\\pi r}$。",
+            "3. 连续性检验：令 $r = R$，柱内 $B(R^-) = \\frac{\\mu_0 I R^2}{2\\pi R^3} = \\frac{\\mu_0 I}{2\\pi R} = B(R^+)$，完全连续。"
+          ]
+        },
+        {
+          "id": "V2",
+          "type": "独立变式题",
+          "source": "来自用户材料的改写",
+          "prompt": "一根无限长直导线通有电流 $I$，在其同一平面内放置一个宽为 $b$、长为 $l$（长边与导线平行）的矩形线圈，线圈近边与导线相距 $a$。（1）求穿过该矩形线圈的磁通量 $\\Phi_m$；（2）若在线圈另一侧距远边同样为 $a$ 处（即两导线总间距为 $2a + b$），再平行放置一根通有等大**反向**电流 $I$ 的无限长直导线，求此时穿过矩形线圈的总磁通量 $\\Phi_{\\text{总}}$。",
+          "comparison": "结合《16-5-1》非均匀磁场磁通量积分与昨天 ERR-09 的同向/反向磁场叠加判断，一题双检。",
+          "hints": [
+            "提示 1：第（1）问在距导线 $r$ 处取平行于导线的细长条 $dS = l\\,dr$，从 $r = a$ 积到 $r = a + b$。",
+            "提示 2：第（2）问用右手螺旋定则判断：两根反向平行电流在它们**中间区域**产生的磁场方向是相同还是相反？"
+          ],
+          "solution": [
+            "1. 在距直导线 $r$ 处取宽 $dr$、长 $l$ 的面元 $dS = l\\,dr$，该处磁感应强度 $B(r) = \\frac{\\mu_0 I}{2\\pi r}$（均垂直线圈平面）：$$\\Phi_m = \\int_a^{a+b} \\frac{\\mu_0 I}{2\\pi r}\\cdot l\\,dr = \\frac{\\mu_0 I l}{2\\pi}\\ln\\frac{a+b}{a}$$",
+            "2. 两根通有等大反向电流的平行导线，由右手螺旋定则可知，在两导线**之间的区域**产生的磁场方向**相同**（同向加强，切勿误以为抵消！）。由几何对称性，第二根导线穿过矩形线圈的磁通量与第一根完全相等，故总磁通量：$$\\Phi_{\\text{总}} = 2\\Phi_m = \\frac{\\mu_0 I l}{\\pi}\\ln\\frac{a+b}{a}$$"
+          ]
+        }
+      ]
+    }
+  ],
+  "mixed_exercises": [
+    {
+      "id": "M1",
+      "type": "跨单元综合题",
+      "source": "来自用户材料的改写",
+      "prompt": "一半径为 $R$ 的无限长均匀载流圆柱体，内部挖去一个与大轴平行、半径为 $a$ 的无限长圆柱形空腔，两轴心间距为 $d$（$d + a < R$），设大圆心指向小圆心的矢量为 $\\vec{d}$。其余实心部分沿轴向均匀通有总电流 $I$（电流密度矢量 $\\vec{J}$）。求：（1）实心部分的体电流密度大小 $J$；（2）空腔内任意一点的磁感应强度大小与方向；（3）验证当 $d \\to 0$ 与 $a \\to 0$ 时的物理退化结果。",
+      "comparison": "综合考查体电流密度、安培环路定理导出圆柱内场矢量式与挖空叠加法，是稳恒磁场区分度最高的拔高计算题。",
+      "hints": [
+        "提示 1：空腔无电流，实心截面积为 $\\pi(R^2 - a^2)$。",
+        "提示 2：利用完整圆柱内场公式 $\\vec{B}_{\\text{内}} = \\frac{1}{2}\\mu_0(\\vec{J}\\times\\vec{r})$，叠加 $+\\vec{J}$ 大柱与 $-\\vec{J}$ 小柱，注意几何关系 $\\vec{r}_1 - \\vec{r}_2 = \\vec{d}$。"
+      ],
+      "solution": [
+        "1. 实心部分横截面积 $S = \\pi(R^2 - a^2)$，故体电流密度大小 $J = \\dfrac{I}{\\pi(R^2 - a^2)}$。",
+        "2. 将空腔视为通有 $+\\vec{J}$ 的完整大圆柱与通有 $-\\vec{J}$ 的偏心小圆柱叠加。由安培环路定理，无限长均匀载流圆柱内部场强 $\\vec{B}_{\\text{内}} = \\frac{1}{2}\\mu_0(\\vec{J}\\times\\vec{r})$。对空腔内任意点 $P$（相对大、小轴心的矢径分别为 $\\vec{r}_1, \\vec{r}_2$，满足 $\\vec{r}_1 - \\vec{r}_2 = \\vec{d}$）：$$\\vec{B}_P = \\frac{1}{2}\\mu_0(\\vec{J}\\times\\vec{r}_1) + \\frac{1}{2}\\mu_0(-\\vec{J}\\times\\vec{r}_2) = \\frac{1}{2}\\mu_0(\\vec{J}\\times\\vec{d})$$ 大小为 $B = \\dfrac{1}{2}\\mu_0 J d = \\dfrac{\\mu_0 I d}{2\\pi(R^2 - a^2)}$，方向沿 $\\vec{J}\\times\\vec{d}$（垂直于两轴心连线与电流方向），为空腔内的**匀强磁场**。",
+        "3. 退化检验：① 当 $d \\to 0$（同心空心圆柱）时 $B \\to 0$，与安培环路定理 $I_{\\text{内}}=0$ 一致；② 当 $a \\to 0$（空腔缩为距轴心 $d$ 的一点）时 $B \\to \\frac{\\mu_0 I d}{2\\pi R^2}$，与完整实心圆柱内部距轴 $d$ 处的磁场公式完全一致。"
+      ]
+    },
+    {
+      "id": "M2",
+      "type": "错题间隔复做（ERR-08）",
+      "source": "来自错题本 ERR-08（D007 阶段验收 B2 复做）",
+      "prompt": "【ERR-08 首轮复做 · K03/K04】一个均匀带电绝缘球层（体电荷密度 $\\rho > 0$，内半径 $R$，外半径 $2R$，取无穷远电势为零）。（1）直接分段积分求空腔内任意一点的电势 $U_0$，并用 $R_1 = R_2$ 退化思想说明如何防下限代入失误；（2）在空腔内同心放入半径为 $R/2$ 的接地导体球，直接复用第（1）问的 $U_0$，求导体球上感应的净电荷 $q_{\\text{感}}$。",
+      "comparison": "2026-12-22 计划首轮间隔复做：专项清零 D007 B2(2)(3) 中「下限代入漏负号」与「内球接地未复用 U₀ 且分母误写平方」两个失误，全对即可将 K04 升为已掌握！",
+      "hints": [
+        "提示 1：球层内 $E_2(r) = \\frac{\\rho}{3\\varepsilon_0}\\left(r - \\frac{R^3}{r^2}\\right)$，球层外 $E_3(r) = \\frac{\\rho[(2R)^3 - R^3]}{3\\varepsilon_0 r^2} = \\frac{7\\rho R^3}{3\\varepsilon_0 r^2}$；原函数 $\\frac{1}{2}r^2 + \\frac{R^3}{r}$ 代入下限 $R$ 时整体带负号。",
+        "提示 2：第（2）问直接写导体球面电势叠加方程 $U(R/2) = U_0 + \\frac{q_{\\text{感}}}{4\\pi\\varepsilon_0 (R/2)} = 0$（注意电势分母是一次方不是平方！）。"
+      ],
+      "solution": [
+        "1. 分段积分求空腔电势（空腔内 $E_1 = 0$，故 $U_0 = U(R)$）：$$U_0 = \\int_R^{2R} \\frac{\\rho}{3\\varepsilon_0}\\left(r - \\frac{R^3}{r^2}\\right)dr + \\int_{2R}^{\\infty} \\frac{7\\rho R^3}{3\\varepsilon_0 r^2}dr$$ 第一段 $= \\frac{\\rho}{3\\varepsilon_0}\\left[\\left(2R^2 + \\frac{R^2}{2}\\right) - \\left(\\frac{R^2}{2} + R^2\\right)\\right] = \\frac{\\rho R^2}{3\\varepsilon_0}$；第二段 $= \\frac{7\\rho R^2}{6\\varepsilon_0}$；相加得：$$U_0 = \\frac{\\rho R^2}{3\\varepsilon_0} + \\frac{7\\rho R^2}{6\\varepsilon_0} = \\frac{3\\rho R^2}{2\\varepsilon_0}$$ （一般式为 $\\frac{\\rho}{2\\varepsilon_0}(R_2^2 - R_1^2)$，令 $R_1=R_2$ 时 $U_0 = 0$，验证无下限符号失误。）",
+        "2. 绝缘球层电荷分布不变，接地导体球表面电势由外球层电势 $U_0$ 与自身感应电荷 $q_{\\text{感}}$ 的电势叠加为零：$$U\\left(\\frac{R}{2}\\right) = U_0 + \\frac{q_{\\text{感}}}{4\\pi\\varepsilon_0 (R/2)} = 0 \\implies \\frac{q_{\\text{感}}}{2\\pi\\varepsilon_0 R} = -\\frac{3\\rho R^2}{2\\varepsilon_0} \\implies q_{\\text{感}} = -3\\pi\\rho R^3$$"
+      ]
+    }
+  ],
+  "review_points": [
+    "面电流积分（半圆筒 / 扁平薄板）：先切无限长细直导线写 $dI$，套 $dB = \\frac{\\mu_0 dI}{2\\pi r}$（分母永远是 $2\\pi$），方向不同必先投影再积分；半圆筒轴心结论 $B = \\frac{\\mu_0 I}{\\pi^2 R}$。",
+    "非均匀磁场磁通量：严禁直接 $B\\cdot S$，长直导线旁共面矩形框取 $dS = l\\,dr$ 积得 $\\Phi_m = \\frac{\\mu_0 I l}{2\\pi}\\ln\\frac{a+b}{a}$；反向平行导线之间磁场同向相加。",
+    "安培环路定理分段求 $B(r)$：同轴电缆四区核心在厚外筒 $I_{\\text{内}} = I\\frac{R_3^2 - r^2}{R_3^2 - R_2^2}$，非均匀电流 $J(r)$ 用圆环微元 $2\\pi r'\\,dr'$ 积分，算完必做边界连续性检验。",
+    "偏心空腔圆柱：对称性被破坏时改用挖空叠加法，$\\vec{B} = \\frac{1}{2}\\mu_0(\\vec{J}\\times\\vec{d})$，记住 $J = \\frac{I}{\\pi(R^2-a^2)}$ 且空腔内是匀强磁场。"
+  ]
+}
