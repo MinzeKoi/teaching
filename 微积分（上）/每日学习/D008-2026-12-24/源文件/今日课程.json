@@ -1,0 +1,621 @@
+{
+  "kind": "day",
+  "doc_id": "scut-calc1-D008-2026-12-24",
+  "title": "D008：【补笔记缺口】单调极值最值、渐近线作图与曲率公式",
+  "date": "2026-12-24",
+  "mode": "复习 + 笔记缺口补齐（P2 阶段二收官）",
+  "duration": "90–120 分钟",
+  "goals": [
+    "【补齐 3.4 缺口】吃透单调性与极值的两类候选点（驻点 + 不可导点），掌握几何实际最值的四步建模封口写法",
+    "【补齐 3.6 缺口】彻底掌握铅直、水平、斜渐近线求法（区分 $x\\to +\\infty$ 与 $x\\to -\\infty$）与华工规范 6 步作图模板",
+    "打通直角坐标/参数方程曲率公式与曲率圆互推，完成阶段二（第 3 章）全模块闭环"
+  ],
+  "prerequisites": [
+    "基本求导法则与高阶导数（K07 / K10）",
+    "未定式极限与无穷远极限（K01 / K11）",
+    "个人笔记 3.5.1 凹凸性、3.6.1–3.6.5 曲率基础"
+  ],
+  "completion_criteria": "刷完本节卡片并完成全部 5 道实战题（Q1–Q4 + M1）；手写或 Typst 提交作答反馈后进入 P3 积分阶段。",
+  "map": {
+    "title": "P2 收官日 · 4 步通关路线",
+    "steps": [
+      {
+        "title": "补缺口：单调与最值",
+        "detail": "驻点 + 不可导点 + 唯一驻点封口"
+      },
+      {
+        "title": "补缺口：渐近线作图",
+        "detail": "三类渐近线 + 6 步列表作图"
+      },
+      {
+        "title": "曲率与曲率圆",
+        "detail": "公式速记 + 交互实验 + 配方秒杀"
+      },
+      {
+        "title": "阶段二综合验收",
+        "detail": "5 题梯度实战（含 3 道华工真题同源）"
+      }
+    ]
+  },
+  "intro_dialogue": [
+    {
+      "role": "teacher",
+      "emoji": "👋",
+      "text": "欢迎来到 **D008**，也是第二阶段（第 3 章）的收官日！因为你的个人笔记里正好缺了 **3.4 单调极值** 和 **3.6 渐近线作图**，今天前两个单元会像迷你课件一样把这两块彻底补齐，第三个单元再顺手收掉 **曲率与曲率圆**。"
+    },
+    {
+      "role": "teacher",
+      "emoji": "🚀",
+      "text": "今天的例题和练习直接对标了华工近三年真题（球内接最大圆锥、有理函数完整作图、曲率圆反推曲率）。左边黑板放干净板书和草图，右边咱们一句句聊，卡住随时点「? 没懂这句」！"
+    }
+  ],
+  "units": [
+    {
+      "id": "U1",
+      "title": "单元 1：【补缺口 3.4】单调性、极值判定与实际最值建模（K14）",
+      "explanation": [
+        {
+          "title": "为什么找极值不能只解 f'(x) = 0？",
+          "board": [
+            {
+              "label": "极值候选点（两类都得找）",
+              "content": "1. **驻点**：$f'(x_0) = 0$\n2. **不可导点**：$f'(x_0)$ 不存在（常见于 $|x-a|$、$(x-a)^{2/3}$ 或分段点）\n\n只有这两类点才可能是极值点，统称 ==临界点（怀疑点）==。",
+              "step": 1,
+              "accent": true
+            },
+            {
+              "label": "两套极值充分条件",
+              "content": "- **第一充分条件（万能）**：看 $f'(x)$ 在 $x_0$ 左右是否 ==变号==（左正右负 $\\Rightarrow$ 极大；左负右正 $\\Rightarrow$ 极小；不变号 $\\Rightarrow$ 非极值）。\n- **第二充分条件（快但有局限）**：若 $f'(x_0)=0$ 且 $f''(x_0) \\neq 0$，则 ==$f''(x_0) < 0$ 极大，$f''(x_0) > 0$ 极小==（$f''=0$ 时失效，退回第一充分条件）。",
+              "step": 2
+            }
+          ],
+          "diagram": {
+            "title": "三类典型临界点对比：光滑极值 vs 尖点极值 vs 驻点非极值",
+            "caption": "左：光滑山顶 f'(x₀)=0；中：尖谷 f'(x₀)不存在但仍是极小值；右：y=x³ 虽有 f'(0)=0 但左右都递增，不是极值。",
+            "default_open": true,
+            "svg": "<svg viewBox='0 0 510 150' role='img' aria-label='光滑极值、尖点极值与驻点非极值对比图'><rect x='4' y='6' width='160' height='138' rx='8' style='fill:var(--surface);stroke:var(--border);stroke-width:1;'/><text x='84' y='24' font-size='11.5' font-weight='700' text-anchor='middle' style='fill:var(--accent);'>1. 光滑驻点（极大）</text><path d='M 24 116 Q 84 22 144 116' fill='none' style='stroke:var(--accent);stroke-width:2.5;'/><line x1='52' y1='69' x2='116' y2='69' stroke-dasharray='4 3' style='stroke:var(--warn);stroke-width:1.6;'/><circle cx='84' cy='69' r='4.2' style='fill:var(--warn);'/><text x='84' y='132' font-size='10.5' text-anchor='middle' style='fill:var(--muted);'>f'(x₀)=0，左+右-</text><rect x='175' y='6' width='160' height='138' rx='8' style='fill:var(--surface);stroke:var(--border);stroke-width:1;'/><text x='255' y='24' font-size='11.5' font-weight='700' text-anchor='middle' style='fill:var(--accent);'>2. 不可导尖点（极小）</text><path d='M 198 52 Q 238 66 255 112 Q 272 66 312 52' fill='none' style='stroke:var(--accent);stroke-width:2.5;'/><circle cx='255' cy='112' r='4.2' style='fill:var(--warn);'/><text x='255' y='132' font-size='10.5' text-anchor='middle' style='fill:var(--muted);'>f'(x₀)不存在，左-右+</text><rect x='346' y='6' width='160' height='138' rx='8' style='fill:var(--surface);stroke:var(--border);stroke-width:1;'/><text x='426' y='24' font-size='11.5' font-weight='700' text-anchor='middle' style='fill:var(--warn);'>3. 驻点非极值 (y=x³)</text><path d='M 374 118 C 398 110 406 82 426 82 C 446 82 454 54 478 46' fill='none' style='stroke:var(--warn);stroke-width:2.5;'/><line x1='400' y1='82' x2='452' y2='82' stroke-dasharray='4 3' style='stroke:var(--muted);stroke-width:1.4;'/><circle cx='426' cy='82' r='4.2' style='fill:var(--warn);'/><text x='426' y='132' font-size='10.5' text-anchor='middle' style='fill:var(--muted);'>f'(0)=0，但左+右+不变号</text></svg>"
+          },
+          "dialogue": [
+            {
+              "role": "teacher",
+              "emoji": "🤔",
+              "text": "高中做题咱们习惯一上来就令 $f'(x)=0$，但大学考题专抓两个漏洞：第一，尖角处导数不存在，照样可以是山顶或山谷（看左边第 2 张图）；第二，导数为 0 也不一定是极值（第 3 张图 $y=x^3$ 在原点歇了口气又继续往上爬）。",
+              "cta": "那我考试怎么判最稳？",
+              "board_step": 1
+            },
+            {
+              "role": "teacher",
+              "emoji": "💡",
+              "text": "记住一个动作：先列出全部**驻点 + 不可导点**，把定义域切成一个个区间，看 $f'(x)$ 在每个点左右有没有**变号**——这是第一充分条件，任何情况都管用。",
+              "cta": "二阶导判别啥时候用？",
+              "board_step": 2
+            },
+            {
+              "role": "tip",
+              "emoji": "📌",
+              "text": "如果函数二阶导很好算（比如多项式、三角函数），直接代入驻点看 $f''(x_0)$ 正负更快：**碗朝上（$f''>0$）底在下面所以极小，伞朝下（$f''<0$）顶在上面所以极大**。要是 $f''=0$，别硬猜，立刻退回看 $f'$ 变号！"
+            }
+          ],
+          "plain": "极值是“局部最高或最低”。光滑山顶切线平（f'=0），尖尖的针尖没切线（f'不存在），都能当山顶；反过来半山腰的平台切线也平，但不是山顶。",
+          "analogy": "登山时，平顶山头（驻点）和尖顶山峰（不可导点）都是山顶；半山腰的观景平台虽然地面水平，但走过去还要继续上坡，不算山顶。",
+          "takeaway": "找极值 = 驻点 + 不可导点 + 验证导数左右变号。"
+        },
+        {
+          "title": "实际几何最值大题，怎么写才拿满步骤分？",
+          "board": [
+            {
+              "label": "四步标准建模框架",
+              "content": "1. **设元与建式**：选最方便表达的单一变量 $x$，写出目标函数 $V(x)$（或 $S(x)$）。\n2. **写明定义域**：务必标出开区间 $(a, b)$（几何长度 $>0$ 等限制）。\n3. **求导找唯一驻点**：解 $V'(x)=0$ 得定义域内唯一驻点 $x_0$。\n4. **论证最值（必写防扣分！）**：验证 $x < x_0$ 时 $V'>0$、$x > x_0$ 时 $V'<0$（或 $V''(x_0)<0$），由 ==开区间内唯一极值即最值== 下结论。",
+              "step": 1,
+              "accent": true
+            },
+            {
+              "label": "考场提速绝招：去根号求导",
+              "content": "若目标函数 $S(x) > 0$ 且带复杂根号（如 $S = (4-x)\\sqrt{8x-16}$），直接令 ==$F(x) = [S(x)]^2$== 求最值点，单调性完全一致，计算量减半！",
+              "step": 2
+            }
+          ],
+          "dialogue": [
+            {
+              "role": "teacher",
+              "emoji": "✍️",
+              "text": "华工最值应用题（像球内接最大圆锥、等腰三角形最大面积）分值一般在 6–7 分，但很多人算出驻点 $x_0$ 就直接答“所以此时最大”，结果白丢 1–2 分步骤分。",
+              "cta": "为什么会扣分呀？",
+              "board_step": 1
+            },
+            {
+              "role": "warn",
+              "emoji": "⚠️",
+              "text": "因为驻点只说明可能是极值，你得补一句：**它是开区间内唯一驻点，且左侧导数为正、右侧导数为负（或由实际问题边界趋于 0），所以它就是全局最大值**。就多写一行，满分稳稳到手。",
+              "cta": "还有什么省时间技巧？",
+              "board_step": 2
+            },
+            {
+              "role": "tip",
+              "emoji": "✨",
+              "text": "遇到正函数带大根号（面积、距离），别硬着头皮对根号求导！把目标函数**平方一下**求驻点，结果一模一样，最后再代回原函数算最大值就行。"
+            }
+          ],
+          "plain": "正数越大，它的平方也越大，所以求距离或面积最大时，求平方的最大值更省事；写答案时别忘了补一句“唯一驻点 + 左增右减 = 最大值”。",
+          "takeaway": "实际最值四步走：建式 → 定域 → 唯一驻点 → 补一句单调性封口。"
+        }
+      ],
+      "pitfalls": [
+        {
+          "title": "极值与最值三大高频丢分坑",
+          "trap": "1. 闭区间 $[a,b]$ 求最值，算出驻点后忘记和端点 $f(a), f(b)$ 比较；\n2. 漏掉 $f'(x)$ 不存在的点（如 $x=0$ 对 $y=x^{2/3}$）；\n3. 把“极值点”写成坐标 $(x_0, f(x_0))$（其实极值点只是一个**横坐标 $x_0$**，拐点才是坐标！）。",
+          "fix": "- 闭区间最值：把 ==驻点、不可导点、区间端点 $a, b$== 全部函数值列出来直接比大小；\n- 极值点写 ==$x = x_0$==，极值写 $f(x_0)$；拐点写 ==坐标 $(x_0, f(x_0))$==。",
+          "dialogue": [
+            {
+              "role": "warn",
+              "emoji": "🚨",
+              "text": "这三条几乎每年都有人中招！尤其是第 3 条：填空题问“极值点为___”，填的是数 $x_0$；问“拐点为___”，填的是坐标 $(x_0, f(x_0))$，写反了机器阅卷或老师改卷会直接扣分。",
+              "plain": "极值点 = 横坐标 x₀；极值 = 纵坐标 y₀；拐点 = 完整的点 (x₀, y₀)。"
+            },
+            {
+              "role": "teacher",
+              "emoji": "🛡️",
+              "text": "闭区间 $[a, b]$ 求最值反而更省事：不用费劲判每个驻点是极大还是极小，把所有候选点和两个端点的函数值全算出来，谁最大谁就是最大值！"
+            }
+          ],
+          "plain": "极值点只写横坐标 x₀，拐点必须写坐标 (x₀, y₀)；闭区间求最值直接把所有怀疑点和端点代进去比大小。"
+        }
+      ],
+      "quick_checks": [
+        {
+          "id": "QC1",
+          "title": "3 秒快检：不可导点能是极值点吗？",
+          "lead": "用刚才的三张图秒杀一下：看看 $f(x) = (x - 2)^{2/3} + 1$ 在 $x = 2$ 处的情况！",
+          "prompt": "对于函数 $f(x) = (x - 2)^{2/3} + 1$，在点 $x = 2$ 处：",
+          "options": [
+            "是驻点，且是极小值点",
+            "导数不存在，因此不是极值点",
+            "导数不存在，但是极小值点",
+            "是拐点，不是极值点"
+          ],
+          "answer": 2,
+          "explanation": "$f'(x) = \\frac{2}{3}(x-2)^{-1/3}$，在 $x=2$ 处导数不存在；但 $x<2$ 时 $f'(x)<0$，$x>2$ 时 $f'(x)>0$，且函数在 $x=2$ 连续，故 $x=2$ 是极小值点（尖谷）。",
+          "plain": "x=2 处是个尖朝下的小V字底，虽然没切线，但它比左右两边都低，稳稳是极小值点。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "E1",
+          "title": "例题 1：球内接最大正圆锥（华工 2022–2023-1 B 卷第 12 题）",
+          "source": "来自用户材料（华工 2022–2023-1 B 卷真题）",
+          "prompt": "一个正圆锥的顶点和底面圆盘的边界圆周均落在半径为 $R$ 的球面上。圆锥的高 $h$ 和底半径 $r$ 分别为多少时圆锥的体积最大？",
+          "diagram": {
+            "title": "球内接正圆锥轴截面几何关系",
+            "caption": "球心 O 到圆锥底面中心的距离为 |h - R|，由勾股定理立得 r² + (h - R)² = R²。",
+            "default_open": true,
+            "svg": "<svg viewBox='0 0 360 220' role='img' aria-label='球内接正圆锥轴截面示意图'><rect x='0' y='0' width='360' height='220' rx='10' style='fill:var(--surface);'/><circle cx='180' cy='110' r='88' fill='none' style='stroke:var(--muted);stroke-width:1.8;'/><polygon points='180,22 104,154 256,154' style='fill:var(--accent-soft);stroke:var(--accent);stroke-width:2.4;'/><line x1='180' y1='22' x2='180' y2='154' stroke-dasharray='4 3' style='stroke:var(--text);stroke-width:1.6;'/><line x1='180' y1='110' x2='256' y2='154' style='stroke:var(--warn);stroke-width:2;'/><circle cx='180' cy='110' r='3.5' style='fill:var(--warn);'/><circle cx='180' cy='22' r='3.5' style='fill:var(--accent);'/><circle cx='180' cy='154' r='3.2' style='fill:var(--text);'/><text x='188' y='108' font-size='12' font-weight='700' style='fill:var(--warn);'>O</text><text x='186' y='66' font-size='11.5' style='fill:var(--text);'>R</text><text x='186' y='137' font-size='11.5' style='fill:var(--text);'>h - R</text><text x='222' y='128' font-size='11.5' font-weight='700' style='fill:var(--warn);'>R</text><text x='215' y='170' font-size='12' font-weight='700' style='fill:var(--accent);'>r</text><text x='72' y='96' font-size='11.5' style='fill:var(--muted);'>高 h ∈ (0, 2R)</text></svg>"
+          },
+          "opening": "这道是华工 2022–2023-1 B 卷原题！先盯紧左边黑板的轴截面图：圆锥体积 $V = \\frac{1}{3}\\pi r^2 h$ 里有 $r$ 和 $h$ 两个变量，第一步怎么把 $r^2$ 用 $h$ 消掉？",
+          "opening_emoji": "🧭",
+          "steps": [
+            {
+              "emoji": "🔍",
+              "board": "由轴截面直角三角形勾股定理：\n$$r^2 + (h - R)^2 = R^2 \\implies r^2 = 2Rh - h^2, \\quad h \\in (0, 2R)$$",
+              "talk": "看球心 $O$、底面圆心和底面圆周上一点构成的直角三角形：斜边是球半径 $R$，一条直角边是底半径 $r$，另一条直角边是 $|h - R|$。一平方不管 $h > R$ 还是 $h < R$，统统是 $(h-R)^2$，直接消掉 $r^2 = 2Rh - h^2$！",
+              "plain": "球心到底面圆心的距离是 |h-R|，和底半径 r、球半径 R 组成直角三角形。"
+            },
+            {
+              "emoji": "✍️",
+              "board": "圆锥体积函数：\n$$V(h) = \\frac{1}{3}\\pi r^2 h = \\frac{1}{3}\\pi (2Rh^2 - h^3), \\quad h \\in (0, 2R)$$",
+              "talk": "把 $r^2 = 2Rh - h^2$ 塞进圆锥体积公式，立刻得到一个干干净净的三次多项式，而且别忘了顺手写上定义域 $h \\in (0, 2R)$。",
+              "plain": "消掉 r² 后，体积只剩单变量 h 的多项式，求导零压力。"
+            },
+            {
+              "emoji": "⚙️",
+              "board": "求导并令 $V'(h) = 0$：\n$$V'(h) = \\frac{1}{3}\\pi (4Rh - 3h^2) = \\frac{1}{3}\\pi h(4R - 3h) = 0$$\n在 $(0, 2R)$ 内得唯一驻点 $h = \\frac{4}{3}R$。",
+              "talk": "求导提取公因式 $h$，因为 $h > 0$，所以唯一驻点是 $h = \\frac{4}{3}R$。",
+              "plain": "h=0 不在开区间 (0, 2R) 里，所以有效驻点只有一个。"
+            },
+            {
+              "emoji": "✅",
+              "board": "单调性验证：当 $h \\in (0, \\frac{4}{3}R)$ 时 $V'(h)>0$；当 $h \\in (\\frac{4}{3}R, 2R)$ 时 $V'(h)<0$。\n故 $h = \\frac{4}{3}R$ 为唯一极大值点亦即最大值点。\n此时 $r = \\sqrt{2R\\cdot \\frac{4}{3}R - \\frac{16}{9}R^2} = \\frac{2\\sqrt{2}}{3}R$。",
+              "talk": "最后补上左右导数符号（左正右负），再把题目问的另一个量——底半径 $r$ 算出来。注意看清题目问的是“$h$ 和 $r$ 分别为多少”，别漏算 $r$！",
+              "plain": "左增右减坐实最大值，再代回 r² = 2Rh - h² 算出底半径 r。"
+            }
+          ],
+          "check": "此时 $V_{\\max} = \\frac{32}{81}\\pi R^3$，恰好是整个球体积 $\\frac{4}{3}\\pi R^3$ 的 $\\frac{8}{27}$。",
+          "boundaries": "如果题目把“圆锥”换成“圆柱”，高 $h$ 居中对称，直角三角形的一条直角边就变成 $h/2$ 了（马上在 Q1 里练手！）。"
+        }
+      ],
+      "exercises": [
+        {
+          "id": "Q1",
+          "type": "同构填步题",
+          "source": "新编题（例题 1 同构）",
+          "prompt": "在半径为 $R$ 的球内作一内接正圆柱（上下底面圆周均在球面上），求圆柱的高 $h$ 和底半径 $r$ 分别为多少时，圆柱体积 $V = \\pi r^2 h$ 最大？并写出最大体积。",
+          "comparison": "与例题 1 完全同构，唯一变化是圆柱关于球心上下对称，球心到底面距离为 $h/2$。",
+          "hints": [
+            "提示 1：轴截面中，球心、底面圆心和底面圆周上一点构成直角三角形，得 $r^2 + (\\frac{h}{2})^2 = R^2$，$h \\in (0, 2R)$。",
+            "提示 2：代入得 $V(h) = \\pi (R^2 h - \\frac{1}{4}h^3)$，求导找 $(0, 2R)$ 内唯一驻点并验证单调性。"
+          ],
+          "solution": [
+            "1. 由对称性及勾股定理，$r^2 = R^2 - \\frac{h^2}{4}$，定义域 $h \\in (0, 2R)$。",
+            "2. 体积 $V(h) = \\pi r^2 h = \\pi \\left(R^2 h - \\frac{1}{4}h^3\\right)$。",
+            "3. 求导得 $V'(h) = \\pi \\left(R^2 - \\frac{3}{4}h^2\\right) = 0$，在 $(0, 2R)$ 内得唯一驻点 $h = \\frac{2\\sqrt{3}}{3}R$。",
+            "4. 当 $0 < h < \\frac{2\\sqrt{3}}{3}R$ 时 $V'(h)>0$；当 $\\frac{2\\sqrt{3}}{3}R < h < 2R$ 时 $V'(h)<0$，故此点为最大值点。",
+            "5. 代回得底半径 $r = \\sqrt{R^2 - \\frac{1}{3}R^2} = \\frac{\\sqrt{6}}{3}R$，最大体积 $V_{\\max} = \\frac{4\\sqrt{3}}{9}\\pi R^3$。"
+          ]
+        },
+        {
+          "id": "Q2",
+          "type": "独立变式题",
+          "source": "来自用户材料（华工 2017 级微积分（上）第 19 题）",
+          "prompt": "已知等腰三角形的周长为 $8$，求它的腰长为多少时其面积最大，并求其最大面积。（提示：试着用“平方去根号”技巧提速！）",
+          "comparison": "目标函数含根号，需自己画草图列底边与高，并用定义域（三角形两边之和大于第三边）约束腰长范围。",
+          "hints": [
+            "提示 1：设腰长为 $x$，则底边为 $8 - 2x$，由底边 $>0$ 且两腰之和 $>$ 底边，得定义域 $x \\in (2, 4)$。",
+            "提示 2：底边一半为 $4 - x$，高 $h = \\sqrt{x^2 - (4-x)^2} = \\sqrt{8x - 16}$，面积 $S(x) = (4-x)\\sqrt{8x-16}$。",
+            "提示 3：令 $F(x) = [S(x)]^2 = 8(4-x)^2(x-2)$，对 $F(x)$ 求导即可避开根号！"
+          ],
+          "solution": [
+            "1. 设腰长为 $x$，则底边为 $8 - 2x$。由 $8 - 2x > 0$ 且 $2x > 8 - 2x$，得定义域 $x \\in (2, 4)$。",
+            "2. 底边的一半为 $4 - x$，高 $h = \\sqrt{x^2 - (4-x)^2} = \\sqrt{8x - 16}$。",
+            "3. 面积 $S(x) = (4 - x)\\sqrt{8x - 16} > 0$。令 $F(x) = S^2(x) = 8(4 - x)^2(x - 2)$。",
+            "4. 求导：$F'(x) = 8[-2(4-x)(x-2) + (4-x)^2] = 8(4-x)(8 - 3x)$。在 $(2, 4)$ 内唯一驻点为 $x = \\frac{8}{3}$。",
+            "5. 当 $x \\in (2, \\frac{8}{3})$ 时 $F'(x) > 0$；当 $x \\in (\\frac{8}{3}, 4)$ 时 $F'(x) < 0$，故 $x = \\frac{8}{3}$ 时面积最大（此时恰好为等边三角形）。",
+            "6. 最大面积 $S_{\\max} = \\left(4 - \\frac{8}{3}\\right)\\sqrt{\\frac{64}{3} - 16} = \\frac{4}{3} \\cdot \\frac{4}{\\sqrt{3}} = \\frac{16\\sqrt{3}}{9}$。"
+          ],
+          "solution_diagram": {
+            "title": "等腰三角形几何拆解图",
+            "caption": "底边一半为 4-x，腰长为 x，勾股定理得高 h = √(8x-16)；当 x = 8/3 时底边也为 8/3，退化为最对称的等边三角形。",
+            "svg": "<svg viewBox='0 0 340 160' role='img' aria-label='等腰三角形几何拆解示意图'><rect x='0' y='0' width='340' height='160' rx='8' style='fill:var(--surface);'/><polygon points='170,22 76,132 264,132' style='fill:var(--accent-soft);stroke:var(--accent);stroke-width:2.4;'/><line x1='170' y1='22' x2='170' y2='132' stroke-dasharray='4 3' style='stroke:var(--warn);stroke-width:1.8;'/><text x='110' y='74' font-size='12' font-weight='700' style='fill:var(--accent);'>x</text><text x='224' y='74' font-size='12' font-weight='700' style='fill:var(--accent);'>x</text><text x='176' y='86' font-size='11.5' style='fill:var(--warn);'>h = √(8x-16)</text><text x='112' y='148' font-size='11.5' style='fill:var(--text);'>4 - x</text><text x='204' y='148' font-size='11.5' style='fill:var(--text);'>4 - x</text></svg>"
+          }
+        }
+      ]
+    },
+    {
+      "id": "U2",
+      "title": "单元 2：【补缺口 3.5/3.6】凹凸性、拐点、三类渐近线与规范作图（K14）",
+      "explanation": [
+        {
+          "title": "凹凸性与拐点：二阶导数管“弯向哪边”",
+          "board": [
+            {
+              "label": "二阶导判凹凸（衔接笔记 3.5.1）",
+              "content": "- $f''(x) > 0 \\implies$ 曲线 ==下凹（凹，开口朝上像碗）==\n- $f''(x) < 0 \\implies$ 曲线 ==上凸（凸，开口朝下像伞）==",
+              "step": 1,
+              "accent": true
+            },
+            {
+              "label": "拐点的充要判别",
+              "content": "候选点：$f''(x_0) = 0$ 或 $f''(x_0)$ 不存在（但 $f(x_0)$ 有定义且连续）。\n成为拐点必须满足：==$f''(x)$ 在 $x_0$ 两侧变号==，且答案写成点坐标 ==$(x_0, f(x_0))$==。",
+              "step": 2
+            }
+          ],
+          "dialogue": [
+            {
+              "role": "teacher",
+              "emoji": "💡",
+              "text": "你之前在笔记 `3.5.1` 里记了弦在曲线上方还是下方的定义，做计算题时直接看 $f''(x)$ 符号就行：$f''>0$ 是微笑的碗（凹），$f''<0$ 是皱眉的伞（凸）。",
+              "cta": "那拐点跟极值点很像咯？",
+              "board_step": 1
+            },
+            {
+              "role": "teacher",
+              "emoji": "✍️",
+              "text": "对！极值点是 $f'$ 变号的地方，拐点是 $f''$ 变号的地方。所以同样不能只看到 $f''(x_0)=0$ 就下结论（比如 $y=x^4$ 在原点 $f''(0)=0$，但两侧 $f''=12x^2 > 0$ 不变号，不是拐点！）。",
+              "board_step": 2
+            }
+          ],
+          "plain": "一阶导看升降，二阶导看弯曲方向；从“碗”翻成“伞”的切换点才是拐点。",
+          "takeaway": "拐点 = f''=0 或不存在 + 两侧变号 + 写完整坐标 (x₀, f(x₀))。"
+        },
+        {
+          "title": "三类渐近线完整求法（别忘分 +∞ 和 -∞！）",
+          "board": [
+            {
+              "label": "1. 铅直渐近线",
+              "content": "盯住**无定义点（分母为 0 / 对数真数为 0）**：若 $\\lim_{x\\to x_0^-} f(x) = \\infty$ 或 $\\lim_{x\\to x_0^+} f(x) = \\infty$，则 ==$x = x_0$== 是铅直渐近线。",
+              "step": 1,
+              "accent": true
+            },
+            {
+              "label": "2. 水平渐近线",
+              "content": "分别算 $x\\to +\\infty$ 与 $x\\to -\\infty$：若 $\\lim f(x) = C$（有限数），则 ==$y = C$== 是该侧水平渐近线。",
+              "step": 2
+            },
+            {
+              "label": "3. 斜渐近线（高频必考）",
+              "content": "若某侧无水平渐近线，按顺序算两步：\n$$k = \\lim \\frac{f(x)}{x} \\text{（存在且非零）}, \\qquad b = \\lim [f(x) - kx] \\text{（存在）}$$\n则 ==$y = kx + b$== 是该侧斜渐近线。\n> 速算捷径：对**有理分式**（分子次数 = 分母次数 + 1），直接做多项式除法 $f(x) = kx + b + \\text{真分式}$，商式就是斜渐近线！",
+              "step": 3
+            }
+          ],
+          "dialogue": [
+            {
+              "role": "teacher",
+              "emoji": "🤔",
+              "text": "渐近线其实就是曲线跑到无穷远时“贴着走的直线骨架”。考试里铅直和水平大家都熟，最爱考、也最容易翻车的是**斜渐近线**。",
+              "cta": "斜渐近线怎么不容易算错？",
+              "board_step": 1
+            },
+            {
+              "role": "teacher",
+              "emoji": "✍️",
+              "text": "先查有没有水平渐近线（有水平就肯定没斜渐近线，因为 $k=0$ 了）；没有水平再按黑板第 3 块先求斜率 $k = \\lim \\frac{f(x)}{x}$，再求截距 $b = \\lim (f(x)-kx)$。",
+              "cta": "正负无穷要分开算吗？",
+              "board_step": 2
+            },
+            {
+              "role": "warn",
+              "emoji": "🚨",
+              "text": "**一定要看函数长相！**纯有理分式（多项式除以多项式）两边结果一样，甚至直接长除就能秒出 $kx+b$；但只要遇到 $\\sqrt{x^2+\\dots}$、$|x|$、$e^x$、$\\arctan x$，**必须把 $x\\to +\\infty$ 和 $x\\to -\\infty$ 拆开算**，经常一边是水平渐近线，另一边是斜渐近线！",
+              "board_step": 3
+            }
+          ],
+          "plain": "铅直看分母为0，水平看无穷远定值，斜渐近线先除以x求斜率k，再减kx求截距b；遇到根号、指数或反三角，正负无穷必须分家算。",
+          "takeaway": "渐近线口诀：铅直找间断，水平斜线看两端，根号指数分正负。"
+        },
+        {
+          "title": "华工作图大题 6 步规范模板",
+          "board": [
+            {
+              "label": "考场 6 步得分清单（按顺序写不漏分）",
+              "content": "1. **定义域与对称性**：标出间断点，看是否奇偶/周期。\n2. **渐近线**：求铅直、水平/斜渐近线（搭出图架子）。\n3. **求 $f'(x)$**：找驻点与不可导点，分单调区间与极值。\n4. **求 $f''(x)$**：找二阶零点与不可导点，分凹凸区间与拐点。\n5. **总表汇总**：一行 $x$，下面依次放 $f'$、$f''$ 和曲线形态（↗凹、↘凹、↗凸、↘凸）。\n6. **描点连线**：先画虚线渐近线，再点出极值点、拐点、截距点，按表中凹凸趋势光滑连线。",
+              "step": 1,
+              "accent": true
+            }
+          ],
+          "dialogue": [
+            {
+              "role": "teacher",
+              "emoji": "📋",
+              "text": "作图大题（7 分）阅卷是**按步给分**的：渐近线 2 分、$f'$ 与极值 2 分、$f''$ 与拐点 1.5 分、列表+草图 1.5 分。只要按左边黑板这 6 步走，哪怕手画草图丑一点也能稳拿高分！",
+              "board_step": 1
+            },
+            {
+              "role": "tip",
+              "emoji": "💡",
+              "text": "而且画图前先把虚线渐近线画好，曲线就像有了轨道，绝对不会画偏。"
+            }
+          ],
+          "plain": "作图题不是美术考试，是把定义域、渐近线、一阶导、二阶导按顺序汇总成一张表，再照表连线。",
+          "takeaway": "先搭渐近线骨架，再用一张 f' / f'' 汇总表定型。"
+        }
+      ],
+      "pitfalls": [
+        {
+          "title": "根号式求斜渐近线：x → -∞ 忘记加负号！",
+          "trap": "当 $x \\to -\\infty$ 时，直接把 $\\sqrt{x^2 + 2x}$ 提成 $x\\sqrt{1 + 2/x}$，漏掉绝对值导致 $k$ 符号全反。",
+          "fix": "永远先写成 ==$\\sqrt{x^2} = |x|$==：\n- $x \\to +\\infty$ 时 $|x| = x$；\n- $x \\to -\\infty$ 时 $|x| = ==-x==$！",
+          "dialogue": [
+            {
+              "role": "warn",
+              "emoji": "🚨",
+              "text": "这是填空题里丢分最冤的一种：算 $x \\to -\\infty$ 的斜渐近线时，手一滑把 $\\sqrt{x^2}$ 直接开成 $x$，结果斜率少了个负号，整道填空 3–5 分直接归零。"
+            },
+            {
+              "role": "teacher",
+              "emoji": "🛡️",
+              "text": "养成肌肉记忆：只要看到 $x \\to -\\infty$ 和偶次根号，第一笔先写 $|x| = -x$，或者直接换元 $t = -x \\to +\\infty$，百分百免疫负号错误！"
+            }
+          ],
+          "plain": "x 往负无穷走的时候 x 本身是负数，开根号出来的数必须是正的，所以 √(x²) 等于 -x。"
+        }
+      ],
+      "quick_checks": [
+        {
+          "id": "QC2",
+          "title": "3 秒快检：三阶导非零能直接定拐点吗？（2021–2022 B 卷第十一题）",
+          "lead": "华工 2021–2022 B 卷专门出过一道 6 分证明题考这个结论，3 秒凭直觉判一下！",
+          "prompt": "设 $f(x)$ 在 $x_0$ 处三阶可导，且 $f''(x_0) = 0$，$f'''(x_0) \\neq 0$。则点 $(x_0, f(x_0))$：",
+          "options": [
+            "一定是曲线的拐点",
+            "一定不是拐点",
+            "不一定是拐点，还要看 $f'(x_0)$ 是否为 0"
+          ],
+          "answer": 0,
+          "explanation": "把 $g(x) = f''(x)$ 当作一个函数：已知 $g(x_0)=0$ 且 $g'(x_0)=f'''(x_0) \\neq 0$。若 $g'(x_0)>0$，由导数保号性可知 $g(x)$ 在 $x_0$ 左侧为负、右侧为正（严格变号）；$g'(x_0)<0$ 同理。因此 $f''(x)$ 必然在 $x_0$ 两侧变号，$(x_0, f(x_0))$ 必为拐点！",
+          "plain": "三阶导就是二阶导的斜率：二阶导在 x₀ 处穿过 0 且斜率不为 0，那它肯定一头在 0 下、一头在 0 上，必然变号，所以一定是拐点。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "E2",
+          "title": "例题 2：完整作函数 y = (x+1)³ / (x-1)² 的图形（华工 2021–2022-1 B 卷第五题）",
+          "source": "来自用户材料（华工 2021–2022-1 B 卷真题）",
+          "prompt": "作函数 $y = \\dfrac{(x + 1)^3}{(x - 1)^2}$ 的图形。",
+          "opening": "这道是华工经典作图原题！直接按 6 步模板走，我还教你一个**把分式先拆开再求二阶导**的懒人神技，能省一半化简时间！",
+          "opening_emoji": "🧭",
+          "steps": [
+            {
+              "emoji": "🔍",
+              "board": "**Step 1 定义域与渐近线**：\n- 定义域：$(-\\infty, 1) \\cup (1, +\\infty)$，无奇偶性。\n- 铅直渐近线：$\\lim_{x\\to 1} y = +\\infty \\implies$ **$x = 1$**。\n- 多项式除法拆项：\n$$y = \\frac{x^3+3x^2+3x+1}{x^2-2x+1} = x + 5 + \\frac{12x - 4}{(x-1)^2} = x + 5 + \\frac{12}{x-1} + \\frac{8}{(x-1)^2}$$\n故 $x\\to\\infty$ 时斜渐近线为 **$y = x + 5$**（无水平渐近线）。",
+              "talk": "第一步先搭骨架！分母在 $x=1$ 为零且分子非零，立得铅直渐近线 $x=1$。接着做多项式除法把假分式拆成“整式 + 真分式”，不仅一眼读出斜渐近线 $y = x + 5$，后面求 $y''$ 也会轻松十倍！",
+              "plain": "先做多项式除法，一举两得：既秒出斜渐近线 y=x+5，又把后面的求导变成了极简幂函数求导。"
+            },
+            {
+              "emoji": "✍️",
+              "board": "**Step 2 一阶导数与单调极值**：\n$$y' = \\frac{3(x+1)^2(x-1)^2 - 2(x+1)^3(x-1)}{(x-1)^4} = \\frac{(x+1)^2(x-5)}{(x-1)^3}$$\n驻点：$x = -1$，$x = 5$；间断点 $x = 1$。\n- $(-\\infty, -1)$ 与 $(-1, 1)$：$y' > 0$（单调递增，故 $x=-1$ 非极值点）\n- $(1, 5)$：$y' < 0$（单调递减）\n- $(5, +\\infty)$：$y' > 0$（单调递增）\n**极小值点** $x = 5$，**极小值** $y(5) = \\frac{27}{2}$。",
+              "talk": "看一阶导分子里的 $(x+1)^2$：它是平方恒非负，所以经过 $x = -1$ 时 $y'$ 不会变号！因此 $x=-1$ 只是水平切线点，真正的极值点只有 $x=5$（极小值 $\\frac{27}{2}$）。",
+              "plain": "(x+1)² 恒大于等于 0，不影响符号，所以决定 y' 正负的只有 (x-5) 和 (x-1)³。"
+            },
+            {
+              "emoji": "⚙️",
+              "board": "**Step 3 二阶导数与凹凸拐点**：\n对拆好的 $y = x + 5 + 12(x-1)^{-1} + 8(x-1)^{-2}$ 连求两次导：\n$$y'' = \\frac{24}{(x-1)^3} + \\frac{48}{(x-1)^4} = \\frac{24(x + 1)}{(x - 1)^4}$$\n- $(-\\infty, -1)$：$y'' < 0$（上凸）\n- $(-1, 1)$ 与 $(1, +\\infty)$：$y'' > 0$（下凹）\n**唯一拐点**：$(-1, 0)$。",
+              "talk": "看到拆项的威力了吧！直接对 $12(x-1)^{-1} + 8(x-1)^{-2}$ 求两次导，两秒得出 $y'' = \\frac{24(x+1)}{(x-1)^4}$。分母偶次方恒正，所以只在 $x=-1$ 处变号，拐点是 $(-1, 0)$。",
+              "plain": "如果直接对分式 y' 用商的求导法则很容易算乱，先拆成 (x-1) 的负幂次求二阶导超级清爽。"
+            },
+            {
+              "emoji": "✅",
+              "board": "**Step 4 汇总表与关键点连线**：\n| 区间/点 | $(-\\infty,-1)$ | $-1$ | $(-1,1)$ | $1$ | $(1,5)$ | $5$ | $(5,+\\infty)$ |\n| --- | --- | --- | --- | --- | --- | --- | --- |\n| $y'$ | $+$ | $0$ | $+$ | 不存在 | $-$ | $0$ | $+$ |\n| $y''$ | $-$ | $0$ | $+$ | 不存在 | $+$ | $+$ | $+$ |\n| 形态 | ↗凸 | 拐点 $(-1,0)$ | ↗凹 | 铅直渐近线 | ↘凹 | 极小 $(5,\\frac{27}{2})$ | ↗凹 |\n\n补充截距点 $(0, 1)$，画出两条虚线渐近线即可完成草图。",
+              "diagram": {
+                "title": "y = (x+1)³ / (x-1)² 规范草图",
+                "caption": "虚线为铅直渐近线 x=1 与斜渐近线 y=x+5；左支穿过拐点 (-1,0) 与 (0,1) 冲向 +∞；右支从 +∞ 降到极小值点 (5, 13.5) 再贴近 y=x+5。",
+                "default_open": true,
+                "svg": "<svg viewBox='0 0 420 260' role='img' aria-label='函数 y=(x+1)^3/(x-1)^2 草图'><rect x='0' y='0' width='420' height='260' rx='10' style='fill:var(--surface);'/><line x1='24' y1='190' x2='396' y2='190' style='stroke:var(--muted);stroke-width:1.4;'/><line x1='150' y1='18' x2='150' y2='244' style='stroke:var(--muted);stroke-width:1.4;'/><line x1='172' y1='18' x2='172' y2='244' stroke-dasharray='5 4' style='stroke:var(--warn);stroke-width:1.7;'/><line x1='30' y1='218' x2='384' y2='36' stroke-dasharray='5 4' style='stroke:var(--warn);stroke-width:1.7;'/><path d='M 36 226 C 72 204 106 191 128 190 C 142 189 152 182 158 164 C 165 138 168 90 170 26' fill='none' style='stroke:var(--accent);stroke-width:2.6;'/><path d='M 176 26 C 180 86 196 124 260 124 C 306 124 342 94 388 54' fill='none' style='stroke:var(--accent);stroke-width:2.6;'/><circle cx='128' cy='190' r='4.2' style='fill:var(--warn);'/><circle cx='150' cy='183' r='3.5' style='fill:var(--text);'/><circle cx='260' cy='124' r='4.2' style='fill:var(--warn);'/><text x='178' y='34' font-size='11' style='fill:var(--warn);'>x = 1</text><text x='324' y='44' font-size='11' style='fill:var(--warn);'>y = x + 5</text><text x='86' y='178' font-size='10.5' style='fill:var(--text);'>拐点(-1,0)</text><text x='244' y='142' font-size='10.5' style='fill:var(--text);'>极小(5, 27/2)</text><text x='154' y='204' font-size='10' style='fill:var(--muted);'>O</text></svg>"
+              },
+              "talk": "把表格和草图对照看一下：左支在 $(-1, 0)$ 处水平扭了一下腰（既是驻点又是拐点），过了 $(0, 1)$ 就贴着 $x=1$ 冲上 $+\\infty$；右支在 $x=5$ 落到碗底 $(5, \\frac{27}{2})$ 再贴着斜渐近线 $y=x+5$ 往上走。满分到手！",
+              "plain": "表格里的每个箭头和凹凸标记都和草图一一对应，画完顺手核对一下趋势是否自洽。"
+            }
+          ],
+          "check": "核对当 $x\\to +\\infty$ 时 $\\frac{12}{x-1} > 0$，曲线位于斜渐近线 $y=x+5$ 上方；当 $x\\to -\\infty$ 时 $\\frac{12}{x-1} < 0$，曲线位于斜渐近线下方，与草图完全一致。",
+          "boundaries": "若分母改成 $(x-1)$（一次），则 $x\\to 1^-$ 和 $x\\to 1^+$ 会分别趋向 $-\\infty$ 和 $+\\infty$，草图两支走向相反。"
+        }
+      ],
+      "exercises": [
+        {
+          "id": "Q3",
+          "type": "独立变式题",
+          "source": "来自用户材料（华工 2022–2023-1 B 卷第 10 题同源）",
+          "prompt": "求函数 $f(x) = \\sqrt{x^2 + 2x} - x$ 的全部水平渐近线与斜渐近线（注意分别讨论 $x \\to +\\infty$ 与 $x \\to -\\infty$）。",
+          "comparison": "含偶次根号 $\\sqrt{x^2+2x}$，正负无穷两侧渐近线类型完全不同，专治漏分正负无穷与开根号漏负号。",
+          "hints": [
+            "提示 1：当 $x \\to +\\infty$ 时，直接分子有理化求 $\\lim_{x\\to +\\infty} (\\sqrt{x^2+2x} - x)$，看是否有水平渐近线。",
+            "提示 2：当 $x \\to -\\infty$ 时，$\\sqrt{x^2+2x} = |x|\\sqrt{1+\\frac{2}{x}} = -x\\sqrt{1+\\frac{2}{x}}$，先求 $k = \\lim_{x\\to -\\infty} \\frac{f(x)}{x}$，再对 $f(x)-kx$ 分子有理化求 $b$。"
+          ],
+          "solution": [
+            "1. **当 $x \\to +\\infty$ 时**：\n$$\\lim_{x\\to +\\infty} (\\sqrt{x^2+2x} - x) = \\lim_{x\\to +\\infty} \\frac{2x}{\\sqrt{x^2+2x} + x} = \\lim_{x\\to +\\infty} \\frac{2}{\\sqrt{1+\\frac{2}{x}} + 1} = 1$$\n故当 $x \\to +\\infty$ 时，有**水平渐近线 $y = 1$**（该侧无斜渐近线）。",
+            "2. **当 $x \\to -\\infty$ 时**：由于 $x < 0$，有 $\\sqrt{x^2} = -x$，先求斜率：\n$$k = \\lim_{x\\to -\\infty} \\frac{\\sqrt{x^2+2x} - x}{x} = \\lim_{x\\to -\\infty} \\left(-\\sqrt{1+\\frac{2}{x}} - 1\\right) = -2$$\n再求截距：\n$$b = \\lim_{x\\to -\\infty} [f(x) - (-2x)] = \\lim_{x\\to -\\infty} (\\sqrt{x^2+2x} + x) = \\lim_{x\\to -\\infty} \\frac{2x}{\\sqrt{x^2+2x} - x} = \\lim_{x\\to -\\infty} \\frac{2}{-\\sqrt{1+\\frac{2}{x}} - 1} = -1$$\n故当 $x \\to -\\infty$ 时，有**斜渐近线 $y = -2x - 1$**。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "U3",
+      "title": "单元 3：平面曲线的曲率、曲率半径与曲率圆（K15）",
+      "explanation": [
+        {
+          "title": "曲率公式与曲率圆：把“有多弯”变成一个数",
+          "board": [
+            {
+              "label": "两套必背曲率公式（衔接笔记 3.6.4）",
+              "content": "- **直角坐标 $y = f(x)$**：\n$$K = \\frac{==|y''|==}{(1 + y'^2)^{==3/2==}}$$\n- **参数方程 $x = x(t), y = y(t)$**：\n$$K = \\frac{|x'(t)y''(t) - x''(t)y'(t)|}{[x'(t)^2 + y'(t)^2]^{3/2}}$$",
+              "step": 1,
+              "accent": true
+            },
+            {
+              "label": "曲率半径与曲率圆（衔接笔记 3.6.5）",
+              "content": "- **曲率半径**：$R = \\dfrac{1}{K}$（圆越紧弯得越狠，半径越小、曲率越大）。\n- **曲率圆三要素**：过切点 $M(x_0, y_0)$、在 $M$ 处法线上且偏向曲线 ==凹侧（$y''$ 指向的一侧）==、半径为 $R = 1/K$。\n- **特例（切线水平 $y'=0$ 时）**：曲率中心就在切点正上方或正下方，即 ==$(x_0, y_0 \\pm R)$==（$y''>0$ 取 $+$，$y''<0$ 取 $-$）。",
+              "step": 2
+            }
+          ],
+          "dialogue": [
+            {
+              "role": "teacher",
+              "emoji": "💡",
+              "text": "你的笔记 `3.6.1–3.6.5` 已经画得很直观了：曲率就是单位弧长转过的角度。公式里分子是 $|y''|$（管弯曲速度），分母是 $(1+y'^2)^{3/2}$——记住指数是 **$3/2$**，不是 $1/2$！",
+              "cta": "曲率圆怎么快速找圆心？",
+              "board_step": 1
+            },
+            {
+              "role": "teacher",
+              "emoji": "🎯",
+              "text": "考试里 90% 的曲率圆题都会选在**极值点或顶点**（也就是 $y'=0$ 的点）！这时切线是水平的，法线就是竖直线，圆心横坐标不变，纵坐标直接沿着碗开口方向走一个半径 $R$ 就行，根本不用背复杂的曲率中心总公式！",
+              "board_step": 2
+            }
+          ],
+          "plain": "曲率圆就是贴在曲线某一点上“弯得一模一样”的圆：圆越小说明弯越急（K=1/R）；在顶点处圆心就在正上方（碗朝上）或正下方（伞朝下）。",
+          "takeaway": "K = |y''| / (1+y'²)^(3/2)，R = 1/K，极值点圆心直接竖直平移 R。"
+        }
+      ],
+      "widgets": [
+        {
+          "title": "交互实验：抛物线 y = ax² 上移动切点观察曲率圆",
+          "caption": "拖动滑块改变抛物线开口系数 a 和切点横坐标 x₀，观察曲率半径 R 如何随斜率变大而急剧增大",
+          "dialogue": [
+            {
+              "role": "teacher",
+              "emoji": "🎛️",
+              "text": "动手玩一下左边黑板！先把 `x₀` 拉到 `0.0`，看看顶点处 $y'=0$，曲率圆紧紧贴在碗底正上方，半径最小（$R = \\frac{1}{2a}$）。",
+              "cta": "往旁边拖 x₀ 试试",
+              "plain": "顶点处 y'=0，分母 (1+y'²)^(3/2) 最小为 1，所以抛物线在顶点最弯。"
+            },
+            {
+              "role": "tip",
+              "emoji": "👀",
+              "text": "现在把 `x₀` 往左右拉大：虽然抛物线的 $y'' = 2a$ 始终不变，但因为斜率 $y'=2ax_0$ 变大了，分母 $(1+y'^2)^{3/2}$ 飞速暴涨，曲率迅速变小，虚线曲率圆瞬间变超大！"
+            }
+          ],
+          "plain": "拖动 x₀ 离开原点，即使二阶导 y'' 不变，曲线变陡（y' 变大）也会让曲率变小、曲率圆变大。",
+          "html": "<div id='w-curv-box' style='display:flex;flex-direction:column;gap:10px;'>\n  <div style='display:flex;flex-wrap:wrap;gap:12px;align-items:center;'>\n    <label style='font-size:0.88rem;color:var(--text);'>开口 a：<input id='wc-a' type='range' min='0.25' max='1.5' step='0.05' value='0.5' style='vertical-align:middle;accent-color:var(--accent);width:96px;'></label>\n    <label style='font-size:0.88rem;color:var(--text);'>切点 x₀：<input id='wc-x' type='range' min='-1.6' max='1.6' step='0.05' value='0' style='vertical-align:middle;accent-color:var(--accent);width:110px;'></label>\n  </div>\n  <div id='wc-readout' style='font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:0.84rem;color:var(--text);background:var(--surface);padding:6px 10px;border-radius:8px;border:1px solid var(--border);'></div>\n  <svg id='wc-svg' viewBox='0 0 420 230' role='img' aria-label='抛物线曲率圆交互示意图' style='width:100%;max-width:520px;background:var(--surface);border:1px solid var(--border);border-radius:10px;'>\n    <line x1='20' y1='195' x2='400' y2='195' style='stroke:var(--muted);stroke-width:1.2;'/>\n    <line x1='210' y1='15' x2='210' y2='215' style='stroke:var(--muted);stroke-width:1.2;'/>\n    <path id='wc-curve' fill='none' style='stroke:var(--accent);stroke-width:2.5;'/>\n    <circle id='wc-circle' fill='none' stroke-dasharray='5 4' style='stroke:var(--warn);stroke-width:2;'/>\n    <line id='wc-norm' style='stroke:var(--warn);stroke-width:1.4;stroke-opacity:0.75;'/>\n    <circle id='wc-center' r='3.5' style='fill:var(--warn);'/>\n    <circle id='wc-pt' r='4.8' style='fill:var(--accent);'/>\n  </svg>\n  <script>\n    (() => {\n      const sa = document.getElementById('wc-a');\n      const sx = document.getElementById('wc-x');\n      const out = document.getElementById('wc-readout');\n      const curve = document.getElementById('wc-curve');\n      const circ = document.getElementById('wc-circle');\n      const norm = document.getElementById('wc-norm');\n      const ctr = document.getElementById('wc-center');\n      const pt = document.getElementById('wc-pt');\n      const ox = 210, oy = 195, sc = 56;\n      const px = x => ox + x * sc;\n      const py = y => oy - y * sc;\n      function update() {\n        const a = parseFloat(sa.value);\n        const x0 = parseFloat(sx.value);\n        const y0 = a * x0 * x0;\n        const yp = 2 * a * x0;\n        const ypp = 2 * a;\n        const denom = Math.pow(1 + yp * yp, 1.5);\n        const K = Math.abs(ypp) / denom;\n        const R = 1 / K;\n        const cx = x0 - yp * (1 + yp * yp) / ypp;\n        const cy = y0 + (1 + yp * yp) / ypp;\n        let d = '';\n        for (let i = -32; i <= 32; i++) {\n          const x = i * 0.1;\n          const y = a * x * x;\n          d += (i === -32 ? 'M ' : ' L ') + px(x).toFixed(1) + ' ' + py(y).toFixed(1);\n        }\n        curve.setAttribute('d', d);\n        pt.setAttribute('cx', px(x0).toFixed(1));\n        pt.setAttribute('cy', py(y0).toFixed(1));\n        ctr.setAttribute('cx', px(cx).toFixed(1));\n        ctr.setAttribute('cy', py(cy).toFixed(1));\n        circ.setAttribute('cx', px(cx).toFixed(1));\n        circ.setAttribute('cy', py(cy).toFixed(1));\n        circ.setAttribute('r', (R * sc).toFixed(1));\n        norm.setAttribute('x1', px(x0).toFixed(1));\n        norm.setAttribute('y1', py(y0).toFixed(1));\n        norm.setAttribute('x2', px(cx).toFixed(1));\n        norm.setAttribute('y2', py(cy).toFixed(1));\n        out.textContent = `a=${a.toFixed(2)}, x₀=${x0.toFixed(2)} | y'=${yp.toFixed(2)}, y''=${ypp.toFixed(2)} | K=${K.toFixed(3)}, R=${R.toFixed(2)}`;\n      }\n      sa.addEventListener('input', update);\n      sx.addEventListener('input', update);\n      update();\n    })();\n  </script>\n</div>"
+        }
+      ],
+      "pitfalls": [
+        {
+          "title": "已知曲率圆方程反求曲率，千万别去反解抛物线系数！",
+          "trap": "看到“抛物线 $y=ax^2+bx+c$ 在 $(1,2)$ 的曲率圆为 $x^2+y^2-x-5y+6=0$”，试图列方程组先求 $a, b, c$ 再代曲率公式，白白浪费 5 分钟。",
+          "fix": "曲线在切点处的曲率 ==就是曲率圆的曲率 $1/R$==！\n直接把圆方程配方成 $(x-x_c)^2 + (y-y_c)^2 = R^2$，读出半径 $R$，立得 ==$K = \\dfrac{1}{R}$==，10 秒秒杀！",
+          "dialogue": [
+            {
+              "role": "warn",
+              "emoji": "🚨",
+              "text": "华工 2023–2024-1 B 卷第 4 题就是这么出题吓人的！故意放一个带三个未知数 $a,b,c$ 的抛物线，其实它们全是障眼法。"
+            },
+            {
+              "role": "tip",
+              "emoji": "✨",
+              "text": "不管曲线是谁，只要题目给了曲率圆方程，配方读出半径 $R$，取个倒数 $K = 1/R$ 直接填答案！"
+            }
+          ],
+          "plain": "曲率圆的半径就是曲率半径 R，所以曲率 K = 1/R，根本不用管原来的曲线方程长什么样。"
+        }
+      ],
+      "quick_checks": [
+        {
+          "id": "QC3",
+          "title": "3 秒快检：曲率圆反推曲率（华工 2023–2024-1 B 卷第 4 题）",
+          "lead": "立刻拿华工真题练手！把圆方程心算配个方，小心别把 $R$ 和 $K$ 写反啦！",
+          "prompt": "已知抛物线 $y = ax^2 + bx + c$ 在点 $(1, 2)$ 的曲率圆方程为 $x^2 + y^2 - x - 5y + 6 = 0$，则曲线在点 $(1, 2)$ 处的曲率 $K$ 等于：",
+          "options": [
+            "$\\dfrac{\\sqrt{2}}{2}$",
+            "$\\sqrt{2}$",
+            "$2$",
+            "$\\dfrac{1}{2}$"
+          ],
+          "answer": 1,
+          "explanation": "配方得 $\\left(x - \\frac{1}{2}\\right)^2 + \\left(y - \\frac{5}{2}\\right)^2 = \\frac{1}{4} + \\frac{25}{4} - 6 = \\frac{1}{2}$，故曲率半径 $R = \\sqrt{\\frac{1}{2}} = \\frac{\\sqrt{2}}{2}$，曲率 $K = \\frac{1}{R} = \\sqrt{2}$。",
+          "plain": "配方右边算出 R² = 1/2，所以 R = √2/2，再取倒数得曲率 K = √2。"
+        }
+      ],
+      "exercises": [
+        {
+          "id": "Q4",
+          "type": "独立变式题",
+          "source": "新编题（K15 高频题型）",
+          "prompt": "求曲线 $y = \\ln x$（$x > 0$）上曲率最大的点坐标，并求该点处的最大曲率 $K_{\\max}$。",
+          "comparison": "把曲率公式与单元 1 的“求导找唯一驻点最值”结合在一起，是曲率大题最经典的考法。",
+          "hints": [
+            "提示 1：先算 $y' = \\frac{1}{x}$，$y'' = -\\frac{1}{x^2}$，代入直角坐标曲率公式并化简为 $K(x) = \\frac{x}{(x^2 + 1)^{3/2}}$（注意 $x > 0$）。",
+            "提示 2：对 $K(x)$ 求导令 $K'(x) = 0$，求出 $(0, +\\infty)$ 内的唯一驻点并验证左右单调性。"
+          ],
+          "solution": [
+            "1. $y' = \\frac{1}{x}$，$y'' = -\\frac{1}{x^2}$（$x > 0$）。",
+            "2. 代入曲率公式：\n$$K(x) = \\frac{|-1/x^2|}{(1 + 1/x^2)^{3/2}} = \\frac{1/x^2}{(x^2 + 1)^{3/2} / x^3} = \\frac{x}{(x^2 + 1)^{3/2}}$$",
+            "3. 求导找最大值点：\n$$K'(x) = \\frac{(x^2 + 1)^{3/2} - x \\cdot \\frac{3}{2}(x^2 + 1)^{1/2} \\cdot 2x}{(x^2 + 1)^3} = \\frac{1 - 2x^2}{(x^2 + 1)^{5/2}}$$",
+            "4. 令 $K'(x) = 0$，在 $x > 0$ 内得唯一驻点 $x = \\frac{\\sqrt{2}}{2}$。当 $0 < x < \\frac{\\sqrt{2}}{2}$ 时 $K'(x)>0$，当 $x > \\frac{\\sqrt{2}}{2}$ 时 $K'(x)<0$，故此点曲率最大。",
+            "5. 对应纵坐标 $y = \\ln\\frac{\\sqrt{2}}{2} = -\\frac{1}{2}\\ln 2$，最大曲率点为 $\\left(\\frac{\\sqrt{2}}{2}, -\\frac{1}{2}\\ln 2\\right)$；最大曲率 $K_{\\max} = \\frac{\\sqrt{2}/2}{(3/2)^{3/2}} = \\frac{2\\sqrt{3}}{9}$。"
+          ]
+        }
+      ]
+    }
+  ],
+  "mixed_exercises": [
+    {
+      "id": "M1",
+      "type": "跨单元综合题（P2 收官验收）",
+      "source": "新编题（K14 + K15 综合）",
+      "prompt": "设函数 $f(x) = \\dfrac{x^2}{x - 1}$：\n1. 求曲线 $y = f(x)$ 的全部渐近线；\n2. 求 $f(x)$ 的单调区间与极值；\n3. 求曲线在**极小值点**处的曲率 $K$ 与曲率圆方程。",
+      "comparison": "把渐近线、单调极值、二阶导凹凸方向与极值点曲率圆串成一道完整的阶段二收官大题。",
+      "hints": [
+        "提示 1：先拆项 $f(x) = \\frac{(x^2-1)+1}{x-1} = x + 1 + \\frac{1}{x-1}$，渐近线和各阶导数都会瞬间变简单。",
+        "提示 2：在极小值点处 $f'(x_0) = 0$ 且 $f''(x_0) > 0$（凹，曲率圆在切点正上方），曲率中心为 $(x_0, y_0 + R)$。"
+      ],
+      "solution": [
+        "1. **渐近线**：定义域 $x \\neq 1$，拆项得 $f(x) = x + 1 + \\frac{1}{x - 1}$。\n   - $\\lim_{x\\to 1} f(x) = \\infty \\implies$ 铅直渐近线 $x = 1$；\n   - $\\lim_{x\\to \\infty} [f(x) - (x + 1)] = 0 \\implies$ 斜渐近线 $y = x + 1$（无水平渐近线）。",
+        "2. **单调区间与极值**：$f'(x) = 1 - \\frac{1}{(x-1)^2} = \\frac{x(x-2)}{(x-1)^2}$，驻点 $x = 0, 2$。\n   - 递增区间：$(-\\infty, 0)$，$(2, +\\infty)$；递减区间：$(0, 1)$，$(1, 2)$。\n   - 极大值点 $x = 0$，极大值 $f(0) = 0$；**极小值点 $x = 2$，极小值 $f(2) = 4$**。",
+        "3. **极小值点 $(2, 4)$ 处的曲率与曲率圆**：\n   - $f''(x) = \\frac{2}{(x-1)^3}$，故 $f'(2) = 0$，$f''(2) = 2 > 0$（曲线在此处下凹）。\n   - 曲率 $K = \\frac{|f''(2)|}{(1 + 0^2)^{3/2}} = 2$，曲率半径 $R = \\frac{1}{2}$。\n   - 因切线水平且曲线下凹，曲率中心在 $(2, 4)$ 正上方距离 $R = \\frac{1}{2}$ 处，即 $\\left(2, \\frac{9}{2}\\right)$。\n   - 曲率圆方程为：$(x - 2)^2 + \\left(y - \\frac{9}{2}\\right)^2 = \\frac{1}{4}$。"
+      ]
+    }
+  ],
+  "review_points": [
+    "极值候选点 = 驻点 + 不可导点；极值点只写横坐标 $x_0$，拐点写坐标 $(x_0, f(x_0))$。",
+    "实际最值四步走：建式 → 定域 → 唯一驻点 → 补一句单调性封口（遇正函数带根号可平方去根号）。",
+    "斜渐近线 $k=\\lim \\frac{f(x)}{x}$、$b=\\lim(f(x)-kx)$，遇根号/指数/反三角必须分 $x\\to +\\infty$ 与 $x\\to -\\infty$，且 $x\\to -\\infty$ 时 $\\sqrt{x^2} = -x$。",
+    "曲率 $K = \\frac{|y''|}{(1+y'^2)^{3/2}}$，$R = 1/K$；已知曲率圆方程反求曲率直接配方读半径 $R$。"
+  ]
+}
