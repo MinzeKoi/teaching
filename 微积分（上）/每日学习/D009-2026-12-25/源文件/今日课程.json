@@ -1,0 +1,584 @@
+{
+  "kind": "day",
+  "doc_id": "scut-calc1-D009-2026-12-25",
+  "title": "D009：【补笔记缺口】基本积分表、第一换元（凑微分）与手速拉练",
+  "date": "2026-12-25",
+  "mode": "复习 + 笔记缺口补齐（P3 阶段三开篇）",
+  "duration": "90–120 分钟",
+  "goals": [
+    "【补齐 4.1 缺口】补全笔记 4.1.1 缺失的 10 个高频积分公式（含 $\\ln|x|$、三角四姐妹与含 $a^2$ 四巨头），做到无查表默写",
+    "【补齐 4.2 缺口】建立第一换元（凑微分）8 大高频识别信号，实现常见结构 10 秒内识别、不漏系数与负号",
+    "吃透分段连续函数原函数的连续拼接写法（$C_1, C_2$ 分设再粘合），并养成每题 2 秒求导验算的考场习惯"
+  ],
+  "prerequisites": [
+    "基本求导公式与复合函数链式法则（K07）",
+    "个人笔记 4.1.1 常见积分表（前 12 个基础公式）",
+    "函数连续性与分段点左右极限（K05）"
+  ],
+  "completion_criteria": "刷完本节卡片并完成全部 6 道实战题（Q1–Q5 + M1）；另在纸面限时 25 分钟连刷同步练习册 10 道凑微分基础/中档题并逐题求导自检。",
+  "map": {
+    "title": "P3 开篇日 · 4 步通关路线",
+    "steps": [
+      {
+        "title": "补缺口：24 积分表",
+        "detail": "补全笔记 4.1.1 缺失公式 + 拆项直接积分"
+      },
+      {
+        "title": "补缺口：第一换元",
+        "detail": "8 大凑微分信号 + 华工真题同源结构"
+      },
+      {
+        "title": "分段原函数拼接",
+        "detail": "分设 C₁/C₂ + 连续粘合 + 2 秒求导验算"
+      },
+      {
+        "title": "6 题梯度验收",
+        "detail": "Q1–Q5 分层练手 + M1 综合收口"
+      }
+    ]
+  },
+  "intro_dialogue": [
+    {
+      "role": "teacher",
+      "emoji": "👋",
+      "text": "欢迎正式跨入 **P3 积分阶段**！昨天 D008 咱们顺利收掉了第 3 章，不过也揪出了一个共同老毛病——大方向都对，细节（负号、分母平方）容易漏。到了不定积分，这个好习惯正好派上大用场：**每算完一题，花 2 秒求导验算，当场把系数和负号抓出来！**"
+    },
+    {
+      "role": "teacher",
+      "emoji": "🛠️",
+      "text": "我核对过你的 Gemini Notebook：笔记 `4.1.1` 只记了前 12 个最基础的积分公式，缺了 $\\ln|x|$、$\\tan/\\sec$ 和含 $a^2$ 的四巨头，而且 `4.2 第一换元（凑微分）` 整节还是空白。今天咱们一鼓作气把这两块缺口全补齐，再拿下分段原函数拼接和 6 道梯度题！"
+    }
+  ],
+  "units": [
+    {
+      "id": "U1",
+      "title": "单元 1：【补缺口 4.1】原函数概念与 24 个基本积分表补全（K16）",
+      "explanation": [
+        {
+          "title": "为什么你的笔记 4.1.1 必须补齐这 6 个初等积分公式？",
+          "board": [
+            {
+              "label": "原函数与不定积分的互逆关系",
+              "content": "若区间 $I$ 上 $F'(x) = f(x)$，则称 $F(x)$ 为 $f(x)$ 的一个原函数，全体原函数记作：\n$$\\int f(x)\\,dx = F(x) + C$$\n核心互逆（先积后导消 $C$，先导后积留 $C$）：\n- $\\left(\\int f(x)\\,dx\\right)' = f(x)$\n- $\\int F'(x)\\,dx = F(x) + C$",
+              "step": 1,
+              "accent": true
+            },
+            {
+              "label": "补齐笔记 4.1.1 缺失的 6 个核心公式",
+              "content": "1. $\\int \\dfrac{1}{x}\\,dx = $ ==$\\ln|x| + C$==（注意绝对值！）\n2. $\\int e^x\\,dx = e^x + C$\n3. $\\int \\tan x\\,dx = $ ==$-\\ln|\\cos x| + C$==，$\\quad \\int \\cot x\\,dx = \\ln|\\sin x| + C$\n4. $\\int \\sec x\\,dx = $ ==$\\ln|\\sec x + \\tan x| + C$==，$\\quad \\int \\csc x\\,dx = \\ln|\\csc x - \\cot x| + C$",
+              "step": 2
+            }
+          ],
+          "dialogue": [
+            {
+              "role": "teacher",
+              "emoji": "🔎",
+              "text": "求导是从山坡高度算坡度，不定积分就是**倒着放电影**——已知每一点的坡度 $f(x)$，把整条曲线 $F(x)$ 还原出来。因为整条曲线上下平移都不改变坡度，所以结果尾巴上永远要拖一个任意常数 $+C$。",
+              "cta": "笔记 4.1.1 具体少了哪几个？",
+              "board_step": 1
+            },
+            {
+              "role": "teacher",
+              "emoji": "📋",
+              "text": "你原来的 `4.1.1` 里写到了幂函数 $x^a$（$a\\neq -1$）、$a^x$、$\\sin/\\cos/\\sec^2/\\csc^2$，唯独漏了 $a=-1$ 的 $\\int \\frac{1}{x}dx = \\ln|x|+C$，以及三角四姐妹 $\\tan, \\cot, \\sec, \\csc$。这几个在后面换元和分部积分里天天碰面，今天必须刻进肌肉记忆。",
+              "cta": "tan 和 sec 这俩怎么记不混？",
+              "board_step": 2
+            },
+            {
+              "role": "tip",
+              "emoji": "💡",
+              "text": "$\\tan x = \\frac{\\sin x}{\\cos x}$，分母导数带负号所以是 $-\\ln|\\cos x|+C$；$\\sec x$ 记住“**加号配正切**” $\\ln|\\sec x + \\tan x|+C$，$\\csc x$ 记住“**减号配余切**” $\\ln|\\csc x - \\cot x|+C$。"
+            }
+          ],
+          "plain": "不定积分就是求导的倒放，因为上下平移不改斜率，所以末尾必须加 +C；补齐 1/x 和 tan/cot/sec/csc 这 6 个公式，后面算积分才不会卡壳。",
+          "analogy": "知道每一秒的车速（导数）反推位置曲线（原函数），曲线形状唯一确定，但出发点在哪（常数 C）可以是任意高度。",
+          "takeaway": "先积后导还原原函数本身，先导后积末尾必留 +C；笔记 4.1.1 补齐 ln|x| 与三角四姐妹。"
+        },
+        {
+          "title": "含 a² 的 4 个考场高频表公式 + 直接拆项变形",
+          "board": [
+            {
+              "label": "含 $a^2$（$a > 0$）四巨头（必须脱口而出）",
+              "content": "1. $\\int \\dfrac{dx}{a^2 + x^2} = $ ==$\\dfrac{1}{a}\\arctan\\dfrac{x}{a} + C$==\n2. $\\int \\dfrac{dx}{x^2 - a^2} = $ ==$\\dfrac{1}{2a}\\ln\\left|\\dfrac{x-a}{x+a}\\right| + C$==\n3. $\\int \\dfrac{dx}{\\sqrt{a^2 - x^2}} = $ ==$\\arcsin\\dfrac{x}{a} + C$==（**没有 $\\dfrac{1}{a}$！**）\n4. $\\int \\dfrac{dx}{\\sqrt{x^2 \\pm a^2}} = \\ln\\left|x + \\sqrt{x^2 \\pm a^2}\\right| + C$",
+              "step": 1,
+              "accent": true
+            },
+            {
+              "label": "直接积分三大变形（先化简再套表）",
+              "content": "- **假分式拆项**：分子次数 $\\ge$ 分母次数时，先凑分母把多项式拆出来（如 $\\frac{x^2+3}{x^2+1} = 1 + \\frac{2}{x^2+1}$）\n- **三角平方降阶/转化**：$\\tan^2 x = \\sec^2 x - 1$，$\\cot^2 x = \\csc^2 x - 1$，$\\cos^2 x = \\frac{1+\\cos 2x}{2}$\n- **简单裂项**：$\\frac{1}{x(x+1)} = \\frac{1}{x} - \\frac{1}{x+1}$",
+              "step": 2
+            }
+          ],
+          "dialogue": [
+            {
+              "role": "teacher",
+              "emoji": "⚡",
+              "text": "除了刚才那 6 个，考场上最能帮你省出 3 分钟的就是左边这 **4 个含 $a^2$ 的公式**。以前遇到 $\\int \\frac{dx}{x^2+4}$ 你可能还要慢慢提 4 再换元，现在直接认出 $a=2$，一秒写出 $\\frac{1}{2}\\arctan\\frac{x}{2}+C$！",
+              "cta": "第 1 个和第 3 个系数老记混怎么办？",
+              "board_step": 1
+            },
+            {
+              "role": "warn",
+              "emoji": "🚨",
+              "text": "用**量纲（次数）心算**永不记混：$\\frac{dx}{a^2+x^2}$ 分子一次、分母二次，整体是 $a^{-1}$ 量级，所以前面**有** $\\frac{1}{a}$；而 $\\frac{dx}{\\sqrt{a^2-x^2}}$ 分子分母都是一次，量纲抵消，所以 $\\arcsin\\frac{x}{a}$ 前面**没有** $\\frac{1}{a}$！",
+              "cta": "直接积分题还有啥常用套路？",
+              "board_step": 2
+            },
+            {
+              "role": "teacher",
+              "emoji": "🔧",
+              "text": "遇到看起来不能直接套表的式子，先别急着换元，看看能不能**拆分子**或者用 **$\\tan^2 x = \\sec^2 x - 1$** 这种恒等式一秒变回基本表——昨天 D008 咱们就吃过假分式先拆项的甜头！"
+            }
+          ],
+          "plain": "含 a² 的 4 个公式里，arctan 前面有 1/a，arcsin 前面没有 1/a（看分子分母次数就能秒判）；假分式和 tan²/cot² 先拆开就能直接套表。",
+          "takeaway": "arctan 带 1/a，arcsin 不带 1/a；假分式先拆项，tan²/cot² 变 sec²-1 / csc²-1。"
+        }
+      ],
+      "pitfalls": [
+        {
+          "title": "基本积分表三大扣分雷区",
+          "trap": "1. 算完大题太开心，末尾漏写 $+C$（填空题全扣，大题扣 1 分）；\n2. $\\int \\frac{1}{x}dx$ 直接写成 $\\ln x + C$ 漏掉绝对值（当 $x<0$ 时无意义）；\n3. $\\int \\frac{dx}{\\sqrt{a^2-x^2}}$ 顺手写成 $\\frac{1}{a}\\arcsin\\frac{x}{a}+C$（多乘了一个 $\\frac{1}{a}$）。",
+          "fix": "- 不定积分交卷前**三查**：一查 ==$+C$==，二查 ==$\\ln|u|$ 绝对值==（仅当 $u$ 恒正如 $1+x^2, 1+e^x$ 时才可去绝对值），三查 ==2 秒求导验算==！",
+          "dialogue": [
+            {
+              "role": "warn",
+              "emoji": "⚠️",
+              "text": "这三条是最冤的“会做但丢分”。特别是第 3 条，只要你写完 $\\frac{1}{a}\\arcsin\\frac{x}{a}$ 后花 2 秒心算求个导，发现多出来一个 $\\frac{1}{a}$，当场就能抓包！"
+            },
+            {
+              "role": "tip",
+              "emoji": "🛡️",
+              "text": "如果对数里面是 $1+x^2$、$1+e^x$、$2+\\sin x$ 这种**恒大于 0** 的式子，写成 $\\ln(1+x^2)$ 没问题；但只要正负不定（比如 $x$、$\\cos x$、$x-1$），务必老老实实加绝对值 $\\ln|\\cdot|$。"
+            }
+          ],
+          "plain": "写完不定积分固定做三查：+C 写了没、ln 里面不恒正加绝对值了没、求个导系数对不对。"
+        }
+      ],
+      "quick_checks": [
+        {
+          "id": "QC1",
+          "title": "3 秒快检：含 a² 积分系数陷阱",
+          "lead": "用刚才的“量纲心算法”或 2 秒求导，秒选正确答案！",
+          "prompt": "不定积分 $\\displaystyle\\int \\frac{1}{\\sqrt{4 - x^2}}\\,dx$ 等于：",
+          "options": [
+            "$\\dfrac{1}{2}\\arcsin\\dfrac{x}{2} + C$",
+            "$\\arcsin\\dfrac{x}{2} + C$",
+            "$\\dfrac{1}{2}\\arctan\\dfrac{x}{2} + C$",
+            "$\\arcsin\\dfrac{x}{2}$"
+          ],
+          "answer": 1,
+          "explanation": "套用 $\\int \\frac{dx}{\\sqrt{a^2-x^2}} = \\arcsin\\frac{x}{a} + C$（$a=2$，前面**没有** $\\frac{1}{a}$），且不定积分末尾必须带 $+C$。求导验证：$\\left(\\arcsin\\frac{x}{2}\\right)' = \\frac{1}{\\sqrt{1-(x/2)^2}}\\cdot\\frac{1}{2} = \\frac{1}{\\sqrt{4-x^2}}$。",
+          "plain": "arcsin(x/2) 求导自带一个 1/2，正好和根号里提出来的 2 抵消，所以前面不能再乘 1/2，也别忘了 +C。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "E1",
+          "title": "例题 1：假分式拆项与三角平方直接积分",
+          "source": "新编题（K16 直接积分热身）",
+          "prompt": "求下列不定积分：(1) $\\displaystyle\\int \\frac{x^2 + 3}{x^2 + 1}\\,dx$；(2) $\\displaystyle\\int \\tan^2 x\\,dx$。",
+          "opening": "这两道题都不需要换元！先观察它们的“障碍”在哪：第 (1) 题分子分母都是 $x^2$ 同次，第 (2) 题表里没有 $\\tan^2 x$ 但有 $\\sec^2 x$——咱们一步步拆开。",
+          "opening_emoji": "🧭",
+          "steps": [
+            {
+              "emoji": "✂️",
+              "board": "(1) 分子凑分母拆项：\n$$\\frac{x^2 + 3}{x^2 + 1} = \\frac{(x^2 + 1) + 2}{x^2 + 1} = 1 + \\frac{2}{x^2 + 1}$$",
+              "talk": "看到分子分母同次，第一反应就是把分子写成“分母的倍数 + 常数”，立刻拆成 $1$ 和基本表里的 $\\frac{2}{x^2+1}$。",
+              "plain": "把 x²+3 拆成 (x²+1)+2，约掉分母就剩 1 加一个基本公式。"
+            },
+            {
+              "emoji": "✅",
+              "board": "$$\\int \\left(1 + \\frac{2}{x^2 + 1}\\right)dx = x + 2\\arctan x + C$$",
+              "talk": "逐项套表，顺手补上 $+C$。2 秒求导心算：$1 + \\frac{2}{1+x^2} = \\frac{x^2+3}{x^2+1}$，稳稳过关！",
+              "plain": "逐项积分再心算求导验算。"
+            },
+            {
+              "emoji": "🔄",
+              "board": "(2) 利用 $1 + \\tan^2 x = \\sec^2 x$ 转化：\n$$\\int \\tan^2 x\\,dx = \\int (\\sec^2 x - 1)\\,dx = \\tan x - x + C$$",
+              "talk": "表里背过 $(\\tan x)' = \\sec^2 x$，所以只要遇到 $\\tan^2 x$ 就换 $\\sec^2 x - 1$；同理遇到 $\\cot^2 x$ 就换 $\\csc^2 x - 1$！",
+              "plain": "把 tan²x 换成 sec²x - 1，瞬间变成基本表公式。"
+            }
+          ],
+          "check": "第 (2) 题求导验证：$\\left(\\tan x - x\\right)' = \\sec^2 x - 1 = \\tan^2 x$，完全吻合。",
+          "boundaries": "如果分子是 $2x^2 - 1$、分母是 $x^2 + 4$，拆项后会出现 $\\frac{1}{x^2+2^2}$，正好用上刚补的含 $a^2$ 公式（马上在 Q1 里练手）。"
+        }
+      ],
+      "exercises": [
+        {
+          "id": "Q1",
+          "type": "同构填步题",
+          "source": "新编题（例题 1 同构）",
+          "prompt": "计算不定积分：$\\displaystyle\\int \\left(\\frac{2x^2 - 1}{x^2 + 4} + \\cot^2 x\\right)dx$。",
+          "comparison": "与例题 1 完全同构，把分子拆成 $2(x^2+4) - 9$ 并结合含 $a^2$ 公式与 $\\cot^2 x = \\csc^2 x - 1$。",
+          "hints": [
+            "提示 1：假分式拆项 $\\frac{2x^2 - 1}{x^2 + 4} = \\frac{2(x^2+4) - 9}{x^2+4} = 2 - \\frac{9}{x^2+4}$，三角恒等式 $\\cot^2 x = \\csc^2 x - 1$。",
+            "提示 2：合并常数项 $2 - 1 = 1$，套用 $\\int \\frac{dx}{x^2+2^2} = \\frac{1}{2}\\arctan\\frac{x}{2}+C$ 与 $\\int \\csc^2 x\\,dx = -\\cot x + C$。"
+          ],
+          "solution": [
+            "1. 拆分被积函数：$\\frac{2x^2-1}{x^2+4} + \\cot^2 x = \\left(2 - \\frac{9}{x^2+4}\\right) + (\\csc^2 x - 1) = 1 - \\frac{9}{x^2+4} + \\csc^2 x$。",
+            "2. 逐项套基本积分表：\n$$\\int \\left(1 - \\frac{9}{x^2+4} + \\csc^2 x\\right)dx = x - \\frac{9}{2}\\arctan\\frac{x}{2} - \\cot x + C$$",
+            "3. 求导验算：$\\left(x - \\frac{9}{2}\\arctan\\frac{x}{2} - \\cot x\\right)' = 1 - \\frac{9}{2}\\cdot\\frac{1/2}{1+x^2/4} + \\csc^2 x = 1 - \\frac{9}{x^2+4} + 1 + \\cot^2 x = \\frac{2x^2-1}{x^2+4} + \\cot^2 x$。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "U2",
+      "title": "单元 2：【补缺口 4.2】第一换元积分法（凑微分）与 10 秒识别信号（K16）",
+      "explanation": [
+        {
+          "title": "凑微分的本质 + 前 4 组高频识别信号",
+          "board": [
+            {
+              "label": "第一换元法（凑微分）本质",
+              "content": "链式求导的倒放：看到被积函数里同时出现 $u=\\varphi(x)$ 及其导数碎片 $\\varphi'(x)\\,dx$，直接打包进微分号：\n$$\\int f[\\varphi(x)]\\varphi'(x)\\,dx = \\int f[\\varphi(x)]\\,d[\\varphi(x)] = \\left.\\int f(u)\\,du\\right|_{u=\\varphi(x)}$$",
+              "step": 1,
+              "accent": true
+            },
+            {
+              "label": "高频凑微分信号 1–4（10 秒必认）",
+              "content": "1. **线性缩放**：$dx = $ ==$\\dfrac{1}{a}\\,d(ax+b)$==（千万别漏倒数 $\\frac{1}{a}$）\n2. **幂次降阶**：$x^{n-1}dx = \\dfrac{1}{n}\\,d(x^n)$，$\\quad \\dfrac{dx}{\\sqrt{x}} = 2\\,d(\\sqrt{x})$\n3. **对数信号**：$\\dfrac{dx}{x} = $ ==$d(\\ln x)$==（分母有 $x$、式子含 $\\ln x$ 时秒认）\n4. **指数信号**：$e^x dx = d(e^x)$（缺分子 $e^x$ 时试**分子加减 $e^x$ 拆项**或**上下同乘 $e^{-x}$**）",
+              "step": 2
+            }
+          ],
+          "dialogue": [
+            {
+              "role": "teacher",
+              "emoji": "🧩",
+              "text": "你的笔记里正好缺了 `4.2 第一换元`，但其实它是整个不定积分里**用得最多、最爽**的方法。别被名字吓到，“凑微分”说白了就是找零件：看看式子里有没有某个坨坨 $u$ 的导数正躺在 $dx$ 旁边！",
+              "cta": "具体看到啥结构就该立刻反应？",
+              "board_step": 1
+            },
+            {
+              "role": "teacher",
+              "emoji": "👀",
+              "text": "先吃透左边这前 4 组信号：看到 $\\frac{dx}{x}$ 立刻想到 $d(\\ln x)$；看到 $x\\,dx$ 立刻想到 $\\frac{1}{2}d(x^2)$；看到 $e^x dx$ 直接收进 $d(e^x)$。",
+              "cta": "要是只有 1/(1+e^x) 没分子 e^x 呢？",
+              "board_step": 2
+            },
+            {
+              "role": "tip",
+              "emoji": "✨",
+              "text": "华工期末超爱考 $\\int \\frac{dx}{1+e^x}$！记住两招：**分子写成 $(1+e^x)-e^x$ 拆开**，或者**上下同乘 $e^{-x}$** 让分子变出 $e^{-x}dx = -d(e^{-x})$，一秒破局！"
+            }
+          ],
+          "plain": "凑微分就是把“某个函数的导数 × dx”打包写成 d(这个函数)，然后把它当成一个整体 u 直接套基本积分表。",
+          "analogy": "就像玩乐高拼装，先把散落的零件 φ'(x)dx 扣成一个整体积木 d(u)，剩下的结构立刻变成你背过的标准积木块。",
+          "takeaway": "盯住 dx 旁边的导数碎片，先吃透线性、幂次、对数、指数 4 组高频信号。"
+        },
+        {
+          "title": "后 4 组高频信号（三角 / 反三角）与凑微分三步口诀",
+          "board": [
+            {
+              "label": "高频凑微分信号 5–8（三角与反三角）",
+              "content": "5. **正余弦互凑**：$\\cos x\\,dx = d(\\sin x)$，$\\quad \\sin x\\,dx = $ ==$-d(\\cos x)$==（注意负号！）\n6. **正余割平方**：$\\sec^2 x\\,dx = d(\\tan x)$，$\\quad \\csc^2 x\\,dx = -d(\\cot x)$\n7. **反正切信号**：$\\dfrac{dx}{1+x^2} = $ ==$d(\\arctan x)$==\n8. **反正弦信号**：$\\dfrac{dx}{\\sqrt{1-x^2}} = d(\\arcsin x)$",
+              "step": 1,
+              "accent": true
+            },
+            {
+              "label": "考场 10 秒出手三步法",
+              "content": "1. **找碎片**：扫一眼式子里谁是谁的导数（比如 $\\sin x$ 配 $\\cos x$，$\\frac{1}{1+x^2}$ 配 $\\arctan x$）；\n2. **凑微分调系数**：把碎片塞进 $d(\\square)$，**立刻把倒数或负号写到积分号外面**；\n3. **套表 + 2 秒求导**：套完公式后心算求导，检查系数、负号与 $+C$。",
+              "step": 2
+            }
+          ],
+          "dialogue": [
+            {
+              "role": "teacher",
+              "emoji": "🎯",
+              "text": "再把后 4 组信号装进脑子：华工 2023–2024-1 B 卷就考了 $\\int \\frac{\\sin x}{1+\\cos^2 x}dx$——一眼盯到分子的 $\\sin x\\,dx$，它是 $-d(\\cos x)$，分母又恰好是 $1+\\cos^2 x$，瞬间秒杀成 $-\\arctan(\\cos x)+C$！",
+              "cta": "凑的时候老把负号或 1/2 弄丢咋办？",
+              "board_step": 1
+            },
+            {
+              "role": "teacher",
+              "emoji": "⏱️",
+              "text": "养成一个铁动作：每把一项凑进 $d(\\square)$，**立刻把补偿系数（比如 $-1$ 或 $\\frac{1}{2}$）甩到积分号最前面**，写完这一行再往下算。别把系数留在心里默默记着，考场紧张必忘！",
+              "board_step": 2
+            }
+          ],
+          "plain": "三角与反三角信号认准四对：sin/cos、sec²/tan、1/(1+x²)/arctan、1/√(1-x²)/arcsin；凑完微分第一时间把负号和倒数写到积分号外面。",
+          "takeaway": "8 大凑微分信号全齐活；凑进 d(□) 时补偿系数立刻写到积分号外，算完 2 秒求导验算。"
+        }
+      ],
+      "pitfalls": [
+        {
+          "title": "凑微分两大重灾区：系数/负号漏调 & 强凑不匹配",
+          "trap": "1. 漏系数或负号：把 $\\int \\sin(3x+1)\\,dx$ 错写成 $-\\cos(3x+1)+C$（漏了 $\\frac{1}{3}$），或把 $\\int \\frac{\\sin x}{1+\\cos^2 x}dx$ 漏写负号；\n2. 强行套表：看到 $\\int \\frac{1}{1+e^x}dx$ 直接写成 $\\ln(1+e^x)+C$（分子根本没有 $e^x$，求导会多乘出一个 $e^x$！）。",
+          "fix": "- 凑微分本质是**恒等变形**：把 $d(\\square)$ 展开成 $\\square'\\,dx$，必须和原式**一模一样**；\n- 写完答案花 2 秒心算 ==求导==，凡是系数不对、负号反了或强凑出错，求导一秒现形！",
+          "dialogue": [
+            {
+              "role": "warn",
+              "emoji": "🚨",
+              "text": "昨天 D008 咱们丢分全是因为符号和指数细节。今天立个军令状：不定积分有天然的外挂——**求导验算**！花 2 秒把答案求个导，能帮你挡掉 90% 的低级错误。"
+            }
+          ],
+          "plain": "把 d(□) 展开必须严格等于原来的式子；千万不能缺导数碎片就硬套 ln，算完 2 秒求导就能立刻验出真假。"
+        }
+      ],
+      "quick_checks": [
+        {
+          "id": "QC2",
+          "title": "3 秒快检：火眼金睛挑出唯一正确的凑微分",
+          "lead": "四选一，用 2 秒求导反推，把三个陷阱全踢出去！",
+          "prompt": "下列四个不定积分结果中，完全正确的是：",
+          "options": [
+            "$\\displaystyle\\int \\frac{1}{1 + e^x}\\,dx = \\ln(1 + e^x) + C$",
+            "$\\displaystyle\\int \\frac{\\sin x}{1 + \\cos^2 x}\\,dx = \\arctan(\\cos x) + C$",
+            "$\\displaystyle\\int \\frac{dx}{x\\ln x} = \\ln|\\ln x| + C$",
+            "$\\displaystyle\\int e^{-2x}\\,dx = -2e^{-2x} + C$"
+          ],
+          "answer": 2,
+          "explanation": "A 强凑缺分子 $e^x$（求导为 $\\frac{e^x}{1+e^x}$）；B 漏负号（$\\sin x\\,dx = -d(\\cos x)$）；D 系数写反了（应为 $-\\frac{1}{2}e^{-2x}+C$）；只有 C 正确：$\\int \\frac{1}{\\ln x}d(\\ln x) = \\ln|\\ln x| + C$。",
+          "plain": "A 少了分子 e^x，B 漏了负号，D 把 -1/2 写成了 -2，只有 C 把 dx/x 凑成 d(ln x) 后完全正确。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "E2",
+          "title": "例题 2：华工真题高频双杀——三角反三角凑微分 & e^x 拆项",
+          "source": "来自用户材料的改写（华工 2023–2024-1 B 卷第 12、14 题同源）",
+          "prompt": "计算：(1) $\\displaystyle\\int \\frac{\\sin x}{1 + \\cos^2 x}\\,dx$；(2) $\\displaystyle\\int \\frac{1}{1 + e^x}\\,dx$。",
+          "opening": "这两道直接脱胎于华工 2023–2024-1 B 卷真题！第 (1) 题是“现成的导数碎片”，第 (2) 题是“缺碎片要自己造”，对比着看最透彻。",
+          "opening_emoji": "🎯",
+          "steps": [
+            {
+              "emoji": "🔍",
+              "board": "(1) 识别信号：$\\sin x\\,dx = -d(\\cos x)$\n$$\\int \\frac{\\sin x}{1 + \\cos^2 x}\\,dx = -\\int \\frac{1}{1 + \\cos^2 x}\\,d(\\cos x)$$",
+              "talk": "分母是 $1+\\cos^2 x$，分子正好站着 $\\sin x\\,dx$。立刻凑成 $-d(\\cos x)$，先把负号稳稳甩到积分号外面！",
+              "plain": "把 sin x dx 打包成 -d(cos x)，负号提前写出去。"
+            },
+            {
+              "emoji": "✅",
+              "board": "把 $u = \\cos x$ 看作整体套 $\\int \\frac{du}{1+u^2} = \\arctan u + C$：\n$$= -\\arctan(\\cos x) + C$$",
+              "talk": "直接套 $\\arctan$ 公式，2 秒求导：$-\\frac{1}{1+\\cos^2 x}\\cdot(-\\sin x) = \\frac{\\sin x}{1+\\cos^2 x}$，分毫不差！",
+              "plain": "把 cos x 当成整体 u 套 arctan 公式，求导验算负负得正。"
+            },
+            {
+              "emoji": "✂️",
+              "board": "(2) 缺分子 $e^x$，分子加减 $e^x$ 拆项：\n$$\\frac{1}{1 + e^x} = \\frac{(1 + e^x) - e^x}{1 + e^x} = 1 - \\frac{e^x}{1 + e^x}$$",
+              "talk": "第 (2) 题分子只有 $1$，不能硬套 $\\ln$！咱们给分子补个 $+e^x - e^x$，拆成 $1$ 减去 $\\frac{e^x}{1+e^x}$，这下分子的 $e^x$ 碎片就自己长出来了！",
+              "plain": "分子没有 e^x 就强行写个 (1+e^x)-e^x，拆成 1 减一个能凑微分的分式。"
+            },
+            {
+              "emoji": "✅",
+              "board": "$$\\int \\left(1 - \\frac{e^x}{1 + e^x}\\right)dx = x - \\int \\frac{d(1 + e^x)}{1 + e^x} = x - \\ln(1 + e^x) + C$$",
+              "talk": "因为 $1 + e^x > 0$ 恒成立，这里可以放心省略绝对值。（小彩蛋：如果你用上下同乘 $e^{-x}$ 算出 $-\\ln(1+e^{-x})+C$，化简后和 $x-\\ln(1+e^x)+C$ 完全等价！）",
+              "plain": "1+e^x 恒正可以去绝对值；两种写法求导都一样，等价。"
+            }
+          ],
+          "check": "第 (2) 题求导验算：$(x - \\ln(1+e^x))' = 1 - \\frac{e^x}{1+e^x} = \\frac{1}{1+e^x}$。",
+          "boundaries": "记住第 (2) 题的拆项手法：凡是 $\\frac{1}{a + be^{kx}}$ 型，分子补项拆开或上下同乘 $e^{-kx}$ 通杀！"
+        }
+      ],
+      "exercises": [
+        {
+          "id": "Q2",
+          "type": "同构填步题",
+          "source": "新编题（例题 2 同构）",
+          "prompt": "计算不定积分：$\\displaystyle\\int \\frac{e^x}{1 + e^{2x}}\\,dx$。",
+          "comparison": "与例题 2(1) 同构：把分母看成 $1 + (e^x)^2$，分子的 $e^x dx$ 恰好是 $d(e^x)$。",
+          "hints": [
+            "提示 1：注意到 $e^{2x} = (e^x)^2$，而 $e^x\\,dx = d(e^x)$。",
+            "提示 2：化为 $\\int \\frac{1}{1+(e^x)^2}\\,d(e^x)$，直接套 $\\arctan$ 公式。"
+          ],
+          "solution": [
+            "1. 凑微分：$\\int \\frac{e^x}{1 + e^{2x}}\\,dx = \\int \\frac{1}{1 + (e^x)^2}\\,d(e^x)$。",
+            "2. 套用 $\\int \\frac{du}{1+u^2} = \\arctan u + C$，得：$\\arctan(e^x) + C$。",
+            "3. 求导验算：$(\\arctan(e^x))' = \\frac{1}{1+(e^x)^2}\\cdot e^x = \\frac{e^x}{1+e^{2x}}$。"
+          ]
+        },
+        {
+          "id": "Q3",
+          "type": "独立变式题",
+          "source": "新编题（K16 对数 + 反三角凑微分）",
+          "prompt": "计算不定积分：$\\displaystyle\\int \\frac{dx}{x(1 + \\ln^2 x)}$。",
+          "comparison": "把对数信号 $\\frac{dx}{x} = d(\\ln x)$ 与 $\\arctan$ 结构组合在一起，识别出信号就能 5 秒出答案。",
+          "hints": [
+            "提示 1：盯住分母里的 $x$ 和 $\\ln^2 x$，先把 $\\frac{dx}{x}$ 凑成 $d(\\ln x)$。",
+            "提示 2：原式变为 $\\int \\frac{1}{1 + (\\ln x)^2}\\,d(\\ln x)$。"
+          ],
+          "solution": [
+            "1. 利用 $\\frac{dx}{x} = d(\\ln x)$ 凑微分：$\\int \\frac{dx}{x(1 + \\ln^2 x)} = \\int \\frac{1}{1 + (\\ln x)^2}\\,d(\\ln x)$。",
+            "2. 套用 $\\int \\frac{du}{1+u^2} = \\arctan u + C$，得：$\\arctan(\\ln x) + C$。",
+            "3. 求导验算：$(\\arctan(\\ln x))' = \\frac{1}{1+\\ln^2 x}\\cdot\\frac{1}{x} = \\frac{1}{x(1+\\ln^2 x)}$。"
+          ]
+        },
+        {
+          "id": "Q4",
+          "type": "独立变式题",
+          "source": "新编题（K16 幂次降阶 + 反正弦凑微分）",
+          "prompt": "计算不定积分：$\\displaystyle\\int \\frac{x}{\\sqrt{1 - x^4}}\\,dx$。",
+          "comparison": "考验幂次信号 $x\\,dx = \\frac{1}{2}d(x^2)$ 与 $\\arcsin$ 的结合，小心别漏掉前面的系数 $\\frac{1}{2}$！",
+          "hints": [
+            "提示 1：分母里是 $x^4 = (x^2)^2$，分子正好有 $x\\,dx = \\frac{1}{2}\\,d(x^2)$。",
+            "提示 2：把 $\\frac{1}{2}$ 提出来，化为 $\\frac{1}{2}\\int \\frac{d(x^2)}{\\sqrt{1 - (x^2)^2}}$。"
+          ],
+          "solution": [
+            "1. 凑微分：$x\\,dx = \\frac{1}{2}\\,d(x^2)$，原式 $= \\frac{1}{2}\\int \\frac{d(x^2)}{\\sqrt{1 - (x^2)^2}}$。",
+            "2. 套用 $\\int \\frac{du}{\\sqrt{1-u^2}} = \\arcsin u + C$，得：$\\frac{1}{2}\\arcsin(x^2) + C$。",
+            "3. 求导验算：$\\left(\\frac{1}{2}\\arcsin(x^2)\\right)' = \\frac{1}{2}\\cdot\\frac{2x}{\\sqrt{1-x^4}} = \\frac{x}{\\sqrt{1-x^4}}$。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "U3",
+      "title": "单元 3：分段函数原函数的连续拼接与求导自检（K16）",
+      "explanation": [
+        {
+          "title": "分段函数求原函数，为什么两段不能共用同一个 +C？",
+          "board": [
+            {
+              "label": "核心性质：原函数在区间上必定处处连续！",
+              "content": "若 $F(x)$ 是 $f(x)$ 在整个区间 $I$ 上的原函数，则 $F(x)$ 在 $I$ 上处处可导 $\\implies$ **$F(x)$ 在 $I$ 上必定处处连续**（特别地，在分界点 $x_0$ 必须满足 ==$F(x_0^-) = F(x_0^+) = F(x_0)$==）。",
+              "step": 1,
+              "accent": true
+            },
+            {
+              "label": "分段原函数标准三步拼接法",
+              "content": "1. **分设不同常数**：在各分段上分别积分，记作 $F_1(x) + C_1$ 与 $F_2(x) + C_2$；\n2. **分界点连续粘合**：令 ==$F_1(x_0) + C_1 = F_2(x_0) + C_2$==，解出 $C_2$ 用 $C_1$ 表示；\n3. **统一写为一个常数 $C$**：令 $C_1 = C$，写出完整分段表达式（并核对分界点处左右导数均等于 $f(x_0)$）。",
+              "step": 2
+            }
+          ],
+          "diagram": {
+            "title": "分段原函数拼接对比：错误共用常数 C（断裂） vs 连续粘合（无缝可导）",
+            "caption": "以 f(x)=e^x (x≤0), cos x (x>0) 为例：直接写 e^x+C 与 sin x+C 会在 x=0 跳空 1 个单位；把右段整体抬高 1（即 sin x+1+C）才能无缝接上。",
+            "default_open": true,
+            "svg": "<svg viewBox='0 0 500 175' role='img' aria-label='分段原函数错误断裂与正确连续拼接对比图'><rect x='6' y='6' width='236' height='163' rx='8' style='fill:var(--surface);stroke:var(--border);stroke-width:1;'/><text x='124' y='24' font-size='11.5' font-weight='700' text-anchor='middle' style='fill:var(--warn);'>✗ 错误：两段共用同一个 C（断裂）</text><line x1='24' y1='132' x2='226' y2='132' style='stroke:var(--muted);stroke-width:1;'/><line x1='124' y1='36' x2='124' y2='148' style='stroke:var(--muted);stroke-width:1;'/><path d='M 34 126 Q 82 122 124 88' fill='none' style='stroke:var(--accent);stroke-width:2.4;'/><circle cx='124' cy='88' r='4' style='fill:var(--accent);'/><path d='M 124 132 Q 168 90 214 94' fill='none' style='stroke:var(--warn);stroke-width:2.4;'/><circle cx='124' cy='132' r='4' style='fill:var(--surface);stroke:var(--warn);stroke-width:2;'/><line x1='124' y1='92' x2='124' y2='128' stroke-dasharray='3 3' style='stroke:var(--warn);stroke-width:1.6;'/><text x='132' y='114' font-size='10.5' font-weight='700' style='fill:var(--warn);'>跳空高度 1！</text><text x='124' y='158' font-size='10' text-anchor='middle' style='fill:var(--muted);'>左 e^x+C (0处为1+C)，右 sin x+C (0处为C)</text><rect x='258' y='6' width='236' height='163' rx='8' style='fill:var(--surface);stroke:var(--border);stroke-width:1;'/><text x='376' y='24' font-size='11.5' font-weight='700' text-anchor='middle' style='fill:var(--accent);'>✓ 正确：令 F(0⁻)=F(0⁺) 连续粘合</text><line x1='276' y1='132' x2='478' y2='132' style='stroke:var(--muted);stroke-width:1;'/><line x1='376' y1='36' x2='376' y2='148' style='stroke:var(--muted);stroke-width:1;'/><path d='M 286 126 Q 334 122 376 88' fill='none' style='stroke:var(--accent);stroke-width:2.4;'/><path d='M 376 88 Q 420 46 466 50' fill='none' style='stroke:var(--accent);stroke-width:2.4;'/><circle cx='376' cy='88' r='4.5' style='fill:var(--accent);'/><text x='384' y='100' font-size='10.5' font-weight='700' style='fill:var(--accent);'>无缝粘合 (0, 1+C)</text><text x='376' y='158' font-size='10' text-anchor='middle' style='fill:var(--muted);'>左 e^x+C，右 sin x+1+C（C₂ = C₁ + 1）</text></svg>"
+          },
+          "dialogue": [
+            {
+              "role": "teacher",
+              "emoji": "🧱",
+              "text": "这一块是考纲 `K16` 明确点名的必考点，也是很多同学第一次做必踩的坑：看到分段函数，顺手每段积分完都写个 $+C$。看左边图，这么干两段曲线在分界点会直接**断成两截**！",
+              "cta": "断了为什么不行呀？",
+              "board_step": 1
+            },
+            {
+              "role": "teacher",
+              "emoji": "🔗",
+              "text": "因为原函数要求在整个区间上**处处可导**，而“可导必连续”！一旦在分界点断开了，它在分界点连导数都不存在，就根本不是整个区间上的原函数。",
+              "cta": "那怎么把两段严丝合缝粘起来？",
+              "board_step": 2
+            },
+            {
+              "role": "tip",
+              "emoji": "✨",
+              "text": "秘诀就一句：**先分别设 $C_1$ 和 $C_2$，再用分界点左右极限相等把右段上下平移粘上去**，最后把 $C_1$ 改写成总常数 $C$，整个原函数族就只有一个自由常数 $C$！"
+            }
+          ],
+          "plain": "原函数必须处处可导所以绝不能断开；分段积分先设 C₁ 和 C₂，用分界点左右相等算出两者的差值，把其中一段上下平移粘合起来。",
+          "analogy": "修跨河大桥，两岸各自按设计坡度修好桥面后，必须把右侧桥面整体抬高或降下，在桥墩处对齐粘死，车才能顺畅开过去。",
+          "takeaway": "分段原函数三步：分设 C₁/C₂ → 分界点连续粘合 F(x₀⁻)=F(x₀⁺) → 统一单常数 C。"
+        }
+      ],
+      "pitfalls": [
+        {
+          "title": "分段原函数两大常见错误",
+          "trap": "1. 两段积分后直接各写一个 $+C$，没有用 $F(x_0^-)=F(x_0^+)$ 对齐常数，导致分界点跳跃；\n2. 最终结果保留了两个独立常数 $C_1, C_2$（全体原函数在整个连通区间上只能有**一个**任意常数 $C$）。",
+          "fix": "- 永远记住：连通区间上的全体原函数只差**一个常数 $C$**；\n- 粘合后把分界点 $x_0$ 分别代进上下两段心算一下，确认两个值**完全相等**再交卷！",
+          "dialogue": [
+            {
+              "role": "warn",
+              "emoji": "🚨",
+              "text": "验算分段原函数超简单：第一，把 $x_0$ 分别代入上下两段，看两段的值一不一样；第二，两段各自求导，看是不是回到原题的 $f(x)$。两步全过，绝对满分！"
+            }
+          ],
+          "plain": "把分界点 x₀ 分别代进上下两段，结果相等才算粘好了；并且全题最后只能留一个任意常数 C。"
+        }
+      ],
+      "quick_checks": [
+        {
+          "id": "QC3",
+          "title": "3 秒快检：分段原函数连续粘合",
+          "lead": "心算分界点 $x = 0$ 的左右极限，别被“共用 $+C$”骗了！",
+          "prompt": "已知连续函数 $f(x) = \\begin{cases} e^x, & x \\le 0 \\\\ 1 + 2x, & x > 0 \\end{cases}$，若其原函数 $F(x)$ 在 $x \\le 0$ 时写作 $e^x + C$，则在 $x > 0$ 时 $F(x)$ 必须写作：",
+          "options": [
+            "$x^2 + x + C$",
+            "$x^2 + x + 1 + C$",
+            "$x^2 + x - 1 + C$",
+            "$x^2 + 1 + C$"
+          ],
+          "answer": 1,
+          "explanation": "对 $x > 0$ 积分得 $x + x^2 + C_2$。由原函数在 $x=0$ 连续：$F(0^-) = e^0 + C = 1 + C$ 必须等于 $F(0^+) = 0 + C_2$，故 $C_2 = 1 + C$，即 $x^2 + x + 1 + C$。",
+          "plain": "左段在 x=0 处等于 1+C，右段 x²+x+C₂ 在 x=0 处等于 C₂，所以 C₂ 必须等于 1+C。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "E3",
+          "title": "例题 3：分段连续函数求全体原函数",
+          "source": "新编题（K16 分段原函数标准写法）",
+          "prompt": "求连续函数 $f(x) = \\begin{cases} e^x, & x \\le 0 \\\\ \\cos x, & x > 0 \\end{cases}$ 在 $(-\\infty, +\\infty)$ 上的全体原函数 $F(x)$。",
+          "opening": "这就是刚才图里画的那道桥面粘合题！咱们按标准阅卷步骤写一遍，感受一下“分设 $C_1, C_2$ → 连续粘合 → 验证导数”的丝滑节奏。",
+          "opening_emoji": "✍️",
+          "steps": [
+            {
+              "emoji": "1️⃣",
+              "board": "分两段各自积分（分设常数 $C_1, C_2$）：\n- 当 $x \\le 0$ 时，$F(x) = \\int e^x\\,dx = e^x + C_1$\n- 当 $x > 0$ 时，$F(x) = \\int \\cos x\\,dx = \\sin x + C_2$",
+              "talk": "第一步分别求不定积分，**绝对不要偷懒写成同一个 $C$**，老老实实标上 $C_1$ 和 $C_2$。",
+              "plain": "上下两段各积各的，分别配 C₁ 和 C₂。"
+            },
+            {
+              "emoji": "🔗",
+              "board": "由原函数在 $x = 0$ 处连续，有 $F(0^-) = F(0^+) = F(0)$：\n$$e^0 + C_1 = \\sin 0 + C_2 \\implies 1 + C_1 = C_2$$",
+              "talk": "把 $x = 0$ 分别代进去算左右极限：左边是 $1 + C_1$，右边是 $C_2$，令它们相等立得 $C_2 = C_1 + 1$。",
+              "plain": "在 x=0 处让左右两段接上头，解出 C₂ = C₁ + 1。"
+            },
+            {
+              "emoji": "✅",
+              "board": "令 $C_1 = C$，得全体原函数：\n$$F(x) = \\begin{cases} e^x + C, & x \\le 0 \\\\ \\sin x + 1 + C, & x > 0 \\end{cases}$$\n（其中 $C$ 为任意常数）",
+              "talk": "最后把 $C_1$ 统一换成 $C$。顺手检验分界点导数：$F'_-(0) = e^0 = 1$，$F'_+(0) = \\lim_{x\\to 0^+}\\frac{\\sin x}{x} = 1 = f(0)$，严丝合缝！",
+              "plain": "统一成一个常数 C，并确认 x=0 处左右导数都等于 f(0)=1。"
+            }
+          ],
+          "check": "代入 $x=0$：上段 $e^0+C = 1+C$，下段 $\\sin 0 + 1 + C = 1+C$，连续且可导。",
+          "boundaries": "如果题目给的 $f(x)$ 在分界点有**跳跃间断点**，由达布定理它在包含该点的区间上根本不存在原函数；考试求全体原函数的分段题，原函数 $f(x)$ 在分界点一定是连续的。"
+        }
+      ],
+      "exercises": [
+        {
+          "id": "Q5",
+          "type": "独立变式题",
+          "source": "新编题（K16 凑微分 + 分段原函数拼接）",
+          "prompt": "求函数 $f(x) = \\begin{cases} \\dfrac{2x}{1 + x^2}, & x \\le 1 \\\\[6pt] \\dfrac{1}{x}, & x > 1 \\end{cases}$ 在 $(-\\infty, +\\infty)$ 上的全体原函数 $F(x)$。",
+          "comparison": "把单元 2 的凑微分与单元 3 的分界点 $x=1$ 连续拼接结合起来，注意 $1+x^2$ 与 $x>1$ 的对数正负号。",
+          "hints": [
+            "提示 1：当 $x \\le 1$ 时，$\\int \\frac{2x}{1+x^2}dx = \\int \\frac{d(1+x^2)}{1+x^2} = \\ln(1+x^2) + C_1$；当 $x > 1$ 时，$\\int \\frac{1}{x}dx = \\ln x + C_2$。",
+            "提示 2：在分界点 $x = 1$ 处令 $F(1^-) = F(1^+)$，算出 $C_2$ 与 $C_1$ 的关系。"
+          ],
+          "solution": [
+            "1. 先核对 $f(x)$ 在 $x=1$ 连续：$f(1^-) = \\frac{2}{2} = 1 = f(1^+)$。",
+            "2. 分段积分：\n   - 当 $x \\le 1$ 时，$F(x) = \\int \\frac{2x}{1+x^2}dx = \\ln(1+x^2) + C_1$（因 $1+x^2 > 0$）；\n   - 当 $x > 1$ 时，$F(x) = \\int \\frac{1}{x}dx = \\ln x + C_2$（因 $x > 1 > 0$）。",
+            "3. 由 $F(x)$ 在 $x = 1$ 处连续：$F(1^-) = \\ln 2 + C_1$，$F(1^+) = \\ln 1 + C_2 = C_2$，故 $C_2 = C_1 + \\ln 2$。",
+            "4. 令 $C_1 = C$，得全体原函数：\n$$F(x) = \\begin{cases} \\ln(1 + x^2) + C, & x \\le 1 \\\\ \\ln x + \\ln 2 + C, & x > 1 \\end{cases}$$（注：下段也可写作 $\\ln(2x) + C$）。"
+          ]
+        }
+      ]
+    }
+  ],
+  "mixed_exercises": [
+    {
+      "id": "M1",
+      "type": "跨单元综合题（P3 开篇验收）",
+      "source": "新编题（K16 凑微分 + 分段拼接 + 初值定常数综合）",
+      "prompt": "已知函数 $f(x)$ 在 $(-\\infty, +\\infty)$ 上可导，满足初值条件 $f(0) = 2$，且其导函数为：\n$$f'(x) = \\begin{cases} \\dfrac{e^x}{1 + e^x}, & x \\le 0 \\\\[8pt] \\dfrac{1}{2(1 + x^2)}, & x > 0 \\end{cases}$$\n1. 验证 $f'(x)$ 在 $x = 0$ 处连续；\n2. 求 $f(x)$ 在 $(-\\infty, +\\infty)$ 上的完整表达式；\n3. 计算 $f(1)$ 的值。",
+      "comparison": "把 $e^x$ 凑微分、$\\arctan$ 基本表、初值定 $C_1$ 与分界点连续定 $C_2$ 串成一道完整压轴小题，注意本题 $C_1 \\neq C_2$！",
+      "hints": [
+        "提示 1：$x \\le 0$ 段凑微分 $e^x dx = d(1+e^x)$ 得 $\\ln(1+e^x)+C_1$，代入 $f(0)=2$ 直接定出 $C_1$。",
+        "提示 2：$x > 0$ 段直接积分得 $\\frac{1}{2}\\arctan x + C_2$，再利用 $f(0^+) = f(0) = 2$ 定出 $C_2$（别忘了 $C_1$ 和 $C_2$ 不相等！）。"
+      ],
+      "solution": [
+        "1. **验证 $f'(x)$ 在 $x=0$ 连续**：$f'(0^-) = \\frac{e^0}{1+e^0} = \\frac{1}{2}$，$f'(0^+) = \\frac{1}{2(1+0)} = \\frac{1}{2} = f'(0)$，故 $f'(x)$ 在 $x=0$ 处连续。",
+        "2. **求 $f(x)$ 表达式**：\n   - 当 $x \\le 0$ 时，$f(x) = \\int \\frac{e^x}{1+e^x}dx = \\int \\frac{d(1+e^x)}{1+e^x} = \\ln(1+e^x) + C_1$。由 $f(0) = 2$ 得 $\\ln 2 + C_1 = 2 \\implies C_1 = 2 - \\ln 2$。\n   - 当 $x > 0$ 时，$f(x) = \\int \\frac{1}{2(1+x^2)}dx = \\frac{1}{2}\\arctan x + C_2$。由 $f(x)$ 在 $x=0$ 连续得 $f(0^+) = 0 + C_2 = f(0) = 2 \\implies C_2 = 2$。\n   - 综上：\n$$f(x) = \\begin{cases} \\ln(1 + e^x) + 2 - \\ln 2, & x \\le 0 \\\\[6pt] \\dfrac{1}{2}\\arctan x + 2, & x > 0 \\end{cases}$$",
+        "3. **计算 $f(1)$**：因 $1 > 0$，代入下段得 $f(1) = \\frac{1}{2}\\arctan 1 + 2 = 2 + \\frac{\\pi}{8}$。"
+      ]
+    }
+  ],
+  "review_points": [
+    "补全笔记 4.1.1：牢记 $\\int \\frac{1}{x}dx = \\ln|x|+C$、三角四姐妹（$\\tan/\\cot/\\sec/\\csc$）与含 $a^2$ 四巨头（$\\arctan$ 带 $\\frac{1}{a}$，$\\arcsin$ 不带 $\\frac{1}{a}$）。",
+    "凑微分 8 大信号：线性 $ax+b$、幂次 $x^{n-1}dx$、对数 $\\frac{dx}{x}$、指数 $e^x dx$、正余弦互凑、$\\sec^2/\\csc^2$、$\\frac{dx}{1+x^2}$、$\\frac{dx}{\\sqrt{1-x^2}}$；缺分子 $e^x$ 时用分子补项拆开或同乘 $e^{-x}$。",
+    "分段函数求原函数：先分设 $C_1, C_2$，再用分界点连续性 $F(x_0^-)=F(x_0^+)$ 粘合，连通区间上最终只能保留一个任意常数 $C$。",
+    "考场铁律：每道不定积分写完后固定做三查——查 $+C$、查 $\\ln|u|$ 绝对值、2 秒求导验算系数与负号。"
+  ]
+}
