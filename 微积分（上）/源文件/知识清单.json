@@ -328,7 +328,7 @@
       "module": "中值定理与导数应用",
       "title": "【补笔记缺口】单调性、极值与最值应用、凹凸性与渐近线作图",
       "priority": "高",
-      "status": "掌握待测",
+      "status": "学习中",
       "prerequisites": [
         "K11",
         "K12"
@@ -347,7 +347,7 @@
       "module": "中值定理与导数应用",
       "title": "平面曲线的曲率、曲率圆与曲率半径",
       "priority": "中",
-      "status": "掌握待测",
+      "status": "学习中",
       "prerequisites": [
         "K09"
       ],
