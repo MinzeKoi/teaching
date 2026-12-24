@@ -1,0 +1,612 @@
+{
+  "kind": "day",
+  "doc_id": "daxuewuli-d010-2026-12-23",
+  "title": "D010：洛伦兹力、带电粒子运动与霍尔效应（K09）",
+  "date": "2026-12-23",
+  "mode": "复习模式（重点攻克方向判别、公式条件与高频变式）",
+  "duration": "90–120 分钟",
+  "goals": [
+    "用右手叉乘 $\\vec{F} = q\\vec{v} \\times \\vec{B}$ 零失误判断正负电荷受力方向，牢记洛伦兹力永不做功",
+    "掌握圆周半径 $R$、周期 $T$、螺旋线螺距 $h$ 以及速度选择器、质谱仪、回旋加速器的核心关系",
+    "彻底理清霍尔效应 $U_H = R_H \\frac{IB}{d}$ 中分母维度 $d$ 的含义，并能秒判金属及 P/N 型半导体的电势高低",
+    "完成 6 道梯度练习（同构填步 → 独立变式 → 跨单元综合），打通 K07 磁场分布与 K09 粒子/霍尔建模"
+  ],
+  "prerequisites": [
+    "右手螺旋定则与右手直角坐标系（$+z$ 垂直纸面向外 $\\odot$，$-z$ 向内 $\\otimes$）",
+    "匀速圆周运动向心力 $F = m\\frac{v^2}{R}$ 与动能定理",
+    "K07 无限长载流直导线磁场 $B = \\frac{\\mu_0 I}{2\\pi r}$"
+  ],
+  "completion_criteria": "刷完本节全部卡片并独立完成 6 道实战练习；有卡壳的句子直接点「? 没懂这句」，做完后复制反馈或截图连同手写图回传批改。",
+  "map": {
+    "title": "今天怎么一步步学",
+    "steps": [
+      {
+        "title": "洛伦兹力方向",
+        "detail": "统一用右手叉乘，纠正左手口诀隐患"
+      },
+      {
+        "title": "圆周与螺旋线",
+        "detail": "分解 $v_\\parallel$ 与 $v_\\perp$，吃透 $R, T, h$"
+      },
+      {
+        "title": "三大经典装置",
+        "detail": "速度选择器、质谱仪、回旋加速器"
+      },
+      {
+        "title": "霍尔效应极性",
+        "detail": "同向偏转反极性，牢记分母是沿 $B$ 的厚度 $d$"
+      },
+      {
+        "title": "梯度闯关验收",
+        "detail": "例题拆步 → 同构 → 变式 → 跨单元综合"
+      }
+    ]
+  },
+  "intro_dialogue": [
+    {
+      "role": "teacher",
+      "emoji": "👋",
+      "text": "欢迎来到 D010！昨天 D009 的 K08 已经稳步推进，今天没有到期的错题复做，咱们可以集中火力把 **K09（洛伦兹力、带电粒子运动与霍尔效应）** 一次打穿！"
+    },
+    {
+      "role": "teacher",
+      "emoji": "🎯",
+      "text": "这节在期末考里特别爱出选择、填空和综合计算——公式看着不多，但方向判别（尤其是负电荷）、回旋加速器最大动能的决定因素、霍尔电压分母到底除以哪条边，全是高频失分点。"
+    },
+    {
+      "role": "teacher",
+      "emoji": "🚀",
+      "text": "老规矩：左黑板留考场能直接照抄的干净板书，右边我陪你一步步推。顺便记住昨天的习惯提醒：全程统一右手系，别漏 $\\mu_0$，算完一定代回题目要的字母！点下面开始吧。"
+    }
+  ],
+  "units": [
+    {
+      "id": "U1",
+      "title": "单元 1：洛伦兹力、粒子轨迹与经典装置",
+      "explanation": [
+        {
+          "title": "洛伦兹力的核心公式与“永不做功”铁律",
+          "board": [
+            {
+              "label": "洛伦兹力公式（含电场时称电磁复合力）",
+              "content": "$$\\vec{F} = q\\vec{v} \\times \\vec{B}$$\n若同时存在电场 $\\vec{E}$，则 $\\vec{F} = q\\vec{E} + q\\vec{v} \\times \\vec{B}$。",
+              "step": 1,
+              "accent": true
+            },
+            {
+              "label": "方向与做功铁律",
+              "content": "方向：右手四指从 $\\vec{v}$ 转向 $\\vec{B}$，拇指为 $\\vec{v}\\times\\vec{B}$；若 ==$q < 0$ 则反向==。\n做功：因 $\\vec{F} \\perp \\vec{v}$，洛伦兹力 ==永远不做功==，只能改变速度方向，不能改变速率。",
+              "step": 2
+            }
+          ],
+          "dialogue": [
+            {
+              "role": "teacher",
+              "emoji": "🧲",
+              "text": "先看最底层的出发点：带电粒子只要在磁场里**动起来**且速度不平行于磁场，就会受到洛伦兹力 $\\vec{F} = q\\vec{v}\\times\\vec{B}$。",
+              "cta": "方向怎么判最稳？",
+              "board_step": 1
+            },
+            {
+              "role": "teacher",
+              "emoji": "✋",
+              "text": "大学物理我强烈建议直接用**右手叉乘**，别再用高中左手定则绕来绕去：右手四指先指 $\\vec{v}$，再向 $\\vec{B}$ 弯（转小角），拇指就是 $\\vec{v}\\times\\vec{B}$；最后看 $q$ 的正负——正电荷同向，负电荷反向！",
+              "cta": "那它为什么永不做功？",
+              "board_step": 2
+            },
+            {
+              "role": "tip",
+              "emoji": "✨",
+              "text": "因为叉乘结果天生垂直于 $\\vec{v}$，$\\vec{F}\\cdot d\\vec{r} = \\vec{F}\\cdot\\vec{v}\\,dt = 0$。所以在纯静磁场里，粒子的**速率和动能永远守恒**，只要题目问纯磁场里速度大小变不变，直接秒答不变！"
+            }
+          ],
+          "plain": "洛伦兹力只管给粒子“拐弯”，不管给粒子“踩油门或刹车”；判方向统一右手叉乘再看正负号，一步到位。",
+          "analogy": "就像游乐场里的光滑圆轨道侧壁：一直把车往圆心推让它转弯，但永远不会让车越开越快。",
+          "takeaway": "右手叉乘定方向（负电荷翻面），纯磁场里速率和动能永远守恒。"
+        },
+        {
+          "title": "带电粒子在匀强磁场中的三种运动：直线、圆周与螺旋线",
+          "board": [
+            {
+              "label": "正交分解（设 $\\vec{v}$ 与 $\\vec{B}$ 夹角为 $\\theta$）",
+              "content": "平行分量 $v_\\parallel = v\\cos\\theta$：不受磁力，做 ==匀速直线运动==。\n垂直分量 $v_\\perp = v\\sin\\theta$：磁力充当向心力，做 ==匀速圆周运动==。",
+              "step": 1,
+              "accent": true
+            },
+            {
+              "label": "核心三公式（高频必背）",
+              "content": "回旋半径：$$R = \\frac{mv_\\perp}{==|q|B==}$$\n回旋周期：$$T = \\frac{2\\pi R}{v_\\perp} = \\frac{2\\pi m}{==|q|B==}$$\n螺旋螺距：$$h = v_\\parallel T = \\frac{2\\pi m v\\cos\\theta}{|q|B}$$",
+              "step": 2
+            }
+          ],
+          "diagram": {
+            "title": "速度斜入射匀强磁场的正交分解与螺旋轨迹",
+            "caption": "平行分量 v∥ 决定匀速前进（螺距 h = v∥T），垂直分量 v⊥ 决定圆周回旋（半径 R = mv⊥/|q|B）。",
+            "default_open": true,
+            "svg": "<svg viewBox='0 0 460 155' role='img' aria-label='带电粒子在匀强磁场中斜入射形成螺旋线示意图'><rect x='4' y='4' width='452' height='147' rx='10' style='fill:var(--surface);stroke:var(--border);stroke-width:1;'/><line x1='28' y1='82' x2='428' y2='82' stroke-dasharray='5 4' style='stroke:var(--muted);stroke-width:1.4;'/><polygon points='428,82 418,77 418,87' style='fill:var(--muted);'/><text x='412' y='68' font-size='12' font-weight='600' style='fill:var(--muted);'>B 方向</text><path d='M 60 82 C 75 26, 125 26, 140 82 C 155 138, 205 138, 220 82 C 235 26, 285 26, 300 82 C 315 138, 365 138, 380 82' fill='none' style='stroke:var(--accent);stroke-width:2.6;'/><line x1='60' y1='82' x2='110' y2='42' style='stroke:var(--warn);stroke-width:2.2;'/><polygon points='110,42 100,44 106,52' style='fill:var(--warn);'/><text x='114' y='42' font-size='11' font-weight='600' style='fill:var(--warn);'>v（与 B 夹角 θ）</text><line x1='60' y1='82' x2='110' y2='82' style='stroke:var(--text);stroke-width:1.8;'/><text x='74' y='98' font-size='10.5' style='fill:var(--text);'>v∥ = v cosθ</text><line x1='60' y1='82' x2='60' y2='42' style='stroke:var(--text);stroke-width:1.8;'/><text x='20' y='52' font-size='10.5' style='fill:var(--text);'>v⊥</text><line x1='140' y1='132' x2='300' y2='132' style='stroke:var(--accent);stroke-width:1.5;'/><line x1='140' y1='126' x2='140' y2='138' style='stroke:var(--accent);stroke-width:1.5;'/><line x1='300' y1='126' x2='300' y2='138' style='stroke:var(--accent);stroke-width:1.5;'/><text x='220' y='146' font-size='11' text-anchor='middle' font-weight='600' style='fill:var(--accent);'>一个周期的螺距 h = v∥ T</text></svg>"
+          },
+          "dialogue": [
+            {
+              "role": "teacher",
+              "emoji": "🌀",
+              "text": "粒子斜着冲进匀强磁场时看着挺复杂，其实只要把初速度拆成“顺着 $\\vec{B}$ 的 $v_\\parallel$”和“垂直 $\\vec{B}$ 的 $v_\\perp$”，立马拆成两个互不干扰的简单运动！",
+              "cta": "周期居然跟速度无关？",
+              "board_step": 1
+            },
+            {
+              "role": "teacher",
+              "emoji": "💡",
+              "text": "对！你看黑板上的周期 $T = \\frac{2\\pi m}{|q|B}$——速度 $v_\\perp$ 在分子分母里刚好**约掉了**！跑得越快，画的圆半径 $R$ 越大，但转一圈花的时间 $T$ 一模一样。",
+              "cta": "这跟磁聚焦有关系吗？",
+              "board_step": 2
+            },
+            {
+              "role": "tip",
+              "emoji": "🔭",
+              "text": "完全有关！发散角很小时 $\\cos\\theta \\approx 1$，大家 $v_\\parallel$ 几乎相同、周期 $T$ 又完全相同，所以走过一个螺距 $h$ 后，所有粒子又会在同一点重新会聚——这就是**磁聚焦**原理；如果磁场两端强中间弱，粒子还会在强场处反射来回振荡，这就是**磁镜**。"
+            }
+          ],
+          "plain": "顺着磁场匀速直走，垂直磁场画圈转弯，合起来就是弹簧一样的螺旋线；跑得越快圈越大，但转一圈的时间不变。",
+          "analogy": "就像把一枚硬币一边转圈一边往前推，转一圈前进的距离就是螺距 $h$。",
+          "takeaway": "$R$ 看 $v_\\perp$，$T$ 与速度无关，$h = v_\\parallel T$。"
+        },
+        {
+          "title": "三大经典装置：速度选择器、质谱仪与回旋加速器",
+          "board": [
+            {
+              "label": "1. 速度选择器 & 质谱仪",
+              "content": "选择器平衡 $qE = qvB_1 \\implies v = ==\\frac{E}{B_1}==$（与 $q, m$ 及电性均无关）。\n进入偏转磁场 $B_2$ 后：$R = \\frac{mv}{qB_2} \\implies m = \\frac{q B_1 B_2 R}{E}$。",
+              "step": 1,
+              "accent": true
+            },
+            {
+              "label": "2. 回旋加速器（Cyclotron）",
+              "content": "同步条件：交变电场频率 $f = \\frac{1}{T} = ==\\frac{|q|B}{2\\pi m}==$。\n最大出口动能（由 D 形盒半径 $R$ 决定）：$$E_{k,\\max} = \\frac{1}{2}mv_{\\max}^2 = ==\\frac{q^2 B^2 R^2}{2m}==$$",
+              "step": 2
+            }
+          ],
+          "dialogue": [
+            {
+              "role": "teacher",
+              "emoji": "⚙️",
+              "text": "这三个装置其实是把前面两张卡的公式串成应用题。先看**速度选择器**：正交的 $\\vec{E}$ 和 $\\vec{B}_1$ 让电场力和洛伦兹力对着干，只有速度恰好等于 $E/B_1$ 的粒子能走直线，不管是正电荷还是负电荷、轻还是重，只要速度对就能过！",
+              "cta": "那回旋加速器考什么？",
+              "board_step": 1
+            },
+            {
+              "role": "teacher",
+              "emoji": "⚡",
+              "text": "回旋加速器靠的就是刚才那个“$T$ 与速度无关”的奇迹：粒子越转越快、半径越变越大，但每转半圈的时间恒定，所以交流电频率固定为 $f = \\frac{|q|B}{2\\pi m}$ 就能次次踩点加速。",
+              "cta": "提高加速电压能提高最大动能吗？",
+              "board_step": 2
+            },
+            {
+              "role": "warn",
+              "emoji": "🚨",
+              "text": "千万别上当！出口最大动能 $E_{k,\\max} = \\frac{q^2 B^2 R^2}{2m}$ 里根本没有加速电压 $U$——它只由 D 形盒半径 $R$ 和磁场 $B$ 决定。调高 $U$ 只会让粒子**加速圈数变少、更早飞出来**，最终动能不变！"
+            }
+          ],
+          "plain": "速度选择器只挑速度 $E/B_1$；回旋加速器里磁场管拐弯、电场管加速，但最终能飞多快只看盒子的半径 $R$ 够不够大。",
+          "takeaway": "回旋加速器最大动能与加速电压 $U$ 无关，只与 $B$ 和 $R$ 有关。"
+        }
+      ],
+      "pitfalls": [
+        {
+          "title": "笔记自检避坑：别把左手定则的“拇指”和“四指”搞反！",
+          "trap": "记混口诀，把“拇指当速度、四指当洛伦兹力”（恰好把标准左手定则的拇指与四指说反了），或者碰到电子忘了把方向反过来。",
+          "fix": "抛弃易混口诀，统一用 ==右手叉乘 $\\vec{F} = q\\vec{v}\\times\\vec{B}$==：四指从 $\\vec{v}$ 弯向 $\\vec{B}$，拇指为 $\\vec{v}\\times\\vec{B}$；若 ==$q < 0$ 则反向==。",
+          "dialogue": [
+            {
+              "role": "warn",
+              "emoji": "🚨",
+              "text": "我翻你之前的《17-1-1 洛仑兹力》笔记时发现一个小隐患：里面写的是“拇指指速度、四指指洛伦兹力”，这把高中左手定则的拇指和四指记反啦！"
+            },
+            {
+              "role": "teacher",
+              "emoji": "🛡️",
+              "text": "上大学物理后，叉乘到处都是（洛伦兹力、安培力、磁力矩、毕奥-萨伐尔定律），**只用右手一把尺子**最省脑子：右手四指顺着前一个矢量 $\\vec{v}$ 弯向后一个矢量 $\\vec{B}$，拇指就是叉乘方向；最后瞅一眼电荷正负，负电荷就翻个面，永不串台！"
+            }
+          ],
+          "plain": "大学物理全用右手叉乘：先找 v×B，负电荷再反向，比左手口诀稳十倍。"
+        },
+        {
+          "title": "回旋加速器：误以为提高加速电压 U 就能提高最大动能",
+          "trap": "看到“增大两 D 形盒间交流电压 $U$”，直觉选“粒子飞出时最大动能增大”。",
+          "fix": "粒子飞出半径被盒子卡死在 $R$，由 $R = \\frac{mv_{\\max}}{|q|B}$ 得 ==$E_{k,\\max} = \\frac{q^2 B^2 R^2}{2m}$== 与 $U$ 无关；增大 $U$ 只会 ==减少加速次数与总时间==。",
+          "dialogue": [
+            {
+              "role": "warn",
+              "emoji": "🚨",
+              "text": "这是期末选择题的常客：问你把回旋加速器的电压 $U$ 翻倍，粒子最终动能怎么变？"
+            },
+            {
+              "role": "teacher",
+              "emoji": "🛡️",
+              "text": "记住，每次加得猛，半径跳得大，粒子用更少的圈数就撞到边缘 $R$ 飞出去了，所以总账（最终动能）一分不少也不多！"
+            }
+          ],
+          "plain": "电压 U 翻倍 = 每次跨步变大、更快走到盒边，但终点线 R 没变，所以最终速度不变。"
+        }
+      ],
+      "quick_checks": [
+        {
+          "id": "QC1",
+          "title": "3 秒快检：电子在匀强磁场中的偏转方向",
+          "lead": "练一下刚刚统一的右手叉乘！注意看清这是电子（负电荷）还是质子。",
+          "prompt": "在右手直角坐标系 $Oxyz$ 中，一电子（$q = -e$）沿 $+x$ 方向射入沿 $+z$ 方向（垂直纸面向外 $\\odot$）的匀强磁场 $\\vec{B}$，它刚进入磁场时所受洛伦兹力的方向是？",
+          "options": ["沿 $+y$ 方向", "沿 $-y$ 方向", "沿 $+z$ 方向"],
+          "answer": 0,
+          "explanation": "右手四指从 $+x$ 弯向 $+z$，拇指指向 $-y$，即 $\\hat{e}_x \\times \\hat{e}_z = -\\hat{e}_y$；因为电子带负电 $q = -e < 0$，受力反向，故沿 $+y$ 方向。",
+          "plain": "先算 x 叉 z 得 -y，电子带负电翻个面，最终朝 +y 偏。"
+        },
+        {
+          "id": "QC2",
+          "title": "3 秒快检：质子与 α 粒子进入同一磁场",
+          "lead": "考考你 $R$ 和 $T$ 的比值！α 粒子质量是质子的 $4$ 倍、电荷是质子的 $2$ 倍。",
+          "prompt": "质子（$m, q$）和 $\\alpha$ 粒子（$4m, 2q$）以**相同的速率** $v$ 垂直射入同一匀强磁场 $B$，它们的回旋周期之比 $T_p : T_\\alpha$ 为？",
+          "options": ["$1 : 1$", "$1 : 2$", "$2 : 1$"],
+          "answer": 1,
+          "explanation": "由 $T = \\frac{2\\pi m}{qB} \\propto \\frac{m}{q}$，质子比荷倒数为 $m/q$，$\\alpha$ 粒子为 $4m/(2q) = 2m/q$，故 $T_p : T_\\alpha = 1 : 2$（顺便半径比也是 $1:2$）。",
+          "plain": "周期只看 m/q，α 粒子的 m/q 是质子的 2 倍，所以转一圈花的时间是质子的 2 倍。"
+        }
+      ],
+      "widgets": [
+        {
+          "title": "交互实验：带电粒子在匀强磁场中的轨迹与回旋参数",
+          "caption": "切换粒子正负电荷、调节速率 v 与磁场 B，实时观察偏转方向、回旋半径 R 与周期 T 的变化规律",
+          "dialogue": [
+            {
+              "role": "teacher",
+              "emoji": "🎛️",
+              "text": "动手试两个现象！先把电荷从 `+q` 切到 `-q`，看轨迹怎么上下翻转；再把速率 `v` 拉大一倍，盯紧下面读数里的半径 `R` 和周期 `T`。",
+              "cta": "发现了！T 纹丝不动！",
+              "board_step": 1
+            },
+            {
+              "role": "tip",
+              "emoji": "👀",
+              "text": "对！不管怎么拖 `v`，周期 `T` 始终不变，只有调 `B` 才会改变 `T`——这就是回旋加速器能用固定频率交流电的物理根基。"
+            }
+          ],
+          "plain": "调 v 只改半径 R 不改周期 T；调 B 既改 R 又改 T；切正负电荷则轨迹对称翻转。",
+          "html": "<div id='w-lorentz-box' style='display:flex;flex-direction:column;gap:10px;'>\n  <div style='display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:0.88rem;color:var(--text);'>\n    <label>电荷：<select id='wl-q' style='background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:6px;padding:3px 6px;'><option value='1'>正电荷 (+q)</option><option value='-1'>负电荷 (-q)</option></select></label>\n    <label>速率 v：<input id='wl-v' type='range' min='1' max='3' step='0.2' value='1.8' style='vertical-align:middle;accent-color:var(--accent);'></label>\n    <label>磁场 B (⊙)：<input id='wl-b' type='range' min='0.6' max='2.4' step='0.2' value='1.2' style='vertical-align:middle;accent-color:var(--accent);'></label>\n  </div>\n  <div id='wl-readout' style='font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:0.86rem;color:var(--text);background:var(--surface);padding:5px 10px;border-radius:8px;border:1px solid var(--border);'></div>\n  <svg id='wl-svg' viewBox='0 0 460 210' role='img' aria-label='带电粒子进入垂直纸面向外匀强磁场的圆周轨迹交互图' style='width:100%;max-width:540px;background:var(--surface);border:1px solid var(--border);border-radius:10px;'>\n    <rect x='110' y='12' width='338' height='186' rx='6' style='fill:var(--accent);fill-opacity:0.06;stroke:var(--border);stroke-dasharray:4 4;'/>\n    <text x='436' y='28' font-size='11' text-anchor='end' style='fill:var(--muted);'>匀强磁场 B ⊙ (+z)</text>\n    <line x1='24' y1='105' x2='110' y2='105' style='stroke:var(--accent);stroke-width:2.5;'/>\n    <polygon points='110,105 100,100 100,110' style='fill:var(--accent);'/>\n    <text x='32' y='96' font-size='11' style='fill:var(--text);'>入射速度 v (+x)</text>\n    <circle id='wl-orbit' cx='110' cy='150' r='45' fill='none' style='stroke:var(--accent);stroke-width:2.5;'/>\n    <circle id='wl-center' cx='110' cy='150' r='3.5' style='fill:var(--warn);'/>\n    <line id='wl-fvec' x1='110' y1='105' x2='110' y2='140' style='stroke:var(--warn);stroke-width:2.4;'/>\n    <text id='wl-flbl' x='118' y='132' font-size='11' font-weight='600' style='fill:var(--warn);'>F 方向</text>\n  </svg>\n  <script>\n    (() => {\n      const qEl = document.getElementById('wl-q');\n      const vEl = document.getElementById('wl-v');\n      const bEl = document.getElementById('wl-b');\n      const ro = document.getElementById('wl-readout');\n      const orbit = document.getElementById('wl-orbit');\n      const ctr = document.getElementById('wl-center');\n      const fvec = document.getElementById('wl-fvec');\n      const flbl = document.getElementById('wl-flbl');\n      function update() {\n        const q = parseFloat(qEl.value);\n        const v = parseFloat(vEl.value);\n        const b = parseFloat(bEl.value);\n        const R = v / b;\n        const T = (2 * Math.PI) / b;\n        const rPx = Math.min(82, Math.max(20, R * 34));\n        const dirSign = q > 0 ? 1 : -1;\n        const cy = 105 + dirSign * rPx;\n        orbit.setAttribute('cy', cy.toFixed(1));\n        orbit.setAttribute('r', rPx.toFixed(1));\n        ctr.setAttribute('cy', cy.toFixed(1));\n        const fy = 105 + dirSign * 34;\n        fvec.setAttribute('y2', fy.toFixed(1));\n        flbl.setAttribute('y', (105 + dirSign * 26).toFixed(1));\n        flbl.textContent = q > 0 ? 'F 沿 -y（向下偏）' : 'F 沿 +y（向上偏）';\n        ro.textContent = `q = ${q > 0 ? '+q' : '-q'} | R ∝ v/B = ${R.toFixed(2)} | T ∝ 2π/B = ${T.toFixed(2)}（与 v 无关）`;\n      }\n      qEl.addEventListener('change', update);\n      vEl.addEventListener('input', update);\n      bEl.addEventListener('input', update);\n      update();\n    })();\n  </script>\n</div>"
+        }
+      ],
+      "examples": [
+        {
+          "id": "E1",
+          "title": "例题 1：斜入射匀强磁场的螺旋线半径、周期与螺距",
+          "source": "来自用户材料的改写（17-1-2 笔记）",
+          "prompt": "一质子（质量 $m$，电荷 $+q$）以速率 $v_0$ 射入磁感应强度为 $\\vec{B} = B\\hat{e}_x$ 的匀强磁场，初速度与 $\\vec{B}$ 的夹角为 $\\theta = 60^\\circ$。求：（1）螺旋运动半径 $R$；（2）回旋周期 $T$；（3）螺距 $h$。",
+          "opening": "拿到斜入射磁场题，第一步永远不是硬套圆周公式，而是先把速度拆成两个方向。想好怎么拆，点下面核对第一步！",
+          "opening_emoji": "🧭",
+          "steps": [
+            {
+              "action": "正交分解初速度：$v_\\parallel = v_0\\cos 60^\\circ = \\frac{1}{2}v_0$，$v_\\perp = v_0\\sin 60^\\circ = \\frac{\\sqrt{3}}{2}v_0$。",
+              "board": "$$v_\\parallel = v_0\\cos 60^\\circ = \\frac{1}{2}v_0, \\qquad v_\\perp = v_0\\sin 60^\\circ = \\frac{\\sqrt{3}}{2}v_0$$",
+              "talk": "第一步把 $v_0$ 沿平行于 $\\vec{B}$ 和垂直于 $\\vec{B}$ 分解。注意哪个乘 $\\cos$、哪个乘 $\\sin$：夹角 $\\theta$ 是跟 $\\vec{B}$ 夹的，所以平行分量用 $\\cos 60^\\circ$，垂直分量用 $\\sin 60^\\circ$。",
+              "reason": "只有垂直分量产生洛伦兹力，平行分量不受力。",
+              "plain": "顺着磁场走的占一半（cos60°），垂直磁场转圈的占 √3/2（sin60°）。"
+            },
+            {
+              "action": "在垂直平面内列向心力方程求半径 $R$ 与周期 $T$。",
+              "board": "$$qv_\\perp B = m\\frac{v_\\perp^2}{R} \\implies R = \\frac{mv_\\perp}{qB} = \\frac{\\sqrt{3}\\,mv_0}{2qB}$$\n$$T = \\frac{2\\pi R}{v_\\perp} = \\frac{2\\pi m}{qB}$$",
+              "talk": "第二步算圆周半径和周期：记住半径分子里必须是 $v_\\perp$，别直接把 $v_0$ 塞进去！周期把 $v_\\perp$ 约掉后，跟角度 $60^\\circ$ 毫无关系。",
+              "reason": "洛伦兹力大小由 $v_\\perp$ 决定。",
+              "plain": "算半径用垂直速度，算周期直接背 2πm/(qB)。"
+            },
+            {
+              "action": "求螺距 $h = v_\\parallel T$。",
+              "board": "$$h = v_\\parallel T = \\frac{1}{2}v_0 \\cdot \\frac{2\\pi m}{qB} = \\frac{\\pi m v_0}{qB}$$",
+              "talk": "最后一步，螺距就是转一整圈的时间 $T$ 内，粒子顺着磁场往前滑行的距离，把 $v_\\parallel$ 和 $T$ 一乘，常数 $2$ 刚好约掉！",
+              "reason": "平行方向做匀速直线运动。",
+              "plain": "螺距 = 前进速度 × 转一圈的时间。"
+            }
+          ],
+          "check": "量纲检查：$\\frac{mv_0}{qB}$ 与半径同量纲（米），正确；当 $\\theta \\to 90^\\circ$ 时 $h \\to 0$ 退化为纯圆周，自洽。",
+          "boundaries": "若题目改给“初速度与磁场垂直平面的夹角为 $60^\\circ$”，则 $v_\\parallel$ 与 $v_\\perp$ 的 $\\sin/\\cos$ 要互换。"
+        }
+      ],
+      "exercises": [
+        {
+          "id": "A1",
+          "type": "同构填步题",
+          "source": "来自用户材料的改写（17-1-4 质谱仪笔记）",
+          "prompt": "某质谱仪由速度选择器（正交匀强场 $E$ 与 $B_1$）和偏转磁场（匀强磁场 $B_2$，与粒子速度垂直）组成。一电荷量为 $+q$ 的离子匀速直线通过速度选择器后，垂直进入 $B_2$，半圆偏转后打在距入射狭缝距离为 $D$ 的底片上。\n已知在速度选择器中 $qE = qvB_1 \\implies v = \\frac{E}{B_1}$。请补全在偏转磁场 $B_2$ 中的推导，并用已知量 $q, E, B_1, B_2, D$ 表示该离子的质量 $m$。",
+          "comparison": "紧扣速度选择器与圆周半径公式，特别检查是否把中间变量 $R$ 代换回题干给定的底片距离 $D$（直径）。",
+          "hints": [
+            "提示 1：粒子半圆偏转打在底片上，入射狭缝到底片落点的距离 $D$ 是半径 $R$ 还是直径 $2R$？",
+            "提示 2：联立 $qvB_2 = m\\frac{v^2}{R}$、$R = \\frac{D}{2}$ 和 $v = \\frac{E}{B_1}$ 解出 $m$。"
+          ],
+          "solution": [
+            "1. 离子垂直进入 $B_2$ 做匀速圆周运动：$qvB_2 = m\\frac{v^2}{R} \\implies m = \\frac{qB_2 R}{v}$。",
+            "2. 半圆偏转后，落点到狭缝的距离为直径，故 $R = \\frac{D}{2}$。",
+            "3. 将 $v = \\frac{E}{B_1}$ 与 $R = \\frac{D}{2}$ 代入得：$m = \\frac{q B_1 B_2 D}{2E}$。"
+          ]
+        },
+        {
+          "id": "V1",
+          "type": "独立变式题",
+          "source": "来自用户材料的改写（17-1-5 回旋加速器笔记）",
+          "prompt": "某回旋加速器 D 形盒半径为 $R$，匀强磁场磁感应强度为 $B$，两盒缝隙间所加高频交流电压峰值为 $U$，用来加速静止出发的质子（质量 $m$，电荷 $+q$，忽略相对论效应与缝隙穿越时间）。求：\n（1）所加交流电的频率 $f$；\n（2）质子从边缘飞出时的最大动能 $E_{k,\\max}$；\n（3）若保持 $B$ 与 $R$ 不变，仅将交流电压峰值增大为 $2U$，则质子的最大动能 $E_{k,\\max}$ 与被加速的总次数 $N$ 分别如何变化？",
+          "comparison": "直接验收回旋加速器同步频率、最大动能公式，以及“增大 $U$ 不增最大动能、只减加速次数”的核心辨析。",
+          "hints": [
+            "提示 1：交流电周期必须等于质子回旋周期 $T = \\frac{2\\pi m}{qB}$。",
+            "提示 2：飞出时轨道半径达到 $R$，先由 $R = \\frac{mv_{\\max}}{qB}$ 求 $v_{\\max}$，再算动能。",
+            "提示 3：每次过缝隙获得动能 $qU$，总次数 $N = \\frac{E_{k,\\max}}{qU}$。"
+          ],
+          "solution": [
+            "1. 同步频率：$f = \\frac{1}{T} = \\frac{qB}{2\\pi m}$。",
+            "2. 最大速率 $v_{\\max} = \\frac{qBR}{m}$，故最大动能 $E_{k,\\max} = \\frac{1}{2}m v_{\\max}^2 = \\frac{q^2 B^2 R^2}{2m}$。",
+            "3. $E_{k,\\max}$ 仅由 $q, m, B, R$ 决定，故电压增至 $2U$ 时 **$E_{k,\\max}$ 不变**；由 $N = \\frac{E_{k,\\max}}{qU}$ 可知，加速总次数 $N$ **减为原来的一半**。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "U2",
+      "title": "单元 2：霍尔效应与载流子极性判别",
+      "explanation": [
+        {
+          "title": "霍尔效应的动态平衡与核心公式",
+          "board": [
+            {
+              "label": "建立稳态：磁偏转力与横向霍尔电场力平衡",
+              "content": "载流子受洛伦兹力向一侧聚集，产生横向霍尔电场 $E_H$，稳态时：\n$$|q|E_H = |q|v_d B \\implies E_H = ==v_d B==$$",
+              "step": 1,
+              "accent": true
+            },
+            {
+              "label": "霍尔电势差与霍尔系数（$b$ 沿 $E_H$，$d$ 沿 $B$）",
+              "content": "代入微观电流 $I = n|q|v_d S = n|q|v_d (bd)$，宽度 $b$ 恰好消去：\n$$U_H = E_H b = v_d B b = \\frac{IB}{n|q|d} = ==R_H \\frac{IB}{d}==$$\n其中霍尔系数 $R_H = \\frac{1}{nq}$（带符号可区分正负载流子）。",
+              "step": 2
+            }
+          ],
+          "dialogue": [
+            {
+              "role": "teacher",
+              "emoji": "⚡",
+              "text": "霍尔效应本质上就是把前面学的“速度选择器”搬进了导体内部：通电导体放进垂直磁场，里面的载流子一边往前漂移一边被洛伦兹力往侧壁挤。",
+              "cta": "挤到什么时候停下来？",
+              "board_step": 1
+            },
+            {
+              "role": "teacher",
+              "emoji": "⚖️",
+              "text": "侧壁电荷越积越多，就会在上下表面之间拉出一个横向电场 $E_H$，把后面的载流子往回推。等到电场力刚好顶住洛伦兹力（$E_H = v_d B$），横向电压 $U_H$ 就稳住了！",
+              "cta": "为什么公式里没有宽度 b，只有厚度 d？",
+              "board_step": 2
+            },
+            {
+              "role": "tip",
+              "emoji": "🎯",
+              "text": "你看黑板那一步约分：$U_H = E_H b$ 分子乘了个 $b$，而 $v_d = \\frac{I}{nqbd}$ 分母除掉了截面积 $bd$，**两个 $b$ 刚好约掉**，只剩下**顺着磁场 $\\vec{B}$ 方向的厚度 $d$**！这就是为什么霍尔元件都要做得很薄。"
+            }
+          ],
+          "plain": "载流子被磁场挤到侧壁形成横向电压，直到电场力顶住磁力达到平衡；算电压时宽度 b 约掉了，只除以顺着磁场方向的厚度 d。",
+          "analogy": "就像大风把过桥的行人往护栏一侧吹，人挤到一定程度挤不动了，两侧人群密度差就稳定下来。",
+          "takeaway": "$U_H = R_H \\frac{IB}{d}$，分母永远是**沿着磁场 $\\vec{B}$ 方向**的厚度 $d$。"
+        },
+        {
+          "title": "金属与 P/N 型半导体：为什么正负载流子“同向偏转、极性相反”？",
+          "board": [
+            {
+              "label": "关键推理（设电流 $I$ 沿 $+x$，磁场 $\\vec{B}$ 沿 $+z$）",
+              "content": "1. **P 型半导体（空穴，$q > 0$）**：$\\vec{v}_d$ 沿 $+x$，$\\vec{F}_m = (+q)(+v_d\\hat{e}_x \\times B\\hat{e}_z) = -qv_d B\\hat{e}_y$ → 正电荷偏向下侧，==下侧电势高==。\n2. **金属 / N 型半导体（电子，$q < 0$）**：$\\vec{v}_d$ 沿 ==$-x$==，$\\vec{F}_m = (-e)(-v_d\\hat{e}_x \\times B\\hat{e}_z) = -ev_d B\\hat{e}_y$ → 负电荷偏向下侧，==上侧电势高==。",
+              "step": 1,
+              "accent": true
+            },
+            {
+              "label": "考场秒杀口诀",
+              "content": "电流 $I$ 与 $\\vec{B}$ 方向固定时，正负载流子永远被推向 ==同一侧==（$\\vec{I}\\times\\vec{B}$ 方向）；谁带正电哪边高，谁带负电对面高！",
+              "step": 2
+            }
+          ],
+          "dialogue": [
+            {
+              "role": "teacher",
+              "emoji": "🔍",
+              "text": "这里有个特别容易绕晕、但一旦想通就一辈子不忘的妙处：电流 $I$ 方向定了之后，电子的漂移速度和电流**反向**（两个负号相乘变正号），所以**不管是空穴还是电子，洛伦兹力都把它们推向同一侧（$\\vec{I}\\times\\vec{B}$ 的方向）**！",
+              "cta": "那电势高低怎么区分？",
+              "board_step": 1
+            },
+            {
+              "role": "teacher",
+              "emoji": "💡",
+              "text": "超简单！同一侧堆满正电荷（P 型空穴），那这侧就是高电势；如果同一侧堆满负电荷（金属自由电子或 N 型半导体），那这侧就是低电势，**对面**才是高电势！",
+              "cta": "这不就能反过来测半导体类型了？",
+              "board_step": 2
+            },
+            {
+              "role": "tip",
+              "emoji": "✨",
+              "text": "答对了！实验室拿电压表一量霍尔电压正负，立马就能判断一块半导体是 P 型（Positive 空穴为主）还是 N 型（Negative 电子为主），这也是期末考最高频的填空/选择题考点。"
+            }
+          ],
+          "plain": "不管正负电荷，都被磁场推到 I×B 那一侧；推过去的是正电荷那边电势高，推过去的是电子那边电势低。",
+          "takeaway": "载流子偏转方向恒与 $\\vec{I}\\times\\vec{B}$ 同向：P 型该侧高，N 型/金属对侧高。"
+        }
+      ],
+      "pitfalls": [
+        {
+          "title": "分母维度踩坑：把宽度 b 当成厚度 d 代进分母",
+          "trap": "记成 $U_H = R_H \\frac{IB}{d}$ 却不看坐标系，见到题里三个边长随便挑一个或拿测电压那条边 $b$ 放进分母。",
+          "fix": "记住物理意义：分母 $d$ 永远是 ==平行于磁场 $\\vec{B}$ 方向== 的那条边；平行于 $U_H$ 的宽度 $b$ 已经在推导中被约掉了！",
+          "dialogue": [
+            {
+              "role": "warn",
+              "emoji": "🚨",
+              "text": "我注意到你之前《17-1-6 霍尔效应》笔记里前面把垂直边叫 $h$、厚度叫 $b$ 得出 $V=\\frac{IB}{nqb}$，最后一行又换成 $V_H = \\frac{R_H IB}{d}$——字母换着写最容易在考场把两个边搞混！"
+            },
+            {
+              "role": "teacher",
+              "emoji": "🛡️",
+              "text": "以后别死背字母 $b, d, h$，直接背**几何角色**：长方体三条边分别沿着 $\\vec{I}$、$\\vec{B}$、$\\vec{E}_H$，公式分母里永远只留**顺着 $\\vec{B}$ 的那条边**！"
+            }
+          ],
+          "plain": "别背字母，背方向：哪条边顺着磁场 B，分母就除哪条边。"
+        }
+      ],
+      "quick_checks": [
+        {
+          "id": "QC3",
+          "title": "3 秒快检：P 型 vs N 型半导体的电势极性",
+          "lead": "用刚才的 $\\vec{I}\\times\\vec{B}$ 秒杀法试一把！",
+          "prompt": "一块长方体半导体薄片通以沿 $+x$ 方向的电流 $I$，置于沿 $+z$ 方向（向外 $\\odot$）的匀强磁场中。若测得 $-y$ 侧（下边缘）电势高于 $+y$ 侧（上边缘），则该半导体为？",
+          "options": ["P 型半导体（多数载流子为空穴）", "N 型半导体（多数载流子为电子）", "无法判断"],
+          "answer": 0,
+          "explanation": "$\\vec{I}\\times\\vec{B}$ 沿 $\\hat{e}_x \\times \\hat{e}_z = -\\hat{e}_y$（下边缘），载流子全部向下边缘偏转；下边缘电势高说明积聚的是正电荷（空穴），故为 P 型半导体。",
+          "plain": "I 叉 B 指向下边，下边电势高说明堆的是正电荷，所以是 P 型。"
+        },
+        {
+          "id": "QC4",
+          "title": "3 秒快检：霍尔元件厚度减半的影响",
+          "lead": "看看谁在分母里！保持电流 $I$ 和磁场 $B$ 不变。",
+          "prompt": "保持霍尔元件的电流 $I$ 和外磁场 $B$ 不变，仅把元件**沿磁场 $\\vec{B}$ 方向的厚度 $d$** 减为原来的一半，霍尔电压 $U_H$ 将？",
+          "options": ["减为原来的一半", "变为原来的 $2$ 倍", "保持不变"],
+          "answer": 1,
+          "explanation": "由 $U_H = R_H \\frac{IB}{d}$，厚度 $d$ 减半且 $I, B, R_H$ 不变时，$U_H$ 变为原来的 $2$ 倍（截面积减半导致漂移速度 $v_d$ 翻倍）。",
+          "plain": "越薄越灵敏：顺着磁场的厚度 d 减半，霍尔电压翻倍。"
+        }
+      ],
+      "widgets": [
+        {
+          "title": "交互实验：霍尔效应载流子偏转与电势极性切换",
+          "caption": "切换载流子类型（金属/N 型电子 vs P 型空穴）和磁场方向，观察漂移速度、洛伦兹力方向与上下边缘电势高低",
+          "dialogue": [
+            {
+              "role": "teacher",
+              "emoji": "🎛️",
+              "text": "把左边黑板的载流子从 **N 型/金属（电子）** 切到 **P 型（空穴）**，盯紧两点：第一，漂移箭头怎么变？第二，上下边缘的 `+` / `-` 号怎么翻？",
+              "cta": "哇，两种粒子真的往同一侧偏！",
+              "board_step": 1
+            },
+            {
+              "role": "tip",
+              "emoji": "💡",
+              "text": "对！你看无论选哪种，洛伦兹力箭头都指向同一侧，但堆在下边缘的电荷符号翻了个个儿，所以电压表读数正负瞬间反转！"
+            }
+          ],
+          "plain": "切一次 P/N 类型就能亲眼看到：粒子漂移反向、受力同向、边缘极性反向。",
+          "html": "<div id='w-hall-box' style='display:flex;flex-direction:column;gap:10px;'>\n  <div style='display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:0.88rem;color:var(--text);'>\n    <label>载流子：<select id='wh-type' style='background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:6px;padding:3px 6px;'><option value='n'>金属 / N型半导体（电子 -e）</option><option value='p'>P型半导体（空穴 +e）</option></select></label>\n    <label>磁场 B：<select id='wh-b' style='background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:6px;padding:3px 6px;'><option value='1'>+z 垂直向外 ⊙</option><option value='-1'>-z 垂直向内 ⊗</option></select></label>\n  </div>\n  <div id='wh-readout' style='font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:0.86rem;color:var(--text);background:var(--surface);padding:5px 10px;border-radius:8px;border:1px solid var(--border);'></div>\n  <svg id='wh-svg' viewBox='0 0 460 190' role='img' aria-label='霍尔效应长方体薄片载流子偏转与上下边缘极性示意图' style='width:100%;max-width:540px;background:var(--surface);border:1px solid var(--border);border-radius:10px;'>\n    <rect x='70' y='44' width='320' height='102' rx='6' style='fill:var(--accent);fill-opacity:0.08;stroke:var(--border);stroke-width:1.8;'/>\n    <line x1='16' y1='95' x2='62' y2='95' style='stroke:var(--accent);stroke-width:2.5;'/>\n    <polygon points='62,95 52,90 52,100' style='fill:var(--accent);'/>\n    <text x='18' y='85' font-size='11' font-weight='600' style='fill:var(--accent);'>电流 I (+x)</text>\n    <text id='wh-btxt' x='382' y='32' font-size='11' text-anchor='end' style='fill:var(--muted);'>B 沿 +z (⊙)</text>\n    <text id='wh-top' x='230' y='34' font-size='12' font-weight='700' text-anchor='middle' style='fill:var(--accent);'>+ + + + +（上边缘高电势）</text>\n    <text id='wh-bot' x='230' y='168' font-size='12' font-weight='700' text-anchor='middle' style='fill:var(--warn);'>- - - - -（下边缘低电势）</text>\n    <circle cx='230' cy='95' r='10' id='wh-carrier' style='fill:var(--warn);'/>\n    <text id='wh-csym' x='230' y='99' font-size='12' font-weight='700' text-anchor='middle' fill='#fff'>-</text>\n    <line id='wh-vvec' x1='216' y1='95' x2='164' y2='95' style='stroke:var(--text);stroke-width:2.2;'/>\n    <text id='wh-vlbl' x='164' y='86' font-size='10.5' style='fill:var(--text);'>v_d (-x)</text>\n    <line id='wh-fvec' x1='230' y1='107' x2='230' y2='136' style='stroke:var(--warn);stroke-width:2.4;'/>\n    <text id='wh-flbl' x='240' y='128' font-size='10.5' font-weight='600' style='fill:var(--warn);'>F_m 向下</text>\n  </svg>\n  <script>\n    (() => {\n      const tEl = document.getElementById('wh-type');\n      const bEl = document.getElementById('wh-b');\n      const ro = document.getElementById('wh-readout');\n      const btxt = document.getElementById('wh-btxt');\n      const topT = document.getElementById('wh-top');\n      const botT = document.getElementById('wh-bot');\n      const car = document.getElementById('wh-carrier');\n      const csym = document.getElementById('wh-csym');\n      const vvec = document.getElementById('wh-vvec');\n      const vlbl = document.getElementById('wh-vlbl');\n      const fvec = document.getElementById('wh-fvec');\n      const flbl = document.getElementById('wh-flbl');\n      function update() {\n        const isP = tEl.value === 'p';\n        const bSign = parseInt(bEl.value, 10);\n        btxt.textContent = bSign > 0 ? 'B 沿 +z (⊙)' : 'B 沿 -z (⊗)';\n        const forceDown = bSign > 0;\n        if (isP) {\n          car.style.fill = 'var(--accent)';\n          csym.textContent = '+';\n          vvec.setAttribute('x1', '244'); vvec.setAttribute('x2', '296');\n          vlbl.setAttribute('x', '258'); vlbl.textContent = 'v_d (+x)';\n        } else {\n          car.style.fill = 'var(--warn)';\n          csym.textContent = '-';\n          vvec.setAttribute('x1', '216'); vvec.setAttribute('x2', '164');\n          vlbl.setAttribute('x', '160'); vlbl.textContent = 'v_d (-x)';\n        }\n        if (forceDown) {\n          fvec.setAttribute('y1', '107'); fvec.setAttribute('y2', '136');\n          flbl.setAttribute('y', '128'); flbl.textContent = 'F_m 沿 -y（向下偏）';\n        } else {\n          fvec.setAttribute('y1', '83'); fvec.setAttribute('y2', '54');\n          flbl.setAttribute('y', '66'); flbl.textContent = 'F_m 沿 +y（向上偏）';\n        }\n        const topHigh = (forceDown && !isP) || (!forceDown && isP);\n        if (topHigh) {\n          topT.textContent = '+ + + + +（上边缘 +y 电势高）';\n          topT.style.fill = 'var(--accent)';\n          botT.textContent = '- - - - -（下边缘 -y 电势低）';\n          botT.style.fill = 'var(--warn)';\n        } else {\n          topT.textContent = '- - - - -（上边缘 +y 电势低）';\n          topT.style.fill = 'var(--warn)';\n          botT.textContent = '+ + + + +（下边缘 -y 电势高）';\n          botT.style.fill = 'var(--accent)';\n        }\n        ro.textContent = `${isP ? 'P型空穴(+)' : '金属/N型电子(-)'} | 偏转方向: ${forceDown ? '下边缘(-y)' : '上边缘(+y)'} | 高电势侧: ${topHigh ? '上边缘(+y)' : '下边缘(-y)'}`;\n      }\n      tEl.addEventListener('change', update);\n      bEl.addEventListener('change', update);\n      update();\n    })();\n  </script>\n</div>"
+        }
+      ],
+      "examples": [
+        {
+          "id": "E2",
+          "title": "例题 2：铜带霍尔效应的电势判别与自由电子浓度计算",
+          "source": "来自用户材料的改写（17-1-6 霍尔效应笔记）",
+          "prompt": "一宽为 $b = 2.0\\text{ cm}$（沿 $y$ 轴）、厚为 $d = 0.50\\text{ mm}$（沿 $z$ 轴）的矩形铜带，通有沿 $+x$ 方向的稳恒电流 $I = 10\\text{ A}$，置于沿 $+z$ 方向的匀强磁场 $B = 1.5\\text{ T}$ 中。测得横向霍尔电势差大小为 $|U_H| = 2.2 \\times 10^{-6}\\text{ V}$。（已知 $e = 1.6 \\times 10^{-19}\\text{ C}$）\n求：（1）上边缘（$+y$ 侧）与下边缘（$-y$ 侧）哪一侧电势高？（2）铜的自由电子浓度 $n$。",
+          "opening": "这道题故意给了两个几何尺寸 $b$ 和 $d$，咱们看看哪一个该进分母、哪一个只是烟雾弹！先定方向再算数值，点下面跟我走第一步。",
+          "opening_emoji": "🧭",
+          "steps": [
+            {
+              "action": "判别电子偏转方向与电势高低：铜的载流子为自由电子（$q = -e$），漂移速度 $\\vec{v}_d$ 沿 $-x$，受洛伦兹力沿 $-y$，故下边缘带负电、上边缘电势高。",
+              "board": "载流子为电子（$q = -e$），$\\vec{v}_d = -v_d\\hat{e}_x$，$\\vec{B} = B\\hat{e}_z$。\n$$\\vec{F}_m = (-e)(-v_d\\hat{e}_x \\times B\\hat{e}_z) = +ev_d B(\\hat{e}_x \\times \\hat{e}_z) = -ev_d B\\hat{e}_y$$\n电子向下边缘（$-y$）偏转积聚 $\\implies$ **上边缘（$+y$ 侧）电势高**。",
+              "talk": "第一步判极性：铜是金属，载流子是自由电子，漂移方向跟电流相反（$-x$）。右手算 $\\hat{e}_x \\times \\hat{e}_z = -\\hat{e}_y$，两个负号相乘还是沿 $-y$，所以电子堆在下边缘，上边缘缺电子带正电，电势更高！",
+              "reason": "电流与磁场垂直，电子向 $\\vec{I}\\times\\vec{B}$ 方向偏转。",
+              "plain": "电子堆在下边，所以上边电势高。"
+            },
+            {
+              "action": "选用正确维度 $d$（沿 $\\vec{B}$ 方向），由 $|U_H| = \\frac{IB}{ned}$ 反解 $n$。",
+              "board": "因 $\\vec{B}$ 沿 $z$ 轴，分母取沿 $z$ 轴厚度 $d = 0.50\\text{ mm} = 5.0\\times 10^{-4}\\text{ m}$（宽度 $b$ 不参与计算）：\n$$|U_H| = \\frac{IB}{ned} \\implies n = \\frac{IB}{e d |U_H|}$$",
+              "talk": "第二步列公式：$\\vec{B}$ 沿 $z$ 轴，顺着 $z$ 轴的是厚度 $d = 0.50\\text{ mm}$，题里给的 $b = 2.0\\text{ cm}$ 压根不用！顺手把单位统一换成国际单位米。",
+              "reason": "宽度 $b$ 在 $U_H = E_H b$ 与 $S = bd$ 中约去。",
+              "plain": "磁场沿 z，分母就除沿 z 的 d，千万别把 b 代进去。"
+            },
+            {
+              "action": "代入数值求自由电子浓度 $n$。",
+              "board": "$$n = \\frac{10 \\times 1.5}{1.6\\times 10^{-19} \\times 5.0\\times 10^{-4} \\times 2.2\\times 10^{-6}} \\approx 8.5 \\times 10^{28}\\text{ m}^{-3}$$",
+              "talk": "最后代数计算：分子 $15$，分母 $1.76 \\times 10^{-28}$，算出来约 $8.5 \\times 10^{28}\\text{ m}^{-3}$，刚好和金属铜的真实自由电子浓度严丝合缝！",
+              "reason": "金属自由电子浓度典型数量级为 $10^{28}\\text{ m}^{-3}$。",
+              "plain": "数量级落在 10^28 m⁻³ 左右，一眼就能验出没算错单位。"
+            }
+          ],
+          "check": "典型金属载流子浓度约 $10^{28}\\text{ m}^{-3}$，霍尔电压仅微伏量级，符合物理实际。",
+          "boundaries": "半导体载流子浓度通常只有 $10^{20}\\text{–}10^{23}\\text{ m}^{-3}$，因此同等电流磁场下霍尔电压可达毫伏甚至伏特量级，更适合做霍尔传感器。"
+        }
+      ],
+      "exercises": [
+        {
+          "id": "A2",
+          "type": "同构填步题",
+          "source": "来自用户材料的改写（17-1-7 半导体霍尔系数笔记）",
+          "prompt": "一长方体半导体霍尔元件沿 $x$ 轴通有电流 $I = 2.0\\text{ mA}$，沿 $z$ 轴（厚度 $d = 1.0\\text{ mm}$）加有匀强磁场 $B = 0.40\\text{ T}$。实验测得下边缘（$-y$ 侧）电势高于上边缘（$+y$ 侧），电势差 $U_{\\text{下}} - U_{\\text{上}} = 5.0\\text{ mV}$。（已知 $e = 1.6\\times 10^{-19}\\text{ C}$）\n请完成：（1）判断该半导体是 P 型还是 N 型，并写出受力方向依据；（2）计算霍尔系数 $R_H$ 与多数载流子浓度 $n$。",
+          "comparison": "与例题 2 结构同构，但电势高低相反，且需额外换算霍尔系数 $R_H$ 并注意毫安/毫伏/毫米的单位换算。",
+          "hints": [
+            "提示 1：先算 $\\vec{I}\\times\\vec{B}$ 方向，确认载流子偏向下边缘；下边缘电势高意味着聚集的是哪种电荷？",
+            "提示 2：由 $U_H = R_H \\frac{IB}{d}$ 先算 $R_H = \\frac{U_H d}{IB}$，再由 $R_H = \\frac{1}{ne}$ 算 $n$。"
+          ],
+          "solution": [
+            "1. 电流沿 $+x$、磁场沿 $+z$，无论正负载流子均沿 $\\vec{I}\\times\\vec{B}$（即 $-y$ 方向）向下边缘偏转；测得下边缘电势高，说明下边缘聚集正电荷（空穴），因此为 **P 型半导体**。",
+            "2. 霍尔系数：$R_H = \\frac{U_H d}{IB} = \\frac{5.0\\times 10^{-3} \\times 1.0\\times 10^{-3}}{2.0\\times 10^{-3} \\times 0.40} = 6.25\\times 10^{-3}\\text{ m}^3/\\text{C}$。",
+            "3. 载流子浓度：$n = \\frac{1}{e R_H} = \\frac{1}{1.6\\times 10^{-19} \\times 6.25\\times 10^{-3}} = 1.0\\times 10^{21}\\text{ m}^{-3}$。"
+          ]
+        },
+        {
+          "id": "V2",
+          "type": "独立变式题",
+          "source": "新编题",
+          "prompt": "一块长方体金属导体块的三边尺寸分别为：沿 $x$ 轴长 $a = 5.0\\text{ cm}$，沿 $y$ 轴宽 $b = 2.0\\text{ cm}$，沿 $z$ 轴厚 $c = 1.0\\text{ mm}$。始终沿 $+x$ 方向通以恒定电流 $I$，外加匀强磁场大小恒为 $B$。\n情形 1：$\\vec{B}$ 沿 $+z$ 方向，在 $y$ 方向两相对侧面测得霍尔电压大小 $U_{H1}$；\n情形 2：将 $\\vec{B}$ 旋转至 $+y$ 方向，在 $z$ 方向两相对侧面测得霍尔电压大小 $U_{H2}$。\n求比值 $U_{H1} / U_{H2}$。",
+          "comparison": "专门检验是否真正理解“分母永远是沿磁场 $\\vec{B}$ 方向的边”，不再被字母 $b, c, d$ 迷惑。",
+          "hints": [
+            "提示 1：分别找出两种情形下“平行于磁场 $\\vec{B}$”的那条边长。",
+            "提示 2：写出 $U_{H1}$ 和 $U_{H2}$ 的表达式直接作比，注意 $b$ 与 $c$ 单位统一。"
+          ],
+          "solution": [
+            "1. 情形 1 中 $\\vec{B}$ 沿 $z$ 轴，平行于 $\\vec{B}$ 的边长为 $c = 1.0\\text{ mm}$，故 $U_{H1} = R_H \\frac{IB}{c}$。",
+            "2. 情形 2 中 $\\vec{B}$ 沿 $y$ 轴，平行于 $\\vec{B}$ 的边长为 $b = 2.0\\text{ cm} = 20\\text{ mm}$，故 $U_{H2} = R_H \\frac{IB}{b}$。",
+            "3. 两式相除得：$\\frac{U_{H1}}{U_{H2}} = \\frac{b}{c} = \\frac{20\\text{ mm}}{1.0\\text{ mm}} = 20$。"
+          ]
+        }
+      ]
+    }
+  ],
+  "mixed_exercises": [
+    {
+      "id": "M1",
+      "type": "跨单元混合题（K07 + K09）",
+      "source": "新编题",
+      "prompt": "在 $Oxy$ 平面内，沿 $x$ 轴放置一根无限长载流直导线，通有沿 $+x$ 方向的稳恒电流 $I_0$。在 $y > 0$ 区域内，与直导线共面且平行地放置一块宽为 $b$（沿 $y$ 轴，近边在 $y = r_1$，远边在 $y = r_2 = r_1 + b$）、厚为 $d$（沿 $z$ 轴）的 N 型半导体霍尔片（电子浓度为 $n$），霍尔片内通有沿 $+x$ 方向的均匀稳恒电流 $I$。\n求：（1）直导线在霍尔片处 $y$ 坐标点产生的磁感应强度 $\\vec{B}(y)$（写明大小与方向）；\n（2）利用稳态平衡条件 $E_H(y) = v_d B(y)$ 积分求霍尔片远、近两边之间的霍尔电势差 $U_H$；\n（3）判断近边（$y = r_1$）与远边（$y = r_2$）哪一侧电势高。",
+      "comparison": "把 K07 无限长直导线磁场分布、微元积分与 K09 霍尔效应动态平衡串成一道标准期末压轴级综合题，同时检验右手系与常量 $\\mu_0$ 是否齐全。",
+      "hints": [
+        "提示 1：长直导线磁场 $B(y) = \\frac{\\mu_0 I_0}{2\\pi y}$，右手螺旋定则判断 $y > 0$ 处方向为 $+z$（$\\odot$）。",
+        "提示 2：均匀电流下电子漂移速率 $v_d = \\frac{I}{nebd}$ 为常量，对 $E_H(y) = v_d B(y)$ 从 $r_1$ 积到 $r_2$。",
+        "提示 3：用 $\\vec{I}\\times\\vec{B}$ 判偏转方向，结合 N 型载流子为电子定电势高低。"
+      ],
+      "solution": [
+        "1. 由右手螺旋定则与长直导线磁场公式，在 $y > 0$ 处：$\\vec{B}(y) = \\frac{\\mu_0 I_0}{2\\pi y}\\hat{e}_z$（方向垂直纸面向外 $\\odot$）。",
+        "2. 霍尔片横截面积 $S = bd$，自由电子漂移速率 $v_d = \\frac{I}{nebd}$。稳态时 $E_H(y) = v_d B(y) = \\frac{\\mu_0 I_0 I}{2\\pi n e b d}\\cdot\\frac{1}{y}$。积分得霍尔电势差：\n$$U_H = \\int_{r_1}^{r_2} E_H(y)\\,dy = \\frac{\\mu_0 I_0 I}{2\\pi n e b d}\\ln\\frac{r_2}{r_1}$$",
+        "3. 电流沿 $+x$、磁场沿 $+z$，电子受洛伦兹力沿 $\\vec{I}\\times\\vec{B} \\propto -\\hat{e}_y$ 指向近边（$y = r_1$），故近边聚集负电荷，**远边（$y = r_2$）电势高**。"
+      ],
+      "solution_diagram": {
+        "title": "长直导线磁场中的非均匀霍尔片几何关系",
+        "caption": "在 y > 0 处长直导线产生向外磁场 B(y) = μ₀I₀/(2πy)，电子向近边 r₁ 偏转，故远边 r₂ 电势更高。",
+        "svg": "<svg viewBox='0 0 420 170' role='img' aria-label='长直导线与平行放置的霍尔片相对位置示意图'><rect x='4' y='4' width='412' height='162' rx='8' style='fill:var(--surface);stroke:var(--border);stroke-width:1;'/><line x1='24' y1='138' x2='396' y2='138' style='stroke:var(--accent);stroke-width:3;'/><polygon points='396,138 384,132 384,144' style='fill:var(--accent);'/><text x='32' y='156' font-size='11' font-weight='600' style='fill:var(--accent);'>长直导线电流 I₀ (+x 轴)</text><rect x='90' y='34' width='240' height='62' rx='5' style='fill:var(--accent);fill-opacity:0.09;stroke:var(--text);stroke-width:1.6;'/><text x='210' y='69' font-size='11.5' text-anchor='middle' style='fill:var(--text);'>N 型霍尔片（电流 I 沿 +x，B ⊙）</text><text x='210' y='26' font-size='11' font-weight='600' text-anchor='middle' style='fill:var(--accent);'>+ + + 远边 y = r₂（电势高）+ + +</text><text x='210' y='111' font-size='11' font-weight='600' text-anchor='middle' style='fill:var(--warn);'>- - - 近边 y = r₁（电子聚集） - - -</text><line x1='64' y1='138' x2='64' y2='96' stroke-dasharray='3 3' style='stroke:var(--muted);'/><text x='56' y='121' font-size='10.5' text-anchor='end' style='fill:var(--muted);'>r₁</text><line x1='352' y1='138' x2='352' y2='34' stroke-dasharray='3 3' style='stroke:var(--muted);'/><text x='360' y='88' font-size='10.5' style='fill:var(--muted);'>r₂ = r₁ + b</text></svg>"
+      }
+    },
+    {
+      "id": "M2",
+      "type": "跨单元混合题（静电场加速 + 有界磁场偏转）",
+      "source": "新编题",
+      "prompt": "一电子（质量 $m$，电荷 $-e$）从静止开始经电势差为 $U$ 的加速电场加速后，沿 $+x$ 方向垂直进入一宽度为 $L$（区域 $0 \\le x \\le L$）的匀强磁场，磁场方向沿 $+z$ 方向（垂直纸面向外 $\\odot$），大小为 $B$。\n求：（1）电子进入磁场时的速率 $v$ 与在磁场中的圆周半径 $R$；\n（2）电子刚进入磁场时向 $+y$ 还是 $-y$ 方向偏转？\n（3）为使电子不能从右边界 $x = L$ 穿出（即从左边界 $x = 0$ 返回），磁感应强度 $B$ 至少需多大？",
+      "comparison": "将静电场动能定理与有界磁场几何临界条件结合，是期末计算题经典组合。",
+      "hints": [
+        "提示 1：由动能定理 $eU = \\frac{1}{2}mv^2$ 先求 $v$，再代入 $R = \\frac{mv}{eB}$。",
+        "提示 2：垂直入射磁场区，圆心在左边界 $x = 0$ 上；电子刚好不从右边界 $x = L$ 穿出的临界条件是轨迹与 $x = L$ 相切，即 $R = L$。"
+      ],
+      "solution": [
+        "1. 由动能定理 $\\frac{1}{2}mv^2 = eU \\implies v = \\sqrt{\\frac{2eU}{m}}$；进入磁场后半径 $R = \\frac{mv}{eB} = \\frac{1}{B}\\sqrt{\\frac{2mU}{e}}$。",
+        "2. 刚进入时 $\\vec{v} = v\\hat{e}_x$、$\\vec{B} = B\\hat{e}_z$，因 $q = -e < 0$，$\\vec{F} = (-e)(v\\hat{e}_x \\times B\\hat{e}_z) = +evB\\hat{e}_y$，故电子向 **$+y$ 方向**偏转。",
+        "3. 电子垂直进入 $0 \\le x \\le L$ 磁场区，圆心位于 $x = 0$ 轴上；不从 $x = L$ 穿出的条件为 $R \\le L$，即 $\\frac{1}{B}\\sqrt{\\frac{2mU}{e}} \\le L \\implies B_{\\min} = \\frac{1}{L}\\sqrt{\\frac{2mU}{e}}$。"
+      ]
+    }
+  ],
+  "review_points": [
+    "洛伦兹力统一用右手叉乘 $\\vec{F} = q\\vec{v}\\times\\vec{B}$（负电荷反向），永不做功。",
+    "螺旋运动：$R = \\frac{mv_\\perp}{|q|B}$，$T = \\frac{2\\pi m}{|q|B}$（与速度无关），$h = v_\\parallel T$。",
+    "回旋加速器最大动能 $E_{k,\\max} = \\frac{q^2 B^2 R^2}{2m}$，与加速电压 $U$ 无关。",
+    "霍尔电压 $U_H = R_H \\frac{IB}{d}$，分母 $d$ 永远是沿磁场 $\\vec{B}$ 方向的厚度。",
+    "电流与磁场方向固定时，载流子恒向 $\\vec{I}\\times\\vec{B}$ 偏转：P 型该侧电势高，金属/N 型对侧电势高。"
+  ]
+}
