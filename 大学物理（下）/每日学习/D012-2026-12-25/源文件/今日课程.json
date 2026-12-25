@@ -1,0 +1,485 @@
+{
+  "day": "D012",
+  "date": "2026-12-25",
+  "title": "D012：磁介质中的安培环路定理与磁场强度 H（K11）",
+  "subject": "大学物理 III（二）· 4 学分",
+  "mode": "复习",
+  "duration": "90–110 分钟",
+  "knowledge_ids": ["K11"],
+  "preferences": {
+    "theme": "light",
+    "palette": "mist",
+    "idle_remind_min": 3,
+    "idle_remind_continuous": true,
+    "sound_presets": {
+      "idle": "radar"
+    }
+  },
+  "summary_points": [
+    "三量因果链：$\\vec{B} = \\mu_0(\\vec{H} + \\vec{M})$；线性各向同性介质中 $\\vec{M} = \\chi_m \\vec{H}$、$\\mu_r = 1 + \\chi_m$、$\\vec{B} = \\mu_0 \\mu_r \\vec{H}$（$B$ 单位 $\\text{T}$，$H$ 与 $M$ 单位 $\\text{A/m}$）。",
+    "磁介质安培环路定理：$\\oint_L \\vec{H}\\cdot d\\vec{l} = \\sum I_0$，等号右边只放穿过环路的传导电流，彻底绕开未知的磁化电流 $I'$（注意：是环流只由环路内 $I_0$ 决定，而非 $\\vec{H}$ 本身永远不受介质影响）。",
+    "两类高频模型：径向分层（同轴电缆/介质圆筒）用单层环路求 $H$ 再乘 $\\mu_0\\mu_r$，分界面 $H$ 连续而 $B$ 跳变；轴向串联（带空气隙螺绕环）先由 $\\oiint\\vec{B}\\cdot d\\vec{S}=0$ 得 $B_{\\text{铁}}=B_{\\text{气}}$，再列 $H_{\\text{铁}}l_{\\text{铁}}+H_{\\text{气}}d=NI$。",
+    "铁磁质四要点：非线性（$\\mu_r$ 非常数）、磁滞回线（剩磁 $B_r$、矫顽力 $H_c$、面积正比于磁滞损耗）、磁畴自发磁化与居里温度 $T_C$（高于 $T_C$ 变为顺磁质）、软磁/硬磁材料选型。"
+  ],
+  "units": [
+    {
+      "id": "U1",
+      "title": "单元 1：为什么引入 H？磁化电流与 B、H、M 因果链",
+      "goal": "打通磁介质中 $\\vec{B}$、$\\vec{H}$、$\\vec{M}$ 的物理分工与公式换算，纠正笔记里 $B/H$ 混称与“环流/通量”口误，掌握磁化面电流 $i'=M$ 的计算。",
+      "cards": [
+        {
+          "type": "concept",
+          "id": "C1-1",
+          "title": "动机先行：用磁场强度 H 甩掉未知的磁化电流",
+          "board": {
+            "heading": "核心推导：从 B 的环路定理到 H 的环路定理",
+            "formulas": [
+              "$\\oint_L \\vec{B}\\cdot d\\vec{l} = \\mu_0\\left(\\sum I_0 + \\sum I'\\right)$",
+              "$\\oint_L \\vec{M}\\cdot d\\vec{l} = \\sum I'$（磁化强度环流 = 穿过环路的磁化电流）",
+              "$\\vec{H} \\equiv \\frac{\\vec{B}}{\\mu_0} - \\vec{M} \\iff \\vec{B} = \\mu_0(\\vec{H} + \\vec{M})$",
+              "$\\oint_L \\vec{H}\\cdot d\\vec{l} = \\sum I_0$（右边==只写传导电流==）"
+            ],
+            "diagram": {
+              "caption": "均匀轴向磁化圆柱剖面：内部相邻分子电流两两抵消，外表面形成磁化面电流 $i'=M$；取跨表面矩形环路得 $\\oint \\vec{M}\\cdot d\\vec{l} = ML = I'$",
+              "default_open": true,
+              "svg": "<svg viewBox='0 0 460 220' xmlns='http://www.w3.org/2000/svg' style='width:100%;max-width:460px;height:auto;display:block;margin:0 auto;'><defs><marker id='arr-acc1' viewBox='0 0 10 10' refX='8' refY='5' markerWidth='6' markerHeight='6' orient='auto-start-reverse'><path d='M 0 1 L 10 5 L 0 9 z' fill='var(--accent)'/></marker><marker id='arr-warn1' viewBox='0 0 10 10' refX='8' refY='5' markerWidth='6' markerHeight='6' orient='auto-start-reverse'><path d='M 0 1 L 10 5 L 0 9 z' fill='var(--warn)'/></marker><marker id='arr-txt1' viewBox='0 0 10 10' refX='8' refY='5' markerWidth='6' markerHeight='6' orient='auto-start-reverse'><path d='M 0 1 L 10 5 L 0 9 z' fill='var(--text)'/></marker></defs><rect x='30' y='88' width='310' height='92' rx='8' fill='var(--surface)' stroke='var(--border)' stroke-width='2'/><text x='50' y='168' font-size='13' fill='var(--muted)'>均匀磁介质内部（分子电流互相抵消）</text><line x1='55' y1='132' x2='210' y2='132' stroke='var(--accent)' stroke-width='2.5' marker-end='url(#arr-acc1)'/><text x='115' y='123' font-size='14' font-weight='bold' fill='var(--accent)'>M（磁化强度）</text><circle cx='110' cy='88' r='8' fill='var(--surface)' stroke='var(--warn)' stroke-width='2'/><circle cx='110' cy='88' r='2.5' fill='var(--warn)'/><circle cx='165' cy='88' r='8' fill='var(--surface)' stroke='var(--warn)' stroke-width='2'/><circle cx='165' cy='88' r='2.5' fill='var(--warn)'/><circle cx='220' cy='88' r='8' fill='var(--surface)' stroke='var(--warn)' stroke-width='2'/><circle cx='220' cy='88' r='2.5' fill='var(--warn)'/><circle cx='275' cy='88' r='8' fill='var(--surface)' stroke='var(--warn)' stroke-width='2'/><circle cx='275' cy='88' r='2.5' fill='var(--warn)'/><text x='295' y='74' font-size='13' font-weight='bold' fill='var(--warn)'>表面磁化电流 i' = M (⊙)</text><rect x='130' y='44' width='125' height='66' fill='none' stroke='var(--text)' stroke-width='2' stroke-dasharray='6 4'/><line x1='175' y1='110' x2='215' y2='110' stroke='var(--text)' stroke-width='2.2' marker-end='url(#arr-txt1)'/><line x1='215' y1='44' x2='175' y2='44' stroke='var(--text)' stroke-width='2.2' marker-end='url(#arr-txt1)'/><text x='145' y='34' font-size='12' fill='var(--text)'>外部 M = 0（宽 L）</text><text x='262' y='118' font-size='12' fill='var(--text)'>闭合环路 L</text><text x='355' y='132' font-size='12' fill='var(--muted)'>真空</text><text x='355' y='150' font-size='12' fill='var(--muted)'>M = 0</text></svg>"
+            }
+          },
+          "dialogue": [
+            {
+              "speaker": "teacher",
+              "text": "咱们今天拿下磁场收官篇 **K11（磁介质与磁场强度 $H$）**。先问个直击灵魂的问题：真空里安培环路定理 $\\oint \\vec{B}\\cdot d\\vec{l} = \\mu_0\\sum I$ 好好的，为什么放进一块磁介质就卡壳了？",
+              "cta": "为什么卡壳？"
+            },
+            {
+              "speaker": "teacher",
+              "text": "因为磁介质被磁化后，表面会冒出一层看不见、事先也不知道大小的==磁化面电流 $I'$==！它一样会产生磁场，所以对 $\\vec{B}$ 列环路定理时必须把传导电流 $I_0$ 和未知的 $I'$ 全算上。",
+              "cta": "怎么把未知的 I' 甩掉？"
+            },
+            {
+              "speaker": "teacher",
+              "text": "和你在静电场里引入电位移矢量 $\\vec{D} = \\varepsilon_0\\vec{E} + \\vec{P}$ 甩掉极化电荷 $q'$ 一模一样！看左边黑板上的矩形环路：磁化强度 $\\vec{M}$ 沿闭合环路的==环流==正好等于穿过的磁化电流，即 $\\oint_L \\vec{M}\\cdot d\\vec{l} = \\sum I'$。",
+              "cta": "等一下，这里有个易错词？"
+            },
+            {
+              "speaker": "teacher",
+              "text": "抓得准！顺手帮你纠两处你原笔记里的小口误：一是《18-2-2》里把 $\\oint \\vec{M}\\cdot d\\vec{l}$ 写成了“通量”，它其实是线积分==环流==（高斯定理才是面积分通量）；二是《18-1-1》里把 $B$ 叫成了“磁场强度”——考场记住：==$B$ 是磁感应强度，$H$ 才是磁场强度==。把 $\\vec{M}$ 移到左边合并，定义 $\\vec{H} = \\frac{\\vec{B}}{\\mu_0} - \\vec{M}$，右边就只剩下已知的==传导电流 $\\sum I_0$== 了！",
+              "cta": ""
+            }
+          ],
+          "plain": "引入 $\\vec{H}$ 的唯一目的就是做“算术包装”：把难算的磁化电流 $I'$ 藏进 $\\vec{H}$ 里，让你先只凭已知的传导电流 $I_0$ 算出 $\\vec{H}$，再反推出真正的磁场 $\\vec{B}$。",
+          "analogy": "静电学 $\\vec{D}$ 吃掉极化电荷 $q'$（$\\oiint\\vec{D}\\cdot d\\vec{S}=\\sum q_0$）；磁学 $\\vec{H}$ 吃掉磁化电流 $I'$（$\\oint\\vec{H}\\cdot d\\vec{l}=\\sum I_0$）。注意一通一环，完美对偶。",
+          "takeaway": "记住定义 $\\vec{H} = \\frac{\\vec{B}}{\\mu_0} - \\vec{M}$ 与定理 $\\oint_L \\vec{H}\\cdot d\\vec{l} = \\sum I_0$，以及均匀磁化柱面 $i' = M$（一般形式 $\\vec{i}' = \\vec{M}\\times\\hat{n}$）。"
+        },
+        {
+          "type": "concept",
+          "id": "C1-2",
+          "title": "三类磁介质与 B、H、M 换算关系全表",
+          "board": {
+            "heading": "线性各向同性介质本构关系 & 磁介质分类",
+            "formulas": [
+              "$\\vec{M} = \\chi_m \\vec{H}$（$\\chi_m$：磁化率，无量纲）",
+              "$\\mu_r = 1 + \\chi_m, \\qquad \\mu = \\mu_0 \\mu_r$",
+              "$\\vec{B} = \\mu_0(\\vec{H}+\\vec{M}) = \\mu_0(1+\\chi_m)\\vec{H} = \\mu_0\\mu_r\\vec{H} = \\mu\\vec{H}$",
+              "单位：$B$ 为 $\\text{T}$；$H$ 与 $M$ 同为 ==$\\text{A/m}$==；$\\chi_m, \\mu_r$ 无量纲"
+            ],
+            "table": {
+              "headers": ["介质类型", "磁化率 χm", "相对磁导率 μr", "附加场 B' 与 B0 关系", "典型例子"],
+              "rows": [
+                ["顺磁质", "$\\chi_m > 0$（很小）", "$\\mu_r > 1$ 且 $\\approx 1$", "与 $B_0$ 同向，微弱增强", "铝、氧、铂"],
+                ["抗磁质", "$\\chi_m < 0$（很小）", "$\\mu_r < 1$ 且 $\\approx 1$", "与 $B_0$ 反向，微弱削弱", "铜、铋、水"],
+                ["铁磁质", "很大且==非常数==", "$\\mu_r \\gg 1$（随 $H$ 变）", "与 $B_0$ 同向，强烈增强", "铁、钴、镍"]
+              ]
+            }
+          },
+          "dialogue": [
+            {
+              "speaker": "teacher",
+              "text": "算出 $\\vec{H}$ 之后怎么还原真正的磁感应强度 $\\vec{B}$？对==线性各向同性==的顺磁质和抗磁质，实验给出极简的线性比例：$\\vec{M} = \\chi_m \\vec{H}$。",
+              "cta": "那 μr 和 χm 怎么记不混？"
+            },
+            {
+              "speaker": "teacher",
+              "text": "直接代进 $\\vec{B} = \\mu_0(\\vec{H} + \\vec{M}) = \\mu_0(1 + \\chi_m)\\vec{H}$，括号里的 ==$1 + \\chi_m$== 就是相对磁导率 $\\mu_r$！其中“$1$”代表真空本身的贡献，“$\\chi_m$”代表介质磁化的额外贡献。",
+              "cta": "顺磁和抗磁的正负号呢？"
+            },
+            {
+              "speaker": "teacher",
+              "text": "顺磁质分子有固有磁矩，外场下顺着排，帮倒忙？不，是==顺着加码==，所以 $\\chi_m > 0$、$\\mu_r > 1$；抗磁质是电子轨道进动产生==反向抵消==的附加磁矩，所以 $\\chi_m < 0$、$\\mu_r < 1$（超导体是完全抗磁体，$\\mu_r = 0, B = 0$）。",
+              "cta": ""
+            }
+          ],
+          "plain": "把 $\\mu_r = 1 + \\chi_m$ 读作“总磁场 = 1 份真空底子 + $\\chi_m$ 份介质加减成”，正负号和 $M = (\\mu_r - 1)H$ 永远不会背反。",
+          "takeaway": "求磁化强度最顺手的公式是 $M = \\chi_m H = (\\mu_r - 1)H$；切记 $H$ 和 $M$ 的单位都是 $\\text{A/m}$，和 $B$（$\\text{T}$）差一个 $\\mu_0$。"
+        },
+        {
+          "type": "pitfall",
+          "id": "P1-1",
+          "title": "高频概念避坑：H 真的只由传导电流决定吗？",
+          "board": {
+            "heading": "期末选择题最爱挖的 3 个概念深坑",
+            "bullets": [
+              "**坑 1（必考辨析）**：说“$\\vec{H}$ 的大小和方向只取决于传导电流，与磁介质无关”——==错！== 只有 $\\vec{H}$ 的**环流** $\\oint_L\\vec{H}\\cdot d\\vec{l}=\\sum I_0$ 严格只取决于环路内的传导电流；在有空气隙或非均匀/有限长磁介质时，介质分布会改变空间各点 $\\vec{H}$ 的大小（就像有空气隙的螺绕环里 $H_{\\text{气}} = \\mu_r H_{\\text{铁}}$）。",
+              "**坑 2（仅在高度对称时成立）**：只有在无限长均匀介质、闭合均匀螺绕环、无限长同轴均匀圆筒等对称模型中，由 $\\oint \\vec{H}\\cdot d\\vec{l} = H\\cdot l = \\sum I_0$ 才能推出 $H$ 与介质 $\\mu_r$ 无关。",
+              "**坑 3（磁化电流本质）**：均匀各向同性介质内部无体磁化电流，仅表面有磁化面电流 $i'=M$；它源于分子磁矩等效，==没有自由电荷宏观定向移动，不产生焦耳热损耗==。"
+            ]
+          },
+          "dialogue": [
+            {
+              "speaker": "teacher",
+              "text": "复习模式最省分的一步，就是提前排雷。你在《18-2-3》笔记里写了一句“$\\vec{H}$ 描述的是外加磁场的强度”——做无限长螺线管时这么想很顺手，但在期末概念选择题里容易踩雷！",
+              "cta": "为什么会踩雷？"
+            },
+            {
+              "speaker": "teacher",
+              "text": "想象一个铁芯螺绕环切开一条窄空气隙：励磁传导电流 $I$ 根本没变，但空气隙里的 $H_{\\text{气}}$ 暴涨到铁芯里 $H_{\\text{铁}}$ 的 $\\mu_r$ 倍！这说明==空间某点的 $\\vec{H}$ 既受传导电流影响，也受介质分布影响==；真正只看传导电流的，是 $\\vec{H}$ 沿闭合路径的==环流==。",
+              "cta": ""
+            }
+          ],
+          "takeaway": "看到选择题问“$\\vec{H}$ 是否只与传导电流有关”，立刻盯紧有没有“环流”二字：说环流只与环路内传导电流有关 → 对；说 $\\vec{H}$ 本身只与传导电流有关 → 错！"
+        },
+        {
+          "type": "quick_check",
+          "id": "QC1",
+          "title": "3 秒快检：磁场强度 H 与安培环路定理辨析",
+          "question": "关于磁介质中的安培环路定理 $\\oint_L \\vec{H}\\cdot d\\vec{l} = \\sum I_0$，下列判断正确的是（    ）",
+          "options": [
+            "A. 环路上各点的磁场强度 $\\vec{H}$ 只由环路内穿过的传导电流决定",
+            "B. 环路上各点的 $\\vec{H}$ 与磁介质的分布完全无关",
+            "C. $\\vec{H}$ 沿闭合环路 $L$ 的环流只与穿过 $L$ 的传导电流代数和有关，与磁化电流无关",
+            "D. 若环路内没有传导电流（$\\sum I_0 = 0$），则环路上处处必有 $\\vec{H} = 0$"
+          ],
+          "answer": 2,
+          "explanation": "选 C。环路定理只约束积分值（环流）等于环路内传导电流代数和；环路上某一点的 $\\vec{H}$ 由环路内外所有传导电流以及磁介质的分布（磁荷/磁化电流）共同决定，且环流为 0 不代表处处 $\\vec{H}=0$。"
+        },
+        {
+          "type": "quick_check",
+          "id": "QC2",
+          "title": "3 秒快检：抗磁质的磁化率与附加磁场",
+          "question": "某均匀各向同性磁介质放入外磁场 $\\vec{B}_0$ 后，介质内总磁感应强度 $B$ 略小于 $B_0$。关于该介质，下列说法正确的是（    ）",
+          "options": [
+            "A. 它是顺磁质，$\\chi_m > 0$，$\\mu_r > 1$",
+            "B. 它是抗磁质，$\\chi_m < 0$，$\\mu_r < 1$，磁化强度 $\\vec{M}$ 与 $\\vec{H}$ 反向",
+            "C. 它是抗磁质，$\\chi_m > 0$，$\\mu_r < 1$",
+            "D. 它是铁磁质，只是处于退磁阶段"
+          ],
+          "answer": 1,
+          "explanation": "选 B。$B < B_0$ 说明附加磁场 $\\vec{B}'$ 削弱原磁场，为抗磁质；由 $\\vec{M} = \\chi_m\\vec{H}$ 和 $\\mu_r = 1+\\chi_m$ 知 $\\chi_m < 0$、$\\mu_r < 1$，且 $\\vec{M}$ 与 $\\vec{H}$ 反向。"
+        },
+        {
+          "type": "example",
+          "id": "E1",
+          "title": "例题 E1：充满磁介质的无限长螺线管（H、B、M 与磁化面电流）",
+          "source_tag": "来自用户材料的改写",
+          "prompt": "一无限长密绕直螺线管，单位长度匝数为 $n$，通有稳恒电流 $I$。管内充满相对磁导率为 $\\mu_r$ 的均匀线性磁介质。求：(1) 管内的磁场强度 $H$ 与磁感应强度 $B$；(2) 介质的磁化强度 $M$ 及侧面磁化面电流密度 $i'$；(3) 相比真空管，充入介质后 $H$ 和 $B$ 分别怎么变？",
+          "diagram": {
+            "caption": "无限长充介质螺线管：取宽为 $l$ 的矩形环路 $abcd$（$ab$ 在管内沿轴线，$cd$ 在管外磁场为 0），环路内穿过的传导电流为 $nlI$",
+            "default_open": true,
+            "svg": "<svg viewBox='0 0 460 220' xmlns='http://www.w3.org/2000/svg' style='width:100%;max-width:460px;height:auto;display:block;margin:0 auto;'><defs><marker id='arr-e1a' viewBox='0 0 10 10' refX='8' refY='5' markerWidth='6' markerHeight='6' orient='auto-start-reverse'><path d='M 0 1 L 10 5 L 0 9 z' fill='var(--accent)'/></marker><marker id='arr-e1t' viewBox='0 0 10 10' refX='8' refY='5' markerWidth='6' markerHeight='6' orient='auto-start-reverse'><path d='M 0 1 L 10 5 L 0 9 z' fill='var(--text)'/></marker></defs><rect x='40' y='72' width='380' height='100' fill='var(--surface)' stroke='var(--border)' stroke-width='2'/><text x='56' y='160' font-size='13' fill='var(--muted)'>均匀线性磁介质（相对磁导率 μr）</text><circle cx='80' cy='72' r='6' fill='var(--surface)' stroke='var(--accent)' stroke-width='1.8'/><circle cx='80' cy='72' r='2' fill='var(--accent)'/><circle cx='120' cy='72' r='6' fill='var(--surface)' stroke='var(--accent)' stroke-width='1.8'/><circle cx='120' cy='72' r='2' fill='var(--accent)'/><circle cx='160' cy='72' r='6' fill='var(--surface)' stroke='var(--accent)' stroke-width='1.8'/><circle cx='160' cy='72' r='2' fill='var(--accent)'/><circle cx='200' cy='72' r='6' fill='var(--surface)' stroke='var(--accent)' stroke-width='1.8'/><circle cx='200' cy='72' r='2' fill='var(--accent)'/><circle cx='240' cy='72' r='6' fill='var(--surface)' stroke='var(--accent)' stroke-width='1.8'/><circle cx='240' cy='72' r='2' fill='var(--accent)'/><circle cx='280' cy='72' r='6' fill='var(--surface)' stroke='var(--accent)' stroke-width='1.8'/><circle cx='280' cy='72' r='2' fill='var(--accent)'/><circle cx='320' cy='72' r='6' fill='var(--surface)' stroke='var(--accent)' stroke-width='1.8'/><circle cx='320' cy='72' r='2' fill='var(--accent)'/><circle cx='360' cy='72' r='6' fill='var(--surface)' stroke='var(--accent)' stroke-width='1.8'/><circle cx='360' cy='72' r='2' fill='var(--accent)'/><text x='375' y='65' font-size='12' fill='var(--accent)'>I (⊙)</text><line x1='70' y1='128' x2='245' y2='128' stroke='var(--accent)' stroke-width='2.5' marker-end='url(#arr-e1a)'/><text x='255' y='133' font-size='14' font-weight='bold' fill='var(--accent)'>H, B, M</text><rect x='140' y='32' width='160' height='76' fill='none' stroke='var(--text)' stroke-width='2' stroke-dasharray='6 4'/><line x1='200' y1='108' x2='235' y2='108' stroke='var(--text)' stroke-width='2' marker-end='url(#arr-e1t)'/><text x='132' y='122' font-size='12' fill='var(--text)'>a</text><text x='304' y='122' font-size='12' fill='var(--text)'>b</text><text x='304' y='28' font-size='12' fill='var(--text)'>c</text><text x='132' y='28' font-size='12' fill='var(--text)'>d（管外 H = 0）</text><text x='212' y='26' font-size='12' fill='var(--text)'>宽 l</text></svg>"
+          },
+          "steps": [
+            {
+              "label": "第 1 步：选对称环路求 H（跳过磁化电流）",
+              "content": "取如图所示跨管壁的矩形闭合环路 $abcd$（平行于轴线的边长为 $l$）。管外 $H=0$，垂直轴线的两段 $\\vec{H}\\perp d\\vec{l}$ 积分为 $0$，环路内穿过的传导电流为 $nlI$。由磁介质安培环路定理：$$\\oint_{abcd} \\vec{H}\\cdot d\\vec{l} = Hl = nlI \\implies H = nI$$"
+            },
+            {
+              "label": "第 2 步：由本构关系求 B、M 与磁化面电流 i'",
+              "content": "线性各向同性介质满足 $\\vec{B} = \\mu_0\\mu_r\\vec{H}$、$\\vec{M} = (\\mu_r - 1)\\vec{H}$，故：$$B = \\mu_0\\mu_r nI, \\qquad M = (\\mu_r - 1)nI$$ 介质柱体侧表面磁化面电流密度大小为 $i' = M = (\\mu_r - 1)nI$（方向：$\\mu_r > 1$ 时与螺线管传导电流同向，$\\mu_r < 1$ 时反向）。"
+            },
+            {
+              "label": "第 3 步：充介质前后的对比结论",
+              "content": "因为此模型高度对称且介质完全充满磁场空间，充入介质后 ==$H = nI$ 保持不变==，而 ==$B$ 变为真空时的 $\\mu_r$ 倍==（$B = \\mu_r B_0$）。"
+            }
+          ],
+          "dialogue": [
+            {
+              "speaker": "teacher",
+              "text": "这道例题是整章的“基准模板”——你会发现只要先对 $\\vec{H}$ 用安培环路定理，流程和真空题完全一样，最后多乘一个 $\\mu_r$ 就是 $B$，乘一个 $(\\mu_r - 1)$ 就是 $M$ 和 $i'$。",
+              "cta": "那什么时候不能直接乘 μr？"
+            },
+            {
+              "speaker": "teacher",
+              "text": "好问题！一旦磁场线上出现**不同介质的串联**（比如铁芯里切开一条空气隙），环路积分就不能写成单一的 $Hl$，必须分段写成 $H_{\\text{铁}}l_{\\text{铁}} + H_{\\text{气}}d = NI$——咱们单元 2 马上专攻那个高频大题！先刷两道单元 1 的练习把基本功焊死。",
+              "cta": ""
+            }
+          ]
+        },
+        {
+          "type": "practice",
+          "id": "A1",
+          "tier": "同构填步",
+          "source_tag": "来自用户材料的改写",
+          "title": "练习 A1：充满线性磁介质的细长密绕螺绕环",
+          "prompt": "一个细长密绕螺绕环，平均半径 $R = 10\\,\\text{cm}$，总匝数 $N = 500$，通有稳恒电流 $I = 2.0\\,\\text{A}$。环内充满相对磁导率 $\\mu_r = 200$ 的均匀线性磁介质（$\\mu_0 = 4\\pi\\times 10^{-7}\\,\\text{H/m}$）。求：(1) 环内中心线上的磁场强度 $H$ 和磁感应强度 $B$；(2) 介质的磁化强度 $M$ 及穿过环中心圆面的总磁化电流 $I'$（注明 $I'$ 与励磁传导电流 $NI$ 的方向关系）。",
+          "hints": [
+            "提示 1：取半径为 $R$ 的同心圆环路，周长 $l = 2\\pi R$，穿过环路的传导电流总和为 $NI$，直接用 $\\oint \\vec{H}\\cdot d\\vec{l} = NI$ 求 $H$。",
+            "提示 2：$B = \\mu_0\\mu_r H$（注意 $\\pi$ 可以精确约掉！）；$M = (\\mu_r - 1)H$，总磁化电流 $I' = \\oint \\vec{M}\\cdot d\\vec{l} = M\\cdot 2\\pi R = (\\mu_r - 1)NI$。"
+          ],
+          "solution": [
+            "1. **求 $H$ 与 $B$**：沿中心线取半径为 $R$ 的闭合圆环路，由对称性与安培环路定理：$$H\\cdot 2\\pi R = NI \\implies H = \\frac{NI}{2\\pi R} = \\frac{500\\times 2.0}{2\\pi\\times 0.10} = \\frac{5000}{\\pi}\\,\\text{A/m} \\approx 1.59\\times 10^3\\,\\text{A/m}$$ 磁感应强度：$$B = \\mu_0\\mu_r H = 4\\pi\\times 10^{-7}\\times 200\\times \\frac{5000}{\\pi} = 0.40\\,\\text{T}$$",
+            "2. **求 $M$ 与总磁化电流 $I'$**：$$M = (\\mu_r - 1)H = 199\\times \\frac{5000}{\\pi} \\approx 3.17\\times 10^5\\,\\text{A/m}$$ 由 $\\oint \\vec{M}\\cdot d\\vec{l} = I'$ 得总磁化电流：$$I' = M\\cdot 2\\pi R = (\\mu_r - 1)NI = 199\\times 1000 = 1.99\\times 10^5\\,\\text{A}$$ 因 $\\mu_r > 1$（$\\chi_m > 0$），$I'$ 与励磁传导电流 $NI$ **同向**。"
+          ],
+          "solution_diagram": {
+            "caption": "密绕螺绕环截面与平均半径 $R$ 的闭合安培环路（环路内穿过 $N$ 匝传导电流，总和 $NI$）",
+            "svg": "<svg viewBox='0 0 380 210' xmlns='http://www.w3.org/2000/svg' style='width:100%;max-width:380px;height:auto;display:block;margin:0 auto;'><defs><marker id='arr-a1' viewBox='0 0 10 10' refX='8' refY='5' markerWidth='6' markerHeight='6' orient='auto-start-reverse'><path d='M 0 1 L 10 5 L 0 9 z' fill='var(--accent)'/></marker></defs><circle cx='145' cy='105' r='74' fill='var(--surface)' stroke='var(--border)' stroke-width='2'/><circle cx='145' cy='105' r='44' fill='var(--bg, #ffffff)' stroke='var(--border)' stroke-width='2'/><circle cx='145' cy='105' r='59' fill='none' stroke='var(--accent)' stroke-width='2.2' stroke-dasharray='6 4'/><path d='M 145 46 A 59 59 0 0 1 196 76' fill='none' stroke='var(--accent)' stroke-width='2.4' marker-end='url(#arr-a1)'/><line x1='145' y1='105' x2='196' y2='135' stroke='var(--text)' stroke-width='1.5'/><text x='164' y='118' font-size='12' fill='var(--text)'>R</text><text x='235' y='72' font-size='13' font-weight='bold' fill='var(--accent)'>中心环路 l = 2πR</text><text x='235' y='96' font-size='12' fill='var(--text)'>H = NI / (2πR)</text><text x='235' y='118' font-size='12' fill='var(--text)'>B = μ0 μr H = 0.40 T</text><text x='235' y='140' font-size='12' fill='var(--muted)'>I' = (μr - 1) NI（同向）</text></svg>"
+          }
+        },
+        {
+          "type": "practice",
+          "id": "V1",
+          "tier": "独立变式",
+          "source_tag": "新编题",
+          "title": "练习 V1：载流实心圆柱外包同轴磁介质圆筒（分段与磁化电流）",
+          "prompt": "一无限长直圆柱形导体半径为 $R_1$（相对磁导率 $\\mu_r = 1$），通有沿 $+z$ 方向均匀分布的稳恒电流 $I$。其外紧包一层内半径 $R_1$、外半径 $R_2$、相对磁导率为 $\\mu_r$（$\\mu_r > 1$）的均匀线性磁介质圆筒，筒外为真空。求：(1) 全空间三个区域（$r < R_1$、$R_1 < r < R_2$、$r > R_2$）的 $H(r)$ 与 $B(r)$；(2) 介质内表面（$r=R_1$）与外表面（$r=R_2$）的磁化面电流密度 $i'_1, i'_2$ 及各自总磁化电流 $I'_1, I'_2$ 的大小与方向，并用它解释为什么 $r > R_2$ 处 $B(r)$ 与无介质时相同。",
+          "hints": [
+            "提示 1：三个区域均取半径为 $r$ 的同轴圆环路，先算环路内传导电流 $\\sum I_0$（$r<R_1$ 按面积比 $r^2/R_1^2$ 分配），求出 $H(r)$ 再按各区磁导率乘 $\\mu_0$ 或 $\\mu_0\\mu_r$。",
+            "提示 2：表面磁化面电流由 $\\vec{i}' = \\vec{M}\\times\\hat{n}$ 决定：内表面外法向 $\\hat{n}_1 = -\\hat{r}$（指向圆心），外表面外法向 $\\hat{n}_2 = +\\hat{r}$（背离圆心）；总磁化电流 $I' = 2\\pi r\\cdot i'$。"
+          ],
+          "solution": [
+            "1. **全空间 $H(r)$ 与 $B(r)$**（方向均沿切向 $+\\hat{\\varphi}$，符合右手螺旋）：\n- 当 $r < R_1$：$H\\cdot 2\\pi r = I\\frac{r^2}{R_1^2} \\implies H(r) = \\frac{Ir}{2\\pi R_1^2}$，$B(r) = \\frac{\\mu_0 I r}{2\\pi R_1^2}$；\n- 当 $R_1 < r < R_2$：$H\\cdot 2\\pi r = I \\implies H(r) = \\frac{I}{2\\pi r}$，$B(r) = \\frac{\\mu_0 \\mu_r I}{2\\pi r}$；\n- 当 $r > R_2$：$H\\cdot 2\\pi r = I \\implies H(r) = \\frac{I}{2\\pi r}$，$B(r) = \\frac{\\mu_0 I}{2\\pi r}$。\n（注意：$H(r)$ 在 $r=R_1, R_2$ 处均连续，而 $B(r)$ 在两个分界面均发生 $\\mu_r$ 倍跳变！）",
+            "2. **内外表面磁化电流**：在介质内 $M(r) = (\\mu_r - 1)H(r) = \\frac{(\\mu_r - 1)I}{2\\pi r}$（方向 $+\\hat{\\varphi}$）。\n- 内表面（$r=R_1$，介质外法向 $\\hat{n}_1 = -\\hat{r}$）：$i'_1 = M(R_1) = \\frac{(\\mu_r - 1)I}{2\\pi R_1}$，方向 $+\\hat{\\varphi}\\times(-\\hat{r}) = +\\hat{z}$（与 $I$ **同向**），总电流 $I'_1 = 2\\pi R_1 i'_1 = (\\mu_r - 1)I$；\n- 外表面（$r=R_2$，介质外法向 $\\hat{n}_2 = +\\hat{r}$）：$i'_2 = M(R_2) = \\frac{(\\mu_r - 1)I}{2\\pi R_2}$，方向 $+\\hat{\\varphi}\\times(+\\hat{r}) = -\\hat{z}$（与 $I$ **反向**），总电流 $I'_2 = 2\\pi R_2 i'_2 = (\\mu_r - 1)I$。\n- 解释：对 $r > R_2$ 的环路，总磁化电流代数和 $I'_1 - I'_2 = 0$，所以介质外真空区的 $B(r)$ 与无介质时完全相同。"
+          ],
+          "solution_diagram": {
+            "caption": "同轴载流圆柱与磁介质圆筒横截面（左）及 $B(r)$ 分布示意（右）：$B$ 在 $R_1, R_2$ 处跳变，而 $H$ 处处连续",
+            "svg": "<svg viewBox='0 0 460 200' xmlns='http://www.w3.org/2000/svg' style='width:100%;max-width:460px;height:auto;display:block;margin:0 auto;'><defs><marker id='arr-v1' viewBox='0 0 10 10' refX='8' refY='5' markerWidth='5' markerHeight='5' orient='auto-start-reverse'><path d='M 0 1 L 10 5 L 0 9 z' fill='var(--text)'/></marker></defs><circle cx='105' cy='102' r='68' fill='var(--surface)' stroke='var(--accent)' stroke-width='2'/><circle cx='105' cy='102' r='32' fill='var(--border)' stroke='var(--text)' stroke-width='1.8'/><text x='91' y='106' font-size='12' font-weight='bold' fill='var(--text)'>I (⊙)</text><text x='140' y='106' font-size='12' fill='var(--accent)'>μr</text><text x='110' y='186' font-size='11' fill='var(--muted)' text-anchor='middle'>R1（内面 I'1 ⊙） / R2（外面 I'2 ⊗）</text><line x1='225' y1='168' x2='435' y2='168' stroke='var(--text)' stroke-width='1.6' marker-end='url(#arr-v1)'/><line x1='225' y1='168' x2='225' y2='24' stroke='var(--text)' stroke-width='1.6' marker-end='url(#arr-v1)'/><text x='438' y='172' font-size='12' fill='var(--text)'>r</text><text x='232' y='32' font-size='12' fill='var(--text)'>B(r)</text><line x1='225' y1='168' x2='280' y2='116' stroke='var(--accent)' stroke-width='2.4'/><line x1='280' y1='116' x2='280' y2='48' stroke='var(--warn)' stroke-width='1.6' stroke-dasharray='4 3'/><path d='M 280 48 Q 312 68 350 86' fill='none' stroke='var(--accent)' stroke-width='2.6'/><line x1='350' y1='86' x2='350' y2='132' stroke='var(--warn)' stroke-width='1.6' stroke-dasharray='4 3'/><path d='M 350 132 Q 385 144 422 150' fill='none' stroke='var(--accent)' stroke-width='2.4'/><text x='273' y='184' font-size='11' fill='var(--text)'>R1</text><text x='343' y='184' font-size='11' fill='var(--text)'>R2</text><text x='312' y='46' font-size='11' fill='var(--warn)'>跳变 μr 倍</text></svg>"
+          }
+        }
+      ]
+    },
+    {
+      "id": "U2",
+      "title": "单元 2：有空气隙螺绕环（轴向串联）与铁磁质特性",
+      "goal": "吃透“磁通量连续 + 磁压降相加”的空气隙螺绕环必考大题，直观理解为什么窄空气隙决定整个磁路，并掌握铁磁质磁滞回线与材料选型。",
+      "cards": [
+        {
+          "type": "concept",
+          "id": "C2-1",
+          "title": "两类对称套路对比：径向分层 vs 轴向串联（空气隙）",
+          "board": {
+            "heading": "有磁介质解题双套路",
+            "bullets": [
+              "**套路 A · 径向分层**（同轴电缆、介质圆筒）：每条同心圆环路完全待在**同一种介质**内 → 直接 $H\\cdot 2\\pi r = \\sum I_0$，分界面上 ==$H$ 连续、$B$ 跳变==。",
+              "**套路 B · 轴向串联**（带窄空气隙的铁芯螺绕环、两半不同介质螺绕环）：一条闭合磁路先后穿过两种介质 → 必须联立两条基本定律！"
+            ],
+            "formulas": [
+              "定律 1（磁场高斯定理 $\\oiint\\vec{B}\\cdot d\\vec{S}=0$，忽略漏磁）：$B_{\\text{铁}} = B_{\\text{气}} = B$",
+              "定律 2（磁介质安培环路定理）：$H_{\\text{铁}} l_{\\text{铁}} + H_{\\text{气}} d = NI$",
+              "联立消元：$B = \\frac{\\mu_0 NI}{\\dfrac{l_{\\text{铁}}}{\\mu_r} + d}$，且 $\\dfrac{H_{\\text{气}}}{H_{\\text{铁}}} = \\mu_r \\gg 1$"
+            ]
+          },
+          "dialogue": [
+            {
+              "speaker": "teacher",
+              "text": "如果说单元 1 的同轴圆筒是“并联/径向分层”，那么铁芯螺绕环切开一条窄空气隙，就是最经典的==轴向串联==考题——也是最容易把 $H$ 当成常数直接算错的题！",
+              "cta": "为什么不能直接写 H = NI/l？"
+            },
+            {
+              "speaker": "teacher",
+              "text": "因为铁芯和空气的 $\\mu_r$ 相差上千倍！磁感线从铁芯垂直扎进空气隙，由磁场高斯定理 $\\oiint\\vec{B}\\cdot d\\vec{S}=0$（忽略边缘漏磁），==穿过界面的磁通量必须守恒，所以 $B_{\\text{铁}} = B_{\\text{气}} = B$==。",
+              "cta": "B 相等，那 H 反而不等了？"
+            },
+            {
+              "speaker": "teacher",
+              "text": "太对了！既然 $B$ 相等，而 $H = B/(\\mu_0\\mu_r)$，空气隙的 $\\mu_r = 1$ 比铁芯小了上千倍，结果==空气隙里的磁场强度 $H_{\\text{气}}$ 反而是铁芯里 $H_{\\text{铁}}$ 的 $\\mu_r$ 倍==！代回安培环路定理 $H_{\\text{铁}}l_{\\text{铁}} + H_{\\text{气}}d = NI$，就能一口气解出 $B$、$H_{\\text{铁}}$ 和 $H_{\\text{气}}$。",
+              "cta": ""
+            }
+          ],
+          "plain": "轴向串联记 8 个字：==$B$ 处处相等，$H\\cdot l$ 累加==。就像串联电路里电流 $I$ 处处相等，电阻大的那一段（空气隙 $\\mu_r=1$）吃掉绝大部分电压（磁压降 $Hd$）。",
+          "analogy": "把磁通量 $\\Phi_m$ 类比电流，总安匝 $NI$ 类比电源电动势，磁阻 $R_m = \\frac{l}{\\mu_0\\mu_r S}$ 类比电阻：空气隙虽然极短（$d\\ll l$），但 $\\mu_r=1$ 导致磁阻巨大，成了整条磁路的瓶颈。",
+          "takeaway": "看到“有空气隙的螺绕环”或“两半不同介质拼接的螺绕环”，第一步永远先写 $B_1 = B_2 = B$，第二步再写 $H_1 l_1 + H_2 l_2 = NI$。"
+        },
+        {
+          "type": "widget",
+          "id": "W2-1",
+          "title": "交互实验：极窄空气隙如何“吃掉”铁芯螺绕环的磁场？",
+          "description": "拖动空气隙占比 $d/l$ 与铁芯相对磁导率 $\\mu_r$，左侧观察螺绕环与空气隙中 $H_{\\text{气}}$ 相对 $H_{\\text{铁}}$ 的压倒性磁压降，右侧实时观察磁感应强度 $B/B_{\\text{无隙}}$ 的衰减曲线。",
+          "html": "<div id='gap-widget-root' style='font-family:inherit;color:var(--text);'><div style='display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-bottom:12px;padding:10px 12px;background:var(--surface);border:1px solid var(--border);border-radius:10px;'><div><label style='display:flex;justify-content:space-between;font-size:13px;margin-bottom:4px;'><span>空气隙占比 d / l</span><strong id='gw-gap-val' style='color:var(--accent);'>1.0%</strong></label><input id='gw-gap' type='range' min='0' max='5' step='0.1' value='1.0' style='width:100%;accent-color:var(--accent);'></div><div><label style='display:flex;justify-content:space-between;font-size:13px;margin-bottom:4px;'><span>铁芯相对磁导率 μr</span><strong id='gw-mur-val' style='color:var(--accent);'>1000</strong></label><input id='gw-mur' type='range' min='100' max='2000' step='100' value='1000' style='width:100%;accent-color:var(--accent);'></div></div><div style='display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;align-items:stretch;'><div style='background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:10px;'><div style='font-size:12px;font-weight:bold;color:var(--muted);margin-bottom:6px;'>物理视图：带空气隙铁芯螺绕环</div><svg id='gw-phys-svg' viewBox='0 0 260 190' style='width:100%;height:auto;display:block;'></svg></div><div style='background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:10px;'><div style='font-size:12px;font-weight:bold;color:var(--muted);margin-bottom:6px;'>联动曲线：B / B(无隙) 随 d/l 衰减</div><svg id='gw-curve-svg' viewBox='0 0 260 190' style='width:100%;height:auto;display:block;'></svg></div></div><div id='gw-metrics' style='display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px;text-align:center;'></div></div><script>(function(){var gapEl=document.getElementById('gw-gap'),murEl=document.getElementById('gw-mur'),gapVal=document.getElementById('gw-gap-val'),murVal=document.getElementById('gw-mur-val'),physSvg=document.getElementById('gw-phys-svg'),curveSvg=document.getElementById('gw-curve-svg'),metricsEl=document.getElementById('gw-metrics');if(!gapEl||!murEl)return;function draw(){var p=parseFloat(gapEl.value)/100;var mur=parseFloat(murEl.value);gapVal.textContent=(p*100).toFixed(1)+'%';murVal.textContent=Math.round(mur);var denom=(1-p)/mur+p;var ratio=(1/mur)/denom;var gapShare=p/denom;var angleHalf=Math.max(0.015,p*Math.PI*2.2);var cx=130,cy=92,R1=42,R2=68;var x1o=cx+R2*Math.cos(angleHalf),y1o=cy-R2*Math.sin(angleHalf);var x2o=cx+R2*Math.cos(-angleHalf),y2o=cy-R2*Math.sin(-angleHalf);var x1i=cx+R1*Math.cos(angleHalf),y1i=cy-R1*Math.sin(angleHalf);var x2i=cx+R1*Math.cos(-angleHalf),y2i=cy-R1*Math.sin(-angleHalf);var ringPath=p<=0.0001?'<circle cx=\"130\" cy=\"92\" r=\"68\" fill=\"var(--border)\" stroke=\"var(--text)\" stroke-width=\"1.6\"/><circle cx=\"130\" cy=\"92\" r=\"42\" fill=\"var(--surface)\" stroke=\"var(--text)\" stroke-width=\"1.6\"/>':'<path d=\"M '+x1o.toFixed(1)+' '+y1o.toFixed(1)+' A '+R2+' '+R2+' 0 1 0 '+x2o.toFixed(1)+' '+y2o.toFixed(1)+' L '+x2i.toFixed(1)+' '+y2i.toFixed(1)+' A '+R1+' '+R1+' 0 1 1 '+x1i.toFixed(1)+' '+y1i.toFixed(1)+' Z\" fill=\"var(--border)\" stroke=\"var(--text)\" stroke-width=\"1.6\"/>';var gapLabel=p<=0.0001?'无空气隙':'气隙 d';physSvg.innerHTML=ringPath+'<circle cx=\"130\" cy=\"92\" r=\"55\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"2.2\" stroke-dasharray=\"5 4\"/><text x=\"130\" y=\"96\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"var(--text)\">B 处处连续</text><text x=\"226\" y=\"96\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"var(--warn)\">'+gapLabel+'</text><text x=\"130\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"var(--muted)\">H气 / H铁 = μr = '+Math.round(mur)+'</text>';var pts=[];for(var i=0;i<=50;i++){var xi=i/1000;var ri=(1/mur)/((1-xi)/mur+xi);var sx=36+ (xi/0.05)*204;var sy=156 - ri*126;pts.push(sx.toFixed(1)+','+sy.toFixed(1));}var curX=36+(p/0.05)*204;var curY=156-ratio*126;curveSvg.innerHTML='<line x1=\"36\" y1=\"156\" x2=\"244\" y2=\"156\" stroke=\"var(--text)\" stroke-width=\"1.4\"/><line x1=\"36\" y1=\"156\" x2=\"36\" y2=\"24\" stroke=\"var(--text)\" stroke-width=\"1.4\"/><polyline points=\"'+pts.join(' ')+'\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"2.4\"/><line x1=\"'+curX.toFixed(1)+'\" y1=\"156\" x2=\"'+curX.toFixed(1)+'\" y2=\"'+curY.toFixed(1)+'\" stroke=\"var(--warn)\" stroke-width=\"1.4\" stroke-dasharray=\"3 3\"/><circle cx=\"'+curX.toFixed(1)+'\" cy=\"'+curY.toFixed(1)+'\" r=\"5\" fill=\"var(--warn)\"/><text x=\"242\" y=\"174\" text-anchor=\"end\" font-size=\"11\" fill=\"var(--muted)\">d/l (0~5%)</text><text x=\"42\" y=\"32\" font-size=\"11\" fill=\"var(--muted)\">B / B0</text><text x=\"'+Math.min(200,curX+8).toFixed(1)+'\" y=\"'+Math.max(38,curY-6).toFixed(1)+'\" font-size=\"11\" font-weight=\"bold\" fill=\"var(--warn)\">'+(ratio*100).toFixed(1)+'%</text>';metricsEl.innerHTML='<div style=\"padding:8px;background:var(--surface);border:1px solid var(--border);border-radius:8px;\"><div style=\"font-size:11px;color:var(--muted);\">剩余 B / B(无隙)</div><div style=\"font-size:16px;font-weight:bold;color:var(--accent);\">'+(ratio*100).toFixed(1)+'%</div></div><div style=\"padding:8px;background:var(--surface);border:1px solid var(--border);border-radius:8px;\"><div style=\"font-size:11px;color:var(--muted);\">气隙吃掉的磁压降</div><div style=\"font-size:16px;font-weight:bold;color:var(--warn);\">'+(gapShare*100).toFixed(1)+'%</div></div><div style=\"padding:8px;background:var(--surface);border:1px solid var(--border);border-radius:8px;\"><div style=\"font-size:11px;color:var(--muted);\">铁芯吃掉的磁压降</div><div style=\"font-size:16px;font-weight:bold;color:var(--text);\">'+((1-gapShare)*100).toFixed(1)+'%</div></div>';}gapEl.addEventListener('input',draw);murEl.addEventListener('input',draw);draw();})();</script>"
+        },
+        {
+          "type": "concept",
+          "id": "C2-2",
+          "title": "铁磁质四大特性：非线性、磁滞回线、磁畴与居里点",
+          "board": {
+            "heading": "铁磁质期末客观题必背框架",
+            "bullets": [
+              "**非线性与磁饱和**：$\\mu_r$ 很大（$10^2\\sim 10^6$）但==不是常数==，随 $H$ 变化；$H$ 足够大时所有磁畴顺向排列，达到磁饱和。",
+              "**磁滞回线**：撤去电流（$H=0$）后仍保留==剩磁 $B_r$==；需加反向磁场强度 ==$H_c$（矫顽力）== 才能使 $B$ 降回 $0$。$B$ 不仅取决于当前 $H$，还取决于磁化历史；回线包围面积越大，反复磁化的==磁滞损耗==越大。",
+              "**微观机理与居里温度 $T_C$**：原子间电子交换耦合形成自发磁化微区——==磁畴==。温度升高超过居里温度 $T_C$ 时热运动瓦解磁畴，铁磁质退化为==顺磁质==（不是抗磁质！）。",
+              "**工程选型与磁屏蔽**：软磁材料（$H_c$ 小、回线窄、损耗小）→ 变压器/电机铁芯、磁屏蔽壳；硬磁材料（$H_c$ 大、$B_r$ 大、回线宽）→ 永磁体；矩磁材料 → 记忆存储元件。"
+            ],
+            "diagram": {
+              "caption": "铁磁质磁滞回线核心坐标：$B_s$ 饱和磁感应强度、$B_r$ 剩磁（$H=0$ 时）、$H_c$ 矫顽力（$B=0$ 时）",
+              "default_open": true,
+              "svg": "<svg viewBox='0 0 420 220' xmlns='http://www.w3.org/2000/svg' style='width:100%;max-width:420px;height:auto;display:block;margin:0 auto;'><defs><marker id='arr-h2' viewBox='0 0 10 10' refX='8' refY='5' markerWidth='5' markerHeight='5' orient='auto-start-reverse'><path d='M 0 1 L 10 5 L 0 9 z' fill='var(--text)'/></marker></defs><line x1='40' y1='110' x2='380' y2='110' stroke='var(--text)' stroke-width='1.5' marker-end='url(#arr-h2)'/><line x1='210' y1='198' x2='210' y2='22' stroke='var(--text)' stroke-width='1.5' marker-end='url(#arr-h2)'/><text x='386' y='114' font-size='13' font-weight='bold' fill='var(--text)'>H</text><text x='218' y='28' font-size='13' font-weight='bold' fill='var(--text)'>B</text><path d='M 210 110 C 245 106, 265 50, 335 42' fill='none' stroke='var(--muted)' stroke-width='1.8' stroke-dasharray='5 4'/><path d='M 335 42 C 275 44, 235 52, 210 62 C 178 75, 162 96, 154 110 C 144 130, 128 168, 85 178 C 145 176, 185 168, 210 158 C 242 145, 258 124, 266 110 C 276 90, 292 52, 335 42 Z' fill='var(--surface)' fill-opacity='0.55' stroke='var(--accent)' stroke-width='2.4'/><circle cx='210' cy='62' r='4.5' fill='var(--warn)'/><circle cx='154' cy='110' r='4.5' fill='var(--warn)'/><circle cx='335' cy='42' r='4' fill='var(--accent)'/><text x='220' y='64' font-size='12' font-weight='bold' fill='var(--warn)'>剩磁 Br</text><text x='110' y='100' font-size='12' font-weight='bold' fill='var(--warn)'>-Hc（矫顽力）</text><text x='338' y='36' font-size='12' fill='var(--accent)'>饱和 Bs</text><text x='262' y='182' font-size='11' fill='var(--muted)'>虚线：起始磁化曲线；面积 ∝ 磁滞损耗</text></svg>"
+            }
+          },
+          "dialogue": [
+            {
+              "speaker": "teacher",
+              "text": "铁磁质在期末试卷里极少出复杂计算，但**几乎必出选择或填空**。盯着左边的磁滞回线图，抓死三个字母：$B_r$（剩磁，断电后留下的磁性）、$H_c$（矫顽力，消磁需要的反向磁场强度）、$T_C$（居里温度）。",
+              "cta": "软磁和硬磁怎么一眼区分？"
+            },
+            {
+              "speaker": "teacher",
+              "text": "想名字就能秒选：**软磁**像“听话的软柿子”，矫顽力 $H_c$ 小、容易磁化也容易退磁、回线瘦长（损耗小），所以变压器这种每秒翻来覆去磁化 50 次的器件必须用软磁；**硬磁**是“顽固派”，$H_c$ 和 $B_r$ 都很大、回线胖，磁化后死活不退磁，最适合做永磁体！",
+              "cta": ""
+            }
+          ],
+          "plain": "铁磁质不服从常数 $\\mu_r$：它有“记忆”（磁滞）、有“天花板”（磁饱和）、怕高温（超过 $T_C$ 变顺磁质）。",
+          "takeaway": "变压器/电机铁芯选==软磁==（瘦回线、小 $H_c$）；永磁体选==硬磁==（胖回线、大 $H_c$）；超居里点变==顺磁质==。"
+        },
+        {
+          "type": "quick_check",
+          "id": "QC3",
+          "title": "3 秒快检：有窄空气隙的铁芯螺绕环中 B 与 H 的关系",
+          "question": "在一密绕铁芯螺绕环上切开一条极窄的空气隙（忽略边缘漏磁），通以恒定电流 $I$。铁芯中与空气隙中的磁感应强度和磁场强度满足（    ）",
+          "options": [
+            "A. $H_{\\text{铁}} = H_{\\text{气}}$，且 $B_{\\text{铁}} = \\mu_r B_{\\text{气}}$",
+            "B. $B_{\\text{铁}} = B_{\\text{气}}$，且 $H_{\\text{铁}} = H_{\\text{气}}$",
+            "C. $B_{\\text{铁}} = B_{\\text{气}}$，且 $H_{\\text{气}} = \\mu_r H_{\\text{铁}} \\gg H_{\\text{铁}}$",
+            "D. $B_{\\text{铁}} \\gg B_{\\text{气}}$，且 $H_{\\text{气}} \\gg H_{\\text{铁}}$"
+          ],
+          "answer": 2,
+          "explanation": "选 C。忽略漏磁时，由磁场高斯定理知法向 $B$ 连续，故 $B_{\\text{铁}} = B_{\\text{气}}$；再由 $H = B/(\\mu_0\\mu_r)$，空气隙 $\\mu_r=1$，所以 $H_{\\text{气}} = \\mu_r H_{\\text{铁}} \\gg H_{\\text{铁}}$。"
+        },
+        {
+          "type": "quick_check",
+          "id": "QC4",
+          "title": "3 秒快检：居里温度与软磁材料选型",
+          "question": "关于铁磁质的性质与应用，下列说法正确的是（    ）",
+          "options": [
+            "A. 铁磁质加热到高于居里温度 $T_C$ 时会变成抗磁质",
+            "B. 制作交流变压器铁芯应选用矫顽力大、磁滞回线宽的硬磁材料",
+            "C. 铁磁质的相对磁导率 $\\mu_r$ 是一个与磁场强度 $H$ 无关的大常数",
+            "D. 铁磁质温度高于居里温度 $T_C$ 时变为顺磁质；变压器铁芯应选用矫顽力小的软磁材料"
+          ],
+          "answer": 3,
+          "explanation": "选 D。高于居里温度 $T_C$ 磁畴瓦解，但原子固有磁矩仍在，故变为顺磁质；变压器铁芯需反复磁化，必须选用矫顽力小、磁滞回线窄、磁滞损耗小的软磁材料。"
+        },
+        {
+          "type": "example",
+          "id": "E2",
+          "title": "例题 E2：带窄空气隙的铁芯螺绕环（通用解析式推导）",
+          "source_tag": "来自用户材料的改写",
+          "prompt": "一密绕铁芯螺绕环总匝数为 $N$，通有电流 $I$，铁芯部分中心线长度为 $l_1$、相对磁导率为 $\\mu_r$；铁芯上切有一条宽为 $d$（$d \\ll l_1$）的窄空气隙。忽略边缘漏磁，求：(1) 空气隙与铁芯内共同的磁感应强度 $B$；(2) 铁芯内磁场强度 $H_1$ 与空气隙内磁场强度 $H_0$。",
+          "diagram": {
+            "caption": "带窄空气隙 $d$ 的铁芯螺绕环：中心闭合磁路由铁芯段 $l_1$ 与空气隙 $d$ 串联组成",
+            "default_open": true,
+            "svg": "<svg viewBox='0 0 420 190' xmlns='http://www.w3.org/2000/svg' style='width:100%;max-width:420px;height:auto;display:block;margin:0 auto;'><path d='M 178 82 A 64 64 0 1 0 178 108 L 154 103 A 40 40 0 1 1 154 87 Z' fill='var(--surface)' stroke='var(--text)' stroke-width='1.8'/><circle cx='115' cy='95' r='52' fill='none' stroke='var(--accent)' stroke-width='2' stroke-dasharray='5 4'/><line x1='164' y1='84' x2='164' y2='106' stroke='var(--warn)' stroke-width='2.6'/><text x='186' y='99' font-size='12' font-weight='bold' fill='var(--warn)'>空气隙 d</text><text x='115' y='99' text-anchor='middle' font-size='12' fill='var(--text)'>铁芯 l1, μr</text><text x='255' y='62' font-size='13' font-weight='bold' fill='var(--accent)'>串联两步法：</text><text x='255' y='88' font-size='12' fill='var(--text)'>① B1 = B0 = B</text><text x='255' y='112' font-size='12' fill='var(--text)'>② H1·l1 + H0·d = NI</text><text x='255' y='138' font-size='12' fill='var(--muted)'>③ H0 = μr H1 ≫ H1</text></svg>"
+          },
+          "steps": [
+            {
+              "label": "第 1 步：磁场高斯定理定出 B 相等",
+              "content": "忽略边缘漏磁，磁感线垂直穿过铁芯与空气隙的截面积相同，由 $\\oiint\\vec{B}\\cdot d\\vec{S} = 0$ 得：$$B_1 = B_0 = B$$"
+            },
+            {
+              "label": "第 2 步：把 H1、H0 都用 B 表示，代入安培环路定理",
+              "content": "铁芯内 $H_1 = \\frac{B}{\\mu_0\\mu_r}$，空气隙内 $H_0 = \\frac{B}{\\mu_0}$。沿中心线绕行一周，安培环路定理给出：$$\\oint \\vec{H}\\cdot d\\vec{l} = H_1 l_1 + H_0 d = NI \\implies \\frac{B}{\\mu_0}\\left(\\frac{l_1}{\\mu_r} + d\\right) = NI$$"
+            },
+            {
+              "label": "第 3 步：解出 B、H1、H0",
+              "content": "$$B = \\frac{\\mu_0 NI}{\\dfrac{l_1}{\\mu_r} + d}, \\qquad H_1 = \\frac{NI}{l_1 + \\mu_r d}, \\qquad H_0 = \\frac{\\mu_r NI}{l_1 + \\mu_r d}$$ 注意看分母里的 ==$\\mu_r d$==：哪怕 $d$ 只有 $l_1$ 的千分之一，只要 $\\mu_r = 1000$，$\\mu_r d$ 就已经和 $l_1$ 平起平坐了！"
+            }
+          ],
+          "dialogue": [
+            {
+              "speaker": "teacher",
+              "text": "这道推导其实就三行，考场千万别死背最终公式——记住**先写 $B_1=B_0=B$，再写 $H_1 l_1 + H_0 d = NI$**，现场 20 秒就能稳稳推出来，而且就算题目改成“两段不同介质”也能无缝通杀！",
+              "cta": ""
+            }
+          ]
+        },
+        {
+          "type": "practice",
+          "id": "A2",
+          "tier": "同构填步",
+          "source_tag": "来自用户材料的改写",
+          "title": "练习 A2：填充磁介质的同轴电缆（全空间 H 与 B 分布）",
+          "prompt": "一根无限长同轴电缆，内导体为半径 $R_1$ 的实心圆柱（$\\mu_r = 1$），通有均匀分布的稳恒电流 $I$；外导体为半径 $R_2$ 的薄圆柱壳，通有等大反向的回流电流 $I$。内外导体之间（$R_1 < r < R_2$）充满相对磁导率为 $\\mu_r$ 的均匀线性磁介质。求全空间三个区域（$r < R_1$、$R_1 < r < R_2$、$r > R_2$）的磁场强度 $H(r)$ 与磁感应强度 $B(r)$，并指出 $B(r)$ 在哪些位置发生跳变。",
+          "hints": [
+            "提示 1：与真空同轴电缆完全一样先求三个区域的 $H(r)$：$r<R_1$ 环路内电流为 $I\\frac{r^2}{R_1^2}$；$R_1<r<R_2$ 环路内电流为 $I$；$r>R_2$ 环路内正反电流抵消为 $0$。",
+            "提示 2：只在 $R_1 < r < R_2$ 区间乘 $\\mu_0\\mu_r$，其余真空/非磁性区乘 $\\mu_0$；检查 $r=R_1$ 与 $r=R_2$ 两侧的左右极限。"
+          ],
+          "solution": [
+            "1. **全空间 $H(r)$**：取同轴圆环路，由 $\\oint \\vec{H}\\cdot d\\vec{l} = \\sum I_0$ 得：\n- $r < R_1$：$H(r) = \\frac{Ir}{2\\pi R_1^2}$；\n- $R_1 < r < R_2$：$H(r) = \\frac{I}{2\\pi r}$；\n- $r > R_2$：$H(r) = 0$（内外传导电流等大反向，$\\sum I_0 = 0$）。",
+            "2. **全空间 $B(r)$**：\n- $r < R_1$：$B(r) = \\frac{\\mu_0 I r}{2\\pi R_1^2}$；\n- $R_1 < r < R_2$：$B(r) = \\frac{\\mu_0 \\mu_r I}{2\\pi r}$；\n- $r > R_2$：$B(r) = 0$。",
+            "3. **跳变位置**：$B(r)$ 在 $r = R_1$（由 $\\frac{\\mu_0 I}{2\\pi R_1}$ 跳变为 $\\mu_r$ 倍）和 $r = R_2$（由 $\\frac{\\mu_0\\mu_r I}{2\\pi R_2}$ 跳变为 $0$）两处均发生跳变。"
+          ],
+          "solution_diagram": {
+            "caption": "充磁介质同轴电缆截面与 $B(r)$ 分布：$r>R_2$ 处磁场完全屏蔽为 $0$",
+            "svg": "<svg viewBox='0 0 430 185' xmlns='http://www.w3.org/2000/svg' style='width:100%;max-width:430px;height:auto;display:block;margin:0 auto;'><defs><marker id='arr-a2' viewBox='0 0 10 10' refX='8' refY='5' markerWidth='5' markerHeight='5' orient='auto-start-reverse'><path d='M 0 1 L 10 5 L 0 9 z' fill='var(--text)'/></marker></defs><circle cx='95' cy='92' r='62' fill='var(--surface)' stroke='var(--warn)' stroke-width='3'/><circle cx='95' cy='92' r='28' fill='var(--border)' stroke='var(--text)' stroke-width='1.8'/><text x='95' y='96' text-anchor='middle' font-size='11' font-weight='bold' fill='var(--text)'>I (⊙)</text><text x='136' y='96' text-anchor='middle' font-size='11' fill='var(--accent)'>μr</text><text x='95' y='172' text-anchor='middle' font-size='11' fill='var(--muted)'>外薄壳 R2：回流 I (⊗)</text><line x1='205' y1='154' x2='405' y2='154' stroke='var(--text)' stroke-width='1.5' marker-end='url(#arr-a2)'/><line x1='205' y1='154' x2='205' y2='24' stroke='var(--text)' stroke-width='1.5' marker-end='url(#arr-a2)'/><text x='410' y='158' font-size='12' fill='var(--text)'>r</text><text x='212' y='32' font-size='12' fill='var(--text)'>B(r)</text><line x1='205' y1='154' x2='262' y2='106' stroke='var(--accent)' stroke-width='2.4'/><line x1='262' y1='106' x2='262' y2='42' stroke='var(--warn)' stroke-width='1.5' stroke-dasharray='4 3'/><path d='M 262 42 Q 300 66 336 86' fill='none' stroke='var(--accent)' stroke-width='2.6'/><line x1='336' y1='86' x2='336' y2='154' stroke='var(--warn)' stroke-width='1.5' stroke-dasharray='4 3'/><line x1='336' y1='154' x2='395' y2='154' stroke='var(--accent)' stroke-width='2.8'/><text x='256' y='170' font-size='11' fill='var(--text)'>R1</text><text x='330' y='170' font-size='11' fill='var(--text)'>R2</text><text x='366' y='144' font-size='11' fill='var(--muted)'>B = 0</text></svg>"
+          }
+        },
+        {
+          "type": "practice",
+          "id": "V2",
+          "tier": "独立变式",
+          "source_tag": "新编题",
+          "title": "练习 V2：带窄空气隙铁芯螺绕环的数值计算与磁压降占比",
+          "prompt": "一环形铁芯上密绕 $N = 400$ 匝线圈，铁芯部分中心线长 $l_{\\text{铁}} = 0.40\\,\\text{m}$、相对磁导率 $\\mu_r = 1000$，环上切出一条宽 $d = 2.0\\,\\text{mm}$ 的窄空气隙（忽略边缘漏磁，$\\mu_0 = 4\\pi\\times 10^{-7}\\,\\text{H/m}$）。若要求空气隙内的磁感应强度达到 $B = 0.50\\,\\text{T}$，求：(1) 所需励磁电流 $I$ 的大小（可先写精确含 $\\pi$ 式再给三位有效数字）；(2) 空气隙消耗的磁压降 $H_{\\text{气}}d$ 占总安匝 $NI$ 的百分比。",
+          "hints": [
+            "提示 1：先由 $B_{\\text{铁}} = B_{\\text{气}} = B = 0.50\\,\\text{T}$ 写出 $H_{\\text{铁}} = \\frac{B}{\\mu_0\\mu_r}$、$H_{\\text{气}} = \\frac{B}{\\mu_0}$，代入 $NI = H_{\\text{铁}}l_{\\text{铁}} + H_{\\text{气}}d$。",
+            "提示 2：把 $l_{\\text{铁}}/\\mu_r$ 和 $d$ 都化成毫米比一比：$0.40\\,\\text{m}/1000 = 0.40\\,\\text{mm}$，而 $d = 2.0\\,\\text{mm}$——空气隙占比 $\\frac{d}{l_{\\text{铁}}/\\mu_r + d}$ 一秒口算！"
+          ],
+          "solution": [
+            "1. **所需励磁电流 $I$**：由 $B_{\\text{铁}} = B_{\\text{气}} = B$ 与安培环路定理：$$NI = H_{\\text{铁}}l_{\\text{铁}} + H_{\\text{气}}d = \\frac{B}{\\mu_0}\\left(\\frac{l_{\\text{铁}}}{\\mu_r} + d\\right)$$ 代入数值：$$\\frac{l_{\\text{铁}}}{\\mu_r} + d = \\frac{0.40}{1000} + 2.0\\times 10^{-3} = 2.4\\times 10^{-3}\\,\\text{m}$$ $$NI = \\frac{0.50}{4\\pi\\times 10^{-7}}\\times 2.4\\times 10^{-3} = \\frac{3000}{\\pi}\\,\\text{A} \\approx 955\\,\\text{A}$$ 故励磁电流：$$I = \\frac{NI}{N} = \\frac{3000}{400\\pi} = \\frac{15}{2\\pi}\\,\\text{A} \\approx 2.39\\,\\text{A}$$",
+            "2. **空气隙磁压降占比**：$$\\frac{H_{\\text{气}}d}{NI} = \\frac{d}{\\dfrac{l_{\\text{铁}}}{\\mu_r} + d} = \\frac{2.0\\times 10^{-3}}{0.40\\times 10^{-3} + 2.0\\times 10^{-3}} = \\frac{5}{6} \\approx 83.3\\%$$ 尽管空气隙宽度仅占铁芯长度的 $0.5\\%$，却消耗了高达 $83.3\\%$ 的总励磁安匝！"
+          ],
+          "solution_diagram": {
+            "caption": "磁压降分配对比：仅 $2.0\\,\\text{mm}$ 空气隙就吃掉 $83.3\\%$（$5/6$）的励磁安匝 $NI$",
+            "svg": "<svg viewBox='0 0 420 150' xmlns='http://www.w3.org/2000/svg' style='width:100%;max-width:420px;height:auto;display:block;margin:0 auto;'><text x='30' y='34' font-size='13' font-weight='bold' fill='var(--text)'>总励磁安匝 NI = 3000 / π A ≈ 955 A</text><rect x='30' y='52' width='60' height='36' rx='4' fill='var(--accent)'/><rect x='92' y='52' width='298' height='36' rx='4' fill='var(--warn)'/><text x='60' y='74' text-anchor='middle' font-size='11' font-weight='bold' fill='#ffffff'>16.7%</text><text x='241' y='74' text-anchor='middle' font-size='12' font-weight='bold' fill='#ffffff'>空气隙磁压降 H气·d：83.3%（5/6）</text><text x='30' y='112' font-size='11' fill='var(--accent)'>铁芯 H铁·l铁（0.40 m / 1000 = 0.40 mm 等效气隙）</text><text x='30' y='132' font-size='11' fill='var(--warn)'>空气隙 H气·d（实际宽 2.0 mm，磁阻是铁芯的 5 倍）</text></svg>"
+          }
+        }
+      ]
+    },
+    {
+      "id": "U3",
+      "title": "单元 3：跨单元综合闯关（K08 + K10 + K11 联动）",
+      "goal": "把磁介质安培环路定理与磁通量积分、安培力方向复核（顺带巩固 D011 错题 ERR-14）以及两段拼接介质边界条件打通，做到真题压轴题不发怵。",
+      "cards": [
+        {
+          "type": "practice",
+          "id": "M1",
+          "tier": "混合综合",
+          "source_tag": "新编题",
+          "title": "混合题 M1（K08+K10+K11）：长直导线外包同轴介质筒 + 磁通量与真空区线圈受力",
+          "prompt": "一无限长细直导线沿 $+y$ 轴（竖直向上）通有稳恒电流 $I_1$，其外从 $r = a$ 到 $r = b$ 充满相对磁导率为 $\\mu_r$ 的均匀线性磁介质圆筒（$0 < r < a$ 与 $r > b$ 为真空）。求：(1) 三个区域（$0<r<a$、$a<r<b$、$r>b$）的 $H(r)$ 与 $B(r)$；(2) 若在介质内（$a<r<b$）共面放置一高为 $h$、宽为 $(b-a)$ 的单匝矩形细线圈（忽略线圈对介质磁化的微扰），求穿过该线圈的磁通量 $\\Phi_m$；(3) 若在介质外真空区（$r>b$）紧靠外壁共面放一高为 $h$、宽为 $c$（近边距 $b$，远边距 $b+c$）的矩形线圈，通有**顺时针**电流 $I_2$（即近边电流与 $I_1$ 同向向上），求该线圈所受合安培力的大小与方向，并说明介质圆筒是否改变了该合力。",
+          "hints": [
+            "提示 1：三个区域环路内传导电流均为 $I_1$，所以 $H(r) = \\frac{I_1}{2\\pi r}$ 处处相同，仅 $a<r<b$ 内 $B$ 多乘 $\\mu_r$。",
+            "提示 2：第 (2) 问对 $d\\Phi_m = B(r)h\\,dr$ 从 $a$ 积到 $b$；第 (3) 问先用“同向相吸、反向相斥”秒判近边与 $I_1$ 方向（顺手避开 D011 的 ERR-14 方向坑！），再算近远边安培力差值。"
+          ],
+          "solution": [
+            "1. **三区域 $H(r)$ 与 $B(r)$**（导线右侧平面内磁场方向均垂直纸面向里 $\\otimes$）：\n- 处处 $H(r) = \\frac{I_1}{2\\pi r}$；\n- $0 < r < a$ 与 $r > b$（真空）：$B(r) = \\frac{\\mu_0 I_1}{2\\pi r}$；\n- $a < r < b$（介质内）：$B(r) = \\frac{\\mu_0 \\mu_r I_1}{2\\pi r}$。",
+            "2. **介质内矩形线圈磁通量 $\\Phi_m$**：$$\\Phi_m = \\int_a^b B(r) h\\,dr = \\int_a^b \\frac{\\mu_0 \\mu_r I_1}{2\\pi r} h\\,dr = \\frac{\\mu_0 \\mu_r I_1 h}{2\\pi}\\ln\\frac{b}{a}$$",
+            "3. **真空区线圈所受合安培力**：因 $r > b$ 处介质内外表面总磁化电流等大反向、净效应为 $0$，真空区 $B(r) = \\frac{\\mu_0 I_1}{2\\pi r}$ **完全不受介质圆筒影响**。上下水平边受力大小相等方向相反抵消；近边与 $I_1$ **同向向上 → 相吸（向左）**，远边反向相斥（向右），且近边磁场更强，故合安培力方向**水平向左（指向 $I_1$）**，大小为：$$F_{\\text{合}} = F_{\\text{近}} - F_{\\text{远}} = \\frac{\\mu_0 I_1 I_2 h}{2\\pi}\\left(\\frac{1}{b} - \\frac{1}{b+c}\\right) = \\frac{\\mu_0 I_1 I_2 h c}{2\\pi b(b+c)}$$"
+          ],
+          "solution_diagram": {
+            "caption": "M1 俯视/共面示意图：$a<r<b$ 介质内 $B$ 增强 $\\mu_r$ 倍；$r>b$ 真空区线圈近边同向相吸，合力向左",
+            "svg": "<svg viewBox='0 0 460 210' xmlns='http://www.w3.org/2000/svg' style='width:100%;max-width:460px;height:auto;display:block;margin:0 auto;'><defs><marker id='arr-m1a' viewBox='0 0 10 10' refX='8' refY='5' markerWidth='6' markerHeight='6' orient='auto-start-reverse'><path d='M 0 1 L 10 5 L 0 9 z' fill='var(--accent)'/></marker><marker id='arr-m1w' viewBox='0 0 10 10' refX='8' refY='5' markerWidth='6' markerHeight='6' orient='auto-start-reverse'><path d='M 0 1 L 10 5 L 0 9 z' fill='var(--warn)'/></marker></defs><line x1='55' y1='185' x2='55' y2='25' stroke='var(--accent)' stroke-width='3' marker-end='url(#arr-m1a)'/><text x='36' y='40' font-size='13' font-weight='bold' fill='var(--accent)'>I1</text><rect x='115' y='30' width='110' height='150' fill='var(--surface)' stroke='var(--border)' stroke-width='1.8'/><text x='170' y='48' text-anchor='middle' font-size='11' fill='var(--muted)'>介质筒 (μr)</text><rect x='122' y='66' width='96' height='84' fill='none' stroke='var(--accent)' stroke-width='2' stroke-dasharray='5 3'/><text x='170' y='112' text-anchor='middle' font-size='12' fill='var(--accent)'>Φm (高 h)</text><rect x='245' y='66' width='110' height='84' fill='none' stroke='var(--text)' stroke-width='2.2'/><line x1='245' y1='124' x2='245' y2='86' stroke='var(--text)' stroke-width='2.4' marker-end='url(#arr-m1a)'/><text x='300' y='112' text-anchor='middle' font-size='12' fill='var(--text)'>I2（顺时针）</text><line x1='245' y1='108' x2='200' y2='108' stroke='var(--warn)' stroke-width='2.6' marker-end='url(#arr-m1w)'/><text x='300' y='56' text-anchor='middle' font-size='12' font-weight='bold' fill='var(--warn)'>近边同向相吸 → F合向左</text><text x='115' y='196' text-anchor='middle' font-size='11' fill='var(--muted)'>r = a</text><text x='225' y='196' text-anchor='middle' font-size='11' fill='var(--muted)'>r = b</text><text x='355' y='196' text-anchor='middle' font-size='11' fill='var(--muted)'>r = b + c</text></svg>"
+          }
+        },
+        {
+          "type": "practice",
+          "id": "M2",
+          "tier": "混合综合",
+          "source_tag": "新编题",
+          "title": "混合题 M2（K11 边界条件拔高）：两半不同磁介质填充的螺绕环",
+          "prompt": "一个细长密绕螺绕环平均周长为 $l$，总匝数为 $N$，通有稳恒电流 $I$。环内一半长度（$l/2$）填满相对磁导率为 $\\mu_{r1}$ 的均匀线性磁介质，另一半长度（$l/2$）填满相对磁导率为 $\\mu_{r2}$ 的均匀线性磁介质（忽略边缘漏磁）。求：(1) 两段介质中的磁感应强度 $B_1$ 与 $B_2$ 是否相等？简述物理依据；(2) 两段介质中共同的磁感应强度 $B$ 及各自的磁场强度 $H_1$、$H_2$；(3) 令 $\\mu_{r2} = 1$ 且 $\\mu_{r1} \\gg 1$，检验 $B, H_1, H_2$ 的极限行为并说明物理含义。",
+          "hints": [
+            "提示 1：与带空气隙螺绕环完全同构！交界面处磁感线垂直穿过且无漏磁 → 由磁场高斯定理得 $B_1 = B_2 = B$。",
+            "提示 2：安培环路定理写为 $H_1\\frac{l}{2} + H_2\\frac{l}{2} = NI$，再把 $H_1 = \\frac{B}{\\mu_0\\mu_{r1}}$、$H_2 = \\frac{B}{\\mu_0\\mu_{r2}}$ 代入即可。"
+          ],
+          "solution": [
+            "1. **相等（$B_1 = B_2 = B$）**：由磁场高斯定理 $\\oiint\\vec{B}\\cdot d\\vec{S} = 0$，忽略边缘漏磁时，穿过两介质分界面的法向磁感应强度连续，故两段截面上 $B_1 = B_2 = B$。",
+            "2. **求 $B$、$H_1$、$H_2$**：将 $H_1 = \\frac{B}{\\mu_0\\mu_{r1}}$、$H_2 = \\frac{B}{\\mu_0\\mu_{r2}}$ 代入安培环路定理 $H_1\\frac{l}{2} + H_2\\frac{l}{2} = NI$：$$\\frac{Bl}{2\\mu_0}\\left(\\frac{1}{\\mu_{r1}} + \\frac{1}{\\mu_{r2}}\\right) = NI \\implies B = \\frac{2\\mu_0 NI}{l}\\cdot\\frac{\\mu_{r1}\\mu_{r2}}{\\mu_{r1} + \\mu_{r2}}$$ 由此得两段磁场强度：$$H_1 = \\frac{2NI}{l}\\cdot\\frac{\\mu_{r2}}{\\mu_{r1} + \\mu_{r2}}, \\qquad H_2 = \\frac{2NI}{l}\\cdot\\frac{\\mu_{r1}}{\\mu_{r1} + \\mu_{r2}}$$",
+            "3. **极限检验（$\\mu_{r2} = 1, \\mu_{r1} \\gg 1$）**：此时 $\\frac{\\mu_{r1}}{\\mu_{r1}+1} \\to 1$，故 $B \\approx \\frac{2\\mu_0 NI}{l} = \\frac{\\mu_0 NI}{l/2}$，$H_2 \\approx \\frac{2NI}{l}$，$H_1 \\approx \\frac{2NI}{\\mu_{r1} l} \\ll H_2$。物理含义：整圈磁压降 $NI$ 几乎全部落在真空半环（$l/2$）上，高磁导率铁芯半环的磁阻几乎可以忽略。"
+          ],
+          "solution_diagram": {
+            "caption": "两半不同介质拼接螺绕环：交界面法向 $B$ 连续（$B_1=B_2=B$），$H$ 按 $1/\\mu_r$ 分配磁压降",
+            "svg": "<svg viewBox='0 0 400 190' xmlns='http://www.w3.org/2000/svg' style='width:100%;max-width:400px;height:auto;display:block;margin:0 auto;'><path d='M 120 31 A 64 64 0 0 0 120 159 L 120 135 A 40 40 0 0 1 120 55 Z' fill='var(--border)' stroke='var(--text)' stroke-width='1.8'/><path d='M 120 31 A 64 64 0 0 1 120 159 L 120 135 A 40 40 0 0 0 120 55 Z' fill='var(--surface)' stroke='var(--text)' stroke-width='1.8'/><circle cx='120' cy='95' r='52' fill='none' stroke='var(--accent)' stroke-width='2' stroke-dasharray='5 4'/><text x='68' y='99' text-anchor='middle' font-size='12' font-weight='bold' fill='var(--text)'>μr1</text><text x='172' y='99' text-anchor='middle' font-size='12' font-weight='bold' fill='var(--accent)'>μr2</text><text x='235' y='64' font-size='12' font-weight='bold' fill='var(--text)'>交界面：B1 = B2 = B</text><text x='235' y='90' font-size='12' fill='var(--text)'>环路：(H1 + H2)·(l/2) = NI</text><text x='235' y='116' font-size='12' fill='var(--accent)'>H1 : H2 = μr2 : μr1</text><text x='235' y='142' font-size='11' fill='var(--muted)'>磁导率越小，分得的 H 越大</text></svg>"
+          }
+        }
+      ]
+    }
+  ]
+}
