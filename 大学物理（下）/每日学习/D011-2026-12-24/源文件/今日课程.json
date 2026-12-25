@@ -1,0 +1,672 @@
+{
+  "kind": "day",
+  "doc_id": "daxuewuli-xia-D011-2026-12-24",
+  "title": "D011：安培力微元积分、磁矩与磁力矩做功（K10）",
+  "date": "2026-12-24",
+  "mode": "复习模式（含 ERR-09 / ERR-10 到期复做）",
+  "duration": "90–120 分钟",
+  "goals": [
+    "区分匀强磁场「首尾等效直导线」与非均匀磁场「安培力微元积分」，熟练计算长直导线旁垂直/倾斜载流导线的受力",
+    "掌握载流线圈磁矩 $\\vec{p}_m = NIS\\hat{n}$、磁力矩 $\\vec{M} = \\vec{p}_m \\times \\vec{B}$ 与平衡位置，对比均匀与非均匀磁场中线圈受力差异",
+    "熟练用统一公式 $A = I\\Delta\\Phi_m$ 计算恒定电流下平动与转动磁力做功，并完成 ERR-09、ERR-10 首轮错题复做"
+  ],
+  "prerequisites": [
+    "K07：毕奥-萨伐尔定律（无限长/半无限长直导线与圆环磁场）",
+    "K08：磁通量 $\\Phi_m = \\iint \\vec{B}\\cdot d\\vec{S}$ 计算",
+    "右手螺旋定则与矢量叉乘方向判断"
+  ],
+  "completion_criteria": "刷完 3 个核心单元卡片，独立完成 U1–U3 练习与 3 道混合/错题复做题（共 7 题）。卡在哪一句随时点「? 没懂这句」；完成后把 HTML 截图（或一键复制反馈）与手写图发给我批改并同步回 teaching 仓库。",
+  "map": {
+    "title": "今天怎么一步步攻克 K10",
+    "steps": [
+      {
+        "title": "安培力微元",
+        "detail": "匀强等效弦 vs 非均匀场 ln 积分"
+      },
+      {
+        "title": "磁矩与力矩",
+        "detail": "p_m = NISn̂、平衡态与均匀/非均匀场对比"
+      },
+      {
+        "title": "磁力的功",
+        "detail": "A = IΔΦ_m 统一平动与转动做功"
+      },
+      {
+        "title": "综合与复做",
+        "detail": "K07+K08+K10 综合题 + ERR-09/10 首轮复做"
+      }
+    ]
+  },
+  "intro_dialogue": [
+    {
+      "role": "teacher",
+      "emoji": "👋",
+      "text": "嗨！D010 的洛伦兹力和霍尔效应你 6 题拿下 5 题，推进很稳！今天我们按计划进入 D011，拿下第 17 章另一半硬骨头——**安培力微元积分、磁矩与磁力矩做功（K10）**。"
+    },
+    {
+      "role": "teacher",
+      "emoji": "🎯",
+      "text": "今天是复习模式，我把铺垫压到最精，直接瞄准期末真题和《习题 04》里最容易丢分的三个地方：非均匀场积分、磁力矩夹角陷阱、以及 $A = I\\Delta\\Phi_m$ 的正负号。"
+    },
+    {
+      "role": "tip",
+      "emoji": "🔁",
+      "text": "另外，今天还有两道到期错题（`ERR-09` 矢量叠加方向、`ERR-10` 无限长直导线 $2\\pi$ 系数）穿插在最后的混合闯关里，帮你把 K07 的小缺口彻底焊死。准备好了就开始吧！"
+    }
+  ],
+  "units": [
+    {
+      "id": "U1",
+      "title": "单元 1：匀强等效法则与非均匀磁场安培力微元积分",
+      "explanation": [
+        {
+          "title": "匀强磁场里，任意弯曲导线为什么可以「拉直」算？",
+          "board": [
+            {
+              "label": "安培力定律（微元形式）",
+              "content": "$$d\\vec{F} = I\\,d\\vec{l} \\times \\vec{B}, \\qquad \\vec{F} = \\int_a^b I\\,d\\vec{l} \\times \\vec{B}$$",
+              "step": 1,
+              "accent": true
+            },
+            {
+              "label": "匀强磁场等效法则（条件：B 为常矢量）",
+              "content": "当 $\\vec{B}$ 处处相同时，可以把 $\\vec{B}$ 提出积分号：\n$$\\vec{F} = I \\left(\\int_a^b d\\vec{l}\\right) \\times \\vec{B} = I\\,==\\vec{L}_{ab}== \\times \\vec{B}$$\n其中 $\\vec{L}_{ab}$ 是从起点 $a$ 指向终点 $b$ 的**等效直导线位移矢量**。",
+              "step": 2
+            },
+            {
+              "label": "推论：闭合载流线圈在匀强磁场中",
+              "content": "首尾重合 $\\oint d\\vec{l} = \\vec{0} \\implies \\vec{F}_{\\text{合}} = ==\\vec{0}==$（注意：合力为零不代表力矩为零！）。",
+              "step": 3
+            }
+          ],
+          "diagram": {
+            "title": "匀强磁场中的等效直导线（以 3/4 圆弧为例）",
+            "caption": "无论电流沿 3/4 圆弧还是任意弯折路径从 a 流到 b，只要外磁场 B 均匀，所受总安培力都等于连接首尾的直线弦 L_ab 受力。",
+            "default_open": true,
+            "svg": "<svg viewBox='0 0 460 175' role='img' aria-label='匀强磁场中 3/4 圆弧导线等效为首尾弦示意图'><rect x='4' y='4' width='452' height='167' rx='10' style='fill:var(--surface);stroke:var(--border);stroke-width:1;'/><text x='24' y='26' font-size='12' font-weight='600' style='fill:var(--muted);'>均匀磁场 B (⊗ 垂直纸面向里)</text><g style='stroke:var(--muted);stroke-opacity:0.45;stroke-width:1.3;' fill='none'><circle cx='395' cy='26' r='8'/><line x1='390' y1='21' x2='400' y2='31'/><line x1='400' y1='21' x2='390' y2='31'/><circle cx='425' cy='26' r='8'/><line x1='420' y1='21' x2='430' y2='31'/><line x1='430' y1='21' x2='420' y2='31'/></g><path d='M 150 52 A 46 46 0 1 1 104 98' fill='none' style='stroke:var(--accent);stroke-width:3.2;stroke-linecap:round;'/><circle cx='150' cy='52' r='4' style='fill:var(--accent);'/><circle cx='104' cy='98' r='4' style='fill:var(--accent);'/><text x='158' y='52' font-size='12' font-weight='600' style='fill:var(--text);'>a (起点)</text><text x='62' y='103' font-size='12' font-weight='600' style='fill:var(--text);'>b (终点)</text><text x='172' y='136' font-size='11.5' style='fill:var(--accent);'>实际 3/4 圆弧 (R)</text><line x1='150' y1='52' x2='109' y2='93' stroke-dasharray='5 4' style='stroke:var(--warn);stroke-width:2.4;'/><polygon points='104,98 113,95 107,89' style='fill:var(--warn);'/><text x='228' y='92' font-size='20' font-weight='700' style='fill:var(--muted);'>⇒</text><line x1='328' y1='52' x2='286' y2='94' style='stroke:var(--warn);stroke-width:3.2;'/><polygon points='282,98 292,95 285,88' style='fill:var(--warn);'/><text x='336' y='55' font-size='12' font-weight='600' style='fill:var(--text);'>a</text><text x='268' y='104' font-size='12' font-weight='600' style='fill:var(--text);'>b</text><text x='270' y='132' font-size='12' font-weight='600' style='fill:var(--warn);'>等效弦长 L_eff = √2 R</text><line x1='305' y1='75' x2='340' y2='110' style='stroke:var(--accent);stroke-width:2.5;'/><polygon points='344,114 341,104 334,111' style='fill:var(--accent);'/><text x='348' y='117' font-size='12' font-weight='600' style='fill:var(--accent);'>F = √2 IRB</text></svg>"
+          },
+          "dialogue": [
+            {
+              "role": "teacher",
+              "emoji": "🤔",
+              "text": "先看期末填空题最爱考的送分神器——2022 级 A 卷第 15 题和《习题 04》第 4 题考的都是它。如果遇到一段弯曲导线（比如 1/4 圆弧或 3/4 圆弧），难道真要老老实实做曲线积分吗？",
+              "cta": "当然不想积分，有捷径吗？",
+              "board_step": 1
+            },
+            {
+              "role": "teacher",
+              "emoji": "💡",
+              "text": "只要磁场 $\\vec{B}$ 是**均匀的**，它就是常矢量，能直接提溜出积分号！剩下的 $\\int_a^b d\\vec{l}$ 就是从起点 $a$ 指向终点 $b$ 的直线位移矢量 $\\vec{L}_{ab}$。",
+              "cta": "那闭合线圈呢？",
+              "board_step": 2
+            },
+            {
+              "role": "tip",
+              "emoji": "✨",
+              "text": "闭合线圈首尾相连，位移矢量是零，所以**匀强磁场里闭合载流线圈所受合安培力一定为零**。不过记住：合力为零不等于不转——下一单元我们要专门聊磁力矩！"
+            }
+          ],
+          "plain": "磁场处处一样时，把弯曲导线想象成一根橡皮筋，只看起点到终点的直线距离和方向，中间弯成麻花都不影响总受力。",
+          "analogy": "就像计算恒定重力做的功只看起点和终点的高度差，匀强磁场算安培力也只认「起点指向终点的直线弦」。",
+          "takeaway": "匀强磁场看首尾弦长 $\\vec{L}_{ab}$；闭合线圈在匀强磁场中合力恒为 0。"
+        },
+        {
+          "title": "非均匀磁场怎么破？长直导线旁的安培力微元积分",
+          "board": [
+            {
+              "label": "核心难点",
+              "content": "无限长直导线 $I_1$ 产生的磁场 $B(x) = \\dfrac{\\mu_0 I_1}{2\\pi x}$ 随距离 $x$ 变化，$\\vec{B}$ **不能**提出积分号！",
+              "step": 1,
+              "accent": true
+            },
+            {
+              "label": "微元积分三步法",
+              "content": "1. **建轴取元**：在距 $I_1$ 为 $x$ 处取微元 $d\\vec{l}$，写出 $B(x) = \\dfrac{\\mu_0 I_1}{2\\pi x}$ 及方向；\n2. **定 $d\\vec{F}$ 方向**：用右手定则判 $d\\vec{F} = I_2 d\\vec{l}\\times\\vec{B}$。若各微元受力**方向相同**，直接标量积分 $F = \\int dF$；\n3. **统一变量**：用几何关系把 $dl$ 换成 $dx$（例如倾斜角 $\\theta$ 时 $dl = ==\\dfrac{dx}{\\sin\\theta}==$），代入上下限积出 $\\ln$ 项。",
+              "step": 2
+            }
+          ],
+          "diagram": {
+            "title": "长直导线 I₁ 旁共面垂直/倾斜导线的微元受力",
+            "caption": "左侧为垂直放置（dl = dx），右侧为倾斜夹角 θ 放置（dl = dx/sinθ）。注意 B 垂直纸面向里，与纸面内任意 dl 始终成 90°！",
+            "default_open": true,
+            "svg": "<svg viewBox='0 0 460 180' role='img' aria-label='长直导线旁垂直与倾斜载流导线微元受力示意图'><rect x='4' y='4' width='220' height='172' rx='8' style='fill:var(--surface);stroke:var(--border);stroke-width:1;'/><text x='114' y='24' font-size='11.5' font-weight='600' text-anchor='middle' style='fill:var(--text);'>情形 A：垂直放置 (dl = dx)</text><line x1='38' y1='160' x2='38' y2='36' style='stroke:var(--text);stroke-width:2.6;'/><polygon points='38,32 33,42 43,42' style='fill:var(--text);'/><text x='22' y='52' font-size='12' font-weight='600' style='fill:var(--text);'>I₁</text><line x1='82' y1='108' x2='196' y2='108' style='stroke:var(--accent);stroke-width:3;'/><polygon points='199,108 189,103 189,113' style='fill:var(--accent);'/><text x='194' y='126' font-size='12' font-weight='600' style='fill:var(--accent);'>I₂</text><rect x='128' y='103' width='16' height='10' rx='2' style='fill:var(--warn);'/><text x='136' y='128' font-size='11' text-anchor='middle' style='fill:var(--warn);'>dx</text><line x1='136' y1='103' x2='136' y2='66' style='stroke:var(--warn);stroke-width:2.4;'/><polygon points='136,61 131,71 141,71' style='fill:var(--warn);'/><text x='144' y='74' font-size='11.5' font-weight='600' style='fill:var(--warn);'>dF (竖直向上)</text><line x1='38' y1='146' x2='82' y2='146' stroke-dasharray='3 3' style='stroke:var(--muted);'/><text x='60' y='142' font-size='10.5' text-anchor='middle' style='fill:var(--muted);'>d</text><text x='172' y='50' font-size='11' style='fill:var(--muted);'>B₁ (⊗)</text><rect x='236' y='4' width='220' height='172' rx='8' style='fill:var(--surface);stroke:var(--border);stroke-width:1;'/><text x='346' y='24' font-size='11.5' font-weight='600' text-anchor='middle' style='fill:var(--text);'>情形 B：倾斜夹角 θ (dl = dx/sinθ)</text><line x1='268' y1='160' x2='268' y2='36' style='stroke:var(--text);stroke-width:2.6;'/><polygon points='268,32 263,42 273,42' style='fill:var(--text);'/><text x='252' y='52' font-size='12' font-weight='600' style='fill:var(--text);'>I₁</text><line x1='306' y1='142' x2='402' y2='58' style='stroke:var(--accent);stroke-width:3;'/><polygon points='405,55 395,58 401,65' style='fill:var(--accent);'/><line x1='306' y1='142' x2='306' y2='96' stroke-dasharray='3 3' style='stroke:var(--muted);'/><text x='314' y='112' font-size='11' style='fill:var(--muted);'>θ</text><line x1='354' y1='100' x2='327' y2='70' style='stroke:var(--warn);stroke-width:2.4;'/><polygon points='324,66 326,76 334,70' style='fill:var(--warn);'/><text x='338' y='62' font-size='11' font-weight='600' style='fill:var(--warn);'>dF ⊥ 导线</text><text x='412' y='65' font-size='12' font-weight='600' style='fill:var(--accent);'>I₂</text><text x='404' y='142' font-size='11' style='fill:var(--muted);'>B₁ (⊗)</text></svg>"
+          },
+          "dialogue": [
+            {
+              "role": "teacher",
+              "emoji": "🧭",
+              "text": "一旦旁边摆了一根无限长直导线 $I_1$，磁场就不均匀了——离得越近磁场越强，离得越远越弱，按 $\\frac{1}{x}$ 衰减。这时候绝对不能偷懒直接乘 $L$，必须切微元积分。",
+              "cta": "具体怎么切才不会乱？",
+              "board_step": 1
+            },
+            {
+              "role": "teacher",
+              "emoji": "🔧",
+              "text": "其实就三步：先在距 $I_1$ 为 $x$ 的地方切一小段 $dl$，标出 $B(x)$；再用右手定则判一下 $d\\vec{F}$ 方向——你会发现整根直导线所有小段的受力都朝**同一个方向**，所以不用拆分量，直接标量积分！",
+              "cta": "那倾斜导线为什么难一点？",
+              "board_step": 2
+            },
+            {
+              "role": "warn",
+              "emoji": "⚠️",
+              "text": "倾斜导线只多了一步坐标换元：沿着导线走 $dl$，离 $I_1$ 的水平距离只增加了 $dx = dl\\sin\\theta$，所以要把 $dl$ 换成 $\\frac{dx}{\\sin\\theta}$ 再对 $x$ 积分。千万别把 $\\theta$ 错当成 $d\\vec{l}$ 和 $\\vec{B}$ 的夹角！"
+            }
+          ],
+          "plain": "离长直导线越远磁场越弱，所以把载流导线切成无数小段，每小段各自算安培力再加起来（积分），结果天然带一个对数 ln。",
+          "takeaway": "非均匀场不能提 B：先判微元受力是否同向，再用几何关系把 dl 统一成 dx 积分。"
+        }
+      ],
+      "pitfalls": [
+        {
+          "title": "倾斜导线头号大坑：把倾角 θ 当成 dl 与 B 的夹角！",
+          "trap": "看到导线与长直导线成 $\\theta$ 角，顺手写成 $dF = I_2 B(x)\\,dl\\cdot\\sin\\theta$，结果把 $\\sin\\theta$ 乘在了分子上，算完和坐标换元的 $\\frac{1}{\\sin\\theta}$ 抵消出错。",
+          "fix": "长直导线与倾斜导线**共面**时，$\\vec{B}$ 垂直纸面，而 $d\\vec{l}$ 在纸面内，两者夹角恒为 ==$90^\\circ$==，故 $dF = I_2 B(x)\\,dl$；$\\sin\\theta$ 只能来自几何换元 ==$dl = \\dfrac{dx}{\\sin\\theta}$==！",
+          "dialogue": [
+            {
+              "role": "warn",
+              "emoji": "🚨",
+              "text": "这道坑在期末计算题里每年都收割一大片！很多人一看到图上有个夹角 $\\theta$，条件反射就给叉乘补了个 $\\sin\\theta$。"
+            },
+            {
+              "role": "teacher",
+              "emoji": "🛡️",
+              "text": "立体的空间关系一定要在脑子里过一遍：两根线都在纸面上，磁场 $B_1$ 是垂直扎进纸面里的。纸面里随便画一条斜线，和垂直纸面的箭永远是 $90^\\circ$！用极限检验法也能秒查：当 $\\theta \\to 0$（两导线平行），公式里 $\\frac{1}{\\sin\\theta}\\ln(1+\\frac{L\\sin\\theta}{d}) \\to \\frac{L}{d}$，刚好退化回平行直导线公式！"
+            }
+          ],
+          "plain": "B 垂直于纸面，纸面里不管导线怎么斜，dl 和 B 永远垂直（sin90°=1）；倾角 θ 只负责把斜长 dl 换算成水平距离 dx。"
+        }
+      ],
+      "quick_checks": [
+        {
+          "id": "QC1",
+          "title": "3 秒快检：《习题 04》第 4 题 · 3/4 圆弧安培力",
+          "lead": "用刚刚学的「首尾等效弦」秒杀一道《习题 04》原题！",
+          "prompt": "真空中半径为 $a$ 的 $3/4$ 圆弧形导线通稳恒电流 $I$，置于与导线平面垂直的均匀外磁场 $\\vec{B}$ 中，该导线所受磁力大小为？",
+          "options": ["$\\dfrac{3\\pi}{2}IaB$", "$\\sqrt{2}IaB$", "$2IaB$", "$0$"],
+          "answer": 1,
+          "explanation": "外磁场均匀，可用首尾连线等效直导线代替。3/4 圆弧两端点圆心角为 $90^\\circ$，弦长 $L_{\\text{eff}} = \\sqrt{a^2 + a^2} = \\sqrt{2}a$，且与 $\\vec{B}$ 垂直，故 $F = I L_{\\text{eff}} B = \\sqrt{2}IaB$。",
+          "plain": "不用管它绕了 1/4 还是 3/4 圈，两端点刚好差 90°，斜边弦长都是 √2a。"
+        },
+        {
+          "id": "QC2",
+          "title": "3 秒快检：共面倾斜导线的叉乘夹角",
+          "lead": "防坑自检！无限长直导线 $I_1$ 与倾斜直导线 $I_2$ 在同一纸面内，夹角为 $30^\\circ$。",
+          "prompt": "在计算 $dF = I_2 B(x)\\,dl\\,\\sin\\alpha$ 时，叉乘夹角 $\\alpha$ 等于多少？",
+          "options": ["$30^\\circ$", "$60^\\circ$", "$90^\\circ$"],
+          "answer": 2,
+          "explanation": "$\\vec{B}(x)$ 垂直于纸面，而 $d\\vec{l}$ 在纸面内，因此 $d\\vec{l} \\perp \\vec{B}$，叉乘夹角 $\\alpha$ 恒为 $90^\\circ$。",
+          "plain": "斜的是导线在纸面里的角度，不是它和垂直纸面的磁场的角度。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "E1",
+          "title": "例题 1：长直导线旁垂直载流直导线的安培力",
+          "source": "第 17 章课件 / 教材经典题",
+          "prompt": "无限长直导线通有向上的稳恒电流 $I_1$，在其右侧同一平面内垂直放置一长为 $L$ 的直导线 $ab$，近端 $a$ 距长直导线为 $d$，通有向右的恒定电流 $I_2$。求直导线 $ab$ 所受安培力 $\\vec{F}$ 的大小与方向。",
+          "opening": "这是非均匀磁场积分的母题，拿它把三步规范板书走通，后面的倾斜导线和矩形线圈都能直接套！第一步先怎么建坐标？",
+          "opening_emoji": "🧭",
+          "steps": [
+            {
+              "action": "建坐标并写出微元处的磁感应强度 $B(x)$",
+              "board": "以长直导线为 $y$ 轴（$+y$ 向上），沿 $ab$ 向右为 $x$ 轴。在距 $I_1$ 为 $x$ 处取微元 $d\\vec{l} = dx\\,\\hat{i}$，该处磁场：\n$$B(x) = \\frac{\\mu_0 I_1}{2\\pi x}, \\quad \\text{方向 } \\otimes\\ (-\\hat{k})$$",
+              "talk": "先建一个最顺手的直角坐标系：长直导线当 $y$ 轴，短导线 $ab$ 刚好躺在 $x$ 轴上，从 $x=d$ 到 $x=d+L$。注意无限长直导线系数是 $2\\pi$，方向由右手螺旋定则知在右侧垂直纸面向里（$\\otimes$）。",
+              "reason": "明确磁场随空间坐标 $x$ 的分布和方向，是后续叉乘与积分的前提。",
+              "plain": "先把坐标系摆正，确定离长直导线距离 x 处的磁场强弱和方向。"
+            },
+            {
+              "action": "判断微元安培力 $d\\vec{F}$ 的大小与方向",
+              "board": "$$d\\vec{F} = I_2\\,d\\vec{l} \\times \\vec{B} = I_2 (dx\\,\\hat{i}) \\times \\left(-\\frac{\\mu_0 I_1}{2\\pi x}\\hat{k}\\right) = \\frac{\\mu_0 I_1 I_2}{2\\pi x} dx\\,\\hat{j}$$\n各微元受力均沿 $+y$（竖直向上）方向。",
+              "talk": "第二步算微元受力：$d\\vec{l}$ 向右（$+\\hat{i}$），$\\vec{B}$ 向里（$-\\hat{k}$），由右手定则（或 $\\hat{i}\\times(-\\hat{k}) = +\\hat{j}$），每个小段受力都竖直向上！因为方向完全一致，可以直接做标量积分。",
+              "reason": "只有确认各微元力方向相同，才能直接对大小积分，否则需先正交分解。",
+              "plain": "右手一比划，整根导线每一小段都被往上拽，同向可以直接相加。"
+            },
+            {
+              "action": "定上下限并完成积分",
+              "board": "$$F = \\int_d^{d+L} \\frac{\\mu_0 I_1 I_2}{2\\pi x}\\,dx = \\frac{\\mu_0 I_1 I_2}{2\\pi} \\ln\\left(\\frac{d+L}{d}\\right) = \\frac{\\mu_0 I_1 I_2}{2\\pi} \\ln\\left(1 + \\frac{L}{d}\\right)$$\n方向：竖直向上（与 $I_1$ 同向）。",
+              "talk": "最后代入上下限 $x$ 从 $d$ 积到 $d+L$，出来一个干净的对数 $\\ln(1+L/d)$。记住一定要在答案末尾写清「方向竖直向上」，矢量题漏方向会扣分！",
+              "reason": "安培力是矢量，最终答案必须包含大小与方向。",
+              "plain": "1/x 积分就是 ln x，代入近端 d 和远端 d+L，别忘了补上方向。"
+            }
+          ],
+          "check": "量纲检验：$\\mu_0 I^2$ 的量纲即力的量纲（$\\text{N}$），$\\ln(1+L/d)$ 无量纲，完全正确；当 $L \\ll d$ 时 $\\ln(1+L/d) \\approx L/d$，退化为匀强场 $I_2 L B(d)$。",
+          "boundaries": "若电流 $I_2$ 反向（向左流），安培力大小不变，方向变为竖直向下。"
+        }
+      ],
+      "exercises": [
+        {
+          "id": "A1",
+          "type": "同构填步题",
+          "source": "基于例题 1 同构改编",
+          "prompt": "无限长直导线通向上的电流 $I_1$，在其右侧共面垂直放置一段直导线 $cd$，近端 $c$ 距 $I_1$ 为 $a$，远端 $d$ 距 $I_1$ 为 $3a$。若 $cd$ 中通有**从 $d$ 流向 $c$（向左）**的稳恒电流 $I_2$，求直导线 $cd$ 所受安培力的大小与方向。",
+          "comparison": "与例题 1 构型完全一致，重点检验积分上下限代入与电流反向后的方向判断。",
+          "hints": [
+            "提示 1：右侧磁场 $B_1(x) = \\frac{\\mu_0 I_1}{2\\pi x}$ 方向仍为 $\\otimes$（垂直纸面向里）。",
+            "提示 2：电流方向向左（$-\\hat{i}$），算一下 $(-\\hat{i}) \\times (-\\hat{k})$ 指向哪个方向？上下限从 $a$ 到 $3a$。"
+          ],
+          "solution": [
+            "1. 在距 $I_1$ 为 $x$ 处，$B(x) = \\dfrac{\\mu_0 I_1}{2\\pi x}$（$\\otimes$，沿 $-\\hat{k}$）。",
+            "2. 电流元 $d\\vec{l}$ 沿 $-\\hat{i}$ 方向，故 $d\\vec{F} = I_2 d\\vec{l} \\times \\vec{B}$ 沿 $(-\\hat{i})\\times(-\\hat{k}) = -\\hat{j}$ 方向（竖直向下），大小 $dF = \\dfrac{\\mu_0 I_1 I_2}{2\\pi x}dx$。",
+            "3. 积分得 $F = \\int_a^{3a} \\dfrac{\\mu_0 I_1 I_2}{2\\pi x}dx = \\dfrac{\\mu_0 I_1 I_2}{2\\pi}\\ln 3$，方向竖直向下（与 $I_1$ 反向）。"
+          ]
+        },
+        {
+          "id": "V1",
+          "type": "独立变式题",
+          "source": "对应今日任务 1 · 倾斜导线变式",
+          "prompt": "无限长直导线通沿 $+y$ 方向的稳恒电流 $I_1$。在其右侧同一平面（$xy$ 平面）内放置一根长为 $L$ 的直导线 $ab$，与 $+y$ 方向夹角为 $\\theta = 30^\\circ$：近端 $a$ 距长直导线为 $d$，远端 $b$ 位于 $a$ 的右上方。若 $ab$ 中通有从 $a$ 流向 $b$ 的稳恒电流 $I_2$，求导线 $ab$ 所受安培力的大小与方向。",
+          "comparison": "把垂直导线改成倾斜 $30^\\circ$，专门检验「叉乘角仍是 $90^\\circ$」和「$dl = dx/\\sin 30^\\circ$ 坐标换元」。",
+          "hints": [
+            "提示 1：$B_1$ 垂直纸面向里（$-\\hat{k}$），$ab$ 在纸面内，所以 $d\\vec{l}\\perp\\vec{B}$，不要在叉乘里多乘 $\\sin 30^\\circ$！",
+            "提示 2：沿 $ab$ 走 $l$ 时，距 $y$ 轴水平距离 $x = d + l\\sin 30^\\circ$，由此写出 $dl$ 与 $dx$ 的关系，并求远端 $b$ 的 $x$ 坐标。",
+            "提示 3：用右手定则判 $d\\vec{l} \\times \\vec{B}$ 方向：它一定在纸面内且垂直于 $ab$。"
+          ],
+          "solution": [
+            "1. 距 $I_1$ 为 $x$ 处磁场 $B(x) = \\dfrac{\\mu_0 I_1}{2\\pi x}$，方向垂直纸面向里（$-\\hat{k}$）。因 $d\\vec{l}$ 在 $xy$ 平面内，故 $d\\vec{l}\\perp\\vec{B}$，$dF = I_2 B(x)\\,dl$。",
+            "2. 几何换元：$x = d + l\\sin 30^\\circ = d + \\dfrac{l}{2} \\implies dl = \\dfrac{dx}{\\sin 30^\\circ} = 2\\,dx$；远端 $b$ 的水平坐标为 $x_b = d + \\dfrac{L}{2}$。",
+            "3. 各微元受力均在 $xy$ 平面内垂直于 $ab$ 指向左上方，直接标量积分：",
+            "$$F = \\int_d^{d + L/2} \\frac{\\mu_0 I_1 I_2}{2\\pi x} \\cdot 2\\,dx = \\frac{\\mu_0 I_1 I_2}{\\pi} \\ln\\left(1 + \\frac{L}{2d}\\right)$$",
+            "4. 方向：在 $xy$ 平面内垂直于导线 $ab$ 指向左上方（与 $+y$ 轴正向成 $60^\\circ$ 角，偏向 $I_1$ 一侧）。"
+          ],
+          "solution_diagram": {
+            "title": "V1 倾斜载流导线几何换元与受力方向",
+            "caption": "水平距离从 d 变到 d + L/2，微元 dl = 2dx；所有 dF 均垂直于 ab 指向左上方。",
+            "svg": "<svg viewBox='0 0 380 165' role='img' aria-label='V1 倾斜导线受力解析示意图'><rect x='0' y='0' width='380' height='165' rx='8' style='fill:var(--surface);'/><line x1='52' y1='150' x2='52' y2='20' style='stroke:var(--text);stroke-width:2.5;'/><polygon points='52,15 47,25 57,25' style='fill:var(--text);'/><text x='32' y='34' font-size='12' font-weight='600' style='fill:var(--text);'>I₁</text><line x1='130' y1='132' x2='230' y2='36' style='stroke:var(--accent);stroke-width:3;'/><polygon points='234,32 223,36 230,43' style='fill:var(--accent);'/><text x='122' y='148' font-size='11.5' style='fill:var(--text);'>a (x=d)</text><text x='236' y='34' font-size='11.5' style='fill:var(--text);'>b (x=d+L/2)</text><line x1='130' y1='132' x2='130' y2='75' stroke-dasharray='3 3' style='stroke:var(--muted);'/><text x='136' y='92' font-size='11' style='fill:var(--muted);'>30°</text><line x1='180' y1='84' x2='142' y2='45' style='stroke:var(--warn);stroke-width:2.6;'/><polygon points='138,41 141,51 149,44' style='fill:var(--warn);'/><text x='146' y='36' font-size='11.5' font-weight='600' style='fill:var(--warn);'>F ⊥ ab</text><text x='290' y='105' font-size='11.5' style='fill:var(--muted);'>B₁ (⊗)</text></svg>"
+          }
+        }
+      ]
+    },
+    {
+      "id": "U2",
+      "title": "单元 2：载流线圈的磁矩、磁力矩与均匀/非均匀场对比",
+      "explanation": [
+        {
+          "title": "磁矩与磁力矩：把整个线圈打包成一个箭头",
+          "board": [
+            {
+              "label": "载流平面线圈的磁矩",
+              "content": "$$\\vec{p}_m = ==NIS\\hat{n}==$$\n$N$ 为匝数，$I$ 为电流，$S$ 为面积；法线单位矢量 $\\hat{n}$ 由电流方向按**右手螺旋定则**确定。",
+              "step": 1,
+              "accent": true
+            },
+            {
+              "label": "匀强磁场中的磁力矩",
+              "content": "$$\\vec{M} = \\vec{p}_m \\times \\vec{B}, \\qquad M = NISB\\sin==\\varphi==$$\n其中 $\\varphi$ 是**磁矩 $\\vec{p}_m$（法线 $\\hat{n}$）与 $\\vec{B}$ 的夹角**！",
+              "step": 2
+            },
+            {
+              "label": "三个关键平衡与极值位置",
+              "content": "- $\\varphi = 0$：$M = 0$，**稳定平衡**（$\\vec{p}_m$ 与 $\\vec{B}$ 同向，磁通量最大）\n- $\\varphi = \\pi$：$M = 0$，**不稳定平衡**（一碰就翻转 $180^\\circ$）\n- $\\varphi = \\dfrac{\\pi}{2}$（线圈平面**平行**于 $\\vec{B}$）：$M_{\\max} = NISB$",
+              "step": 3
+            }
+          ],
+          "dialogue": [
+            {
+              "role": "teacher",
+              "emoji": "🧭",
+              "text": "刚才我们说，闭合线圈放在匀强磁场里合力是 0，但它会转起来（电动机就是靠这个转的！）。每次都四条边分别算力再算力矩太累了，物理学家就发明了一个打包工具——**磁矩 $\\vec{p}_m$**。",
+              "cta": "磁矩的方向怎么定？",
+              "board_step": 1
+            },
+            {
+              "role": "teacher",
+              "emoji": "✋",
+              "text": "右手四指顺着线圈电流绕一圈，大拇指指的就是法线 $\\hat{n}$，也就是 $\\vec{p}_m$ 的方向。你可以把线圈想象成一根小磁针：大拇指就是小磁针的 N 极！",
+              "cta": "那磁力矩就是让它对齐磁场？",
+              "board_step": 2
+            },
+            {
+              "role": "tip",
+              "emoji": "💡",
+              "text": "太准了！$\\vec{M} = \\vec{p}_m \\times \\vec{B}$ 永远想把 $\\vec{p}_m$ 拧向 $\\vec{B}$ 的方向。拧齐了（$\\varphi = 0$）最安稳；完全反着（$\\varphi = \\pi$）就像铅笔尖倒立，稍微一歪就翻过去；成 $90^\\circ$ 时拧得最狠。"
+            }
+          ],
+          "plain": "把载流线圈当成一根小磁针，右手大拇指就是它的 N 极（磁矩方向）；磁场永远想把小磁针拧到跟自己同向。",
+          "analogy": "指南针在地球磁场里自动转向正北（稳定平衡），你硬把它指着正南一松手就会啪地翻回来（不稳定平衡）。",
+          "takeaway": "磁矩方向靠右手定，磁力矩永远驱动 p_m 转向 B，且公式里的 φ 是法线与 B 的夹角。"
+        },
+        {
+          "title": "高频对比：均匀磁场 vs 非均匀磁场中的载流线圈",
+          "board": [
+            {
+              "label": "均匀磁场中的闭合载流线圈",
+              "content": "- **合安培力**：$\\vec{F}_{\\text{合}} = ==\\vec{0}==$（无平动加速度）\n- **合磁力矩**：$\\vec{M} = \\vec{p}_m \\times \\vec{B}$（一般不为零，使线圈转动至 $\\varphi = 0$）",
+              "step": 1,
+              "accent": true
+            },
+            {
+              "label": "非均匀磁场中的闭合载流线圈（如长直导线旁共面矩形线圈）",
+              "content": "- **合安培力**：一般 ==$\\vec{F}_{\\text{合}} \\neq \\vec{0}==$（近边磁场强、远边磁场弱，两对边受力抵消不掉！）\n- **合磁力矩**：若线圈平面与 $I_1$ 共面，各边受力都在平面内，力矩为 0（纯平动）；若不共面，则**既平动又转动**。",
+              "step": 2
+            }
+          ],
+          "dialogue": [
+            {
+              "role": "teacher",
+              "emoji": "⚖️",
+              "text": "今天的任务 3 专门让你对比「均匀场」和「非均匀场」里的线圈。这在选择题里特别爱考！",
+              "cta": "核心差别就一句话吗？",
+              "board_step": 1
+            },
+            {
+              "role": "teacher",
+              "emoji": "🔍",
+              "text": "对！均匀场里，左右两条对边所处的 $B$ 一模一样，受力大小相等方向相反，合力必然为 0，顶多在原地转；可一旦换到长直导线旁这种**非均匀场**，近边挨着强磁场、远边在弱磁场，拉力拉不过推力（或者反过来），线圈就会被整体拽着跑！",
+              "board_step": 2
+            }
+          ],
+          "plain": "均匀场里线圈只转不跑（合力为 0）；非均匀场里两边磁场不一样强，拔河分出胜负，线圈就会被拽着跑。",
+          "takeaway": "匀强场线圈 F_合 = 0 但可有 M；非均匀场线圈 F_合 一般不为 0。"
+        }
+      ],
+      "pitfalls": [
+        {
+          "title": "磁力矩夹角偷换：平面夹角 α vs 法线夹角 φ",
+          "trap": "题目说「线圈平面与磁场 $\\vec{B}$ 夹角为 $30^\\circ$」，直接套 $M = NISB\\sin 30^\\circ = \\frac{1}{2}NISB$。",
+          "fix": "$M = NISB\\sin\\varphi$ 中的 $\\varphi$ 是**法线 $\\hat{n}$ 与 $\\vec{B}$ 的夹角**！若给的是**平面夹角 $\\alpha$**，必须换算 $\\varphi = 90^\\circ - \\alpha$，即 $M = NISB==\\cos\\alpha==$。",
+          "dialogue": [
+            {
+              "role": "warn",
+              "emoji": "🚨",
+              "text": "这个坑简直是物理老师最喜欢的文字游戏！题干偏不说「磁矩与 B 夹角」，偏说「线圈平面与 B 夹角」。"
+            },
+            {
+              "role": "teacher",
+              "emoji": "🛡️",
+              "text": "记不住 $\\sin$ 还是 $\\cos$？用一秒极端验证法：想一下「线圈平面平行于 $\\vec{B}$」（$\\alpha = 0^\\circ$），此时力臂最大、力矩最大，而 $\\cos 0^\\circ = 1$、$\\sin 0^\\circ = 0$，所以给平面夹角 $\\alpha$ 时绝对用 $\\cos\\alpha$！"
+            }
+          ],
+          "plain": "给法线/磁矩夹角用 sin，给线圈平面夹角用 cos；拿不准就代入「平面平行 B 时力矩最大」一秒验真伪。"
+        }
+      ],
+      "widgets": [
+        {
+          "title": "交互实验：拖动夹角 φ，同时观察磁力矩 M 与磁通量 Φ_m",
+          "caption": "拖动滑块改变磁矩 p_m 与外磁场 B 的夹角 φ（0°–180°），直观看到 M ∝ sinφ 与 Φ_m ∝ cosφ 的互补关系",
+          "dialogue": [
+            {
+              "role": "teacher",
+              "emoji": "🎛️",
+              "text": "把左边滑块拖到 `0°`、`90°` 和 `180°` 三个关键点试试，盯紧绿色圆环的朝向和下方两个读数！",
+              "cta": "拖好了，看出规律了！",
+              "board_step": 1
+            },
+            {
+              "role": "tip",
+              "emoji": "👀",
+              "text": "你会发现一个超美的规律：**磁通量最大的地方（`0°`），力矩刚好是 0（稳定平衡）；磁通量是 0 的地方（`90°`，平面平行 B），力矩反而冲到最大！** 下一单元算转动做功 $A=I\\Delta\\Phi_m$ 马上就要用到这个画面。"
+            }
+          ],
+          "plain": "拖滑块看 M = M_max sinφ 和 Φ_m = Φ_max cosφ：两者永远错开 90°，此消彼长。",
+          "html": "<div id='w-torque-box' style='display:flex;flex-direction:column;gap:10px;'>\n  <style>\n    :root[data-theme='dark'] .custom-widget #w-torque-svg { background: var(--surface) !important; color: var(--text); }\n    :root[data-theme='dark'] .custom-widget #w-torque-readout { background: var(--surface) !important; color: var(--text) !important; border-color: var(--border) !important; }\n  </style>\n  <div style='display:flex;flex-wrap:wrap;gap:10px;align-items:center;'>\n    <label style='font-size:0.92rem;color:var(--text);'>法线夹角 φ：<input id='w-phi-slider' type='range' min='0' max='180' step='5' value='60' style='vertical-align:middle;accent-color:var(--accent);'></label>\n    <span id='w-torque-readout' style='font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:0.86rem;color:var(--text);background:var(--surface);padding:4px 10px;border-radius:8px;border:1px solid var(--border);'></span>\n  </div>\n  <svg id='w-torque-svg' viewBox='0 0 460 190' role='img' aria-label='载流线圈磁矩与磁力矩交互示意图' style='width:100%;max-width:540px;background:var(--surface);border:1px solid var(--border);border-radius:10px;'>\n    <g style='stroke:var(--muted);stroke-opacity:0.35;stroke-width:1.4;'>\n      <line x1='30' y1='42' x2='430' y2='42'/>\n      <line x1='30' y1='95' x2='430' y2='95'/>\n      <line x1='30' y1='148' x2='430' y2='148'/>\n    </g>\n    <polygon points='432,42 422,38 422,46' style='fill:var(--muted);fill-opacity:0.55;'/>\n    <polygon points='432,95 422,91 422,99' style='fill:var(--muted);fill-opacity:0.55;'/>\n    <polygon points='432,148 422,144 422,152' style='fill:var(--muted);fill-opacity:0.55;'/>\n    <text x='415' y='34' font-size='12' font-weight='600' style='fill:var(--muted);'>B</text>\n    <g id='w-coil-grp' transform='translate(210,95)'>\n      <line id='w-coil-line' x1='0' y1='-56' x2='0' y2='56' style='stroke:var(--text);stroke-width:4.5;stroke-linecap:round;'/>\n      <circle id='w-c-top' cx='0' cy='-56' r='5.5' style='fill:var(--accent);'/>\n      <circle id='w-c-bot' cx='0' cy='56' r='5.5' style='fill:var(--warn);'/>\n      <line id='w-pm-vec' x1='0' y1='0' x2='72' y2='0' style='stroke:var(--accent);stroke-width:3;'/>\n      <polygon id='w-pm-head' points='76,0 66,-5 66,5' style='fill:var(--accent);'/>\n    </g>\n    <text id='w-pm-label' x='260' y='60' font-size='12' font-weight='700' style='fill:var(--accent);'>p_m</text>\n    <rect x='14' y='156' width='130' height='24' rx='6' style='fill:var(--surface);stroke:var(--border);stroke-width:1;'/>\n    <text id='w-state-badge' x='79' y='172' font-size='11.5' font-weight='600' text-anchor='middle' style='fill:var(--accent);'>一般转动状态</text>\n  </svg>\n  <script>\n    (() => {\n      const slider = document.getElementById('w-phi-slider');\n      const readout = document.getElementById('w-torque-readout');\n      const grp = document.getElementById('w-coil-grp');\n      const pmLabel = document.getElementById('w-pm-label');\n      const badge = document.getElementById('w-state-badge');\n      function update() {\n        const deg = parseFloat(slider.value);\n        const rad = deg * Math.PI / 180;\n        const sinP = Math.sin(rad);\n        const cosP = Math.cos(rad);\n        grp.setAttribute('transform', `translate(210,95) rotate(${-deg})`);\n        const lx = 210 + 88 * Math.cos(rad);\n        const ly = 95 - 88 * Math.sin(rad);\n        pmLabel.setAttribute('x', lx.toFixed(1));\n        pmLabel.setAttribute('y', (ly + 4).toFixed(1));\n        let state = '受顺时针回复力矩';\n        if (deg === 0) state = '稳定平衡 (M=0, Φ最大)';\n        else if (deg === 90) state = '力矩最大 (Φ=0, 平面∥B)';\n        else if (deg === 180) state = '不稳定平衡 (M=0, Φ=-Φmax)';\n        badge.textContent = state;\n        readout.textContent = `φ=${deg}° | M/M_max=${sinP.toFixed(2)} | Φ/Φ_max=${cosP.toFixed(2)}`;\n      }\n      slider.addEventListener('input', update);\n      update();\n    })();\n  </script>\n</div>"
+        }
+      ],
+      "quick_checks": [
+        {
+          "id": "QC3",
+          "title": "3 秒快检：《习题 04》第 5 题 · 最大磁力矩比例",
+          "lead": "《习题 04》第 5 题原题，3 秒口算！",
+          "prompt": "在磁场中某点放一很小的试验线圈。若线圈的面积增大一倍，且其中电流也增大一倍，该线圈所受的最大磁力矩将是原来的几倍？",
+          "options": ["$2$ 倍", "$4$ 倍", "$8$ 倍", "不变"],
+          "answer": 1,
+          "explanation": "最大磁力矩 $M_{\\max} = p_m B = NISB$。面积 $S \\to 2S$，电流 $I \\to 2I$，故 $M_{\\max}' = 2 \\times 2 M_{\\max} = 4 M_{\\max}$。",
+          "plain": "面积翻倍、电流翻倍，磁矩 p_m = NIS 变成 4 倍，最大磁力矩跟着变 4 倍。"
+        },
+        {
+          "id": "QC4",
+          "title": "3 秒快检：给的是「线圈平面」夹角！",
+          "lead": "刚才讲的夹角陷阱，马上考你一下！",
+          "prompt": "匝数为 $N$、面积为 $S$、电流为 $I$ 的平面线圈，其**线圈平面**与匀强磁场 $\\vec{B}$ 的夹角为 $30^\\circ$，则它所受磁力矩大小为？",
+          "options": ["$\\dfrac{1}{2}NISB$", "$\\dfrac{\\sqrt{3}}{2}NISB$", "$NISB$"],
+          "answer": 1,
+          "explanation": "线圈平面与 $\\vec{B}$ 成 $30^\\circ$，则法线（磁矩 $\\vec{p}_m$）与 $\\vec{B}$ 的夹角 $\\varphi = 90^\\circ - 30^\\circ = 60^\\circ$，故 $M = NISB\\sin 60^\\circ = \\dfrac{\\sqrt{3}}{2}NISB$。",
+          "plain": "平面夹角 30° 对应法线夹角 60°，用 cos30° = sin60° = √3/2。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "E2",
+          "title": "例题 2：长直导线旁共面矩形载流线圈所受合安培力",
+          "source": "第 17 章课件经典例题",
+          "prompt": "无限长直导线通向上的稳恒电流 $I_1$，在其右侧同一平面内放一单匝矩形线圈（高 $b$ 平行于 $I_1$、宽 $a$ 垂直于 $I_1$），近边距长直导线为 $d$。线圈中通有顺时针恒定电流 $I_2$（即近边电流与 $I_1$ 同向向上）。求矩形线圈所受的合安培力。",
+          "opening": "这道题是非均匀磁场中线圈受力的头号母题。别急着算四条边积分——先观察一下对称性，哪两条边可以直接一笔勾销？",
+          "opening_emoji": "🔍",
+          "steps": [
+            {
+              "action": "利用对称性消去上下两条水平边的受力",
+              "board": "上边与下边到长直导线的距离分布完全相同，电流大小相等、方向相反，故：\n$$\\vec{F}_{\\text{上}} + \\vec{F}_{\\text{下}} = \\vec{0}$$",
+              "talk": "第一步先偷个优雅的懒：上边和下边都在距 $I_1$ 从 $d$ 到 $d+a$ 的位置上，只是电流一右一左。由例题 1 可知，它们受的安培力大小相等、一上一下，完美抵消！",
+              "reason": "利用几何对称性先消元，避免不必要的积分计算。",
+              "plain": "上下两条横边对称且电流相反，一个往上拽一个往下拽，刚好扯平。"
+            },
+            {
+              "action": "计算近边与远边（竖直边）所受安培力",
+              "board": "近边（距 $d$，同向相吸）：$F_1 = I_2 b \\cdot \\dfrac{\\mu_0 I_1}{2\\pi d}$（向左）\n远边（距 $d+a$，反向相斥）：$F_2 = I_2 b \\cdot \\dfrac{\\mu_0 I_1}{2\\pi (d+a)}$（向右）",
+              "talk": "第二步只剩左右两条竖边，它们各自到 $I_1$ 的距离是固定的，不需要积分！直接用平行载流导线「同向相吸、反向相斥」：近边被向左拉，远边被向右推。",
+              "reason": "竖直边与长直导线平行，整条边上 $B$ 为常数，可直接用 $F = I_2 b B$。",
+              "plain": "近边同向吸、远边反向斥，而且近边离得近，磁场更强，吸力更大。"
+            },
+            {
+              "action": "矢量叠加求合力",
+              "board": "$$F_{\\text{合}} = F_1 - F_2 = \\frac{\\mu_0 I_1 I_2 b}{2\\pi}\\left(\\frac{1}{d} - \\frac{1}{d+a}\\right) = \\frac{\\mu_0 I_1 I_2 ab}{2\\pi d(d+a)}$$\n方向：水平向左（指向长直导线，整体表现为吸引）。",
+              "talk": "最后相减通分，得到超级工整的结果 $\\frac{\\mu_0 I_1 I_2 ab}{2\\pi d(d+a)}$，方向指向长直导线。你看，非均匀磁场里闭合线圈合力确实不为 0！",
+              "reason": "两力共线反向，合力大小等于大减小，方向与较大力一致。",
+              "plain": "近边吸力大于远边斥力，所以整个线圈被长直导线往左吸过去。"
+            }
+          ],
+          "check": "量纲与极限检查：当 $a \\to 0$ 时合力趋于 0；当 $I_2$ 改为逆时针时，合力大小不变，方向变为水平向右（排斥）。",
+          "boundaries": "本题中线圈与 $I_1$ 共面，故净磁力矩为 0；若将线圈绕竖直轴转过一个角度，左右两边的力就不再共线，会产生使线圈转回共面（且近边同向）的恢复力矩。"
+        }
+      ],
+      "exercises": [
+        {
+          "id": "A2",
+          "type": "基础变式题",
+          "source": "新编题（对标《习题 04》磁力矩计算）",
+          "prompt": "一匝数 $N = 20$、面积 $S = 0.05\\,\\text{m}^2$ 的矩形线圈通有恒定电流 $I = 2.0\\,\\text{A}$，置于磁感应强度 $B = 0.40\\,\\text{T}$ 的匀强磁场中。求：\n(1) 线圈平面与 $\\vec{B}$ **平行**时所受磁力矩大小；\n(2) 线圈平面与 $\\vec{B}$ 成 $60^\\circ$ 角时所受磁力矩大小；\n(3) 情形 (2) 中线圈所受的合安培力大小。",
+          "comparison": "直接检验磁矩计算、平面夹角与法线夹角的转换，以及匀强场闭合线圈合力的概念。",
+          "hints": [
+            "提示 1：先算磁矩大小 $p_m = NIS$。",
+            "提示 2：注意第 (1)(2) 问给的都是「线圈平面」与 $\\vec{B}$ 的夹角 $\\alpha$，先换算成法线夹角 $\\varphi = 90^\\circ - \\alpha$ 再用 $M = p_m B \\sin\\varphi$。"
+          ],
+          "solution": [
+            "1. 磁矩大小 $p_m = NIS = 20 \\times 2.0 \\times 0.05 = 2.0\\,\\text{A}\\cdot\\text{m}^2$。",
+            "2. (1) 线圈平面平行于 $\\vec{B}$ 时，$\\varphi = 90^\\circ$，故 $M_1 = p_m B \\sin 90^\\circ = 2.0 \\times 0.40 = 0.80\\,\\text{N}\\cdot\\text{m}$。",
+            "3. (2) 线圈平面与 $\\vec{B}$ 成 $60^\\circ$ 时，$\\varphi = 90^\\circ - 60^\\circ = 30^\\circ$，故 $M_2 = p_m B \\sin 30^\\circ = 0.80 \\times 0.5 = 0.40\\,\\text{N}\\cdot\\text{m}$。",
+            "4. (3) 匀强磁场中闭合载流线圈所受合安培力恒为 $0$。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "U3",
+      "title": "单元 3：磁力的功 A = IΔΦ_m（平动与转动统一）",
+      "explanation": [
+        {
+          "title": "洛伦兹力不做功，为什么安培力/磁力矩能做功？",
+          "board": [
+            {
+              "label": "恒流条件下磁力做功统一公式",
+              "content": "无论载流导线**平动**还是载流线圈**转动**，只要电流 $I$ 保持恒定：\n$$A = ==I\\Delta\\Phi_m== = I(\\Phi_{m2} - \\Phi_{m1})$$\n若为 $N$ 匝线圈，则 $A = ==NI(\\Phi_{m2} - \\Phi_{m1})==$。",
+              "step": 1,
+              "accent": true
+            },
+            {
+              "label": "正负号铁律（右手定则绑定法线）",
+              "content": "- 面积元法线 $\\hat{n}$ 的正方向必须与电流 $I$ 满足**右手螺旋定则**；\n- $\\Delta\\Phi_m = \\Phi_{\\text{末}} - \\Phi_{\\text{初}} > 0 \\implies$ 磁力做**正功**（磁场天然驱使磁通量增大）；\n- 克服磁力做功（外力准静态做功）为 $A_{\\text{外}} = -A = -I\\Delta\\Phi_m$。",
+              "step": 2
+            }
+          ],
+          "dialogue": [
+            {
+              "role": "teacher",
+              "emoji": "🤔",
+              "text": "昨天学 D010 时我们强调「洛伦兹力永不做功」，今天怎么又冒出来「磁力做功 $A = I\\Delta\\Phi_m$」？这不是打架了吗？",
+              "cta": "对呀，能量是从哪来的？",
+              "board_step": 1
+            },
+            {
+              "role": "teacher",
+              "emoji": "⚡",
+              "text": "一点不打架！导线移动时，电子受的洛伦兹力拆成两份：垂直导线的那份推着导线做正功（这就是安培力做功），沿导线的那份阻碍电流流动做等量负功——总洛伦兹力做功还是 0！真正掏腰包出能量的是维持 $I$ 恒定的**电源**。",
+              "cta": "那做题时怎么防正负号出错？",
+              "board_step": 2
+            },
+            {
+              "role": "tip",
+              "emoji": "🧭",
+              "text": "记住一句大白话：**磁场是个贪吃蛇，永远喜欢把线圈拉到或转到「磁通量更大」的地方。** 所以只要末态磁通量变大了（$\\Phi_2 > \\Phi_1$），就是顺着磁场的心意，磁力一定做**正功**！"
+            }
+          ],
+          "plain": "安培力做功只看「末态磁通量减初态磁通量」再乘恒定电流 I，不用管中间怎么绕路或怎么转。",
+          "analogy": "就像重力做功只看高度差一样，恒流下的磁力做功只看穿过线圈的磁感线净增减了多少根。",
+          "takeaway": "恒流条件 A = NI(Φ_末 - Φ_初)；法线与电流成右手定则，磁通量增大则磁力做正功。"
+        }
+      ],
+      "pitfalls": [
+        {
+          "title": "转动做功两大高频丢分：漏乘匝数 N、翻转 180° 错算成 ΔΦ = 0",
+          "trap": "线圈从 $\\varphi = 0$ 翻转 $180^\\circ$ 到 $\\varphi = \\pi$，看到两侧磁通量大小都是 $BS$，直接写成 $\\Delta\\Phi_m = BS - BS = 0$；或者只写 $I\\Delta\\Phi_m$ 忘了乘匝数 $N$。",
+          "fix": "磁通量是**标量但有正负**：$\\Phi_1 = +BS$，$\\Phi_2 = BS\\cos\\pi = ==-BS==$，故 $\\Delta\\Phi_m = -2BS$！$N$ 匝线圈务必写 $A = ==NI\\Delta\\Phi_m==$。",
+          "dialogue": [
+            {
+              "role": "warn",
+              "emoji": "🚨",
+              "text": "翻个 180° 以后，原来从正面穿过的磁感线变成从背面穿过了，磁通量从 $+BS$ 变成了 $-BS$，变化量是 $-2BS$，不是 $0$！"
+            },
+            {
+              "role": "teacher",
+              "emoji": "🛡️",
+              "text": "做完一定要用物理直觉复查正负号：把小磁针从稳定平衡硬掰到倒立，你是费了劲的（外力做正功），所以磁力做的功必然是负的！"
+            }
+          ],
+          "plain": "磁通量带正负号：从正面穿到背面穿，变化量是 -2BS 而不是 0；多匝线圈别忘乘 N。"
+        }
+      ],
+      "quick_checks": [
+        {
+          "id": "QC5",
+          "title": "3 秒快检：翻转 180° 磁力矩做的功",
+          "lead": "用刚刚的符号铁律秒判一下！",
+          "prompt": "一面积为 $S$ 的单匝载流线圈（电流 $I$ 恒定）在匀强磁场 $\\vec{B}$ 中，从稳定平衡位置（$\\varphi = 0$）转到不稳定平衡位置（$\\varphi = \\pi$），此过程中磁力矩做的功为？",
+          "options": ["$0$", "$+2IBS$", "$-2IBS$", "$-IBS$"],
+          "answer": 2,
+          "explanation": "$\\Phi_1 = BS\\cos 0 = +BS$，$\\Phi_2 = BS\\cos\\pi = -BS$，故 $A = I(\\Phi_2 - \\Phi_1) = I(-BS - BS) = -2IBS$。",
+          "plain": "磁通量从 +BS 跌到 -BS，净变化 -2BS，磁力矩做负功 -2IBS。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "E3",
+          "title": "例题 3：匀强磁场中多匝线圈转动的磁力矩做功",
+          "source": "第 17 章课件 17-4 节",
+          "prompt": "一匝数 $N = 100$、面积 $S = 20\\,\\text{cm}^2$ 的矩形线圈通有恒定电流 $I = 0.50\\,\\text{A}$，放在 $B = 0.80\\,\\text{T}$ 的匀强磁场中。若线圈从「平面平行于 $\\vec{B}$」的位置转到「平面垂直于 $\\vec{B}$ 且 $\\vec{p}_m$ 与 $\\vec{B}$ 同向」的位置，求磁力矩做的功。",
+          "opening": "拿到转动做功题，绝对不要去积分 $\\int M\\,d\\varphi$——用 $A = NI\\Delta\\Phi_m$ 两行就能收工！先定一下初态和末态的法线夹角 $\\varphi$。",
+          "opening_emoji": "⚡",
+          "steps": [
+            {
+              "action": "确定初态与末态的法线夹角与磁通量",
+              "board": "初态（平面 $\\parallel \\vec{B}$）：$\\varphi_1 = 90^\\circ \\implies \\Phi_1 = BS\\cos 90^\\circ = 0$\n末态（$\\vec{p}_m \\parallel \\vec{B}$ 同向）：$\\varphi_2 = 0^\\circ \\implies \\Phi_2 = BS\\cos 0^\\circ = BS$",
+              "talk": "第一步先把单位和夹角都理清：初态平面平行于磁场，一根磁感线都没穿过去，所以 $\\Phi_1 = 0$；末态正好转到稳定平衡位置，磁通量拉满，$\\Phi_2 = +BS$。",
+              "reason": "用 $\\Phi_m = BS\\cos\\varphi$ 分别算出初、末两态单匝磁通量。",
+              "plain": "一开始磁感线擦着线圈边滑过去（Φ₁=0），转正之后全部垂直穿过（Φ₂=BS）。"
+            },
+            {
+              "action": "代入 $A = NI(\\Phi_2 - \\Phi_1)$ 并换算国际单位",
+              "board": "$S = 20\\,\\text{cm}^2 = 2.0\\times 10^{-3}\\,\\text{m}^2$\n$$A = NI(\\Phi_2 - \\Phi_1) = NISB = 100 \\times 0.50 \\times 2.0\\times 10^{-3} \\times 0.80 = 0.080\\,\\text{J}$$",
+              "talk": "第二步代入 $A = NI(\\Phi_2 - \\Phi_1)$，千万注意面积单位 $\\text{cm}^2 \\to \\text{m}^2$ 要乘 $10^{-4}$！算出 $+0.080\\,\\text{J}$，正号说明磁力矩顺着转、做了正功。",
+              "reason": "国际单位制换算与匝数 $N$ 是计算题最常见的失分点。",
+              "plain": "面积记得换算成平方米，算出来正的 0.080 J，符合线圈自己往稳定平衡转的直觉。"
+            }
+          ],
+          "check": "初态到末态磁通量增加，磁力矩做正功；如果题目问的是「外力克服磁力矩做的功」，则应取负值 $-0.080\\,\\text{J}$。",
+          "boundaries": "公式前提是转动过程中电流 $I$ 保持恒定（由电源稳流维持）。"
+        }
+      ],
+      "exercises": [
+        {
+          "id": "A3",
+          "type": "独立变式题",
+          "source": "教材经典题 · 非均匀场平动做功",
+          "prompt": "无限长直导线通有稳恒电流 $I_1$，在其右侧同一平面内放一单匝矩形线圈（高 $b$ 平行于 $I_1$、宽 $a$ 垂直于 $I_1$），近边初始距长直导线为 $d$。线圈中通有恒定电流 $I_2$，且其法线 $\\hat{n}$ 与长直导线在该处产生的磁场 $\\vec{B}_1$ 同向。现将线圈在平面内平行远离长直导线平移距离 $d$（即近边从 $d$ 移至 $2d$），求此过程中磁力做的功 $A$。",
+          "comparison": "将 K08 的非均匀磁场磁通量积分与 K10 的 $A = I\\Delta\\Phi_m$ 结合，比直接积分 $\\int F(x)\\,dx$ 省一半计算量。",
+          "hints": [
+            "提示 1：先用 K08 的方法算出矩形线圈近边在 $x_0$ 时的磁通量 $\\Phi(x_0) = \\int_{x_0}^{x_0+a} \\frac{\\mu_0 I_1}{2\\pi x} b\\,dx$。",
+            "提示 2：分别代入 $x_0 = d$（初态 $\\Phi_1$）和 $x_0 = 2d$（末态 $\\Phi_2$），再用 $A = I_2(\\Phi_2 - \\Phi_1)$ 合并对数。",
+            "提示 3：符号复查——法线与 $\\vec{B}_1$ 同向说明近边与 $I_1$ 同向相吸，把线圈往远处拉，磁力应做负功！"
+          ],
+          "solution": [
+            "1. 当近边距 $I_1$ 为 $x_0$ 时，穿过线圈的磁通量为：",
+            "$$\\Phi(x_0) = \\int_{x_0}^{x_0+a} \\frac{\\mu_0 I_1}{2\\pi x}\\,b\\,dx = \\frac{\\mu_0 I_1 b}{2\\pi} \\ln\\left(\\frac{x_0 + a}{x_0}\\right)$$",
+            "2. 初态 $\\Phi_1 = \\dfrac{\\mu_0 I_1 b}{2\\pi}\\ln\\dfrac{d+a}{d}$，末态 $\\Phi_2 = \\dfrac{\\mu_0 I_1 b}{2\\pi}\\ln\\dfrac{2d+a}{2d}$。",
+            "3. 磁力做的功：",
+            "$$A = I_2(\\Phi_2 - \\Phi_1) = \\frac{\\mu_0 I_1 I_2 b}{2\\pi} \\ln\\left(\\frac{2d+a}{2d} \\cdot \\frac{d}{d+a}\\right) = \\frac{\\mu_0 I_1 I_2 b}{2\\pi} \\ln\\left(\\frac{2d+a}{2(d+a)}\\right)$$",
+            "4. 因 $2d+a < 2d+2a$，对数项为负，故 $A < 0$（磁力做负功，与「克服引力拉远」的直觉完全一致）。"
+          ]
+        }
+      ]
+    }
+  ],
+  "mixed_exercises": [
+    {
+      "id": "M1",
+      "type": "跨单元混合题（K07 + K08 + K10）",
+      "source": "新编综合题（对标期末大题）",
+      "prompt": "无限长直导线通向上的稳恒电流 $I_1$，其右侧共面放一单匝矩形线圈（高 $b$ 平行于 $I_1$、宽 $a$ 垂直于 $I_1$，近边距 $I_1$ 为 $d$），通有顺时针恒定电流 $I_2$（近边电流与 $I_1$ 同向向上）。\n(1) 求初始位置时矩形线圈所受的合安培力大小与方向；\n(2) 保持 $I_1, I_2$ 恒定，将线圈绕其自身平行于 $I_1$ 的中轴线（位于 $x = d + a/2$ 处）旋转 $180^\\circ$，求此过程中磁力做的总功 $A$。",
+      "comparison": "把例题 2 的非均匀场合力与 U3 的翻转 $180^\\circ$ 磁力做功揉成一道标准期末综合大题。",
+      "hints": [
+        "提示 1：第 (1) 问上下边抵消，只算近边引力与远边斥力之差。",
+        "提示 2：第 (2) 问绕自身中轴线转 $180^\\circ$ 后，线圈仍占据 $x \\in [d, d+a]$ 区域，磁通量大小不变，但法线 $\\hat{n}$ 彻底反向！所以 $\\Phi_2 = -\\Phi_1$。"
+      ],
+      "solution": [
+        "1. (1) 上下边对称抵消；近边受向左引力 $F_1 = \\dfrac{\\mu_0 I_1 I_2 b}{2\\pi d}$，远边受向右斥力 $F_2 = \\dfrac{\\mu_0 I_1 I_2 b}{2\\pi(d+a)}$，合力 $F_{\\text{合}} = F_1 - F_2 = \\dfrac{\\mu_0 I_1 I_2 ab}{2\\pi d(d+a)}$，方向水平向左（指向 $I_1$）。",
+        "2. (2) 初始时线圈电流顺时针，法线 $\\hat{n}_1$ 垂直纸面向里（$\\otimes$），与 $\\vec{B}_1$ 同向，故初态磁通量 $\\Phi_1 = \\int_d^{d+a} \\dfrac{\\mu_0 I_1}{2\\pi x}b\\,dx = \\dfrac{\\mu_0 I_1 b}{2\\pi}\\ln\\dfrac{d+a}{d}$。",
+        "3. 绕自身中轴线转 $180^\\circ$ 后，线圈仍覆盖 $[d, d+a]$，但法线 $\\hat{n}_2$ 反向变为 $\\odot$（与 $\\vec{B}_1$ 反向），故 $\\Phi_2 = -\\Phi_1$。",
+        "4. 磁力做功 $A = I_2(\\Phi_2 - \\Phi_1) = -2 I_2 \\Phi_1 = -\\dfrac{\\mu_0 I_1 I_2 b}{\\pi}\\ln\\left(\\dfrac{d+a}{d}\\right)$。"
+      ]
+    },
+    {
+      "id": "R1",
+      "type": "到期错题复做 · ERR-09（K07 矢量方向叠加）",
+      "source": "错题本 ERR-09（首轮复做 · 2026-12-24）",
+      "prompt": "【错题本 `ERR-09` 复做】两根相互垂直的半无限长直导线在原点 $O$ 处平滑相连：稳恒电流 $I$ 沿 $+x$ 方向从 $-\\infty$ 流至原点 $O$（段 1），再沿 $-y$ 方向从 $O$ 流至 $-\\infty$（段 2）。求第四象限点 $Q(a, -a)$（$a > 0$）处的合磁感应强度 $\\vec{B}$ 的大小与方向。",
+      "comparison": "上次错因：分别标对了段 1（$\\otimes$）和段 2（$\\odot$）的方向，却在最后一步顺手做成了加法！本次务必在合矢量前先写清 $\\pm\\hat{k}$ 符号。",
+      "hints": [
+        "提示 1：点 $Q(a, -a)$ 到 $x$ 轴和 $y$ 轴的垂直距离均为 $a$，先用右手螺旋定则分别标出 $\\vec{B}_1$（$\\otimes$）和 $\\vec{B}_2$（$\\odot$）。",
+        "提示 2：用有限长直导线公式 $B = \\frac{\\mu_0 I}{4\\pi r}(\\cos\\theta_1 - \\cos\\theta_2)$ 时，注意段 1 的端点 $O$ 对应钝角还是锐角：$Q$ 在 $O$ 右下方，段 1 从 $-\\infty$ 到 $O$，故 $\\theta_1 = 0^\\circ, \\theta_2 = 45^\\circ$；段 2 从 $O$ 到 $-\\infty$，向量 $\\vec{OQ}$ 与 $+x$ 成 $45^\\circ$、与 $-y$ 也成 $45^\\circ$，所以段 1 对应 $1 - \\frac{\\sqrt{2}}{2}$，段 2 对应 $1 + \\frac{\\sqrt{2}}{2}$。",
+        "提示 3：一进一出必须相减：$B = |B_2 - B_1|$，方向取较大者（$\\odot$）。"
+      ],
+      "solution": [
+        "1. 段 1（沿 $+x$ 从 $-\\infty$ 到 $O$）：$Q(a,-a)$ 在导线下方，距离 $r_1 = a$，由右手定则知 $\\vec{B}_1$ 方向为 $\\otimes$（$-\\hat{k}$）。因 $Q$ 在端点 $O$ 的正前方 $45^\\circ$ 处，积分得 $B_1 = \\dfrac{\\mu_0 I}{4\\pi a}\\left(1 - \\dfrac{\\sqrt{2}}{2}\\right)$。",
+        "2. 段 2（沿 $-y$ 从 $O$ 到 $-\\infty$）：$Q(a,-a)$ 在导线右侧，距离 $r_2 = a$，由右手定则知 $\\vec{B}_2$ 方向为 $\\odot$（$+\\hat{k}$）。因 $Q$ 位于段 2 内部上方 $45^\\circ$ 处，积分得 $B_2 = \\dfrac{\\mu_0 I}{4\\pi a}\\left(1 + \\dfrac{\\sqrt{2}}{2}\\right)$。",
+        "3. 矢量叠加（同轴反向相减）：",
+        "$$\\vec{B} = \\vec{B}_2 + \\vec{B}_1 = \\frac{\\mu_0 I}{4\\pi a}\\left[\\left(1 + \\frac{\\sqrt{2}}{2}\\right) - \\left(1 - \\frac{\\sqrt{2}}{2}\\right)\\right]\\hat{k} = \\frac{\\sqrt{2}\\mu_0 I}{4\\pi a}\\,\\hat{k}$$",
+        "4. 结论：大小 $B = \\dfrac{\\sqrt{2}\\mu_0 I}{4\\pi a}$，方向垂直纸面向外（$\\odot$）。"
+      ]
+    },
+    {
+      "id": "R2",
+      "type": "到期错题复做 · ERR-10（K07 无限长导线系数）",
+      "source": "错题本 ERR-10（首轮复做 · 2026-12-24）",
+      "prompt": "【错题本 `ERR-10` 复做】半径为 $R$ 的完整圆环位于 $yz$ 平面、圆心在原点 $O$，从 $+x$ 方向看通逆时针稳恒电流 $I$；另有一根**无限长**直导线沿直线 $y = 0, z = R$ 平行于 $x$ 轴放置，通沿 $+x$ 方向的相同电流 $I$。求原点 $O$ 处的合磁感应强度矢量 $\\vec{B}$ 与大小 $B$。",
+      "comparison": "上次错因：看到无限长直导线误套了半无限长系数 $\\frac{\\mu_0 I}{4\\pi R}$。本次审题先圈出「无限长」三个字，确认分母是 $2\\pi R$！",
+      "hints": [
+        "提示 1：圆环在 $yz$ 平面，从 $+x$ 看逆时针 $\\implies$ 右手大拇指指向 $+x$（$+\\hat{i}$），大小 $B_1 = \\frac{\\mu_0 I}{2R}$。",
+        "提示 2：无限长直导线在 $z = R$ 处向 $+x$ 流，原点 $O$ 在其正下方（$-z$ 方向）距离 $R$ 处，分母用 $2\\pi R$，方向按 $\\hat{i} \\times (-\\hat{k}) = +\\hat{j}$。",
+        "提示 3：两磁场相互垂直（$+\\hat{i}$ 与 $+\\hat{j}$），用勾股定理求合大小。"
+      ],
+      "solution": [
+        "1. 完整圆环在圆心 $O$ 处磁场：$\\vec{B}_1 = \\dfrac{\\mu_0 I}{2R}\\hat{i}$。",
+        "2. 无限长直导线在原点 $O$ 处磁场（距导线 $R$，系数为 $2\\pi$）：$\\vec{B}_2 = \\dfrac{\\mu_0 I}{2\\pi R}\\hat{j}$。",
+        "3. 合磁感应强度矢量：$\\vec{B} = \\dfrac{\\mu_0 I}{2R}\\hat{i} + \\dfrac{\\mu_0 I}{2\\pi R}\\hat{j}$。",
+        "4. 合磁感应强度大小：$B = \\sqrt{B_1^2 + B_2^2} = \\dfrac{\\mu_0 I}{2R}\\sqrt{1 + \\dfrac{1}{\\pi^2}}$。"
+      ]
+    }
+  ],
+  "review_points": [
+    "匀强磁场算安培力认首尾等效弦 L_ab，闭合线圈合力恒为 0；非均匀磁场不能提 B，切微元判同向后把 dl 统一成 dx 积分（共面倾斜导线 dl = dx/sinθ，叉乘角仍是 90°）。",
+    "磁矩 p_m = NISn̂（右手定则），磁力矩 M = p_m × B = NISB sinφ；注意 φ 是法线夹角，若给线圈平面夹角 α 则用 cosα。",
+    "恒流条件下平动与转动磁力做功统一为 A = NI(Φ_末 - Φ_初)；法线与电流成右手定则，翻转 180° 时 ΔΦ_m = -2Φ_1 而不是 0。",
+    "错题防复发：矢量叠加先标 ±k̂ 再加减（ERR-09）；无限长直导线系数是 2π，半无限长才是 4π（ERR-10）。"
+  ]
+}
