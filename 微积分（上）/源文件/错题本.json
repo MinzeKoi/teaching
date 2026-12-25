@@ -18,10 +18,7 @@
       "first_step": "判断极限过程是 $x \\to 0$，先找出根号内部最低阶项 $4\\sin^2 x \\sim 4x^2$，直接把公因子 $x^2$ 从三次根号中提出。",
       "correction": "1. 提取最低阶公因子 $x^2$ 出三次根号：\n$$\\sqrt[3]{4\\sin^2 x + 5x^4} = x^{\\frac{2}{3}} \\sqrt[3]{4\\left(\\frac{\\sin x}{x}\\right)^2 + 5x^2}$$\n2. 当 $x \\to 0$ 时，根号内趋于 $4 \\cdot 1^2 + 0 = 4 \\neq 0$。\n3. 因此该无穷小与 $x^{\\frac{2}{3}}$ 同阶，得 $n = \\frac{2}{3}$，且 $\\lim_{x \\to 0} \\frac{\\sqrt[3]{4\\sin^2 x + 5x^4}}{x^{2/3}} = \\sqrt[3]{4}$。",
       "mastery": "未掌握",
-      "redo_dates": [
-        "2026-12-18",
-        "2026-12-20"
-      ],
+      "redo_dates": ["2026-12-18", "2026-12-20"],
       "redo": {
         "prompt": "当 $x \\to 0$ 时，若 $\\sqrt[4]{8\\tan^2 x + 3x^5}$ 与 $x^n$ 是同阶无穷小，求 $n$ 的值，并求极限 $\\lim_{x \\to 0} \\frac{\\sqrt[4]{8\\tan^2 x + 3x^5}}{x^n}$。",
         "hints": [
@@ -45,10 +42,7 @@
       "first_step": "保留 $\\exp[\\cdots]$ 外壳不动，专心在指数内部计算分式极限 $L = \\lim_{x \\to +\\infty} \\frac{\\ln(\\frac{\\pi}{2} - \\arctan x)}{\\ln x}$，并用 $\\frac{\\pi}{2} - \\arctan x = \\arctan\\frac{1}{x}$ 转化。",
       "correction": "1. 第一因子（$1^\\infty$ 型）：$\\lim_{x \\to +\\infty} \\left(1 + \\frac{4}{x^2-1}\\right)^{x^2} = e^4$。\n2. 第二因子（$0^0$ 型）：设其极限为 $e^L$，利用 $\\frac{\\pi}{2} - \\arctan x = \\arctan\\frac{1}{x}$，把真数凑成 $\\frac{1}{x} \\cdot \\frac{\\arctan(1/x)}{1/x}$：\n$$L = \\lim_{x \\to +\\infty} \\frac{\\ln\\left(\\frac{1}{x}\\right) + \\ln\\frac{\\arctan(1/x)}{1/x}}{\\ln x} = \\lim_{x \\to +\\infty} \\left(-1 + \\frac{\\ln\\frac{\\arctan(1/x)}{1/x}}{\\ln x}\\right) = -1$$\n3. 第二因子极限为 $e^{-1}$，总极限为 $e^4 \\cdot e^{-1} = e^3$。",
       "mastery": "未掌握",
-      "redo_dates": [
-        "2026-12-18",
-        "2026-12-20"
-      ],
+      "redo_dates": ["2026-12-18", "2026-12-20"],
       "redo": {
         "prompt": "计算极限（全程仅用第一章对数拆项方法，不套洛必达）：$$\\lim_{x \\to +\\infty} \\left(\\frac{2}{x^3 + 5}\\right)^{\\frac{1}{\\ln x}}$$",
         "hints": [
@@ -72,10 +66,7 @@
       "first_step": "遇到根式相减，第一步一律用**分子有理化**将减法转化为乘除结构，再提出非零共轭因子。",
       "correction": "1. 分子有理化：$\\frac{\\sqrt{1 + \\tan x} - \\sqrt{1 + \\sin x}}{x^3} = \\frac{\\tan x - \\sin x}{x^3(\\sqrt{1 + \\tan x} + \\sqrt{1 + \\sin x})}$。\n2. 提出非零因子 $\\frac{1}{2}$，再将分子写成乘积 $\\frac{\\sin x(1 - \\cos x)}{\\cos x}$。\n3. 在乘除中使用等价无穷小 $\\sin x \\sim x, 1 - \\cos x \\sim \\frac{1}{2}x^2$，得 $\\frac{1}{2} \\cdot \\frac{1}{2} = \\frac{1}{4}$。",
       "mastery": "未掌握",
-      "redo_dates": [
-        "2026-12-18",
-        "2026-12-20"
-      ],
+      "redo_dates": ["2026-12-18", "2026-12-20"],
       "redo": {
         "prompt": "计算极限（体会为何本题直接用 $\\sqrt{1+u} \\approx 1 + \\frac{1}{2}u$ 会错得 $0$，请用配凑 + 分子有理化求解）：$$\\lim_{x \\to 0} \\frac{\\sqrt{1 + 2x} - \\sqrt{1 + x} - \\frac{1}{2}x}{x^2}$$",
         "hints": [
@@ -99,10 +90,7 @@
       "first_step": "写全分子有理化分式：$\\frac{\\sqrt{1+2x}-1}{\\sin x} = \\frac{2x}{\\sin x(\\sqrt{1+2x}+1)}$，再逐因子取极限。",
       "correction": "1. 左极限：$f(0^-) = \\lim_{x \\to 0^-} \\frac{\\ln(1+ax)}{x} = a$（$a=0$ 时亦成立）。\n2. 右极限（分子有理化）：\n$$f(0^+) = \\lim_{x \\to 0^+} \\frac{(1+2x)-1}{\\sin x(\\sqrt{1+2x}+1)} = \\lim_{x \\to 0^+} \\frac{2x}{\\sin x} \\cdot \\frac{1}{\\sqrt{1+2x}+1} = 2 \\cdot 1 \\cdot \\frac{1}{2} = 1$$\n3. 由连续充要条件 $f(0^-) = f(0^+) = f(0)$，得 $a = b = 1$。",
       "mastery": "未掌握",
-      "redo_dates": [
-        "2026-12-20",
-        "2026-12-22"
-      ],
+      "redo_dates": ["2026-12-20", "2026-12-22"],
       "redo": {
         "prompt": "设 $f(x) = \\begin{cases} \\frac{e^{ax}-1}{x}, & x < 0 \\\\ b, & x = 0 \\\\ \\frac{\\sqrt{4+3x}-2}{\\tan x}, & x > 0 \\end{cases}$ 在 $x = 0$ 处连续，求 $a, b$ 的值。",
         "hints": [
@@ -126,10 +114,7 @@
       "first_step": "先不对原式约分，直接列出全部无定义点 $x = 2, -2, 0$；再逐点求极限，遇到 $x=0$ 处的 $\\arctan(1/x)$ 立刻分 $0^+$ 与 $0^-$。",
       "correction": "1. 原式无定义点（嫌疑点）共 3 个：$x = 2,\\; -2,\\; 0$。\n2. $x = 2$：约去 $(x-2)$ 得 $\\lim_{x \\to 2} g(x) = \\frac{1}{4}\\arctan\\frac{1}{2}$ 有限存在但无定义 → **第一类可去间断点**。\n3. $x = -2$：$\\lim_{x \\to -2} g(x) = \\infty$ → **第二类无穷间断点**。\n4. $x = 0$：$g(0^+) = \\frac{1}{2}\\cdot\\frac{\\pi}{2} = \\frac{\\pi}{4}$，$g(0^-) = \\frac{1}{2}\\cdot(-\\frac{\\pi}{2}) = -\\frac{\\pi}{4}$，左右极限均存在但不相等 → **第一类跳跃间断点**。",
       "mastery": "未掌握",
-      "redo_dates": [
-        "2026-12-20",
-        "2026-12-22"
-      ],
+      "redo_dates": ["2026-12-20", "2026-12-22"],
       "redo": {
         "prompt": "求函数 $h(x) = \\frac{x + 1}{(x^2 - 1)\\left(2 + e^{\\frac{1}{x}}\\right)}$ 的全部间断点，并准确分类（写明第一类/第二类及子类）。",
         "hints": [
@@ -153,10 +138,7 @@
       "first_step": "两边同除以 $p + q > 0$ 后**直接保留整体分式** $m \\le \\frac{p f(x_1) + q f(x_2)}{p + q} \\le M$，不要强行拆分。",
       "correction": "1. 由最值定理得 $m \\le f(x_1) \\le M,\\; m \\le f(x_2) \\le M$。\n2. 乘以正数 $p, q$ 相加得 $(p+q)m \\le p f(x_1) + q f(x_2) \\le (p+q)M$。\n3. 两边同除以 $p+q > 0$ 得 $m \\le \\frac{p f(x_1) + q f(x_2)}{p+q} \\le M$。\n4. 由闭区间连续函数的介值定理，存在 $\\xi \\in [a, b]$ 使 $f(\\xi) = \\frac{p f(x_1) + q f(x_2)}{p+q}$，去分母即得证。",
       "mastery": "未掌握",
-      "redo_dates": [
-        "2026-12-20",
-        "2026-12-22"
-      ],
+      "redo_dates": ["2026-12-20", "2026-12-22"],
       "redo": {
         "prompt": "设 $f(x)$ 在 $[a, b]$ 上连续，$x_1, x_2, x_3 \\in [a, b]$，证明存在 $\\xi \\in [a, b]$，使得 $f(\\xi) = \\frac{f(x_1) + 2f(x_2) + 3f(x_3)}{6}$。",
         "hints": [
@@ -180,10 +162,7 @@
       "first_step": "先口算 $a_1=1, a_2=\\sqrt{3}>a_1$ 锁定“单调递增 + 有上界 $2$”，再用数学归纳法严格证明 $0 < a_n < 2$。",
       "correction": "1. **归纳证有界**：$n=1$ 时 $0 < a_1 = 1 < 2$；设 $0 < a_k < 2$，则 $0 < a_{k+1} = \\sqrt{2+a_k} < \\sqrt{4} = 2$，故对一切 $n \\ge 1$ 有 $0 < a_n < 2$。\n2. **作差有理化证单调递增**：$a_{n+1} - a_n = \\sqrt{2+a_n} - a_n = \\frac{(2-a_n)(1+a_n)}{\\sqrt{2+a_n}+a_n} > 0$，故 $\\{a_n\\}$ 单调递增。\n3. **求极限并舍根**：单调递增有上界 $\\Rightarrow$ 极限 $A$ 存在。两边取极限得 $A = \\sqrt{2+A} \\Rightarrow A^2 - A - 2 = 0 \\Rightarrow A = 2$ 或 $A = -1$。由 $a_n \\ge 1 > 0$ 及保号性知 $A \\ge 1$，舍去 $A = -1$，得 $\\lim_{n \\to \\infty} a_n = 2$。",
       "mastery": "未掌握",
-      "redo_dates": [
-        "2026-12-20",
-        "2026-12-22"
-      ],
+      "redo_dates": ["2026-12-20", "2026-12-22"],
       "redo": {
         "prompt": "设 $a_1 = 2,\\; a_{n+1} = \\sqrt{6 + a_n}\\;(n = 1, 2, \\cdots)$，证明数列 $\\{a_n\\}$ 收敛并求极限（先算 $a_1, a_2$ 确认方向，完整写出有界、单调、舍根三步）。",
         "hints": [
@@ -212,10 +191,7 @@
         "4. **令左右导数相等**：$2 + a = 1 \\implies a = -1$。综上，$a = -1,\\; b = 1$。"
       ],
       "mastery": "未掌握",
-      "redo_dates": [
-        "2026-12-21",
-        "2026-12-24"
-      ],
+      "redo_dates": ["2026-12-21", "2026-12-24"],
       "redo": {
         "prompt": "设 $f(x) = \\begin{cases} \\ln(1 + 3x) + ax, & x < 0 \\\\ b + \\sin 2x, & x \\ge 0 \\end{cases}$ 在 $x = 0$ 处可导，求常数 $a, b$。",
         "hints": [
@@ -249,10 +225,7 @@
         "3. 两项极限均存在，故原式 $= 2 \\times 3 = 6$。"
       ],
       "mastery": "未掌握",
-      "redo_dates": [
-        "2026-12-21",
-        "2026-12-24"
-      ],
+      "redo_dates": ["2026-12-21", "2026-12-24"],
       "redo": {
         "prompt": "已知 $f(x)$ 在 $x = 0$ 处可导，且 $f(0) = 0, f'(0) = -4$，求 $\\lim_{x \\to 0} \\frac{f(1 - \\cos 2x)}{x^2}$。",
         "hints": [
@@ -280,10 +253,7 @@
       "first_step": "先在旁边框出 $x'(t) = 2(1-\\cos t) = 4\\sin^2\\frac{t}{2}$ 备用，写二阶导时先画分数线填分母 $x'(t)$。",
       "correction": "1. $x'(t)=4\\sin^2\\frac{t}{2},\\; y'(t)=4\\sin\\frac{t}{2}\\cos\\frac{t}{2} \\implies \\frac{dy}{dx}=\\cot\\frac{t}{2}$。\n2. $\\frac{d^2y}{dx^2} = \\frac{-\\frac{1}{2}\\csc^2\\frac{t}{2}}{4\\sin^2\\frac{t}{2}} = -\\frac{1}{8\\sin^4\\frac{t}{2}}$。\n3. 代入 $t=\\frac{\\pi}{2}$ 得 $-\\frac{1}{8\\cdot\\frac{1}{4}} = -\\frac{1}{2}$。",
       "mastery": "未掌握",
-      "redo_dates": [
-        "2026-12-23",
-        "2026-12-26"
-      ],
+      "redo_dates": ["2026-12-23", "2026-12-26"],
       "redo": {
         "prompt": "设摆线 $\\begin{cases} x = a(t - \\sin t) \\\\ y = a(1 - \\cos t) \\end{cases}$（$a>0$），求 $\\left.\\frac{d^2y}{dx^2}\\right|_{t=\\frac{\\pi}{2}}$。",
         "hints": [
@@ -311,10 +281,7 @@
       "first_step": "先分开算出两个纯数字 $x'(\\theta_0)$ 和 $y'(\\theta_0)$ 并标清字母，最后再做「y 在上、x 在下」的除法。",
       "correction": "$x(\\frac{\\pi}{4})=\\frac{a}{2},\\; y(\\frac{\\pi}{4})=\\frac{a}{2}$；$x'(\\frac{\\pi}{4})=a[3(-\\frac{\\sqrt{2}}{2})\\frac{\\sqrt{2}}{2}-\\frac{\\sqrt{2}}{2}\\cdot\\frac{\\sqrt{2}}{2}]=-2a$，$y'(\\frac{\\pi}{4})=a[3(-\\frac{\\sqrt{2}}{2})\\frac{\\sqrt{2}}{2}+\\frac{\\sqrt{2}}{2}\\cdot\\frac{\\sqrt{2}}{2}]=-a$；故 $k=\\frac{y'}{x'}=\\frac{-a}{-2a}=\\frac{1}{2}$，切线为 $y=\\frac{1}{2}x+\\frac{a}{4}$。",
       "mastery": "未掌握",
-      "redo_dates": [
-        "2026-12-23",
-        "2026-12-26"
-      ],
+      "redo_dates": ["2026-12-23", "2026-12-26"],
       "redo": {
         "prompt": "求心形线 $r = 1 + \\cos\\theta$ 上对应于 $\\theta = \\frac{\\pi}{2}$ 处的直角坐标切线方程。",
         "hints": [
@@ -342,10 +309,7 @@
       "first_step": "遇到线性组合求 $n$ 阶导，先把 $(-1)^n n!$ 作为整体提取到中括号外。",
       "correction": "$f(x) = \\frac{1}{x-2} - \\frac{1}{x-1}$，故 $f^{(n)}(x) = (-1)^n n! \\left[\\frac{1}{(x-2)^{n+1}} - \\frac{1}{(x-1)^{n+1}}\\right]$。",
       "mastery": "未掌握",
-      "redo_dates": [
-        "2026-12-23",
-        "2026-12-26"
-      ],
+      "redo_dates": ["2026-12-23", "2026-12-26"],
       "redo": {
         "prompt": "设 $g(x) = \\frac{1}{x^2 - 1}$，求 $g^{(n)}(x)$ 并代入 $n=1, 2$ 核对符号。",
         "hints": [
@@ -372,10 +336,7 @@
       "first_step": "求 $f'(0)$ 时原式两边同乘 $x$，把 $+\\frac{f(x)}{x}$ 配凑成 $+\\frac{f(x)-f(0)}{x} + \\frac{f(0)}{x}$，再把 $\\frac{f(0)}{x}$ 合并到 $\\frac{\\sin 3x}{x^2}$ 中。",
       "correction": "1. 两边同乘 $x^2$ 得 $\\lim_{x\\to 0}(\\frac{\\sin 3x}{x}+f(x))=0 \\implies f(0)=-3$。\n2. 两边同乘 $x$ 并加减 $\\frac{3}{x}$ 得 $\\lim_{x\\to 0}\\left(\\frac{\\sin 3x - 3x}{x^2} + \\frac{f(x) - (-3)}{x}\\right) = 0$。\n3. 因 $\\lim_{x\\to 0}\\frac{\\sin 3x - 3x}{x^2} = 0$，故 $0 + f'(0) = 0 \\implies f'(0) = 0$。",
       "mastery": "未掌握",
-      "redo_dates": [
-        "2026-12-23",
-        "2026-12-26"
-      ],
+      "redo_dates": ["2026-12-23", "2026-12-26"],
       "redo": {
         "prompt": "设 $g(x)$ 在 $x=0$ 处可导，且 $\\lim_{x\\to 0}\\frac{e^{2x} - 1 + g(x)}{x^2} = 1$，求 $g(0)$ 与 $g'(0)$。",
         "hints": [
@@ -405,10 +366,7 @@
         "2. 仅需一次洛必达法则（变限积分求导别忘乘上限导数 $2x$）：$$\\lim_{x\\to 0}\\frac{\\int_0^{x^2}\\ln(1+t)\\,dt}{\\frac{1}{2}x^4} = \\lim_{x\\to 0}\\frac{\\ln(1+x^2)\\cdot 2x}{2x^3} = \\lim_{x\\to 0}\\frac{x^2}{x^2} = 1$$"
       ],
       "mastery": "未掌握",
-      "redo_dates": [
-        "2026-12-24",
-        "2026-12-27"
-      ],
+      "redo_dates": ["2026-12-24", "2026-12-27"],
       "redo": {
         "prompt": "计算极限（先化简分母再用一次洛必达）：$$\\lim_{x \\to 0} \\frac{\\int_0^{\\sin x} \\arctan(t^2)\\,dt}{x^2 \\ln(1+x)}$$",
         "hints": [
@@ -439,10 +397,7 @@
         "3. 代入分子相减得 $\\frac{(-\\frac{1}{2}+\\frac{1}{8})x^2 + o(x^2)}{x^2} \\to -\\frac{3}{8}$。"
       ],
       "mastery": "未掌握",
-      "redo_dates": [
-        "2026-12-24",
-        "2026-12-27"
-      ],
+      "redo_dates": ["2026-12-24", "2026-12-27"],
       "redo": {
         "prompt": "计算极限：$$\\lim_{x \\to 0} \\frac{\\sqrt[3]{1+3x} - \\sqrt{1+2x}}{x^2}$$",
         "hints": [
@@ -475,10 +430,7 @@
         "4. 比较 $x^3$ 系数：$c = \\frac{a^3/6}{1/2} = \\frac{8}{3}$。"
       ],
       "mastery": "未掌握",
-      "redo_dates": [
-        "2026-12-24",
-        "2026-12-27"
-      ],
+      "redo_dates": ["2026-12-24", "2026-12-27"],
       "redo": {
         "prompt": "已知 $\\lim_{x \\to 0} \\frac{\\ln(1+ax) - bx + \\frac{1}{2}x^2}{x - \\sin x} = c$（$c$ 为有限常数），求 $a, b, c$ 的值。",
         "hints": [
@@ -510,10 +462,7 @@
         "3. 再求截距：$b = \\lim_{x\\to -\\infty}(\\sqrt{x^2+2x}+x) = \\lim_{x\\to -\\infty}\\frac{2x}{\\sqrt{x^2+2x}-x} = \\lim_{x\\to -\\infty}\\frac{2}{-\\sqrt{1+2/x}-1} = -1$，故有斜渐近线 $y = -2x - 1$。"
       ],
       "mastery": "未掌握",
-      "redo_dates": [
-        "2026-12-26",
-        "2026-12-29"
-      ],
+      "redo_dates": ["2026-12-26", "2026-12-29"],
       "redo": {
         "prompt": "求函数 $g(x) = \\sqrt{4x^2 - 4x + 5} + 2x$ 在 $x \\to +\\infty$ 与 $x \\to -\\infty$ 两侧的全部渐近线。",
         "hints": [
@@ -544,10 +493,7 @@
         "3. 左增右减确认为最大值点，坐标 $\\left(\\frac{\\sqrt{2}}{2}, -\\frac{1}{2}\\ln 2\\right)$，$K_{\\max} = \\frac{2\\sqrt{3}}{9}$。"
       ],
       "mastery": "未掌握",
-      "redo_dates": [
-        "2026-12-26",
-        "2026-12-29"
-      ],
+      "redo_dates": ["2026-12-26", "2026-12-29"],
       "redo": {
         "prompt": "求曲线 $y = e^x$ 上曲率最大的点坐标及最大曲率 $K_{\\max}$。",
         "hints": [
@@ -579,10 +525,7 @@
         "3. 极小值点 $(2,4)$ 处：$f'(2)=0,\\; f''(2)=\\frac{2}{(2-1)^3}=2>0$，故 $K=2,\\; R=\\frac{1}{2}$，曲率中心在切点正上方 $(2, 4+\\frac{1}{2})=(2,\\frac{9}{2})$，曲率圆 $(x-2)^2+(y-\\frac{9}{2})^2=\\frac{1}{4}$。"
       ],
       "mastery": "未掌握",
-      "redo_dates": [
-        "2026-12-26",
-        "2026-12-29"
-      ],
+      "redo_dates": ["2026-12-26", "2026-12-29"],
       "redo": {
         "prompt": "设 $f(x) = \\frac{x^2 + 1}{x} = x + \\frac{1}{x}$，求其全部渐近线、单调区间与极值，以及极小值点处的曲率圆方程。",
         "hints": [
@@ -593,6 +536,88 @@
           "1. 铅直渐近线 $x=0$，斜渐近线 $y=x$。",
           "2. $f'(x) = \\frac{x^2-1}{x^2}$，递增区间 $(-\\infty,-1),(1,+\\infty)$，递减区间 $(-1,0),(0,1)$；极大值 $f(-1)=-2$，极小值 $f(1)=2$。",
           "3. 极小值点 $(1,2)$ 处 $f'(1)=0, f''(1)=2>0$，故 $K=2, R=\\frac{1}{2}$，圆心 $(1,\\frac{5}{2})$，曲率圆 $(x-1)^2+(y-\\frac{5}{2})^2=\\frac{1}{4}$。"
+        ]
+      }
+    },
+    {
+      "id": "ERR-20",
+      "title": "错题 20：含 cot²x 直接积分——未用恒等式 csc²x-1 绕万能代换且漏乘 dx 因子与抄错系数",
+      "simulated": false,
+      "source": "D009 练习 Q1（2026-12-25，K16 同构填步题）",
+      "topic": "K16 基本积分表与三角平方转化",
+      "error_type": "方法绕远/换元漏因子",
+      "prompt": "计算不定积分：$\\displaystyle\\int \\left(\\frac{2x^2 - 1}{x^2 + 4} + \\cot^2 x\\right)dx$。",
+      "user_attempt": "假分式拆项 $2 - \\frac{9}{x^2+4}$ 正确，但在重写时误把上方划掉草稿里的 $\\frac{3}{2}x$ 抄了下来；处理 $\\cot^2 x$ 时未使用 $\\csc^2 x - 1$，改写为 $\\frac{\\cos^2 x}{\\sin^2 x}$ 并令 $t = \\tan\\frac{x}{2}$、$dx = \\frac{2}{1+t^2}dt$，但代入积分时直接写成 $\\int \\frac{(1-t^2)^2}{4t^2}dt$，漏乘了 $\\frac{2}{1+t^2}$。",
+      "wrong_step": "1) 误将 $\\int 2\\,dx$ 抄成 $\\frac{3}{2}x$；2) 万能代换代入 $dx$ 时漏乘 $\\frac{2}{1+t^2}$。",
+      "cause": "对 $\\tan^2 x = \\sec^2 x - 1$、$\\cot^2 x = \\csc^2 x - 1$ 的条件反射尚未建立，导致强行套万能代换增加计算量，进而引发抄写与换元漏因子失误。",
+      "first_step": "先拆假分式 $\\frac{2x^2-1}{x^2+4} = 2 - \\frac{9}{x^2+4}$，同时用基本恒等式把 $\\cot^2 x$ 直接换成 $\\csc^2 x - 1$，合并常数后再逐项套表。",
+      "correction": "1. 化简被积函数：$\\frac{2x^2-1}{x^2+4} + \\cot^2 x = \\left(2 - \\frac{9}{x^2+4}\\right) + (\\csc^2 x - 1) = 1 - \\frac{9}{x^2+4} + \\csc^2 x$。\n2. 逐项套基本积分表：\n$$\\int \\left(1 - \\frac{9}{x^2+4} + \\csc^2 x\\right)dx = x - \\frac{9}{2}\\arctan\\frac{x}{2} - \\cot x + C$$\n3. 求导验算：$1 - \\frac{9}{x^2+4} + \\csc^2 x = \\frac{2x^2-1}{x^2+4} + \\cot^2 x$。",
+      "mastery": "未掌握",
+      "redo_dates": ["2026-12-27", "2026-12-30"],
+      "redo": {
+        "prompt": "计算不定积分：$\\displaystyle\\int \\left(\\frac{3x^2 + 5}{x^2 + 9} + \\tan^2 x\\right)dx$。",
+        "hints": [
+          "提示 1：假分式拆成 $3 - \\frac{22}{x^2+9}$，同时利用 $\\tan^2 x = \\sec^2 x - 1$。",
+          "提示 2：合并常数 $3 - 1 = 2$，套用 $\\int \\frac{dx}{x^2+3^2} = \\frac{1}{3}\\arctan\\frac{x}{3}+C$ 与 $\\int \\sec^2 x\\,dx = \\tan x + C$。"
+        ],
+        "solution": [
+          "1. 被积函数拆项化简：$\\frac{3(x^2+9)-22}{x^2+9} + (\\sec^2 x - 1) = 2 - \\frac{22}{x^2+9} + \\sec^2 x$。",
+          "2. 逐项积分得：$2x - \\frac{22}{3}\\arctan\\frac{x}{3} + \\tan x + C$。"
+        ]
+      }
+    },
+    {
+      "id": "ERR-21",
+      "title": "错题 21：分母一次对数型凑微分——受 arctan 惯性干扰误把 2x/(1+x²) 积成 arctan(x²)",
+      "simulated": false,
+      "source": "D009 练习 Q5（2026-12-25，K16 分段原函数拼接）",
+      "topic": "K16 第一换元（凑微分）与分段原函数",
+      "error_type": "公式混淆/未求导验算",
+      "prompt": "求函数 $f(x) = \\begin{cases} \\dfrac{2x}{1 + x^2}, & x \\le 1 \\\\[6pt] \\dfrac{1}{x}, & x > 1 \\end{cases}$ 在 $(-\\infty, +\\infty)$ 上的全体原函数 $F(x)$。",
+      "user_attempt": "右段积分 $\\ln x + C$ 及在 $x=1$ 处的连续粘合思路均正确，但左段误写成 $\\int \\frac{2x}{1+x^2}dx = \\arctan x^2 + C$，导致粘合结果为 $F(x) = \\begin{cases} \\arctan x^2 + C, & x \\le 1 \\\\ \\ln x + \\frac{\\pi}{4} + C, & x > 1 \\end{cases}$。",
+      "wrong_step": "计算左段 $\\int \\frac{2x}{1+x^2}dx$ 时错套 $\\arctan$ 公式，得到 $\\arctan x^2 + C$。",
+      "cause": "连做 Q2–Q4 的反三角积分产生思维惯性，把分母一次的 $\\frac{d(x^2)}{1+x^2}$（应套 $\\ln|1+u|$）误看成分母平方的 $\\frac{d(x^2)}{1+(x^2)^2}$（才套 $\\arctan u$），且算完未做 2 秒求导验算。",
+      "first_step": "把分子 $2x\\,dx$ 凑成 $d(1+x^2)$ 后，盯紧分母是整体一次 $1+x^2$（而不是 $1+(x^2)^2$），立刻识别为 $\\int \\frac{du}{u} = \\ln|u|+C$；写完立刻心算求导核对。",
+      "correction": "1. 分段积分：\n   - $x \\le 1$：$F(x) = \\int \\frac{d(1+x^2)}{1+x^2} = \\ln(1+x^2) + C_1$；\n   - $x > 1$：$F(x) = \\int \\frac{1}{x}dx = \\ln x + C_2$。\n2. 在 $x=1$ 处连续粘合：$F(1^-) = \\ln 2 + C_1 = F(1^+) = 0 + C_2 \\implies C_2 = C_1 + \\ln 2$。\n3. 令 $C_1 = C$，得：\n$$F(x) = \\begin{cases} \\ln(1 + x^2) + C, & x \\le 1 \\\\ \\ln x + \\ln 2 + C, & x > 1 \\end{cases}$$",
+      "mastery": "未掌握",
+      "redo_dates": ["2026-12-27", "2026-12-30"],
+      "redo": {
+        "prompt": "对照辨析计算两道积分：(1) $\\displaystyle\\int \\frac{3x^2}{1 + x^3}\\,dx$；(2) $\\displaystyle\\int \\frac{3x^2}{1 + x^6}\\,dx$。",
+        "hints": [
+          "提示 1：两题分子都是 $3x^2\\,dx = d(x^3)$，关键看分母是 $1+u$ 还是 $1+u^2$。",
+          "提示 2：写完两个结果分别花 2 秒求导验算分母幂次。"
+        ],
+        "solution": [
+          "1. $\\int \\frac{d(1+x^3)}{1+x^3} = \\ln|1+x^3| + C$（分母为 $u$ 一次，且 $1+x^3$ 可正可负须带绝对值）。",
+          "2. $\\int \\frac{d(x^3)}{1+(x^3)^2} = \\arctan(x^3) + C$（分母为 $1+u^2$，求导得 $\\frac{3x^2}{1+x^6}$）。"
+        ]
+      }
+    },
+    {
+      "id": "ERR-22",
+      "title": "错题 22：初值定常数手滑漏抄 ln——分段拼接全对但把 ln2+C=2 写成 2+C=2",
+      "simulated": false,
+      "source": "D009 练习 M1（2026-12-25，K16 跨单元综合题）",
+      "topic": "K16 分段原函数拼接与初值定常数",
+      "error_type": "计算粗心/未代回终检",
+      "prompt": "已知 $f(x)$ 在 $(-\\infty,+\\infty)$ 上可导，$f(0)=2$，且 $f'(x) = \\begin{cases} \\dfrac{e^x}{1+e^x}, & x \\le 0 \\\\ \\dfrac{1}{2(1+x^2)}, & x > 0 \\end{cases}$，求 $f(x)$ 表达式并计算 $f(1)$。",
+      "user_attempt": "两段积分与分段连续粘合全部正确，得到 $f(x) = \\begin{cases} \\ln(1+e^x)+C, & x \\le 0 \\\\ \\frac{1}{2}\\arctan x + \\ln 2 + C, & x > 0 \\end{cases}$；但代入 $f(0)=2$ 时漏写 $\\ln$，写成 $f(0) = 2 + C = 2 \\implies C = 0$，导致终答案少加 $2 - \\ln 2$ 且 $f(1)$ 误算为 $\\frac{\\pi}{8} + \\ln 2$。",
+      "wrong_step": "代入初值 $f(0)=2$ 时把 $\\ln(1+e^0)+C = \\ln 2 + C$ 漏抄对数符号写成 $2 + C = 2$。",
+      "cause": "核心步骤全部攻克后在最后一行放松警惕，心算 $1+e^0=2$ 后忘了外层还套着 $\\ln$，且写完最终表达式后未把 $x=0$ 代回验证 $f(0)$ 是否等于 $2$。",
+      "first_step": "带初值的分段原函数建议先用 $f(0)=2$ 直接定出 $C_1$ 和 $C_2$（两段在 $x=0$ 处都等于 $2$），写完结果后务必把 $x=0$ 代回上下两段各核对一次。",
+      "correction": "1. $x \\le 0$：$f(x) = \\ln(1+e^x) + C_1$，由 $f(0)=2$ 得 $\\ln 2 + C_1 = 2 \\implies C_1 = 2 - \\ln 2$。\n2. $x > 0$：$f(x) = \\frac{1}{2}\\arctan x + C_2$，由连续性 $f(0^+) = f(0) = 2$ 得 $0 + C_2 = 2 \\implies C_2 = 2$。\n3. 故 $f(x) = \\begin{cases} \\ln(1+e^x) + 2 - \\ln 2, & x \\le 0 \\\\ \\frac{1}{2}\\arctan x + 2, & x > 0 \\end{cases}$，从而 $f(1) = \\frac{\\pi}{8} + 2$。",
+      "mastery": "未掌握",
+      "redo_dates": ["2026-12-27", "2026-12-30"],
+      "redo": {
+        "prompt": "已知 $g(x)$ 在 $(-\\infty,+\\infty)$ 上可导，$g(0)=3$，且 $g'(x) = \\begin{cases} \\dfrac{2e^x}{1+e^x}, & x \\le 0 \\\\[4pt] \\dfrac{1}{1+x^2}, & x > 0 \\end{cases}$，求 $g(x)$ 及 $g(1)$。",
+        "hints": [
+          "提示 1：两段分别求积分后，直接用 $g(0^-)=g(0^+)=g(0)=3$ 分别定出 $C_1, C_2$。",
+          "提示 2：写完把 $x=0$ 代回上下两段验证是否都等于 $3$。"
+        ],
+        "solution": [
+          "1. $x \\le 0$：$g(x) = 2\\ln(1+e^x) + C_1$，代入 $g(0)=3$ 得 $2\\ln 2 + C_1 = 3 \\implies C_1 = 3 - 2\\ln 2$。",
+          "2. $x > 0$：$g(x) = \\arctan x + C_2$，由 $g(0^+)=3$ 得 $C_2 = 3$。",
+          "3. 故 $g(1) = \\arctan 1 + 3 = 3 + \\frac{\\pi}{4}$。"
         ]
       }
     }
