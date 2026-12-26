@@ -1,0 +1,3295 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="generator" content="Swipe-Review/1.2.0">
+  <title>微积分（上）期末备考知识清单（冲 90+ 版）</title>
+  <script>
+    (() => {
+      try {
+        const pageDefaults = {"theme": null, "palette": "forest", "sound": true, "sound_volume": 100, "idle_remind_min": 0, "idle_remind_sec": 0, "idle_remind_continuous": false, "sound_presets": {"nav": "default", "success": "default", "tap": "default", "idle": "default"}, "math_input_mode": "typst", "show_timer": true, "cloze_default": "hidden"};
+        const saved = localStorage.getItem('swipe-review:theme');
+        const defTheme = pageDefaults && (pageDefaults.theme === 'dark' || pageDefaults.theme === 'light') ? pageDefaults.theme : null;
+        const sysTheme = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+        const initialTheme = defTheme || sysTheme;
+        window.__SWIPE_INITIAL_THEME = initialTheme;
+        if (saved === 'dark' || saved === 'light') {
+          document.documentElement.dataset.theme = saved;
+        } else {
+          document.documentElement.dataset.theme = initialTheme;
+        }
+        const validPalettes = ["forest", "parchment", "mist", "plum", "crisp"];
+        const defPalette = pageDefaults && validPalettes.includes(pageDefaults.palette) ? pageDefaults.palette : 'forest';
+        const savedPalette = localStorage.getItem('swipe-review:palette');
+        document.documentElement.dataset.palette = validPalettes.includes(savedPalette) ? savedPalette : defPalette;
+      } catch (_e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" data-katex-css data-katex-fallback="https://unpkg.com/katex@0.16.11/dist/katex.min.css|https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous" data-katex-js data-katex-fallback="https://unpkg.com/katex@0.16.11/dist/katex.min.js|https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous" data-katex-auto data-katex-fallback="https://unpkg.com/katex@0.16.11/dist/contrib/auto-render.min.js|https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/contrib/auto-render.min.js"></script>
+  <style>:root,
+:root[data-palette="forest"] {
+  --bg: #F7F6F2;
+  --surface: #FFFFFF;
+  --surface-soft: #F1EFE9;
+  --surface-card: #FCFBF8;
+  --surface-elevated: #FFFFFF;
+  --surface-inset: #FAF9F5;
+  --board-bg: #FCFBF8;
+  --board-dot: rgba(47, 82, 65, 0.11);
+  --border: #DFDDD4;
+  --text: #222B26;
+  --muted: #66726B;
+  --accent: #2F5241;
+  --accent-strong: #234032;
+  --accent-soft: #E6EFEA;
+  --on-accent: #FFFFFF;
+  --warn: #A95A42;
+  --warn-soft: #F8EAE5;
+  --on-warn: #FFFFFF;
+  --callout-warn-bg: #FCF8F6;
+  --amber: #9A6B2F;
+  --amber-soft: #FAF1E2;
+  --on-amber: #FFFFFF;
+  --pill-subtle-bg: #F4F3EE;
+  --solution-summary: #254334;
+  --cloze-bg: #E6EFEA;
+  --cloze-border: #8EB09D;
+  --shadow: 0 2px 10px rgba(34, 43, 38, 0.05);
+  --shadow-active: 0 14px 36px rgba(47, 82, 65, 0.14);
+  --radius: 14px;
+}
+:root[data-theme="dark"],
+:root[data-theme="dark"][data-palette="forest"] {
+  --bg: #141816;
+  --surface: #1D2320;
+  --surface-soft: #252D29;
+  --surface-card: #202723;
+  --surface-elevated: #242C28;
+  --surface-inset: #1A201D;
+  --board-bg: #171D1A;
+  --board-dot: rgba(140, 198, 165, 0.12);
+  --border: #333E38;
+  --text: #E9EDE9;
+  --muted: #9BA8A1;
+  --accent: #6BB38C;
+  --accent-strong: #87C9A5;
+  --accent-soft: rgba(107, 179, 140, 0.16);
+  --on-accent: #102018;
+  --warn: #E2856B;
+  --warn-soft: rgba(226, 133, 107, 0.16);
+  --on-warn: #270E0C;
+  --callout-warn-bg: #2A201E;
+  --amber: #E5AE59;
+  --amber-soft: rgba(229, 174, 89, 0.16);
+  --on-amber: #241907;
+  --pill-subtle-bg: #2A332E;
+  --solution-summary: #87C9A5;
+  --cloze-bg: rgba(107, 179, 140, 0.18);
+  --cloze-border: rgba(107, 179, 140, 0.55);
+  --shadow: 0 6px 24px rgba(0, 0, 0, 0.32);
+  --shadow-active: 0 18px 46px rgba(0, 0, 0, 0.52);
+}
+.palette-swatch[data-swatch-id="forest"] {
+  background: linear-gradient(135deg, #F7F6F2 50%, #2F5241 50%);
+}
+:root[data-theme="dark"] .palette-swatch[data-swatch-id="forest"] {
+  background: linear-gradient(135deg, #141816 50%, #6BB38C 50%);
+}
+:root[data-palette="parchment"] {
+  --bg: #FBF6EC;
+  --surface: #FFFCF6;
+  --surface-soft: #F3EBDC;
+  --surface-card: #FEFBF4;
+  --surface-elevated: #FFFDF9;
+  --surface-inset: #F8F2E6;
+  --board-bg: #FCF8EF;
+  --board-dot: rgba(107, 83, 53, 0.12);
+  --border: #E3D7C3;
+  --text: #2D241B;
+  --muted: #6D5E4C;
+  --accent: #6B5335;
+  --accent-strong: #513E26;
+  --accent-soft: #EFE6D5;
+  --on-accent: #FFFFFF;
+  --warn: #A14834;
+  --warn-soft: #F9E7E1;
+  --on-warn: #FFFFFF;
+  --callout-warn-bg: #FCF6F1;
+  --amber: #8B5E1A;
+  --amber-soft: #F8EDD7;
+  --on-amber: #FFFFFF;
+  --pill-subtle-bg: #F4EDE0;
+  --solution-summary: #554028;
+  --cloze-bg: #EFE6D5;
+  --cloze-border: #B39672;
+  --shadow: 0 2px 10px rgba(45, 36, 27, 0.06);
+  --shadow-active: 0 14px 36px rgba(107, 83, 53, 0.15);
+}
+:root[data-theme="dark"][data-palette="parchment"] {
+  --bg: #191511;
+  --surface: #231E18;
+  --surface-soft: #2E271F;
+  --surface-card: #262019;
+  --surface-elevated: #2C251D;
+  --surface-inset: #1E1914;
+  --board-bg: #1D1813;
+  --board-dot: rgba(209, 167, 116, 0.13);
+  --border: #3E352A;
+  --text: #F2E9DD;
+  --muted: #B5A591;
+  --accent: #D1A774;
+  --accent-strong: #E2BE92;
+  --accent-soft: rgba(209, 167, 116, 0.18);
+  --on-accent: #1D150D;
+  --warn: #E68A70;
+  --warn-soft: rgba(230, 138, 112, 0.16);
+  --on-warn: #270E0C;
+  --callout-warn-bg: #2B201B;
+  --amber: #E6BA62;
+  --amber-soft: rgba(230, 186, 98, 0.16);
+  --on-amber: #241907;
+  --pill-subtle-bg: #322A21;
+  --solution-summary: #E2BE92;
+  --cloze-bg: rgba(209, 167, 116, 0.18);
+  --cloze-border: rgba(209, 167, 116, 0.55);
+  --shadow: 0 6px 24px rgba(0, 0, 0, 0.34);
+  --shadow-active: 0 18px 46px rgba(0, 0, 0, 0.54);
+}
+.palette-swatch[data-swatch-id="parchment"] {
+  background: linear-gradient(135deg, #FBF6EC 50%, #6B5335 50%);
+}
+:root[data-theme="dark"] .palette-swatch[data-swatch-id="parchment"] {
+  background: linear-gradient(135deg, #191511 50%, #D1A774 50%);
+}
+:root[data-palette="mist"] {
+  --bg: #F4F7FA;
+  --surface: #FFFFFF;
+  --surface-soft: #E9EFF5;
+  --surface-card: #F9FBFD;
+  --surface-elevated: #FFFFFF;
+  --surface-inset: #F1F5F9;
+  --board-bg: #F8FBFD;
+  --board-dot: rgba(47, 85, 119, 0.11);
+  --border: #D4DEE7;
+  --text: #1D2833;
+  --muted: #536475;
+  --accent: #2F5577;
+  --accent-strong: #223F5A;
+  --accent-soft: #E2ECF5;
+  --on-accent: #FFFFFF;
+  --warn: #A64B42;
+  --warn-soft: #F9E7E5;
+  --on-warn: #FFFFFF;
+  --callout-warn-bg: #FCF6F5;
+  --amber: #8A5E22;
+  --amber-soft: #F9EFE0;
+  --on-amber: #FFFFFF;
+  --pill-subtle-bg: #EEF3F8;
+  --solution-summary: #24435E;
+  --cloze-bg: #E2ECF5;
+  --cloze-border: #87A8C4;
+  --shadow: 0 2px 10px rgba(29, 40, 51, 0.05);
+  --shadow-active: 0 14px 36px rgba(47, 85, 119, 0.14);
+}
+:root[data-theme="dark"][data-palette="mist"] {
+  --bg: #131820;
+  --surface: #1B222D;
+  --surface-soft: #242D3B;
+  --surface-card: #1E2632;
+  --surface-elevated: #232C39;
+  --surface-inset: #171D26;
+  --board-bg: #161C25;
+  --board-dot: rgba(120, 174, 217, 0.13);
+  --border: #303C4D;
+  --text: #E6EDF5;
+  --muted: #9AAAB9;
+  --accent: #78AED9;
+  --accent-strong: #9AC4E5;
+  --accent-soft: rgba(120, 174, 217, 0.18);
+  --on-accent: #0F1A24;
+  --warn: #E58B80;
+  --warn-soft: rgba(229, 139, 128, 0.16);
+  --on-warn: #270E0C;
+  --callout-warn-bg: #272022;
+  --amber: #E6B665;
+  --amber-soft: rgba(230, 182, 101, 0.16);
+  --on-amber: #241907;
+  --pill-subtle-bg: #26303F;
+  --solution-summary: #9AC4E5;
+  --cloze-bg: rgba(120, 174, 217, 0.18);
+  --cloze-border: rgba(120, 174, 217, 0.55);
+  --shadow: 0 6px 24px rgba(0, 0, 0, 0.34);
+  --shadow-active: 0 18px 46px rgba(0, 0, 0, 0.54);
+}
+.palette-swatch[data-swatch-id="mist"] {
+  background: linear-gradient(135deg, #F4F7FA 50%, #2F5577 50%);
+}
+:root[data-theme="dark"] .palette-swatch[data-swatch-id="mist"] {
+  background: linear-gradient(135deg, #131820 50%, #78AED9 50%);
+}
+:root[data-palette="plum"] {
+  --bg: #F8F5F8;
+  --surface: #FFFFFF;
+  --surface-soft: #EFEAF0;
+  --surface-card: #FCF9FC;
+  --surface-elevated: #FFFFFF;
+  --surface-inset: #F5F0F6;
+  --board-bg: #FBF8FB;
+  --board-dot: rgba(98, 67, 104, 0.11);
+  --border: #DFD5E2;
+  --text: #2A212D;
+  --muted: #66576B;
+  --accent: #624368;
+  --accent-strong: #4A3150;
+  --accent-soft: #ECE3EF;
+  --on-accent: #FFFFFF;
+  --warn: #A64952;
+  --warn-soft: #F9E6E8;
+  --on-warn: #FFFFFF;
+  --callout-warn-bg: #FCF6F7;
+  --amber: #8A5B26;
+  --amber-soft: #F9EFE1;
+  --on-amber: #FFFFFF;
+  --pill-subtle-bg: #F3EEF4;
+  --solution-summary: #4D3353;
+  --cloze-bg: #ECE3EF;
+  --cloze-border: #A88CAD;
+  --shadow: 0 2px 10px rgba(42, 33, 45, 0.05);
+  --shadow-active: 0 14px 36px rgba(98, 67, 104, 0.14);
+}
+:root[data-theme="dark"][data-palette="plum"] {
+  --bg: #19151C;
+  --surface: #221D27;
+  --surface-soft: #2C2532;
+  --surface-card: #25202B;
+  --surface-elevated: #2B2431;
+  --surface-inset: #1D1821;
+  --board-bg: #1C1720;
+  --board-dot: rgba(185, 145, 199, 0.13);
+  --border: #3B3242;
+  --text: #EFEAF2;
+  --muted: #AEA2B5;
+  --accent: #B991C7;
+  --accent-strong: #CEAEDA;
+  --accent-soft: rgba(185, 145, 199, 0.18);
+  --on-accent: #1E1221;
+  --warn: #E68993;
+  --warn-soft: rgba(230, 137, 147, 0.16);
+  --on-warn: #270E0C;
+  --callout-warn-bg: #2A1F24;
+  --amber: #E6B668;
+  --amber-soft: rgba(230, 182, 104, 0.16);
+  --on-amber: #241907;
+  --pill-subtle-bg: #2F2836;
+  --solution-summary: #CEAEDA;
+  --cloze-bg: rgba(185, 145, 199, 0.18);
+  --cloze-border: rgba(185, 145, 199, 0.55);
+  --shadow: 0 6px 24px rgba(0, 0, 0, 0.34);
+  --shadow-active: 0 18px 46px rgba(0, 0, 0, 0.54);
+}
+.palette-swatch[data-swatch-id="plum"] {
+  background: linear-gradient(135deg, #F8F5F8 50%, #624368 50%);
+}
+:root[data-theme="dark"] .palette-swatch[data-swatch-id="plum"] {
+  background: linear-gradient(135deg, #19151C 50%, #B991C7 50%);
+}
+:root[data-palette="crisp"] {
+  --bg: #F6F7F8;
+  --surface: #FFFFFF;
+  --surface-soft: #ECEDF0;
+  --surface-card: #FFFFFF;
+  --surface-elevated: #FFFFFF;
+  --surface-inset: #F3F4F6;
+  --board-bg: #FFFFFF;
+  --board-dot: rgba(24, 28, 32, 0.10);
+  --border: #D2D6DC;
+  --text: #181C20;
+  --muted: #525A62;
+  --accent: #1D4D3D;
+  --accent-strong: #12382B;
+  --accent-soft: #E3EFEA;
+  --on-accent: #FFFFFF;
+  --warn: #9E3B2B;
+  --warn-soft: #FAE5E1;
+  --on-warn: #FFFFFF;
+  --callout-warn-bg: #FDF7F6;
+  --amber: #85520E;
+  --amber-soft: #FAF0DC;
+  --on-amber: #FFFFFF;
+  --pill-subtle-bg: #F1F2F4;
+  --solution-summary: #143A2D;
+  --cloze-bg: #E3EFEA;
+  --cloze-border: #6D9D8B;
+  --shadow: 0 2px 10px rgba(24, 28, 32, 0.06);
+  --shadow-active: 0 14px 36px rgba(24, 28, 32, 0.14);
+}
+:root[data-theme="dark"][data-palette="crisp"] {
+  --bg: #101214;
+  --surface: #181B1E;
+  --surface-soft: #22262A;
+  --surface-card: #1B1F23;
+  --surface-elevated: #202429;
+  --surface-inset: #14171A;
+  --board-bg: #131619;
+  --board-dot: rgba(242, 244, 246, 0.10);
+  --border: #32383F;
+  --text: #F2F4F6;
+  --muted: #A3ABB3;
+  --accent: #6CC9A1;
+  --accent-strong: #8ADAB7;
+  --accent-soft: rgba(108, 201, 161, 0.18);
+  --on-accent: #0D1F18;
+  --warn: #F08B78;
+  --warn-soft: rgba(240, 139, 120, 0.16);
+  --on-warn: #270E0C;
+  --callout-warn-bg: #271E1D;
+  --amber: #F0BE62;
+  --amber-soft: rgba(240, 190, 98, 0.16);
+  --on-amber: #241907;
+  --pill-subtle-bg: #252A2F;
+  --solution-summary: #8ADAB7;
+  --cloze-bg: rgba(108, 201, 161, 0.18);
+  --cloze-border: rgba(108, 201, 161, 0.58);
+  --shadow: 0 6px 24px rgba(0, 0, 0, 0.40);
+  --shadow-active: 0 18px 46px rgba(0, 0, 0, 0.62);
+}
+.palette-swatch[data-swatch-id="crisp"] {
+  background: linear-gradient(135deg, #F6F7F8 50%, #1D4D3D 50%);
+}
+:root[data-theme="dark"] .palette-swatch[data-swatch-id="crisp"] {
+  background: linear-gradient(135deg, #101214 50%, #6CC9A1 50%);
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", system-ui, -apple-system, sans-serif;
+  line-height: 1.7;
+  font-size: 16px;
+}
+.shell { max-width: 980px; margin: 0 auto; padding: 28px 20px 64px; }
+h1 { margin: 8px 0 14px; font-size: 1.85rem; line-height: 1.3; }
+h2 { margin: 0 0 12px; font-size: 1.3rem; line-height: 1.35; }
+h3 { margin: 0; font-size: 1.08rem; line-height: 1.4; }
+h4 { margin: 14px 0 8px; font-size: 0.98rem; }
+p { margin: 0 0 10px; }
+p:last-child { margin-bottom: 0; }
+ul, ol { margin: 6px 0; padding-left: 1.4em; }
+li + li { margin-top: 4px; }
+ul ul, ol ol, ul ol, ol ul { margin: 4px 0 4px; padding-left: 1.35em; }
+code {
+  background: var(--surface-soft);
+  padding: 2px 6px;
+  border-radius: 6px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.9em;
+}
+a {
+  color: var(--accent);
+  text-decoration: none;
+  border-bottom: 1px solid var(--border);
+  border-bottom-color: color-mix(in srgb, var(--accent) 35%, transparent);
+}
+a:hover { border-bottom-color: var(--accent); }
+:where(button, a, input, select, textarea, summary, [tabindex="0"], .cloze-chip):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px 22px;
+  box-shadow: var(--shadow);
+}
+.stack { display: flex; flex-direction: column; gap: 16px; }
+.stack-tight { display: flex; flex-direction: column; gap: 12px; }
+.page-header { margin-bottom: 18px; }
+.header-pills, .filter-row, .tag-row, .nav-links {
+  display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+}
+.pill {
+  display: inline-flex; align-items: center;
+  padding: 3px 10px; border-radius: 999px; font-size: 0.82rem; font-weight: 600;
+  background: var(--surface-soft); color: var(--text);
+}
+.pill-accent { background: var(--accent-soft); color: var(--accent); }
+.pill-warn { background: var(--amber-soft); color: var(--amber); }
+.pill-sim { background: var(--warn-soft); color: var(--warn); }
+.pill-subtle { background: var(--pill-subtle-bg); color: var(--muted); font-weight: 500; }
+.prio-高 { background: var(--warn-soft); color: var(--warn); }
+.prio-中 { background: var(--amber-soft); color: var(--amber); }
+.prio-低 { background: var(--accent-soft); color: var(--accent); }
+.badge-id {
+  display: inline-block; font-family: ui-monospace, monospace; font-size: 0.82rem;
+  font-weight: 700; padding: 2px 8px; border-radius: 6px;
+  background: var(--accent); color: var(--on-accent);
+}
+.callout {
+  background: var(--surface); border-left: 4px solid var(--accent);
+  border-radius: 10px; padding: 12px 16px; margin: 12px 0;
+  border-top: 1px solid var(--border); border-right: 1px solid var(--border); border-bottom: 1px solid var(--border);
+}
+.callout.warn { border-left-color: var(--warn); background: var(--callout-warn-bg); }
+.warn-text { color: var(--warn); }
+.muted { color: var(--muted); font-size: 0.92rem; }
+.progress-wrap { margin-top: 12px; }
+.progress-meta { display: flex; justify-content: space-between; font-size: 0.88rem; color: var(--muted); margin-bottom: 6px; }
+.progress-bar { height: 9px; background: var(--border); border-radius: 999px; overflow: hidden; }
+.progress-fill { height: 100%; width: 0%; background: var(--accent); transition: width 0.2s ease; }
+.toolbar { margin-bottom: 16px; display: flex; flex-direction: column; gap: 10px; }
+.toolbar.compact-bar { flex-direction: row; flex-wrap: wrap; align-items: center; }
+.search-input, .select-input, .scratch-input {
+  border: 1px solid var(--border); border-radius: 9px; padding: 8px 12px;
+  font-size: 0.94rem; background: var(--surface-elevated); color: var(--text); font-family: inherit;
+}
+.search-input { flex: 1; min-width: 220px; }
+.scratch-input { width: 100%; resize: vertical; margin-top: 8px; background: var(--surface-card); }
+.scratch-preview {
+  margin-top: 8px; padding: 10px 12px; border: 1px dashed var(--border);
+  border-radius: 9px; background: var(--surface-elevated);
+}
+.scratch-preview-label { font-size: 0.78rem; font-weight: 600; color: var(--muted); margin-bottom: 4px; }
+.scratch-preview-body { font-size: 0.96rem; line-height: 1.7; overflow-x: auto; }
+.scratch-preview-body .typst-block { margin: 8px 0; text-align: center; overflow-x: auto; }
+.scratch-preview-body .typst-empty { color: var(--muted); font-size: 0.86rem; }
+.scratch-preview-body .typst-fallback { background: var(--warn-soft); color: var(--warn); }
+.scratch-wrap { margin-top: 10px; }
+.answer-mode-bar {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 6px;
+}
+.answer-mode-label { font-size: 0.84rem; color: var(--muted); font-weight: 600; }
+.mode-btn {
+  border: 1px solid var(--border); background: var(--surface-elevated); color: var(--text);
+  border-radius: 999px; padding: 4px 11px; font-size: 0.82rem; cursor: pointer;
+  font-family: inherit; transition: all 0.15s ease;
+}
+.mode-btn:hover { border-color: var(--accent); }
+.mode-btn.active { background: var(--accent); color: var(--on-accent); border-color: var(--accent); font-weight: 600; }
+.mode-btn[data-mode="image"].active { background: var(--amber); border-color: var(--amber); color: var(--on-amber); }
+.image-answer-placeholder {
+  margin-top: 8px; padding: 22px 16px; min-height: 92px;
+  border: 2px dashed var(--amber); border-radius: 10px;
+  background: var(--amber-soft); color: var(--amber);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  text-align: center; gap: 6px;
+}
+.image-placeholder-badge { font-weight: 700; font-size: 0.96rem; }
+.image-placeholder-hint { font-size: 0.85rem; color: var(--muted); }
+.chip, .state-btn, .eval-btn, .redo-opt, .btn-primary, .btn-ghost, .ref-link, .nav-pill {
+  border: 1px solid var(--border); background: var(--surface-elevated); color: var(--text);
+  border-radius: 999px; padding: 5px 12px; font-size: 0.85rem; cursor: pointer;
+  font-family: inherit; transition: all 0.15s ease;
+}
+.chip:hover, .state-btn:hover, .eval-btn:hover, .redo-opt:hover, .btn-ghost:hover { border-color: var(--accent); }
+.chip.active, .state-btn.active, .eval-btn.active, .redo-opt.active {
+  background: var(--accent); color: var(--on-accent); border-color: var(--accent);
+}
+.state-btn[data-status="未掌握"].active,
+.state-btn[data-mastery="未掌握"].active {
+  background: var(--warn); border-color: var(--warn); color: var(--on-warn);
+}
+.state-btn[data-status="掌握待测"].active {
+  background: var(--muted); border-color: var(--muted); color: #fff;
+}
+:root[data-theme="dark"] .state-btn[data-status="掌握待测"].active {
+  color: var(--bg);
+}
+.state-btn[data-status="学习中"].active,
+.state-btn[data-status="薄弱"].active,
+.state-btn[data-mastery="巩固中"].active,
+.state-btn[data-mastery="需强化"].active {
+  background: var(--amber); border-color: var(--amber); color: var(--on-amber);
+}
+.state-btn[data-status="范围待核"].active {
+  background: #3B6E9C; border-color: #3B6E9C; color: #FFFFFF;
+}
+:root[data-theme="dark"] .state-btn[data-status="范围待核"].active {
+  background: #7CB3E0; border-color: #7CB3E0; color: #0F1A24;
+}
+.state-btn[data-status="已掌握"].active,
+.state-btn[data-mastery="已掌握"].active {
+  background: var(--accent); border-color: var(--accent); color: var(--on-accent);
+}
+.eval-btn[data-eval="独立做对"].active {
+  background: var(--accent); border-color: var(--accent); color: var(--on-accent);
+}
+.eval-btn[data-eval="看提示做对"].active {
+  background: var(--amber); border-color: var(--amber); color: var(--on-amber);
+}
+.eval-btn[data-eval="提示后无思路"].active {
+  background: var(--warn);
+  background: color-mix(in srgb, var(--warn) 58%, var(--amber));
+  border-color: var(--warn);
+  border-color: color-mix(in srgb, var(--warn) 58%, var(--amber));
+  color: var(--on-warn);
+}
+.eval-btn[data-eval="做错"].active, .redo-opt[data-res="未做对"].active {
+  background: var(--warn); border-color: var(--warn); color: var(--on-warn);
+}
+.btn-primary {
+  background: var(--accent); color: var(--on-accent); border-color: var(--accent); font-weight: 600;
+}
+.btn-primary:hover { opacity: 0.92; }
+.toggle-chip {
+  display: inline-flex; align-items: center; gap: 6px; font-size: 0.88rem;
+  padding: 5px 12px; border: 1px solid var(--border); border-radius: 999px; cursor: pointer;
+}
+.kp-top, .ex-head, .section-head {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 10px;
+}
+.kp-title-wrap, .ex-title-wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.state-group, .eval-group, .step-controls { display: flex; flex-wrap: wrap; gap: 6px; }
+.kp-body { margin-top: 12px; display: flex; flex-direction: column; gap: 8px; }
+.kv { display: grid; grid-template-columns: 92px 1fr; gap: 10px; align-items: baseline; }
+.k { font-size: 0.86rem; font-weight: 600; color: var(--muted); }
+.mini-tag {
+  display: inline-block; padding: 2px 8px; border-radius: 6px; font-size: 0.82rem;
+  background: var(--surface-soft); color: var(--text); margin-right: 4px;
+}
+.map-grid, .phase-grid, .path-grid, .meta-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin-top: 12px;
+}
+.map-node, .phase-card {
+  text-align: left; border: 1px solid var(--border); background: var(--surface-card);
+  border-radius: 12px; padding: 12px 14px; cursor: pointer; font-family: inherit; color: var(--text);
+}
+.map-node.active, .phase-card.active { border-color: var(--accent); background: var(--accent-soft); }
+.map-node-head, .phase-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; }
+.map-id { font-weight: 700; color: var(--accent); font-size: 0.86rem; }
+.map-title { font-weight: 700; }
+.map-summary, .map-meta, .phase-gate { font-size: 0.88rem; color: var(--muted); margin-top: 4px; }
+.map-tags { margin-top: 8px; display: flex; flex-wrap: wrap; gap: 4px; }
+.meta-box { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; }
+.meta-box span { display: block; font-size: 0.8rem; color: var(--muted); }
+.checklist { display: flex; flex-direction: column; gap: 8px; margin: 12px 0; }
+.check-item { display: flex; gap: 10px; align-items: flex-start; cursor: pointer; }
+.check-item input { margin-top: 5px; accent-color: var(--accent); }
+.day-status-pill { padding: 3px 10px; border-radius: 999px; font-size: 0.8rem; font-weight: 600; background: var(--surface-soft); }
+.day-status-pill.done { background: var(--accent-soft); color: var(--accent); }
+.day-status-pill.doing { background: var(--amber-soft); color: var(--amber); }
+.day-meta { font-size: 0.9rem; color: var(--muted); margin-top: 4px; }
+.sticky-nav {
+  position: sticky; top: 10px; z-index: 20; margin-bottom: 16px;
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
+  padding: 12px 16px;
+}
+.path-node { background: var(--surface-card); border: 1px solid var(--border); border-radius: 12px; padding: 12px; }
+.path-num { font-size: 0.8rem; font-weight: 700; color: var(--accent); }
+.path-title { font-weight: 700; margin: 2px 0 4px; }
+.path-detail { font-size: 0.88rem; color: var(--muted); }
+.example-box {
+  background: var(--surface-inset); border: 1px solid var(--border); border-radius: 12px;
+  padding: 16px; margin-top: 14px;
+}
+.steps-container { display: flex; flex-direction: column; gap: 10px; margin: 12px 0; }
+.steps-hint { font-size: 0.88rem; color: var(--muted); background: var(--surface-elevated); border: 1px dashed var(--border); border-radius: 10px; padding: 9px 12px; }
+.step-row { display: flex; gap: 12px; align-items: flex-start; background: var(--surface-elevated); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; }
+.step-badge { flex: 0 0 auto; font-size: 0.8rem; font-weight: 700; color: var(--accent); background: var(--accent-soft); padding: 2px 8px; border-radius: 6px; }
+.step-reason { margin-top: 4px; font-size: 0.92rem; color: var(--muted); }
+.ex-note { font-size: 0.92rem; margin-top: 8px; }
+.subsection-title { margin: 18px 0 10px; padding-top: 12px; border-top: 1px solid var(--border); }
+.exercise-card {
+  background: var(--surface-card); border: 1px solid var(--border); border-radius: 12px; padding: 15px 16px;
+}
+.ex-prompt { margin-top: 10px; }
+.ex-compare { margin-top: 8px; font-size: 0.9rem; color: var(--muted); }
+.ex-folds { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
+.fold-sub, .fold-card {
+  border: 1px solid var(--border); border-radius: 10px; background: var(--surface-elevated);
+}
+.fold-sub summary, .fold-card summary {
+  padding: 9px 12px; cursor: pointer; font-weight: 600; font-size: 0.92rem; color: var(--accent);
+}
+.solution-fold summary { color: var(--solution-summary); }
+.fold-body { padding: 0 14px 12px; border-top: 1px solid var(--surface-soft); margin-top: 2px; padding-top: 10px; }
+.custom-widget {
+  margin: 14px 0; border: 1px solid var(--border); border-radius: 12px;
+  padding: 14px 16px; background: var(--surface-card);
+}
+:root[data-theme="dark"] .custom-widget svg {
+  background: transparent;
+}
+:root[data-theme="dark"] .custom-widget svg[data-legacy-light="true"] {
+  background: #F7F6F2;
+  color: #222B26;
+  border-radius: 8px;
+}
+:root[data-theme="dark"] .custom-widget [id*="readout"] {
+  background: var(--surface-inset) !important;
+  color: var(--text) !important;
+  border-color: var(--border) !important;
+}
+.diagram-fold {
+  margin: 12px 0;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface-card);
+  overflow: hidden;
+}
+.diagram-fold summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 12px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--accent);
+  list-style: none;
+  user-select: none;
+}
+.diagram-fold summary::-webkit-details-marker { display: none; }
+.diagram-fold summary::marker { content: ""; }
+.diagram-fold summary:hover { background: var(--surface-soft); }
+.diagram-summary-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+.diagram-fold-hint {
+  flex-shrink: 0;
+  font-size: 0.76rem;
+  font-weight: 500;
+  color: var(--muted);
+}
+.diagram-fold-body {
+  padding: 10px 12px 12px;
+  border-top: 1px solid var(--surface-soft);
+}
+.diagram-static { margin: 12px 0; }
+.diagram-static-title {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--accent);
+  margin-bottom: 6px;
+}
+.card-diagram {
+  margin: 0;
+  padding: 10px;
+  border-radius: 8px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+.card-diagram svg {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+}
+.diagram-caption {
+  margin-top: 8px;
+  font-size: 0.84rem;
+  line-height: 1.5;
+  color: var(--muted);
+  text-align: center;
+}
+.cloze-chip {
+  display: inline-flex; align-items: center; padding: 1px 8px; margin: 0 2px;
+  border-radius: 7px; border: 1.5px dashed var(--cloze-border);
+  background: var(--cloze-bg); cursor: pointer; vertical-align: baseline;
+  transition: background 0.18s ease, border-color 0.18s ease;
+  position: relative;
+}
+.cloze-chip .cloze-inner {
+  transition: filter 0.18s ease, opacity 0.18s ease;
+}
+.cloze-chip[data-revealed="false"] .cloze-inner {
+  filter: blur(6px); opacity: 0.22; user-select: none;
+}
+.cloze-chip[data-revealed="false"]::after {
+  content: "点我"; position: absolute; inset: 0; display: flex; align-items: center;
+  justify-content: center; font-size: 0.72rem; font-weight: 700; color: var(--accent);
+  letter-spacing: 0.04em; pointer-events: none;
+}
+.cloze-chip[data-revealed="false"]:hover {
+  border-color: var(--accent);
+}
+.cloze-chip[data-revealed="true"] {
+  border-style: solid;
+  border-color: var(--cloze-border);
+  border-color: color-mix(in srgb, var(--accent) 45%, transparent);
+  background: var(--accent-soft);
+}
+.cloze-chip[data-revealed="true"] .cloze-inner {
+  filter: none; opacity: 1;
+}
+.katex-html {
+  isolation: isolate;
+}
+.katex .vlist-t2 > .vlist-r:nth-child(2),
+.katex .vlist-t2 > .vlist-r:nth-child(2) .vlist,
+.katex .vlist-s,
+.katex .strut,
+.katex .pstrut {
+  pointer-events: none;
+}
+.katex .cloze-chip.cloze-math {
+  display: inline-block;
+  vertical-align: baseline;
+  padding: 0.06em 0.36em;
+  margin: 0 0.14em;
+  border-radius: 6px;
+  line-height: 1.15;
+  text-align: center;
+  pointer-events: auto;
+  z-index: 1;
+}
+.katex .cloze-chip.cloze-math[data-revealed="false"] {
+  min-width: 2.8em;
+}
+.katex .cloze-chip.cloze-math .cloze-inner {
+  display: inline-block;
+}
+.katex .cloze-chip.cloze-math[data-revealed="false"]::after {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-style: normal;
+  font-size: 0.72rem;
+  line-height: 1;
+  white-space: nowrap;
+}
+.theme-toggle-btn { padding: 4px 10px; font-size: 0.9rem; line-height: 1.2; }
+.toolbar-controls, .nav-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+.palette-control {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+.palette-popover {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 60;
+  min-width: 176px;
+  max-width: min(230px, calc(100vw - 24px));
+  padding: 8px;
+  border-radius: 12px;
+  background: var(--surface-elevated);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-active);
+}
+.palette-popover.align-left {
+  left: 0;
+  right: auto;
+}
+.palette-popover-title {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--muted);
+  padding: 2px 6px 6px;
+  letter-spacing: 0.04em;
+}
+.palette-option-list {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.palette-option {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text);
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.14s ease, border-color 0.14s ease;
+}
+.palette-option:hover {
+  background: var(--surface-soft);
+  border-color: var(--border);
+}
+.palette-option.active {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  border-color: color-mix(in srgb, var(--accent) 45%, transparent);
+  color: var(--accent);
+  font-weight: 600;
+}
+.palette-swatch {
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  flex-shrink: 0;
+}
+.palette-label {
+  flex: 1;
+  min-width: 0;
+  white-space: nowrap;
+}
+.palette-check {
+  font-size: 0.8rem;
+  font-weight: 700;
+  opacity: 0;
+  color: var(--accent);
+}
+.palette-option.active .palette-check {
+  opacity: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .progress-fill, .cloze-chip, .cloze-chip .cloze-inner,
+  .chip, .state-btn, .eval-btn, .redo-opt, .mode-btn, .btn-primary, .btn-ghost,
+  .swipe-toast, .is-leaving-filter,
+  .palette-toggle-btn, .palette-popover, .palette-option,
+  .about-toggle-btn, .about-modal-backdrop, .about-modal, .about-modal-close, .about-action-btn, .about-issue-recopy-btn {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+.sr-brand-icon {
+  display: inline-block;
+  vertical-align: middle;
+  flex-shrink: 0;
+}
+.about-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 34px;
+  padding: 4px 8px;
+}
+.about-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  background: rgba(16, 22, 18, 0.42);
+  backdrop-filter: blur(2px);
+}
+.about-modal {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 95;
+  width: min(500px, calc(100vw - 24px));
+  max-height: min(86dvh, 660px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 0 20px 16px;
+  border-radius: 18px;
+  background: var(--surface-elevated);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-active);
+  color: var(--text);
+  font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", system-ui, -apple-system, sans-serif;
+}
+.about-modal-head {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: var(--surface-elevated);
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 0 12px;
+  border-bottom: 1px solid var(--border);
+}
+.about-modal-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+.sr-brand-icon-badge {
+  border-radius: 12px;
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  padding: 3px;
+}
+.about-modal-title-wrap { min-width: 0; }
+.about-modal-title {
+  margin: 0;
+  font-size: 1.04rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--text);
+}
+.about-modal-subtitle {
+  margin-top: 2px;
+  font-size: 0.78rem;
+  color: var(--muted);
+  line-height: 1.35;
+}
+.about-modal-close {
+  border: 1px solid var(--border);
+  background: var(--surface-soft);
+  color: var(--muted);
+  border-radius: 999px;
+  padding: 3px 10px;
+  font-size: 0.74rem;
+  font-weight: 600;
+  font-family: inherit;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+}
+.about-modal-close:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+.about-modal-desc {
+  margin: 12px 0;
+  font-size: 0.86rem;
+  line-height: 1.6;
+  color: var(--text);
+}
+.about-meta-list {
+  margin: 0;
+  padding: 4px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--surface-soft);
+}
+.about-meta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 7px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.83rem;
+}
+.about-meta-row:last-child { border-bottom: none; }
+.about-meta-row dt {
+  color: var(--muted);
+  font-weight: 600;
+  white-space: nowrap;
+}
+.about-meta-row dd {
+  margin: 0;
+  text-align: right;
+  color: var(--text);
+  word-break: break-all;
+}
+.about-version-badge {
+  display: inline-block;
+  padding: 1px 9px;
+  border-radius: 999px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--accent);
+  background: var(--accent-soft);
+  border: 1px solid var(--border);
+  border-color: color-mix(in srgb, var(--accent) 30%, transparent);
+}
+.about-meta-link {
+  color: var(--accent);
+  text-decoration: none;
+  font-weight: 600;
+  border-bottom: 1px solid var(--border);
+  border-bottom-color: color-mix(in srgb, var(--accent) 30%, transparent);
+}
+.about-meta-link:hover { border-bottom-color: var(--accent); }
+.about-privacy-note {
+  margin: 10px 0 0;
+  font-size: 0.74rem;
+  line-height: 1.45;
+  color: var(--muted);
+}
+.about-modal-actions {
+  margin-top: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+}
+.about-action-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--border);
+  background: var(--surface-soft);
+  color: var(--text);
+  border-radius: 999px;
+  padding: 6px 13px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  font-family: inherit;
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
+}
+.about-action-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.about-action-primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+}
+.about-action-primary:hover {
+  background: var(--accent-strong);
+  border-color: var(--accent-strong);
+  color: var(--on-accent);
+}
+.about-issue-preview {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.about-issue-preview-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.about-issue-preview-title {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--muted);
+}
+.about-issue-recopy-btn {
+  border: 1px solid var(--border);
+  background: var(--surface-soft);
+  color: var(--text);
+  border-radius: 999px;
+  padding: 2px 10px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+.about-issue-recopy-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.about-issue-textarea {
+  width: 100%;
+  min-height: 148px;
+  max-height: 220px;
+  padding: 10px 11px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface-soft);
+  color: var(--text);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "PingFang SC", "Microsoft YaHei", monospace;
+  font-size: 0.78rem;
+  line-height: 1.52;
+  resize: vertical;
+}
+.about-issue-textarea:focus {
+  border-color: var(--accent);
+}
+.badge-id, .btn-primary, .chip.active, .redo-opt.active, .mode-btn.active {
+  color: var(--on-accent);
+}
+.widget-head { margin-bottom: 10px; }
+.widget-title { font-weight: 700; }
+.widget-caption { font-size: 0.88rem; color: var(--muted); }
+.redo-grid { display: flex; flex-direction: column; gap: 8px; }
+.redo-date-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.redo-date-label { font-family: ui-monospace, monospace; font-size: 0.86rem; min-width: 96px; }
+.redo-opts { display: flex; flex-wrap: wrap; gap: 6px; }
+.table-wrap { overflow-x: auto; margin: 10px 0; }
+table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border); }
+th { background: var(--surface-soft); font-weight: 600; }
+.math-block { overflow-x: auto; margin: 10px 0; text-align: center; }
+.flash {
+  box-shadow: 0 0 0 3px var(--accent-soft);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 35%, transparent);
+}
+
+/* Fenced code blocks & blockquotes (#11) */
+.code-block-wrap {
+  margin: 10px 0;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface-inset);
+  overflow: hidden;
+}
+.code-block-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 5px 11px;
+  background: var(--surface-soft);
+  border-bottom: 1px solid var(--border);
+  font-size: 0.76rem;
+}
+.code-lang {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-weight: 600;
+  color: var(--muted);
+  text-transform: lowercase;
+}
+.code-copy-btn {
+  border: 1px solid var(--border);
+  background: var(--surface-elevated);
+  color: var(--text);
+  border-radius: 999px;
+  padding: 2px 9px;
+  font-size: 0.72rem;
+  font-family: inherit;
+  cursor: pointer;
+}
+.code-copy-btn:hover { border-color: var(--accent); color: var(--accent); }
+.code-block-wrap pre {
+  margin: 0;
+  padding: 11px 13px;
+  overflow-x: auto;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.86rem;
+  line-height: 1.55;
+}
+.code-block-wrap pre code {
+  background: transparent;
+  padding: 0;
+  border-radius: 0;
+  font-size: inherit;
+}
+.md-blockquote {
+  margin: 10px 0;
+  padding: 8px 14px;
+  border-left: 3px solid var(--accent);
+  background: var(--surface-inset);
+  border-radius: 0 8px 8px 0;
+  color: var(--muted);
+}
+.md-blockquote > :first-child { margin-top: 0; }
+.md-blockquote > :last-child { margin-bottom: 0; }
+
+/* Four-document navigation & deep links (#12) */
+.doc-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 14px;
+  padding: 8px 12px;
+  border-radius: 12px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+}
+.doc-nav-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 11px;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--muted);
+  background: var(--surface-soft);
+  border: 1px solid transparent;
+  text-decoration: none;
+}
+.doc-nav-pill:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+  border-bottom-color: var(--accent);
+}
+.doc-nav-pill.is-active {
+  background: var(--accent-soft);
+  color: var(--accent);
+  border-color: var(--cloze-border);
+  border-color: color-mix(in srgb, var(--accent) 40%, transparent);
+}
+.doc-nav-step { margin-left: auto; }
+.mini-tag-link, .pill-link {
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  cursor: pointer;
+}
+.mini-tag-link:hover, .pill-link:hover {
+  background: var(--accent-soft);
+  color: var(--accent);
+  border-bottom-color: transparent;
+}
+.day-head-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+.day-title-link {
+  color: inherit;
+  border-bottom-color: transparent;
+}
+.day-title-link:hover {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+}
+.day-open-link {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  background: var(--accent-soft);
+  color: var(--accent);
+  border: 1px solid var(--cloze-border);
+  border-color: color-mix(in srgb, var(--accent) 35%, transparent);
+}
+.day-open-link:hover {
+  background: var(--accent);
+  color: var(--on-accent);
+  border-color: var(--accent);
+}
+
+/* Offline math banner (#13) */
+.offline-math-banner {
+  position: sticky;
+  top: 0;
+  z-index: 80;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 8px 14px;
+  background: var(--amber-soft);
+  color: var(--amber);
+  border-bottom: 1px solid var(--border);
+  font-size: 0.84rem;
+  font-weight: 600;
+}
+.offline-math-close {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--muted);
+  border-radius: 999px;
+  width: 24px;
+  height: 24px;
+  line-height: 1;
+  cursor: pointer;
+  font-size: 0.78rem;
+}
+
+/* Classic daily lesson v3 structures (#3) */
+.classic-intro-dialogue { margin-bottom: 16px; }
+.classic-concept {
+  padding: 14px 16px;
+  margin: 12px 0;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface-card);
+}
+.classic-concept-title { margin: 0 0 10px; color: var(--accent); }
+.classic-board { display: flex; flex-direction: column; gap: 8px; margin-bottom: 10px; }
+.classic-board-block {
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--board-bg);
+  border: 1px solid var(--border);
+}
+.classic-board-block.is-accent { border-left: 4px solid var(--accent); }
+.classic-board-label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--accent);
+  margin-bottom: 4px;
+}
+.classic-dialogue { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
+.classic-msg { display: flex; gap: 10px; align-items: flex-start; }
+.classic-avatar {
+  flex: 0 0 auto;
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.92rem;
+}
+.classic-bubble {
+  flex: 1;
+  min-width: 0;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: var(--surface-elevated);
+  border: 1px solid var(--border);
+}
+.classic-msg.role-warn .classic-bubble { background: var(--callout-warn-bg); border-color: var(--warn); }
+.classic-msg.role-tip .classic-bubble { background: var(--accent-soft); }
+.classic-takeaway {
+  margin-top: 10px;
+  padding: 8px 12px;
+  border-radius: 9px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 0.92rem;
+}
+.classic-intuition {
+  margin-top: 10px;
+  padding: 9px 12px;
+  border-radius: 9px;
+  background: var(--surface-soft);
+  font-size: 0.9rem;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.classic-plain-note { margin-top: 6px; font-size: 0.86rem; }
+.classic-plain-note summary { cursor: pointer; color: var(--muted); font-weight: 600; }
+.pitfall-title { margin-bottom: 4px; }
+.pitfall-part {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin-top: 4px;
+}
+.pitfall-tag {
+  flex: 0 0 auto;
+  font-size: 0.76rem;
+  font-weight: 700;
+  padding: 1px 7px;
+  border-radius: 6px;
+  background: var(--warn-soft);
+  color: var(--warn);
+  margin-top: 2px;
+}
+.pitfall-tag.is-fix { background: var(--accent-soft); color: var(--accent); }
+.pitfall-plain { margin-top: 4px; font-size: 0.88rem; }
+.step-board {
+  padding: 6px 10px;
+  margin-bottom: 6px;
+  border-radius: 8px;
+  background: var(--board-bg);
+  border: 1px solid var(--border);
+}
+.step-talk { margin-top: 6px; font-size: 0.94rem; }
+.classic-qc-list { margin: 14px 0; }
+.classic-qc {
+  padding: 14px 16px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--surface-card);
+}
+.classic-qc-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 8px; }
+.classic-qc-head h4 { margin: 0; }
+.classic-qc-options { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
+.classic-qc-opt {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  text-align: left;
+  padding: 9px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface-elevated);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 0.94rem;
+  cursor: pointer;
+}
+.classic-qc-opt:hover { border-color: var(--accent); }
+.classic-qc-opt.is-selected { border-color: var(--accent); background: var(--accent-soft); }
+.classic-qc-opt.is-correct { border-color: var(--accent); background: var(--accent-soft); }
+.classic-qc-opt.is-wrong { border-color: var(--warn); background: var(--warn-soft); }
+.classic-qc-letter {
+  flex: 0 0 auto;
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  background: var(--surface-soft);
+  color: var(--accent);
+  font-weight: 700;
+  font-size: 0.8rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.classic-qc-multi-actions, .classic-qc-fill-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+  align-items: center;
+}
+.classic-qc-feedback {
+  margin-top: 10px;
+  padding: 10px 12px;
+  border-radius: 9px;
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+}
+.classic-qc-verdict { font-weight: 700; margin-bottom: 4px; }
+.classic-qc-verdict.is-ok { color: var(--accent); }
+.classic-qc-verdict.is-warn { color: var(--warn); }
+.classic-qc-plain { margin-top: 6px; font-size: 0.9rem; color: var(--muted); }
+
+/* Errors summary, redo add button, mini timer (#26) */
+.errors-compact-header { margin-bottom: 12px; }
+.errors-head-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+.errors-compact-header h1 { margin: 0; font-size: 1.45rem; }
+.err-mastery-summary { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.err-sum-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  background: var(--surface-soft);
+}
+.err-sum-pill.is-mastered { background: var(--accent-soft); color: var(--accent); }
+.err-sum-pill.is-review { background: var(--amber-soft); color: var(--amber); }
+.err-sum-pill.is-unmastered { background: var(--warn-soft); color: var(--warn); }
+.redo-rows-list { display: flex; flex-direction: column; gap: 8px; }
+.redo-add-bar { margin-top: 4px; }
+.redo-add-today-btn { padding: 4px 10px; font-size: 0.8rem; }
+.ex-custom-title { margin: 0; font-size: 0.98rem; }
+.mini-timer-control { position: relative; display: inline-flex; align-items: center; }
+.mini-timer-toggle { display: inline-flex; align-items: center; gap: 4px; }
+.mini-timer-toggle.is-running { border-color: var(--accent); color: var(--accent); }
+.mini-timer-toggle.is-finished { border-color: var(--warn); color: var(--warn); }
+.mini-timer-readout { font-family: ui-monospace, monospace; font-size: 0.78rem; font-weight: 700; }
+.mini-timer-popover {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 60;
+  width: 224px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--surface-elevated);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-active);
+}
+.mini-timer-head { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 8px; }
+.mini-timer-title { font-size: 0.78rem; font-weight: 700; color: var(--muted); }
+.mini-timer-modes { display: inline-flex; gap: 4px; }
+.mini-timer-mode, .mini-timer-preset {
+  border: 1px solid var(--border);
+  background: var(--surface-soft);
+  color: var(--text);
+  border-radius: 999px;
+  padding: 2px 8px;
+  font-size: 0.74rem;
+  font-family: inherit;
+  cursor: pointer;
+}
+.mini-timer-mode.active, .mini-timer-preset.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+}
+.mini-timer-display {
+  font-family: ui-monospace, monospace;
+  font-size: 1.55rem;
+  font-weight: 700;
+  text-align: center;
+  padding: 4px 0 8px;
+}
+.mini-timer-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  align-items: center;
+  margin-bottom: 8px;
+}
+.mini-timer-custom {
+  width: 54px;
+  padding: 2px 6px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 0.76rem;
+}
+.mini-timer-actions { display: flex; gap: 6px; justify-content: center; }
+.mini-timer-btn { padding: 4px 14px; font-size: 0.8rem; }
+
+/* Filter match counts, empty state, undo toast (#27) */
+.filter-status-bar {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+.empty-state {
+  text-align: center;
+  padding: 28px 18px;
+  color: var(--muted);
+}
+.empty-state p { margin: 0 0 12px; }
+.is-leaving-filter {
+  opacity: 0.45;
+  transition: opacity 0.25s ease;
+}
+.swipe-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 20px;
+  transform: translateX(-50%);
+  z-index: 98;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 14px;
+  border-radius: 999px;
+  background: var(--surface-elevated);
+  color: var(--text);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-active);
+  font-size: 0.86rem;
+  max-width: min(92vw, 480px);
+}
+.swipe-toast-undo {
+  border: 1px solid var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent);
+  border-radius: 999px;
+  padding: 2px 10px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+}
+.swipe-toast-undo:hover { background: var(--accent); color: var(--on-accent); }
+
+/* Quick math symbol toolbar & preview hints (#34) */
+.math-toolbar-wrap { margin-top: 6px; }
+.math-toolbar-toggle {
+  border: 1px solid var(--border);
+  background: var(--surface-soft);
+  color: var(--muted);
+  border-radius: 8px;
+  padding: 3px 10px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+}
+.math-toolbar-toggle:hover { border-color: var(--accent); color: var(--accent); }
+.math-symbol-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 6px;
+  padding: 7px 8px;
+  border-radius: 9px;
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+}
+.math-sym-btn {
+  border: 1px solid var(--border);
+  background: var(--surface-elevated);
+  color: var(--text);
+  border-radius: 7px;
+  padding: 3px 9px;
+  font-size: 0.78rem;
+  font-family: inherit;
+  cursor: pointer;
+}
+.math-sym-btn:hover { border-color: var(--accent); color: var(--accent); }
+.typst-status-hint {
+  display: inline-block;
+  margin-right: 6px;
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+.typst-error-hint {
+  display: inline-block;
+  margin-right: 6px;
+  font-size: 0.78rem;
+  color: var(--warn);
+  font-weight: 600;
+}
+
+/* Copy fallback modal (#10) */
+.copy-fallback-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(16, 22, 18, 0.45);
+}
+.copy-fallback-modal {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 105;
+  width: min(520px, calc(100vw - 24px));
+  max-height: 86dvh;
+  overflow-y: auto;
+  padding: 0 20px 18px;
+  border-radius: 16px;
+  background: var(--surface-elevated);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-active);
+  color: var(--text);
+}
+.copy-fallback-textarea {
+  width: 100%;
+  min-height: 150px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface-soft);
+  color: var(--text);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  resize: vertical;
+}
+.copy-fallback-actions {
+  margin-top: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+@media (max-width: 640px) {
+  .kv { grid-template-columns: 1fr; gap: 2px; }
+  .sticky-nav { position: static; }
+}
+
+/* Print stylesheet (#19) */
+@media print {
+  :root, :root[data-theme="dark"] {
+    --bg: #FFFFFF;
+    --surface: #FFFFFF;
+    --surface-soft: #F5F5F5;
+    --surface-card: #FFFFFF;
+    --surface-elevated: #FFFFFF;
+    --surface-inset: #FAFAFA;
+    --board-bg: #FFFFFF;
+    --border: #CCCCCC;
+    --text: #111111;
+    --muted: #444444;
+    --accent: #1A3A2A;
+    --accent-soft: #EFEFEF;
+    --on-accent: #FFFFFF;
+    --warn: #7A2218;
+    --warn-soft: #F8ECEA;
+    --on-warn: #FFFFFF;
+    --amber: #6B4710;
+    --amber-soft: #FAF2E1;
+    --on-amber: #FFFFFF;
+  }
+  body {
+    background: #FFFFFF !important;
+    color: #111111 !important;
+    font-size: 11pt;
+    line-height: 1.55;
+  }
+  .shell { max-width: 100%; padding: 0; }
+  .doc-nav, .toolbar, .sticky-nav, .toolbar-controls, .nav-controls,
+  .palette-control, .about-toggle-btn, .about-modal, .about-modal-backdrop,
+  .copy-fallback-modal, .copy-fallback-backdrop, .swipe-toast, .offline-math-banner,
+  .code-copy-btn, .math-toolbar-wrap, .answer-mode-bar, .step-controls,
+  .redo-add-today-btn, .mini-timer-control, .empty-state, .day-open-link {
+    display: none !important;
+  }
+  .card, .kp-card, .day-plan-card, .err-card, .exercise-card,
+  .example-box, .classic-qc, .classic-concept, .code-block-wrap, .table-wrap {
+    box-shadow: none !important;
+    border-color: #CCCCCC !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  .cloze-chip {
+    background: transparent !important;
+    border: none !important;
+    border-bottom: 1.5px solid #333333 !important;
+    border-radius: 0 !important;
+    padding: 0 4px !important;
+  }
+  .cloze-chip[data-revealed="false"]::after { display: none !important; }
+  .cloze-chip[data-revealed="false"] .cloze-inner {
+    filter: none !important;
+    opacity: 0 !important;
+  }
+  body.print-reveal-clozes .cloze-chip .cloze-inner {
+    filter: none !important;
+    opacity: 1 !important;
+  }
+  body.print-reveal-clozes .cloze-chip::after { display: none !important; }
+}
+</style>
+</head>
+<body>
+  <div class="shell">
+    
+
+<header class="page-header">
+  <div class="header-pills"><span class="pill">微积分Ⅰ（一）· 5 学分（80 学时）</span><span class="pill pill-warn">初版 · 已核范围（2026-12-17）</span></div>
+  <h1>微积分（上）期末备考知识清单（冲 90+ 版）</h1>
+  <div class="callout"><p><strong>范围依据</strong>：华南理工大学《微积分Ⅰ（一）》官方教学日历（前五章）及 2017 级至 2024–2025-1 历年期末 A/B 卷真题；试卷结构以 120 分钟、18 题左右（填空 18 分 + 解答 70 分 + 证明/应用 12 分）为主。</p>
+<p><strong>已剔除的非本次考试内容</strong>：NotebookLM 中混入的微积分（下）资料（<code>2015-2016-2</code>、<code>2022-2023-2</code>、三重积分变式练习）以及个人笔记 <code>_MOC_微积分.md</code> 中的第 7–10 章（多元微积分、重积分、线面积分、微分方程）。</p>
+<p><strong>笔记缺口标注</strong>：无教师课件；个人笔记覆盖第 1–2 章全章及第 3–5 章主体，但缺少 <strong>3.2 洛必达法则、3.4 单调性与极值最值、3.6 渐近线作图、4.2 第一换元法（凑微分）、5.5 定积分物理应用、5.6 反常积分</strong>，将在对应每日课程中直接补全核心定理与例题。所有知识点在提交真实作答前均标为“掌握待测”。</p></div>
+  <div class="progress-wrap">
+    <div class="progress-meta"><span>已掌握进度</span><span id="kp-progress-text">0 / 22</span></div>
+    <div class="progress-bar"><div id="kp-progress-fill" class="progress-fill"></div></div>
+  </div>
+</header>
+<section class="card map-section"><div class="section-head"><h2>五章核心模块与前置依赖</h2><span class="muted">点击模块卡片可快速筛选，点击编号可直达条目</span></div><div class="map-grid"><div class="map-node" role="button" tabindex="0" aria-pressed="false" data-filter-module="函数与极限"><div class="map-node-head"><span class="map-id">M1</span><span class="map-title">函数与极限</span></div><div class="map-summary">ε-δ 验证、极限计算、递推数列、连续与介值定理</div><div class="map-meta">基础起点模块</div><div class="map-tags"><a class="mini-tag mini-tag-link" href="#kp-K01" data-jump="kp-K01">K01</a><a class="mini-tag mini-tag-link" href="#kp-K02" data-jump="kp-K02">K02</a><a class="mini-tag mini-tag-link" href="#kp-K03" data-jump="kp-K03">K03</a><a class="mini-tag mini-tag-link" href="#kp-K04" data-jump="kp-K04">K04</a><a class="mini-tag mini-tag-link" href="#kp-K05" data-jump="kp-K05">K05</a></div></div><div class="map-node" role="button" tabindex="0" aria-pressed="false" data-filter-module="导数与微分"><div class="map-node-head"><span class="map-id">M2</span><span class="map-title">导数与微分</span></div><div class="map-summary">分段可导、隐函数与参数/极坐标二阶导、高阶导数</div><div class="map-meta">前置：M1</div><div class="map-tags"><a class="mini-tag mini-tag-link" href="#kp-K06" data-jump="kp-K06">K06</a><a class="mini-tag mini-tag-link" href="#kp-K07" data-jump="kp-K07">K07</a><a class="mini-tag mini-tag-link" href="#kp-K08" data-jump="kp-K08">K08</a><a class="mini-tag mini-tag-link" href="#kp-K09" data-jump="kp-K09">K09</a><a class="mini-tag mini-tag-link" href="#kp-K10" data-jump="kp-K10">K10</a></div></div><div class="map-node" role="button" tabindex="0" aria-pressed="false" data-filter-module="中值定理与导数应用"><div class="map-node-head"><span class="map-id">M3</span><span class="map-title">中值定理与导数应用</span></div><div class="map-summary">洛必达、中值定理构造、泰勒展开压轴、极值作图与曲率</div><div class="map-meta">前置：M1、M2</div><div class="map-tags"><a class="mini-tag mini-tag-link" href="#kp-K11" data-jump="kp-K11">K11</a><a class="mini-tag mini-tag-link" href="#kp-K12" data-jump="kp-K12">K12</a><a class="mini-tag mini-tag-link" href="#kp-K13" data-jump="kp-K13">K13</a><a class="mini-tag mini-tag-link" href="#kp-K14" data-jump="kp-K14">K14</a><a class="mini-tag mini-tag-link" href="#kp-K15" data-jump="kp-K15">K15</a></div></div><div class="map-node" role="button" tabindex="0" aria-pressed="false" data-filter-module="不定积分"><div class="map-node-head"><span class="map-id">M4</span><span class="map-title">不定积分</span></div><div class="map-summary">凑微分、第二换元、分部积分、有理与三角分式</div><div class="map-meta">前置：M2</div><div class="map-tags"><a class="mini-tag mini-tag-link" href="#kp-K16" data-jump="kp-K16">K16</a><a class="mini-tag mini-tag-link" href="#kp-K17" data-jump="kp-K17">K17</a><a class="mini-tag mini-tag-link" href="#kp-K18" data-jump="kp-K18">K18</a></div></div><div class="map-node" role="button" tabindex="0" aria-pressed="false" data-filter-module="定积分及其应用"><div class="map-node-head"><span class="map-id">M5</span><span class="map-title">定积分及其应用</span></div><div class="map-summary">变限积分、区间再现、反常积分、面积体积弧长与物理应用</div><div class="map-meta">前置：M1、M3、M4</div><div class="map-tags"><a class="mini-tag mini-tag-link" href="#kp-K19" data-jump="kp-K19">K19</a><a class="mini-tag mini-tag-link" href="#kp-K20" data-jump="kp-K20">K20</a><a class="mini-tag mini-tag-link" href="#kp-K21" data-jump="kp-K21">K21</a><a class="mini-tag mini-tag-link" href="#kp-K22" data-jump="kp-K22">K22</a></div></div></div></section>
+
+<section class="toolbar card">
+  <input id="kp-search" class="search-input" type="search" placeholder="搜索知识点编号、标题、概念或来源…" aria-label="搜索知识点">
+  <div class="filter-row"><button type="button" class="chip active" data-mod="ALL" aria-pressed="true">全部模块</button><button type="button" class="chip" data-mod="函数与极限" aria-pressed="false">函数与极限</button><button type="button" class="chip" data-mod="导数与微分" aria-pressed="false">导数与微分</button><button type="button" class="chip" data-mod="中值定理与导数应用" aria-pressed="false">中值定理与导数应用</button><button type="button" class="chip" data-mod="不定积分" aria-pressed="false">不定积分</button><button type="button" class="chip" data-mod="定积分及其应用" aria-pressed="false">定积分及其应用</button></div>
+  <div class="filter-row"><button type="button" class="chip active" data-prio="ALL" aria-pressed="true">全部优先级</button><button type="button" class="chip" data-prio="高" aria-pressed="false">高优先</button><button type="button" class="chip" data-prio="中" aria-pressed="false">中优先</button>
+    <select id="kp-status-filter" class="select-input" aria-label="按掌握状态筛选">
+      <option value="ALL">全部状态</option><option value="未掌握">未掌握</option><option value="掌握待测">掌握待测</option><option value="学习中">学习中</option><option value="薄弱">薄弱</option><option value="范围待核">范围待核</option><option value="已掌握">已掌握</option>
+    </select>
+    <button type="button" id="kp-copy-btn" class="btn-primary">复制掌握进度摘要</button>
+    <div class="toolbar-controls">
+      <div class="palette-control" data-palette-control><button type="button" class="btn-ghost theme-toggle-btn palette-toggle-btn" data-palette-toggle aria-haspopup="true" aria-expanded="false" aria-label="选择配色方案" title="选择配色方案">🎨</button><div class="palette-popover" data-palette-popover role="group" aria-label="配色方案" hidden><div class="palette-popover-title">护眼配色</div><div class="palette-option-list"><button type="button" class="palette-option" data-palette-option="forest" aria-pressed="false"><span class="palette-swatch" data-swatch-id="forest" aria-hidden="true"></span><span class="palette-label">默认纸感绿</span><span class="palette-check" aria-hidden="true">✓</span></button><button type="button" class="palette-option" data-palette-option="parchment" aria-pressed="false"><span class="palette-swatch" data-swatch-id="parchment" aria-hidden="true"></span><span class="palette-label">暖杏羊皮纸</span><span class="palette-check" aria-hidden="true">✓</span></button><button type="button" class="palette-option" data-palette-option="mist" aria-pressed="false"><span class="palette-swatch" data-swatch-id="mist" aria-hidden="true"></span><span class="palette-label">清冷雾霭蓝</span><span class="palette-check" aria-hidden="true">✓</span></button><button type="button" class="palette-option" data-palette-option="plum" aria-pressed="false"><span class="palette-swatch" data-swatch-id="plum" aria-hidden="true"></span><span class="palette-label">淡雅暮紫</span><span class="palette-check" aria-hidden="true">✓</span></button><button type="button" class="palette-option" data-palette-option="crisp" aria-pressed="false"><span class="palette-swatch" data-swatch-id="crisp" aria-hidden="true"></span><span class="palette-label">纯白高对比</span><span class="palette-check" aria-hidden="true">✓</span></button></div></div></div>
+      <button type="button" class="btn-ghost theme-toggle-btn about-toggle-btn" data-about-open aria-haspopup="dialog" aria-controls="about-modal" aria-label="关于 Swipe-Review" title="关于 Swipe-Review"><svg class="sr-brand-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="1.5" y="5.5" width="4" height="13" rx="1.5" fill="var(--surface-soft)" stroke="var(--border)" stroke-width="1.3"/><rect x="18.5" y="5.5" width="4" height="13" rx="1.5" fill="var(--surface-soft)" stroke="var(--border)" stroke-width="1.3"/><rect x="4.5" y="3" width="15" height="18" rx="3.4" fill="var(--surface-elevated)" stroke="var(--accent)" stroke-width="1.8"/><line x1="11.6" y1="6.8" x2="11.6" y2="17.2" stroke="var(--border)" stroke-width="1.1"/><line x1="7.4" y1="8.8" x2="9.9" y2="8.8" stroke="var(--accent)" stroke-width="1.6" stroke-linecap="round"/><rect x="7.2" y="11.6" width="3" height="3.2" rx="1" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="0.9" stroke-dasharray="1.3 1"/><rect x="13.4" y="7.5" width="3.8" height="3.2" rx="1.1" fill="var(--accent-soft)"/><rect x="13.4" y="12.2" width="3.8" height="3.2" rx="1.1" fill="var(--warn-soft)"/></svg></button>
+      <button type="button" class="btn-ghost theme-toggle-btn" data-theme-toggle title="切换浅色/深色主题">🌓</button>
+    </div>
+  </div>
+  <div class="filter-status-bar"><span class="filter-count" id="kp-match-count">显示 22 / 22 条</span></div>
+</section>
+<main class="stack" id="kp-list"><article class="card kp-card" id="kp-K01" data-id="K01" data-module="函数与极限" data-priority="高" data-default-status="掌握待测" data-search="k01 函数与极限 数列与函数极限的 $\varepsilon-n$ / $\varepsilon-\delta$ 定义与规范验证 高 掌握 $\forall \varepsilon &gt; 0, \exists \delta &gt; 0$（或 $n$）的精确量词语言，以及无穷大、无界性与极限保号性的逻辑关系（如 $x_n &gt; 0$ 且 $\lim x_n = a \rightarrow a \ge 0$）。 证明极限时允许对 $|f(x)-a|$ 适当放大，但放大步骤必须在某个预选邻域（如 $|x-x_0|&lt;1$）内严格成立。 用量词 $\forall, \exists$ 准确补全无界性、连续性等定义填空 用 $\varepsilon-\delta$ 定义规范验证三角或分式函数极限（如 $\lim_{x\to x_0}\cos x = \cos x_0$） 不看模板完整写出 2 道 $\varepsilon-\delta$ 验证题，且量词顺序与放大条件零失误。 笔记 1.2–1.4；2024–2025-1 a 卷第 7 题、2022–2023-1 b 卷概念题、2023–2024-1 b 卷第 1 题"><div class="kp-top"><div class="kp-title-wrap"><span class="badge-id">K01</span><span class="pill">函数与极限</span><span class="pill prio-高">高优先</span><h3>数列与函数极限的 <span class="math-tex">$\varepsilon-N$</span> / <span class="math-tex">$\varepsilon-\delta$</span> 定义与规范验证</h3></div><div class="state-group" role="group" aria-label="掌握状态"><button type="button" class="state-btn" data-status="未掌握" aria-pressed="false">未掌握</button><button type="button" class="state-btn" data-status="掌握待测" aria-pressed="false">掌握待测</button><button type="button" class="state-btn" data-status="学习中" aria-pressed="false">学习中</button><button type="button" class="state-btn" data-status="薄弱" aria-pressed="false">薄弱</button><button type="button" class="state-btn" data-status="范围待核" aria-pressed="false">范围待核</button><button type="button" class="state-btn" data-status="已掌握" aria-pressed="false">已掌握</button></div></div><div class="kp-body"><div class="kv"><span class="k">核心概念</span><div class="v"><p>掌握 <span class="math-tex">$\forall \varepsilon &gt; 0, \exists \delta &gt; 0$</span>（或 <span class="math-tex">$N$</span>）的精确量词语言，以及无穷大、无界性与极限保号性的逻辑关系（如 <span class="math-tex">$x_n &gt; 0$</span> 且 <span class="math-tex">$\lim x_n = a \Rightarrow a \ge 0$</span>）。</p></div></div><div class="kv"><span class="k">适用条件</span><div class="v"><p>证明极限时允许对 <span class="math-tex">$|f(x)-A|$</span> 适当放大，但放大步骤必须在某个预选邻域（如 <span class="math-tex">$|x-x_0|&lt;1$</span>）内严格成立。</p></div></div><div class="kv"><span class="k">前置编号</span><div class="v"><span class="muted">无前置</span></div></div><div class="kv"><span class="k">典型任务</span><div class="v"><ul><li>用量词 <span class="math-tex">$\forall, \exists$</span> 准确补全无界性、连续性等定义填空</li><li>用 <span class="math-tex">$\varepsilon-\delta$</span> 定义规范验证三角或分式函数极限（如 <span class="math-tex">$\lim_{x\to x_0}\cos x = \cos x_0$</span>）</li></ul></div></div><div class="kv"><span class="k">验收方法</span><div class="v"><p>不看模板完整写出 2 道 <span class="math-tex">$\varepsilon-\delta$</span> 验证题，且量词顺序与放大条件零失误。</p></div></div><div class="kv"><span class="k">材料依据</span><div class="v muted"><p>笔记 1.2–1.4；2024–2025-1 A 卷第 7 题、2022–2023-1 B 卷概念题、2023–2024-1 B 卷第 1 题</p></div></div></div></article><article class="card kp-card" id="kp-K02" data-id="K02" data-module="函数与极限" data-priority="高" data-default-status="掌握待测" data-search="k02 函数与极限 极限计算核心技巧（重要极限、等价无穷小与 $1^\infty$ 型） 高 熟练运用四则运算、两个重要极限、常用等价无穷小替换及幂指函数 $u^v = e^{v\ln u}$ 化简，准确识别 $0/0, \infty/\infty, 1^\infty, 0\cdot\infty$ 型未定式。 等价无穷小替换仅适用于 乘除因子 ；加减项替换必须检验相减后高阶项是否抵消（冲 90+ 建议加减项优先用泰勒展开）。 处理含反三角、对数与根式差分的极限化简 用 $e^{\lim v(u-1)}$ 速算 $1^\infty$ 型极限（如 $\lim_{x\to +\infty}(\frac{\pi}{2}-\arctan x)^{\frac{1}{\ln x}}$） 连续独立完成 6 道中档极限题（含 $1^\infty$ 与根式差分），全对且单题不超过 4 分钟。 笔记 1.5–1.7；2023–2024-1 b 卷第 7 题、历年真题高频"><div class="kp-top"><div class="kp-title-wrap"><span class="badge-id">K02</span><span class="pill">函数与极限</span><span class="pill prio-高">高优先</span><h3>极限计算核心技巧（重要极限、等价无穷小与 <span class="math-tex">$1^\infty$</span> 型）</h3></div><div class="state-group" role="group" aria-label="掌握状态"><button type="button" class="state-btn" data-status="未掌握" aria-pressed="false">未掌握</button><button type="button" class="state-btn" data-status="掌握待测" aria-pressed="false">掌握待测</button><button type="button" class="state-btn" data-status="学习中" aria-pressed="false">学习中</button><button type="button" class="state-btn" data-status="薄弱" aria-pressed="false">薄弱</button><button type="button" class="state-btn" data-status="范围待核" aria-pressed="false">范围待核</button><button type="button" class="state-btn" data-status="已掌握" aria-pressed="false">已掌握</button></div></div><div class="kp-body"><div class="kv"><span class="k">核心概念</span><div class="v"><p>熟练运用四则运算、两个重要极限、常用等价无穷小替换及幂指函数 <span class="math-tex">$u^v = e^{v\ln u}$</span> 化简，准确识别 <span class="math-tex">$0/0, \infty/\infty, 1^\infty, 0\cdot\infty$</span> 型未定式。</p></div></div><div class="kv"><span class="k">适用条件</span><div class="v"><p>等价无穷小替换仅适用于<strong>乘除因子</strong>；加减项替换必须检验相减后高阶项是否抵消（冲 90+ 建议加减项优先用泰勒展开）。</p></div></div><div class="kv"><span class="k">前置编号</span><div class="v"><button type="button" class="ref-link" data-jump="kp-K01">K01</button></div></div><div class="kv"><span class="k">典型任务</span><div class="v"><ul><li>处理含反三角、对数与根式差分的极限化简</li><li>用 <span class="math-tex">$e^{\lim v(u-1)}$</span> 速算 <span class="math-tex">$1^\infty$</span> 型极限（如 <span class="math-tex">$\lim_{x\to +\infty}(\frac{\pi}{2}-\arctan x)^{\frac{1}{\ln x}}$</span>）</li></ul></div></div><div class="kv"><span class="k">验收方法</span><div class="v"><p>连续独立完成 6 道中档极限题（含 <span class="math-tex">$1^\infty$</span> 与根式差分），全对且单题不超过 4 分钟。</p></div></div><div class="kv"><span class="k">材料依据</span><div class="v muted"><p>笔记 1.5–1.7；2023–2024-1 B 卷第 7 题、历年真题高频</p></div></div></div></article><article class="card kp-card" id="kp-K03" data-id="K03" data-module="函数与极限" data-priority="高" data-default-status="学习中" data-search="k03 函数与极限 夹逼准则与单调有界准则（递推数列求极限） 高 面对 $n$ 项和极限优先识别夹逼准则（或定积分定义）；面对递推数列 $x_{n+1}=f(x_n)$ 按“数学归纳法证有界 + 作差/导数证单调 + 两边取极限解方程”三步走。 递推式两边取极限前 必须先证明极限存在 ；解出多个不动点时必须结合有界范围与首项符号舍去增根。 证明递推数列（如 $x_{n+1}=1+\frac{x_n}{1+x_n}$）收敛并求极限 用夹逼准则处理含最大项主导的 $n$ 次根号或求和极限 独立完成 2 道递推数列大题，步骤完整（有界、单调、舍根无遗漏）。 笔记 1.2.4、1.6.1、1.6.4；2023–2024-1 b 卷第 8 题"><div class="kp-top"><div class="kp-title-wrap"><span class="badge-id">K03</span><span class="pill">函数与极限</span><span class="pill prio-高">高优先</span><h3>夹逼准则与单调有界准则（递推数列求极限）</h3></div><div class="state-group" role="group" aria-label="掌握状态"><button type="button" class="state-btn" data-status="未掌握" aria-pressed="false">未掌握</button><button type="button" class="state-btn" data-status="掌握待测" aria-pressed="false">掌握待测</button><button type="button" class="state-btn" data-status="学习中" aria-pressed="false">学习中</button><button type="button" class="state-btn" data-status="薄弱" aria-pressed="false">薄弱</button><button type="button" class="state-btn" data-status="范围待核" aria-pressed="false">范围待核</button><button type="button" class="state-btn" data-status="已掌握" aria-pressed="false">已掌握</button></div></div><div class="kp-body"><div class="kv"><span class="k">核心概念</span><div class="v"><p>面对 <span class="math-tex">$n$</span> 项和极限优先识别夹逼准则（或定积分定义）；面对递推数列 <span class="math-tex">$x_{n+1}=f(x_n)$</span> 按“数学归纳法证有界 + 作差/导数证单调 + 两边取极限解方程”三步走。</p></div></div><div class="kv"><span class="k">适用条件</span><div class="v"><p>递推式两边取极限前<strong>必须先证明极限存在</strong>；解出多个不动点时必须结合有界范围与首项符号舍去增根。</p></div></div><div class="kv"><span class="k">前置编号</span><div class="v"><button type="button" class="ref-link" data-jump="kp-K01">K01</button></div></div><div class="kv"><span class="k">典型任务</span><div class="v"><ul><li>证明递推数列（如 <span class="math-tex">$x_{n+1}=1+\frac{x_n}{1+x_n}$</span>）收敛并求极限</li><li>用夹逼准则处理含最大项主导的 <span class="math-tex">$n$</span> 次根号或求和极限</li></ul></div></div><div class="kv"><span class="k">验收方法</span><div class="v"><p>独立完成 2 道递推数列大题，步骤完整（有界、单调、舍根无遗漏）。</p></div></div><div class="kv"><span class="k">材料依据</span><div class="v muted"><p>笔记 1.2.4、1.6.1、1.6.4；2023–2024-1 B 卷第 8 题</p></div></div></div></article><article class="card kp-card" id="kp-K04" data-id="K04" data-module="函数与极限" data-priority="高" data-default-status="学习中" data-search="k04 函数与极限 函数连续性、间断点分类与分段点连续性讨论 高 连续要求左极限 = 右极限 = 该点函数值；准确区分第一类间断点（可去、跳跃）与第二类间断点（无穷、振荡）。 分段函数分界点、含 $|x|$、$e^{1/x}$、$\arctan(1/x)$ 必须严格分左右极限考察。 讨论分段函数在分界点处的连续性并求待定参数 找出给定初等/分式函数的全部间断点并准确分类 独立完成 3 道含参连续性讨论与间断点分类题且零漏点。 笔记 1.8.1–1.8.5；2024–2025-1 a 卷第 9 题"><div class="kp-top"><div class="kp-title-wrap"><span class="badge-id">K04</span><span class="pill">函数与极限</span><span class="pill prio-高">高优先</span><h3>函数连续性、间断点分类与分段点连续性讨论</h3></div><div class="state-group" role="group" aria-label="掌握状态"><button type="button" class="state-btn" data-status="未掌握" aria-pressed="false">未掌握</button><button type="button" class="state-btn" data-status="掌握待测" aria-pressed="false">掌握待测</button><button type="button" class="state-btn" data-status="学习中" aria-pressed="false">学习中</button><button type="button" class="state-btn" data-status="薄弱" aria-pressed="false">薄弱</button><button type="button" class="state-btn" data-status="范围待核" aria-pressed="false">范围待核</button><button type="button" class="state-btn" data-status="已掌握" aria-pressed="false">已掌握</button></div></div><div class="kp-body"><div class="kv"><span class="k">核心概念</span><div class="v"><p>连续要求左极限 = 右极限 = 该点函数值；准确区分第一类间断点（可去、跳跃）与第二类间断点（无穷、振荡）。</p></div></div><div class="kv"><span class="k">适用条件</span><div class="v"><p>分段函数分界点、含 <span class="math-tex">$|x|$</span>、<span class="math-tex">$e^{1/x}$</span>、<span class="math-tex">$\arctan(1/x)$</span> 必须严格分左右极限考察。</p></div></div><div class="kv"><span class="k">前置编号</span><div class="v"><button type="button" class="ref-link" data-jump="kp-K02">K02</button></div></div><div class="kv"><span class="k">典型任务</span><div class="v"><ul><li>讨论分段函数在分界点处的连续性并求待定参数</li><li>找出给定初等/分式函数的全部间断点并准确分类</li></ul></div></div><div class="kv"><span class="k">验收方法</span><div class="v"><p>独立完成 3 道含参连续性讨论与间断点分类题且零漏点。</p></div></div><div class="kv"><span class="k">材料依据</span><div class="v muted"><p>笔记 1.8.1–1.8.5；2024–2025-1 A 卷第 9 题</p></div></div></div></article><article class="card kp-card" id="kp-K05" data-id="K05" data-module="函数与极限" data-priority="高" data-default-status="学习中" data-search="k05 函数与极限 闭区间上连续函数的性质与零点/介值定理证明 高 利用有界性、最值定理、零点定理与介值定理构造辅助函数，证明方程根的存在性或区间内函数值相等点（如弦长平移问题 $f(c)=f(c+\frac{b-a}{2})$）。 必须明确交代函数在 闭区间 $[a,b]$ 上连续；检验端点乘积 $f(a)f(b) \le 0$ 时别漏掉端点恰好为 0 的特殊情况。 构造 $f(x)=f(x+h)-f(x)$ 证明闭区间内等值点存在 结合介值定理证明含加权平均 $k_1 f(x_1)+k_2 f(x_2)=(k_1+k_2)f(\xi)$ 的存在性 独立完成 2 道介值/零点定理证明题，端点讨论严谨。 笔记 1.8.6–1.8.7；2023–2024-1 b 卷第 17 题"><div class="kp-top"><div class="kp-title-wrap"><span class="badge-id">K05</span><span class="pill">函数与极限</span><span class="pill prio-高">高优先</span><h3>闭区间上连续函数的性质与零点/介值定理证明</h3></div><div class="state-group" role="group" aria-label="掌握状态"><button type="button" class="state-btn" data-status="未掌握" aria-pressed="false">未掌握</button><button type="button" class="state-btn" data-status="掌握待测" aria-pressed="false">掌握待测</button><button type="button" class="state-btn" data-status="学习中" aria-pressed="false">学习中</button><button type="button" class="state-btn" data-status="薄弱" aria-pressed="false">薄弱</button><button type="button" class="state-btn" data-status="范围待核" aria-pressed="false">范围待核</button><button type="button" class="state-btn" data-status="已掌握" aria-pressed="false">已掌握</button></div></div><div class="kp-body"><div class="kv"><span class="k">核心概念</span><div class="v"><p>利用有界性、最值定理、零点定理与介值定理构造辅助函数，证明方程根的存在性或区间内函数值相等点（如弦长平移问题 <span class="math-tex">$f(c)=f(c+\frac{b-a}{2})$</span>）。</p></div></div><div class="kv"><span class="k">适用条件</span><div class="v"><p>必须明确交代函数在<strong>闭区间</strong> <span class="math-tex">$[a,b]$</span> 上连续；检验端点乘积 <span class="math-tex">$F(a)F(b) \le 0$</span> 时别漏掉端点恰好为 0 的特殊情况。</p></div></div><div class="kv"><span class="k">前置编号</span><div class="v"><button type="button" class="ref-link" data-jump="kp-K04">K04</button></div></div><div class="kv"><span class="k">典型任务</span><div class="v"><ul><li>构造 <span class="math-tex">$F(x)=f(x+h)-f(x)$</span> 证明闭区间内等值点存在</li><li>结合介值定理证明含加权平均 <span class="math-tex">$k_1 f(x_1)+k_2 f(x_2)=(k_1+k_2)f(\xi)$</span> 的存在性</li></ul></div></div><div class="kv"><span class="k">验收方法</span><div class="v"><p>独立完成 2 道介值/零点定理证明题，端点讨论严谨。</p></div></div><div class="kv"><span class="k">材料依据</span><div class="v muted"><p>笔记 1.8.6–1.8.7；2023–2024-1 B 卷第 17 题</p></div></div></div></article><article class="card kp-card" id="kp-K06" data-id="K06" data-module="导数与微分" data-priority="高" data-default-status="学习中" data-search="k06 导数与微分 导数定义、单侧导数、可导与连续关系及分段函数求参数 高 可导必连续（逆不成立）；分段点处判断可导必须先验连续，再用左右导数定义（或单侧极限存在时的导数极限定理）求 $f&#x27;_-(x_0)$ 与 $f&#x27;_+(x_0)$。 直接对分段表达式求导后代端点，仅在导函数单侧极限存在且函数在该点连续时有效；不放心时一律退回导数定义。 已知分段函数在 $x=0$ 可导，反求两个待定参数 $a,b$ 利用导数定义式配凑系数计算抽象函数极限 独立做对 3 道分段点可导求参及导数定义配凑题。 笔记 2.1.1–2.1.3；2023–2024-1 b 卷第 9 题"><div class="kp-top"><div class="kp-title-wrap"><span class="badge-id">K06</span><span class="pill">导数与微分</span><span class="pill prio-高">高优先</span><h3>导数定义、单侧导数、可导与连续关系及分段函数求参数</h3></div><div class="state-group" role="group" aria-label="掌握状态"><button type="button" class="state-btn" data-status="未掌握" aria-pressed="false">未掌握</button><button type="button" class="state-btn" data-status="掌握待测" aria-pressed="false">掌握待测</button><button type="button" class="state-btn" data-status="学习中" aria-pressed="false">学习中</button><button type="button" class="state-btn" data-status="薄弱" aria-pressed="false">薄弱</button><button type="button" class="state-btn" data-status="范围待核" aria-pressed="false">范围待核</button><button type="button" class="state-btn" data-status="已掌握" aria-pressed="false">已掌握</button></div></div><div class="kp-body"><div class="kv"><span class="k">核心概念</span><div class="v"><p>可导必连续（逆不成立）；分段点处判断可导必须先验连续，再用左右导数定义（或单侧极限存在时的导数极限定理）求 <span class="math-tex">$f'_-(x_0)$</span> 与 <span class="math-tex">$f'_+(x_0)$</span>。</p></div></div><div class="kv"><span class="k">适用条件</span><div class="v"><p>直接对分段表达式求导后代端点，仅在导函数单侧极限存在且函数在该点连续时有效；不放心时一律退回导数定义。</p></div></div><div class="kv"><span class="k">前置编号</span><div class="v"><button type="button" class="ref-link" data-jump="kp-K04">K04</button></div></div><div class="kv"><span class="k">典型任务</span><div class="v"><ul><li>已知分段函数在 <span class="math-tex">$x=0$</span> 可导，反求两个待定参数 <span class="math-tex">$a,b$</span></li><li>利用导数定义式配凑系数计算抽象函数极限</li></ul></div></div><div class="kv"><span class="k">验收方法</span><div class="v"><p>独立做对 3 道分段点可导求参及导数定义配凑题。</p></div></div><div class="kv"><span class="k">材料依据</span><div class="v muted"><p>笔记 2.1.1–2.1.3；2023–2024-1 B 卷第 9 题</p></div></div></div></article><article class="card kp-card" id="kp-K07" data-id="K07" data-module="导数与微分" data-priority="高" data-default-status="学习中" data-search="k07 导数与微分 基本求导公式、复合函数链式法则与反函数求导 高 熟记全部初等函数导数表，熟练多层复合函数链式求导以及反函数求导公式 $(f^{-1})&#x27;(y)=\frac{1}{f&#x27;(x)}$。 反函数求导结果需统一回代为目标自变量；抽象复合函数如 $f(\arctan\frac{1}{x})$ 注意逐层剥离符号。 计算含抽象函数 $f$ 与反三角/对数的多层复合导数 求给定单调函数的反函数在指定点的一阶及二阶导数 默写初等导数表无误，5 道复合/反函数求导限时 10 分钟全对。 笔记 2.2.1–2.2.3；2023–2024-1 b 卷第 2 题"><div class="kp-top"><div class="kp-title-wrap"><span class="badge-id">K07</span><span class="pill">导数与微分</span><span class="pill prio-高">高优先</span><h3>基本求导公式、复合函数链式法则与反函数求导</h3></div><div class="state-group" role="group" aria-label="掌握状态"><button type="button" class="state-btn" data-status="未掌握" aria-pressed="false">未掌握</button><button type="button" class="state-btn" data-status="掌握待测" aria-pressed="false">掌握待测</button><button type="button" class="state-btn" data-status="学习中" aria-pressed="false">学习中</button><button type="button" class="state-btn" data-status="薄弱" aria-pressed="false">薄弱</button><button type="button" class="state-btn" data-status="范围待核" aria-pressed="false">范围待核</button><button type="button" class="state-btn" data-status="已掌握" aria-pressed="false">已掌握</button></div></div><div class="kp-body"><div class="kv"><span class="k">核心概念</span><div class="v"><p>熟记全部初等函数导数表，熟练多层复合函数链式求导以及反函数求导公式 <span class="math-tex">$(f^{-1})'(y)=\frac{1}{f'(x)}$</span>。</p></div></div><div class="kv"><span class="k">适用条件</span><div class="v"><p>反函数求导结果需统一回代为目标自变量；抽象复合函数如 <span class="math-tex">$f(\arctan\frac{1}{x})$</span> 注意逐层剥离符号。</p></div></div><div class="kv"><span class="k">前置编号</span><div class="v"><button type="button" class="ref-link" data-jump="kp-K06">K06</button></div></div><div class="kv"><span class="k">典型任务</span><div class="v"><ul><li>计算含抽象函数 <span class="math-tex">$f$</span> 与反三角/对数的多层复合导数</li><li>求给定单调函数的反函数在指定点的一阶及二阶导数</li></ul></div></div><div class="kv"><span class="k">验收方法</span><div class="v"><p>默写初等导数表无误，5 道复合/反函数求导限时 10 分钟全对。</p></div></div><div class="kv"><span class="k">材料依据</span><div class="v muted"><p>笔记 2.2.1–2.2.3；2023–2024-1 B 卷第 2 题</p></div></div></div></article><article class="card kp-card" id="kp-K08" data-id="K08" data-module="导数与微分" data-priority="高" data-default-status="已掌握" data-search="k08 导数与微分 隐函数求导、对数求导法与微分形式不变性 高 隐函数方程两边对 $x$ 求导（视 $y=y(x)$）；幂指函数 $u(x)^{v(x)}$ 或连乘除分式先取自然对数再求导；利用 $dy = f&#x27;(x)dx$ 与一阶微分形式不变性快速求微分。 在具体点 $(x_0, y_0)$ 求导值时，求完一阶导即可直接代入数值，无需费力化简出 $y&#x27;$ 的显式表达式。 对含 $(1+x)^y = x^x$ 类隐式幂指方程求指定点处的 $dy/dx$ 求隐函数的一阶与二阶导数 独立完成 3 道隐函数/对数求导题（含二阶导），无漏乘 $y&#x27;$ 失误。 笔记 2.3.1–2.3.2、2.5.1–2.5.4；2023–2024-1 b 卷第 3 题"><div class="kp-top"><div class="kp-title-wrap"><span class="badge-id">K08</span><span class="pill">导数与微分</span><span class="pill prio-高">高优先</span><h3>隐函数求导、对数求导法与微分形式不变性</h3></div><div class="state-group" role="group" aria-label="掌握状态"><button type="button" class="state-btn" data-status="未掌握" aria-pressed="false">未掌握</button><button type="button" class="state-btn" data-status="掌握待测" aria-pressed="false">掌握待测</button><button type="button" class="state-btn" data-status="学习中" aria-pressed="false">学习中</button><button type="button" class="state-btn" data-status="薄弱" aria-pressed="false">薄弱</button><button type="button" class="state-btn" data-status="范围待核" aria-pressed="false">范围待核</button><button type="button" class="state-btn" data-status="已掌握" aria-pressed="false">已掌握</button></div></div><div class="kp-body"><div class="kv"><span class="k">核心概念</span><div class="v"><p>隐函数方程两边对 <span class="math-tex">$x$</span> 求导（视 <span class="math-tex">$y=y(x)$</span>）；幂指函数 <span class="math-tex">$u(x)^{v(x)}$</span> 或连乘除分式先取自然对数再求导；利用 <span class="math-tex">$dy = f'(x)dx$</span> 与一阶微分形式不变性快速求微分。</p></div></div><div class="kv"><span class="k">适用条件</span><div class="v"><p>在具体点 <span class="math-tex">$(x_0, y_0)$</span> 求导值时，求完一阶导即可直接代入数值，无需费力化简出 <span class="math-tex">$y'$</span> 的显式表达式。</p></div></div><div class="kv"><span class="k">前置编号</span><div class="v"><button type="button" class="ref-link" data-jump="kp-K07">K07</button></div></div><div class="kv"><span class="k">典型任务</span><div class="v"><ul><li>对含 <span class="math-tex">$(1+x)^y = x^x$</span> 类隐式幂指方程求指定点处的 <span class="math-tex">$dy/dx$</span></li><li>求隐函数的一阶与二阶导数</li></ul></div></div><div class="kv"><span class="k">验收方法</span><div class="v"><p>独立完成 3 道隐函数/对数求导题（含二阶导），无漏乘 <span class="math-tex">$y'$</span> 失误。</p></div></div><div class="kv"><span class="k">材料依据</span><div class="v muted"><p>笔记 2.3.1–2.3.2、2.5.1–2.5.4；2023–2024-1 B 卷第 3 题</p></div></div></div></article><article class="card kp-card" id="kp-K09" data-id="K09" data-module="导数与微分" data-priority="高" data-default-status="学习中" data-search="k09 导数与微分 参数方程与极坐标曲线的一阶、二阶导数及切线方程 高 参数方程 $\frac{dy}{dx}=\frac{y&#x27;_t}{x&#x27;_t}$，二阶导 $\frac{d^2y}{dx^2}=\frac{d(y&#x27;_x)/dt}{x&#x27;_t}$；极坐标 $r=r(\theta)$ 转化为 $x=r(\theta)\cos\theta, y=r(\theta)\sin\theta$ 后套用参数方程求切线斜率。 求参数方程二阶导时 最易漏除以 $x&#x27;(t)$ ；极坐标切线需注意题目是否要求直角坐标形式。 计算摆线、星形线、含 $\ln(t+\sqrt{1+t^2})$ 等参数方程在指定点的 $\frac{d^2y}{dx^2}$ 求极坐标曲线（如三叶玫瑰线 $r=a\sin 3\theta$）指定点的直角坐标切线方程 连续独立做对 4 道参数方程二阶导与极坐标切线真题，零符号/漏项失误。 笔记 2.3.3；2024–2025-1 a 卷第 10 题、2023–2024-1 b 卷第 10 题、2021–2022/2022–2023 b 卷（超高频）"><div class="kp-top"><div class="kp-title-wrap"><span class="badge-id">K09</span><span class="pill">导数与微分</span><span class="pill prio-高">高优先</span><h3>参数方程与极坐标曲线的一阶、二阶导数及切线方程</h3></div><div class="state-group" role="group" aria-label="掌握状态"><button type="button" class="state-btn" data-status="未掌握" aria-pressed="false">未掌握</button><button type="button" class="state-btn" data-status="掌握待测" aria-pressed="false">掌握待测</button><button type="button" class="state-btn" data-status="学习中" aria-pressed="false">学习中</button><button type="button" class="state-btn" data-status="薄弱" aria-pressed="false">薄弱</button><button type="button" class="state-btn" data-status="范围待核" aria-pressed="false">范围待核</button><button type="button" class="state-btn" data-status="已掌握" aria-pressed="false">已掌握</button></div></div><div class="kp-body"><div class="kv"><span class="k">核心概念</span><div class="v"><p>参数方程 <span class="math-tex">$\frac{dy}{dx}=\frac{y'_t}{x'_t}$</span>，二阶导 <span class="math-tex">$\frac{d^2y}{dx^2}=\frac{d(y'_x)/dt}{x'_t}$</span>；极坐标 <span class="math-tex">$r=r(\theta)$</span> 转化为 <span class="math-tex">$x=r(\theta)\cos\theta, y=r(\theta)\sin\theta$</span> 后套用参数方程求切线斜率。</p></div></div><div class="kv"><span class="k">适用条件</span><div class="v"><p>求参数方程二阶导时<strong>最易漏除以 <span class="math-tex">$x'(t)$</span></strong>；极坐标切线需注意题目是否要求直角坐标形式。</p></div></div><div class="kv"><span class="k">前置编号</span><div class="v"><button type="button" class="ref-link" data-jump="kp-K07">K07</button></div></div><div class="kv"><span class="k">典型任务</span><div class="v"><ul><li>计算摆线、星形线、含 <span class="math-tex">$\ln(t+\sqrt{1+t^2})$</span> 等参数方程在指定点的 <span class="math-tex">$\frac{d^2y}{dx^2}$</span></li><li>求极坐标曲线（如三叶玫瑰线 <span class="math-tex">$r=a\sin 3\theta$</span>）指定点的直角坐标切线方程</li></ul></div></div><div class="kv"><span class="k">验收方法</span><div class="v"><p>连续独立做对 4 道参数方程二阶导与极坐标切线真题，零符号/漏项失误。</p></div></div><div class="kv"><span class="k">材料依据</span><div class="v muted"><p>笔记 2.3.3；2024–2025-1 A 卷第 10 题、2023–2024-1 B 卷第 10 题、2021–2022/2022–2023 B 卷（超高频）</p></div></div></div></article><article class="card kp-card" id="kp-K10" data-id="K10" data-module="导数与微分" data-priority="中" data-default-status="学习中" data-search="k10 导数与微分 高阶导数与莱布尼茨公式 中 熟记 $e^{ax}, \sin(ax+b), \ln(ax+b), (1+x)^\alpha$ 的 $n$ 阶导数公式；乘积 $u\cdot v$ 的 $n$ 阶导数用莱布尼茨公式 $(uv)^{(n)}=\sum_{k=0}^n c_n^k u^{(k)}v^{(n-k)}$；有理分式先拆部分分式再求 $n$ 阶导。 用莱布尼茨公式时通常把 低次多项式 设为 $u$，使其高阶导数在有限项后截断为 0。 用莱布尼茨公式求 $x^2 e^{2x}$ 或 $x^2\ln(1+x)$ 在 $x=0$ 处的 $n$ 阶导数 结合泰勒展开系数反求高阶导数值 $f^{(n)}(0)$ 独立完成 3 道高阶导数题（含部分分式拆解与莱布尼茨截断）。 笔记 2.4.1–2.4.4；历年真题填空/解答常考"><div class="kp-top"><div class="kp-title-wrap"><span class="badge-id">K10</span><span class="pill">导数与微分</span><span class="pill prio-中">中优先</span><h3>高阶导数与莱布尼茨公式</h3></div><div class="state-group" role="group" aria-label="掌握状态"><button type="button" class="state-btn" data-status="未掌握" aria-pressed="false">未掌握</button><button type="button" class="state-btn" data-status="掌握待测" aria-pressed="false">掌握待测</button><button type="button" class="state-btn" data-status="学习中" aria-pressed="false">学习中</button><button type="button" class="state-btn" data-status="薄弱" aria-pressed="false">薄弱</button><button type="button" class="state-btn" data-status="范围待核" aria-pressed="false">范围待核</button><button type="button" class="state-btn" data-status="已掌握" aria-pressed="false">已掌握</button></div></div><div class="kp-body"><div class="kv"><span class="k">核心概念</span><div class="v"><p>熟记 <span class="math-tex">$e^{ax}, \sin(ax+b), \ln(ax+b), (1+x)^\alpha$</span> 的 <span class="math-tex">$n$</span> 阶导数公式；乘积 <span class="math-tex">$u\cdot v$</span> 的 <span class="math-tex">$n$</span> 阶导数用莱布尼茨公式 <span class="math-tex">$(uv)^{(n)}=\sum_{k=0}^n C_n^k u^{(k)}v^{(n-k)}$</span>；有理分式先拆部分分式再求 <span class="math-tex">$n$</span> 阶导。</p></div></div><div class="kv"><span class="k">适用条件</span><div class="v"><p>用莱布尼茨公式时通常把<strong>低次多项式</strong>设为 <span class="math-tex">$u$</span>，使其高阶导数在有限项后截断为 0。</p></div></div><div class="kv"><span class="k">前置编号</span><div class="v"><button type="button" class="ref-link" data-jump="kp-K07">K07</button></div></div><div class="kv"><span class="k">典型任务</span><div class="v"><ul><li>用莱布尼茨公式求 <span class="math-tex">$x^2 e^{2x}$</span> 或 <span class="math-tex">$x^2\ln(1+x)$</span> 在 <span class="math-tex">$x=0$</span> 处的 <span class="math-tex">$n$</span> 阶导数</li><li>结合泰勒展开系数反求高阶导数值 <span class="math-tex">$f^{(n)}(0)$</span></li></ul></div></div><div class="kv"><span class="k">验收方法</span><div class="v"><p>独立完成 3 道高阶导数题（含部分分式拆解与莱布尼茨截断）。</p></div></div><div class="kv"><span class="k">材料依据</span><div class="v muted"><p>笔记 2.4.1–2.4.4；历年真题填空/解答常考</p></div></div></div></article><article class="card kp-card" id="kp-K11" data-id="K11" data-module="中值定理与导数应用" data-priority="高" data-default-status="学习中" data-search="k11 中值定理与导数应用 【补笔记缺口】洛必达法则与七类未定式综合求极限 高 将 $0\cdot\infty, \infty-\infty, 0^0, 1^\infty, \infty^0$ 统一化为 $0/0$ 或 $\infty/\infty$ 后上下分别求导；优先与等价无穷小、非零因子先行代入结合简化。 必须检验：① 是否仍为 $0/0$ 或 $\infty/\infty$；② 求导后极限存在或为 $\infty$（若振荡不存在则不能反推原极限不存在，如 $\frac{x+\sin x}{x}$）。 综合运用洛必达法则与变限积分求导计算极限 识别洛必达失效或死循环情形，及时改用泰勒展开或抓大头 补全核心条件笔记后，独立做对 4 道易错未定式极限（含 1 道洛必达失效反例）。 教学日历 3-2（个人笔记缺失，将在 d005 补齐）；2023–2024-1 b 卷第 11 题"><div class="kp-top"><div class="kp-title-wrap"><span class="badge-id">K11</span><span class="pill">中值定理与导数应用</span><span class="pill prio-高">高优先</span><h3>【补笔记缺口】洛必达法则与七类未定式综合求极限</h3></div><div class="state-group" role="group" aria-label="掌握状态"><button type="button" class="state-btn" data-status="未掌握" aria-pressed="false">未掌握</button><button type="button" class="state-btn" data-status="掌握待测" aria-pressed="false">掌握待测</button><button type="button" class="state-btn" data-status="学习中" aria-pressed="false">学习中</button><button type="button" class="state-btn" data-status="薄弱" aria-pressed="false">薄弱</button><button type="button" class="state-btn" data-status="范围待核" aria-pressed="false">范围待核</button><button type="button" class="state-btn" data-status="已掌握" aria-pressed="false">已掌握</button></div></div><div class="kp-body"><div class="kv"><span class="k">核心概念</span><div class="v"><p>将 <span class="math-tex">$0\cdot\infty, \infty-\infty, 0^0, 1^\infty, \infty^0$</span> 统一化为 <span class="math-tex">$0/0$</span> 或 <span class="math-tex">$\infty/\infty$</span> 后上下分别求导；优先与等价无穷小、非零因子先行代入结合简化。</p></div></div><div class="kv"><span class="k">适用条件</span><div class="v"><p>必须检验：① 是否仍为 <span class="math-tex">$0/0$</span> 或 <span class="math-tex">$\infty/\infty$</span>；② 求导后极限存在或为 <span class="math-tex">$\infty$</span>（若振荡不存在则不能反推原极限不存在，如 <span class="math-tex">$\frac{x+\sin x}{x}$</span>）。</p></div></div><div class="kv"><span class="k">前置编号</span><div class="v"><button type="button" class="ref-link" data-jump="kp-K02">K02</button> <button type="button" class="ref-link" data-jump="kp-K07">K07</button></div></div><div class="kv"><span class="k">典型任务</span><div class="v"><ul><li>综合运用洛必达法则与变限积分求导计算极限</li><li>识别洛必达失效或死循环情形，及时改用泰勒展开或抓大头</li></ul></div></div><div class="kv"><span class="k">验收方法</span><div class="v"><p>补全核心条件笔记后，独立做对 4 道易错未定式极限（含 1 道洛必达失效反例）。</p></div></div><div class="kv"><span class="k">材料依据</span><div class="v muted"><p>教学日历 3-2（个人笔记缺失，将在 D005 补齐）；2023–2024-1 B 卷第 11 题</p></div></div></div></article><article class="card kp-card" id="kp-K12" data-id="K12" data-module="中值定理与导数应用" data-priority="高" data-default-status="掌握待测" data-search="k12 中值定理与导数应用 罗尔、拉格朗日、柯西中值定理与辅助函数构造（冲 90+ 核心） 高 掌握三大中值定理的几何直觉与条件链（闭区间连续、开区间可导）；熟练通过微分方程逆推/还原法构造罗尔辅助函数（如 $f&#x27;+g&#x27;f \to f e^g$、$x f&#x27;+n f \to x^n f$），以及双中值（分段/先柯西后拉格朗日）证明策略。 证题时必须写清辅助函数在闭区间连续、开区间可导及端点值相等；出现两个不同中值 $\xi, \eta$ 时优先考虑分拆区间或对两函数分别用拉格朗日。 用还原法构造辅助函数证明含 $f&#x27;(\xi)$ 与 $f(\xi)$ 的等式 用拉格朗日中值定理证明函数不等式（如 $\frac{x}{1+x}&lt;\ln(1+x)&lt;x$） 不看提示独立完成 3 道华工真题难度的中值定理证明题。 笔记 3.1.1–3.1.5；历年真题证明压轴高频"><div class="kp-top"><div class="kp-title-wrap"><span class="badge-id">K12</span><span class="pill">中值定理与导数应用</span><span class="pill prio-高">高优先</span><h3>罗尔、拉格朗日、柯西中值定理与辅助函数构造（冲 90+ 核心）</h3></div><div class="state-group" role="group" aria-label="掌握状态"><button type="button" class="state-btn" data-status="未掌握" aria-pressed="false">未掌握</button><button type="button" class="state-btn" data-status="掌握待测" aria-pressed="false">掌握待测</button><button type="button" class="state-btn" data-status="学习中" aria-pressed="false">学习中</button><button type="button" class="state-btn" data-status="薄弱" aria-pressed="false">薄弱</button><button type="button" class="state-btn" data-status="范围待核" aria-pressed="false">范围待核</button><button type="button" class="state-btn" data-status="已掌握" aria-pressed="false">已掌握</button></div></div><div class="kp-body"><div class="kv"><span class="k">核心概念</span><div class="v"><p>掌握三大中值定理的几何直觉与条件链（闭区间连续、开区间可导）；熟练通过微分方程逆推/还原法构造罗尔辅助函数（如 <span class="math-tex">$f'+g'f \to f e^g$</span>、<span class="math-tex">$x f'+n f \to x^n f$</span>），以及双中值（分段/先柯西后拉格朗日）证明策略。</p></div></div><div class="kv"><span class="k">适用条件</span><div class="v"><p>证题时必须写清辅助函数在闭区间连续、开区间可导及端点值相等；出现两个不同中值 <span class="math-tex">$\xi, \eta$</span> 时优先考虑分拆区间或对两函数分别用拉格朗日。</p></div></div><div class="kv"><span class="k">前置编号</span><div class="v"><button type="button" class="ref-link" data-jump="kp-K05">K05</button> <button type="button" class="ref-link" data-jump="kp-K06">K06</button></div></div><div class="kv"><span class="k">典型任务</span><div class="v"><ul><li>用还原法构造辅助函数证明含 <span class="math-tex">$f'(\xi)$</span> 与 <span class="math-tex">$f(\xi)$</span> 的等式</li><li>用拉格朗日中值定理证明函数不等式（如 <span class="math-tex">$\frac{x}{1+x}&lt;\ln(1+x)&lt;x$</span>）</li></ul></div></div><div class="kv"><span class="k">验收方法</span><div class="v"><p>不看提示独立完成 3 道华工真题难度的中值定理证明题。</p></div></div><div class="kv"><span class="k">材料依据</span><div class="v muted"><p>笔记 3.1.1–3.1.5；历年真题证明压轴高频</p></div></div></div></article><article class="card kp-card" id="kp-K13" data-id="K13" data-module="中值定理与导数应用" data-priority="高" data-default-status="学习中" data-search="k13 中值定理与导数应用 泰勒公式（皮亚诺/拉格朗日余项）求极限、高阶导与证明 高 熟背 $e^x, \sin x, \cos x, \ln(1+x), (1+x)^\alpha, \arctan x, \tan x$ 的麦克劳林展开；求极限用 皮亚诺余项 按“上下同阶”原则展开；证明含二阶及以上导数等式/不等式用 拉格朗日余项 在区间端点或中点展开。 展开阶数必须匹配分母最低阶，避免多算浪费时间或少算丢主部；拉格朗日余项证明需注意在哪个点展开能消去一阶导数（如在 $x=0$ 展开 $f(a)$ 与 $f(-a)$ 相加消去 $f&#x27;(0)$）。 用泰勒展开速算含 $\ln(1+x)-\sin x+\frac{x^2}{2}$ 类高阶抵消极限 用带拉格朗日余项的泰勒公式证明二阶导数中值等式（如 $f&#x27;&#x27;(\xi)=\frac{1}{a^2}[f(a)+f(-a)]$） 独立完成 2 道泰勒极限题 + 2 道二阶导数泰勒证明真题。 笔记 3.3.1–3.3.6；2024–2025-1 a 卷第 8 题、2023–2024-1 b 卷第 18 题、2021–2022-1 b 卷第 10 题"><div class="kp-top"><div class="kp-title-wrap"><span class="badge-id">K13</span><span class="pill">中值定理与导数应用</span><span class="pill prio-高">高优先</span><h3>泰勒公式（皮亚诺/拉格朗日余项）求极限、高阶导与证明</h3></div><div class="state-group" role="group" aria-label="掌握状态"><button type="button" class="state-btn" data-status="未掌握" aria-pressed="false">未掌握</button><button type="button" class="state-btn" data-status="掌握待测" aria-pressed="false">掌握待测</button><button type="button" class="state-btn" data-status="学习中" aria-pressed="false">学习中</button><button type="button" class="state-btn" data-status="薄弱" aria-pressed="false">薄弱</button><button type="button" class="state-btn" data-status="范围待核" aria-pressed="false">范围待核</button><button type="button" class="state-btn" data-status="已掌握" aria-pressed="false">已掌握</button></div></div><div class="kp-body"><div class="kv"><span class="k">核心概念</span><div class="v"><p>熟背 <span class="math-tex">$e^x, \sin x, \cos x, \ln(1+x), (1+x)^\alpha, \arctan x, \tan x$</span> 的麦克劳林展开；求极限用<strong>皮亚诺余项</strong>按“上下同阶”原则展开；证明含二阶及以上导数等式/不等式用<strong>拉格朗日余项</strong>在区间端点或中点展开。</p></div></div><div class="kv"><span class="k">适用条件</span><div class="v"><p>展开阶数必须匹配分母最低阶，避免多算浪费时间或少算丢主部；拉格朗日余项证明需注意在哪个点展开能消去一阶导数（如在 <span class="math-tex">$x=0$</span> 展开 <span class="math-tex">$f(a)$</span> 与 <span class="math-tex">$f(-a)$</span> 相加消去 <span class="math-tex">$f'(0)$</span>）。</p></div></div><div class="kv"><span class="k">前置编号</span><div class="v"><button type="button" class="ref-link" data-jump="kp-K10">K10</button> <button type="button" class="ref-link" data-jump="kp-K12">K12</button></div></div><div class="kv"><span class="k">典型任务</span><div class="v"><ul><li>用泰勒展开速算含 <span class="math-tex">$\ln(1+x)-\sin x+\frac{x^2}{2}$</span> 类高阶抵消极限</li><li>用带拉格朗日余项的泰勒公式证明二阶导数中值等式（如 <span class="math-tex">$f''(\xi)=\frac{1}{a^2}[f(a)+f(-a)]$</span>）</li></ul></div></div><div class="kv"><span class="k">验收方法</span><div class="v"><p>独立完成 2 道泰勒极限题 + 2 道二阶导数泰勒证明真题。</p></div></div><div class="kv"><span class="k">材料依据</span><div class="v muted"><p>笔记 3.3.1–3.3.6；2024–2025-1 A 卷第 8 题、2023–2024-1 B 卷第 18 题、2021–2022-1 B 卷第 10 题</p></div></div></div></article><article class="card kp-card" id="kp-K14" data-id="K14" data-module="中值定理与导数应用" data-priority="高" data-default-status="学习中" data-search="k14 中值定理与导数应用 【补笔记缺口】单调性、极值与最值应用、凹凸性与渐近线作图 高 用 $f&#x27;(x)$ 判单调与极值（别忘不可导点）、$f&#x27;&#x27;(x)$ 判凹凸与拐点；掌握水平、铅直、斜渐近线（$k=\lim\frac{f(x)}{x}, b=\lim(f(x)-kx)$）的完整求法；建立实际几何/物理最值模型并论证唯一驻点即最值。 驻点与不可导点都可能是极值/拐点候选；斜渐近线需区分 $x\to +\infty$ 与 $x\to -\infty$。 求有理/无理函数的全部渐近线并规范列表作图（如 $y=\frac{(x+1)^3}{(x-1)^2}$） 解几何最值应用题（球内接最大圆锥、旋转体体积最值等） 补全缺口后独立完成 1 道完整作图真题 + 2 道最值应用真题。 教学日历 3-4/3-5/3-6（个人笔记缺 3.4 与渐近线作图，将在 d008 补齐）；2021–2022-1 b 卷第 5 题、2022–2023-1 b 卷第 10/12 题"><div class="kp-top"><div class="kp-title-wrap"><span class="badge-id">K14</span><span class="pill">中值定理与导数应用</span><span class="pill prio-高">高优先</span><h3>【补笔记缺口】单调性、极值与最值应用、凹凸性与渐近线作图</h3></div><div class="state-group" role="group" aria-label="掌握状态"><button type="button" class="state-btn" data-status="未掌握" aria-pressed="false">未掌握</button><button type="button" class="state-btn" data-status="掌握待测" aria-pressed="false">掌握待测</button><button type="button" class="state-btn" data-status="学习中" aria-pressed="false">学习中</button><button type="button" class="state-btn" data-status="薄弱" aria-pressed="false">薄弱</button><button type="button" class="state-btn" data-status="范围待核" aria-pressed="false">范围待核</button><button type="button" class="state-btn" data-status="已掌握" aria-pressed="false">已掌握</button></div></div><div class="kp-body"><div class="kv"><span class="k">核心概念</span><div class="v"><p>用 <span class="math-tex">$f'(x)$</span> 判单调与极值（别忘不可导点）、<span class="math-tex">$f''(x)$</span> 判凹凸与拐点；掌握水平、铅直、斜渐近线（<span class="math-tex">$k=\lim\frac{f(x)}{x}, b=\lim(f(x)-kx)$</span>）的完整求法；建立实际几何/物理最值模型并论证唯一驻点即最值。</p></div></div><div class="kv"><span class="k">适用条件</span><div class="v"><p>驻点与不可导点都可能是极值/拐点候选；斜渐近线需区分 <span class="math-tex">$x\to +\infty$</span> 与 <span class="math-tex">$x\to -\infty$</span>。</p></div></div><div class="kv"><span class="k">前置编号</span><div class="v"><button type="button" class="ref-link" data-jump="kp-K11">K11</button> <button type="button" class="ref-link" data-jump="kp-K12">K12</button></div></div><div class="kv"><span class="k">典型任务</span><div class="v"><ul><li>求有理/无理函数的全部渐近线并规范列表作图（如 <span class="math-tex">$y=\frac{(x+1)^3}{(x-1)^2}$</span>）</li><li>解几何最值应用题（球内接最大圆锥、旋转体体积最值等）</li></ul></div></div><div class="kv"><span class="k">验收方法</span><div class="v"><p>补全缺口后独立完成 1 道完整作图真题 + 2 道最值应用真题。</p></div></div><div class="kv"><span class="k">材料依据</span><div class="v muted"><p>教学日历 3-4/3-5/3-6（个人笔记缺 3.4 与渐近线作图，将在 D008 补齐）；2021–2022-1 B 卷第 5 题、2022–2023-1 B 卷第 10/12 题</p></div></div></div></article><article class="card kp-card" id="kp-K15" data-id="K15" data-module="中值定理与导数应用" data-priority="中" data-default-status="学习中" data-search="k15 中值定理与导数应用 平面曲线的曲率、曲率圆与曲率半径 中 熟记直角坐标曲率公式 $k=\frac{|y&#x27;&#x27;|}{(1+y&#x27;^2)^{3/2}}$ 与参数方程曲率公式 $k=\frac{|x&#x27;y&#x27;&#x27;-x&#x27;&#x27;y&#x27;|}{(x&#x27;^2+y&#x27;^2)^{3/2}}$，以及曲率半径 $r=1/k$、曲率圆方程与切点/半径的互推。 已知曲率圆方程反求曲率时，只需配出标准圆方程读出半径 $r$，立得 $k=1/r$，无需反求抛物线系数。 由曲率圆方程反推某点曲率或由曲线方程求指定点曲率圆 求曲线曲率取得最大值的点 独立做对 3 道曲率与曲率圆计算题（含反推题）。 笔记 3.6.1–3.6.5；2023–2024-1 b 卷第 4 题"><div class="kp-top"><div class="kp-title-wrap"><span class="badge-id">K15</span><span class="pill">中值定理与导数应用</span><span class="pill prio-中">中优先</span><h3>平面曲线的曲率、曲率圆与曲率半径</h3></div><div class="state-group" role="group" aria-label="掌握状态"><button type="button" class="state-btn" data-status="未掌握" aria-pressed="false">未掌握</button><button type="button" class="state-btn" data-status="掌握待测" aria-pressed="false">掌握待测</button><button type="button" class="state-btn" data-status="学习中" aria-pressed="false">学习中</button><button type="button" class="state-btn" data-status="薄弱" aria-pressed="false">薄弱</button><button type="button" class="state-btn" data-status="范围待核" aria-pressed="false">范围待核</button><button type="button" class="state-btn" data-status="已掌握" aria-pressed="false">已掌握</button></div></div><div class="kp-body"><div class="kv"><span class="k">核心概念</span><div class="v"><p>熟记直角坐标曲率公式 <span class="math-tex">$K=\frac{|y''|}{(1+y'^2)^{3/2}}$</span> 与参数方程曲率公式 <span class="math-tex">$K=\frac{|x'y''-x''y'|}{(x'^2+y'^2)^{3/2}}$</span>，以及曲率半径 <span class="math-tex">$R=1/K$</span>、曲率圆方程与切点/半径的互推。</p></div></div><div class="kv"><span class="k">适用条件</span><div class="v"><p>已知曲率圆方程反求曲率时，只需配出标准圆方程读出半径 <span class="math-tex">$R$</span>，立得 <span class="math-tex">$K=1/R$</span>，无需反求抛物线系数。</p></div></div><div class="kv"><span class="k">前置编号</span><div class="v"><button type="button" class="ref-link" data-jump="kp-K09">K09</button></div></div><div class="kv"><span class="k">典型任务</span><div class="v"><ul><li>由曲率圆方程反推某点曲率或由曲线方程求指定点曲率圆</li><li>求曲线曲率取得最大值的点</li></ul></div></div><div class="kv"><span class="k">验收方法</span><div class="v"><p>独立做对 3 道曲率与曲率圆计算题（含反推题）。</p></div></div><div class="kv"><span class="k">材料依据</span><div class="v muted"><p>笔记 3.6.1–3.6.5；2023–2024-1 B 卷第 4 题</p></div></div></div></article><article class="card kp-card" id="kp-K16" data-id="K16" data-module="不定积分" data-priority="高" data-default-status="学习中" data-search="k16 不定积分 【补笔记缺口】基本积分表与第一换元积分法（凑微分） 高 熟记 24 个基本积分公式，能够一眼识别常见凑微分结构（$f(ax+b)$、$x^{n-1}dx \to d(x^n)$、$\frac{dx}{x}\to d(\ln x)$、$\frac{dx}{\cos^2 x}\to d(\tan x)$、$\frac{dx}{1+x^2}\to d(\arctan x)$）。 不定积分结果末尾 必须带常数 $+c$ ；对数结果注意绝对值 $\ln|u|$。 无查表默写全部常用积分公式并 10 分钟内刷完 10 道凑微分基础题 把分段函数或含已知 $f&#x27;(x)$ 的原函数拼接连续（确定各段常数关系） 默写公式全对，10 道凑微分题正确率 100% 且均通过求导验算。 笔记 4.1.1（缺第一换元单独笔记，将在 d009 补齐）；2021–2022-1 b 卷第 7 题"><div class="kp-top"><div class="kp-title-wrap"><span class="badge-id">K16</span><span class="pill">不定积分</span><span class="pill prio-高">高优先</span><h3>【补笔记缺口】基本积分表与第一换元积分法（凑微分）</h3></div><div class="state-group" role="group" aria-label="掌握状态"><button type="button" class="state-btn" data-status="未掌握" aria-pressed="false">未掌握</button><button type="button" class="state-btn" data-status="掌握待测" aria-pressed="false">掌握待测</button><button type="button" class="state-btn" data-status="学习中" aria-pressed="false">学习中</button><button type="button" class="state-btn" data-status="薄弱" aria-pressed="false">薄弱</button><button type="button" class="state-btn" data-status="范围待核" aria-pressed="false">范围待核</button><button type="button" class="state-btn" data-status="已掌握" aria-pressed="false">已掌握</button></div></div><div class="kp-body"><div class="kv"><span class="k">核心概念</span><div class="v"><p>熟记 24 个基本积分公式，能够一眼识别常见凑微分结构（<span class="math-tex">$f(ax+b)$</span>、<span class="math-tex">$x^{n-1}dx \to d(x^n)$</span>、<span class="math-tex">$\frac{dx}{x}\to d(\ln x)$</span>、<span class="math-tex">$\frac{dx}{\cos^2 x}\to d(\tan x)$</span>、<span class="math-tex">$\frac{dx}{1+x^2}\to d(\arctan x)$</span>）。</p></div></div><div class="kv"><span class="k">适用条件</span><div class="v"><p>不定积分结果末尾<strong>必须带常数 <span class="math-tex">$+C$</span></strong>；对数结果注意绝对值 <span class="math-tex">$\ln|u|$</span>。</p></div></div><div class="kv"><span class="k">前置编号</span><div class="v"><button type="button" class="ref-link" data-jump="kp-K07">K07</button></div></div><div class="kv"><span class="k">典型任务</span><div class="v"><ul><li>无查表默写全部常用积分公式并 10 分钟内刷完 10 道凑微分基础题</li><li>把分段函数或含已知 <span class="math-tex">$f'(x)$</span> 的原函数拼接连续（确定各段常数关系）</li></ul></div></div><div class="kv"><span class="k">验收方法</span><div class="v"><p>默写公式全对，10 道凑微分题正确率 100% 且均通过求导验算。</p></div></div><div class="kv"><span class="k">材料依据</span><div class="v muted"><p>笔记 4.1.1（缺第一换元单独笔记，将在 D009 补齐）；2021–2022-1 B 卷第 7 题</p></div></div></div></article><article class="card kp-card" id="kp-K17" data-id="K17" data-module="不定积分" data-priority="高" data-default-status="掌握待测" data-search="k17 不定积分 第二换元积分法（三角/根式/倒代换）与分部积分法 高 针对 $\sqrt{a^2-x^2}, \sqrt{a^2+x^2}, \sqrt{x^2-a^2}$ 及 $(x^2+a^2)^2$ 熟练使用三角代换，针对 $\sqrt[n]{ax+b}$ 用去根号代换；分部积分按“反对幂三指”选 $u$，掌握循环分部与消去技巧。 不定积分做完换元后 必须画直角三角形或反解回原变量 $x$ ，不能停留在中间变量 $t$。 计算 $\int \frac{dx}{(x^2+4)^2}$、$\int \frac{\arcsin x}{\sqrt{1-x}}dx$ 等真题同源积分 结合变量代换求解如“已知 $f(\ln x)=\frac{\ln(1+x)}{x}$，求 $\int f(x)dx$”类综合题 从同步练习册与真题中独立完成 8 道换元/分部综合题，求导验算全对。 笔记 4.2.1–4.3.1；2024–2025-1 a 卷第 11 题、2023–2024-1 b 卷第 12–13 题"><div class="kp-top"><div class="kp-title-wrap"><span class="badge-id">K17</span><span class="pill">不定积分</span><span class="pill prio-高">高优先</span><h3>第二换元积分法（三角/根式/倒代换）与分部积分法</h3></div><div class="state-group" role="group" aria-label="掌握状态"><button type="button" class="state-btn" data-status="未掌握" aria-pressed="false">未掌握</button><button type="button" class="state-btn" data-status="掌握待测" aria-pressed="false">掌握待测</button><button type="button" class="state-btn" data-status="学习中" aria-pressed="false">学习中</button><button type="button" class="state-btn" data-status="薄弱" aria-pressed="false">薄弱</button><button type="button" class="state-btn" data-status="范围待核" aria-pressed="false">范围待核</button><button type="button" class="state-btn" data-status="已掌握" aria-pressed="false">已掌握</button></div></div><div class="kp-body"><div class="kv"><span class="k">核心概念</span><div class="v"><p>针对 <span class="math-tex">$\sqrt{a^2-x^2}, \sqrt{a^2+x^2}, \sqrt{x^2-a^2}$</span> 及 <span class="math-tex">$(x^2+a^2)^2$</span> 熟练使用三角代换，针对 <span class="math-tex">$\sqrt[n]{ax+b}$</span> 用去根号代换；分部积分按“反对幂三指”选 <span class="math-tex">$u$</span>，掌握循环分部与消去技巧。</p></div></div><div class="kv"><span class="k">适用条件</span><div class="v"><p>不定积分做完换元后<strong>必须画直角三角形或反解回原变量 <span class="math-tex">$x$</span></strong>，不能停留在中间变量 <span class="math-tex">$t$</span>。</p></div></div><div class="kv"><span class="k">前置编号</span><div class="v"><button type="button" class="ref-link" data-jump="kp-K16">K16</button></div></div><div class="kv"><span class="k">典型任务</span><div class="v"><ul><li>计算 <span class="math-tex">$\int \frac{dx}{(x^2+4)^2}$</span>、<span class="math-tex">$\int \frac{\arcsin x}{\sqrt{1-x}}dx$</span> 等真题同源积分</li><li>结合变量代换求解如“已知 <span class="math-tex">$f(\ln x)=\frac{\ln(1+x)}{x}$</span>，求 <span class="math-tex">$\int f(x)dx$</span>”类综合题</li></ul></div></div><div class="kv"><span class="k">验收方法</span><div class="v"><p>从同步练习册与真题中独立完成 8 道换元/分部综合题，求导验算全对。</p></div></div><div class="kv"><span class="k">材料依据</span><div class="v muted"><p>笔记 4.2.1–4.3.1；2024–2025-1 A 卷第 11 题、2023–2024-1 B 卷第 12–13 题</p></div></div></div></article><article class="card kp-card" id="kp-K18" data-id="K18" data-module="不定积分" data-priority="中" data-default-status="掌握待测" data-search="k18 不定积分 有理分式与三角函数有理式的不定积分 中 假分式先多项式除法化为真分式，再按分母因式分解为部分分式（待定系数/留数覆盖法）；三角有理式优先判断 $\sin(-x), \cos(-x)$ 奇偶性选凑微分，最后才用万能代换 $t=\tan\frac{x}{2}$。 二次不可约分母 $ax^2+bx+c$ 先配方再拆成“分子配导数出 $\ln$ + 常数项出 $\arctan$”。 拆解含重根或二次不可约因式的有理分式并积分 处理 $\int \frac{dx}{a+b\cos x}$ 或 $\int \frac{\sin x}{\sin x+\cos x}dx$ 类三角分式 独立完成 4 道有理/三角分式积分题，拆项与配方法零算错。 笔记 4.4.1–4.4.2；教学日历 4-4"><div class="kp-top"><div class="kp-title-wrap"><span class="badge-id">K18</span><span class="pill">不定积分</span><span class="pill prio-中">中优先</span><h3>有理分式与三角函数有理式的不定积分</h3></div><div class="state-group" role="group" aria-label="掌握状态"><button type="button" class="state-btn" data-status="未掌握" aria-pressed="false">未掌握</button><button type="button" class="state-btn" data-status="掌握待测" aria-pressed="false">掌握待测</button><button type="button" class="state-btn" data-status="学习中" aria-pressed="false">学习中</button><button type="button" class="state-btn" data-status="薄弱" aria-pressed="false">薄弱</button><button type="button" class="state-btn" data-status="范围待核" aria-pressed="false">范围待核</button><button type="button" class="state-btn" data-status="已掌握" aria-pressed="false">已掌握</button></div></div><div class="kp-body"><div class="kv"><span class="k">核心概念</span><div class="v"><p>假分式先多项式除法化为真分式，再按分母因式分解为部分分式（待定系数/留数覆盖法）；三角有理式优先判断 <span class="math-tex">$\sin(-x), \cos(-x)$</span> 奇偶性选凑微分，最后才用万能代换 <span class="math-tex">$t=\tan\frac{x}{2}$</span>。</p></div></div><div class="kv"><span class="k">适用条件</span><div class="v"><p>二次不可约分母 <span class="math-tex">$ax^2+bx+c$</span> 先配方再拆成“分子配导数出 <span class="math-tex">$\ln$</span> + 常数项出 <span class="math-tex">$\arctan$</span>”。</p></div></div><div class="kv"><span class="k">前置编号</span><div class="v"><button type="button" class="ref-link" data-jump="kp-K16">K16</button> <button type="button" class="ref-link" data-jump="kp-K17">K17</button></div></div><div class="kv"><span class="k">典型任务</span><div class="v"><ul><li>拆解含重根或二次不可约因式的有理分式并积分</li><li>处理 <span class="math-tex">$\int \frac{dx}{a+b\cos x}$</span> 或 <span class="math-tex">$\int \frac{\sin x}{\sin x+\cos x}dx$</span> 类三角分式</li></ul></div></div><div class="kv"><span class="k">验收方法</span><div class="v"><p>独立完成 4 道有理/三角分式积分题，拆项与配方法零算错。</p></div></div><div class="kv"><span class="k">材料依据</span><div class="v muted"><p>笔记 4.4.1–4.4.2；教学日历 4-4</p></div></div></div></article><article class="card kp-card" id="kp-K19" data-id="K19" data-module="定积分及其应用" data-priority="高" data-default-status="掌握待测" data-search="k19 定积分及其应用 定积分定义（和式极限）、性质、估值与积分中值定理 高 用定积分定义把 $\lim_{n\to\infty}\frac{1}{n}\sum f(\frac{k}{n})$ 转化为 $\int_0^1 f(x)dx$；利用对称区间奇偶性、几何意义（半圆面积）速算定积分；运用估值定理与积分第一中值定理证明积分不等式/等式。 对称区间 $[-a,a]$ 拆奇偶前必须先确认积分区间关于原点对称且被积函数可积（或反常积分收敛）。 秒算对称区间定积分（如 $\int_{-1}^1 (2+\sin x)\sqrt{1-x^2}dx$） 利用积分中值定理与微分中值定理联动完成积分证明题 独立完成 4 道和式极限、对称性速算及积分中值证明题。 笔记 5.1.1–5.1.7；2023–2024-1 b 卷第 6 题"><div class="kp-top"><div class="kp-title-wrap"><span class="badge-id">K19</span><span class="pill">定积分及其应用</span><span class="pill prio-高">高优先</span><h3>定积分定义（和式极限）、性质、估值与积分中值定理</h3></div><div class="state-group" role="group" aria-label="掌握状态"><button type="button" class="state-btn" data-status="未掌握" aria-pressed="false">未掌握</button><button type="button" class="state-btn" data-status="掌握待测" aria-pressed="false">掌握待测</button><button type="button" class="state-btn" data-status="学习中" aria-pressed="false">学习中</button><button type="button" class="state-btn" data-status="薄弱" aria-pressed="false">薄弱</button><button type="button" class="state-btn" data-status="范围待核" aria-pressed="false">范围待核</button><button type="button" class="state-btn" data-status="已掌握" aria-pressed="false">已掌握</button></div></div><div class="kp-body"><div class="kv"><span class="k">核心概念</span><div class="v"><p>用定积分定义把 <span class="math-tex">$\lim_{n\to\infty}\frac{1}{n}\sum f(\frac{k}{n})$</span> 转化为 <span class="math-tex">$\int_0^1 f(x)dx$</span>；利用对称区间奇偶性、几何意义（半圆面积）速算定积分；运用估值定理与积分第一中值定理证明积分不等式/等式。</p></div></div><div class="kv"><span class="k">适用条件</span><div class="v"><p>对称区间 <span class="math-tex">$[-a,a]$</span> 拆奇偶前必须先确认积分区间关于原点对称且被积函数可积（或反常积分收敛）。</p></div></div><div class="kv"><span class="k">前置编号</span><div class="v"><button type="button" class="ref-link" data-jump="kp-K03">K03</button> <button type="button" class="ref-link" data-jump="kp-K16">K16</button></div></div><div class="kv"><span class="k">典型任务</span><div class="v"><ul><li>秒算对称区间定积分（如 <span class="math-tex">$\int_{-1}^1 (2+\sin x)\sqrt{1-x^2}dx$</span>）</li><li>利用积分中值定理与微分中值定理联动完成积分证明题</li></ul></div></div><div class="kv"><span class="k">验收方法</span><div class="v"><p>独立完成 4 道和式极限、对称性速算及积分中值证明题。</p></div></div><div class="kv"><span class="k">材料依据</span><div class="v muted"><p>笔记 5.1.1–5.1.7；2023–2024-1 B 卷第 6 题</p></div></div></div></article><article class="card kp-card" id="kp-K20" data-id="K20" data-module="定积分及其应用" data-priority="高" data-default-status="掌握待测" data-search="k20 定积分及其应用 积分上限函数（含参/复合变限积分）求导与微积分基本定理 高 熟练计算 $\frac{d}{dx}\int_{\varphi(x)}^{\psi(x)} f(t)dt$；若被积函数含外变量 $x$（如 $f(x-t^2)$ 或 $(x-t)f(t)$），必须先通过换元或拆项把 $x$ 移出积分号外再求导。 严禁直接对被积函数里的 $x$ 求导 （除非先换元消去或拆成 $x\int f(t)dt - \int t f(t)dt$）；变限积分求极限常与洛必达法则联考。 求含外变量的变限积分导数（如 $\frac{d}{dx}\int_0^{x} t f(x^2-t^2)dt$） 计算含变限积分的未定式极限（如 $\lim_{x\to\infty}\frac{1}{x}\int_0^x (1+t)e^{t^2-x^2}dt$） 独立做对 4 道含参变限积分求导与极限真题，无直接对内层 $x$ 误求导。 笔记 5.2.1–5.2.2；2024–2025-1 a 卷第 14 题、2023–2024-1 b 卷第 11 题（冲 90+ 必考）"><div class="kp-top"><div class="kp-title-wrap"><span class="badge-id">K20</span><span class="pill">定积分及其应用</span><span class="pill prio-高">高优先</span><h3>积分上限函数（含参/复合变限积分）求导与微积分基本定理</h3></div><div class="state-group" role="group" aria-label="掌握状态"><button type="button" class="state-btn" data-status="未掌握" aria-pressed="false">未掌握</button><button type="button" class="state-btn" data-status="掌握待测" aria-pressed="false">掌握待测</button><button type="button" class="state-btn" data-status="学习中" aria-pressed="false">学习中</button><button type="button" class="state-btn" data-status="薄弱" aria-pressed="false">薄弱</button><button type="button" class="state-btn" data-status="范围待核" aria-pressed="false">范围待核</button><button type="button" class="state-btn" data-status="已掌握" aria-pressed="false">已掌握</button></div></div><div class="kp-body"><div class="kv"><span class="k">核心概念</span><div class="v"><p>熟练计算 <span class="math-tex">$\frac{d}{dx}\int_{\varphi(x)}^{\psi(x)} f(t)dt$</span>；若被积函数含外变量 <span class="math-tex">$x$</span>（如 <span class="math-tex">$f(x-t^2)$</span> 或 <span class="math-tex">$(x-t)f(t)$</span>），必须先通过换元或拆项把 <span class="math-tex">$x$</span> 移出积分号外再求导。</p></div></div><div class="kv"><span class="k">适用条件</span><div class="v"><p><strong>严禁直接对被积函数里的 <span class="math-tex">$x$</span> 求导</strong>（除非先换元消去或拆成 <span class="math-tex">$x\int f(t)dt - \int t f(t)dt$</span>）；变限积分求极限常与洛必达法则联考。</p></div></div><div class="kv"><span class="k">前置编号</span><div class="v"><button type="button" class="ref-link" data-jump="kp-K07">K07</button> <button type="button" class="ref-link" data-jump="kp-K19">K19</button></div></div><div class="kv"><span class="k">典型任务</span><div class="v"><ul><li>求含外变量的变限积分导数（如 <span class="math-tex">$\frac{d}{dx}\int_0^{x} t f(x^2-t^2)dt$</span>）</li><li>计算含变限积分的未定式极限（如 <span class="math-tex">$\lim_{x\to\infty}\frac{1}{x}\int_0^x (1+t)e^{t^2-x^2}dt$</span>）</li></ul></div></div><div class="kv"><span class="k">验收方法</span><div class="v"><p>独立做对 4 道含参变限积分求导与极限真题，无直接对内层 <span class="math-tex">$x$</span> 误求导。</p></div></div><div class="kv"><span class="k">材料依据</span><div class="v muted"><p>笔记 5.2.1–5.2.2；2024–2025-1 A 卷第 14 题、2023–2024-1 B 卷第 11 题（冲 90+ 必考）</p></div></div></div></article><article class="card kp-card" id="kp-K21" data-id="K21" data-module="定积分及其应用" data-priority="高" data-default-status="掌握待测" data-search="k21 定积分及其应用 【补笔记缺口】定积分换元/区间再现与反常积分计算及敛散性 高 定积分换元务必“换元必换限”；熟练运用华里士（点火）公式与区间再现 $\int_a^b f(x)dx = \int_a^b f(a+b-x)dx$；补齐两类反常积分（无穷限与无界瑕点）的计算、$p$-积分判别基准与比较判别法。 无界反常积分若瑕点在积分区间 内部 （如 $\int_{-1}^1 \frac{dx}{x^2}$），必须从瑕点拆成两段分别取极限，严禁直接套牛顿-莱布尼茨公式。 证明并应用 $\int_0^\pi x f(\sin x)dx = \frac{\pi}{2}\int_0^\pi f(\sin x)dx$ 求定积分 计算无穷限反常积分（如 $\int_0^{+\infty}\frac{dx}{e^x+e^{-x}}$）及判断含参反常积分敛散性 补全反常积分笔记后，独立做对 3 道区间再现/点火公式题 + 4 道两类反常积分题。 笔记 5.3.1–5.3.2、教学日历 5-6（反常积分缺笔记，将在 d014 补齐）；2023–2024-1 b 卷第 5/14 题、2024–2025-1 a 卷第 6 题"><div class="kp-top"><div class="kp-title-wrap"><span class="badge-id">K21</span><span class="pill">定积分及其应用</span><span class="pill prio-高">高优先</span><h3>【补笔记缺口】定积分换元/区间再现与反常积分计算及敛散性</h3></div><div class="state-group" role="group" aria-label="掌握状态"><button type="button" class="state-btn" data-status="未掌握" aria-pressed="false">未掌握</button><button type="button" class="state-btn" data-status="掌握待测" aria-pressed="false">掌握待测</button><button type="button" class="state-btn" data-status="学习中" aria-pressed="false">学习中</button><button type="button" class="state-btn" data-status="薄弱" aria-pressed="false">薄弱</button><button type="button" class="state-btn" data-status="范围待核" aria-pressed="false">范围待核</button><button type="button" class="state-btn" data-status="已掌握" aria-pressed="false">已掌握</button></div></div><div class="kp-body"><div class="kv"><span class="k">核心概念</span><div class="v"><p>定积分换元务必“换元必换限”；熟练运用华里士（点火）公式与区间再现 <span class="math-tex">$\int_a^b f(x)dx = \int_a^b f(a+b-x)dx$</span>；补齐两类反常积分（无穷限与无界瑕点）的计算、<span class="math-tex">$p$</span>-积分判别基准与比较判别法。</p></div></div><div class="kv"><span class="k">适用条件</span><div class="v"><p>无界反常积分若瑕点在积分区间<strong>内部</strong>（如 <span class="math-tex">$\int_{-1}^1 \frac{dx}{x^2}$</span>），必须从瑕点拆成两段分别取极限，严禁直接套牛顿-莱布尼茨公式。</p></div></div><div class="kv"><span class="k">前置编号</span><div class="v"><button type="button" class="ref-link" data-jump="kp-K17">K17</button> <button type="button" class="ref-link" data-jump="kp-K20">K20</button></div></div><div class="kv"><span class="k">典型任务</span><div class="v"><ul><li>证明并应用 <span class="math-tex">$\int_0^\pi x f(\sin x)dx = \frac{\pi}{2}\int_0^\pi f(\sin x)dx$</span> 求定积分</li><li>计算无穷限反常积分（如 <span class="math-tex">$\int_0^{+\infty}\frac{dx}{e^x+e^{-x}}$</span>）及判断含参反常积分敛散性</li></ul></div></div><div class="kv"><span class="k">验收方法</span><div class="v"><p>补全反常积分笔记后，独立做对 3 道区间再现/点火公式题 + 4 道两类反常积分题。</p></div></div><div class="kv"><span class="k">材料依据</span><div class="v muted"><p>笔记 5.3.1–5.3.2、教学日历 5-6（反常积分缺笔记，将在 D014 补齐）；2023–2024-1 B 卷第 5/14 题、2024–2025-1 A 卷第 6 题</p></div></div></div></article><article class="card kp-card" id="kp-K22" data-id="K22" data-module="定积分及其应用" data-priority="高" data-default-status="掌握待测" data-search="k22 定积分及其应用 【补笔记缺口】定积分几何应用（面积/旋转体体积/弧长）与物理应用 高 掌握微元法：直角/极坐标面积（$da=\frac{1}{2}r^2 d\theta$）、旋转体体积（圆盘法 $\pi y^2 dx$、柱壳法 $2\pi x y dx$ 及绕非坐标轴平移距离）、直角/参数/极坐标弧长；补齐物理应用（变力做功、液体静压力、抽水做功）。 极坐标求面积需先确定极角 $\theta$ 的有效范围（保证 $r(\theta) \ge 0$ 或利用对称性）；绕非坐标轴（如 $x=2$）旋转务必画草图确认旋转半径 $|x-2|$。 求极坐标双纽线/心形线面积与平面曲线弧长 求图形绕 $y$ 轴或非坐标轴旋转体体积（含结合导数求体积最值） 用微元法列式计算抽水做功与水闸静压力 独立完成 2 道极坐标/弧长真题 + 2 道旋转体体积真题 + 2 道物理应用题。 笔记 5.4.1–5.4.5 &amp; ch05-04s2.pdf（缺 5.5 物理应用，将在 d016 补齐）；2023–2024-1 b 卷第 15–16 题、2021–2022-1 b 卷第 6 题、2022–2023-1 b 卷第 13 题"><div class="kp-top"><div class="kp-title-wrap"><span class="badge-id">K22</span><span class="pill">定积分及其应用</span><span class="pill prio-高">高优先</span><h3>【补笔记缺口】定积分几何应用（面积/旋转体体积/弧长）与物理应用</h3></div><div class="state-group" role="group" aria-label="掌握状态"><button type="button" class="state-btn" data-status="未掌握" aria-pressed="false">未掌握</button><button type="button" class="state-btn" data-status="掌握待测" aria-pressed="false">掌握待测</button><button type="button" class="state-btn" data-status="学习中" aria-pressed="false">学习中</button><button type="button" class="state-btn" data-status="薄弱" aria-pressed="false">薄弱</button><button type="button" class="state-btn" data-status="范围待核" aria-pressed="false">范围待核</button><button type="button" class="state-btn" data-status="已掌握" aria-pressed="false">已掌握</button></div></div><div class="kp-body"><div class="kv"><span class="k">核心概念</span><div class="v"><p>掌握微元法：直角/极坐标面积（<span class="math-tex">$dA=\frac{1}{2}r^2 d\theta$</span>）、旋转体体积（圆盘法 <span class="math-tex">$\pi y^2 dx$</span>、柱壳法 <span class="math-tex">$2\pi x y dx$</span> 及绕非坐标轴平移距离）、直角/参数/极坐标弧长；补齐物理应用（变力做功、液体静压力、抽水做功）。</p></div></div><div class="kv"><span class="k">适用条件</span><div class="v"><p>极坐标求面积需先确定极角 <span class="math-tex">$\theta$</span> 的有效范围（保证 <span class="math-tex">$r(\theta) \ge 0$</span> 或利用对称性）；绕非坐标轴（如 <span class="math-tex">$x=2$</span>）旋转务必画草图确认旋转半径 <span class="math-tex">$|x-2|$</span>。</p></div></div><div class="kv"><span class="k">前置编号</span><div class="v"><button type="button" class="ref-link" data-jump="kp-K21">K21</button></div></div><div class="kv"><span class="k">典型任务</span><div class="v"><ul><li>求极坐标双纽线/心形线面积与平面曲线弧长</li><li>求图形绕 <span class="math-tex">$y$</span> 轴或非坐标轴旋转体体积（含结合导数求体积最值）</li><li>用微元法列式计算抽水做功与水闸静压力</li></ul></div></div><div class="kv"><span class="k">验收方法</span><div class="v"><p>独立完成 2 道极坐标/弧长真题 + 2 道旋转体体积真题 + 2 道物理应用题。</p></div></div><div class="kv"><span class="k">材料依据</span><div class="v muted"><p>笔记 5.4.1–5.4.5 &amp; Ch05-04s2.pdf（缺 5.5 物理应用，将在 D016 补齐）；2023–2024-1 B 卷第 15–16 题、2021–2022-1 B 卷第 6 题、2022–2023-1 B 卷第 13 题</p></div></div></div></article></main>
+<div class="empty-state card" id="kp-empty" hidden>
+  <p>没有匹配的知识点条目</p>
+  <button type="button" class="btn-ghost" id="kp-reset-filters">重置筛选</button>
+</div>
+
+  </div>
+  <div class="about-modal-backdrop" id="about-modal-backdrop" hidden></div><section class="about-modal" id="about-modal" role="dialog" aria-modal="true" aria-labelledby="about-modal-title" data-skill-version="1.2.0" data-doc-kind="knowledge" data-repo-url="https://github.com/MinzeKoi/Swipe-Review" data-issues-url="https://github.com/MinzeKoi/Swipe-Review/issues/new" hidden><div class="about-modal-head"><div class="about-modal-brand"><svg class="sr-brand-icon sr-brand-icon-badge" width="46" height="46" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="4" y="13" width="12" height="38" rx="6" fill="var(--surface-soft)" stroke="var(--border)" stroke-width="2"/><line x1="7" y1="24" x2="11" y2="24" stroke="var(--border)" stroke-width="2" stroke-linecap="round"/><line x1="7" y1="30" x2="11" y2="30" stroke="var(--border)" stroke-width="2" stroke-linecap="round"/><rect x="48" y="13" width="12" height="38" rx="6" fill="var(--surface-soft)" stroke="var(--border)" stroke-width="2"/><line x1="53" y1="24" x2="57" y2="24" stroke="var(--border)" stroke-width="2" stroke-linecap="round"/><line x1="53" y1="30" x2="57" y2="30" stroke="var(--border)" stroke-width="2" stroke-linecap="round"/><rect x="11" y="7" width="42" height="50" rx="10" fill="var(--surface-elevated)" stroke="var(--accent)" stroke-width="2.6"/><line x1="18" y1="14" x2="25" y2="14" stroke="var(--accent)" stroke-width="2.4" stroke-linecap="round"/><line x1="28.5" y1="14" x2="35.5" y2="14" stroke="var(--accent-soft)" stroke-width="2.4" stroke-linecap="round"/><line x1="39" y1="14" x2="46" y2="14" stroke="var(--accent-soft)" stroke-width="2.4" stroke-linecap="round"/><rect x="16" y="20" width="15" height="31" rx="4" fill="var(--board-bg)"/><circle cx="19.5" cy="24" r="0.9" fill="var(--border)"/><circle cx="23.5" cy="24" r="0.9" fill="var(--border)"/><circle cx="27.5" cy="24" r="0.9" fill="var(--border)"/><line x1="19" y1="30" x2="28" y2="30" stroke="var(--accent)" stroke-width="2.4" stroke-linecap="round"/><line x1="19" y1="35" x2="26" y2="35" stroke="var(--muted)" stroke-width="1.8" stroke-linecap="round" opacity="0.65"/><rect x="19" y="39" width="9" height="6" rx="2.5" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.3" stroke-dasharray="2 1.6"/><line x1="33.5" y1="20" x2="33.5" y2="51" stroke="var(--border)" stroke-width="1.3"/><circle cx="38" cy="26" r="2.2" fill="var(--amber-soft)" stroke="var(--amber)" stroke-width="1.1"/><rect x="41.5" y="23" width="7.5" height="7" rx="2.5" fill="var(--accent-soft)"/><line x1="43.5" y1="26.5" x2="47" y2="26.5" stroke="var(--accent)" stroke-width="1.5" stroke-linecap="round"/><circle cx="38" cy="37.5" r="2.2" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.1"/><rect x="41.5" y="34.5" width="7.5" height="7.5" rx="2.5" fill="var(--warn-soft)"/><line x1="43.5" y1="38.2" x2="47" y2="38.2" stroke="var(--warn)" stroke-width="1.5" stroke-linecap="round"/><rect x="41.5" y="45.5" width="7.5" height="3.2" rx="1.6" fill="var(--accent)"/></svg><div class="about-modal-title-wrap"><h3 class="about-modal-title" id="about-modal-title">关于 Swipe-Review</h3><div class="about-modal-subtitle">交互式知识清单 · 单文件自包含 HTML</div></div></div><button type="button" class="about-modal-close" data-about-close aria-label="关闭关于面板">关闭 Esc</button></div><p class="about-modal-desc">将考纲与教材拆解为结构化知识清单，支持模块关系图谱、前置跳转、关键词与掌握状态筛选，以及一键复制掌握进度摘要。</p><dl class="about-meta-list"><div class="about-meta-row"><dt>Skill 版本</dt><dd><span class="about-version-badge">v1.2.0</span></dd></div><div class="about-meta-row"><dt>当前页面</dt><dd>知识清单</dd></div><div class="about-meta-row"><dt>GitHub 仓库</dt><dd><a class="about-meta-link" href="https://github.com/MinzeKoi/Swipe-Review" target="_blank" rel="noopener noreferrer">MinzeKoi/Swipe-Review</a></dd></div><div class="about-meta-row"><dt>作者维护</dt><dd><a class="about-meta-link" href="https://github.com/MinzeKoi" target="_blank" rel="noopener noreferrer">MinzeKoi</a></dd></div><div class="about-meta-row"><dt>演进来源</dt><dd><a class="about-meta-link" href="https://github.com/yoli-mi/good-learning" target="_blank" rel="noopener noreferrer">yoli-mi/good-learning</a></dd></div><div class="about-meta-row"><dt>开源协议</dt><dd>MIT License</dd></div></dl><p class="about-privacy-note">复制的排查信息与提 Issue 提示词仅包含版本号、页面类型、主题配色与窗口/浏览器摘要，不含任何本地文件路径或私密学习内容。</p><div class="about-modal-actions"><button type="button" class="about-action-btn" id="about-copy-env-btn">复制版本与环境信息</button><a class="about-action-btn" href="https://github.com/MinzeKoi/Swipe-Review" target="_blank" rel="noopener noreferrer">前往仓库</a><button type="button" class="about-action-btn about-action-primary" id="about-copy-issue-prompt-btn">复制报告 Bug 或功能建议的提示词</button></div><div class="about-issue-preview" id="about-issue-preview" hidden><div class="about-issue-preview-head"><span class="about-issue-preview-title">Agent 提 Issue 提示词预览（可确认或手动修改）</span><button type="button" class="about-issue-recopy-btn" id="about-recopy-issue-prompt-btn">重新复制</button></div><textarea class="about-issue-textarea" id="about-issue-prompt-textarea" rows="9" aria-label="报告 Bug 或功能建议的 Agent 提示词预览"></textarea></div></section>
+  <script>
+    const STORAGE_KEY = "swipe-review:knowledge:7ef777769f";
+    window.SWIPE_META = {"version": "1.2.0", "docKind": "knowledge", "docKindLabel": "知识清单", "repoUrl": "https://github.com/MinzeKoi/Swipe-Review", "issuesUrl": "https://github.com/MinzeKoi/Swipe-Review/issues/new", "author": "MinzeKoi", "license": "MIT"};
+    window.SWIPE_PAGE_DEFAULTS = {"theme": null, "palette": "forest", "sound": true, "sound_volume": 100, "idle_remind_min": 0, "idle_remind_sec": 0, "idle_remind_continuous": false, "sound_presets": {"nav": "default", "success": "default", "tap": "default", "idle": "default"}, "math_input_mode": "typst", "show_timer": true, "cloze_default": "hidden"};
+    function applySwipeTheme(theme) {
+      const next = theme === 'dark' ? 'dark' : 'light';
+      document.documentElement.dataset.theme = next;
+      try { localStorage.setItem('swipe-review:theme', next); } catch (_e) {}
+      document.querySelectorAll('[data-theme-toggle]').forEach(btn => {
+        btn.textContent = next === 'dark' ? '☀️' : '🌓';
+        btn.setAttribute('aria-label', next === 'dark' ? '切换到浅色主题' : '切换到深色主题');
+        btn.setAttribute('title', next === 'dark' ? '切换到浅色主题' : '切换到深色主题');
+      });
+      document.querySelectorAll('[data-theme-option]').forEach(btn => {
+        const active = btn.dataset.themeOption === next;
+        btn.classList.toggle('active', active);
+        btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+      });
+    }
+    window.toggleSwipeTheme = function() {
+      const cur = document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
+      applySwipeTheme(cur === 'dark' ? 'light' : 'dark');
+    };
+    const PALETTE_STORAGE_KEY = 'swipe-review:palette';
+    const SWIPE_PALETTES = [{"id": "forest", "label": "默认纸感绿", "lightSwatch": "#2F5241", "darkSwatch": "#6BB38C"}, {"id": "parchment", "label": "暖杏羊皮纸", "lightSwatch": "#6B5335", "darkSwatch": "#D1A774"}, {"id": "mist", "label": "清冷雾霭蓝", "lightSwatch": "#2F5577", "darkSwatch": "#78AED9"}, {"id": "plum", "label": "淡雅暮紫", "lightSwatch": "#624368", "darkSwatch": "#B991C7"}, {"id": "crisp", "label": "纯白高对比", "lightSwatch": "#1D4D3D", "darkSwatch": "#6CC9A1"}];
+    const SWIPE_PALETTE_IDS = SWIPE_PALETTES.map(p => p.id);
+    window.SWIPE_PALETTES = SWIPE_PALETTES;
+    function normalizeSwipePalette(palette) {
+      return typeof palette === 'string' && SWIPE_PALETTE_IDS.includes(palette) ? palette : 'forest';
+    }
+    function syncSwipePaletteButtons(activeId) {
+      document.querySelectorAll('[data-palette-option]').forEach(btn => {
+        const active = btn.dataset.paletteOption === activeId;
+        btn.classList.toggle('active', active);
+        btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+      });
+    }
+    function getDefaultSwipePalette() {
+      const d = window.SWIPE_PAGE_DEFAULTS;
+      return normalizeSwipePalette(d && d.palette);
+    }
+    window.getSwipePalette = function() {
+      try {
+        const fromDom = document.documentElement && document.documentElement.dataset ? document.documentElement.dataset.palette : '';
+        if (typeof fromDom === 'string' && SWIPE_PALETTE_IDS.includes(fromDom)) return fromDom;
+        const saved = localStorage.getItem(PALETTE_STORAGE_KEY);
+        if (typeof saved === 'string' && SWIPE_PALETTE_IDS.includes(saved)) return saved;
+        return getDefaultSwipePalette();
+      } catch (_e) {
+        return getDefaultSwipePalette();
+      }
+    };
+    window.applySwipePalette = function(palette) {
+      const next = normalizeSwipePalette(palette);
+      if (document.documentElement && document.documentElement.dataset) {
+        document.documentElement.dataset.palette = next;
+      }
+      try { localStorage.setItem(PALETTE_STORAGE_KEY, next); } catch (_e) {}
+      syncSwipePaletteButtons(next);
+      return next;
+    };
+    function isPlainObject(v) {
+      return Boolean(v) && typeof v === 'object' && !Array.isArray(v);
+    }
+    function cloneFallbackValue(val) {
+      if (Array.isArray(val)) return val.map(cloneFallbackValue);
+      if (isPlainObject(val)) {
+        const out = {};
+        Object.keys(val).forEach(k => { out[k] = cloneFallbackValue(val[k]); });
+        return out;
+      }
+      return val;
+    }
+    function sanitizeStateObject(parsed, fallback) {
+      const base = isPlainObject(fallback) ? cloneFallbackValue(fallback) : {};
+      if (!isPlainObject(parsed)) return base;
+      Object.keys(parsed).forEach(k => {
+        const pv = parsed[k];
+        if (!Object.prototype.hasOwnProperty.call(base, k)) {
+          base[k] = pv;
+          return;
+        }
+        const fv = base[k];
+        if (Array.isArray(fv)) {
+          if (Array.isArray(pv)) base[k] = pv;
+        } else if (isPlainObject(fv)) {
+          if (isPlainObject(pv)) base[k] = Object.assign({}, fv, pv);
+        } else if (typeof fv === 'string' || typeof fv === 'boolean') {
+          if (typeof pv === typeof fv) base[k] = pv;
+        } else if (typeof fv === 'number') {
+          if (typeof pv === 'number' && Number.isFinite(pv)) base[k] = pv;
+        } else {
+          base[k] = pv;
+        }
+      });
+      return base;
+    }
+    function loadState(fallback) {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return cloneFallbackValue(fallback);
+        const parsed = JSON.parse(raw);
+        return sanitizeStateObject(parsed, fallback);
+      } catch (_e) {
+        return cloneFallbackValue(fallback);
+      }
+    }
+    let _pendingSaveStateObj = null;
+    let _pendingSaveStateTimer = null;
+    function saveState(obj) {
+      _pendingSaveStateObj = null;
+      if (_pendingSaveStateTimer) {
+        clearTimeout(_pendingSaveStateTimer);
+        _pendingSaveStateTimer = null;
+      }
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(obj)); } catch (_e) {}
+    }
+    function flushPendingSaveState() {
+      if (_pendingSaveStateTimer) {
+        clearTimeout(_pendingSaveStateTimer);
+        _pendingSaveStateTimer = null;
+      }
+      if (_pendingSaveStateObj !== null) {
+        const target = _pendingSaveStateObj;
+        _pendingSaveStateObj = null;
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(target)); } catch (_e) {}
+      }
+    }
+    function scheduleSaveState(obj, delayMs) {
+      _pendingSaveStateObj = obj;
+      if (_pendingSaveStateTimer) clearTimeout(_pendingSaveStateTimer);
+      _pendingSaveStateTimer = setTimeout(flushPendingSaveState, typeof delayMs === 'number' ? delayMs : 250);
+    }
+    window.flushPendingSaveState = flushPendingSaveState;
+    window.scheduleSaveState = scheduleSaveState;
+    window.swipeDebounce = function(fn, ms) {
+      let timer = null;
+      let lastArgs = null;
+      let lastThis = null;
+      const debounced = function() {
+        lastArgs = arguments;
+        lastThis = this;
+        if (timer) clearTimeout(timer);
+        timer = setTimeout(() => {
+          timer = null;
+          const a = lastArgs;
+          const t = lastThis;
+          lastArgs = null;
+          lastThis = null;
+          fn.apply(t, a);
+        }, ms);
+      };
+      debounced.flush = function() {
+        if (!timer) return;
+        clearTimeout(timer);
+        timer = null;
+        const a = lastArgs;
+        const t = lastThis;
+        lastArgs = null;
+        lastThis = null;
+        fn.apply(t, a);
+      };
+      debounced.cancel = function() {
+        if (timer) {
+          clearTimeout(timer);
+          timer = null;
+        }
+        lastArgs = null;
+        lastThis = null;
+      };
+      return debounced;
+    };
+    window.swipePrefersReducedMotion = function() {
+      try {
+        return Boolean(typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+      } catch (_e) {
+        return false;
+      }
+    };
+    window.scrollPaneToChild = function(pane, child, options) {
+      if (!child) return;
+      const reduced = window.swipePrefersReducedMotion();
+      const behavior = reduced ? 'auto' : 'smooth';
+      if (pane && typeof pane.scrollTo === 'function' && typeof pane.getBoundingClientRect === 'function' && typeof child.getBoundingClientRect === 'function') {
+        const pRect = pane.getBoundingClientRect();
+        const cRect = child.getBoundingClientRect();
+        const pad = (options && typeof options.padding === 'number') ? options.padding : 20;
+        const top = pane.scrollTop + (cRect.top - pRect.top) - pad;
+        pane.scrollTo({ top: Math.max(0, top), behavior });
+      } else if (typeof child.scrollIntoView === 'function') {
+        child.scrollIntoView({ behavior, block: (options && options.block) || 'nearest' });
+      }
+    };
+    window.swipeEscapeSelector = function(val) {
+      const s = String(val == null ? '' : val);
+      if (typeof CSS !== 'undefined' && typeof CSS.escape === 'function') return CSS.escape(s);
+      return s.replace(/([\s!"#$%&'()*+,./:;<=>?@[\\\]^`{|}~])/g, '\\$1');
+    };
+    window.onSwipeStorageSync = function(callback) {
+      if (typeof callback !== 'function' || typeof window === 'undefined' || typeof window.addEventListener !== 'function') return () => {};
+      const handler = ev => {
+        if (!ev || ev.key === STORAGE_KEY || ev.key === null) callback(ev);
+      };
+      window.addEventListener('storage', handler);
+      return () => {
+        if (typeof window.removeEventListener === 'function') window.removeEventListener('storage', handler);
+      };
+    };
+    window.SwipeFocusTrap = (() => {
+      const stack = [];
+      const FOCUSABLE_SEL = 'a[href], button:not([disabled]), textarea:not([disabled]), input:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])';
+      function getFocusable(container) {
+        if (!container || typeof container.querySelectorAll !== 'function') return [];
+        return [...container.querySelectorAll(FOCUSABLE_SEL)].filter(el => {
+          if (el.hidden) return false;
+          if (el.closest && el.closest('[hidden]')) return false;
+          return true;
+        });
+      }
+      function onKeydown(ev) {
+        if (ev.key !== 'Tab' || !stack.length) return;
+        const top = stack[stack.length - 1];
+        const items = getFocusable(top.container);
+        if (!items.length) return;
+        const first = items[0];
+        const last = items[items.length - 1];
+        const active = document.activeElement;
+        if (ev.shiftKey) {
+          if (active === first || !top.container.contains || !top.container.contains(active)) {
+            ev.preventDefault();
+            last.focus();
+          }
+        } else if (active === last || !top.container.contains || !top.container.contains(active)) {
+          ev.preventDefault();
+          first.focus();
+        }
+      }
+      return {
+        activate(container, opts) {
+          if (!container) return;
+          const existing = stack.findIndex(item => item.container === container);
+          if (existing >= 0) stack.splice(existing, 1);
+          const returnFocusTo = (opts && opts.returnFocusTo) || document.activeElement || null;
+          stack.push({ container, returnFocusTo });
+          if (stack.length === 1 && typeof document.addEventListener === 'function') {
+            document.addEventListener('keydown', onKeydown, true);
+          }
+          const items = getFocusable(container);
+          const initial = (opts && opts.initialFocus) || items[0] || null;
+          if (initial && typeof initial.focus === 'function') {
+            try { initial.focus(); } catch (_e) {}
+          }
+        },
+        deactivate(container, opts) {
+          const idx = container ? stack.findIndex(item => item.container === container) : stack.length - 1;
+          if (idx < 0) return;
+          const entry = stack.splice(idx, 1)[0];
+          if (!stack.length && typeof document.removeEventListener === 'function') {
+            document.removeEventListener('keydown', onKeydown, true);
+          }
+          const skipRestore = opts && opts.restoreFocus === false;
+          if (!skipRestore && entry && entry.returnFocusTo && typeof entry.returnFocusTo.focus === 'function') {
+            try { entry.returnFocusTo.focus(); } catch (_e) {}
+          }
+        },
+      };
+    })();
+    window.openSwipeCopyFallbackModal = function(text, filename) {
+      if (typeof document === 'undefined' || !document.body) return;
+      let backdrop = document.getElementById('copy-fallback-backdrop');
+      let modal = document.getElementById('copy-fallback-modal');
+      if (!backdrop) {
+        backdrop = document.createElement('div');
+        backdrop.id = 'copy-fallback-backdrop';
+        backdrop.className = 'copy-fallback-backdrop';
+        backdrop.hidden = true;
+        document.body.appendChild(backdrop);
+      }
+      if (!modal) {
+        modal = document.createElement('section');
+        modal.id = 'copy-fallback-modal';
+        modal.className = 'copy-fallback-modal';
+        modal.setAttribute('role', 'dialog');
+        modal.setAttribute('aria-modal', 'true');
+        modal.setAttribute('aria-labelledby', 'copy-fallback-title');
+        modal.hidden = true;
+        modal.innerHTML =
+          '<div class="about-modal-head">' +
+          '<h3 class="about-modal-title" id="copy-fallback-title">手动复制或下载</h3>' +
+          '<button type="button" class="about-modal-close" data-copy-fallback-close aria-label="关闭弹窗">关闭 Esc</button>' +
+          '</div>' +
+          '<p class="about-modal-desc">当前浏览器限制自动写入剪贴板。文本已为你全选，可按 Ctrl/Cmd+C 复制，或直接下载为 .md 文件。</p>' +
+          '<textarea class="copy-fallback-textarea" id="copy-fallback-textarea" rows="8" readonly aria-label="待复制文本"></textarea>' +
+          '<div class="copy-fallback-actions">' +
+          '<button type="button" class="btn-ghost" id="copy-fallback-retry-btn">重新尝试复制</button>' +
+          '<button type="button" class="btn-primary" id="copy-fallback-download-btn">下载 .md 文件</button>' +
+          '</div>';
+        document.body.appendChild(modal);
+        const closeModal = () => {
+          modal.hidden = true;
+          backdrop.hidden = true;
+          if (window.SwipeFocusTrap) window.SwipeFocusTrap.deactivate(modal);
+        };
+        modal.querySelector('[data-copy-fallback-close]').addEventListener('click', closeModal);
+        backdrop.addEventListener('click', closeModal);
+        document.addEventListener('keydown', ev => {
+          if (ev.key === 'Escape' && !modal.hidden) {
+            ev.preventDefault();
+            closeModal();
+          }
+        });
+        modal.querySelector('#copy-fallback-retry-btn').addEventListener('click', () => {
+          const ta = modal.querySelector('#copy-fallback-textarea');
+          if (!ta) return;
+          ta.focus();
+          ta.select();
+          let ok = false;
+          try { ok = Boolean(document.execCommand('copy')); } catch (_e) { ok = false; }
+          if (ok) {
+            const btn = modal.querySelector('#copy-fallback-retry-btn');
+            if (btn) btn.textContent = '已复制到剪贴板';
+            setTimeout(() => { if (btn) btn.textContent = '重新尝试复制'; }, 1500);
+          }
+        });
+        modal.querySelector('#copy-fallback-download-btn').addEventListener('click', () => {
+          const ta = modal.querySelector('#copy-fallback-textarea');
+          const content = ta ? ta.value : '';
+          const dlName = modal.dataset.filename || 'swipe-review-export.md';
+          try {
+            const blob = new Blob([content], { type: 'text/markdown;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = dlName;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            setTimeout(() => URL.revokeObjectURL(url), 1000);
+          } catch (_e) {}
+        });
+      }
+      const safeName = filename || ((document.title || 'swipe-review').replace(/[\\/:*?"<>|]+/g, '-').slice(0, 48) + '.md');
+      modal.dataset.filename = safeName.endsWith('.md') ? safeName : `${safeName}.md`;
+      const ta = modal.querySelector('#copy-fallback-textarea');
+      if (ta) ta.value = text;
+      backdrop.hidden = false;
+      modal.hidden = false;
+      if (window.SwipeFocusTrap) {
+        window.SwipeFocusTrap.activate(modal, { initialFocus: ta });
+      }
+      if (ta) {
+        ta.focus();
+        ta.select();
+      }
+    };
+    function copyText(text, btn, filename) {
+      if (btn && btn.dataset && !btn.dataset.origLabel) {
+        btn.dataset.origLabel = btn.textContent;
+      }
+      const orig = (btn && btn.dataset && btn.dataset.origLabel) ? btn.dataset.origLabel : (btn ? btn.textContent : '');
+      const done = () => {
+        if (!btn) return;
+        if (btn._copyResetTimer) clearTimeout(btn._copyResetTimer);
+        btn.textContent = '已复制到剪贴板';
+        btn._copyResetTimer = setTimeout(() => {
+          btn.textContent = orig;
+          btn._copyResetTimer = null;
+        }, 1500);
+      };
+      if (typeof navigator !== 'undefined' && navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopy(text, done, filename));
+      } else {
+        fallbackCopy(text, done, filename);
+      }
+    }
+    function fallbackCopy(text, done, filename) {
+      let ok = false;
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        try { ok = Boolean(document.execCommand('copy')); } catch (_e) { ok = false; }
+        document.body.removeChild(ta);
+      } catch (_e) {
+        ok = false;
+      }
+      if (ok) {
+        done();
+      } else if (typeof window.openSwipeCopyFallbackModal === 'function') {
+        window.openSwipeCopyFallbackModal(text, filename);
+      }
+    }
+    window.showSwipeToast = (() => {
+      let toastEl = null;
+      let timer = null;
+      return function(message, opts) {
+        if (typeof document === 'undefined' || !document.body) return;
+        const o = opts && typeof opts === 'object' ? opts : {};
+        if (!toastEl) {
+          toastEl = document.createElement('div');
+          toastEl.id = 'swipe-toast';
+          toastEl.className = 'swipe-toast';
+          toastEl.setAttribute('role', 'status');
+          toastEl.setAttribute('aria-live', 'polite');
+          toastEl.hidden = true;
+          document.body.appendChild(toastEl);
+        }
+        if (timer) {
+          clearTimeout(timer);
+          timer = null;
+        }
+        toastEl.innerHTML = '';
+        const msgSpan = document.createElement('span');
+        msgSpan.className = 'swipe-toast-msg';
+        msgSpan.textContent = String(message || '');
+        toastEl.appendChild(msgSpan);
+        if (typeof o.onUndo === 'function') {
+          const undoBtn = document.createElement('button');
+          undoBtn.type = 'button';
+          undoBtn.className = 'swipe-toast-undo';
+          undoBtn.textContent = o.undoLabel || '撤销';
+          undoBtn.addEventListener('click', () => {
+            if (timer) {
+              clearTimeout(timer);
+              timer = null;
+            }
+            toastEl.hidden = true;
+            o.onUndo();
+          });
+          toastEl.appendChild(undoBtn);
+        }
+        toastEl.hidden = false;
+        const ms = typeof o.durationMs === 'number' ? o.durationMs : 2800;
+        timer = setTimeout(() => {
+          toastEl.hidden = true;
+          timer = null;
+        }, ms);
+      };
+    })();
+    window.getEffectiveClozeDefault = function() {
+      try {
+        const saved = localStorage.getItem('swipe-review:cloze-default');
+        if (saved === 'hidden' || saved === 'revealed') return saved;
+      } catch (_e) {}
+      const d = window.SWIPE_PAGE_DEFAULTS;
+      if (d && (d.cloze_default === 'hidden' || d.cloze_default === 'revealed')) return d.cloze_default;
+      return 'hidden';
+    };
+    function syncClozeChipAria(chip) {
+      if (!chip || typeof chip.setAttribute !== 'function') return;
+      const revealed = Boolean(chip.dataset && chip.dataset.revealed === 'true');
+      chip.setAttribute('aria-pressed', revealed ? 'true' : 'false');
+      chip.setAttribute('aria-label', revealed ? '点击重新遮罩挖空内容' : '点击揭晓挖空内容');
+      chip.setAttribute('title', revealed ? '点击重新遮罩（或按空格）' : '点击揭晓（或按空格）');
+    }
+    window.syncClozeChipAria = syncClozeChipAria;
+    function escapeHtml(str) {
+      return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+    const MATH_INPUT_MODE_KEY = 'swipe-review:math-input-mode';
+    function getDefaultMathMode() {
+      const d = window.SWIPE_PAGE_DEFAULTS;
+      return (d && d.math_input_mode === 'latex') ? 'latex' : 'typst';
+    }
+    function getPreferredMathMode() {
+      try {
+        const saved = localStorage.getItem(MATH_INPUT_MODE_KEY);
+        if (saved === 'latex' || saved === 'typst') return saved;
+        return getDefaultMathMode();
+      } catch (_e) {
+        return getDefaultMathMode();
+      }
+    }
+    function setPreferredMathMode(mode) {
+      const next = mode === 'latex' ? 'latex' : 'typst';
+      try { localStorage.setItem(MATH_INPUT_MODE_KEY, next); } catch (_e) {}
+    }
+    const SFX_CAT_LABELS = { nav: '翻页', success: '做对', tap: '按键', idle: '提醒' };
+    const SFX_STYLE_LABELS = {
+      nav: { default: '柔和', paper: '纸张', marimba: '木琴', bubble: '水滴' },
+      success: { default: '三和弦', chime: '风铃', arcade: '游戏', bell: '钢琴' },
+      tap: { default: '轻点', mech: '机械轴', wood: '木鱼', drop: '露珠' },
+      idle: { default: '滴滴', chime: '钟声', soft: '轻唤', radar: '三连滴' },
+    };
+    const SFX_VALID_STYLES = {
+      nav: ['default', 'paper', 'marimba', 'bubble'],
+      success: ['default', 'chime', 'arcade', 'bell'],
+      tap: ['default', 'mech', 'wood', 'drop'],
+      idle: ['default', 'chime', 'soft', 'radar'],
+    };
+    window.buildSwipePreferenceDiff = function(currentPrefs, options) {
+      const cur = currentPrefs && typeof currentPrefs === 'object' ? currentPrefs : {};
+      const opts = options && typeof options === 'object' ? options : {};
+      const base = (opts.baseDefaults && typeof opts.baseDefaults === 'object') ? opts.baseDefaults : (window.SWIPE_PAGE_DEFAULTS || {});
+      const allowedKeys = Array.isArray(opts.keys) ? new Set(opts.keys) : null;
+      const hasKey = k => !allowedKeys || allowedKeys.has(k);
+      const lines = [];
+      const patch = {};
+
+      if (hasKey('theme') && (cur.theme === 'dark' || cur.theme === 'light')) {
+        const initTheme = opts.initialTheme || window.__SWIPE_INITIAL_THEME;
+        const baseTheme = (base.theme === 'dark' || base.theme === 'light') ? base.theme : (initTheme === 'dark' ? 'dark' : 'light');
+        if (cur.theme !== baseTheme) {
+          lines.push(`- 明暗主题：${cur.theme === 'dark' ? '深色' : '浅色'}（theme: "${cur.theme}"）`);
+          patch.theme = cur.theme;
+        }
+      }
+
+      if (hasKey('palette') && typeof cur.palette === 'string') {
+        const curPalette = normalizeSwipePalette(cur.palette);
+        const basePalette = normalizeSwipePalette(base.palette);
+        if (curPalette !== basePalette) {
+          const palMeta = (Array.isArray(window.SWIPE_PALETTES) ? window.SWIPE_PALETTES : []).find(p => p.id === curPalette);
+          const palLabel = palMeta && palMeta.label ? palMeta.label : curPalette;
+          lines.push(`- 护眼配色：${palLabel}（palette: "${curPalette}"）`);
+          patch.palette = curPalette;
+        }
+      }
+
+      if (hasKey('sound') || hasKey('sound_volume')) {
+        const rawBaseVol = (typeof base.sound_volume === 'number' && Number.isFinite(base.sound_volume)) ? Math.round(Math.min(200, Math.max(0, base.sound_volume))) : 100;
+        const baseSound = rawBaseVol === 0 ? false : (base.sound !== false);
+        const hasCurVol = typeof cur.sound_volume === 'number' && Number.isFinite(cur.sound_volume);
+        const curVol = hasCurVol ? Math.round(Math.min(200, Math.max(0, cur.sound_volume))) : rawBaseVol;
+        const curSound = (hasKey('sound_volume') && curVol === 0) ? false : (typeof cur.sound === 'boolean' ? cur.sound : baseSound);
+        if (hasKey('sound_volume') && curVol === 0 && (rawBaseVol !== 0 || baseSound !== false)) {
+          lines.push('- 音效音量：0% / 静音（sound: false, sound_volume: 0）');
+          patch.sound = false;
+          patch.sound_volume = 0;
+        } else {
+          if (hasKey('sound') && curSound !== baseSound) {
+            lines.push(`- 音效开关：${curSound ? '开启' : '静音'}（sound: ${curSound}）`);
+            patch.sound = curSound;
+          }
+          if (hasKey('sound_volume') && curVol !== rawBaseVol) {
+            const boost = curVol > 100 ? '（增益）' : '';
+            lines.push(`- 音效音量：${curVol}%${boost}（sound_volume: ${curVol}）`);
+            patch.sound_volume = curVol;
+          }
+        }
+      }
+
+      if ((hasKey('idle_remind_min') || hasKey('idle_remind_sec')) && (
+        (typeof cur.idle_remind_sec === 'number' && Number.isFinite(cur.idle_remind_sec)) ||
+        (typeof cur.idle_remind_min === 'number' && Number.isFinite(cur.idle_remind_min))
+      )) {
+        const toIdleSec = (secVal, minVal) => {
+          if (typeof secVal === 'number' && Number.isFinite(secVal)) {
+            return secVal <= 0 ? 0 : Math.round(Math.min(3600, Math.max(10, secVal)));
+          }
+          if (typeof minVal === 'number' && Number.isFinite(minVal)) {
+            return minVal <= 0 ? 0 : Math.round(Math.min(3600, Math.max(10, minVal * 60)));
+          }
+          return 0;
+        };
+        const formatIdlePrefLabel = sec => {
+          if (sec <= 0) return '关';
+          if (sec % 60 === 0) return `${sec / 60} 分钟`;
+          if (sec < 60) return `${sec} 秒`;
+          return `${Math.floor(sec / 60)} 分 ${sec % 60} 秒`;
+        };
+        const baseSec = toIdleSec(base.idle_remind_sec, base.idle_remind_min);
+        const curSec = toIdleSec(cur.idle_remind_sec, cur.idle_remind_min);
+        if (curSec !== baseSec) {
+          const label = formatIdlePrefLabel(curSec);
+          if (curSec % 60 === 0) {
+            const mins = curSec / 60;
+            lines.push(`- 久未操作提醒：${label}（idle_remind_min: ${mins}）`);
+            patch.idle_remind_min = mins;
+          } else {
+            lines.push(`- 久未操作提醒：${label}（idle_remind_sec: ${curSec}）`);
+            patch.idle_remind_sec = curSec;
+          }
+        }
+      }
+
+      if (hasKey('idle_remind_continuous') && typeof cur.idle_remind_continuous === 'boolean') {
+        const baseCont = Boolean(base.idle_remind_continuous);
+        if (cur.idle_remind_continuous !== baseCont) {
+          lines.push(`- 走神提醒持续响铃：${cur.idle_remind_continuous ? '开启' : '关闭'}（idle_remind_continuous: ${cur.idle_remind_continuous}）`);
+          patch.idle_remind_continuous = cur.idle_remind_continuous;
+        }
+      }
+
+      if (hasKey('sound_presets') && cur.sound_presets && typeof cur.sound_presets === 'object') {
+        const basePresets = base.sound_presets && typeof base.sound_presets === 'object' ? base.sound_presets : {};
+        const changedPresets = {};
+        const descParts = [];
+        Object.keys(SFX_VALID_STYLES).forEach(cat => {
+          const optsList = SFX_VALID_STYLES[cat];
+          const baseVal = optsList.includes(basePresets[cat]) ? basePresets[cat] : 'default';
+          const curVal = optsList.includes(cur.sound_presets[cat]) ? cur.sound_presets[cat] : 'default';
+          if (curVal !== baseVal) {
+            changedPresets[cat] = curVal;
+            const catLabel = SFX_CAT_LABELS[cat] || cat;
+            const styleLabel = (SFX_STYLE_LABELS[cat] && SFX_STYLE_LABELS[cat][curVal]) || curVal;
+            descParts.push(`${catLabel}=${styleLabel}`);
+          }
+        });
+        if (descParts.length) {
+          lines.push(`- 自定义音效：${descParts.join('、')}（sound_presets: ${JSON.stringify(changedPresets)}）`);
+          patch.sound_presets = changedPresets;
+        }
+      }
+
+      if (hasKey('math_input_mode') && (cur.math_input_mode === 'typst' || cur.math_input_mode === 'latex')) {
+        const baseMath = base.math_input_mode === 'latex' ? 'latex' : 'typst';
+        if (cur.math_input_mode !== baseMath) {
+          lines.push(`- 默认公式输入：${cur.math_input_mode === 'latex' ? 'LaTeX' : 'Typst'}（math_input_mode: "${cur.math_input_mode}"）`);
+          patch.math_input_mode = cur.math_input_mode;
+        }
+      }
+
+      if (hasKey('show_timer') && typeof cur.show_timer === 'boolean') {
+        const baseShow = base.show_timer !== false;
+        if (cur.show_timer !== baseShow) {
+          lines.push(`- 顶栏计时器：${cur.show_timer ? '显示' : '隐藏'}（show_timer: ${cur.show_timer}）`);
+          patch.show_timer = cur.show_timer;
+        }
+      }
+
+      if (hasKey('cloze_default') && (cur.cloze_default === 'hidden' || cur.cloze_default === 'revealed')) {
+        const baseCloze = base.cloze_default === 'revealed' ? 'revealed' : 'hidden';
+        if (cur.cloze_default !== baseCloze) {
+          lines.push(`- 默认挖空显示：${cur.cloze_default === 'revealed' ? '默认展开' : '默认遮挡'}（cloze_default: "${cur.cloze_default}"）`);
+          patch.cloze_default = cur.cloze_default;
+        }
+      }
+
+      if (!lines.length) {
+        return { lines: [], patch: {}, sectionLines: [] };
+      }
+      return {
+        lines,
+        patch,
+        sectionLines: [
+          '【偏好设置变更（供下次生成默认沿用）】',
+          ...lines,
+          `下次 JSON 建议 preferences：${JSON.stringify(patch)}`,
+        ],
+      };
+    };
+
+    const SWIPE_KATEX_OPTIONS = {
+      delimiters: [
+        { left: '$$', right: '$$', display: true },
+        { left: '$', right: '$', display: false }
+      ],
+      throwOnError: false,
+      strict: errorCode => (errorCode === 'htmlExtension' ? 'ignore' : 'warn'),
+      trust: ctx => Boolean(
+        ctx &&
+        ctx.command === '\\htmlClass' &&
+        (ctx.class === 'cloze-chip cloze-math' || ctx.class === 'cloze-inner')
+      ),
+      macros: {
+        '\\swipeCloze': '\\htmlClass{cloze-chip cloze-math}{\\htmlClass{cloze-inner}{#1}}'
+      }
+    };
+    window.SWIPE_KATEX_OPTIONS = SWIPE_KATEX_OPTIONS;
+    function splitOfflineSwipeClozes(raw) {
+      const parts = [];
+      const marker = '\\swipeCloze{';
+      let i = 0;
+      let buf = '';
+      while (i < raw.length) {
+        const hasOuterBrace = raw[i] === '{' && raw.startsWith(marker, i + 1);
+        const isDirect = !hasOuterBrace && raw.startsWith(marker, i);
+        if (hasOuterBrace || isDirect) {
+          const openBraceIdx = (hasOuterBrace ? i + 1 : i) + marker.length - 1;
+          let depth = 1;
+          let j = openBraceIdx + 1;
+          while (j < raw.length && depth > 0) {
+            if (raw[j] === '\\' && j + 1 < raw.length) {
+              j += 2;
+              continue;
+            }
+            if (raw[j] === '{') depth += 1;
+            else if (raw[j] === '}') depth -= 1;
+            j += 1;
+          }
+          if (depth === 0) {
+            const inner = raw.slice(openBraceIdx + 1, j - 1);
+            let endIdx = j;
+            if (hasOuterBrace && raw[endIdx] === '}') endIdx += 1;
+            if (buf) {
+              parts.push({ type: 'text', value: buf });
+              buf = '';
+            }
+            parts.push({ type: 'cloze', value: inner });
+            i = endIdx;
+            continue;
+          }
+        }
+        buf += raw[i];
+        i += 1;
+      }
+      if (buf) parts.push({ type: 'text', value: buf });
+      return parts;
+    }
+    function hydrateOfflineSwipeClozes(root) {
+      const scope = root && root.querySelectorAll ? root : document;
+      const containers = scope.querySelectorAll('.math-tex, .math-block');
+      containers.forEach(el => {
+        if (!el || el.querySelector('.katex')) return;
+        const raw = el.dataset && el.dataset.rawTex ? el.dataset.rawTex : (el.textContent || '');
+        if (!raw.includes('\\swipeCloze{')) return;
+        if (el.dataset && !el.dataset.rawTex) el.dataset.rawTex = raw;
+        const segs = splitOfflineSwipeClozes(raw);
+        if (!segs.some(s => s.type === 'cloze')) return;
+        el.innerHTML = '';
+        segs.forEach(seg => {
+          if (seg.type === 'text') {
+            el.appendChild(document.createTextNode(seg.value));
+          } else {
+            const chip = document.createElement('span');
+            chip.className = 'cloze-chip cloze-math';
+            chip.setAttribute('role', 'button');
+            chip.setAttribute('tabindex', '0');
+            const inner = document.createElement('span');
+            inner.className = 'cloze-inner';
+            inner.textContent = seg.value;
+            chip.appendChild(inner);
+            el.appendChild(chip);
+          }
+        });
+      });
+    }
+    function restoreOfflineRawTex(root) {
+      const scope = root && root.querySelectorAll ? root : document;
+      scope.querySelectorAll('[data-raw-tex]').forEach(el => {
+        if (el.dataset && el.dataset.rawTex) {
+          el.textContent = el.dataset.rawTex;
+          delete el.dataset.rawTex;
+        }
+      });
+    }
+    function showOfflineMathBanner() {
+      if (typeof document === 'undefined' || !document.body) return;
+      if (document.getElementById('offline-math-banner')) return;
+      const banner = document.createElement('div');
+      banner.id = 'offline-math-banner';
+      banner.className = 'offline-math-banner';
+      banner.setAttribute('role', 'status');
+      const msg = document.createElement('span');
+      msg.textContent = '离线源码模式（数学公式库未加载，挖空仍可点击查看）';
+      const closeBtn = document.createElement('button');
+      closeBtn.type = 'button';
+      closeBtn.className = 'offline-math-close';
+      closeBtn.setAttribute('aria-label', '关闭离线提示');
+      closeBtn.textContent = '✕';
+      closeBtn.addEventListener('click', () => banner.remove());
+      banner.appendChild(msg);
+      banner.appendChild(closeBtn);
+      document.body.insertBefore(banner, document.body.firstChild);
+    }
+    function hideOfflineMathBanner() {
+      const existing = typeof document !== 'undefined' && document.getElementById ? document.getElementById('offline-math-banner') : null;
+      if (existing) existing.remove();
+    }
+    function hydrateMathClozes(root) {
+      const scope = root && root.querySelectorAll ? root : document;
+      const defRevealed = window.getEffectiveClozeDefault() === 'revealed';
+      scope.querySelectorAll('.katex-html .cloze-chip.cloze-math, .cloze-chip.cloze-math').forEach(chip => {
+        if (!chip.hasAttribute('data-revealed')) {
+          chip.dataset.revealed = defRevealed ? 'true' : 'false';
+        }
+        chip.setAttribute('role', 'button');
+        chip.setAttribute('tabindex', '0');
+        syncClozeChipAria(chip);
+      });
+    }
+    window.renderSwipeMath = function(el) {
+      const target = el || document.body;
+      if (typeof renderMathInElement === 'function') {
+        restoreOfflineRawTex(target);
+        renderMathInElement(target, SWIPE_KATEX_OPTIONS);
+        hideOfflineMathBanner();
+      } else {
+        hydrateOfflineSwipeClozes(target);
+      }
+      hydrateMathClozes(target);
+      try {
+        if (typeof CustomEvent === 'function' && typeof document.dispatchEvent === 'function') {
+          document.dispatchEvent(new CustomEvent('swipe:mathhydrated', { detail: { target } }));
+        }
+      } catch (_e) {}
+    };
+    function tryLoadFallbackCdnAssets() {
+      if (typeof document === 'undefined' || !document.head) return;
+      const loadScript = url => new Promise((resolve, reject) => {
+        const s = document.createElement('script');
+        s.src = url;
+        s.crossOrigin = 'anonymous';
+        s.onload = () => resolve();
+        s.onerror = () => reject(new Error('load failed'));
+        document.head.appendChild(s);
+      });
+      const loadStyle = url => {
+        const l = document.createElement('link');
+        l.rel = 'stylesheet';
+        l.href = url;
+        l.crossOrigin = 'anonymous';
+        document.head.appendChild(l);
+      };
+      if (typeof renderMathInElement !== 'function') {
+        const cssEl = document.querySelector('link[data-katex-css]');
+        const jsEl = document.querySelector('script[data-katex-js]');
+        const autoEl = document.querySelector('script[data-katex-auto]');
+        const cssList = cssEl && cssEl.dataset.katexFallback ? cssEl.dataset.katexFallback.split('|').filter(Boolean) : [];
+        const jsList = jsEl && jsEl.dataset.katexFallback ? jsEl.dataset.katexFallback.split('|').filter(Boolean) : [];
+        const autoList = autoEl && autoEl.dataset.katexFallback ? autoEl.dataset.katexFallback.split('|').filter(Boolean) : [];
+        const attempt = idx => {
+          if (typeof renderMathInElement === 'function') {
+            window.renderSwipeMath(document.body);
+            if (typeof refreshAllTypstPreviews === 'function') refreshAllTypstPreviews();
+            return;
+          }
+          if (idx >= jsList.length || idx >= autoList.length) {
+            showOfflineMathBanner();
+            return;
+          }
+          if (cssList[idx]) loadStyle(cssList[idx]);
+          loadScript(jsList[idx])
+            .then(() => loadScript(autoList[idx]))
+            .then(() => {
+              if (typeof renderMathInElement === 'function') {
+                window.renderSwipeMath(document.body);
+                if (typeof refreshAllTypstPreviews === 'function') refreshAllTypstPreviews();
+              } else {
+                attempt(idx + 1);
+              }
+            })
+            .catch(() => attempt(idx + 1));
+        };
+        if (jsList.length && autoList.length) {
+          attempt(0);
+        } else {
+          showOfflineMathBanner();
+        }
+      }
+      if (typeof window.typst2tex !== 'function') {
+        const t2tEl = document.querySelector('script[data-tex2typst-js]');
+        const t2tList = t2tEl && t2tEl.dataset.tex2typstFallback ? t2tEl.dataset.tex2typstFallback.split('|').filter(Boolean) : [];
+        const tryT2t = idx => {
+          if (typeof window.typst2tex === 'function' || idx >= t2tList.length) return;
+          loadScript(t2tList[idx])
+            .then(() => {
+              if (typeof refreshAllTypstPreviews === 'function') refreshAllTypstPreviews();
+            })
+            .catch(() => tryT2t(idx + 1));
+        };
+        if (t2tList.length) tryT2t(0);
+      }
+    }
+    function initMiniTimers() {
+      const controls = [...document.querySelectorAll('[data-mini-timer]')];
+      if (!controls.length) return;
+      const showTimerDef = !(window.SWIPE_PAGE_DEFAULTS && window.SWIPE_PAGE_DEFAULTS.show_timer === false);
+      controls.forEach(ctrl => {
+        if (!showTimerDef) {
+          ctrl.hidden = true;
+          return;
+        }
+        const toggle = ctrl.querySelector('[data-mini-timer-toggle]');
+        const readout = ctrl.querySelector('[data-mini-timer-readout]');
+        const pop = ctrl.querySelector('[data-mini-timer-popover]');
+        const display = ctrl.querySelector('[data-mt-display]');
+        const presetsBox = ctrl.querySelector('[data-mt-presets]');
+        const customInput = ctrl.querySelector('[data-mt-custom]');
+        const startBtn = ctrl.querySelector('[data-mt-start]');
+        const resetBtn = ctrl.querySelector('[data-mt-reset]');
+        const modeBtns = [...ctrl.querySelectorAll('[data-mt-mode]')];
+        const presetBtns = [...ctrl.querySelectorAll('[data-mt-min]')];
+        if (!toggle || !pop || !display || !startBtn || !resetBtn) return;
+
+        let mode = 'stopwatch';
+        let status = 'idle'; // idle | running | paused | finished
+        let countdownTotalMs = 15 * 60 * 1000;
+        let elapsedMs = 0;
+        let startTs = 0;
+        let tickId = null;
+
+        function fmt(ms) {
+          const totalSec = mode === 'countdown' ? Math.ceil(Math.max(0, ms) / 1000) : Math.floor(Math.max(0, ms) / 1000);
+          const hrs = Math.floor(totalSec / 3600);
+          const mins = Math.floor((totalSec % 3600) / 60);
+          const secs = totalSec % 60;
+          const pad = n => String(n).padStart(2, '0');
+          return hrs > 0 ? `${hrs}:${pad(mins)}:${pad(secs)}` : `${pad(mins)}:${pad(secs)}`;
+        }
+        function currentMs() {
+          const runMs = status === 'running' ? elapsedMs + (Date.now() - startTs) : elapsedMs;
+          return mode === 'countdown' ? Math.max(0, countdownTotalMs - runMs) : runMs;
+        }
+        function renderTimer() {
+          const ms = currentMs();
+          if (mode === 'countdown' && status === 'running' && ms <= 0) {
+            status = 'finished';
+            elapsedMs = countdownTotalMs;
+            if (tickId) { clearInterval(tickId); tickId = null; }
+            if (typeof window.showSwipeToast === 'function') window.showSwipeToast('⏱ 倒计时结束，休息片刻或检查进度吧');
+          }
+          const txt = fmt(ms);
+          display.textContent = txt;
+          if (readout) {
+            readout.textContent = txt;
+            readout.hidden = status === 'idle';
+          }
+          toggle.classList.toggle('is-running', status === 'running');
+          toggle.classList.toggle('is-finished', status === 'finished');
+          startBtn.textContent = status === 'running' ? '暂停' : (status === 'paused' ? '继续' : '开始');
+        }
+        function stopTick() {
+          if (tickId) { clearInterval(tickId); tickId = null; }
+        }
+        function resetTimer() {
+          stopTick();
+          status = 'idle';
+          elapsedMs = 0;
+          renderTimer();
+        }
+        toggle.addEventListener('click', ev => {
+          ev.stopPropagation();
+          const willOpen = pop.hidden;
+          pop.hidden = !willOpen;
+          toggle.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+        });
+        modeBtns.forEach(btn => {
+          btn.addEventListener('click', () => {
+            mode = btn.dataset.mtMode === 'countdown' ? 'countdown' : 'stopwatch';
+            modeBtns.forEach(b => {
+              const on = b.dataset.mtMode === mode;
+              b.classList.toggle('active', on);
+              b.setAttribute('aria-pressed', on ? 'true' : 'false');
+            });
+            if (presetsBox) presetsBox.hidden = mode !== 'countdown';
+            resetTimer();
+          });
+        });
+        presetBtns.forEach(btn => {
+          btn.addEventListener('click', () => {
+            const m = Math.max(1, Math.min(180, parseInt(btn.dataset.mtMin, 10) || 15));
+            countdownTotalMs = m * 60 * 1000;
+            if (customInput) customInput.value = String(m);
+            presetBtns.forEach(b => b.classList.toggle('active', b === btn));
+            resetTimer();
+          });
+        });
+        if (customInput) {
+          customInput.addEventListener('change', () => {
+            const m = Math.max(1, Math.min(180, parseInt(customInput.value, 10) || 15));
+            customInput.value = String(m);
+            countdownTotalMs = m * 60 * 1000;
+            presetBtns.forEach(b => b.classList.toggle('active', parseInt(b.dataset.mtMin, 10) === m));
+            resetTimer();
+          });
+        }
+        startBtn.addEventListener('click', () => {
+          if (status === 'running') {
+            elapsedMs += Date.now() - startTs;
+            status = 'paused';
+            stopTick();
+          } else {
+            if (status === 'finished') elapsedMs = 0;
+            startTs = Date.now();
+            status = 'running';
+            stopTick();
+            tickId = setInterval(renderTimer, 250);
+          }
+          renderTimer();
+        });
+        resetBtn.addEventListener('click', resetTimer);
+        document.addEventListener('click', ev => {
+          if (!pop.hidden && (!ev.target || !ctrl.contains(ev.target))) {
+            pop.hidden = true;
+            toggle.setAttribute('aria-expanded', 'false');
+          }
+        });
+        document.addEventListener('keydown', ev => {
+          if (ev.key === 'Escape' && !pop.hidden) {
+            pop.hidden = true;
+            toggle.setAttribute('aria-expanded', 'false');
+            toggle.focus();
+          }
+        });
+        renderTimer();
+      });
+    }
+    document.addEventListener('DOMContentLoaded', () => {
+      applySwipeTheme(document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light');
+      document.querySelectorAll('[data-theme-toggle]').forEach(btn => {
+        btn.addEventListener('click', () => window.toggleSwipeTheme());
+      });
+      const activePalette = window.getSwipePalette();
+      if (document.documentElement && document.documentElement.dataset) {
+        document.documentElement.dataset.palette = activePalette;
+      }
+      syncSwipePaletteButtons(activePalette);
+      const paletteControls = [...document.querySelectorAll('[data-palette-control]')];
+      function closePalettePopovers(returnFocusFrom) {
+        paletteControls.forEach(ctrl => {
+          const pop = ctrl.querySelector('[data-palette-popover]');
+          const toggle = ctrl.querySelector('[data-palette-toggle]');
+          if (pop && !pop.hidden) {
+            pop.hidden = true;
+            pop.classList.remove('align-left');
+            if (toggle) {
+              toggle.setAttribute('aria-expanded', 'false');
+              if (returnFocusFrom && ctrl === returnFocusFrom) toggle.focus();
+            }
+          }
+        });
+      }
+      paletteControls.forEach(ctrl => {
+        const toggle = ctrl.querySelector('[data-palette-toggle]');
+        const pop = ctrl.querySelector('[data-palette-popover]');
+        if (!toggle || !pop) return;
+        toggle.addEventListener('click', ev => {
+          ev.stopPropagation();
+          const willOpen = pop.hidden;
+          closePalettePopovers(null);
+          if (willOpen) {
+            pop.hidden = false;
+            toggle.setAttribute('aria-expanded', 'true');
+            const rect = pop.getBoundingClientRect();
+            if (rect && rect.left < 8) pop.classList.add('align-left');
+          }
+        });
+        ctrl.querySelectorAll('[data-palette-option]').forEach(opt => {
+          opt.addEventListener('click', ev => {
+            ev.stopPropagation();
+            window.applySwipePalette(opt.dataset.paletteOption);
+            closePalettePopovers(ctrl);
+          });
+        });
+      });
+      document.addEventListener('click', ev => {
+        if (!paletteControls.length) return;
+        const target = ev.target && ev.target.closest ? ev.target.closest('[data-palette-control]') : null;
+        if (!target) closePalettePopovers(null);
+      });
+      document.addEventListener('keydown', ev => {
+        if (ev.key !== 'Escape' || !paletteControls.length) return;
+        const openCtrl = paletteControls.find(ctrl => {
+          const pop = ctrl.querySelector('[data-palette-popover]');
+          return pop && !pop.hidden;
+        });
+        if (openCtrl) closePalettePopovers(openCtrl);
+      });
+      const aboutModal = document.getElementById('about-modal');
+      const aboutBackdrop = document.getElementById('about-modal-backdrop');
+      const aboutCopyEnvBtn = document.getElementById('about-copy-env-btn');
+      const aboutCopyIssueBtn = document.getElementById('about-copy-issue-prompt-btn');
+      const aboutIssuePreview = document.getElementById('about-issue-preview');
+      const aboutIssueTextarea = document.getElementById('about-issue-prompt-textarea');
+      const aboutRecopyIssueBtn = document.getElementById('about-recopy-issue-prompt-btn');
+      let aboutLastTrigger = null;
+      function buildAboutEnvReport() {
+        const meta = window.SWIPE_META || {};
+        const rootEl = document.documentElement;
+        const theme = rootEl && rootEl.dataset && rootEl.dataset.theme === 'dark' ? 'dark' : 'light';
+        const palette = typeof window.getSwipePalette === 'function' ? window.getSwipePalette() : 'forest';
+        const vw = typeof window.innerWidth === 'number' ? window.innerWidth : 0;
+        const vh = typeof window.innerHeight === 'number' ? window.innerHeight : 0;
+        const lang = (typeof navigator !== 'undefined' && navigator.language) ? navigator.language : 'unknown';
+        const ua = (typeof navigator !== 'undefined' && navigator.userAgent) ? navigator.userAgent.slice(0, 180) : 'unknown';
+        const proto = (typeof location !== 'undefined' && location.protocol) ? location.protocol : 'unknown';
+        return [
+          `Swipe-Review: v${meta.version || ''}`,
+          `页面类型: ${meta.docKindLabel || meta.docKind || 'unknown'}`,
+          `主题与配色: ${theme} / ${palette}`,
+          `窗口尺寸: ${vw}×${vh}`,
+          `打开方式: ${proto}`,
+          `语言: ${lang}`,
+          `浏览器: ${ua}`,
+        ].join('\n');
+      }
+      window.buildSwipeIssuePrompt = function() {
+        const meta = window.SWIPE_META || {};
+        const repoUrl = meta.repoUrl || 'https://github.com/MinzeKoi/Swipe-Review';
+        const cardCtx = (typeof window.getSwipeCurrentCardContext === 'function')
+          ? window.getSwipeCurrentCardContext()
+          : null;
+        const ctxLines = [
+          `- 仓库地址：${repoUrl}`,
+          `- Skill 版本：v${meta.version || ''}`,
+          `- 页面类型：${meta.docKindLabel || meta.docKind || 'unknown'}`,
+        ];
+        if (cardCtx && (cardCtx.title || cardCtx.index)) {
+          const pos = cardCtx.total ? `第 ${cardCtx.index}/${cardCtx.total} 张` : `第 ${cardCtx.index} 张`;
+          const kindPart = cardCtx.kind ? `（${cardCtx.kind}）` : '';
+          ctxLines.push(`- 当前卡片：${pos}${cardCtx.title ? '｜' + cardCtx.title : ''}${kindPart}`);
+        }
+        const envLines = buildAboutEnvReport().split('\n').filter(ln => !ln.startsWith('Swipe-Review:') && !ln.startsWith('页面类型:'));
+        envLines.forEach(ln => ctxLines.push(`- ${ln}`));
+        return [
+          '【请在此处补充你的 Bug 现象或功能建议（可直接附上报错截图或页面截图）】',
+          '',
+          '',
+          '---',
+          '请根据我上方填写的描述与附图，帮我向 Swipe-Review 仓库创建 GitHub Issue：',
+          `1. 目标仓库：${repoUrl}`,
+          '2. 自动判断标签：Bug 选 `bug`，功能建议/优化选 `enhancement`（功能建议标题建议以 `【功能建议】` 开头）。',
+          '3. 整理结构化内容：',
+          '   - 若是 Bug：写明问题描述、复现步骤、预期行为、实际现象与排查上下文；',
+          '   - 若是功能建议：写明背景与动机、建议方案与预期效果。',
+          '4. 核对脱敏：不要包含本地文件路径、个人私有笔记或试卷原文。',
+          `5. 直接使用 GitHub 工具在 ${repoUrl} 创建 Issue，并把创建的 Issue 链接发给我。`,
+          '',
+          '【自动附带的上下文信息】',
+          ...ctxLines,
+        ].join('\n');
+      };
+      window.isSwipeAboutOpen = function() {
+        return Boolean(aboutModal && !aboutModal.hidden);
+      };
+      window.openSwipeAbout = function(triggerEl) {
+        if (!aboutModal || !aboutBackdrop) return;
+        closePalettePopovers(null);
+        aboutLastTrigger = triggerEl || document.activeElement || null;
+        aboutBackdrop.hidden = false;
+        aboutModal.hidden = false;
+        const closeBtn = aboutModal.querySelector('[data-about-close]');
+        if (window.SwipeFocusTrap && typeof window.SwipeFocusTrap.activate === 'function') {
+          window.SwipeFocusTrap.activate(aboutModal, { returnFocusTo: aboutLastTrigger, initialFocus: closeBtn });
+        } else if (closeBtn && typeof closeBtn.focus === 'function') {
+          closeBtn.focus();
+        }
+      };
+      window.closeSwipeAbout = function() {
+        if (!aboutModal || !aboutBackdrop || aboutModal.hidden) return;
+        aboutModal.hidden = true;
+        aboutBackdrop.hidden = true;
+        if (aboutIssuePreview) aboutIssuePreview.hidden = true;
+        const target = aboutLastTrigger;
+        aboutLastTrigger = null;
+        if (window.SwipeFocusTrap && typeof window.SwipeFocusTrap.deactivate === 'function') {
+          window.SwipeFocusTrap.deactivate(aboutModal, { restoreFocus: false });
+        }
+        if (target && typeof target.focus === 'function') {
+          try { target.focus(); } catch (_e) {}
+        }
+      };
+      document.querySelectorAll('[data-about-open]').forEach(btn => {
+        if (btn.dataset && btn.dataset.aboutManaged === 'true') return;
+        btn.addEventListener('click', ev => {
+          ev.stopPropagation();
+          window.openSwipeAbout(btn);
+        });
+      });
+      document.querySelectorAll('[data-about-close]').forEach(btn => {
+        btn.addEventListener('click', ev => {
+          ev.stopPropagation();
+          window.closeSwipeAbout();
+        });
+      });
+      if (aboutBackdrop) {
+        aboutBackdrop.addEventListener('click', () => window.closeSwipeAbout());
+      }
+      if (aboutCopyEnvBtn) {
+        aboutCopyEnvBtn.addEventListener('click', ev => {
+          ev.stopPropagation();
+          copyText(buildAboutEnvReport(), aboutCopyEnvBtn);
+        });
+      }
+      if (aboutCopyIssueBtn) {
+        aboutCopyIssueBtn.addEventListener('click', ev => {
+          ev.stopPropagation();
+          const prompt = window.buildSwipeIssuePrompt();
+          if (aboutIssueTextarea) aboutIssueTextarea.value = prompt;
+          if (aboutIssuePreview) {
+            aboutIssuePreview.hidden = false;
+            if (typeof aboutIssuePreview.scrollIntoView === 'function') {
+              aboutIssuePreview.scrollIntoView({ block: 'nearest' });
+            }
+          }
+          copyText(prompt, aboutCopyIssueBtn);
+        });
+      }
+      if (aboutRecopyIssueBtn) {
+        aboutRecopyIssueBtn.addEventListener('click', ev => {
+          ev.stopPropagation();
+          const text = aboutIssueTextarea ? aboutIssueTextarea.value : window.buildSwipeIssuePrompt();
+          copyText(text, aboutRecopyIssueBtn);
+        });
+      }
+      document.addEventListener('keydown', ev => {
+        if (ev.key === 'Escape' && !ev.defaultPrevented && window.isSwipeAboutOpen()) {
+          ev.preventDefault();
+          window.closeSwipeAbout();
+        }
+      });
+      document.addEventListener('click', ev => {
+        const codeBtn = ev.target && ev.target.closest ? ev.target.closest('[data-copy-code]') : null;
+        if (codeBtn) {
+          const wrap = codeBtn.closest('.code-block-wrap');
+          const codeEl = wrap ? wrap.querySelector('pre code') : null;
+          if (codeEl) copyText(codeEl.textContent || '', codeBtn, 'code-snippet.md');
+          return;
+        }
+        const chip = ev.target && ev.target.closest ? ev.target.closest('.cloze-chip') : null;
+        if (!chip) return;
+        const card = chip.closest('.swipe-card');
+        if (card && card.classList.contains('is-inactive')) return;
+        const next = chip.dataset.revealed === 'true' ? 'false' : 'true';
+        chip.dataset.revealed = next;
+        syncClozeChipAria(chip);
+        chip.dispatchEvent(new CustomEvent('clozechange', { bubbles: true }));
+      });
+      document.addEventListener('keydown', ev => {
+        if (ev.key !== 'Enter' && ev.key !== ' ') return;
+        const chip = ev.target && ev.target.closest ? ev.target.closest('.cloze-chip') : null;
+        if (!chip || document.activeElement !== chip) return;
+        ev.preventDefault();
+        chip.click();
+      });
+      const isSwipeDeck = Boolean(
+        (window.SWIPE_META && window.SWIPE_META.docKind === 'day-swipe') ||
+        document.getElementById('deck-viewport')
+      );
+      if (!isSwipeDeck) {
+        const defClozeRev = window.getEffectiveClozeDefault() === 'revealed';
+        document.querySelectorAll('.cloze-chip').forEach(chip => {
+          chip.dataset.revealed = defClozeRev ? 'true' : 'false';
+          syncClozeChipAria(chip);
+        });
+      }
+      window.addEventListener('pagehide', flushPendingSaveState);
+      window.addEventListener('blur', flushPendingSaveState);
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) flushPendingSaveState();
+      });
+      initMiniTimers();
+      window.renderSwipeMath(document.body);
+      tryLoadFallbackCdnAssets();
+      if (typeof refreshAllTypstPreviews === 'function') refreshAllTypstPreviews();
+    });
+(() => {
+  const FALLBACK_STATE = { status: {} };
+  let state = loadState(FALLBACK_STATE);
+  const cards = [...document.querySelectorAll('.kp-card')];
+  const searchInput = document.getElementById('kp-search');
+  const statusFilter = document.getElementById('kp-status-filter');
+  const matchCountEl = document.getElementById('kp-match-count');
+  const emptyEl = document.getElementById('kp-empty');
+  const resetBtn = document.getElementById('kp-reset-filters');
+  const copyBtn = document.getElementById('kp-copy-btn');
+  const leaveTimers = new Map();
+  let activeMod = 'ALL';
+  let activePrio = 'ALL';
+
+  function getStatus(card) {
+    return state.status[card.dataset.id] || card.dataset.defaultStatus || '掌握待测';
+  }
+
+  function refreshProgress() {
+    const mastered = cards.filter(c => getStatus(c) === '已掌握').length;
+    const pct = cards.length ? Math.round((mastered / cards.length) * 100) : 0;
+    const progText = document.getElementById('kp-progress-text');
+    const progFill = document.getElementById('kp-progress-fill');
+    if (progText) progText.textContent = `${mastered} / ${cards.length} (${pct}%)`;
+    if (progFill) progFill.style.width = `${pct}%`;
+  }
+
+  function applyCardStates() {
+    cards.forEach(card => {
+      const cur = getStatus(card);
+      card.dataset.currentStatus = cur;
+      card.querySelectorAll('.state-btn').forEach(btn => {
+        const on = btn.dataset.status === cur;
+        btn.classList.toggle('active', on);
+        btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+    });
+    refreshProgress();
+  }
+
+  function syncFilterButtons() {
+    document.querySelectorAll('[data-mod]').forEach(b => {
+      const on = b.dataset.mod === activeMod;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    document.querySelectorAll('.map-node').forEach(n => {
+      const on = n.dataset.filterModule === activeMod;
+      n.classList.toggle('active', on);
+      n.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    document.querySelectorAll('[data-prio]').forEach(b => {
+      const on = b.dataset.prio === activePrio;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+
+  function cardMatchesFilters(card) {
+    const q = (searchInput && searchInput.value ? searchInput.value : '').trim().toLowerCase();
+    const st = statusFilter ? statusFilter.value : 'ALL';
+    const okMod = activeMod === 'ALL' || card.dataset.module === activeMod;
+    const okPrio = activePrio === 'ALL' || card.dataset.priority === activePrio;
+    const okSt = st === 'ALL' || getStatus(card) === st;
+    const hay = card.dataset.search || card.textContent.toLowerCase();
+    const okQ = !q || hay.includes(q);
+    return okMod && okPrio && okSt && okQ;
+  }
+
+  function filterCards() {
+    let shown = 0;
+    cards.forEach(card => {
+      const id = card.dataset.id;
+      if (leaveTimers.has(id)) {
+        clearTimeout(leaveTimers.get(id));
+        leaveTimers.delete(id);
+      }
+      card.classList.remove('is-leaving-filter');
+      const match = cardMatchesFilters(card);
+      card.hidden = !match;
+      if (match) shown += 1;
+    });
+    if (matchCountEl) matchCountEl.textContent = `显示 ${shown} / ${cards.length} 条`;
+    if (emptyEl) emptyEl.hidden = shown > 0 || cards.length === 0;
+  }
+
+  function resetAllFilters() {
+    activeMod = 'ALL';
+    activePrio = 'ALL';
+    if (searchInput) searchInput.value = '';
+    if (statusFilter) statusFilter.value = 'ALL';
+    syncFilterButtons();
+    filterCards();
+  }
+
+  function jumpToCard(rawId) {
+    if (!rawId) return;
+    const targetId = rawId.startsWith('#') ? rawId.slice(1) : rawId;
+    const target = document.getElementById(targetId);
+    if (!target) return;
+    if (target.hidden) {
+      resetAllFilters();
+    }
+    const reduced = typeof window.swipePrefersReducedMotion === 'function' && window.swipePrefersReducedMotion();
+    target.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'center' });
+    target.classList.remove('flash');
+    void target.offsetWidth;
+    target.classList.add('flash');
+    setTimeout(() => target.classList.remove('flash'), 1200);
+  }
+
+  cards.forEach(card => {
+    const cid = card.dataset.id;
+    card.querySelectorAll('.state-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const prev = getStatus(card);
+        const next = btn.dataset.status;
+        if (prev === next) return;
+        const hadCustom = Object.prototype.hasOwnProperty.call(state.status, cid);
+        const prevStored = state.status[cid];
+        if (leaveTimers.has(cid)) {
+          clearTimeout(leaveTimers.get(cid));
+          leaveTimers.delete(cid);
+          card.classList.remove('is-leaving-filter');
+        }
+        state.status[cid] = next;
+        saveState(state);
+        applyCardStates();
+
+        const willHide = !cardMatchesFilters(card);
+        if (willHide) {
+          card.classList.add('is-leaving-filter');
+          const tid = setTimeout(() => {
+            leaveTimers.delete(cid);
+            card.classList.remove('is-leaving-filter');
+            filterCards();
+          }, 1200);
+          leaveTimers.set(cid, tid);
+          if (typeof window.showSwipeToast === 'function') {
+            window.showSwipeToast(`已将 ${cid} 更新为「${next}」`, {
+              undoLabel: '撤销',
+              durationMs: 3600,
+              onUndo: () => {
+                if (leaveTimers.has(cid)) {
+                  clearTimeout(leaveTimers.get(cid));
+                  leaveTimers.delete(cid);
+                }
+                if (hadCustom) state.status[cid] = prevStored;
+                else delete state.status[cid];
+                saveState(state);
+                card.classList.remove('is-leaving-filter');
+                applyCardStates();
+                filterCards();
+              },
+            });
+          }
+        } else {
+          filterCards();
+        }
+      });
+    });
+  });
+
+  document.querySelectorAll('[data-mod]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      activeMod = btn.dataset.mod;
+      syncFilterButtons();
+      filterCards();
+    });
+  });
+
+  document.querySelectorAll('.map-node').forEach(node => {
+    function toggleNode() {
+      const target = node.dataset.filterModule;
+      activeMod = activeMod === target ? 'ALL' : target;
+      syncFilterButtons();
+      filterCards();
+    }
+    node.addEventListener('click', ev => {
+      if (ev.target && ev.target.closest && ev.target.closest('[data-jump]')) return;
+      toggleNode();
+    });
+    node.addEventListener('keydown', ev => {
+      if (ev.key !== 'Enter' && ev.key !== ' ') return;
+      if (ev.target && ev.target.closest && ev.target.closest('[data-jump]')) return;
+      ev.preventDefault();
+      toggleNode();
+    });
+  });
+
+  document.querySelectorAll('[data-prio]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      activePrio = btn.dataset.prio;
+      syncFilterButtons();
+      filterCards();
+    });
+  });
+
+  if (searchInput) searchInput.addEventListener('input', filterCards);
+  if (statusFilter) statusFilter.addEventListener('change', filterCards);
+  if (resetBtn) resetBtn.addEventListener('click', resetAllFilters);
+
+  document.querySelectorAll('[data-jump]').forEach(el => {
+    el.addEventListener('click', ev => {
+      ev.preventDefault();
+      ev.stopPropagation();
+      const targetId = el.dataset.jump;
+      if (targetId && typeof history !== 'undefined' && typeof history.replaceState === 'function') {
+        try { history.replaceState(null, '', `#${targetId}`); } catch (_e) {}
+      }
+      jumpToCard(targetId);
+    });
+  });
+
+  if (copyBtn) {
+    copyBtn.addEventListener('click', () => {
+      const lines = [`【${document.title}】掌握进度更新：`];
+      cards.forEach(c => {
+        const h3 = c.querySelector('h3');
+        const title = h3 ? h3.textContent.trim() : '';
+        lines.push(`- ${c.dataset.id} ${title}：${getStatus(c)}`);
+      });
+      if (typeof window.buildSwipePreferenceDiff === 'function') {
+        const diff = window.buildSwipePreferenceDiff({
+          theme: document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light',
+          palette: typeof window.getSwipePalette === 'function' ? window.getSwipePalette() : 'forest',
+        }, { keys: ['theme', 'palette'] });
+        if (diff && Array.isArray(diff.sectionLines) && diff.sectionLines.length) {
+          lines.push('', ...diff.sectionLines);
+        }
+      }
+      copyText(lines.join('\n'), copyBtn, '知识清单进度.md');
+    });
+  }
+
+  if (typeof window.onSwipeStorageSync === 'function') {
+    window.onSwipeStorageSync(() => {
+      state = loadState(FALLBACK_STATE);
+      applyCardStates();
+      filterCards();
+    });
+  }
+
+  function handleHashJump() {
+    if (typeof location === 'undefined' || !location.hash) return;
+    let decoded = location.hash;
+    try { decoded = decodeURIComponent(location.hash); } catch (_e) {}
+    if (/^#kp-.+/.test(decoded)) {
+      jumpToCard(decoded);
+    }
+  }
+  window.addEventListener('hashchange', handleHashJump);
+
+  syncFilterButtons();
+  applyCardStates();
+  filterCards();
+  handleHashJump();
+})();
+  </script>
+</body>
+</html>

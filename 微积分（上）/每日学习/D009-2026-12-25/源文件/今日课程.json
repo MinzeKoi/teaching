@@ -16,6 +16,21 @@
     "函数连续性与分段点左右极限（K05）"
   ],
   "completion_criteria": "刷完本节卡片并完成全部 6 道实战题（Q1–Q5 + M1）；另在纸面限时 25 分钟连刷同步练习册 10 道凑微分基础/中档题并逐题求导自检。",
+  "links": {
+    "knowledge": "../../知识清单.html",
+    "plan": "../../备考计划.html",
+    "errors": "../../错题本.html",
+    "next_day": "../D010-2026-12-26/今日课程.html"
+  },
+  "preferences": {
+    "theme": "light",
+    "palette": "mist",
+    "idle_remind_min": 3,
+    "idle_remind_continuous": true,
+    "sound_presets": {
+      "idle": "radar"
+    }
+  },
   "map": {
     "title": "P3 开篇日 · 4 步通关路线",
     "steps": [

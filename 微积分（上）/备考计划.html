@@ -1,0 +1,3171 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="generator" content="Swipe-Review/1.2.0">
+  <title>微积分（上）期末考前 19 天冲 90+ 备考计划</title>
+  <script>
+    (() => {
+      try {
+        const pageDefaults = {"theme": null, "palette": "forest", "sound": true, "sound_volume": 100, "idle_remind_min": 0, "idle_remind_sec": 0, "idle_remind_continuous": false, "sound_presets": {"nav": "default", "success": "default", "tap": "default", "idle": "default"}, "math_input_mode": "typst", "show_timer": true, "cloze_default": "hidden"};
+        const saved = localStorage.getItem('swipe-review:theme');
+        const defTheme = pageDefaults && (pageDefaults.theme === 'dark' || pageDefaults.theme === 'light') ? pageDefaults.theme : null;
+        const sysTheme = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+        const initialTheme = defTheme || sysTheme;
+        window.__SWIPE_INITIAL_THEME = initialTheme;
+        if (saved === 'dark' || saved === 'light') {
+          document.documentElement.dataset.theme = saved;
+        } else {
+          document.documentElement.dataset.theme = initialTheme;
+        }
+        const validPalettes = ["forest", "parchment", "mist", "plum", "crisp"];
+        const defPalette = pageDefaults && validPalettes.includes(pageDefaults.palette) ? pageDefaults.palette : 'forest';
+        const savedPalette = localStorage.getItem('swipe-review:palette');
+        document.documentElement.dataset.palette = validPalettes.includes(savedPalette) ? savedPalette : defPalette;
+      } catch (_e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" data-katex-css data-katex-fallback="https://unpkg.com/katex@0.16.11/dist/katex.min.css|https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous" data-katex-js data-katex-fallback="https://unpkg.com/katex@0.16.11/dist/katex.min.js|https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous" data-katex-auto data-katex-fallback="https://unpkg.com/katex@0.16.11/dist/contrib/auto-render.min.js|https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/contrib/auto-render.min.js"></script>
+  <style>:root,
+:root[data-palette="forest"] {
+  --bg: #F7F6F2;
+  --surface: #FFFFFF;
+  --surface-soft: #F1EFE9;
+  --surface-card: #FCFBF8;
+  --surface-elevated: #FFFFFF;
+  --surface-inset: #FAF9F5;
+  --board-bg: #FCFBF8;
+  --board-dot: rgba(47, 82, 65, 0.11);
+  --border: #DFDDD4;
+  --text: #222B26;
+  --muted: #66726B;
+  --accent: #2F5241;
+  --accent-strong: #234032;
+  --accent-soft: #E6EFEA;
+  --on-accent: #FFFFFF;
+  --warn: #A95A42;
+  --warn-soft: #F8EAE5;
+  --on-warn: #FFFFFF;
+  --callout-warn-bg: #FCF8F6;
+  --amber: #9A6B2F;
+  --amber-soft: #FAF1E2;
+  --on-amber: #FFFFFF;
+  --pill-subtle-bg: #F4F3EE;
+  --solution-summary: #254334;
+  --cloze-bg: #E6EFEA;
+  --cloze-border: #8EB09D;
+  --shadow: 0 2px 10px rgba(34, 43, 38, 0.05);
+  --shadow-active: 0 14px 36px rgba(47, 82, 65, 0.14);
+  --radius: 14px;
+}
+:root[data-theme="dark"],
+:root[data-theme="dark"][data-palette="forest"] {
+  --bg: #141816;
+  --surface: #1D2320;
+  --surface-soft: #252D29;
+  --surface-card: #202723;
+  --surface-elevated: #242C28;
+  --surface-inset: #1A201D;
+  --board-bg: #171D1A;
+  --board-dot: rgba(140, 198, 165, 0.12);
+  --border: #333E38;
+  --text: #E9EDE9;
+  --muted: #9BA8A1;
+  --accent: #6BB38C;
+  --accent-strong: #87C9A5;
+  --accent-soft: rgba(107, 179, 140, 0.16);
+  --on-accent: #102018;
+  --warn: #E2856B;
+  --warn-soft: rgba(226, 133, 107, 0.16);
+  --on-warn: #270E0C;
+  --callout-warn-bg: #2A201E;
+  --amber: #E5AE59;
+  --amber-soft: rgba(229, 174, 89, 0.16);
+  --on-amber: #241907;
+  --pill-subtle-bg: #2A332E;
+  --solution-summary: #87C9A5;
+  --cloze-bg: rgba(107, 179, 140, 0.18);
+  --cloze-border: rgba(107, 179, 140, 0.55);
+  --shadow: 0 6px 24px rgba(0, 0, 0, 0.32);
+  --shadow-active: 0 18px 46px rgba(0, 0, 0, 0.52);
+}
+.palette-swatch[data-swatch-id="forest"] {
+  background: linear-gradient(135deg, #F7F6F2 50%, #2F5241 50%);
+}
+:root[data-theme="dark"] .palette-swatch[data-swatch-id="forest"] {
+  background: linear-gradient(135deg, #141816 50%, #6BB38C 50%);
+}
+:root[data-palette="parchment"] {
+  --bg: #FBF6EC;
+  --surface: #FFFCF6;
+  --surface-soft: #F3EBDC;
+  --surface-card: #FEFBF4;
+  --surface-elevated: #FFFDF9;
+  --surface-inset: #F8F2E6;
+  --board-bg: #FCF8EF;
+  --board-dot: rgba(107, 83, 53, 0.12);
+  --border: #E3D7C3;
+  --text: #2D241B;
+  --muted: #6D5E4C;
+  --accent: #6B5335;
+  --accent-strong: #513E26;
+  --accent-soft: #EFE6D5;
+  --on-accent: #FFFFFF;
+  --warn: #A14834;
+  --warn-soft: #F9E7E1;
+  --on-warn: #FFFFFF;
+  --callout-warn-bg: #FCF6F1;
+  --amber: #8B5E1A;
+  --amber-soft: #F8EDD7;
+  --on-amber: #FFFFFF;
+  --pill-subtle-bg: #F4EDE0;
+  --solution-summary: #554028;
+  --cloze-bg: #EFE6D5;
+  --cloze-border: #B39672;
+  --shadow: 0 2px 10px rgba(45, 36, 27, 0.06);
+  --shadow-active: 0 14px 36px rgba(107, 83, 53, 0.15);
+}
+:root[data-theme="dark"][data-palette="parchment"] {
+  --bg: #191511;
+  --surface: #231E18;
+  --surface-soft: #2E271F;
+  --surface-card: #262019;
+  --surface-elevated: #2C251D;
+  --surface-inset: #1E1914;
+  --board-bg: #1D1813;
+  --board-dot: rgba(209, 167, 116, 0.13);
+  --border: #3E352A;
+  --text: #F2E9DD;
+  --muted: #B5A591;
+  --accent: #D1A774;
+  --accent-strong: #E2BE92;
+  --accent-soft: rgba(209, 167, 116, 0.18);
+  --on-accent: #1D150D;
+  --warn: #E68A70;
+  --warn-soft: rgba(230, 138, 112, 0.16);
+  --on-warn: #270E0C;
+  --callout-warn-bg: #2B201B;
+  --amber: #E6BA62;
+  --amber-soft: rgba(230, 186, 98, 0.16);
+  --on-amber: #241907;
+  --pill-subtle-bg: #322A21;
+  --solution-summary: #E2BE92;
+  --cloze-bg: rgba(209, 167, 116, 0.18);
+  --cloze-border: rgba(209, 167, 116, 0.55);
+  --shadow: 0 6px 24px rgba(0, 0, 0, 0.34);
+  --shadow-active: 0 18px 46px rgba(0, 0, 0, 0.54);
+}
+.palette-swatch[data-swatch-id="parchment"] {
+  background: linear-gradient(135deg, #FBF6EC 50%, #6B5335 50%);
+}
+:root[data-theme="dark"] .palette-swatch[data-swatch-id="parchment"] {
+  background: linear-gradient(135deg, #191511 50%, #D1A774 50%);
+}
+:root[data-palette="mist"] {
+  --bg: #F4F7FA;
+  --surface: #FFFFFF;
+  --surface-soft: #E9EFF5;
+  --surface-card: #F9FBFD;
+  --surface-elevated: #FFFFFF;
+  --surface-inset: #F1F5F9;
+  --board-bg: #F8FBFD;
+  --board-dot: rgba(47, 85, 119, 0.11);
+  --border: #D4DEE7;
+  --text: #1D2833;
+  --muted: #536475;
+  --accent: #2F5577;
+  --accent-strong: #223F5A;
+  --accent-soft: #E2ECF5;
+  --on-accent: #FFFFFF;
+  --warn: #A64B42;
+  --warn-soft: #F9E7E5;
+  --on-warn: #FFFFFF;
+  --callout-warn-bg: #FCF6F5;
+  --amber: #8A5E22;
+  --amber-soft: #F9EFE0;
+  --on-amber: #FFFFFF;
+  --pill-subtle-bg: #EEF3F8;
+  --solution-summary: #24435E;
+  --cloze-bg: #E2ECF5;
+  --cloze-border: #87A8C4;
+  --shadow: 0 2px 10px rgba(29, 40, 51, 0.05);
+  --shadow-active: 0 14px 36px rgba(47, 85, 119, 0.14);
+}
+:root[data-theme="dark"][data-palette="mist"] {
+  --bg: #131820;
+  --surface: #1B222D;
+  --surface-soft: #242D3B;
+  --surface-card: #1E2632;
+  --surface-elevated: #232C39;
+  --surface-inset: #171D26;
+  --board-bg: #161C25;
+  --board-dot: rgba(120, 174, 217, 0.13);
+  --border: #303C4D;
+  --text: #E6EDF5;
+  --muted: #9AAAB9;
+  --accent: #78AED9;
+  --accent-strong: #9AC4E5;
+  --accent-soft: rgba(120, 174, 217, 0.18);
+  --on-accent: #0F1A24;
+  --warn: #E58B80;
+  --warn-soft: rgba(229, 139, 128, 0.16);
+  --on-warn: #270E0C;
+  --callout-warn-bg: #272022;
+  --amber: #E6B665;
+  --amber-soft: rgba(230, 182, 101, 0.16);
+  --on-amber: #241907;
+  --pill-subtle-bg: #26303F;
+  --solution-summary: #9AC4E5;
+  --cloze-bg: rgba(120, 174, 217, 0.18);
+  --cloze-border: rgba(120, 174, 217, 0.55);
+  --shadow: 0 6px 24px rgba(0, 0, 0, 0.34);
+  --shadow-active: 0 18px 46px rgba(0, 0, 0, 0.54);
+}
+.palette-swatch[data-swatch-id="mist"] {
+  background: linear-gradient(135deg, #F4F7FA 50%, #2F5577 50%);
+}
+:root[data-theme="dark"] .palette-swatch[data-swatch-id="mist"] {
+  background: linear-gradient(135deg, #131820 50%, #78AED9 50%);
+}
+:root[data-palette="plum"] {
+  --bg: #F8F5F8;
+  --surface: #FFFFFF;
+  --surface-soft: #EFEAF0;
+  --surface-card: #FCF9FC;
+  --surface-elevated: #FFFFFF;
+  --surface-inset: #F5F0F6;
+  --board-bg: #FBF8FB;
+  --board-dot: rgba(98, 67, 104, 0.11);
+  --border: #DFD5E2;
+  --text: #2A212D;
+  --muted: #66576B;
+  --accent: #624368;
+  --accent-strong: #4A3150;
+  --accent-soft: #ECE3EF;
+  --on-accent: #FFFFFF;
+  --warn: #A64952;
+  --warn-soft: #F9E6E8;
+  --on-warn: #FFFFFF;
+  --callout-warn-bg: #FCF6F7;
+  --amber: #8A5B26;
+  --amber-soft: #F9EFE1;
+  --on-amber: #FFFFFF;
+  --pill-subtle-bg: #F3EEF4;
+  --solution-summary: #4D3353;
+  --cloze-bg: #ECE3EF;
+  --cloze-border: #A88CAD;
+  --shadow: 0 2px 10px rgba(42, 33, 45, 0.05);
+  --shadow-active: 0 14px 36px rgba(98, 67, 104, 0.14);
+}
+:root[data-theme="dark"][data-palette="plum"] {
+  --bg: #19151C;
+  --surface: #221D27;
+  --surface-soft: #2C2532;
+  --surface-card: #25202B;
+  --surface-elevated: #2B2431;
+  --surface-inset: #1D1821;
+  --board-bg: #1C1720;
+  --board-dot: rgba(185, 145, 199, 0.13);
+  --border: #3B3242;
+  --text: #EFEAF2;
+  --muted: #AEA2B5;
+  --accent: #B991C7;
+  --accent-strong: #CEAEDA;
+  --accent-soft: rgba(185, 145, 199, 0.18);
+  --on-accent: #1E1221;
+  --warn: #E68993;
+  --warn-soft: rgba(230, 137, 147, 0.16);
+  --on-warn: #270E0C;
+  --callout-warn-bg: #2A1F24;
+  --amber: #E6B668;
+  --amber-soft: rgba(230, 182, 104, 0.16);
+  --on-amber: #241907;
+  --pill-subtle-bg: #2F2836;
+  --solution-summary: #CEAEDA;
+  --cloze-bg: rgba(185, 145, 199, 0.18);
+  --cloze-border: rgba(185, 145, 199, 0.55);
+  --shadow: 0 6px 24px rgba(0, 0, 0, 0.34);
+  --shadow-active: 0 18px 46px rgba(0, 0, 0, 0.54);
+}
+.palette-swatch[data-swatch-id="plum"] {
+  background: linear-gradient(135deg, #F8F5F8 50%, #624368 50%);
+}
+:root[data-theme="dark"] .palette-swatch[data-swatch-id="plum"] {
+  background: linear-gradient(135deg, #19151C 50%, #B991C7 50%);
+}
+:root[data-palette="crisp"] {
+  --bg: #F6F7F8;
+  --surface: #FFFFFF;
+  --surface-soft: #ECEDF0;
+  --surface-card: #FFFFFF;
+  --surface-elevated: #FFFFFF;
+  --surface-inset: #F3F4F6;
+  --board-bg: #FFFFFF;
+  --board-dot: rgba(24, 28, 32, 0.10);
+  --border: #D2D6DC;
+  --text: #181C20;
+  --muted: #525A62;
+  --accent: #1D4D3D;
+  --accent-strong: #12382B;
+  --accent-soft: #E3EFEA;
+  --on-accent: #FFFFFF;
+  --warn: #9E3B2B;
+  --warn-soft: #FAE5E1;
+  --on-warn: #FFFFFF;
+  --callout-warn-bg: #FDF7F6;
+  --amber: #85520E;
+  --amber-soft: #FAF0DC;
+  --on-amber: #FFFFFF;
+  --pill-subtle-bg: #F1F2F4;
+  --solution-summary: #143A2D;
+  --cloze-bg: #E3EFEA;
+  --cloze-border: #6D9D8B;
+  --shadow: 0 2px 10px rgba(24, 28, 32, 0.06);
+  --shadow-active: 0 14px 36px rgba(24, 28, 32, 0.14);
+}
+:root[data-theme="dark"][data-palette="crisp"] {
+  --bg: #101214;
+  --surface: #181B1E;
+  --surface-soft: #22262A;
+  --surface-card: #1B1F23;
+  --surface-elevated: #202429;
+  --surface-inset: #14171A;
+  --board-bg: #131619;
+  --board-dot: rgba(242, 244, 246, 0.10);
+  --border: #32383F;
+  --text: #F2F4F6;
+  --muted: #A3ABB3;
+  --accent: #6CC9A1;
+  --accent-strong: #8ADAB7;
+  --accent-soft: rgba(108, 201, 161, 0.18);
+  --on-accent: #0D1F18;
+  --warn: #F08B78;
+  --warn-soft: rgba(240, 139, 120, 0.16);
+  --on-warn: #270E0C;
+  --callout-warn-bg: #271E1D;
+  --amber: #F0BE62;
+  --amber-soft: rgba(240, 190, 98, 0.16);
+  --on-amber: #241907;
+  --pill-subtle-bg: #252A2F;
+  --solution-summary: #8ADAB7;
+  --cloze-bg: rgba(108, 201, 161, 0.18);
+  --cloze-border: rgba(108, 201, 161, 0.58);
+  --shadow: 0 6px 24px rgba(0, 0, 0, 0.40);
+  --shadow-active: 0 18px 46px rgba(0, 0, 0, 0.62);
+}
+.palette-swatch[data-swatch-id="crisp"] {
+  background: linear-gradient(135deg, #F6F7F8 50%, #1D4D3D 50%);
+}
+:root[data-theme="dark"] .palette-swatch[data-swatch-id="crisp"] {
+  background: linear-gradient(135deg, #101214 50%, #6CC9A1 50%);
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", system-ui, -apple-system, sans-serif;
+  line-height: 1.7;
+  font-size: 16px;
+}
+.shell { max-width: 980px; margin: 0 auto; padding: 28px 20px 64px; }
+h1 { margin: 8px 0 14px; font-size: 1.85rem; line-height: 1.3; }
+h2 { margin: 0 0 12px; font-size: 1.3rem; line-height: 1.35; }
+h3 { margin: 0; font-size: 1.08rem; line-height: 1.4; }
+h4 { margin: 14px 0 8px; font-size: 0.98rem; }
+p { margin: 0 0 10px; }
+p:last-child { margin-bottom: 0; }
+ul, ol { margin: 6px 0; padding-left: 1.4em; }
+li + li { margin-top: 4px; }
+ul ul, ol ol, ul ol, ol ul { margin: 4px 0 4px; padding-left: 1.35em; }
+code {
+  background: var(--surface-soft);
+  padding: 2px 6px;
+  border-radius: 6px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.9em;
+}
+a {
+  color: var(--accent);
+  text-decoration: none;
+  border-bottom: 1px solid var(--border);
+  border-bottom-color: color-mix(in srgb, var(--accent) 35%, transparent);
+}
+a:hover { border-bottom-color: var(--accent); }
+:where(button, a, input, select, textarea, summary, [tabindex="0"], .cloze-chip):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px 22px;
+  box-shadow: var(--shadow);
+}
+.stack { display: flex; flex-direction: column; gap: 16px; }
+.stack-tight { display: flex; flex-direction: column; gap: 12px; }
+.page-header { margin-bottom: 18px; }
+.header-pills, .filter-row, .tag-row, .nav-links {
+  display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+}
+.pill {
+  display: inline-flex; align-items: center;
+  padding: 3px 10px; border-radius: 999px; font-size: 0.82rem; font-weight: 600;
+  background: var(--surface-soft); color: var(--text);
+}
+.pill-accent { background: var(--accent-soft); color: var(--accent); }
+.pill-warn { background: var(--amber-soft); color: var(--amber); }
+.pill-sim { background: var(--warn-soft); color: var(--warn); }
+.pill-subtle { background: var(--pill-subtle-bg); color: var(--muted); font-weight: 500; }
+.prio-高 { background: var(--warn-soft); color: var(--warn); }
+.prio-中 { background: var(--amber-soft); color: var(--amber); }
+.prio-低 { background: var(--accent-soft); color: var(--accent); }
+.badge-id {
+  display: inline-block; font-family: ui-monospace, monospace; font-size: 0.82rem;
+  font-weight: 700; padding: 2px 8px; border-radius: 6px;
+  background: var(--accent); color: var(--on-accent);
+}
+.callout {
+  background: var(--surface); border-left: 4px solid var(--accent);
+  border-radius: 10px; padding: 12px 16px; margin: 12px 0;
+  border-top: 1px solid var(--border); border-right: 1px solid var(--border); border-bottom: 1px solid var(--border);
+}
+.callout.warn { border-left-color: var(--warn); background: var(--callout-warn-bg); }
+.warn-text { color: var(--warn); }
+.muted { color: var(--muted); font-size: 0.92rem; }
+.progress-wrap { margin-top: 12px; }
+.progress-meta { display: flex; justify-content: space-between; font-size: 0.88rem; color: var(--muted); margin-bottom: 6px; }
+.progress-bar { height: 9px; background: var(--border); border-radius: 999px; overflow: hidden; }
+.progress-fill { height: 100%; width: 0%; background: var(--accent); transition: width 0.2s ease; }
+.toolbar { margin-bottom: 16px; display: flex; flex-direction: column; gap: 10px; }
+.toolbar.compact-bar { flex-direction: row; flex-wrap: wrap; align-items: center; }
+.search-input, .select-input, .scratch-input {
+  border: 1px solid var(--border); border-radius: 9px; padding: 8px 12px;
+  font-size: 0.94rem; background: var(--surface-elevated); color: var(--text); font-family: inherit;
+}
+.search-input { flex: 1; min-width: 220px; }
+.scratch-input { width: 100%; resize: vertical; margin-top: 8px; background: var(--surface-card); }
+.scratch-preview {
+  margin-top: 8px; padding: 10px 12px; border: 1px dashed var(--border);
+  border-radius: 9px; background: var(--surface-elevated);
+}
+.scratch-preview-label { font-size: 0.78rem; font-weight: 600; color: var(--muted); margin-bottom: 4px; }
+.scratch-preview-body { font-size: 0.96rem; line-height: 1.7; overflow-x: auto; }
+.scratch-preview-body .typst-block { margin: 8px 0; text-align: center; overflow-x: auto; }
+.scratch-preview-body .typst-empty { color: var(--muted); font-size: 0.86rem; }
+.scratch-preview-body .typst-fallback { background: var(--warn-soft); color: var(--warn); }
+.scratch-wrap { margin-top: 10px; }
+.answer-mode-bar {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 6px;
+}
+.answer-mode-label { font-size: 0.84rem; color: var(--muted); font-weight: 600; }
+.mode-btn {
+  border: 1px solid var(--border); background: var(--surface-elevated); color: var(--text);
+  border-radius: 999px; padding: 4px 11px; font-size: 0.82rem; cursor: pointer;
+  font-family: inherit; transition: all 0.15s ease;
+}
+.mode-btn:hover { border-color: var(--accent); }
+.mode-btn.active { background: var(--accent); color: var(--on-accent); border-color: var(--accent); font-weight: 600; }
+.mode-btn[data-mode="image"].active { background: var(--amber); border-color: var(--amber); color: var(--on-amber); }
+.image-answer-placeholder {
+  margin-top: 8px; padding: 22px 16px; min-height: 92px;
+  border: 2px dashed var(--amber); border-radius: 10px;
+  background: var(--amber-soft); color: var(--amber);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  text-align: center; gap: 6px;
+}
+.image-placeholder-badge { font-weight: 700; font-size: 0.96rem; }
+.image-placeholder-hint { font-size: 0.85rem; color: var(--muted); }
+.chip, .state-btn, .eval-btn, .redo-opt, .btn-primary, .btn-ghost, .ref-link, .nav-pill {
+  border: 1px solid var(--border); background: var(--surface-elevated); color: var(--text);
+  border-radius: 999px; padding: 5px 12px; font-size: 0.85rem; cursor: pointer;
+  font-family: inherit; transition: all 0.15s ease;
+}
+.chip:hover, .state-btn:hover, .eval-btn:hover, .redo-opt:hover, .btn-ghost:hover { border-color: var(--accent); }
+.chip.active, .state-btn.active, .eval-btn.active, .redo-opt.active {
+  background: var(--accent); color: var(--on-accent); border-color: var(--accent);
+}
+.state-btn[data-status="未掌握"].active,
+.state-btn[data-mastery="未掌握"].active {
+  background: var(--warn); border-color: var(--warn); color: var(--on-warn);
+}
+.state-btn[data-status="掌握待测"].active {
+  background: var(--muted); border-color: var(--muted); color: #fff;
+}
+:root[data-theme="dark"] .state-btn[data-status="掌握待测"].active {
+  color: var(--bg);
+}
+.state-btn[data-status="学习中"].active,
+.state-btn[data-status="薄弱"].active,
+.state-btn[data-mastery="巩固中"].active,
+.state-btn[data-mastery="需强化"].active {
+  background: var(--amber); border-color: var(--amber); color: var(--on-amber);
+}
+.state-btn[data-status="范围待核"].active {
+  background: #3B6E9C; border-color: #3B6E9C; color: #FFFFFF;
+}
+:root[data-theme="dark"] .state-btn[data-status="范围待核"].active {
+  background: #7CB3E0; border-color: #7CB3E0; color: #0F1A24;
+}
+.state-btn[data-status="已掌握"].active,
+.state-btn[data-mastery="已掌握"].active {
+  background: var(--accent); border-color: var(--accent); color: var(--on-accent);
+}
+.eval-btn[data-eval="独立做对"].active {
+  background: var(--accent); border-color: var(--accent); color: var(--on-accent);
+}
+.eval-btn[data-eval="看提示做对"].active {
+  background: var(--amber); border-color: var(--amber); color: var(--on-amber);
+}
+.eval-btn[data-eval="提示后无思路"].active {
+  background: var(--warn);
+  background: color-mix(in srgb, var(--warn) 58%, var(--amber));
+  border-color: var(--warn);
+  border-color: color-mix(in srgb, var(--warn) 58%, var(--amber));
+  color: var(--on-warn);
+}
+.eval-btn[data-eval="做错"].active, .redo-opt[data-res="未做对"].active {
+  background: var(--warn); border-color: var(--warn); color: var(--on-warn);
+}
+.btn-primary {
+  background: var(--accent); color: var(--on-accent); border-color: var(--accent); font-weight: 600;
+}
+.btn-primary:hover { opacity: 0.92; }
+.toggle-chip {
+  display: inline-flex; align-items: center; gap: 6px; font-size: 0.88rem;
+  padding: 5px 12px; border: 1px solid var(--border); border-radius: 999px; cursor: pointer;
+}
+.kp-top, .ex-head, .section-head {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 10px;
+}
+.kp-title-wrap, .ex-title-wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.state-group, .eval-group, .step-controls { display: flex; flex-wrap: wrap; gap: 6px; }
+.kp-body { margin-top: 12px; display: flex; flex-direction: column; gap: 8px; }
+.kv { display: grid; grid-template-columns: 92px 1fr; gap: 10px; align-items: baseline; }
+.k { font-size: 0.86rem; font-weight: 600; color: var(--muted); }
+.mini-tag {
+  display: inline-block; padding: 2px 8px; border-radius: 6px; font-size: 0.82rem;
+  background: var(--surface-soft); color: var(--text); margin-right: 4px;
+}
+.map-grid, .phase-grid, .path-grid, .meta-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin-top: 12px;
+}
+.map-node, .phase-card {
+  text-align: left; border: 1px solid var(--border); background: var(--surface-card);
+  border-radius: 12px; padding: 12px 14px; cursor: pointer; font-family: inherit; color: var(--text);
+}
+.map-node.active, .phase-card.active { border-color: var(--accent); background: var(--accent-soft); }
+.map-node-head, .phase-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; }
+.map-id { font-weight: 700; color: var(--accent); font-size: 0.86rem; }
+.map-title { font-weight: 700; }
+.map-summary, .map-meta, .phase-gate { font-size: 0.88rem; color: var(--muted); margin-top: 4px; }
+.map-tags { margin-top: 8px; display: flex; flex-wrap: wrap; gap: 4px; }
+.meta-box { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; }
+.meta-box span { display: block; font-size: 0.8rem; color: var(--muted); }
+.checklist { display: flex; flex-direction: column; gap: 8px; margin: 12px 0; }
+.check-item { display: flex; gap: 10px; align-items: flex-start; cursor: pointer; }
+.check-item input { margin-top: 5px; accent-color: var(--accent); }
+.day-status-pill { padding: 3px 10px; border-radius: 999px; font-size: 0.8rem; font-weight: 600; background: var(--surface-soft); }
+.day-status-pill.done { background: var(--accent-soft); color: var(--accent); }
+.day-status-pill.doing { background: var(--amber-soft); color: var(--amber); }
+.day-meta { font-size: 0.9rem; color: var(--muted); margin-top: 4px; }
+.sticky-nav {
+  position: sticky; top: 10px; z-index: 20; margin-bottom: 16px;
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
+  padding: 12px 16px;
+}
+.path-node { background: var(--surface-card); border: 1px solid var(--border); border-radius: 12px; padding: 12px; }
+.path-num { font-size: 0.8rem; font-weight: 700; color: var(--accent); }
+.path-title { font-weight: 700; margin: 2px 0 4px; }
+.path-detail { font-size: 0.88rem; color: var(--muted); }
+.example-box {
+  background: var(--surface-inset); border: 1px solid var(--border); border-radius: 12px;
+  padding: 16px; margin-top: 14px;
+}
+.steps-container { display: flex; flex-direction: column; gap: 10px; margin: 12px 0; }
+.steps-hint { font-size: 0.88rem; color: var(--muted); background: var(--surface-elevated); border: 1px dashed var(--border); border-radius: 10px; padding: 9px 12px; }
+.step-row { display: flex; gap: 12px; align-items: flex-start; background: var(--surface-elevated); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; }
+.step-badge { flex: 0 0 auto; font-size: 0.8rem; font-weight: 700; color: var(--accent); background: var(--accent-soft); padding: 2px 8px; border-radius: 6px; }
+.step-reason { margin-top: 4px; font-size: 0.92rem; color: var(--muted); }
+.ex-note { font-size: 0.92rem; margin-top: 8px; }
+.subsection-title { margin: 18px 0 10px; padding-top: 12px; border-top: 1px solid var(--border); }
+.exercise-card {
+  background: var(--surface-card); border: 1px solid var(--border); border-radius: 12px; padding: 15px 16px;
+}
+.ex-prompt { margin-top: 10px; }
+.ex-compare { margin-top: 8px; font-size: 0.9rem; color: var(--muted); }
+.ex-folds { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
+.fold-sub, .fold-card {
+  border: 1px solid var(--border); border-radius: 10px; background: var(--surface-elevated);
+}
+.fold-sub summary, .fold-card summary {
+  padding: 9px 12px; cursor: pointer; font-weight: 600; font-size: 0.92rem; color: var(--accent);
+}
+.solution-fold summary { color: var(--solution-summary); }
+.fold-body { padding: 0 14px 12px; border-top: 1px solid var(--surface-soft); margin-top: 2px; padding-top: 10px; }
+.custom-widget {
+  margin: 14px 0; border: 1px solid var(--border); border-radius: 12px;
+  padding: 14px 16px; background: var(--surface-card);
+}
+:root[data-theme="dark"] .custom-widget svg {
+  background: transparent;
+}
+:root[data-theme="dark"] .custom-widget svg[data-legacy-light="true"] {
+  background: #F7F6F2;
+  color: #222B26;
+  border-radius: 8px;
+}
+:root[data-theme="dark"] .custom-widget [id*="readout"] {
+  background: var(--surface-inset) !important;
+  color: var(--text) !important;
+  border-color: var(--border) !important;
+}
+.diagram-fold {
+  margin: 12px 0;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface-card);
+  overflow: hidden;
+}
+.diagram-fold summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 12px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--accent);
+  list-style: none;
+  user-select: none;
+}
+.diagram-fold summary::-webkit-details-marker { display: none; }
+.diagram-fold summary::marker { content: ""; }
+.diagram-fold summary:hover { background: var(--surface-soft); }
+.diagram-summary-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+.diagram-fold-hint {
+  flex-shrink: 0;
+  font-size: 0.76rem;
+  font-weight: 500;
+  color: var(--muted);
+}
+.diagram-fold-body {
+  padding: 10px 12px 12px;
+  border-top: 1px solid var(--surface-soft);
+}
+.diagram-static { margin: 12px 0; }
+.diagram-static-title {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--accent);
+  margin-bottom: 6px;
+}
+.card-diagram {
+  margin: 0;
+  padding: 10px;
+  border-radius: 8px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+.card-diagram svg {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+}
+.diagram-caption {
+  margin-top: 8px;
+  font-size: 0.84rem;
+  line-height: 1.5;
+  color: var(--muted);
+  text-align: center;
+}
+.cloze-chip {
+  display: inline-flex; align-items: center; padding: 1px 8px; margin: 0 2px;
+  border-radius: 7px; border: 1.5px dashed var(--cloze-border);
+  background: var(--cloze-bg); cursor: pointer; vertical-align: baseline;
+  transition: background 0.18s ease, border-color 0.18s ease;
+  position: relative;
+}
+.cloze-chip .cloze-inner {
+  transition: filter 0.18s ease, opacity 0.18s ease;
+}
+.cloze-chip[data-revealed="false"] .cloze-inner {
+  filter: blur(6px); opacity: 0.22; user-select: none;
+}
+.cloze-chip[data-revealed="false"]::after {
+  content: "点我"; position: absolute; inset: 0; display: flex; align-items: center;
+  justify-content: center; font-size: 0.72rem; font-weight: 700; color: var(--accent);
+  letter-spacing: 0.04em; pointer-events: none;
+}
+.cloze-chip[data-revealed="false"]:hover {
+  border-color: var(--accent);
+}
+.cloze-chip[data-revealed="true"] {
+  border-style: solid;
+  border-color: var(--cloze-border);
+  border-color: color-mix(in srgb, var(--accent) 45%, transparent);
+  background: var(--accent-soft);
+}
+.cloze-chip[data-revealed="true"] .cloze-inner {
+  filter: none; opacity: 1;
+}
+.katex-html {
+  isolation: isolate;
+}
+.katex .vlist-t2 > .vlist-r:nth-child(2),
+.katex .vlist-t2 > .vlist-r:nth-child(2) .vlist,
+.katex .vlist-s,
+.katex .strut,
+.katex .pstrut {
+  pointer-events: none;
+}
+.katex .cloze-chip.cloze-math {
+  display: inline-block;
+  vertical-align: baseline;
+  padding: 0.06em 0.36em;
+  margin: 0 0.14em;
+  border-radius: 6px;
+  line-height: 1.15;
+  text-align: center;
+  pointer-events: auto;
+  z-index: 1;
+}
+.katex .cloze-chip.cloze-math[data-revealed="false"] {
+  min-width: 2.8em;
+}
+.katex .cloze-chip.cloze-math .cloze-inner {
+  display: inline-block;
+}
+.katex .cloze-chip.cloze-math[data-revealed="false"]::after {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-style: normal;
+  font-size: 0.72rem;
+  line-height: 1;
+  white-space: nowrap;
+}
+.theme-toggle-btn { padding: 4px 10px; font-size: 0.9rem; line-height: 1.2; }
+.toolbar-controls, .nav-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+.palette-control {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+.palette-popover {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 60;
+  min-width: 176px;
+  max-width: min(230px, calc(100vw - 24px));
+  padding: 8px;
+  border-radius: 12px;
+  background: var(--surface-elevated);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-active);
+}
+.palette-popover.align-left {
+  left: 0;
+  right: auto;
+}
+.palette-popover-title {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--muted);
+  padding: 2px 6px 6px;
+  letter-spacing: 0.04em;
+}
+.palette-option-list {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.palette-option {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text);
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.14s ease, border-color 0.14s ease;
+}
+.palette-option:hover {
+  background: var(--surface-soft);
+  border-color: var(--border);
+}
+.palette-option.active {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  border-color: color-mix(in srgb, var(--accent) 45%, transparent);
+  color: var(--accent);
+  font-weight: 600;
+}
+.palette-swatch {
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  flex-shrink: 0;
+}
+.palette-label {
+  flex: 1;
+  min-width: 0;
+  white-space: nowrap;
+}
+.palette-check {
+  font-size: 0.8rem;
+  font-weight: 700;
+  opacity: 0;
+  color: var(--accent);
+}
+.palette-option.active .palette-check {
+  opacity: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .progress-fill, .cloze-chip, .cloze-chip .cloze-inner,
+  .chip, .state-btn, .eval-btn, .redo-opt, .mode-btn, .btn-primary, .btn-ghost,
+  .swipe-toast, .is-leaving-filter,
+  .palette-toggle-btn, .palette-popover, .palette-option,
+  .about-toggle-btn, .about-modal-backdrop, .about-modal, .about-modal-close, .about-action-btn, .about-issue-recopy-btn {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+.sr-brand-icon {
+  display: inline-block;
+  vertical-align: middle;
+  flex-shrink: 0;
+}
+.about-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 34px;
+  padding: 4px 8px;
+}
+.about-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  background: rgba(16, 22, 18, 0.42);
+  backdrop-filter: blur(2px);
+}
+.about-modal {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 95;
+  width: min(500px, calc(100vw - 24px));
+  max-height: min(86dvh, 660px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 0 20px 16px;
+  border-radius: 18px;
+  background: var(--surface-elevated);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-active);
+  color: var(--text);
+  font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", system-ui, -apple-system, sans-serif;
+}
+.about-modal-head {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: var(--surface-elevated);
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 0 12px;
+  border-bottom: 1px solid var(--border);
+}
+.about-modal-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+.sr-brand-icon-badge {
+  border-radius: 12px;
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  padding: 3px;
+}
+.about-modal-title-wrap { min-width: 0; }
+.about-modal-title {
+  margin: 0;
+  font-size: 1.04rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--text);
+}
+.about-modal-subtitle {
+  margin-top: 2px;
+  font-size: 0.78rem;
+  color: var(--muted);
+  line-height: 1.35;
+}
+.about-modal-close {
+  border: 1px solid var(--border);
+  background: var(--surface-soft);
+  color: var(--muted);
+  border-radius: 999px;
+  padding: 3px 10px;
+  font-size: 0.74rem;
+  font-weight: 600;
+  font-family: inherit;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+}
+.about-modal-close:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+.about-modal-desc {
+  margin: 12px 0;
+  font-size: 0.86rem;
+  line-height: 1.6;
+  color: var(--text);
+}
+.about-meta-list {
+  margin: 0;
+  padding: 4px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--surface-soft);
+}
+.about-meta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 7px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.83rem;
+}
+.about-meta-row:last-child { border-bottom: none; }
+.about-meta-row dt {
+  color: var(--muted);
+  font-weight: 600;
+  white-space: nowrap;
+}
+.about-meta-row dd {
+  margin: 0;
+  text-align: right;
+  color: var(--text);
+  word-break: break-all;
+}
+.about-version-badge {
+  display: inline-block;
+  padding: 1px 9px;
+  border-radius: 999px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--accent);
+  background: var(--accent-soft);
+  border: 1px solid var(--border);
+  border-color: color-mix(in srgb, var(--accent) 30%, transparent);
+}
+.about-meta-link {
+  color: var(--accent);
+  text-decoration: none;
+  font-weight: 600;
+  border-bottom: 1px solid var(--border);
+  border-bottom-color: color-mix(in srgb, var(--accent) 30%, transparent);
+}
+.about-meta-link:hover { border-bottom-color: var(--accent); }
+.about-privacy-note {
+  margin: 10px 0 0;
+  font-size: 0.74rem;
+  line-height: 1.45;
+  color: var(--muted);
+}
+.about-modal-actions {
+  margin-top: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+}
+.about-action-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--border);
+  background: var(--surface-soft);
+  color: var(--text);
+  border-radius: 999px;
+  padding: 6px 13px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  font-family: inherit;
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
+}
+.about-action-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.about-action-primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+}
+.about-action-primary:hover {
+  background: var(--accent-strong);
+  border-color: var(--accent-strong);
+  color: var(--on-accent);
+}
+.about-issue-preview {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.about-issue-preview-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.about-issue-preview-title {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--muted);
+}
+.about-issue-recopy-btn {
+  border: 1px solid var(--border);
+  background: var(--surface-soft);
+  color: var(--text);
+  border-radius: 999px;
+  padding: 2px 10px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+.about-issue-recopy-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.about-issue-textarea {
+  width: 100%;
+  min-height: 148px;
+  max-height: 220px;
+  padding: 10px 11px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface-soft);
+  color: var(--text);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "PingFang SC", "Microsoft YaHei", monospace;
+  font-size: 0.78rem;
+  line-height: 1.52;
+  resize: vertical;
+}
+.about-issue-textarea:focus {
+  border-color: var(--accent);
+}
+.badge-id, .btn-primary, .chip.active, .redo-opt.active, .mode-btn.active {
+  color: var(--on-accent);
+}
+.widget-head { margin-bottom: 10px; }
+.widget-title { font-weight: 700; }
+.widget-caption { font-size: 0.88rem; color: var(--muted); }
+.redo-grid { display: flex; flex-direction: column; gap: 8px; }
+.redo-date-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.redo-date-label { font-family: ui-monospace, monospace; font-size: 0.86rem; min-width: 96px; }
+.redo-opts { display: flex; flex-wrap: wrap; gap: 6px; }
+.table-wrap { overflow-x: auto; margin: 10px 0; }
+table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border); }
+th { background: var(--surface-soft); font-weight: 600; }
+.math-block { overflow-x: auto; margin: 10px 0; text-align: center; }
+.flash {
+  box-shadow: 0 0 0 3px var(--accent-soft);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 35%, transparent);
+}
+
+/* Fenced code blocks & blockquotes (#11) */
+.code-block-wrap {
+  margin: 10px 0;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface-inset);
+  overflow: hidden;
+}
+.code-block-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 5px 11px;
+  background: var(--surface-soft);
+  border-bottom: 1px solid var(--border);
+  font-size: 0.76rem;
+}
+.code-lang {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-weight: 600;
+  color: var(--muted);
+  text-transform: lowercase;
+}
+.code-copy-btn {
+  border: 1px solid var(--border);
+  background: var(--surface-elevated);
+  color: var(--text);
+  border-radius: 999px;
+  padding: 2px 9px;
+  font-size: 0.72rem;
+  font-family: inherit;
+  cursor: pointer;
+}
+.code-copy-btn:hover { border-color: var(--accent); color: var(--accent); }
+.code-block-wrap pre {
+  margin: 0;
+  padding: 11px 13px;
+  overflow-x: auto;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.86rem;
+  line-height: 1.55;
+}
+.code-block-wrap pre code {
+  background: transparent;
+  padding: 0;
+  border-radius: 0;
+  font-size: inherit;
+}
+.md-blockquote {
+  margin: 10px 0;
+  padding: 8px 14px;
+  border-left: 3px solid var(--accent);
+  background: var(--surface-inset);
+  border-radius: 0 8px 8px 0;
+  color: var(--muted);
+}
+.md-blockquote > :first-child { margin-top: 0; }
+.md-blockquote > :last-child { margin-bottom: 0; }
+
+/* Four-document navigation & deep links (#12) */
+.doc-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 14px;
+  padding: 8px 12px;
+  border-radius: 12px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+}
+.doc-nav-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 11px;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--muted);
+  background: var(--surface-soft);
+  border: 1px solid transparent;
+  text-decoration: none;
+}
+.doc-nav-pill:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+  border-bottom-color: var(--accent);
+}
+.doc-nav-pill.is-active {
+  background: var(--accent-soft);
+  color: var(--accent);
+  border-color: var(--cloze-border);
+  border-color: color-mix(in srgb, var(--accent) 40%, transparent);
+}
+.doc-nav-step { margin-left: auto; }
+.mini-tag-link, .pill-link {
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  cursor: pointer;
+}
+.mini-tag-link:hover, .pill-link:hover {
+  background: var(--accent-soft);
+  color: var(--accent);
+  border-bottom-color: transparent;
+}
+.day-head-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+.day-title-link {
+  color: inherit;
+  border-bottom-color: transparent;
+}
+.day-title-link:hover {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+}
+.day-open-link {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  background: var(--accent-soft);
+  color: var(--accent);
+  border: 1px solid var(--cloze-border);
+  border-color: color-mix(in srgb, var(--accent) 35%, transparent);
+}
+.day-open-link:hover {
+  background: var(--accent);
+  color: var(--on-accent);
+  border-color: var(--accent);
+}
+
+/* Offline math banner (#13) */
+.offline-math-banner {
+  position: sticky;
+  top: 0;
+  z-index: 80;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 8px 14px;
+  background: var(--amber-soft);
+  color: var(--amber);
+  border-bottom: 1px solid var(--border);
+  font-size: 0.84rem;
+  font-weight: 600;
+}
+.offline-math-close {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--muted);
+  border-radius: 999px;
+  width: 24px;
+  height: 24px;
+  line-height: 1;
+  cursor: pointer;
+  font-size: 0.78rem;
+}
+
+/* Classic daily lesson v3 structures (#3) */
+.classic-intro-dialogue { margin-bottom: 16px; }
+.classic-concept {
+  padding: 14px 16px;
+  margin: 12px 0;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface-card);
+}
+.classic-concept-title { margin: 0 0 10px; color: var(--accent); }
+.classic-board { display: flex; flex-direction: column; gap: 8px; margin-bottom: 10px; }
+.classic-board-block {
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--board-bg);
+  border: 1px solid var(--border);
+}
+.classic-board-block.is-accent { border-left: 4px solid var(--accent); }
+.classic-board-label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--accent);
+  margin-bottom: 4px;
+}
+.classic-dialogue { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
+.classic-msg { display: flex; gap: 10px; align-items: flex-start; }
+.classic-avatar {
+  flex: 0 0 auto;
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.92rem;
+}
+.classic-bubble {
+  flex: 1;
+  min-width: 0;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: var(--surface-elevated);
+  border: 1px solid var(--border);
+}
+.classic-msg.role-warn .classic-bubble { background: var(--callout-warn-bg); border-color: var(--warn); }
+.classic-msg.role-tip .classic-bubble { background: var(--accent-soft); }
+.classic-takeaway {
+  margin-top: 10px;
+  padding: 8px 12px;
+  border-radius: 9px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 0.92rem;
+}
+.classic-intuition {
+  margin-top: 10px;
+  padding: 9px 12px;
+  border-radius: 9px;
+  background: var(--surface-soft);
+  font-size: 0.9rem;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.classic-plain-note { margin-top: 6px; font-size: 0.86rem; }
+.classic-plain-note summary { cursor: pointer; color: var(--muted); font-weight: 600; }
+.pitfall-title { margin-bottom: 4px; }
+.pitfall-part {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin-top: 4px;
+}
+.pitfall-tag {
+  flex: 0 0 auto;
+  font-size: 0.76rem;
+  font-weight: 700;
+  padding: 1px 7px;
+  border-radius: 6px;
+  background: var(--warn-soft);
+  color: var(--warn);
+  margin-top: 2px;
+}
+.pitfall-tag.is-fix { background: var(--accent-soft); color: var(--accent); }
+.pitfall-plain { margin-top: 4px; font-size: 0.88rem; }
+.step-board {
+  padding: 6px 10px;
+  margin-bottom: 6px;
+  border-radius: 8px;
+  background: var(--board-bg);
+  border: 1px solid var(--border);
+}
+.step-talk { margin-top: 6px; font-size: 0.94rem; }
+.classic-qc-list { margin: 14px 0; }
+.classic-qc {
+  padding: 14px 16px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--surface-card);
+}
+.classic-qc-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 8px; }
+.classic-qc-head h4 { margin: 0; }
+.classic-qc-options { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
+.classic-qc-opt {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  text-align: left;
+  padding: 9px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface-elevated);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 0.94rem;
+  cursor: pointer;
+}
+.classic-qc-opt:hover { border-color: var(--accent); }
+.classic-qc-opt.is-selected { border-color: var(--accent); background: var(--accent-soft); }
+.classic-qc-opt.is-correct { border-color: var(--accent); background: var(--accent-soft); }
+.classic-qc-opt.is-wrong { border-color: var(--warn); background: var(--warn-soft); }
+.classic-qc-letter {
+  flex: 0 0 auto;
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  background: var(--surface-soft);
+  color: var(--accent);
+  font-weight: 700;
+  font-size: 0.8rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.classic-qc-multi-actions, .classic-qc-fill-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+  align-items: center;
+}
+.classic-qc-feedback {
+  margin-top: 10px;
+  padding: 10px 12px;
+  border-radius: 9px;
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+}
+.classic-qc-verdict { font-weight: 700; margin-bottom: 4px; }
+.classic-qc-verdict.is-ok { color: var(--accent); }
+.classic-qc-verdict.is-warn { color: var(--warn); }
+.classic-qc-plain { margin-top: 6px; font-size: 0.9rem; color: var(--muted); }
+
+/* Errors summary, redo add button, mini timer (#26) */
+.errors-compact-header { margin-bottom: 12px; }
+.errors-head-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+.errors-compact-header h1 { margin: 0; font-size: 1.45rem; }
+.err-mastery-summary { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.err-sum-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  background: var(--surface-soft);
+}
+.err-sum-pill.is-mastered { background: var(--accent-soft); color: var(--accent); }
+.err-sum-pill.is-review { background: var(--amber-soft); color: var(--amber); }
+.err-sum-pill.is-unmastered { background: var(--warn-soft); color: var(--warn); }
+.redo-rows-list { display: flex; flex-direction: column; gap: 8px; }
+.redo-add-bar { margin-top: 4px; }
+.redo-add-today-btn { padding: 4px 10px; font-size: 0.8rem; }
+.ex-custom-title { margin: 0; font-size: 0.98rem; }
+.mini-timer-control { position: relative; display: inline-flex; align-items: center; }
+.mini-timer-toggle { display: inline-flex; align-items: center; gap: 4px; }
+.mini-timer-toggle.is-running { border-color: var(--accent); color: var(--accent); }
+.mini-timer-toggle.is-finished { border-color: var(--warn); color: var(--warn); }
+.mini-timer-readout { font-family: ui-monospace, monospace; font-size: 0.78rem; font-weight: 700; }
+.mini-timer-popover {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 60;
+  width: 224px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--surface-elevated);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-active);
+}
+.mini-timer-head { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 8px; }
+.mini-timer-title { font-size: 0.78rem; font-weight: 700; color: var(--muted); }
+.mini-timer-modes { display: inline-flex; gap: 4px; }
+.mini-timer-mode, .mini-timer-preset {
+  border: 1px solid var(--border);
+  background: var(--surface-soft);
+  color: var(--text);
+  border-radius: 999px;
+  padding: 2px 8px;
+  font-size: 0.74rem;
+  font-family: inherit;
+  cursor: pointer;
+}
+.mini-timer-mode.active, .mini-timer-preset.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+}
+.mini-timer-display {
+  font-family: ui-monospace, monospace;
+  font-size: 1.55rem;
+  font-weight: 700;
+  text-align: center;
+  padding: 4px 0 8px;
+}
+.mini-timer-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  align-items: center;
+  margin-bottom: 8px;
+}
+.mini-timer-custom {
+  width: 54px;
+  padding: 2px 6px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 0.76rem;
+}
+.mini-timer-actions { display: flex; gap: 6px; justify-content: center; }
+.mini-timer-btn { padding: 4px 14px; font-size: 0.8rem; }
+
+/* Filter match counts, empty state, undo toast (#27) */
+.filter-status-bar {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+.empty-state {
+  text-align: center;
+  padding: 28px 18px;
+  color: var(--muted);
+}
+.empty-state p { margin: 0 0 12px; }
+.is-leaving-filter {
+  opacity: 0.45;
+  transition: opacity 0.25s ease;
+}
+.swipe-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 20px;
+  transform: translateX(-50%);
+  z-index: 98;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 14px;
+  border-radius: 999px;
+  background: var(--surface-elevated);
+  color: var(--text);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-active);
+  font-size: 0.86rem;
+  max-width: min(92vw, 480px);
+}
+.swipe-toast-undo {
+  border: 1px solid var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent);
+  border-radius: 999px;
+  padding: 2px 10px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+}
+.swipe-toast-undo:hover { background: var(--accent); color: var(--on-accent); }
+
+/* Quick math symbol toolbar & preview hints (#34) */
+.math-toolbar-wrap { margin-top: 6px; }
+.math-toolbar-toggle {
+  border: 1px solid var(--border);
+  background: var(--surface-soft);
+  color: var(--muted);
+  border-radius: 8px;
+  padding: 3px 10px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+}
+.math-toolbar-toggle:hover { border-color: var(--accent); color: var(--accent); }
+.math-symbol-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 6px;
+  padding: 7px 8px;
+  border-radius: 9px;
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+}
+.math-sym-btn {
+  border: 1px solid var(--border);
+  background: var(--surface-elevated);
+  color: var(--text);
+  border-radius: 7px;
+  padding: 3px 9px;
+  font-size: 0.78rem;
+  font-family: inherit;
+  cursor: pointer;
+}
+.math-sym-btn:hover { border-color: var(--accent); color: var(--accent); }
+.typst-status-hint {
+  display: inline-block;
+  margin-right: 6px;
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+.typst-error-hint {
+  display: inline-block;
+  margin-right: 6px;
+  font-size: 0.78rem;
+  color: var(--warn);
+  font-weight: 600;
+}
+
+/* Copy fallback modal (#10) */
+.copy-fallback-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(16, 22, 18, 0.45);
+}
+.copy-fallback-modal {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 105;
+  width: min(520px, calc(100vw - 24px));
+  max-height: 86dvh;
+  overflow-y: auto;
+  padding: 0 20px 18px;
+  border-radius: 16px;
+  background: var(--surface-elevated);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-active);
+  color: var(--text);
+}
+.copy-fallback-textarea {
+  width: 100%;
+  min-height: 150px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface-soft);
+  color: var(--text);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  resize: vertical;
+}
+.copy-fallback-actions {
+  margin-top: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+@media (max-width: 640px) {
+  .kv { grid-template-columns: 1fr; gap: 2px; }
+  .sticky-nav { position: static; }
+}
+
+/* Print stylesheet (#19) */
+@media print {
+  :root, :root[data-theme="dark"] {
+    --bg: #FFFFFF;
+    --surface: #FFFFFF;
+    --surface-soft: #F5F5F5;
+    --surface-card: #FFFFFF;
+    --surface-elevated: #FFFFFF;
+    --surface-inset: #FAFAFA;
+    --board-bg: #FFFFFF;
+    --border: #CCCCCC;
+    --text: #111111;
+    --muted: #444444;
+    --accent: #1A3A2A;
+    --accent-soft: #EFEFEF;
+    --on-accent: #FFFFFF;
+    --warn: #7A2218;
+    --warn-soft: #F8ECEA;
+    --on-warn: #FFFFFF;
+    --amber: #6B4710;
+    --amber-soft: #FAF2E1;
+    --on-amber: #FFFFFF;
+  }
+  body {
+    background: #FFFFFF !important;
+    color: #111111 !important;
+    font-size: 11pt;
+    line-height: 1.55;
+  }
+  .shell { max-width: 100%; padding: 0; }
+  .doc-nav, .toolbar, .sticky-nav, .toolbar-controls, .nav-controls,
+  .palette-control, .about-toggle-btn, .about-modal, .about-modal-backdrop,
+  .copy-fallback-modal, .copy-fallback-backdrop, .swipe-toast, .offline-math-banner,
+  .code-copy-btn, .math-toolbar-wrap, .answer-mode-bar, .step-controls,
+  .redo-add-today-btn, .mini-timer-control, .empty-state, .day-open-link {
+    display: none !important;
+  }
+  .card, .kp-card, .day-plan-card, .err-card, .exercise-card,
+  .example-box, .classic-qc, .classic-concept, .code-block-wrap, .table-wrap {
+    box-shadow: none !important;
+    border-color: #CCCCCC !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  .cloze-chip {
+    background: transparent !important;
+    border: none !important;
+    border-bottom: 1.5px solid #333333 !important;
+    border-radius: 0 !important;
+    padding: 0 4px !important;
+  }
+  .cloze-chip[data-revealed="false"]::after { display: none !important; }
+  .cloze-chip[data-revealed="false"] .cloze-inner {
+    filter: none !important;
+    opacity: 0 !important;
+  }
+  body.print-reveal-clozes .cloze-chip .cloze-inner {
+    filter: none !important;
+    opacity: 1 !important;
+  }
+  body.print-reveal-clozes .cloze-chip::after { display: none !important; }
+}
+</style>
+</head>
+<body>
+  <div class="shell">
+    
+
+<header class="page-header">
+  <div class="header-pills"><span class="pill">微积分Ⅰ（一）· 5 学分（目标：冲 90+）</span></div>
+  <h1>微积分（上）期末考前 19 天冲 90+ 备考计划</h1>
+  <div class="meta-grid"><div class="meta-box"><span>考试/目标日</span><strong>2027-01-05</strong></div><div class="meta-box"><span>规划周期</span><strong>2026-12-17 至 2027-01-04（共 19 天）</strong></div><div class="meta-box"><span>每日时间</span><strong>12/17–01/01（与大物并行）：每天 90–120 分钟；01/02–01/04（大物避让冲刺期）：每天 3–4 小时</strong></div></div>
+  <div class="callout"><div><strong>起点诊断：</strong>目标模式（冲 90+）+ 备考模式并行；默认采用<strong>复习模式</strong>（用户自评基础扎实、前五章主体已学过，遇到薄弱小节局部切零基础）。无教师课件，以华工教学日历 + 历年真题锁定考点边界，用每日课程补齐 4 处笔记缺口；厚同步练习册仅作<strong>定向手感与错题补漏题库</strong>（纸质手算，卡壳题拍照或 Typst 发我入错题本），绝不从头全刷。</div><div class="warn-text"><strong>材料缺口：</strong>无教师课件；个人笔记缺少 3.2 洛必达、3.4 单调极值、3.6 渐近线作图、4.2 第一换元法、5.5 物理应用、5.6 反常积分——已在 D005、D008、D009、D014、D016 排入定制概念补全，不影响冲 90+ 节奏。</div></div>
+  <div class="progress-wrap">
+    <div class="progress-meta"><span>任务完成进度</span><span id="plan-progress-text">0 / 57</span></div>
+    <div class="progress-bar"><div id="plan-progress-fill" class="progress-fill"></div></div>
+  </div>
+</header>
+<section class="card"><div class="section-head"><h2>阶段路线</h2><span class="muted">点击阶段筛选下方逐日任务</span></div><div class="phase-grid"><button type="button" class="phase-card" data-phase-btn="P1" aria-pressed="false"><div class="phase-top"><span class="badge-id">P1</span><span class="muted">12-17 至 12-20（4 天）</span></div><h3>一、极限与求导高速夯实</h3><p>打通第 1–2 章全部高频计算与证明规范，消灭低级扣分</p><div class="phase-gate"><strong>切换标准：</strong>D004 阶段小测独立正确率 ≥ 85%，参数方程二阶导与 ε-δ 验证零格式失误</div></button><button type="button" class="phase-card" data-phase-btn="P2" aria-pressed="false"><div class="phase-top"><span class="badge-id">P2</span><span class="muted">12-21 至 12-24（4 天）</span></div><h3>二、中值定理与压轴突破</h3><p>补齐第 3 章缺口，专攻冲 90+ 拉分项（辅助函数构造与泰勒余项证明）</p><div class="phase-gate"><strong>切换标准：</strong>能独立写出 3 类常见辅助函数与泰勒二阶导证明，作图/最值/曲率无盲区</div></button><button type="button" class="phase-card" data-phase-btn="P3" aria-pressed="false"><div class="phase-top"><span class="badge-id">P3</span><span class="muted">12-25 至 12-29（5 天）</span></div><h3>三、积分计算手感拉练</h3><p>吃透第 4 章四大积分法与第 5 章变限积分/区间再现，把计算提速练成肌肉记忆</p><div class="phase-gate"><strong>切换标准：</strong>中档不定/定积分单题 ≤ 5 分钟且求导验算正确率 ≥ 85%，变限含参求导零误算</div></button><button type="button" class="phase-card" data-phase-btn="P4" aria-pressed="false"><div class="phase-top"><span class="badge-id">P4</span><span class="muted">12-30 至 01-01（3 天）</span></div><h3>四、反常积分与应用收网</h3><p>补齐反常积分与物理应用缺口，稳拿面积、旋转体体积与弧长大题满分</p><div class="phase-gate"><strong>切换标准：</strong>两类反常积分瑕点不漏拆，极坐标面积/旋转体体积列式 100% 准确</div></button><button type="button" class="phase-card" data-phase-btn="P5" aria-pressed="false"><div class="phase-top"><span class="badge-id">P5</span><span class="muted">01-02 至 01-04（3 天）</span></div><h3>五、大物避让 · 真题模考冲 90+</h3><p>停刷练习册新题，严格 120 分钟限时刷近三年华工真题并清零错题本</p><div class="phase-gate"><strong>切换标准：</strong>2 套以上全真模考估分 ≥ 90，错题本全部复做通过，考前早睡保温</div></button></div></section>
+
+<section class="toolbar card">
+  <input id="plan-search" class="search-input" type="search" placeholder="搜索日期、任务、知识点编号或验收标准…" aria-label="搜索备考计划">
+  <div class="filter-row">
+    <button type="button" class="chip active" data-phase="ALL" aria-pressed="true">全部阶段</button><button type="button" class="chip" data-phase="P1" aria-pressed="false">一、极限与求导高速夯实</button><button type="button" class="chip" data-phase="P2" aria-pressed="false">二、中值定理与压轴突破</button><button type="button" class="chip" data-phase="P3" aria-pressed="false">三、积分计算手感拉练</button><button type="button" class="chip" data-phase="P4" aria-pressed="false">四、反常积分与应用收网</button><button type="button" class="chip" data-phase="P5" aria-pressed="false">五、大物避让 · 真题模考冲 90+</button>
+    <label class="toggle-chip"><input type="checkbox" id="plan-only-open"> 仅看未完成</label>
+    <button type="button" id="plan-copy-btn" class="btn-primary">复制计划进度摘要</button>
+    <div class="toolbar-controls">
+      <div class="mini-timer-control" data-mini-timer><button type="button" class="btn-ghost theme-toggle-btn mini-timer-toggle" data-mini-timer-toggle aria-haspopup="true" aria-expanded="false" aria-label="学习计时器" title="学习计时器">⏱<span class="mini-timer-readout" data-mini-timer-readout hidden>00:00</span></button><div class="mini-timer-popover" data-mini-timer-popover role="dialog" aria-label="学习计时器" hidden><div class="mini-timer-head"><span class="mini-timer-title">专注计时</span><div class="mini-timer-modes" role="group" aria-label="计时模式"><button type="button" class="mini-timer-mode active" data-mt-mode="stopwatch" aria-pressed="true">正计时</button><button type="button" class="mini-timer-mode" data-mt-mode="countdown" aria-pressed="false">倒计时</button></div></div><div class="mini-timer-display" data-mt-display>00:00</div><div class="mini-timer-presets" data-mt-presets hidden><button type="button" class="mini-timer-preset" data-mt-min="5">5分</button><button type="button" class="mini-timer-preset active" data-mt-min="15">15分</button><button type="button" class="mini-timer-preset" data-mt-min="30">30分</button><input type="number" class="mini-timer-custom" data-mt-custom min="1" max="180" value="15" aria-label="自定义倒计时分钟"></div><div class="mini-timer-actions"><button type="button" class="btn-primary mini-timer-btn" data-mt-start>开始</button><button type="button" class="btn-ghost mini-timer-btn" data-mt-reset>重置</button></div></div></div>
+      <div class="palette-control" data-palette-control><button type="button" class="btn-ghost theme-toggle-btn palette-toggle-btn" data-palette-toggle aria-haspopup="true" aria-expanded="false" aria-label="选择配色方案" title="选择配色方案">🎨</button><div class="palette-popover" data-palette-popover role="group" aria-label="配色方案" hidden><div class="palette-popover-title">护眼配色</div><div class="palette-option-list"><button type="button" class="palette-option" data-palette-option="forest" aria-pressed="false"><span class="palette-swatch" data-swatch-id="forest" aria-hidden="true"></span><span class="palette-label">默认纸感绿</span><span class="palette-check" aria-hidden="true">✓</span></button><button type="button" class="palette-option" data-palette-option="parchment" aria-pressed="false"><span class="palette-swatch" data-swatch-id="parchment" aria-hidden="true"></span><span class="palette-label">暖杏羊皮纸</span><span class="palette-check" aria-hidden="true">✓</span></button><button type="button" class="palette-option" data-palette-option="mist" aria-pressed="false"><span class="palette-swatch" data-swatch-id="mist" aria-hidden="true"></span><span class="palette-label">清冷雾霭蓝</span><span class="palette-check" aria-hidden="true">✓</span></button><button type="button" class="palette-option" data-palette-option="plum" aria-pressed="false"><span class="palette-swatch" data-swatch-id="plum" aria-hidden="true"></span><span class="palette-label">淡雅暮紫</span><span class="palette-check" aria-hidden="true">✓</span></button><button type="button" class="palette-option" data-palette-option="crisp" aria-pressed="false"><span class="palette-swatch" data-swatch-id="crisp" aria-hidden="true"></span><span class="palette-label">纯白高对比</span><span class="palette-check" aria-hidden="true">✓</span></button></div></div></div>
+      <button type="button" class="btn-ghost theme-toggle-btn about-toggle-btn" data-about-open aria-haspopup="dialog" aria-controls="about-modal" aria-label="关于 Swipe-Review" title="关于 Swipe-Review"><svg class="sr-brand-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="1.5" y="5.5" width="4" height="13" rx="1.5" fill="var(--surface-soft)" stroke="var(--border)" stroke-width="1.3"/><rect x="18.5" y="5.5" width="4" height="13" rx="1.5" fill="var(--surface-soft)" stroke="var(--border)" stroke-width="1.3"/><rect x="4.5" y="3" width="15" height="18" rx="3.4" fill="var(--surface-elevated)" stroke="var(--accent)" stroke-width="1.8"/><line x1="11.6" y1="6.8" x2="11.6" y2="17.2" stroke="var(--border)" stroke-width="1.1"/><line x1="7.4" y1="8.8" x2="9.9" y2="8.8" stroke="var(--accent)" stroke-width="1.6" stroke-linecap="round"/><rect x="7.2" y="11.6" width="3" height="3.2" rx="1" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="0.9" stroke-dasharray="1.3 1"/><rect x="13.4" y="7.5" width="3.8" height="3.2" rx="1.1" fill="var(--accent-soft)"/><rect x="13.4" y="12.2" width="3.8" height="3.2" rx="1.1" fill="var(--warn-soft)"/></svg></button>
+      <button type="button" class="btn-ghost theme-toggle-btn" data-theme-toggle title="切换浅色/深色主题">🌓</button>
+    </div>
+  </div>
+  <div class="filter-status-bar"><span class="filter-count" id="plan-match-count">显示 19 / 19 条</span></div>
+</section>
+<main class="stack" id="plan-list"><article class="card day-plan-card" data-day-id="D001" data-phase="P1" data-search="d001 2026-12-17 p1 极限计算提速、无穷小比较与 ε-δ 规范验证 k01 k02 速览笔记 1.2–1.7，重点核对等价无穷小加减替换陷阱与 $1^\infty$ 速算 完成 d001 今日课程（含 2024–2025-1 a 卷同源 $\varepsilon-\delta$ 验证与综合极限） 同步练习册纸质定向抽刷：挑 5–6 道含反三角/根式差分的极限题手算到底 今日课程 5 题 + 同步练习册定向抽刷 5–6 道极限计算与 1 道 ε-δ 验证 提交今日课程作答反馈（typst），练习册卡壳题发我入错题本"><div class="kp-top"><div class="kp-title-wrap"><span class="badge-id">D001</span><span class="pill">2026-12-17</span><span class="pill">90–120 分钟</span><h3>极限计算提速、无穷小比较与 ε-δ 规范验证</h3></div><div class="day-head-right"><div class="day-status-pill" id="status-D001">未开始</div></div></div><div class="tag-row"><span class="k">关联知识点：</span><span class="mini-tag">K01</span><span class="mini-tag">K02</span></div><div class="checklist"><label class="check-item"><input type="checkbox" class="plan-check" data-task-id="D001::T1"><span>速览笔记 1.2–1.7，重点核对等价无穷小加减替换陷阱与 <span class="math-tex">$1^\infty$</span> 速算</span></label><label class="check-item"><input type="checkbox" class="plan-check" data-task-id="D001::T2"><span>完成 D001 今日课程（含 2024–2025-1 A 卷同源 <span class="math-tex">$\varepsilon-\delta$</span> 验证与综合极限）</span></label><label class="check-item"><input type="checkbox" class="plan-check" data-task-id="D001::T3"><span>同步练习册纸质定向抽刷：挑 5–6 道含反三角/根式差分的极限题手算到底</span></label></div><div class="day-meta"><strong>配额/训练：</strong>今日课程 5 题 + 同步练习册定向抽刷 5–6 道极限计算与 1 道 ε-δ 验证</div><div class="day-meta"><strong>当日验收：</strong>提交今日课程作答反馈（Typst），练习册卡壳题发我入错题本</div></article><article class="card day-plan-card" data-day-id="D002" data-phase="P1" data-search="d002 2026-12-18 p1 递推数列极限、连续性与间断点、介值定理证明 k03 k04 k05 复习笔记 1.2.4、1.6、1.8，熟记递推数列三步走与间断点分类 完成 d002 今日课程（覆盖 2023–2024-1 b 卷递推数列与等值点证明题型） 同步练习册定向抽刷：递推数列、含参分段连续性及介值证明各 1–2 题 今日课程 5 题 + 同步练习册抽刷 2 道递推数列与 2 道零点/介值证明 完成 d002 反馈，确认第 1 章零盲区"><div class="kp-top"><div class="kp-title-wrap"><span class="badge-id">D002</span><span class="pill">2026-12-18</span><span class="pill">90–120 分钟</span><h3>递推数列极限、连续性与间断点、介值定理证明</h3></div><div class="day-head-right"><div class="day-status-pill" id="status-D002">未开始</div></div></div><div class="tag-row"><span class="k">关联知识点：</span><span class="mini-tag">K03</span><span class="mini-tag">K04</span><span class="mini-tag">K05</span></div><div class="checklist"><label class="check-item"><input type="checkbox" class="plan-check" data-task-id="D002::T1"><span>复习笔记 1.2.4、1.6、1.8，熟记递推数列三步走与间断点分类</span></label><label class="check-item"><input type="checkbox" class="plan-check" data-task-id="D002::T2"><span>完成 D002 今日课程（覆盖 2023–2024-1 B 卷递推数列与等值点证明题型）</span></label><label class="check-item"><input type="checkbox" class="plan-check" data-task-id="D002::T3"><span>同步练习册定向抽刷：递推数列、含参分段连续性及介值证明各 1–2 题</span></label></div><div class="day-meta"><strong>配额/训练：</strong>今日课程 5 题 + 同步练习册抽刷 2 道递推数列与 2 道零点/介值证明</div><div class="day-meta"><strong>当日验收：</strong>完成 D002 反馈，确认第 1 章零盲区</div></article><article class="card day-plan-card" data-day-id="D003" data-phase="P1" data-search="d003 2026-12-19 p1 导数定义、分段可导求参、隐函数与对数求导 k06 k07 k08 速过笔记 2.1–2.3、2.5，默写基本求导公式与微分不变性 完成 d003 今日课程（重点练分段点可导求参、抽象复合与隐式幂指求导） 同步练习册定向抽刷：挑 5–6 道隐函数一二阶导与对数求导题练准确率 今日课程 5 题 + 同步练习册抽刷 5–6 道复合/隐函数/对数求导 完成 d003 反馈并默写初等函数导数表一遍"><div class="kp-top"><div class="kp-title-wrap"><span class="badge-id">D003</span><span class="pill">2026-12-19</span><span class="pill">90–120 分钟</span><h3>导数定义、分段可导求参、隐函数与对数求导</h3></div><div class="day-head-right"><div class="day-status-pill" id="status-D003">未开始</div></div></div><div class="tag-row"><span class="k">关联知识点：</span><span class="mini-tag">K06</span><span class="mini-tag">K07</span><span class="mini-tag">K08</span></div><div class="checklist"><label class="check-item"><input type="checkbox" class="plan-check" data-task-id="D003::T1"><span>速过笔记 2.1–2.3、2.5，默写基本求导公式与微分不变性</span></label><label class="check-item"><input type="checkbox" class="plan-check" data-task-id="D003::T2"><span>完成 D003 今日课程（重点练分段点可导求参、抽象复合与隐式幂指求导）</span></label><label class="check-item"><input type="checkbox" class="plan-check" data-task-id="D003::T3"><span>同步练习册定向抽刷：挑 5–6 道隐函数一二阶导与对数求导题练准确率</span></label></div><div class="day-meta"><strong>配额/训练：</strong>今日课程 5 题 + 同步练习册抽刷 5–6 道复合/隐函数/对数求导</div><div class="day-meta"><strong>当日验收：</strong>完成 D003 反馈并默写初等函数导数表一遍</div></article><article class="card day-plan-card" data-day-id="D004" data-phase="P1" data-search="d004 2026-12-20 p1 参数方程/极坐标二阶导、高阶导数与阶段一限时小测 k09 k10 复盘笔记 2.3.3、2.4，重点钉死参数方程二阶导漏除 $x&#x27;(t)$ 的坑 完成 d004 今日课程（含极坐标三叶玫瑰线切线、莱布尼茨公式与阶段一综合小测） 同步练习册定向抽刷 3 道参数方程二阶导 + 2 道高阶导数，并清零本周错题 今日课程 5 题 + 同步练习册抽刷 4 道参数二阶导/极坐标切线 + 第 1–2 章复盘 完成阶段一验收，回刷 d001–d003 错题"><div class="kp-top"><div class="kp-title-wrap"><span class="badge-id">D004</span><span class="pill">2026-12-20</span><span class="pill">90–120 分钟</span><h3>参数方程/极坐标二阶导、高阶导数与阶段一限时小测</h3></div><div class="day-head-right"><div class="day-status-pill" id="status-D004">未开始</div></div></div><div class="tag-row"><span class="k">关联知识点：</span><span class="mini-tag">K09</span><span class="mini-tag">K10</span></div><div class="checklist"><label class="check-item"><input type="checkbox" class="plan-check" data-task-id="D004::T1"><span>复盘笔记 2.3.3、2.4，重点钉死参数方程二阶导漏除 <span class="math-tex">$x'(t)$</span> 的坑</span></label><label class="check-item"><input type="checkbox" class="plan-check" data-task-id="D004::T2"><span>完成 D004 今日课程（含极坐标三叶玫瑰线切线、莱布尼茨公式与阶段一综合小测）</span></label><label class="check-item"><input type="checkbox" class="plan-check" data-task-id="D004::T3"><span>同步练习册定向抽刷 3 道参数方程二阶导 + 2 道高阶导数，并清零本周错题</span></label></div><div class="day-meta"><strong>配额/训练：</strong>今日课程 5 题 + 同步练习册抽刷 4 道参数二阶导/极坐标切线 + 第 1–2 章复盘</div><div class="day-meta"><strong>当日验收：</strong>完成阶段一验收，回刷 D001–D003 错题</div></article><article class="card day-plan-card" data-day-id="D005" data-phase="P2" data-search="d005 2026-12-21 p2 【补笔记缺口】洛必达法则与泰勒展开求极限综合 k11 k13 学完 d005 补齐的 3.2 洛必达法则适用条件与失效反例，背熟 7 个麦克劳林展开 完成 d005 今日课程（重点打通 2024–2025-1 a 卷高阶抵消极限与 $0\cdot\infty/\infty-\infty$ 变形） 同步练习册定向抽刷：挑 6 道综合未定式极限（强制至少 3 道用泰勒展开速算） 补齐 3.2 洛必达迷你课件 + 今日课程 5 题 + 同步练习册抽刷 6 道综合极限 提交 d005 反馈，能秒判何时用洛必达、何时改用泰勒展开"><div class="kp-top"><div class="kp-title-wrap"><span class="badge-id">D005</span><span class="pill">2026-12-21</span><span class="pill">90–120 分钟</span><h3>【补笔记缺口】洛必达法则与泰勒展开求极限综合</h3></div><div class="day-head-right"><div class="day-status-pill" id="status-D005">未开始</div></div></div><div class="tag-row"><span class="k">关联知识点：</span><span class="mini-tag">K11</span><span class="mini-tag">K13</span></div><div class="checklist"><label class="check-item"><input type="checkbox" class="plan-check" data-task-id="D005::T1"><span>学完 D005 补齐的 3.2 洛必达法则适用条件与失效反例，背熟 7 个麦克劳林展开</span></label><label class="check-item"><input type="checkbox" class="plan-check" data-task-id="D005::T2"><span>完成 D005 今日课程（重点打通 2024–2025-1 A 卷高阶抵消极限与 <span class="math-tex">$0\cdot\infty/\infty-\infty$</span> 变形）</span></label><label class="check-item"><input type="checkbox" class="plan-check" data-task-id="D005::T3"><span>同步练习册定向抽刷：挑 6 道综合未定式极限（强制至少 3 道用泰勒展开速算）</span></label></div><div class="day-meta"><strong>配额/训练：</strong>补齐 3.2 洛必达迷你课件 + 今日课程 5 题 + 同步练习册抽刷 6 道综合极限</div><div class="day-meta"><strong>当日验收：</strong>提交 D005 反馈，能秒判何时用洛必达、何时改用泰勒展开</div></article><article class="card day-plan-card" data-day-id="D006" data-phase="P2" data-search="d006 2026-12-22 p2 罗尔/拉格朗日/柯西中值定理与辅助函数构造专题 k12 精读笔记 3.1，掌握微分方程还原法构造罗尔辅助函数与双中值拆分套路 完成 d006 今日课程（从单中值等式递进到双中值与不等式证明） 同步练习册定向抽刷 3–4 道中档/拔高中值定理证明题，卡壳超 8 分钟记错因 今日课程 5 题（高含金量证明）+ 同步练习册抽刷 3–4 道中值证明 提交 d006 反馈，整理自己的“辅助函数构造速查表”"><div class="kp-top"><div class="kp-title-wrap"><span class="badge-id">D006</span><span class="pill">2026-12-22</span><span class="pill">90–120 分钟</span><h3>罗尔/拉格朗日/柯西中值定理与辅助函数构造专题</h3></div><div class="day-head-right"><div class="day-status-pill" id="status-D006">未开始</div></div></div><div class="tag-row"><span class="k">关联知识点：</span><span class="mini-tag">K12</span></div><div class="checklist"><label class="check-item"><input type="checkbox" class="plan-check" data-task-id="D006::T1"><span>精读笔记 3.1，掌握微分方程还原法构造罗尔辅助函数与双中值拆分套路</span></label><label class="check-item"><input type="checkbox" class="plan-check" data-task-id="D006::T2"><span>完成 D006 今日课程（从单中值等式递进到双中值与不等式证明）</span></label><label class="check-item"><input type="checkbox" class="plan-check" data-task-id="D006::T3"><span>同步练习册定向抽刷 3–4 道中档/拔高中值定理证明题，卡壳超 8 分钟记错因</span></label></div><div class="day-meta"><strong>配额/训练：</strong>今日课程 5 题（高含金量证明）+ 同步练习册抽刷 3–4 道中值证明</div><div class="day-meta"><strong>当日验收：</strong>提交 D006 反馈，整理自己的“辅助函数构造速查表”</div></article><article class="card day-plan-card" data-day-id="D007" data-phase="P2" data-search="d007 2026-12-23 p2 泰勒余项高阶证明与不等式放缩（冲 90+ 压轴专练） k12 k13 复习笔记 3.3.2–3.3.4，对比皮亚诺余项与拉格朗日余项的选点策略 完成 d007 今日课程（含 2023–2024-1 b 卷第 18 题同源二阶导数泰勒证明） 同步练习册抽刷 2–3 道泰勒证明题 + 复做 p1 错题本记录 今日课程 4–5 题 + 同步练习册抽刷 3 道二阶导证明 + 间隔复做前期错题 提交 d007 反馈，攻克二阶导数压轴证明题型"><div class="kp-top"><div class="kp-title-wrap"><span class="badge-id">D007</span><span class="pill">2026-12-23</span><span class="pill">90–120 分钟</span><h3>泰勒余项高阶证明与不等式放缩（冲 90+ 压轴专练）</h3></div><div class="day-head-right"><div class="day-status-pill" id="status-D007">未开始</div></div></div><div class="tag-row"><span class="k">关联知识点：</span><span class="mini-tag">K12</span><span class="mini-tag">K13</span></div><div class="checklist"><label class="check-item"><input type="checkbox" class="plan-check" data-task-id="D007::T1"><span>复习笔记 3.3.2–3.3.4，对比皮亚诺余项与拉格朗日余项的选点策略</span></label><label class="check-item"><input type="checkbox" class="plan-check" data-task-id="D007::T2"><span>完成 D007 今日课程（含 2023–2024-1 B 卷第 18 题同源二阶导数泰勒证明）</span></label><label class="check-item"><input type="checkbox" class="plan-check" data-task-id="D007::T3"><span>同步练习册抽刷 2–3 道泰勒证明题 + 复做 P1 错题本记录</span></label></div><div class="day-meta"><strong>配额/训练：</strong>今日课程 4–5 题 + 同步练习册抽刷 3 道二阶导证明 + 间隔复做前期错题</div><div class="day-meta"><strong>当日验收：</strong>提交 D007 反馈，攻克二阶导数压轴证明题型</div></article><article class="card day-plan-card" data-day-id="D008" data-phase="P2" data-search="d008 2026-12-24 p2 【补笔记缺口】单调极值最值、渐近线作图与曲率公式 k14 k15 学完 d008 补齐的单调极值判定、斜渐近线求法与规范作图模板，速过笔记 3.6 曲率 完成 d008 今日课程（含球内接最大圆锥、有理函数完整作图与曲率圆反推曲率） 同步练习册定向抽刷：斜渐近线 2 题、实际最值 2 题、曲率/曲率圆 2 题 补齐 3.4/3.6 迷你课件 + 今日课程 5 题 + 同步练习册抽刷作图/最值/曲率各 2 题 完成阶段二验收，第 3 章全模块闭环"><div class="kp-top"><div class="kp-title-wrap"><span class="badge-id">D008</span><span class="pill">2026-12-24</span><span class="pill">90–120 分钟</span><h3>【补笔记缺口】单调极值最值、渐近线作图与曲率公式</h3></div><div class="day-head-right"><div class="day-status-pill" id="status-D008">未开始</div></div></div><div class="tag-row"><span class="k">关联知识点：</span><span class="mini-tag">K14</span><span class="mini-tag">K15</span></div><div class="checklist"><label class="check-item"><input type="checkbox" class="plan-check" data-task-id="D008::T1"><span>学完 D008 补齐的单调极值判定、斜渐近线求法与规范作图模板，速过笔记 3.6 曲率</span></label><label class="check-item"><input type="checkbox" class="plan-check" data-task-id="D008::T2"><span>完成 D008 今日课程（含球内接最大圆锥、有理函数完整作图与曲率圆反推曲率）</span></label><label class="check-item"><input type="checkbox" class="plan-check" data-task-id="D008::T3"><span>同步练习册定向抽刷：斜渐近线 2 题、实际最值 2 题、曲率/曲率圆 2 题</span></label></div><div class="day-meta"><strong>配额/训练：</strong>补齐 3.4/3.6 迷你课件 + 今日课程 5 题 + 同步练习册抽刷作图/最值/曲率各 2 题</div><div class="day-meta"><strong>当日验收：</strong>完成阶段二验收，第 3 章全模块闭环</div></article><article class="card day-plan-card" data-day-id="D009" data-phase="P3" data-search="d009 2026-12-25 p3 【补笔记缺口】基本积分表、第一换元（凑微分）与手速拉练 k16 默写笔记 4.1.1 积分表，学完 d009 补齐的第一换元高频凑微分模板 完成 d009 今日课程（含分段原函数连续拼接与易错常数 $+c$ 核查） 同步练习册限时 25 分钟纸质连刷 10 道凑微分计算题，每题求导自检 补齐 4.2 凑微分速查 + 今日课程 6 题 + 同步练习册手速刷 10 道基础/中档凑微分 提交 d009 反馈，实现常见凑微分 10 秒内识别"><div class="kp-top"><div class="kp-title-wrap"><span class="badge-id">D009</span><span class="pill">2026-12-25</span><span class="pill">90–120 分钟</span><h3>【补笔记缺口】基本积分表、第一换元（凑微分）与手速拉练</h3></div><div class="day-head-right"><div class="day-status-pill" id="status-D009">未开始</div></div></div><div class="tag-row"><span class="k">关联知识点：</span><span class="mini-tag">K16</span></div><div class="checklist"><label class="check-item"><input type="checkbox" class="plan-check" data-task-id="D009::T1"><span>默写笔记 4.1.1 积分表，学完 D009 补齐的第一换元高频凑微分模板</span></label><label class="check-item"><input type="checkbox" class="plan-check" data-task-id="D009::T2"><span>完成 D009 今日课程（含分段原函数连续拼接与易错常数 <span class="math-tex">$+C$</span> 核查）</span></label><label class="check-item"><input type="checkbox" class="plan-check" data-task-id="D009::T3"><span>同步练习册限时 25 分钟纸质连刷 10 道凑微分计算题，每题求导自检</span></label></div><div class="day-meta"><strong>配额/训练：</strong>补齐 4.2 凑微分速查 + 今日课程 6 题 + 同步练习册手速刷 10 道基础/中档凑微分</div><div class="day-meta"><strong>当日验收：</strong>提交 D009 反馈，实现常见凑微分 10 秒内识别</div></article><article class="card day-plan-card" data-day-id="D010" data-phase="P3" data-search="d010 2026-12-26 p3 第二换元法（三角/根式/倒代换）与分部积分法 k17 复盘笔记 4.2–4.3，巩固三角代换回代三角形法与“反对幂三指”分部优先级 完成 d010 今日课程（含 2024–2025-1 a 卷 $\int\frac{dx}{(x^2+4)^2}$ 与 2023–2024-1 b 卷同源题） 同步练习册定向抽刷 4 道三角/根式代换 + 4 道分部积分（含循环分部） 今日课程 6 题 + 同步练习册抽刷 8 道换元与分部积分题 提交 d010 反馈，攻克华工高频不定积分计算大题"><div class="kp-top"><div class="kp-title-wrap"><span class="badge-id">D010</span><span class="pill">2026-12-26</span><span class="pill">90–120 分钟</span><h3>第二换元法（三角/根式/倒代换）与分部积分法</h3></div><div class="day-head-right"><div class="day-status-pill" id="status-D010">未开始</div></div></div><div class="tag-row"><span class="k">关联知识点：</span><span class="mini-tag">K17</span></div><div class="checklist"><label class="check-item"><input type="checkbox" class="plan-check" data-task-id="D010::T1"><span>复盘笔记 4.2–4.3，巩固三角代换回代三角形法与“反对幂三指”分部优先级</span></label><label class="check-item"><input type="checkbox" class="plan-check" data-task-id="D010::T2"><span>完成 D010 今日课程（含 2024–2025-1 A 卷 <span class="math-tex">$\int\frac{dx}{(x^2+4)^2}$</span> 与 2023–2024-1 B 卷同源题）</span></label><label class="check-item"><input type="checkbox" class="plan-check" data-task-id="D010::T3"><span>同步练习册定向抽刷 4 道三角/根式代换 + 4 道分部积分（含循环分部）</span></label></div><div class="day-meta"><strong>配额/训练：</strong>今日课程 6 题 + 同步练习册抽刷 8 道换元与分部积分题</div><div class="day-meta"><strong>当日验收：</strong>提交 D010 反馈，攻克华工高频不定积分计算大题</div></article><article class="card day-plan-card" data-day-id="D011" data-phase="P3" data-search="d011 2026-12-27 p3 有理分式/三角分式积分与不定积分盲测混刷 k18 k16 k17 复习笔记 4.4，掌握部分分式拆分与三角分式奇偶判断/万能代换 完成 d011 今日课程（打乱方法顺序的混合不定积分演练） 同步练习册不定积分总复习题中随机抽 6–8 道限时盲测，卡壳题入错题本 今日课程 5 题 + 同步练习册不定积分综合混刷 6–8 题（不看章节提示判断方法） 提交 d011 反馈，训练“看题一眼选对积分方法”的能力"><div class="kp-top"><div class="kp-title-wrap"><span class="badge-id">D011</span><span class="pill">2026-12-27</span><span class="pill">90–120 分钟</span><h3>有理分式/三角分式积分与不定积分盲测混刷</h3></div><div class="day-head-right"><div class="day-status-pill" id="status-D011">未开始</div></div></div><div class="tag-row"><span class="k">关联知识点：</span><span class="mini-tag">K18</span><span class="mini-tag">K16</span><span class="mini-tag">K17</span></div><div class="checklist"><label class="check-item"><input type="checkbox" class="plan-check" data-task-id="D011::T1"><span>复习笔记 4.4，掌握部分分式拆分与三角分式奇偶判断/万能代换</span></label><label class="check-item"><input type="checkbox" class="plan-check" data-task-id="D011::T2"><span>完成 D011 今日课程（打乱方法顺序的混合不定积分演练）</span></label><label class="check-item"><input type="checkbox" class="plan-check" data-task-id="D011::T3"><span>同步练习册不定积分总复习题中随机抽 6–8 道限时盲测，卡壳题入错题本</span></label></div><div class="day-meta"><strong>配额/训练：</strong>今日课程 5 题 + 同步练习册不定积分综合混刷 6–8 题（不看章节提示判断方法）</div><div class="day-meta"><strong>当日验收：</strong>提交 D011 反馈，训练“看题一眼选对积分方法”的能力</div></article><article class="card day-plan-card" data-day-id="D012" data-phase="P3" data-search="d012 2026-12-28 p3 定积分定义、对称性估值与含参变限积分求导 k19 k20 速过笔记 5.1–5.2，重点掌握含外变量 $x$ 的变限积分换元拆项套路 完成 d012 今日课程（覆盖 2024–2025-1 a 卷第 14 题与 2023–2024-1 b 卷第 11 题同源题） 同步练习册定向抽刷：和式极限 2 题 + 变限积分求导/求极限 4 题 今日课程 5 题 + 同步练习册抽刷 5–6 道变限积分与和式极限 提交 d012 反馈，彻底消灭变限积分直接对内层 $x$ 求导的错误"><div class="kp-top"><div class="kp-title-wrap"><span class="badge-id">D012</span><span class="pill">2026-12-28</span><span class="pill">90–120 分钟</span><h3>定积分定义、对称性估值与含参变限积分求导</h3></div><div class="day-head-right"><div class="day-status-pill" id="status-D012">未开始</div></div></div><div class="tag-row"><span class="k">关联知识点：</span><span class="mini-tag">K19</span><span class="mini-tag">K20</span></div><div class="checklist"><label class="check-item"><input type="checkbox" class="plan-check" data-task-id="D012::T1"><span>速过笔记 5.1–5.2，重点掌握含外变量 <span class="math-tex">$x$</span> 的变限积分换元拆项套路</span></label><label class="check-item"><input type="checkbox" class="plan-check" data-task-id="D012::T2"><span>完成 D012 今日课程（覆盖 2024–2025-1 A 卷第 14 题与 2023–2024-1 B 卷第 11 题同源题）</span></label><label class="check-item"><input type="checkbox" class="plan-check" data-task-id="D012::T3"><span>同步练习册定向抽刷：和式极限 2 题 + 变限积分求导/求极限 4 题</span></label></div><div class="day-meta"><strong>配额/训练：</strong>今日课程 5 题 + 同步练习册抽刷 5–6 道变限积分与和式极限</div><div class="day-meta"><strong>当日验收：</strong>提交 D012 反馈，彻底消灭变限积分直接对内层 <span class="math-tex">$x$</span> 求导的错误</div></article><article class="card day-plan-card" data-day-id="D013" data-phase="P3" data-search="d013 2026-12-29 p3 定积分换元/分部、点火公式与区间再现专题 k20 k21 复习笔记 5.3，背熟点火公式与区间再现 $t=a+b-x$ 典型结构 完成 d013 今日课程（含 2023–2024-1 b 卷第 14 题区间再现证明与应用） 同步练习册抽刷 6 道定积分换元/分部/周期对称题，并间隔复做 p2 错题 今日课程 5 题 + 同步练习册抽刷 6 道定积分技巧题 + 复做 p2 错题 完成阶段三验收，积分计算速度与准确率达标"><div class="kp-top"><div class="kp-title-wrap"><span class="badge-id">D013</span><span class="pill">2026-12-29</span><span class="pill">90–120 分钟</span><h3>定积分换元/分部、点火公式与区间再现专题</h3></div><div class="day-head-right"><div class="day-status-pill" id="status-D013">未开始</div></div></div><div class="tag-row"><span class="k">关联知识点：</span><span class="mini-tag">K20</span><span class="mini-tag">K21</span></div><div class="checklist"><label class="check-item"><input type="checkbox" class="plan-check" data-task-id="D013::T1"><span>复习笔记 5.3，背熟点火公式与区间再现 <span class="math-tex">$t=a+b-x$</span> 典型结构</span></label><label class="check-item"><input type="checkbox" class="plan-check" data-task-id="D013::T2"><span>完成 D013 今日课程（含 2023–2024-1 B 卷第 14 题区间再现证明与应用）</span></label><label class="check-item"><input type="checkbox" class="plan-check" data-task-id="D013::T3"><span>同步练习册抽刷 6 道定积分换元/分部/周期对称题，并间隔复做 P2 错题</span></label></div><div class="day-meta"><strong>配额/训练：</strong>今日课程 5 题 + 同步练习册抽刷 6 道定积分技巧题 + 复做 P2 错题</div><div class="day-meta"><strong>当日验收：</strong>完成阶段三验收，积分计算速度与准确率达标</div></article><article class="card day-plan-card" data-day-id="D014" data-phase="P4" data-search="d014 2026-12-30 p4 【补笔记缺口】反常积分计算与敛散性判别 k21 学完 d014 补齐的无穷限/瑕积分定义、$p$-积分结论与比较判别法 完成 d014 今日课程（覆盖 2024–2025-1 a 卷第 6 题与隐蔽内部瑕点陷阱题） 同步练习册定向抽刷 6 道反常积分计算与含参敛散性题 补齐 5.6 反常积分迷你课件 + 今日课程 5 题 + 同步练习册抽刷 6 道两类反常积分 提交 d014 反馈，形成做定积分前先扫一眼瑕点的条件反射"><div class="kp-top"><div class="kp-title-wrap"><span class="badge-id">D014</span><span class="pill">2026-12-30</span><span class="pill">90–120 分钟</span><h3>【补笔记缺口】反常积分计算与敛散性判别</h3></div><div class="day-head-right"><div class="day-status-pill" id="status-D014">未开始</div></div></div><div class="tag-row"><span class="k">关联知识点：</span><span class="mini-tag">K21</span></div><div class="checklist"><label class="check-item"><input type="checkbox" class="plan-check" data-task-id="D014::T1"><span>学完 D014 补齐的无穷限/瑕积分定义、<span class="math-tex">$p$</span>-积分结论与比较判别法</span></label><label class="check-item"><input type="checkbox" class="plan-check" data-task-id="D014::T2"><span>完成 D014 今日课程（覆盖 2024–2025-1 A 卷第 6 题与隐蔽内部瑕点陷阱题）</span></label><label class="check-item"><input type="checkbox" class="plan-check" data-task-id="D014::T3"><span>同步练习册定向抽刷 6 道反常积分计算与含参敛散性题</span></label></div><div class="day-meta"><strong>配额/训练：</strong>补齐 5.6 反常积分迷你课件 + 今日课程 5 题 + 同步练习册抽刷 6 道两类反常积分</div><div class="day-meta"><strong>当日验收：</strong>提交 D014 反馈，形成做定积分前先扫一眼瑕点的条件反射</div></article><article class="card day-plan-card" data-day-id="D015" data-phase="P4" data-search="d015 2026-12-31 p4 定积分几何应用：直角/极坐标面积与旋转体体积 k22 复习笔记 5.4.1–5.4.4 及 ch05-04s2.pdf （重点看绕 $y$ 轴柱壳法与非坐标轴例题） 完成 d015 今日课程（覆盖双纽线面积、旋转体体积结合导数求最值等真题模型） 同步练习册定向抽刷：极坐标面积 2 题 + 绕 $y$ 轴/非坐标轴旋转体体积 3 题 今日课程 5 题 + 同步练习册抽刷 5 道面积与旋转体体积题 提交 d015 反馈，熟练切换圆盘法、柱壳法与非坐标轴平移"><div class="kp-top"><div class="kp-title-wrap"><span class="badge-id">D015</span><span class="pill">2026-12-31</span><span class="pill">90–120 分钟</span><h3>定积分几何应用：直角/极坐标面积与旋转体体积</h3></div><div class="day-head-right"><div class="day-status-pill" id="status-D015">未开始</div></div></div><div class="tag-row"><span class="k">关联知识点：</span><span class="mini-tag">K22</span></div><div class="checklist"><label class="check-item"><input type="checkbox" class="plan-check" data-task-id="D015::T1"><span>复习笔记 5.4.1–5.4.4 及 <code>Ch05-04s2.pdf</code>（重点看绕 <span class="math-tex">$y$</span> 轴柱壳法与非坐标轴例题）</span></label><label class="check-item"><input type="checkbox" class="plan-check" data-task-id="D015::T2"><span>完成 D015 今日课程（覆盖双纽线面积、旋转体体积结合导数求最值等真题模型）</span></label><label class="check-item"><input type="checkbox" class="plan-check" data-task-id="D015::T3"><span>同步练习册定向抽刷：极坐标面积 2 题 + 绕 <span class="math-tex">$y$</span> 轴/非坐标轴旋转体体积 3 题</span></label></div><div class="day-meta"><strong>配额/训练：</strong>今日课程 5 题 + 同步练习册抽刷 5 道面积与旋转体体积题</div><div class="day-meta"><strong>当日验收：</strong>提交 D015 反馈，熟练切换圆盘法、柱壳法与非坐标轴平移</div></article><article class="card day-plan-card" data-day-id="D016" data-phase="P4" data-search="d016 2027-01-01 p4 【补笔记缺口】平面曲线弧长、物理应用与全书错题清零 k22 k21 复习笔记 5.4.5 弧长公式，学完 d016 补齐的变力做功/抽水/液体压力微元法 完成 d016 今日课程（弧长真题 + 2 道经典物理应用） 停止新开练习册章节，集中复做 d009–d015 积累的错题并整理高频公式卡 补齐 5.5 物理应用迷你课件 + 今日课程 4 题 + 复做 p3/p4 错题 完成阶段四验收，五章知识点全部过完，转入全真模考"><div class="kp-top"><div class="kp-title-wrap"><span class="badge-id">D016</span><span class="pill">2027-01-01</span><span class="pill">90–120 分钟</span><h3>【补笔记缺口】平面曲线弧长、物理应用与全书错题清零</h3></div><div class="day-head-right"><div class="day-status-pill" id="status-D016">未开始</div></div></div><div class="tag-row"><span class="k">关联知识点：</span><span class="mini-tag">K22</span><span class="mini-tag">K21</span></div><div class="checklist"><label class="check-item"><input type="checkbox" class="plan-check" data-task-id="D016::T1"><span>复习笔记 5.4.5 弧长公式，学完 D016 补齐的变力做功/抽水/液体压力微元法</span></label><label class="check-item"><input type="checkbox" class="plan-check" data-task-id="D016::T2"><span>完成 D016 今日课程（弧长真题 + 2 道经典物理应用）</span></label><label class="check-item"><input type="checkbox" class="plan-check" data-task-id="D016::T3"><span>停止新开练习册章节，集中复做 D009–D015 积累的错题并整理高频公式卡</span></label></div><div class="day-meta"><strong>配额/训练：</strong>补齐 5.5 物理应用迷你课件 + 今日课程 4 题 + 复做 P3/P4 错题</div><div class="day-meta"><strong>当日验收：</strong>完成阶段四验收，五章知识点全部过完，转入全真模考</div></article><article class="card day-plan-card" data-day-id="D017" data-phase="P5" data-search="d017 2027-01-02 p5 全真模考一：2023–2024-1 微积分 b 卷（限时 120 分钟 + 深度复盘） k01 k02 k03 k05 k06 k08 k09 k13 k15 k17 k19 k20 k21 k22 严格计时 120 分钟闭卷完成《2023–2024-1 微积分（上）b 卷》（按真实考场节奏控时） 对照答案自评并把错题/卡壳题发我做深度错因定位与步骤扣分点排查 针对本卷暴露的 1–2 个薄弱题型，从同步练习册抽 3–4 道同类题即时修复 1 套完整真题限时模考 + 逐题批改归因 + 针对丢分点从练习册补 3–4 题 提交模考一得分与失分题号，更新错题本"><div class="kp-top"><div class="kp-title-wrap"><span class="badge-id">D017</span><span class="pill">2027-01-02</span><span class="pill">3–3.5 小时（大物避让前期加码）</span><h3>全真模考一：2023–2024-1 微积分 B 卷（限时 120 分钟 + 深度复盘）</h3></div><div class="day-head-right"><div class="day-status-pill" id="status-D017">未开始</div></div></div><div class="tag-row"><span class="k">关联知识点：</span><span class="mini-tag">K01</span><span class="mini-tag">K02</span><span class="mini-tag">K03</span><span class="mini-tag">K05</span><span class="mini-tag">K06</span><span class="mini-tag">K08</span><span class="mini-tag">K09</span><span class="mini-tag">K13</span><span class="mini-tag">K15</span><span class="mini-tag">K17</span><span class="mini-tag">K19</span><span class="mini-tag">K20</span><span class="mini-tag">K21</span><span class="mini-tag">K22</span></div><div class="checklist"><label class="check-item"><input type="checkbox" class="plan-check" data-task-id="D017::T1"><span>严格计时 120 分钟闭卷完成《2023–2024-1 微积分（上）B 卷》（按真实考场节奏控时）</span></label><label class="check-item"><input type="checkbox" class="plan-check" data-task-id="D017::T2"><span>对照答案自评并把错题/卡壳题发我做深度错因定位与步骤扣分点排查</span></label><label class="check-item"><input type="checkbox" class="plan-check" data-task-id="D017::T3"><span>针对本卷暴露的 1–2 个薄弱题型，从同步练习册抽 3–4 道同类题即时修复</span></label></div><div class="day-meta"><strong>配额/训练：</strong>1 套完整真题限时模考 + 逐题批改归因 + 针对丢分点从练习册补 3–4 题</div><div class="day-meta"><strong>当日验收：</strong>提交模考一得分与失分题号，更新错题本</div></article><article class="card day-plan-card" data-day-id="D018" data-phase="P5" data-search="d018 2027-01-03 p5 【大物避让日】全真模考二：2024–2025-1 微积分 a 卷 + 薄弱专题二刷 k01 k02 k04 k09 k13 k17 k20 k21 k22 严格计时 120 分钟闭卷完成《2024–2025-1 微积分（上）a 卷》 逐题复盘失分点（重点核查计算粗心、步骤漏条件、压轴题切入时间） 集中二刷错题本中所有标为“未掌握/巩固中”的题目，确保无顽固错因 最新年份 a 卷限时 120 分钟模考 + 深度订正 + 压轴证明/计算专题复盘 提交模考二结果，检验较模考一的提速与准确率提升"><div class="kp-top"><div class="kp-title-wrap"><span class="badge-id">D018</span><span class="pill">2027-01-03</span><span class="pill">3.5–4 小时（大物仅 15–20 分钟保温）</span><h3>【大物避让日】全真模考二：2024–2025-1 微积分 A 卷 + 薄弱专题二刷</h3></div><div class="day-head-right"><div class="day-status-pill" id="status-D018">未开始</div></div></div><div class="tag-row"><span class="k">关联知识点：</span><span class="mini-tag">K01</span><span class="mini-tag">K02</span><span class="mini-tag">K04</span><span class="mini-tag">K09</span><span class="mini-tag">K13</span><span class="mini-tag">K17</span><span class="mini-tag">K20</span><span class="mini-tag">K21</span><span class="mini-tag">K22</span></div><div class="checklist"><label class="check-item"><input type="checkbox" class="plan-check" data-task-id="D018::T1"><span>严格计时 120 分钟闭卷完成《2024–2025-1 微积分（上）A 卷》</span></label><label class="check-item"><input type="checkbox" class="plan-check" data-task-id="D018::T2"><span>逐题复盘失分点（重点核查计算粗心、步骤漏条件、压轴题切入时间）</span></label><label class="check-item"><input type="checkbox" class="plan-check" data-task-id="D018::T3"><span>集中二刷错题本中所有标为“未掌握/巩固中”的题目，确保无顽固错因</span></label></div><div class="day-meta"><strong>配额/训练：</strong>最新年份 A 卷限时 120 分钟模考 + 深度订正 + 压轴证明/计算专题复盘</div><div class="day-meta"><strong>当日验收：</strong>提交模考二结果，检验较模考一的提速与准确率提升</div></article><article class="card day-plan-card" data-day-id="D019" data-phase="P5" data-search="d019 2027-01-04 p5 【考前最后一天】真题抽测保温（2022–2023 卷）+ 错题清零与公式默写 k01 k05 k09 k12 k13 k14 k17 k20 k21 k22 用 60–90 分钟抽刷《2022–2023-1 a/b 卷》高频大题保持手感（不纠结偏怪题） 过完错题本全部条目（只看题干口述或草稿纸写第一步与关键边界条件） 完整默写：常用等价无穷小、7 个泰勒展开、基本积分表、曲率/弧长/旋转体公式、三大中值定理条件 抽做 2022–2023-1 a/b 卷选填与大题保温 + 全错题本清零 + 核心公式默写 考前状态拉满，核对准考证/文具，23:00 前休息"><div class="kp-top"><div class="kp-title-wrap"><span class="badge-id">D019</span><span class="pill">2027-01-04</span><span class="pill">3 小时（晚上早睡不熬夜）</span><h3>【考前最后一天】真题抽测保温（2022–2023 卷）+ 错题清零与公式默写</h3></div><div class="day-head-right"><div class="day-status-pill" id="status-D019">未开始</div></div></div><div class="tag-row"><span class="k">关联知识点：</span><span class="mini-tag">K01</span><span class="mini-tag">K05</span><span class="mini-tag">K09</span><span class="mini-tag">K12</span><span class="mini-tag">K13</span><span class="mini-tag">K14</span><span class="mini-tag">K17</span><span class="mini-tag">K20</span><span class="mini-tag">K21</span><span class="mini-tag">K22</span></div><div class="checklist"><label class="check-item"><input type="checkbox" class="plan-check" data-task-id="D019::T1"><span>用 60–90 分钟抽刷《2022–2023-1 A/B 卷》高频大题保持手感（不纠结偏怪题）</span></label><label class="check-item"><input type="checkbox" class="plan-check" data-task-id="D019::T2"><span>过完错题本全部条目（只看题干口述或草稿纸写第一步与关键边界条件）</span></label><label class="check-item"><input type="checkbox" class="plan-check" data-task-id="D019::T3"><span>完整默写：常用等价无穷小、7 个泰勒展开、基本积分表、曲率/弧长/旋转体公式、三大中值定理条件</span></label></div><div class="day-meta"><strong>配额/训练：</strong>抽做 2022–2023-1 A/B 卷选填与大题保温 + 全错题本清零 + 核心公式默写</div><div class="day-meta"><strong>当日验收：</strong>考前状态拉满，核对准考证/文具，23:00 前休息</div></article></main>
+<div class="empty-state card" id="plan-empty" hidden>
+  <p>没有匹配的计划条目</p>
+  <button type="button" class="btn-ghost" id="plan-reset-filters">重置筛选</button>
+</div>
+<details class="card fold-card"><summary>复盘指标与动态调整规则</summary><div class="fold-body"><h4>复盘追踪指标</h4><ul><li>每日独立做对率（目标：复习模式下 ≥ 80%，P5 模考 ≥ 90 分档）</li><li>中档计算题单题耗时与“求导验算/极限检验”抓错率</li><li>高频易扣分细节遗漏次数（如参数二阶导漏除 <span class="math-tex">$x'(t)$</span>、不定积分漏 <span class="math-tex">$+C$</span>、反常积分漏拆内部瑕点、中值定理漏写闭区间连续）</li></ul><h4>触发调整规则</h4><ul><li>【触发降速补底】若某天独立做对率 &lt; 65% 或某个笔记缺口节（如反常积分、中值构造）卡壳严重，次日自动局部切回零基础讲解并压缩练习册抽刷量。</li><li>【触发提速拔高】若连续两天独立做对率 = 100% 且耗时低于 75 分钟，直接增加 1–2 道华工压轴证明/综合变式，巩固 90+ 容错率。</li><li>【大物并行防过载】12/17–01/01 期间若某天大物或实验占用精力过多，优先保住当日 <code>今日课程.html</code> 核心 4 题，同步练习册抽刷减半并在周末/阶段复盘日补齐。</li></ul></div></details>
+
+  </div>
+  <div class="about-modal-backdrop" id="about-modal-backdrop" hidden></div><section class="about-modal" id="about-modal" role="dialog" aria-modal="true" aria-labelledby="about-modal-title" data-skill-version="1.2.0" data-doc-kind="plan" data-repo-url="https://github.com/MinzeKoi/Swipe-Review" data-issues-url="https://github.com/MinzeKoi/Swipe-Review/issues/new" hidden><div class="about-modal-head"><div class="about-modal-brand"><svg class="sr-brand-icon sr-brand-icon-badge" width="46" height="46" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="4" y="13" width="12" height="38" rx="6" fill="var(--surface-soft)" stroke="var(--border)" stroke-width="2"/><line x1="7" y1="24" x2="11" y2="24" stroke="var(--border)" stroke-width="2" stroke-linecap="round"/><line x1="7" y1="30" x2="11" y2="30" stroke="var(--border)" stroke-width="2" stroke-linecap="round"/><rect x="48" y="13" width="12" height="38" rx="6" fill="var(--surface-soft)" stroke="var(--border)" stroke-width="2"/><line x1="53" y1="24" x2="57" y2="24" stroke="var(--border)" stroke-width="2" stroke-linecap="round"/><line x1="53" y1="30" x2="57" y2="30" stroke="var(--border)" stroke-width="2" stroke-linecap="round"/><rect x="11" y="7" width="42" height="50" rx="10" fill="var(--surface-elevated)" stroke="var(--accent)" stroke-width="2.6"/><line x1="18" y1="14" x2="25" y2="14" stroke="var(--accent)" stroke-width="2.4" stroke-linecap="round"/><line x1="28.5" y1="14" x2="35.5" y2="14" stroke="var(--accent-soft)" stroke-width="2.4" stroke-linecap="round"/><line x1="39" y1="14" x2="46" y2="14" stroke="var(--accent-soft)" stroke-width="2.4" stroke-linecap="round"/><rect x="16" y="20" width="15" height="31" rx="4" fill="var(--board-bg)"/><circle cx="19.5" cy="24" r="0.9" fill="var(--border)"/><circle cx="23.5" cy="24" r="0.9" fill="var(--border)"/><circle cx="27.5" cy="24" r="0.9" fill="var(--border)"/><line x1="19" y1="30" x2="28" y2="30" stroke="var(--accent)" stroke-width="2.4" stroke-linecap="round"/><line x1="19" y1="35" x2="26" y2="35" stroke="var(--muted)" stroke-width="1.8" stroke-linecap="round" opacity="0.65"/><rect x="19" y="39" width="9" height="6" rx="2.5" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.3" stroke-dasharray="2 1.6"/><line x1="33.5" y1="20" x2="33.5" y2="51" stroke="var(--border)" stroke-width="1.3"/><circle cx="38" cy="26" r="2.2" fill="var(--amber-soft)" stroke="var(--amber)" stroke-width="1.1"/><rect x="41.5" y="23" width="7.5" height="7" rx="2.5" fill="var(--accent-soft)"/><line x1="43.5" y1="26.5" x2="47" y2="26.5" stroke="var(--accent)" stroke-width="1.5" stroke-linecap="round"/><circle cx="38" cy="37.5" r="2.2" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.1"/><rect x="41.5" y="34.5" width="7.5" height="7.5" rx="2.5" fill="var(--warn-soft)"/><line x1="43.5" y1="38.2" x2="47" y2="38.2" stroke="var(--warn)" stroke-width="1.5" stroke-linecap="round"/><rect x="41.5" y="45.5" width="7.5" height="3.2" rx="1.6" fill="var(--accent)"/></svg><div class="about-modal-title-wrap"><h3 class="about-modal-title" id="about-modal-title">关于 Swipe-Review</h3><div class="about-modal-subtitle">交互式备考计划 · 单文件自包含 HTML</div></div></div><button type="button" class="about-modal-close" data-about-close aria-label="关闭关于面板">关闭 Esc</button></div><p class="about-modal-desc">将备考周期按阶段与逐日任务拆解为可勾选清单，支持阶段筛选、关键词检索、计时辅助与进度摘要导出，离线打开即可跟进节奏。</p><dl class="about-meta-list"><div class="about-meta-row"><dt>Skill 版本</dt><dd><span class="about-version-badge">v1.2.0</span></dd></div><div class="about-meta-row"><dt>当前页面</dt><dd>备考计划</dd></div><div class="about-meta-row"><dt>GitHub 仓库</dt><dd><a class="about-meta-link" href="https://github.com/MinzeKoi/Swipe-Review" target="_blank" rel="noopener noreferrer">MinzeKoi/Swipe-Review</a></dd></div><div class="about-meta-row"><dt>作者维护</dt><dd><a class="about-meta-link" href="https://github.com/MinzeKoi" target="_blank" rel="noopener noreferrer">MinzeKoi</a></dd></div><div class="about-meta-row"><dt>演进来源</dt><dd><a class="about-meta-link" href="https://github.com/yoli-mi/good-learning" target="_blank" rel="noopener noreferrer">yoli-mi/good-learning</a></dd></div><div class="about-meta-row"><dt>开源协议</dt><dd>MIT License</dd></div></dl><p class="about-privacy-note">复制的排查信息与提 Issue 提示词仅包含版本号、页面类型、主题配色与窗口/浏览器摘要，不含任何本地文件路径或私密学习内容。</p><div class="about-modal-actions"><button type="button" class="about-action-btn" id="about-copy-env-btn">复制版本与环境信息</button><a class="about-action-btn" href="https://github.com/MinzeKoi/Swipe-Review" target="_blank" rel="noopener noreferrer">前往仓库</a><button type="button" class="about-action-btn about-action-primary" id="about-copy-issue-prompt-btn">复制报告 Bug 或功能建议的提示词</button></div><div class="about-issue-preview" id="about-issue-preview" hidden><div class="about-issue-preview-head"><span class="about-issue-preview-title">Agent 提 Issue 提示词预览（可确认或手动修改）</span><button type="button" class="about-issue-recopy-btn" id="about-recopy-issue-prompt-btn">重新复制</button></div><textarea class="about-issue-textarea" id="about-issue-prompt-textarea" rows="9" aria-label="报告 Bug 或功能建议的 Agent 提示词预览"></textarea></div></section>
+  <script>
+    const STORAGE_KEY = "swipe-review:plan:87501eeda5";
+    window.SWIPE_META = {"version": "1.2.0", "docKind": "plan", "docKindLabel": "备考计划", "repoUrl": "https://github.com/MinzeKoi/Swipe-Review", "issuesUrl": "https://github.com/MinzeKoi/Swipe-Review/issues/new", "author": "MinzeKoi", "license": "MIT"};
+    window.SWIPE_PAGE_DEFAULTS = {"theme": null, "palette": "forest", "sound": true, "sound_volume": 100, "idle_remind_min": 0, "idle_remind_sec": 0, "idle_remind_continuous": false, "sound_presets": {"nav": "default", "success": "default", "tap": "default", "idle": "default"}, "math_input_mode": "typst", "show_timer": true, "cloze_default": "hidden"};
+    function applySwipeTheme(theme) {
+      const next = theme === 'dark' ? 'dark' : 'light';
+      document.documentElement.dataset.theme = next;
+      try { localStorage.setItem('swipe-review:theme', next); } catch (_e) {}
+      document.querySelectorAll('[data-theme-toggle]').forEach(btn => {
+        btn.textContent = next === 'dark' ? '☀️' : '🌓';
+        btn.setAttribute('aria-label', next === 'dark' ? '切换到浅色主题' : '切换到深色主题');
+        btn.setAttribute('title', next === 'dark' ? '切换到浅色主题' : '切换到深色主题');
+      });
+      document.querySelectorAll('[data-theme-option]').forEach(btn => {
+        const active = btn.dataset.themeOption === next;
+        btn.classList.toggle('active', active);
+        btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+      });
+    }
+    window.toggleSwipeTheme = function() {
+      const cur = document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
+      applySwipeTheme(cur === 'dark' ? 'light' : 'dark');
+    };
+    const PALETTE_STORAGE_KEY = 'swipe-review:palette';
+    const SWIPE_PALETTES = [{"id": "forest", "label": "默认纸感绿", "lightSwatch": "#2F5241", "darkSwatch": "#6BB38C"}, {"id": "parchment", "label": "暖杏羊皮纸", "lightSwatch": "#6B5335", "darkSwatch": "#D1A774"}, {"id": "mist", "label": "清冷雾霭蓝", "lightSwatch": "#2F5577", "darkSwatch": "#78AED9"}, {"id": "plum", "label": "淡雅暮紫", "lightSwatch": "#624368", "darkSwatch": "#B991C7"}, {"id": "crisp", "label": "纯白高对比", "lightSwatch": "#1D4D3D", "darkSwatch": "#6CC9A1"}];
+    const SWIPE_PALETTE_IDS = SWIPE_PALETTES.map(p => p.id);
+    window.SWIPE_PALETTES = SWIPE_PALETTES;
+    function normalizeSwipePalette(palette) {
+      return typeof palette === 'string' && SWIPE_PALETTE_IDS.includes(palette) ? palette : 'forest';
+    }
+    function syncSwipePaletteButtons(activeId) {
+      document.querySelectorAll('[data-palette-option]').forEach(btn => {
+        const active = btn.dataset.paletteOption === activeId;
+        btn.classList.toggle('active', active);
+        btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+      });
+    }
+    function getDefaultSwipePalette() {
+      const d = window.SWIPE_PAGE_DEFAULTS;
+      return normalizeSwipePalette(d && d.palette);
+    }
+    window.getSwipePalette = function() {
+      try {
+        const fromDom = document.documentElement && document.documentElement.dataset ? document.documentElement.dataset.palette : '';
+        if (typeof fromDom === 'string' && SWIPE_PALETTE_IDS.includes(fromDom)) return fromDom;
+        const saved = localStorage.getItem(PALETTE_STORAGE_KEY);
+        if (typeof saved === 'string' && SWIPE_PALETTE_IDS.includes(saved)) return saved;
+        return getDefaultSwipePalette();
+      } catch (_e) {
+        return getDefaultSwipePalette();
+      }
+    };
+    window.applySwipePalette = function(palette) {
+      const next = normalizeSwipePalette(palette);
+      if (document.documentElement && document.documentElement.dataset) {
+        document.documentElement.dataset.palette = next;
+      }
+      try { localStorage.setItem(PALETTE_STORAGE_KEY, next); } catch (_e) {}
+      syncSwipePaletteButtons(next);
+      return next;
+    };
+    function isPlainObject(v) {
+      return Boolean(v) && typeof v === 'object' && !Array.isArray(v);
+    }
+    function cloneFallbackValue(val) {
+      if (Array.isArray(val)) return val.map(cloneFallbackValue);
+      if (isPlainObject(val)) {
+        const out = {};
+        Object.keys(val).forEach(k => { out[k] = cloneFallbackValue(val[k]); });
+        return out;
+      }
+      return val;
+    }
+    function sanitizeStateObject(parsed, fallback) {
+      const base = isPlainObject(fallback) ? cloneFallbackValue(fallback) : {};
+      if (!isPlainObject(parsed)) return base;
+      Object.keys(parsed).forEach(k => {
+        const pv = parsed[k];
+        if (!Object.prototype.hasOwnProperty.call(base, k)) {
+          base[k] = pv;
+          return;
+        }
+        const fv = base[k];
+        if (Array.isArray(fv)) {
+          if (Array.isArray(pv)) base[k] = pv;
+        } else if (isPlainObject(fv)) {
+          if (isPlainObject(pv)) base[k] = Object.assign({}, fv, pv);
+        } else if (typeof fv === 'string' || typeof fv === 'boolean') {
+          if (typeof pv === typeof fv) base[k] = pv;
+        } else if (typeof fv === 'number') {
+          if (typeof pv === 'number' && Number.isFinite(pv)) base[k] = pv;
+        } else {
+          base[k] = pv;
+        }
+      });
+      return base;
+    }
+    function loadState(fallback) {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return cloneFallbackValue(fallback);
+        const parsed = JSON.parse(raw);
+        return sanitizeStateObject(parsed, fallback);
+      } catch (_e) {
+        return cloneFallbackValue(fallback);
+      }
+    }
+    let _pendingSaveStateObj = null;
+    let _pendingSaveStateTimer = null;
+    function saveState(obj) {
+      _pendingSaveStateObj = null;
+      if (_pendingSaveStateTimer) {
+        clearTimeout(_pendingSaveStateTimer);
+        _pendingSaveStateTimer = null;
+      }
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(obj)); } catch (_e) {}
+    }
+    function flushPendingSaveState() {
+      if (_pendingSaveStateTimer) {
+        clearTimeout(_pendingSaveStateTimer);
+        _pendingSaveStateTimer = null;
+      }
+      if (_pendingSaveStateObj !== null) {
+        const target = _pendingSaveStateObj;
+        _pendingSaveStateObj = null;
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(target)); } catch (_e) {}
+      }
+    }
+    function scheduleSaveState(obj, delayMs) {
+      _pendingSaveStateObj = obj;
+      if (_pendingSaveStateTimer) clearTimeout(_pendingSaveStateTimer);
+      _pendingSaveStateTimer = setTimeout(flushPendingSaveState, typeof delayMs === 'number' ? delayMs : 250);
+    }
+    window.flushPendingSaveState = flushPendingSaveState;
+    window.scheduleSaveState = scheduleSaveState;
+    window.swipeDebounce = function(fn, ms) {
+      let timer = null;
+      let lastArgs = null;
+      let lastThis = null;
+      const debounced = function() {
+        lastArgs = arguments;
+        lastThis = this;
+        if (timer) clearTimeout(timer);
+        timer = setTimeout(() => {
+          timer = null;
+          const a = lastArgs;
+          const t = lastThis;
+          lastArgs = null;
+          lastThis = null;
+          fn.apply(t, a);
+        }, ms);
+      };
+      debounced.flush = function() {
+        if (!timer) return;
+        clearTimeout(timer);
+        timer = null;
+        const a = lastArgs;
+        const t = lastThis;
+        lastArgs = null;
+        lastThis = null;
+        fn.apply(t, a);
+      };
+      debounced.cancel = function() {
+        if (timer) {
+          clearTimeout(timer);
+          timer = null;
+        }
+        lastArgs = null;
+        lastThis = null;
+      };
+      return debounced;
+    };
+    window.swipePrefersReducedMotion = function() {
+      try {
+        return Boolean(typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+      } catch (_e) {
+        return false;
+      }
+    };
+    window.scrollPaneToChild = function(pane, child, options) {
+      if (!child) return;
+      const reduced = window.swipePrefersReducedMotion();
+      const behavior = reduced ? 'auto' : 'smooth';
+      if (pane && typeof pane.scrollTo === 'function' && typeof pane.getBoundingClientRect === 'function' && typeof child.getBoundingClientRect === 'function') {
+        const pRect = pane.getBoundingClientRect();
+        const cRect = child.getBoundingClientRect();
+        const pad = (options && typeof options.padding === 'number') ? options.padding : 20;
+        const top = pane.scrollTop + (cRect.top - pRect.top) - pad;
+        pane.scrollTo({ top: Math.max(0, top), behavior });
+      } else if (typeof child.scrollIntoView === 'function') {
+        child.scrollIntoView({ behavior, block: (options && options.block) || 'nearest' });
+      }
+    };
+    window.swipeEscapeSelector = function(val) {
+      const s = String(val == null ? '' : val);
+      if (typeof CSS !== 'undefined' && typeof CSS.escape === 'function') return CSS.escape(s);
+      return s.replace(/([\s!"#$%&'()*+,./:;<=>?@[\\\]^`{|}~])/g, '\\$1');
+    };
+    window.onSwipeStorageSync = function(callback) {
+      if (typeof callback !== 'function' || typeof window === 'undefined' || typeof window.addEventListener !== 'function') return () => {};
+      const handler = ev => {
+        if (!ev || ev.key === STORAGE_KEY || ev.key === null) callback(ev);
+      };
+      window.addEventListener('storage', handler);
+      return () => {
+        if (typeof window.removeEventListener === 'function') window.removeEventListener('storage', handler);
+      };
+    };
+    window.SwipeFocusTrap = (() => {
+      const stack = [];
+      const FOCUSABLE_SEL = 'a[href], button:not([disabled]), textarea:not([disabled]), input:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])';
+      function getFocusable(container) {
+        if (!container || typeof container.querySelectorAll !== 'function') return [];
+        return [...container.querySelectorAll(FOCUSABLE_SEL)].filter(el => {
+          if (el.hidden) return false;
+          if (el.closest && el.closest('[hidden]')) return false;
+          return true;
+        });
+      }
+      function onKeydown(ev) {
+        if (ev.key !== 'Tab' || !stack.length) return;
+        const top = stack[stack.length - 1];
+        const items = getFocusable(top.container);
+        if (!items.length) return;
+        const first = items[0];
+        const last = items[items.length - 1];
+        const active = document.activeElement;
+        if (ev.shiftKey) {
+          if (active === first || !top.container.contains || !top.container.contains(active)) {
+            ev.preventDefault();
+            last.focus();
+          }
+        } else if (active === last || !top.container.contains || !top.container.contains(active)) {
+          ev.preventDefault();
+          first.focus();
+        }
+      }
+      return {
+        activate(container, opts) {
+          if (!container) return;
+          const existing = stack.findIndex(item => item.container === container);
+          if (existing >= 0) stack.splice(existing, 1);
+          const returnFocusTo = (opts && opts.returnFocusTo) || document.activeElement || null;
+          stack.push({ container, returnFocusTo });
+          if (stack.length === 1 && typeof document.addEventListener === 'function') {
+            document.addEventListener('keydown', onKeydown, true);
+          }
+          const items = getFocusable(container);
+          const initial = (opts && opts.initialFocus) || items[0] || null;
+          if (initial && typeof initial.focus === 'function') {
+            try { initial.focus(); } catch (_e) {}
+          }
+        },
+        deactivate(container, opts) {
+          const idx = container ? stack.findIndex(item => item.container === container) : stack.length - 1;
+          if (idx < 0) return;
+          const entry = stack.splice(idx, 1)[0];
+          if (!stack.length && typeof document.removeEventListener === 'function') {
+            document.removeEventListener('keydown', onKeydown, true);
+          }
+          const skipRestore = opts && opts.restoreFocus === false;
+          if (!skipRestore && entry && entry.returnFocusTo && typeof entry.returnFocusTo.focus === 'function') {
+            try { entry.returnFocusTo.focus(); } catch (_e) {}
+          }
+        },
+      };
+    })();
+    window.openSwipeCopyFallbackModal = function(text, filename) {
+      if (typeof document === 'undefined' || !document.body) return;
+      let backdrop = document.getElementById('copy-fallback-backdrop');
+      let modal = document.getElementById('copy-fallback-modal');
+      if (!backdrop) {
+        backdrop = document.createElement('div');
+        backdrop.id = 'copy-fallback-backdrop';
+        backdrop.className = 'copy-fallback-backdrop';
+        backdrop.hidden = true;
+        document.body.appendChild(backdrop);
+      }
+      if (!modal) {
+        modal = document.createElement('section');
+        modal.id = 'copy-fallback-modal';
+        modal.className = 'copy-fallback-modal';
+        modal.setAttribute('role', 'dialog');
+        modal.setAttribute('aria-modal', 'true');
+        modal.setAttribute('aria-labelledby', 'copy-fallback-title');
+        modal.hidden = true;
+        modal.innerHTML =
+          '<div class="about-modal-head">' +
+          '<h3 class="about-modal-title" id="copy-fallback-title">手动复制或下载</h3>' +
+          '<button type="button" class="about-modal-close" data-copy-fallback-close aria-label="关闭弹窗">关闭 Esc</button>' +
+          '</div>' +
+          '<p class="about-modal-desc">当前浏览器限制自动写入剪贴板。文本已为你全选，可按 Ctrl/Cmd+C 复制，或直接下载为 .md 文件。</p>' +
+          '<textarea class="copy-fallback-textarea" id="copy-fallback-textarea" rows="8" readonly aria-label="待复制文本"></textarea>' +
+          '<div class="copy-fallback-actions">' +
+          '<button type="button" class="btn-ghost" id="copy-fallback-retry-btn">重新尝试复制</button>' +
+          '<button type="button" class="btn-primary" id="copy-fallback-download-btn">下载 .md 文件</button>' +
+          '</div>';
+        document.body.appendChild(modal);
+        const closeModal = () => {
+          modal.hidden = true;
+          backdrop.hidden = true;
+          if (window.SwipeFocusTrap) window.SwipeFocusTrap.deactivate(modal);
+        };
+        modal.querySelector('[data-copy-fallback-close]').addEventListener('click', closeModal);
+        backdrop.addEventListener('click', closeModal);
+        document.addEventListener('keydown', ev => {
+          if (ev.key === 'Escape' && !modal.hidden) {
+            ev.preventDefault();
+            closeModal();
+          }
+        });
+        modal.querySelector('#copy-fallback-retry-btn').addEventListener('click', () => {
+          const ta = modal.querySelector('#copy-fallback-textarea');
+          if (!ta) return;
+          ta.focus();
+          ta.select();
+          let ok = false;
+          try { ok = Boolean(document.execCommand('copy')); } catch (_e) { ok = false; }
+          if (ok) {
+            const btn = modal.querySelector('#copy-fallback-retry-btn');
+            if (btn) btn.textContent = '已复制到剪贴板';
+            setTimeout(() => { if (btn) btn.textContent = '重新尝试复制'; }, 1500);
+          }
+        });
+        modal.querySelector('#copy-fallback-download-btn').addEventListener('click', () => {
+          const ta = modal.querySelector('#copy-fallback-textarea');
+          const content = ta ? ta.value : '';
+          const dlName = modal.dataset.filename || 'swipe-review-export.md';
+          try {
+            const blob = new Blob([content], { type: 'text/markdown;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = dlName;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            setTimeout(() => URL.revokeObjectURL(url), 1000);
+          } catch (_e) {}
+        });
+      }
+      const safeName = filename || ((document.title || 'swipe-review').replace(/[\\/:*?"<>|]+/g, '-').slice(0, 48) + '.md');
+      modal.dataset.filename = safeName.endsWith('.md') ? safeName : `${safeName}.md`;
+      const ta = modal.querySelector('#copy-fallback-textarea');
+      if (ta) ta.value = text;
+      backdrop.hidden = false;
+      modal.hidden = false;
+      if (window.SwipeFocusTrap) {
+        window.SwipeFocusTrap.activate(modal, { initialFocus: ta });
+      }
+      if (ta) {
+        ta.focus();
+        ta.select();
+      }
+    };
+    function copyText(text, btn, filename) {
+      if (btn && btn.dataset && !btn.dataset.origLabel) {
+        btn.dataset.origLabel = btn.textContent;
+      }
+      const orig = (btn && btn.dataset && btn.dataset.origLabel) ? btn.dataset.origLabel : (btn ? btn.textContent : '');
+      const done = () => {
+        if (!btn) return;
+        if (btn._copyResetTimer) clearTimeout(btn._copyResetTimer);
+        btn.textContent = '已复制到剪贴板';
+        btn._copyResetTimer = setTimeout(() => {
+          btn.textContent = orig;
+          btn._copyResetTimer = null;
+        }, 1500);
+      };
+      if (typeof navigator !== 'undefined' && navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopy(text, done, filename));
+      } else {
+        fallbackCopy(text, done, filename);
+      }
+    }
+    function fallbackCopy(text, done, filename) {
+      let ok = false;
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        try { ok = Boolean(document.execCommand('copy')); } catch (_e) { ok = false; }
+        document.body.removeChild(ta);
+      } catch (_e) {
+        ok = false;
+      }
+      if (ok) {
+        done();
+      } else if (typeof window.openSwipeCopyFallbackModal === 'function') {
+        window.openSwipeCopyFallbackModal(text, filename);
+      }
+    }
+    window.showSwipeToast = (() => {
+      let toastEl = null;
+      let timer = null;
+      return function(message, opts) {
+        if (typeof document === 'undefined' || !document.body) return;
+        const o = opts && typeof opts === 'object' ? opts : {};
+        if (!toastEl) {
+          toastEl = document.createElement('div');
+          toastEl.id = 'swipe-toast';
+          toastEl.className = 'swipe-toast';
+          toastEl.setAttribute('role', 'status');
+          toastEl.setAttribute('aria-live', 'polite');
+          toastEl.hidden = true;
+          document.body.appendChild(toastEl);
+        }
+        if (timer) {
+          clearTimeout(timer);
+          timer = null;
+        }
+        toastEl.innerHTML = '';
+        const msgSpan = document.createElement('span');
+        msgSpan.className = 'swipe-toast-msg';
+        msgSpan.textContent = String(message || '');
+        toastEl.appendChild(msgSpan);
+        if (typeof o.onUndo === 'function') {
+          const undoBtn = document.createElement('button');
+          undoBtn.type = 'button';
+          undoBtn.className = 'swipe-toast-undo';
+          undoBtn.textContent = o.undoLabel || '撤销';
+          undoBtn.addEventListener('click', () => {
+            if (timer) {
+              clearTimeout(timer);
+              timer = null;
+            }
+            toastEl.hidden = true;
+            o.onUndo();
+          });
+          toastEl.appendChild(undoBtn);
+        }
+        toastEl.hidden = false;
+        const ms = typeof o.durationMs === 'number' ? o.durationMs : 2800;
+        timer = setTimeout(() => {
+          toastEl.hidden = true;
+          timer = null;
+        }, ms);
+      };
+    })();
+    window.getEffectiveClozeDefault = function() {
+      try {
+        const saved = localStorage.getItem('swipe-review:cloze-default');
+        if (saved === 'hidden' || saved === 'revealed') return saved;
+      } catch (_e) {}
+      const d = window.SWIPE_PAGE_DEFAULTS;
+      if (d && (d.cloze_default === 'hidden' || d.cloze_default === 'revealed')) return d.cloze_default;
+      return 'hidden';
+    };
+    function syncClozeChipAria(chip) {
+      if (!chip || typeof chip.setAttribute !== 'function') return;
+      const revealed = Boolean(chip.dataset && chip.dataset.revealed === 'true');
+      chip.setAttribute('aria-pressed', revealed ? 'true' : 'false');
+      chip.setAttribute('aria-label', revealed ? '点击重新遮罩挖空内容' : '点击揭晓挖空内容');
+      chip.setAttribute('title', revealed ? '点击重新遮罩（或按空格）' : '点击揭晓（或按空格）');
+    }
+    window.syncClozeChipAria = syncClozeChipAria;
+    function escapeHtml(str) {
+      return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+    const MATH_INPUT_MODE_KEY = 'swipe-review:math-input-mode';
+    function getDefaultMathMode() {
+      const d = window.SWIPE_PAGE_DEFAULTS;
+      return (d && d.math_input_mode === 'latex') ? 'latex' : 'typst';
+    }
+    function getPreferredMathMode() {
+      try {
+        const saved = localStorage.getItem(MATH_INPUT_MODE_KEY);
+        if (saved === 'latex' || saved === 'typst') return saved;
+        return getDefaultMathMode();
+      } catch (_e) {
+        return getDefaultMathMode();
+      }
+    }
+    function setPreferredMathMode(mode) {
+      const next = mode === 'latex' ? 'latex' : 'typst';
+      try { localStorage.setItem(MATH_INPUT_MODE_KEY, next); } catch (_e) {}
+    }
+    const SFX_CAT_LABELS = { nav: '翻页', success: '做对', tap: '按键', idle: '提醒' };
+    const SFX_STYLE_LABELS = {
+      nav: { default: '柔和', paper: '纸张', marimba: '木琴', bubble: '水滴' },
+      success: { default: '三和弦', chime: '风铃', arcade: '游戏', bell: '钢琴' },
+      tap: { default: '轻点', mech: '机械轴', wood: '木鱼', drop: '露珠' },
+      idle: { default: '滴滴', chime: '钟声', soft: '轻唤', radar: '三连滴' },
+    };
+    const SFX_VALID_STYLES = {
+      nav: ['default', 'paper', 'marimba', 'bubble'],
+      success: ['default', 'chime', 'arcade', 'bell'],
+      tap: ['default', 'mech', 'wood', 'drop'],
+      idle: ['default', 'chime', 'soft', 'radar'],
+    };
+    window.buildSwipePreferenceDiff = function(currentPrefs, options) {
+      const cur = currentPrefs && typeof currentPrefs === 'object' ? currentPrefs : {};
+      const opts = options && typeof options === 'object' ? options : {};
+      const base = (opts.baseDefaults && typeof opts.baseDefaults === 'object') ? opts.baseDefaults : (window.SWIPE_PAGE_DEFAULTS || {});
+      const allowedKeys = Array.isArray(opts.keys) ? new Set(opts.keys) : null;
+      const hasKey = k => !allowedKeys || allowedKeys.has(k);
+      const lines = [];
+      const patch = {};
+
+      if (hasKey('theme') && (cur.theme === 'dark' || cur.theme === 'light')) {
+        const initTheme = opts.initialTheme || window.__SWIPE_INITIAL_THEME;
+        const baseTheme = (base.theme === 'dark' || base.theme === 'light') ? base.theme : (initTheme === 'dark' ? 'dark' : 'light');
+        if (cur.theme !== baseTheme) {
+          lines.push(`- 明暗主题：${cur.theme === 'dark' ? '深色' : '浅色'}（theme: "${cur.theme}"）`);
+          patch.theme = cur.theme;
+        }
+      }
+
+      if (hasKey('palette') && typeof cur.palette === 'string') {
+        const curPalette = normalizeSwipePalette(cur.palette);
+        const basePalette = normalizeSwipePalette(base.palette);
+        if (curPalette !== basePalette) {
+          const palMeta = (Array.isArray(window.SWIPE_PALETTES) ? window.SWIPE_PALETTES : []).find(p => p.id === curPalette);
+          const palLabel = palMeta && palMeta.label ? palMeta.label : curPalette;
+          lines.push(`- 护眼配色：${palLabel}（palette: "${curPalette}"）`);
+          patch.palette = curPalette;
+        }
+      }
+
+      if (hasKey('sound') || hasKey('sound_volume')) {
+        const rawBaseVol = (typeof base.sound_volume === 'number' && Number.isFinite(base.sound_volume)) ? Math.round(Math.min(200, Math.max(0, base.sound_volume))) : 100;
+        const baseSound = rawBaseVol === 0 ? false : (base.sound !== false);
+        const hasCurVol = typeof cur.sound_volume === 'number' && Number.isFinite(cur.sound_volume);
+        const curVol = hasCurVol ? Math.round(Math.min(200, Math.max(0, cur.sound_volume))) : rawBaseVol;
+        const curSound = (hasKey('sound_volume') && curVol === 0) ? false : (typeof cur.sound === 'boolean' ? cur.sound : baseSound);
+        if (hasKey('sound_volume') && curVol === 0 && (rawBaseVol !== 0 || baseSound !== false)) {
+          lines.push('- 音效音量：0% / 静音（sound: false, sound_volume: 0）');
+          patch.sound = false;
+          patch.sound_volume = 0;
+        } else {
+          if (hasKey('sound') && curSound !== baseSound) {
+            lines.push(`- 音效开关：${curSound ? '开启' : '静音'}（sound: ${curSound}）`);
+            patch.sound = curSound;
+          }
+          if (hasKey('sound_volume') && curVol !== rawBaseVol) {
+            const boost = curVol > 100 ? '（增益）' : '';
+            lines.push(`- 音效音量：${curVol}%${boost}（sound_volume: ${curVol}）`);
+            patch.sound_volume = curVol;
+          }
+        }
+      }
+
+      if ((hasKey('idle_remind_min') || hasKey('idle_remind_sec')) && (
+        (typeof cur.idle_remind_sec === 'number' && Number.isFinite(cur.idle_remind_sec)) ||
+        (typeof cur.idle_remind_min === 'number' && Number.isFinite(cur.idle_remind_min))
+      )) {
+        const toIdleSec = (secVal, minVal) => {
+          if (typeof secVal === 'number' && Number.isFinite(secVal)) {
+            return secVal <= 0 ? 0 : Math.round(Math.min(3600, Math.max(10, secVal)));
+          }
+          if (typeof minVal === 'number' && Number.isFinite(minVal)) {
+            return minVal <= 0 ? 0 : Math.round(Math.min(3600, Math.max(10, minVal * 60)));
+          }
+          return 0;
+        };
+        const formatIdlePrefLabel = sec => {
+          if (sec <= 0) return '关';
+          if (sec % 60 === 0) return `${sec / 60} 分钟`;
+          if (sec < 60) return `${sec} 秒`;
+          return `${Math.floor(sec / 60)} 分 ${sec % 60} 秒`;
+        };
+        const baseSec = toIdleSec(base.idle_remind_sec, base.idle_remind_min);
+        const curSec = toIdleSec(cur.idle_remind_sec, cur.idle_remind_min);
+        if (curSec !== baseSec) {
+          const label = formatIdlePrefLabel(curSec);
+          if (curSec % 60 === 0) {
+            const mins = curSec / 60;
+            lines.push(`- 久未操作提醒：${label}（idle_remind_min: ${mins}）`);
+            patch.idle_remind_min = mins;
+          } else {
+            lines.push(`- 久未操作提醒：${label}（idle_remind_sec: ${curSec}）`);
+            patch.idle_remind_sec = curSec;
+          }
+        }
+      }
+
+      if (hasKey('idle_remind_continuous') && typeof cur.idle_remind_continuous === 'boolean') {
+        const baseCont = Boolean(base.idle_remind_continuous);
+        if (cur.idle_remind_continuous !== baseCont) {
+          lines.push(`- 走神提醒持续响铃：${cur.idle_remind_continuous ? '开启' : '关闭'}（idle_remind_continuous: ${cur.idle_remind_continuous}）`);
+          patch.idle_remind_continuous = cur.idle_remind_continuous;
+        }
+      }
+
+      if (hasKey('sound_presets') && cur.sound_presets && typeof cur.sound_presets === 'object') {
+        const basePresets = base.sound_presets && typeof base.sound_presets === 'object' ? base.sound_presets : {};
+        const changedPresets = {};
+        const descParts = [];
+        Object.keys(SFX_VALID_STYLES).forEach(cat => {
+          const optsList = SFX_VALID_STYLES[cat];
+          const baseVal = optsList.includes(basePresets[cat]) ? basePresets[cat] : 'default';
+          const curVal = optsList.includes(cur.sound_presets[cat]) ? cur.sound_presets[cat] : 'default';
+          if (curVal !== baseVal) {
+            changedPresets[cat] = curVal;
+            const catLabel = SFX_CAT_LABELS[cat] || cat;
+            const styleLabel = (SFX_STYLE_LABELS[cat] && SFX_STYLE_LABELS[cat][curVal]) || curVal;
+            descParts.push(`${catLabel}=${styleLabel}`);
+          }
+        });
+        if (descParts.length) {
+          lines.push(`- 自定义音效：${descParts.join('、')}（sound_presets: ${JSON.stringify(changedPresets)}）`);
+          patch.sound_presets = changedPresets;
+        }
+      }
+
+      if (hasKey('math_input_mode') && (cur.math_input_mode === 'typst' || cur.math_input_mode === 'latex')) {
+        const baseMath = base.math_input_mode === 'latex' ? 'latex' : 'typst';
+        if (cur.math_input_mode !== baseMath) {
+          lines.push(`- 默认公式输入：${cur.math_input_mode === 'latex' ? 'LaTeX' : 'Typst'}（math_input_mode: "${cur.math_input_mode}"）`);
+          patch.math_input_mode = cur.math_input_mode;
+        }
+      }
+
+      if (hasKey('show_timer') && typeof cur.show_timer === 'boolean') {
+        const baseShow = base.show_timer !== false;
+        if (cur.show_timer !== baseShow) {
+          lines.push(`- 顶栏计时器：${cur.show_timer ? '显示' : '隐藏'}（show_timer: ${cur.show_timer}）`);
+          patch.show_timer = cur.show_timer;
+        }
+      }
+
+      if (hasKey('cloze_default') && (cur.cloze_default === 'hidden' || cur.cloze_default === 'revealed')) {
+        const baseCloze = base.cloze_default === 'revealed' ? 'revealed' : 'hidden';
+        if (cur.cloze_default !== baseCloze) {
+          lines.push(`- 默认挖空显示：${cur.cloze_default === 'revealed' ? '默认展开' : '默认遮挡'}（cloze_default: "${cur.cloze_default}"）`);
+          patch.cloze_default = cur.cloze_default;
+        }
+      }
+
+      if (!lines.length) {
+        return { lines: [], patch: {}, sectionLines: [] };
+      }
+      return {
+        lines,
+        patch,
+        sectionLines: [
+          '【偏好设置变更（供下次生成默认沿用）】',
+          ...lines,
+          `下次 JSON 建议 preferences：${JSON.stringify(patch)}`,
+        ],
+      };
+    };
+
+    const SWIPE_KATEX_OPTIONS = {
+      delimiters: [
+        { left: '$$', right: '$$', display: true },
+        { left: '$', right: '$', display: false }
+      ],
+      throwOnError: false,
+      strict: errorCode => (errorCode === 'htmlExtension' ? 'ignore' : 'warn'),
+      trust: ctx => Boolean(
+        ctx &&
+        ctx.command === '\\htmlClass' &&
+        (ctx.class === 'cloze-chip cloze-math' || ctx.class === 'cloze-inner')
+      ),
+      macros: {
+        '\\swipeCloze': '\\htmlClass{cloze-chip cloze-math}{\\htmlClass{cloze-inner}{#1}}'
+      }
+    };
+    window.SWIPE_KATEX_OPTIONS = SWIPE_KATEX_OPTIONS;
+    function splitOfflineSwipeClozes(raw) {
+      const parts = [];
+      const marker = '\\swipeCloze{';
+      let i = 0;
+      let buf = '';
+      while (i < raw.length) {
+        const hasOuterBrace = raw[i] === '{' && raw.startsWith(marker, i + 1);
+        const isDirect = !hasOuterBrace && raw.startsWith(marker, i);
+        if (hasOuterBrace || isDirect) {
+          const openBraceIdx = (hasOuterBrace ? i + 1 : i) + marker.length - 1;
+          let depth = 1;
+          let j = openBraceIdx + 1;
+          while (j < raw.length && depth > 0) {
+            if (raw[j] === '\\' && j + 1 < raw.length) {
+              j += 2;
+              continue;
+            }
+            if (raw[j] === '{') depth += 1;
+            else if (raw[j] === '}') depth -= 1;
+            j += 1;
+          }
+          if (depth === 0) {
+            const inner = raw.slice(openBraceIdx + 1, j - 1);
+            let endIdx = j;
+            if (hasOuterBrace && raw[endIdx] === '}') endIdx += 1;
+            if (buf) {
+              parts.push({ type: 'text', value: buf });
+              buf = '';
+            }
+            parts.push({ type: 'cloze', value: inner });
+            i = endIdx;
+            continue;
+          }
+        }
+        buf += raw[i];
+        i += 1;
+      }
+      if (buf) parts.push({ type: 'text', value: buf });
+      return parts;
+    }
+    function hydrateOfflineSwipeClozes(root) {
+      const scope = root && root.querySelectorAll ? root : document;
+      const containers = scope.querySelectorAll('.math-tex, .math-block');
+      containers.forEach(el => {
+        if (!el || el.querySelector('.katex')) return;
+        const raw = el.dataset && el.dataset.rawTex ? el.dataset.rawTex : (el.textContent || '');
+        if (!raw.includes('\\swipeCloze{')) return;
+        if (el.dataset && !el.dataset.rawTex) el.dataset.rawTex = raw;
+        const segs = splitOfflineSwipeClozes(raw);
+        if (!segs.some(s => s.type === 'cloze')) return;
+        el.innerHTML = '';
+        segs.forEach(seg => {
+          if (seg.type === 'text') {
+            el.appendChild(document.createTextNode(seg.value));
+          } else {
+            const chip = document.createElement('span');
+            chip.className = 'cloze-chip cloze-math';
+            chip.setAttribute('role', 'button');
+            chip.setAttribute('tabindex', '0');
+            const inner = document.createElement('span');
+            inner.className = 'cloze-inner';
+            inner.textContent = seg.value;
+            chip.appendChild(inner);
+            el.appendChild(chip);
+          }
+        });
+      });
+    }
+    function restoreOfflineRawTex(root) {
+      const scope = root && root.querySelectorAll ? root : document;
+      scope.querySelectorAll('[data-raw-tex]').forEach(el => {
+        if (el.dataset && el.dataset.rawTex) {
+          el.textContent = el.dataset.rawTex;
+          delete el.dataset.rawTex;
+        }
+      });
+    }
+    function showOfflineMathBanner() {
+      if (typeof document === 'undefined' || !document.body) return;
+      if (document.getElementById('offline-math-banner')) return;
+      const banner = document.createElement('div');
+      banner.id = 'offline-math-banner';
+      banner.className = 'offline-math-banner';
+      banner.setAttribute('role', 'status');
+      const msg = document.createElement('span');
+      msg.textContent = '离线源码模式（数学公式库未加载，挖空仍可点击查看）';
+      const closeBtn = document.createElement('button');
+      closeBtn.type = 'button';
+      closeBtn.className = 'offline-math-close';
+      closeBtn.setAttribute('aria-label', '关闭离线提示');
+      closeBtn.textContent = '✕';
+      closeBtn.addEventListener('click', () => banner.remove());
+      banner.appendChild(msg);
+      banner.appendChild(closeBtn);
+      document.body.insertBefore(banner, document.body.firstChild);
+    }
+    function hideOfflineMathBanner() {
+      const existing = typeof document !== 'undefined' && document.getElementById ? document.getElementById('offline-math-banner') : null;
+      if (existing) existing.remove();
+    }
+    function hydrateMathClozes(root) {
+      const scope = root && root.querySelectorAll ? root : document;
+      const defRevealed = window.getEffectiveClozeDefault() === 'revealed';
+      scope.querySelectorAll('.katex-html .cloze-chip.cloze-math, .cloze-chip.cloze-math').forEach(chip => {
+        if (!chip.hasAttribute('data-revealed')) {
+          chip.dataset.revealed = defRevealed ? 'true' : 'false';
+        }
+        chip.setAttribute('role', 'button');
+        chip.setAttribute('tabindex', '0');
+        syncClozeChipAria(chip);
+      });
+    }
+    window.renderSwipeMath = function(el) {
+      const target = el || document.body;
+      if (typeof renderMathInElement === 'function') {
+        restoreOfflineRawTex(target);
+        renderMathInElement(target, SWIPE_KATEX_OPTIONS);
+        hideOfflineMathBanner();
+      } else {
+        hydrateOfflineSwipeClozes(target);
+      }
+      hydrateMathClozes(target);
+      try {
+        if (typeof CustomEvent === 'function' && typeof document.dispatchEvent === 'function') {
+          document.dispatchEvent(new CustomEvent('swipe:mathhydrated', { detail: { target } }));
+        }
+      } catch (_e) {}
+    };
+    function tryLoadFallbackCdnAssets() {
+      if (typeof document === 'undefined' || !document.head) return;
+      const loadScript = url => new Promise((resolve, reject) => {
+        const s = document.createElement('script');
+        s.src = url;
+        s.crossOrigin = 'anonymous';
+        s.onload = () => resolve();
+        s.onerror = () => reject(new Error('load failed'));
+        document.head.appendChild(s);
+      });
+      const loadStyle = url => {
+        const l = document.createElement('link');
+        l.rel = 'stylesheet';
+        l.href = url;
+        l.crossOrigin = 'anonymous';
+        document.head.appendChild(l);
+      };
+      if (typeof renderMathInElement !== 'function') {
+        const cssEl = document.querySelector('link[data-katex-css]');
+        const jsEl = document.querySelector('script[data-katex-js]');
+        const autoEl = document.querySelector('script[data-katex-auto]');
+        const cssList = cssEl && cssEl.dataset.katexFallback ? cssEl.dataset.katexFallback.split('|').filter(Boolean) : [];
+        const jsList = jsEl && jsEl.dataset.katexFallback ? jsEl.dataset.katexFallback.split('|').filter(Boolean) : [];
+        const autoList = autoEl && autoEl.dataset.katexFallback ? autoEl.dataset.katexFallback.split('|').filter(Boolean) : [];
+        const attempt = idx => {
+          if (typeof renderMathInElement === 'function') {
+            window.renderSwipeMath(document.body);
+            if (typeof refreshAllTypstPreviews === 'function') refreshAllTypstPreviews();
+            return;
+          }
+          if (idx >= jsList.length || idx >= autoList.length) {
+            showOfflineMathBanner();
+            return;
+          }
+          if (cssList[idx]) loadStyle(cssList[idx]);
+          loadScript(jsList[idx])
+            .then(() => loadScript(autoList[idx]))
+            .then(() => {
+              if (typeof renderMathInElement === 'function') {
+                window.renderSwipeMath(document.body);
+                if (typeof refreshAllTypstPreviews === 'function') refreshAllTypstPreviews();
+              } else {
+                attempt(idx + 1);
+              }
+            })
+            .catch(() => attempt(idx + 1));
+        };
+        if (jsList.length && autoList.length) {
+          attempt(0);
+        } else {
+          showOfflineMathBanner();
+        }
+      }
+      if (typeof window.typst2tex !== 'function') {
+        const t2tEl = document.querySelector('script[data-tex2typst-js]');
+        const t2tList = t2tEl && t2tEl.dataset.tex2typstFallback ? t2tEl.dataset.tex2typstFallback.split('|').filter(Boolean) : [];
+        const tryT2t = idx => {
+          if (typeof window.typst2tex === 'function' || idx >= t2tList.length) return;
+          loadScript(t2tList[idx])
+            .then(() => {
+              if (typeof refreshAllTypstPreviews === 'function') refreshAllTypstPreviews();
+            })
+            .catch(() => tryT2t(idx + 1));
+        };
+        if (t2tList.length) tryT2t(0);
+      }
+    }
+    function initMiniTimers() {
+      const controls = [...document.querySelectorAll('[data-mini-timer]')];
+      if (!controls.length) return;
+      const showTimerDef = !(window.SWIPE_PAGE_DEFAULTS && window.SWIPE_PAGE_DEFAULTS.show_timer === false);
+      controls.forEach(ctrl => {
+        if (!showTimerDef) {
+          ctrl.hidden = true;
+          return;
+        }
+        const toggle = ctrl.querySelector('[data-mini-timer-toggle]');
+        const readout = ctrl.querySelector('[data-mini-timer-readout]');
+        const pop = ctrl.querySelector('[data-mini-timer-popover]');
+        const display = ctrl.querySelector('[data-mt-display]');
+        const presetsBox = ctrl.querySelector('[data-mt-presets]');
+        const customInput = ctrl.querySelector('[data-mt-custom]');
+        const startBtn = ctrl.querySelector('[data-mt-start]');
+        const resetBtn = ctrl.querySelector('[data-mt-reset]');
+        const modeBtns = [...ctrl.querySelectorAll('[data-mt-mode]')];
+        const presetBtns = [...ctrl.querySelectorAll('[data-mt-min]')];
+        if (!toggle || !pop || !display || !startBtn || !resetBtn) return;
+
+        let mode = 'stopwatch';
+        let status = 'idle'; // idle | running | paused | finished
+        let countdownTotalMs = 15 * 60 * 1000;
+        let elapsedMs = 0;
+        let startTs = 0;
+        let tickId = null;
+
+        function fmt(ms) {
+          const totalSec = mode === 'countdown' ? Math.ceil(Math.max(0, ms) / 1000) : Math.floor(Math.max(0, ms) / 1000);
+          const hrs = Math.floor(totalSec / 3600);
+          const mins = Math.floor((totalSec % 3600) / 60);
+          const secs = totalSec % 60;
+          const pad = n => String(n).padStart(2, '0');
+          return hrs > 0 ? `${hrs}:${pad(mins)}:${pad(secs)}` : `${pad(mins)}:${pad(secs)}`;
+        }
+        function currentMs() {
+          const runMs = status === 'running' ? elapsedMs + (Date.now() - startTs) : elapsedMs;
+          return mode === 'countdown' ? Math.max(0, countdownTotalMs - runMs) : runMs;
+        }
+        function renderTimer() {
+          const ms = currentMs();
+          if (mode === 'countdown' && status === 'running' && ms <= 0) {
+            status = 'finished';
+            elapsedMs = countdownTotalMs;
+            if (tickId) { clearInterval(tickId); tickId = null; }
+            if (typeof window.showSwipeToast === 'function') window.showSwipeToast('⏱ 倒计时结束，休息片刻或检查进度吧');
+          }
+          const txt = fmt(ms);
+          display.textContent = txt;
+          if (readout) {
+            readout.textContent = txt;
+            readout.hidden = status === 'idle';
+          }
+          toggle.classList.toggle('is-running', status === 'running');
+          toggle.classList.toggle('is-finished', status === 'finished');
+          startBtn.textContent = status === 'running' ? '暂停' : (status === 'paused' ? '继续' : '开始');
+        }
+        function stopTick() {
+          if (tickId) { clearInterval(tickId); tickId = null; }
+        }
+        function resetTimer() {
+          stopTick();
+          status = 'idle';
+          elapsedMs = 0;
+          renderTimer();
+        }
+        toggle.addEventListener('click', ev => {
+          ev.stopPropagation();
+          const willOpen = pop.hidden;
+          pop.hidden = !willOpen;
+          toggle.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+        });
+        modeBtns.forEach(btn => {
+          btn.addEventListener('click', () => {
+            mode = btn.dataset.mtMode === 'countdown' ? 'countdown' : 'stopwatch';
+            modeBtns.forEach(b => {
+              const on = b.dataset.mtMode === mode;
+              b.classList.toggle('active', on);
+              b.setAttribute('aria-pressed', on ? 'true' : 'false');
+            });
+            if (presetsBox) presetsBox.hidden = mode !== 'countdown';
+            resetTimer();
+          });
+        });
+        presetBtns.forEach(btn => {
+          btn.addEventListener('click', () => {
+            const m = Math.max(1, Math.min(180, parseInt(btn.dataset.mtMin, 10) || 15));
+            countdownTotalMs = m * 60 * 1000;
+            if (customInput) customInput.value = String(m);
+            presetBtns.forEach(b => b.classList.toggle('active', b === btn));
+            resetTimer();
+          });
+        });
+        if (customInput) {
+          customInput.addEventListener('change', () => {
+            const m = Math.max(1, Math.min(180, parseInt(customInput.value, 10) || 15));
+            customInput.value = String(m);
+            countdownTotalMs = m * 60 * 1000;
+            presetBtns.forEach(b => b.classList.toggle('active', parseInt(b.dataset.mtMin, 10) === m));
+            resetTimer();
+          });
+        }
+        startBtn.addEventListener('click', () => {
+          if (status === 'running') {
+            elapsedMs += Date.now() - startTs;
+            status = 'paused';
+            stopTick();
+          } else {
+            if (status === 'finished') elapsedMs = 0;
+            startTs = Date.now();
+            status = 'running';
+            stopTick();
+            tickId = setInterval(renderTimer, 250);
+          }
+          renderTimer();
+        });
+        resetBtn.addEventListener('click', resetTimer);
+        document.addEventListener('click', ev => {
+          if (!pop.hidden && (!ev.target || !ctrl.contains(ev.target))) {
+            pop.hidden = true;
+            toggle.setAttribute('aria-expanded', 'false');
+          }
+        });
+        document.addEventListener('keydown', ev => {
+          if (ev.key === 'Escape' && !pop.hidden) {
+            pop.hidden = true;
+            toggle.setAttribute('aria-expanded', 'false');
+            toggle.focus();
+          }
+        });
+        renderTimer();
+      });
+    }
+    document.addEventListener('DOMContentLoaded', () => {
+      applySwipeTheme(document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light');
+      document.querySelectorAll('[data-theme-toggle]').forEach(btn => {
+        btn.addEventListener('click', () => window.toggleSwipeTheme());
+      });
+      const activePalette = window.getSwipePalette();
+      if (document.documentElement && document.documentElement.dataset) {
+        document.documentElement.dataset.palette = activePalette;
+      }
+      syncSwipePaletteButtons(activePalette);
+      const paletteControls = [...document.querySelectorAll('[data-palette-control]')];
+      function closePalettePopovers(returnFocusFrom) {
+        paletteControls.forEach(ctrl => {
+          const pop = ctrl.querySelector('[data-palette-popover]');
+          const toggle = ctrl.querySelector('[data-palette-toggle]');
+          if (pop && !pop.hidden) {
+            pop.hidden = true;
+            pop.classList.remove('align-left');
+            if (toggle) {
+              toggle.setAttribute('aria-expanded', 'false');
+              if (returnFocusFrom && ctrl === returnFocusFrom) toggle.focus();
+            }
+          }
+        });
+      }
+      paletteControls.forEach(ctrl => {
+        const toggle = ctrl.querySelector('[data-palette-toggle]');
+        const pop = ctrl.querySelector('[data-palette-popover]');
+        if (!toggle || !pop) return;
+        toggle.addEventListener('click', ev => {
+          ev.stopPropagation();
+          const willOpen = pop.hidden;
+          closePalettePopovers(null);
+          if (willOpen) {
+            pop.hidden = false;
+            toggle.setAttribute('aria-expanded', 'true');
+            const rect = pop.getBoundingClientRect();
+            if (rect && rect.left < 8) pop.classList.add('align-left');
+          }
+        });
+        ctrl.querySelectorAll('[data-palette-option]').forEach(opt => {
+          opt.addEventListener('click', ev => {
+            ev.stopPropagation();
+            window.applySwipePalette(opt.dataset.paletteOption);
+            closePalettePopovers(ctrl);
+          });
+        });
+      });
+      document.addEventListener('click', ev => {
+        if (!paletteControls.length) return;
+        const target = ev.target && ev.target.closest ? ev.target.closest('[data-palette-control]') : null;
+        if (!target) closePalettePopovers(null);
+      });
+      document.addEventListener('keydown', ev => {
+        if (ev.key !== 'Escape' || !paletteControls.length) return;
+        const openCtrl = paletteControls.find(ctrl => {
+          const pop = ctrl.querySelector('[data-palette-popover]');
+          return pop && !pop.hidden;
+        });
+        if (openCtrl) closePalettePopovers(openCtrl);
+      });
+      const aboutModal = document.getElementById('about-modal');
+      const aboutBackdrop = document.getElementById('about-modal-backdrop');
+      const aboutCopyEnvBtn = document.getElementById('about-copy-env-btn');
+      const aboutCopyIssueBtn = document.getElementById('about-copy-issue-prompt-btn');
+      const aboutIssuePreview = document.getElementById('about-issue-preview');
+      const aboutIssueTextarea = document.getElementById('about-issue-prompt-textarea');
+      const aboutRecopyIssueBtn = document.getElementById('about-recopy-issue-prompt-btn');
+      let aboutLastTrigger = null;
+      function buildAboutEnvReport() {
+        const meta = window.SWIPE_META || {};
+        const rootEl = document.documentElement;
+        const theme = rootEl && rootEl.dataset && rootEl.dataset.theme === 'dark' ? 'dark' : 'light';
+        const palette = typeof window.getSwipePalette === 'function' ? window.getSwipePalette() : 'forest';
+        const vw = typeof window.innerWidth === 'number' ? window.innerWidth : 0;
+        const vh = typeof window.innerHeight === 'number' ? window.innerHeight : 0;
+        const lang = (typeof navigator !== 'undefined' && navigator.language) ? navigator.language : 'unknown';
+        const ua = (typeof navigator !== 'undefined' && navigator.userAgent) ? navigator.userAgent.slice(0, 180) : 'unknown';
+        const proto = (typeof location !== 'undefined' && location.protocol) ? location.protocol : 'unknown';
+        return [
+          `Swipe-Review: v${meta.version || ''}`,
+          `页面类型: ${meta.docKindLabel || meta.docKind || 'unknown'}`,
+          `主题与配色: ${theme} / ${palette}`,
+          `窗口尺寸: ${vw}×${vh}`,
+          `打开方式: ${proto}`,
+          `语言: ${lang}`,
+          `浏览器: ${ua}`,
+        ].join('\n');
+      }
+      window.buildSwipeIssuePrompt = function() {
+        const meta = window.SWIPE_META || {};
+        const repoUrl = meta.repoUrl || 'https://github.com/MinzeKoi/Swipe-Review';
+        const cardCtx = (typeof window.getSwipeCurrentCardContext === 'function')
+          ? window.getSwipeCurrentCardContext()
+          : null;
+        const ctxLines = [
+          `- 仓库地址：${repoUrl}`,
+          `- Skill 版本：v${meta.version || ''}`,
+          `- 页面类型：${meta.docKindLabel || meta.docKind || 'unknown'}`,
+        ];
+        if (cardCtx && (cardCtx.title || cardCtx.index)) {
+          const pos = cardCtx.total ? `第 ${cardCtx.index}/${cardCtx.total} 张` : `第 ${cardCtx.index} 张`;
+          const kindPart = cardCtx.kind ? `（${cardCtx.kind}）` : '';
+          ctxLines.push(`- 当前卡片：${pos}${cardCtx.title ? '｜' + cardCtx.title : ''}${kindPart}`);
+        }
+        const envLines = buildAboutEnvReport().split('\n').filter(ln => !ln.startsWith('Swipe-Review:') && !ln.startsWith('页面类型:'));
+        envLines.forEach(ln => ctxLines.push(`- ${ln}`));
+        return [
+          '【请在此处补充你的 Bug 现象或功能建议（可直接附上报错截图或页面截图）】',
+          '',
+          '',
+          '---',
+          '请根据我上方填写的描述与附图，帮我向 Swipe-Review 仓库创建 GitHub Issue：',
+          `1. 目标仓库：${repoUrl}`,
+          '2. 自动判断标签：Bug 选 `bug`，功能建议/优化选 `enhancement`（功能建议标题建议以 `【功能建议】` 开头）。',
+          '3. 整理结构化内容：',
+          '   - 若是 Bug：写明问题描述、复现步骤、预期行为、实际现象与排查上下文；',
+          '   - 若是功能建议：写明背景与动机、建议方案与预期效果。',
+          '4. 核对脱敏：不要包含本地文件路径、个人私有笔记或试卷原文。',
+          `5. 直接使用 GitHub 工具在 ${repoUrl} 创建 Issue，并把创建的 Issue 链接发给我。`,
+          '',
+          '【自动附带的上下文信息】',
+          ...ctxLines,
+        ].join('\n');
+      };
+      window.isSwipeAboutOpen = function() {
+        return Boolean(aboutModal && !aboutModal.hidden);
+      };
+      window.openSwipeAbout = function(triggerEl) {
+        if (!aboutModal || !aboutBackdrop) return;
+        closePalettePopovers(null);
+        aboutLastTrigger = triggerEl || document.activeElement || null;
+        aboutBackdrop.hidden = false;
+        aboutModal.hidden = false;
+        const closeBtn = aboutModal.querySelector('[data-about-close]');
+        if (window.SwipeFocusTrap && typeof window.SwipeFocusTrap.activate === 'function') {
+          window.SwipeFocusTrap.activate(aboutModal, { returnFocusTo: aboutLastTrigger, initialFocus: closeBtn });
+        } else if (closeBtn && typeof closeBtn.focus === 'function') {
+          closeBtn.focus();
+        }
+      };
+      window.closeSwipeAbout = function() {
+        if (!aboutModal || !aboutBackdrop || aboutModal.hidden) return;
+        aboutModal.hidden = true;
+        aboutBackdrop.hidden = true;
+        if (aboutIssuePreview) aboutIssuePreview.hidden = true;
+        const target = aboutLastTrigger;
+        aboutLastTrigger = null;
+        if (window.SwipeFocusTrap && typeof window.SwipeFocusTrap.deactivate === 'function') {
+          window.SwipeFocusTrap.deactivate(aboutModal, { restoreFocus: false });
+        }
+        if (target && typeof target.focus === 'function') {
+          try { target.focus(); } catch (_e) {}
+        }
+      };
+      document.querySelectorAll('[data-about-open]').forEach(btn => {
+        if (btn.dataset && btn.dataset.aboutManaged === 'true') return;
+        btn.addEventListener('click', ev => {
+          ev.stopPropagation();
+          window.openSwipeAbout(btn);
+        });
+      });
+      document.querySelectorAll('[data-about-close]').forEach(btn => {
+        btn.addEventListener('click', ev => {
+          ev.stopPropagation();
+          window.closeSwipeAbout();
+        });
+      });
+      if (aboutBackdrop) {
+        aboutBackdrop.addEventListener('click', () => window.closeSwipeAbout());
+      }
+      if (aboutCopyEnvBtn) {
+        aboutCopyEnvBtn.addEventListener('click', ev => {
+          ev.stopPropagation();
+          copyText(buildAboutEnvReport(), aboutCopyEnvBtn);
+        });
+      }
+      if (aboutCopyIssueBtn) {
+        aboutCopyIssueBtn.addEventListener('click', ev => {
+          ev.stopPropagation();
+          const prompt = window.buildSwipeIssuePrompt();
+          if (aboutIssueTextarea) aboutIssueTextarea.value = prompt;
+          if (aboutIssuePreview) {
+            aboutIssuePreview.hidden = false;
+            if (typeof aboutIssuePreview.scrollIntoView === 'function') {
+              aboutIssuePreview.scrollIntoView({ block: 'nearest' });
+            }
+          }
+          copyText(prompt, aboutCopyIssueBtn);
+        });
+      }
+      if (aboutRecopyIssueBtn) {
+        aboutRecopyIssueBtn.addEventListener('click', ev => {
+          ev.stopPropagation();
+          const text = aboutIssueTextarea ? aboutIssueTextarea.value : window.buildSwipeIssuePrompt();
+          copyText(text, aboutRecopyIssueBtn);
+        });
+      }
+      document.addEventListener('keydown', ev => {
+        if (ev.key === 'Escape' && !ev.defaultPrevented && window.isSwipeAboutOpen()) {
+          ev.preventDefault();
+          window.closeSwipeAbout();
+        }
+      });
+      document.addEventListener('click', ev => {
+        const codeBtn = ev.target && ev.target.closest ? ev.target.closest('[data-copy-code]') : null;
+        if (codeBtn) {
+          const wrap = codeBtn.closest('.code-block-wrap');
+          const codeEl = wrap ? wrap.querySelector('pre code') : null;
+          if (codeEl) copyText(codeEl.textContent || '', codeBtn, 'code-snippet.md');
+          return;
+        }
+        const chip = ev.target && ev.target.closest ? ev.target.closest('.cloze-chip') : null;
+        if (!chip) return;
+        const card = chip.closest('.swipe-card');
+        if (card && card.classList.contains('is-inactive')) return;
+        const next = chip.dataset.revealed === 'true' ? 'false' : 'true';
+        chip.dataset.revealed = next;
+        syncClozeChipAria(chip);
+        chip.dispatchEvent(new CustomEvent('clozechange', { bubbles: true }));
+      });
+      document.addEventListener('keydown', ev => {
+        if (ev.key !== 'Enter' && ev.key !== ' ') return;
+        const chip = ev.target && ev.target.closest ? ev.target.closest('.cloze-chip') : null;
+        if (!chip || document.activeElement !== chip) return;
+        ev.preventDefault();
+        chip.click();
+      });
+      const isSwipeDeck = Boolean(
+        (window.SWIPE_META && window.SWIPE_META.docKind === 'day-swipe') ||
+        document.getElementById('deck-viewport')
+      );
+      if (!isSwipeDeck) {
+        const defClozeRev = window.getEffectiveClozeDefault() === 'revealed';
+        document.querySelectorAll('.cloze-chip').forEach(chip => {
+          chip.dataset.revealed = defClozeRev ? 'true' : 'false';
+          syncClozeChipAria(chip);
+        });
+      }
+      window.addEventListener('pagehide', flushPendingSaveState);
+      window.addEventListener('blur', flushPendingSaveState);
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) flushPendingSaveState();
+      });
+      initMiniTimers();
+      window.renderSwipeMath(document.body);
+      tryLoadFallbackCdnAssets();
+      if (typeof refreshAllTypstPreviews === 'function') refreshAllTypstPreviews();
+    });
+(() => {
+  const FALLBACK_STATE = { done: {} };
+  let state = loadState(FALLBACK_STATE);
+  const checks = [...document.querySelectorAll('.plan-check')];
+  const dayCards = [...document.querySelectorAll('.day-plan-card')];
+  const searchInput = document.getElementById('plan-search');
+  const onlyOpenEl = document.getElementById('plan-only-open');
+  const matchCountEl = document.getElementById('plan-match-count');
+  const emptyEl = document.getElementById('plan-empty');
+  const resetBtn = document.getElementById('plan-reset-filters');
+  const copyBtn = document.getElementById('plan-copy-btn');
+  let activePhase = 'ALL';
+
+  function syncPhaseButtons() {
+    document.querySelectorAll('[data-phase]').forEach(b => {
+      if (b.classList.contains('chip')) {
+        const on = b.dataset.phase === activePhase;
+        b.classList.toggle('active', on);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      }
+    });
+    document.querySelectorAll('[data-phase-btn]').forEach(b => {
+      const on = b.dataset.phaseBtn === activePhase;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+
+  function refresh() {
+    let doneCount = 0;
+    checks.forEach(c => {
+      c.checked = Boolean(state.done[c.dataset.taskId]);
+      if (c.checked) doneCount += 1;
+    });
+    const pct = checks.length ? Math.round((doneCount / checks.length) * 100) : 0;
+    const progText = document.getElementById('plan-progress-text');
+    const progFill = document.getElementById('plan-progress-fill');
+    if (progText) progText.textContent = `${doneCount} / ${checks.length} (${pct}%)`;
+    if (progFill) progFill.style.width = `${pct}%`;
+
+    const onlyOpen = Boolean(onlyOpenEl && onlyOpenEl.checked);
+    const q = (searchInput && searchInput.value ? searchInput.value : '').trim().toLowerCase();
+    let shown = 0;
+    dayCards.forEach(card => {
+      const boxList = [...card.querySelectorAll('.plan-check')];
+      const finished = boxList.length > 0 && boxList.every(b => b.checked);
+      const partial = !finished && boxList.some(b => b.checked);
+      const pill = document.getElementById(`status-${card.dataset.dayId}`);
+      if (pill) {
+        pill.textContent = finished ? '已完成' : (partial ? '进行中' : '未开始');
+        pill.className = `day-status-pill ${finished ? 'done' : (partial ? 'doing' : '')}`;
+      }
+      const okPhase = activePhase === 'ALL' || card.dataset.phase === activePhase;
+      const okOpen = !onlyOpen || !finished;
+      const hay = card.dataset.search || card.textContent.toLowerCase();
+      const okQ = !q || hay.includes(q);
+      const visible = okPhase && okOpen && okQ;
+      card.hidden = !visible;
+      if (visible) shown += 1;
+    });
+    if (matchCountEl) matchCountEl.textContent = `显示 ${shown} / ${dayCards.length} 条`;
+    if (emptyEl) emptyEl.hidden = shown > 0 || dayCards.length === 0;
+  }
+
+  function setPhase(pid) {
+    activePhase = pid;
+    syncPhaseButtons();
+    refresh();
+  }
+
+  function resetFilters() {
+    activePhase = 'ALL';
+    if (searchInput) searchInput.value = '';
+    if (onlyOpenEl) onlyOpenEl.checked = false;
+    syncPhaseButtons();
+    refresh();
+  }
+
+  checks.forEach(c => {
+    c.addEventListener('change', () => {
+      state.done[c.dataset.taskId] = c.checked;
+      saveState(state);
+      refresh();
+    });
+  });
+
+  document.querySelectorAll('[data-phase]').forEach(btn => {
+    if (btn.classList.contains('chip')) {
+      btn.addEventListener('click', () => setPhase(btn.dataset.phase));
+    }
+  });
+  document.querySelectorAll('[data-phase-btn]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const pid = btn.dataset.phaseBtn;
+      setPhase(activePhase === pid ? 'ALL' : pid);
+    });
+  });
+  if (onlyOpenEl) onlyOpenEl.addEventListener('change', refresh);
+  if (searchInput) searchInput.addEventListener('input', refresh);
+  if (resetBtn) resetBtn.addEventListener('click', resetFilters);
+
+  if (copyBtn) {
+    copyBtn.addEventListener('click', () => {
+      const lines = [`【${document.title}】计划进度：`];
+      dayCards.forEach(card => {
+        const did = card.dataset.dayId;
+        const h3 = card.querySelector('h3');
+        const title = h3 ? h3.textContent.trim() : '';
+        const boxList = [...card.querySelectorAll('.plan-check')];
+        const done = boxList.filter(b => b.checked).length;
+        lines.push(`- ${did} ${title}：${done}/${boxList.length}`);
+      });
+      if (typeof window.buildSwipePreferenceDiff === 'function') {
+        const diff = window.buildSwipePreferenceDiff({
+          theme: document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light',
+          palette: typeof window.getSwipePalette === 'function' ? window.getSwipePalette() : 'forest',
+        }, { keys: ['theme', 'palette'] });
+        if (diff && Array.isArray(diff.sectionLines) && diff.sectionLines.length) {
+          lines.push('', ...diff.sectionLines);
+        }
+      }
+      copyText(lines.join('\n'), copyBtn, '备考计划进度.md');
+    });
+  }
+
+  if (typeof window.onSwipeStorageSync === 'function') {
+    window.onSwipeStorageSync(() => {
+      state = loadState(FALLBACK_STATE);
+      refresh();
+    });
+  }
+
+  syncPhaseButtons();
+  refresh();
+})();
+  </script>
+</body>
+</html>

@@ -17,13 +17,40 @@
     "乘积求导公式 $(uv)'=u'v+uv'$"
   ],
   "completion_criteria": "刷完本节卡片并完成 6 道实战题（Q1–Q5 + M1），每题写完求导验算；另在纸面完成同步练习册 4 道三角/根式代换 + 4 道分部积分（含 1 道循环分部），卡壳题拍照发我。",
+  "links": {
+    "knowledge": "../../知识清单.html",
+    "plan": "../../备考计划.html",
+    "errors": "../../错题本.html",
+    "prev_day": "../D009-2026-12-25/今日课程.html"
+  },
+  "preferences": {
+    "theme": "light",
+    "palette": "mist",
+    "idle_remind_min": 3,
+    "idle_remind_continuous": true,
+    "sound_presets": {
+      "idle": "radar"
+    }
+  },
   "map": {
     "title": "D010 · 4 步通关路线",
     "steps": [
-      { "title": "错题热身", "detail": "ERR-20～22 三连快检，5 分钟" },
-      { "title": "三角代换", "detail": "三种根式对号入座 + 三角形回代" },
-      { "title": "根式 / 倒代换", "detail": "去根号的 t 怎么设、何时倒过来" },
-      { "title": "分部积分", "detail": "反对幂三指 + 循环分部 + 换元联用" }
+      {
+        "title": "错题热身",
+        "detail": "ERR-20～22 三连快检，5 分钟"
+      },
+      {
+        "title": "三角代换",
+        "detail": "三种根式对号入座 + 三角形回代"
+      },
+      {
+        "title": "根式 / 倒代换",
+        "detail": "去根号的 t 怎么设、何时倒过来"
+      },
+      {
+        "title": "分部积分",
+        "detail": "反对幂三指 + 循环分部 + 换元联用"
+      }
     ]
   },
   "intro_dialogue": [
@@ -263,7 +290,7 @@
       "examples": [
         {
           "id": "E1",
-          "title": "例题 1：高次分母 $\\int\\frac{dx}{(x^2+9)^2}$（华工真题同源）",
+          "title": "例题 1：高次分母 (x²+9)² 的正切代换（华工真题同源）",
           "source": "来自用户材料的改写（华工 2024–2025-1 A 卷第 11 题同源，改了常数）",
           "prompt": "求不定积分 $\\displaystyle\\int \\frac{dx}{(x^2+9)^2}$。",
           "opening": "分母是 $x^2+9$ 的平方，没有根号，但它属于「$a^2+x^2$」这一类，用 $x=3\\tan t$ 正好能把 $x^2+9$ 变成 $9\\sec^2 t$。",
@@ -343,7 +370,7 @@
           "title": "根号里是一次式时，为什么不用三角代换？",
           "board": [
             {
-              "label": "根式代换：$\\sqrt[n]{ax+b}$ 整体设为 $t$",
+              "label": "根式代换：把 ⁿ√(ax+b) 整体设为 t",
               "content": "令 ==$t=\\sqrt[n]{ax+b}$==，则 $x=\\frac{t^n-b}{a}$，$dx=\\frac{n}{a}t^{n-1}dt$，被积函数变成 $t$ 的有理函数。\n\n同时含 $\\sqrt{x}$ 与 $\\sqrt[3]{x}$：令 $t=\\sqrt[6]{x}$（取根指数的 ==最小公倍数 6==），两个根号同时去掉。",
               "step": 1,
               "accent": true
@@ -415,7 +442,7 @@
       "examples": [
         {
           "id": "E2",
-          "title": "例题 2：根式代换 $\\int\\frac{\\sqrt{x-1}}{x}dx$",
+          "title": "例题 2：根式代换去掉 √(x−1)",
           "source": "新编题（K17 根式代换基础）",
           "prompt": "求不定积分 $\\displaystyle\\int \\frac{\\sqrt{x-1}}{x}\\,dx$。",
           "opening": "根号里是一次式 $x-1$，直接设 $t=\\sqrt{x-1}$，不用绕三角代换。",
@@ -511,7 +538,7 @@
           "title": "两类进阶：循环分部 & 先换元再分部",
           "board": [
             {
-              "label": "循环分部：$e^{ax}$ 乘 $\\sin bx$ / $\\cos bx$",
+              "label": "循环分部：eᵃˣ 乘 sin bx / cos bx",
               "content": "连续分部两次，原积分 $I$ 会**重新出现在右边**，移项解方程：\n$$I=\\text{(已算出部分)}-k\\,I\\;\\Longrightarrow\\;I=\\frac{\\text{(已算出部分)}}{1+k}+C$$\n两次分部中 $u$ 必须 ==选同一类函数==（都选三角或都选指数），否则会绕回原点。",
               "step": 1,
               "accent": true
@@ -582,7 +609,7 @@
       "examples": [
         {
           "id": "E3",
-          "title": "例题 3：循环分部 $\\int e^x\\sin x\\,dx$",
+          "title": "例题 3：循环分部 ∫eˣ sin x dx",
           "source": "新编题（K17 循环分部基础）",
           "prompt": "求不定积分 $\\displaystyle I=\\int e^x\\sin x\\,dx$。",
           "opening": "这题分部两次会绕回原积分。我们约定**两次都让 $e^x$ 进 $d$**（也就是两次都选三角当 $u$），看它怎么绕回来。",
@@ -612,7 +639,7 @@
         },
         {
           "id": "E4",
-          "title": "例题 4：先换元再分部 $\\int\\frac{\\arcsin\\sqrt{x}}{\\sqrt{x}}dx$",
+          "title": "例题 4：先换元再分部（arcsin√x 型）",
           "source": "来自用户材料的改写（华工 2023–2024-1 B 卷第 13 题同源，改了分母）",
           "prompt": "求不定积分 $\\displaystyle\\int \\frac{\\arcsin\\sqrt{x}}{\\sqrt{x}}\\,dx$。",
           "opening": "根号套在 $\\arcsin$ 里面，直接分部很乱。先令 $t=\\sqrt{x}$ 把根号去掉，看看会变成什么。",
