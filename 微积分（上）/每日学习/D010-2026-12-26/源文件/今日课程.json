@@ -1,0 +1,710 @@
+{
+  "kind": "day",
+  "doc_id": "scut-calc1-D010-2026-12-26",
+  "title": "D010：第二换元法（三角 / 根式 / 倒代换）与分部积分法",
+  "date": "2026-12-26",
+  "mode": "复习模式（P3 积分阶段 · 第 2 天）",
+  "duration": "90–120 分钟",
+  "goals": [
+    "5 分钟热身：把 D009 的 ERR-20～ERR-22 各再做一遍，确认 $\\ln$ 与 $\\arctan$ 不再混淆、$\\cot^2 x$ 先化 $\\csc^2 x-1$、代初值不漏函数名",
+    "掌握三角代换三件套（$\\sqrt{a^2-x^2}$ / $\\sqrt{a^2+x^2}$ / $\\sqrt{x^2-a^2}$），换元后**画直角三角形回代**到 $x$，拿下华工 2024–2025-1 A 卷 $\\int\\frac{dx}{(x^2+4)^2}$ 同源题",
+    "会用根式代换 $t=\\sqrt[n]{ax+b}$ 去根号，知道分母次数高时用倒代换 $x=\\frac{1}{t}$",
+    "分部积分按「反对幂三指」选 $u$，掌握循环分部，以及「先换元、再分部」的华工 B 卷压轴写法"
+  ],
+  "prerequisites": [
+    "第一换元（凑微分）8 大信号与基本积分表（K16，D009）",
+    "三角恒等式：$1+\\tan^2 t=\\sec^2 t$、$\\cos^2 t=\\frac{1+\\cos 2t}{2}$、$\\sin 2t=2\\sin t\\cos t$",
+    "乘积求导公式 $(uv)'=u'v+uv'$"
+  ],
+  "completion_criteria": "刷完本节卡片并完成 6 道实战题（Q1–Q5 + M1），每题写完求导验算；另在纸面完成同步练习册 4 道三角/根式代换 + 4 道分部积分（含 1 道循环分部），卡壳题拍照发我。",
+  "map": {
+    "title": "D010 · 4 步通关路线",
+    "steps": [
+      { "title": "错题热身", "detail": "ERR-20～22 三连快检，5 分钟" },
+      { "title": "三角代换", "detail": "三种根式对号入座 + 三角形回代" },
+      { "title": "根式 / 倒代换", "detail": "去根号的 t 怎么设、何时倒过来" },
+      { "title": "分部积分", "detail": "反对幂三指 + 循环分部 + 换元联用" }
+    ]
+  },
+  "intro_dialogue": [
+    {
+      "role": "teacher",
+      "emoji": "👋",
+      "text": "昨天 D009 的成绩单很说明问题：凑微分识别和分段拼接都过关了，丢分全在**最后一步手滑**——$\\ln$ 写成 $\\arctan$、代初值漏了 $\\ln$。所以今天开头先花 5 分钟，把这三道错题各做一遍。"
+    },
+    {
+      "role": "teacher",
+      "emoji": "🧭",
+      "text": "热身完进入正题。凑微分只能对付「导数碎片现成躺在那」的题，碰上 $\\sqrt{4-x^2}$、$(x^2+4)^2$ 这种根号或高次分母就不好使了。今天要学两件新工具：**第二换元**（主动换变量去掉根号）和**分部积分**（拆乘积）。华工大题里不定积分那 6–8 分，基本就靠这两样。"
+    }
+  ],
+  "units": [
+    {
+      "id": "U0",
+      "title": "单元 0：错题热身——ERR-20～ERR-22 再做一题（K16）",
+      "explanation": [
+        {
+          "title": "为什么开课前先回头做 3 道错题？",
+          "board": [
+            {
+              "label": "昨天三处失分（都是会做但写错）",
+              "content": "- **ERR-20**：见 $\\cot^2 x$ / $\\tan^2 x$ 先化 ==$\\csc^2 x-1$ / $\\sec^2 x-1$==，不要上万能代换\n- **ERR-21**：分母一次 $1+u$ → $\\ln$；分母 ==二次 $1+u^2$== → $\\arctan$\n- **ERR-22**：代初值后把分界点**代回最终表达式**核对一遍",
+              "step": 1,
+              "accent": true
+            }
+          ],
+          "dialogue": [
+            {
+              "role": "teacher",
+              "emoji": "🔁",
+              "text": "隔一天再做一遍是最省时间的巩固办法：现在要是还能一眼做对，K16 就可以标成「已掌握」了。",
+              "board_step": 1
+            },
+            {
+              "role": "tip",
+              "emoji": "⏱️",
+              "text": "下面 3 张快检每张控制在 10 秒内，做不出来也别急着看答案，先**求导**试一试。"
+            }
+          ],
+          "plain": "昨天的三个错都不是不会，而是手快：tan²/cot² 先化恒等式、看清分母是一次还是二次、代完初值回头核对。",
+          "takeaway": "错题隔天复做一遍，全对就把 K16 标成已掌握。"
+        }
+      ],
+      "quick_checks": [
+        {
+          "id": "QC0-1",
+          "title": "ERR-21 再做：ln 还是 arctan？",
+          "lead": "先看分母里的「$u$」是几次，再动笔。",
+          "prompt": "$\\displaystyle\\int \\frac{x}{1+x^2}\\,dx = \\;?$",
+          "options": [
+            "$\\arctan x^2 + C$",
+            "$\\dfrac{1}{2}\\arctan x^2 + C$",
+            "$\\dfrac{1}{2}\\ln(1+x^2) + C$",
+            "$\\ln(1+x^2) + C$"
+          ],
+          "answer": 2,
+          "explanation": "$x\\,dx=\\frac{1}{2}d(1+x^2)$，令 $u=1+x^2$，分母是 $u$ 的**一次**，所以得 $\\frac{1}{2}\\ln(1+x^2)+C$。只有分母是 $1+u^2$ 时才出 $\\arctan$，例如 $\\int\\frac{x}{1+x^4}dx=\\frac{1}{2}\\arctan x^2+C$。",
+          "plain": "把 1+x² 整体看成 u，分母是 u 的一次方，积出来是 ln；系数 1/2 来自 x dx = ½ d(x²)。"
+        },
+        {
+          "id": "QC0-2",
+          "title": "ERR-20 再做：cot²x 怎么积？",
+          "lead": "表里没有 $\\cot^2 x$，但有它的亲戚。",
+          "prompt": "$\\displaystyle\\int \\cot^2 x\\,dx = \\;?$",
+          "options": [
+            "$-\\cot x - x + C$",
+            "$-\\cot x + x + C$",
+            "$\\cot x - x + C$",
+            "$\\dfrac{1}{3}\\cot^3 x + C$"
+          ],
+          "answer": 0,
+          "explanation": "$\\cot^2 x=\\csc^2 x-1$，而 $\\int\\csc^2 x\\,dx=-\\cot x+C$，所以结果为 $-\\cot x-x+C$。求导：$\\csc^2 x-1=\\cot^2 x$ ✓。",
+          "plain": "cot²x 换成 csc²x − 1，两项分别积分，csc²x 积出来是 −cot x。"
+        },
+        {
+          "id": "QC0-3",
+          "title": "ERR-22 再做：代初值别漏函数名",
+          "lead": "把 $x=0$ 一个字一个字代进去。",
+          "prompt": "已知 $F(x)=\\ln(2+x)+C$，且 $F(0)=2$，则 $C=\\;?$",
+          "options": [
+            "$0$",
+            "$2-\\ln 2$",
+            "$2+\\ln 2$",
+            "$1$"
+          ],
+          "answer": 1,
+          "explanation": "$F(0)=\\ln 2+C=2$，所以 $C=2-\\ln 2$。选 A 的话，就是又把 $\\ln 2$ 写成了 $2$。",
+          "plain": "代进去是 ln 2 + C，不是 2 + C。"
+        }
+      ]
+    },
+    {
+      "id": "U1",
+      "title": "单元 1：三角代换——三种根式对号入座 + 三角形回代（K17）",
+      "explanation": [
+        {
+          "title": "凑微分凑不动了，为什么要主动换变量？",
+          "board": [
+            {
+              "label": "第二换元法的思路",
+              "content": "令 $x=\\varphi(t)$（$\\varphi$ 单调可导），则\n$$\\int f(x)\\,dx=\\int f[\\varphi(t)]\\,\\varphi'(t)\\,dt$$\n算完后**必须用 $t=\\varphi^{-1}(x)$ 换回 $x$**。",
+              "step": 1,
+              "accent": true
+            },
+            {
+              "label": "三种根式 → 三种代换（$a>0$）",
+              "content": "| 被积函数含 | 令 | 根号化为 |\n| --- | --- | --- |\n| $\\sqrt{a^2-x^2}$ | $x=$ ==$a\\sin t$== | $a\\cos t$ |\n| $\\sqrt{a^2+x^2}$ 或 $(x^2+a^2)^k$ | $x=$ ==$a\\tan t$== | $a\\sec t$ |\n| $\\sqrt{x^2-a^2}$ | $x=$ ==$a\\sec t$== | $a\\tan t$ |",
+              "step": 2
+            }
+          ],
+          "dialogue": [
+            {
+              "role": "teacher",
+              "emoji": "🤔",
+              "text": "凑微分是「被动」的：式子里正好有 $\\varphi'(x)dx$ 才能用。可 $\\int\\frac{dx}{(x^2+4)^2}$ 里找不到任何导数碎片，怎么凑都凑不出来。",
+              "cta": "那怎么办？",
+              "board_step": 1
+            },
+            {
+              "role": "teacher",
+              "emoji": "🔑",
+              "text": "那就主动出击：**换一个变量，让难缠的部分自己消失**。三角恒等式 $1-\\sin^2 t=\\cos^2 t$、$1+\\tan^2 t=\\sec^2 t$、$\\sec^2 t-1=\\tan^2 t$ 正好能把「平方和 / 平方差」变成一个完全平方，根号一开就没了。",
+              "cta": "三种根式各用哪个？",
+              "board_step": 2
+            },
+            {
+              "role": "tip",
+              "emoji": "🧠",
+              "text": "按恒等式记：$a^2-x^2$ 要「1 减平方」，配 $\\sin$；$a^2+x^2$ 要「1 加平方」，配 $\\tan$；$x^2-a^2$ 要「平方减 1」，配 $\\sec$。还要注意 $(x^2+a^2)^2$ 这种**没有根号的高次分母**，同样用 $x=a\\tan t$。"
+            }
+          ],
+          "plain": "凑微分凑不出来时，就主动设 x = a·sin t / a·tan t / a·sec t，利用三角恒等式把平方和、平方差变成完全平方，根号就开掉了；最后必须换回 x。",
+          "analogy": "就像拧不动的螺丝换一把合适的扳手：sin、tan、sec 三把扳手分别对应三种根号。",
+          "takeaway": "a²−x² 配 sin，a²+x² 配 tan，x²−a² 配 sec；算完一定回代到 x。"
+        },
+        {
+          "title": "算完是 t 的式子，怎么快速换回 x？——画直角三角形",
+          "board": [
+            {
+              "label": "回代三角形（由代换式画出，三边一目了然）",
+              "content": "以 $x=a\\tan t$ 为例：$\\tan t=\\frac{x}{a}$ → 对边 $x$、邻边 $a$、斜边 $\\sqrt{x^2+a^2}$，于是\n$$\\sin t=\\frac{x}{\\sqrt{x^2+a^2}},\\quad \\cos t=\\frac{a}{\\sqrt{x^2+a^2}},\\quad t=\\arctan\\frac{x}{a}$$",
+              "step": 1,
+              "accent": true
+            },
+            {
+              "label": "高频回代组合",
+              "content": "- $\\sin 2t=2\\sin t\\cos t$ → 先写成 $\\sin t$、$\\cos t$ 再查三角形\n- $\\cos^2 t$ 积分：$\\int\\cos^2 t\\,dt=\\frac{t}{2}+\\frac{\\sin 2t}{4}+C=$ ==$\\frac{1}{2}(t+\\sin t\\cos t)+C$==",
+              "step": 2
+            }
+          ],
+          "diagram": {
+            "title": "三种代换对应的回代三角形（角 t 在左下）",
+            "caption": "先由代换式写出 sin t、tan t 或 sec t 等于哪两条边之比，再用勾股定理补出第三边。",
+            "default_open": true,
+            "svg": "<svg viewBox='0 0 500 170' role='img' aria-label='三种三角代换的回代直角三角形'><g><rect x='4' y='4' width='160' height='162' rx='8' style='fill:var(--surface);stroke:var(--border);stroke-width:1;'/><text x='84' y='24' font-size='12' font-weight='700' text-anchor='middle' style='fill:var(--accent);'>x = a sin t</text><path d='M 34 138 L 104 138 L 104 52 Z' fill='none' style='stroke:var(--text);stroke-width:1.8;'/><path d='M 96 138 L 96 130 L 104 130' fill='none' style='stroke:var(--muted);stroke-width:1;'/><text x='46' y='133' font-size='11' style='fill:var(--warn);'>t</text><text x='60' y='92' font-size='11' text-anchor='end' style='fill:var(--text);'>a</text><text x='109' y='99' font-size='11' style='fill:var(--text);'>x</text><text x='69' y='155' font-size='10.5' text-anchor='middle' style='fill:var(--text);'>√(a²−x²)</text></g><g><rect x='170' y='4' width='160' height='162' rx='8' style='fill:var(--surface);stroke:var(--border);stroke-width:1;'/><text x='250' y='24' font-size='12' font-weight='700' text-anchor='middle' style='fill:var(--accent);'>x = a tan t</text><path d='M 200 138 L 270 138 L 270 52 Z' fill='none' style='stroke:var(--text);stroke-width:1.8;'/><path d='M 262 138 L 262 130 L 270 130' fill='none' style='stroke:var(--muted);stroke-width:1;'/><text x='212' y='133' font-size='11' style='fill:var(--warn);'>t</text><text x='231' y='92' font-size='10.5' text-anchor='end' style='fill:var(--text);'>√(x²+a²)</text><text x='275' y='99' font-size='11' style='fill:var(--text);'>x</text><text x='235' y='155' font-size='11' text-anchor='middle' style='fill:var(--text);'>a</text></g><g><rect x='336' y='4' width='160' height='162' rx='8' style='fill:var(--surface);stroke:var(--border);stroke-width:1;'/><text x='416' y='24' font-size='12' font-weight='700' text-anchor='middle' style='fill:var(--accent);'>x = a sec t</text><path d='M 352 138 L 422 138 L 422 52 Z' fill='none' style='stroke:var(--text);stroke-width:1.8;'/><path d='M 414 138 L 414 130 L 422 130' fill='none' style='stroke:var(--muted);stroke-width:1;'/><text x='364' y='133' font-size='11' style='fill:var(--warn);'>t</text><text x='381' y='92' font-size='11' text-anchor='end' style='fill:var(--text);'>x</text><text x='427' y='99' font-size='10.5' style='fill:var(--text);'>√(x²−a²)</text><text x='387' y='155' font-size='11' text-anchor='middle' style='fill:var(--text);'>a</text></g></svg>"
+          },
+          "dialogue": [
+            {
+              "role": "teacher",
+              "emoji": "📐",
+              "text": "换元做完，手里是 $\\sin t\\cos t$ 这种东西，阅卷老师要的却是 $x$ 的式子。硬用反三角函数去算 $\\cos(\\arctan\\frac{x}{2})$ 又慢又容易错。",
+              "cta": "有更快的办法吗？",
+              "board_step": 1
+            },
+            {
+              "role": "teacher",
+              "emoji": "✏️",
+              "text": "在草稿上画个直角三角形：$x=a\\tan t$ 就是 $\\tan t=\\frac{\\text{对边}}{\\text{邻边}}=\\frac{x}{a}$，对边标 $x$、邻边标 $a$，斜边用勾股定理补出来。之后 $\\sin t$、$\\cos t$ 直接读，2 秒的事。",
+              "board_step": 1
+            },
+            {
+              "role": "warn",
+              "emoji": "⚠️",
+              "text": "$\\cos^2 t$ 的积分会反复出现，结果建议直接记成 $\\frac{1}{2}(t+\\sin t\\cos t)$。如果停在 $\\frac{\\sin 2t}{4}$，回代前还得先拆成 $2\\sin t\\cos t$，多一步就多一次出错机会。",
+              "board_step": 2
+            }
+          ],
+          "plain": "由代换式写出某个三角函数等于哪两边之比，画个直角三角形补出第三边，sin t、cos t 就能直接读出来；∫cos²t dt 记成 ½(t + sin t cos t)。",
+          "takeaway": "回代 = 画三角形读边比；∫cos²t dt = ½(t + sin t·cos t) + C。"
+        }
+      ],
+      "pitfalls": [
+        {
+          "title": "三角代换三大失分点",
+          "trap": "1. 只换了被积函数，**忘了把 $dx$ 换成 $\\varphi'(t)\\,dt$**（如 $x=2\\tan t$ 却仍写 $dt$，漏了 $2\\sec^2 t$）；\n2. 算出 $t$ 的结果就交卷，**没有回代到 $x$**；\n3. 回代时把 $\\sin 2t$ 直接写成 $\\sin\\frac{2x}{a}$ 之类（把 $t$ 当成 $\\frac{x}{a}$）。",
+          "fix": "- 换元那一行固定写三样：$x=\\varphi(t)$、==$dx=\\varphi'(t)\\,dt$==、根号化成什么；\n- 结果先化成只含 $t$、$\\sin t$、$\\cos t$ 的形式，再用**三角形**整体换回 $x$；\n- 最后照例 2 秒求导验算。",
+          "dialogue": [
+            {
+              "role": "warn",
+              "emoji": "🚨",
+              "text": "第 1 条最常见：注意力全在根号上，$dx$ 原样抄成 $dt$，后面算得再对也是错的。换元那一行，**三样东西必须写全**。"
+            },
+            {
+              "role": "tip",
+              "emoji": "🛡️",
+              "text": "第 3 条的原因是把 $t$ 和 $\\frac{x}{a}$ 混为一谈了。只有 $\\sin t=\\frac{x}{a}$ 这类关系成立，$t$ 本身等于 $\\arcsin\\frac{x}{a}$，不等于 $\\frac{x}{a}$。"
+            }
+          ],
+          "plain": "换元行写全 x=?、dx=?、根号变成什么；交卷前必须换回 x，而且 t 是 arcsin(x/a) 之类，不是 x/a。"
+        }
+      ],
+      "quick_checks": [
+        {
+          "id": "QC1",
+          "title": "3 秒快检：选对代换",
+          "lead": "看根号里是「谁减谁」。",
+          "prompt": "计算 $\\displaystyle\\int \\frac{\\sqrt{x^2-9}}{x}\\,dx$，最合适的代换是：",
+          "options": [
+            "$x=3\\sin t$",
+            "$x=3\\tan t$",
+            "$x=3\\sec t$",
+            "$x=9\\sec t$"
+          ],
+          "answer": 2,
+          "explanation": "$x^2-a^2$ 型（$a=3$）用 $x=3\\sec t$：$\\sqrt{9\\sec^2 t-9}=3\\tan t$。注意代换里是 $a=3$ 而不是 $a^2=9$。",
+          "plain": "平方减常数用 sec，系数取 a = 3，不是 9。"
+        },
+        {
+          "id": "QC2",
+          "title": "3 秒快检：三角形回代",
+          "lead": "在草稿上画三角形，别算反三角。",
+          "prompt": "设 $x=2\\tan t$，$t\\in\\left(-\\frac{\\pi}{2},\\frac{\\pi}{2}\\right)$，则 $\\sin t\\cos t=\\;?$",
+          "options": [
+            "$\\dfrac{2x}{x^2+4}$",
+            "$\\dfrac{x}{x^2+4}$",
+            "$\\dfrac{2x}{\\sqrt{x^2+4}}$",
+            "$\\dfrac{x}{2}$"
+          ],
+          "answer": 0,
+          "explanation": "对边 $x$、邻边 $2$、斜边 $\\sqrt{x^2+4}$：$\\sin t\\cos t=\\frac{x}{\\sqrt{x^2+4}}\\cdot\\frac{2}{\\sqrt{x^2+4}}=\\frac{2x}{x^2+4}$。",
+          "plain": "sin t = x/√(x²+4)，cos t = 2/√(x²+4)，相乘根号变成 x²+4。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "E1",
+          "title": "例题 1：高次分母 $\\int\\frac{dx}{(x^2+9)^2}$（华工真题同源）",
+          "source": "来自用户材料的改写（华工 2024–2025-1 A 卷第 11 题同源，改了常数）",
+          "prompt": "求不定积分 $\\displaystyle\\int \\frac{dx}{(x^2+9)^2}$。",
+          "opening": "分母是 $x^2+9$ 的平方，没有根号，但它属于「$a^2+x^2$」这一类，用 $x=3\\tan t$ 正好能把 $x^2+9$ 变成 $9\\sec^2 t$。",
+          "opening_emoji": "🎯",
+          "steps": [
+            {
+              "emoji": "1️⃣",
+              "board": "令 $x=3\\tan t$，$t\\in\\left(-\\frac{\\pi}{2},\\frac{\\pi}{2}\\right)$，则 $dx=3\\sec^2 t\\,dt$，$(x^2+9)^2=81\\sec^4 t$。",
+              "talk": "换元行三样写全：$x$ 等于什么、$dx$ 等于什么、难缠的部分变成什么。",
+              "plain": "x = 3tan t，dx = 3sec²t dt，分母变 81sec⁴t。"
+            },
+            {
+              "emoji": "✂️",
+              "board": "$$\\int\\frac{3\\sec^2 t}{81\\sec^4 t}\\,dt=\\frac{1}{27}\\int\\cos^2 t\\,dt=\\frac{1}{54}\\left(t+\\sin t\\cos t\\right)+C$$",
+              "talk": "$\\sec^2$ 约掉后剩 $\\frac{1}{\\sec^2 t}=\\cos^2 t$，直接用刚记的 $\\int\\cos^2 t\\,dt=\\frac{1}{2}(t+\\sin t\\cos t)$。",
+              "plain": "约分剩 cos²t，套公式。"
+            },
+            {
+              "emoji": "📐",
+              "board": "由 $\\tan t=\\frac{x}{3}$ 画三角形：$\\sin t=\\frac{x}{\\sqrt{x^2+9}}$，$\\cos t=\\frac{3}{\\sqrt{x^2+9}}$，故 $\\sin t\\cos t=\\frac{3x}{x^2+9}$。",
+              "talk": "对边 $x$、邻边 $3$、斜边 $\\sqrt{x^2+9}$，读出 $\\sin t\\cos t$，根号相乘正好消掉。",
+              "plain": "三角形读边比，乘起来是 3x/(x²+9)。"
+            },
+            {
+              "emoji": "✅",
+              "board": "$$\\int \\frac{dx}{(x^2+9)^2}=\\frac{1}{54}\\arctan\\frac{x}{3}+\\frac{x}{18(x^2+9)}+C$$",
+              "talk": "$t=\\arctan\\frac{x}{3}$ 和 $\\frac{1}{54}\\cdot\\frac{3x}{x^2+9}=\\frac{x}{18(x^2+9)}$ 一起代回，别忘了 $+C$。",
+              "plain": "t 换回 arctan(x/3)，整理系数。"
+            }
+          ],
+          "check": "求导：$\\frac{1}{54}\\cdot\\frac{3}{x^2+9}+\\frac{(x^2+9)-2x^2}{18(x^2+9)^2}=\\frac{(x^2+9)+(9-x^2)}{18(x^2+9)^2}=\\frac{1}{(x^2+9)^2}$ ✓",
+          "boundaries": "分母换成 $(x^2+a^2)^2$，结果的规律是 $\\frac{1}{2a^3}\\arctan\\frac{x}{a}+\\frac{x}{2a^2(x^2+a^2)}+C$。不建议死背，考场上按步骤推一遍更稳。"
+        }
+      ],
+      "exercises": [
+        {
+          "id": "Q1",
+          "type": "同构填步题",
+          "source": "来自用户材料的改写（华工 2024–2025-1 A 卷第 11 题）",
+          "prompt": "求不定积分 $\\displaystyle\\int \\frac{dx}{(x^2+4)^2}$。",
+          "comparison": "与例题 1 完全同构，只是 $a=2$。换元行三样写全，最后用三角形回代。",
+          "hints": [
+            "提示 1：令 $x=2\\tan t$，$dx=2\\sec^2 t\\,dt$，$(x^2+4)^2=16\\sec^4 t$，原式 $=\\frac{1}{8}\\int\\cos^2 t\\,dt$。",
+            "提示 2：$\\frac{1}{8}\\int\\cos^2 t\\,dt=\\frac{1}{16}(t+\\sin t\\cos t)+C$，而 $\\sin t\\cos t=\\frac{2x}{x^2+4}$（见 QC2）。"
+          ],
+          "solution": [
+            "1. 令 $x=2\\tan t$，$t\\in\\left(-\\frac{\\pi}{2},\\frac{\\pi}{2}\\right)$，$dx=2\\sec^2 t\\,dt$，$(x^2+4)^2=16\\sec^4 t$。",
+            "2. 原式 $=\\int\\frac{2\\sec^2 t}{16\\sec^4 t}dt=\\frac{1}{8}\\int\\cos^2 t\\,dt=\\frac{1}{16}(t+\\sin t\\cos t)+C$。",
+            "3. 由三角形：$\\sin t\\cos t=\\frac{2x}{x^2+4}$，$t=\\arctan\\frac{x}{2}$，故\n$$\\int\\frac{dx}{(x^2+4)^2}=\\frac{1}{16}\\arctan\\frac{x}{2}+\\frac{x}{8(x^2+4)}+C$$",
+            "4. 求导验算：$\\frac{1}{8(x^2+4)}+\\frac{4-x^2}{8(x^2+4)^2}=\\frac{8}{8(x^2+4)^2}=\\frac{1}{(x^2+4)^2}$ ✓"
+          ]
+        },
+        {
+          "id": "Q2",
+          "type": "独立变式题",
+          "source": "新编题（K17 正切代换 + 三角形回代）",
+          "prompt": "求不定积分 $\\displaystyle\\int \\frac{dx}{x^2\\sqrt{1+x^2}}$。",
+          "comparison": "根号里是 $1+x^2$，用 $x=\\tan t$；换完后会出现 $\\frac{\\cos t}{\\sin^2 t}$，它可以直接凑微分。",
+          "hints": [
+            "提示 1：令 $x=\\tan t$，$dx=\\sec^2 t\\,dt$，$\\sqrt{1+x^2}=\\sec t$，原式 $=\\int\\frac{\\sec^2 t}{\\tan^2 t\\sec t}dt=\\int\\frac{\\cos t}{\\sin^2 t}dt$。",
+            "提示 2：$\\cos t\\,dt=d(\\sin t)$，积分得 $-\\frac{1}{\\sin t}+C$；再由三角形 $\\sin t=\\frac{x}{\\sqrt{1+x^2}}$ 回代。"
+          ],
+          "solution": [
+            "1. 令 $x=\\tan t$，$t\\in\\left(-\\frac{\\pi}{2},0\\right)\\cup\\left(0,\\frac{\\pi}{2}\\right)$，$dx=\\sec^2 t\\,dt$，$\\sqrt{1+x^2}=\\sec t$。",
+            "2. 原式 $=\\int\\frac{\\sec^2 t}{\\tan^2 t\\cdot\\sec t}dt=\\int\\frac{\\cos t}{\\sin^2 t}dt=\\int\\frac{d(\\sin t)}{\\sin^2 t}=-\\frac{1}{\\sin t}+C$。",
+            "3. 由三角形 $\\sin t=\\frac{x}{\\sqrt{1+x^2}}$，得 $\\int\\frac{dx}{x^2\\sqrt{1+x^2}}=-\\frac{\\sqrt{1+x^2}}{x}+C$。",
+            "4. 求导验算：$-\\frac{\\frac{x^2}{\\sqrt{1+x^2}}-\\sqrt{1+x^2}}{x^2}=-\\frac{x^2-(1+x^2)}{x^2\\sqrt{1+x^2}}=\\frac{1}{x^2\\sqrt{1+x^2}}$ ✓"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "U2",
+      "title": "单元 2：根式代换与倒代换——直接把根号设成 t（K17）",
+      "explanation": [
+        {
+          "title": "根号里是一次式时，为什么不用三角代换？",
+          "board": [
+            {
+              "label": "根式代换：$\\sqrt[n]{ax+b}$ 整体设为 $t$",
+              "content": "令 ==$t=\\sqrt[n]{ax+b}$==，则 $x=\\frac{t^n-b}{a}$，$dx=\\frac{n}{a}t^{n-1}dt$，被积函数变成 $t$ 的有理函数。\n\n同时含 $\\sqrt{x}$ 与 $\\sqrt[3]{x}$：令 $t=\\sqrt[6]{x}$（取根指数的 ==最小公倍数 6==），两个根号同时去掉。",
+              "step": 1,
+              "accent": true
+            },
+            {
+              "label": "倒代换：分母次数比分子高很多时",
+              "content": "令 $x=\\frac{1}{t}$，$dx=-\\frac{1}{t^2}dt$，把分母里的高次 $x$ 翻到分子上。\n典型信号：$\\int\\frac{dx}{x^n\\sqrt{\\cdots}}$、$\\int\\frac{dx}{x(x^n+1)}$。",
+              "step": 2
+            }
+          ],
+          "dialogue": [
+            {
+              "role": "teacher",
+              "emoji": "💡",
+              "text": "三角代换处理的是「平方和 / 平方差」。可如果根号里只是一次式，比如 $\\sqrt{x-1}$，就没必要绕三角了：**直接把整个根号叫作 $t$**，反解出 $x$，根号当场消失。",
+              "cta": "有两个不同的根号呢？",
+              "board_step": 1
+            },
+            {
+              "role": "teacher",
+              "emoji": "🔢",
+              "text": "$\\sqrt{x}$ 和 $\\sqrt[3]{x}$ 同时出现时，设 $t=\\sqrt[6]{x}$，那么 $\\sqrt{x}=t^3$、$\\sqrt[3]{x}=t^2$，两个都变成整数次幂。6 就是 2 和 3 的最小公倍数。",
+              "cta": "倒代换又是什么时候用？",
+              "board_step": 1
+            },
+            {
+              "role": "tip",
+              "emoji": "🔄",
+              "text": "倒代换用得少，但遇上了很省事：分母 $x$ 的次数比分子高一截时，令 $x=\\frac{1}{t}$，高次的 $x$ 就翻到分子上了。考试里一般出在填空题，知道有这一招就行。",
+              "board_step": 2
+            }
+          ],
+          "plain": "根号里是一次式就直接把根号设成 t；几个不同次根号同时出现，取根指数的最小公倍数；分母次数高得多时，可以考虑 x = 1/t。",
+          "takeaway": "一次式根号直接设 t；√x 与 ∛x 同时出现设 t = x^{1/6}。"
+        }
+      ],
+      "pitfalls": [
+        {
+          "title": "根式代换的两个常见错误",
+          "trap": "1. 设了 $t=\\sqrt{x-1}$，却把 $dx$ 写成 $dt$ 或 $\\frac{dt}{2\\sqrt{x-1}}$（$x$、$t$ 混着用）；\n2. 换完得到 $\\frac{t^2}{1+t^2}$ 这种假分式，直接写成 $\\ln(1+t^2)$。",
+          "fix": "- 先反解 $x=t^2+1$，再求 ==$dx=2t\\,dt$==，整个积分里只剩 $t$；\n- 换元后得到假分式，先拆成 ==$1-\\frac{1}{1+t^2}$==（D009 的拆项老套路）。",
+          "dialogue": [
+            {
+              "role": "warn",
+              "emoji": "⚠️",
+              "text": "根式代换后大多会得到一个**假分式**，正好用上昨天的拆项手法。千万别看到分母 $1+t^2$ 就条件反射写 $\\arctan$ 或 $\\ln$，先看分子次数。"
+            }
+          ],
+          "plain": "先反解 x 再求 dx，积分里只能剩 t；换元后的假分式先拆项。"
+        }
+      ],
+      "quick_checks": [
+        {
+          "id": "QC3",
+          "title": "3 秒快检：两个根号怎么设",
+          "lead": "根指数分别是 2 和 3。",
+          "prompt": "计算 $\\displaystyle\\int \\frac{dx}{\\sqrt{x}+\\sqrt[3]{x}}$，最合适的代换是：",
+          "options": [
+            "$t=\\sqrt{x}$",
+            "$t=\\sqrt[3]{x}$",
+            "$t=\\sqrt[6]{x}$",
+            "$x=\\tan t$"
+          ],
+          "answer": 2,
+          "explanation": "取 2 与 3 的最小公倍数 6：令 $t=\\sqrt[6]{x}$，则 $\\sqrt{x}=t^3$、$\\sqrt[3]{x}=t^2$、$dx=6t^5dt$，化为有理函数积分。",
+          "plain": "设 t = x 的 1/6 次方，两个根号都变成 t 的整数次幂。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "E2",
+          "title": "例题 2：根式代换 $\\int\\frac{\\sqrt{x-1}}{x}dx$",
+          "source": "新编题（K17 根式代换基础）",
+          "prompt": "求不定积分 $\\displaystyle\\int \\frac{\\sqrt{x-1}}{x}\\,dx$。",
+          "opening": "根号里是一次式 $x-1$，直接设 $t=\\sqrt{x-1}$，不用绕三角代换。",
+          "opening_emoji": "🧭",
+          "steps": [
+            {
+              "emoji": "1️⃣",
+              "board": "令 $t=\\sqrt{x-1}$（$t\\ge 0$），则 $x=t^2+1$，$dx=2t\\,dt$。",
+              "talk": "先反解 $x$，再对 $t$ 求导得到 $dx$。这一行写完，后面就不能再出现 $x$ 了。",
+              "plain": "反解 x = t² + 1，dx = 2t dt。"
+            },
+            {
+              "emoji": "✂️",
+              "board": "$$\\int\\frac{t}{t^2+1}\\cdot 2t\\,dt=2\\int\\frac{t^2}{t^2+1}dt=2\\int\\left(1-\\frac{1}{1+t^2}\\right)dt$$",
+              "talk": "得到的是假分式 $\\frac{t^2}{t^2+1}$，先拆项：分子写成 $(t^2+1)-1$。",
+              "plain": "假分式先拆成 1 − 1/(1+t²)。"
+            },
+            {
+              "emoji": "✅",
+              "board": "$$=2t-2\\arctan t+C=2\\sqrt{x-1}-2\\arctan\\sqrt{x-1}+C$$",
+              "talk": "积完把 $t=\\sqrt{x-1}$ 换回去。根式代换的回代很直接，不用画三角形。",
+              "plain": "t 换回 √(x−1)。"
+            }
+          ],
+          "check": "求导：$\\frac{1}{\\sqrt{x-1}}-2\\cdot\\frac{1}{x}\\cdot\\frac{1}{2\\sqrt{x-1}}=\\frac{x-1}{x\\sqrt{x-1}}=\\frac{\\sqrt{x-1}}{x}$ ✓",
+          "boundaries": "如果根号里是 $\\sqrt{1-x^2}$ 这种二次式，设 $t=\\sqrt{1-x^2}$ 反解会出现 $\\pm$，通常走三角代换更顺。"
+        }
+      ],
+      "exercises": [
+        {
+          "id": "Q3",
+          "type": "独立变式题",
+          "source": "新编题（K17 多根号最小公倍数代换）",
+          "prompt": "求不定积分 $\\displaystyle\\int \\frac{dx}{\\sqrt{x}\\,(1+\\sqrt[3]{x})}$。",
+          "comparison": "与 QC3 同一类：$\\sqrt{x}$ 与 $\\sqrt[3]{x}$ 同时出现，设 $t=\\sqrt[6]{x}$；换完同样会遇到假分式。",
+          "hints": [
+            "提示 1：令 $t=\\sqrt[6]{x}$，则 $x=t^6$，$dx=6t^5dt$，$\\sqrt{x}=t^3$，$\\sqrt[3]{x}=t^2$。",
+            "提示 2：原式 $=\\int\\frac{6t^5}{t^3(1+t^2)}dt=6\\int\\frac{t^2}{1+t^2}dt$，再拆项。"
+          ],
+          "solution": [
+            "1. 令 $t=\\sqrt[6]{x}$（$t>0$），$x=t^6$，$dx=6t^5dt$，$\\sqrt{x}=t^3$，$\\sqrt[3]{x}=t^2$。",
+            "2. 原式 $=\\int\\frac{6t^5}{t^3(1+t^2)}dt=6\\int\\frac{t^2}{1+t^2}dt=6\\int\\left(1-\\frac{1}{1+t^2}\\right)dt=6t-6\\arctan t+C$。",
+            "3. 回代：$\\int\\frac{dx}{\\sqrt{x}(1+\\sqrt[3]{x})}=6\\sqrt[6]{x}-6\\arctan\\sqrt[6]{x}+C$。",
+            "4. 验算：$\\frac{d}{dx}(6t-6\\arctan t)=\\frac{6t^2}{1+t^2}\\cdot\\frac{1}{6t^5}=\\frac{1}{t^3(1+t^2)}=\\frac{1}{\\sqrt{x}(1+\\sqrt[3]{x})}$ ✓"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "U3",
+      "title": "单元 3：分部积分——反对幂三指、循环分部与换元联用（K17）",
+      "explanation": [
+        {
+          "title": "两种函数相乘、怎么换元都不行时：分部积分",
+          "board": [
+            {
+              "label": "分部积分公式（乘积求导的倒放）",
+              "content": "由 $(uv)'=u'v+uv'$ 两边积分：\n$$\\int u\\,dv=uv-\\int v\\,du$$\n目标：右边的 $\\int v\\,du$ 要**比原来好算**。",
+              "step": 1,
+              "accent": true
+            },
+            {
+              "label": "选 $u$ 口诀：反 → 对 → 幂 → 三 → 指",
+              "content": "**反**三角、**对**数、**幂**函数、**三**角、**指**数：排在==前面==的当 $u$（拿去求导），排在后面的凑进 $dv$。\n- $\\int x e^x dx$：$u=x$，$dv=e^xdx$\n- $\\int x\\ln x\\,dx$：$u=$ ==$\\ln x$==，$dv=x\\,dx$\n- $\\int \\arctan x\\,dx$：$u=\\arctan x$，$dv=dx$（只有一个函数也能分部）",
+              "step": 2
+            }
+          ],
+          "dialogue": [
+            {
+              "role": "teacher",
+              "emoji": "🧩",
+              "text": "$\\int x e^x dx$：它不是谁的导数碎片，也没有根号可换。这时候想一下乘积求导：$(uv)'=u'v+uv'$，倒过来就是分部积分。",
+              "cta": "公式记住了，u 怎么选？",
+              "board_step": 1
+            },
+            {
+              "role": "teacher",
+              "emoji": "🎯",
+              "text": "核心想法：**$u$ 选求导后变简单的，$dv$ 选积分后不变复杂的**。$\\ln x$、$\\arctan x$ 一求导就变成有理式，幂函数求导降次，而 $e^x$、$\\sin x$ 积分后几乎不变。所以按「反对幂三指」，越靠前越适合当 $u$。",
+              "board_step": 2
+            },
+            {
+              "role": "tip",
+              "emoji": "💡",
+              "text": "$\\int\\ln x\\,dx$、$\\int\\arctan x\\,dx$ 这种只有一个函数的，把 $dx$ 当成 $dv$ 就行：$\\int\\ln x\\,dx=x\\ln x-\\int x\\cdot\\frac{1}{x}dx=x\\ln x-x+C$。"
+            }
+          ],
+          "plain": "分部积分是乘积求导反过来用：∫u dv = uv − ∫v du。按反对幂三指，靠前的当 u 拿去求导，靠后的凑进 dv。",
+          "analogy": "两个人搬一个箱子太重，就让一个人先变轻（求导），另一个人保持不变（积分），换个姿势再搬。",
+          "takeaway": "∫u dv = uv − ∫v du；反对幂三指，前者当 u。"
+        },
+        {
+          "title": "两类进阶：循环分部 & 先换元再分部",
+          "board": [
+            {
+              "label": "循环分部：$e^{ax}$ 乘 $\\sin bx$ / $\\cos bx$",
+              "content": "连续分部两次，原积分 $I$ 会**重新出现在右边**，移项解方程：\n$$I=\\text{(已算出部分)}-k\\,I\\;\\Longrightarrow\\;I=\\frac{\\text{(已算出部分)}}{1+k}+C$$\n两次分部中 $u$ 必须 ==选同一类函数==（都选三角或都选指数），否则会绕回原点。",
+              "step": 1,
+              "accent": true
+            },
+            {
+              "label": "先换元、再分部（华工 B 卷高频）",
+              "content": "被积函数里有 $\\arcsin\\sqrt{x}$、$e^{\\sqrt{x}}$ 等**复合在根号上的函数**：\n1. 先令 $t=\\sqrt{x}$（或 $\\arcsin\\sqrt{x}=t$）去掉根号；\n2. 化成 $\\int t\\,e^t dt$、$\\int\\arcsin t\\,dt$ 这类标准分部形式；\n3. 分部算完，回代到 $x$。",
+              "step": 2
+            }
+          ],
+          "dialogue": [
+            {
+              "role": "teacher",
+              "emoji": "🔄",
+              "text": "$\\int e^x\\sin x\\,dx$ 分部一次变成 $\\int e^x\\cos x\\,dx$，再分部一次又变回 $\\int e^x\\sin x\\,dx$。别以为白算了：它带着系数绕回来，**当方程解**就行。",
+              "cta": "绕回来以后具体怎么解？",
+              "board_step": 1
+            },
+            {
+              "role": "warn",
+              "emoji": "🚨",
+              "text": "最容易错的地方：第二次分部时 $u$ 换成了另一类。比如第一次 $u=\\sin x$，第二次改选 $u=e^x$，两步正好互相抵消，得到 $I=I$。**两次都选三角当 $u$**（或都选指数），就一定能绕出带系数的 $I$。",
+              "board_step": 1
+            },
+            {
+              "role": "teacher",
+              "emoji": "🏁",
+              "text": "华工 2023–2024-1 B 卷第 13 题是 $\\int\\frac{\\arcsin\\sqrt{x}}{\\sqrt{1-x}}dx$：根号套在反三角里面，直接分部很乱。参考解法先换元把根号去掉，再分部。今天的例题 3 和 Q5 就练这个套路。",
+              "board_step": 2
+            }
+          ],
+          "plain": "e^x 乘 sin/cos 分部两次会绕回原积分，移项解方程；两次 u 要选同一类。根号套在函数里时，先换元去根号，再分部。",
+          "takeaway": "循环分部：两次 u 同类，移项解 I；复合根号：先换元，再分部。"
+        }
+      ],
+      "pitfalls": [
+        {
+          "title": "分部积分三大失分点",
+          "trap": "1. $u$ 选反了：$\\int x\\ln x\\,dx$ 选 $u=x$，结果要积 $\\ln x$，越做越复杂；\n2. **符号丢失**：$uv-\\int v\\,du$ 中间的减号，第二次分部时忘了整体加括号变号；\n3. 循环分部移项后**忘了加 $C$**，或把系数 $1+k$ 算成 $1-k$。",
+          "fix": "- 选完 $u$ 先想一句：求导后是不是更简单？不是就换；\n- 第二次分部时，把整个 $\\int v\\,du$ ==加括号==再展开；\n- 循环分部最后一行写 $I=\\dots+C$，并 2 秒求导验算。",
+          "dialogue": [
+            {
+              "role": "warn",
+              "emoji": "⚠️",
+              "text": "第 2 条和 D008、D009 的老毛病一样，都是符号细节。第二次分部的结果一定要**整体加括号**再去括号，负号才不会丢。"
+            }
+          ],
+          "plain": "u 要选求导后更简单的；第二次分部整体加括号；循环分部最后别忘了 +C。"
+        }
+      ],
+      "quick_checks": [
+        {
+          "id": "QC4",
+          "title": "3 秒快检：u 该选谁",
+          "lead": "背一遍口诀：反、对、幂、三、指。",
+          "prompt": "用分部积分计算 $\\displaystyle\\int x^2\\ln x\\,dx$，应选：",
+          "options": [
+            "$u=x^2$，$dv=\\ln x\\,dx$",
+            "$u=\\ln x$，$dv=x^2dx$",
+            "$u=x^2\\ln x$，$dv=dx$",
+            "这题不能用分部积分"
+          ],
+          "answer": 1,
+          "explanation": "「对」排在「幂」前面，$u=\\ln x$，$dv=x^2dx=d\\left(\\frac{x^3}{3}\\right)$：$\\int x^2\\ln x\\,dx=\\frac{x^3}{3}\\ln x-\\int\\frac{x^3}{3}\\cdot\\frac{1}{x}dx=\\frac{x^3}{3}\\ln x-\\frac{x^3}{9}+C$。",
+          "plain": "ln x 求导变成 1/x，越变越简单，所以它当 u。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "E3",
+          "title": "例题 3：循环分部 $\\int e^x\\sin x\\,dx$",
+          "source": "新编题（K17 循环分部基础）",
+          "prompt": "求不定积分 $\\displaystyle I=\\int e^x\\sin x\\,dx$。",
+          "opening": "这题分部两次会绕回原积分。我们约定**两次都让 $e^x$ 进 $d$**（也就是两次都选三角当 $u$），看它怎么绕回来。",
+          "opening_emoji": "🔄",
+          "steps": [
+            {
+              "emoji": "1️⃣",
+              "board": "$$I=\\int\\sin x\\,d(e^x)=e^x\\sin x-\\int e^x\\cos x\\,dx$$",
+              "talk": "第一次：$u=\\sin x$，$dv=e^xdx$。剩下 $\\int e^x\\cos x\\,dx$，看着没变简单，先别慌。",
+              "plain": "第一次分部，sin x 当 u。"
+            },
+            {
+              "emoji": "2️⃣",
+              "board": "$$I=e^x\\sin x-\\left(e^x\\cos x+\\int e^x\\sin x\\,dx\\right)=e^x\\sin x-e^x\\cos x-I$$",
+              "talk": "第二次**仍然让 $e^x$ 进 $d$**：$\\int\\cos x\\,d(e^x)=e^x\\cos x-\\int e^x(-\\sin x)dx=e^x\\cos x+I$。整体加括号再展开，原积分 $I$ 带着负号回来了。",
+              "plain": "第二次分部 u 仍选三角，整体加括号，I 又出现了。"
+            },
+            {
+              "emoji": "✅",
+              "board": "移项：$2I=e^x(\\sin x-\\cos x)$\n$$I=\\frac{e^x}{2}(\\sin x-\\cos x)+C$$",
+              "talk": "把右边的 $-I$ 移到左边，除以 2，最后补上 $+C$。",
+              "plain": "移项解方程，记得 +C。"
+            }
+          ],
+          "check": "求导：$\\frac{e^x}{2}(\\sin x-\\cos x)+\\frac{e^x}{2}(\\cos x+\\sin x)=e^x\\sin x$ ✓",
+          "boundaries": "换成 $\\int e^{ax}\\cos bx\\,dx$ 道理一样，只是移项时系数变成 $1+\\frac{b^2}{a^2}$，Q4 里练。"
+        },
+        {
+          "id": "E4",
+          "title": "例题 4：先换元再分部 $\\int\\frac{\\arcsin\\sqrt{x}}{\\sqrt{x}}dx$",
+          "source": "来自用户材料的改写（华工 2023–2024-1 B 卷第 13 题同源，改了分母）",
+          "prompt": "求不定积分 $\\displaystyle\\int \\frac{\\arcsin\\sqrt{x}}{\\sqrt{x}}\\,dx$。",
+          "opening": "根号套在 $\\arcsin$ 里面，直接分部很乱。先令 $t=\\sqrt{x}$ 把根号去掉，看看会变成什么。",
+          "opening_emoji": "🎯",
+          "steps": [
+            {
+              "emoji": "1️⃣",
+              "board": "令 $t=\\sqrt{x}$（$0\\le t<1$），$x=t^2$，$dx=2t\\,dt$：\n$$\\int\\frac{\\arcsin t}{t}\\cdot 2t\\,dt=2\\int\\arcsin t\\,dt$$",
+              "talk": "分母的 $t$ 正好和 $dx$ 里的 $2t$ 约掉，只剩一个标准的 $\\int\\arcsin t\\,dt$。",
+              "plain": "换元后约分，变成 2∫arcsin t dt。"
+            },
+            {
+              "emoji": "2️⃣",
+              "board": "$$2\\int\\arcsin t\\,dt=2\\left(t\\arcsin t-\\int\\frac{t}{\\sqrt{1-t^2}}dt\\right)=2t\\arcsin t+2\\sqrt{1-t^2}+C$$",
+              "talk": "「反」排第一，$u=\\arcsin t$，$dv=dt$。剩下的 $\\int\\frac{t}{\\sqrt{1-t^2}}dt$ 用凑微分：$t\\,dt=-\\frac{1}{2}d(1-t^2)$，积出 $-\\sqrt{1-t^2}$，前面还有一个减号，负负得正。",
+              "plain": "分部后剩下的部分用凑微分，注意负号。"
+            },
+            {
+              "emoji": "✅",
+              "board": "回代 $t=\\sqrt{x}$：\n$$\\int\\frac{\\arcsin\\sqrt{x}}{\\sqrt{x}}dx=2\\sqrt{x}\\arcsin\\sqrt{x}+2\\sqrt{1-x}+C$$",
+              "talk": "$\\sqrt{1-t^2}=\\sqrt{1-x}$，直接换回。",
+              "plain": "t 换回 √x。"
+            }
+          ],
+          "check": "求导：$\\frac{\\arcsin\\sqrt{x}}{\\sqrt{x}}+2\\sqrt{x}\\cdot\\frac{1}{\\sqrt{1-x}}\\cdot\\frac{1}{2\\sqrt{x}}-\\frac{1}{\\sqrt{1-x}}=\\frac{\\arcsin\\sqrt{x}}{\\sqrt{x}}$ ✓",
+          "boundaries": "真题分母是 $\\sqrt{1-x}$，没法像这里一样约掉，要换一种分部方式（Q5）。"
+        }
+      ],
+      "exercises": [
+        {
+          "id": "Q4",
+          "type": "同构填步题",
+          "source": "新编题（例题 3 同构）",
+          "prompt": "求不定积分 $\\displaystyle\\int e^{2x}\\cos x\\,dx$。",
+          "comparison": "与例题 3 同构：两次都让 $e^{2x}$ 进 $d$，注意 $e^{2x}dx=\\frac{1}{2}d(e^{2x})$ 带来的系数。",
+          "hints": [
+            "提示 1：$I=\\frac{1}{2}\\int\\cos x\\,d(e^{2x})=\\frac{1}{2}e^{2x}\\cos x+\\frac{1}{2}\\int e^{2x}\\sin x\\,dx$。",
+            "提示 2：再分部一次 $\\int e^{2x}\\sin x\\,dx=\\frac{1}{2}e^{2x}\\sin x-\\frac{1}{2}I$，代回得 $I=\\frac{1}{2}e^{2x}\\cos x+\\frac{1}{4}e^{2x}\\sin x-\\frac{1}{4}I$。"
+          ],
+          "solution": [
+            "1. 第一次分部：$I=\\frac{1}{2}\\int\\cos x\\,d(e^{2x})=\\frac{1}{2}e^{2x}\\cos x+\\frac{1}{2}\\int e^{2x}\\sin x\\,dx$。",
+            "2. 第二次分部：$\\int e^{2x}\\sin x\\,dx=\\frac{1}{2}e^{2x}\\sin x-\\frac{1}{2}\\int e^{2x}\\cos x\\,dx=\\frac{1}{2}e^{2x}\\sin x-\\frac{1}{2}I$。",
+            "3. 代回：$I=\\frac{1}{2}e^{2x}\\cos x+\\frac{1}{4}e^{2x}\\sin x-\\frac{1}{4}I$，移项得 $\\frac{5}{4}I=\\frac{e^{2x}}{4}(2\\cos x+\\sin x)$，\n$$I=\\frac{e^{2x}}{5}(2\\cos x+\\sin x)+C$$",
+            "4. 求导验算：$\\frac{e^{2x}}{5}\\left[2(2\\cos x+\\sin x)+(-2\\sin x+\\cos x)\\right]=\\frac{e^{2x}}{5}\\cdot 5\\cos x=e^{2x}\\cos x$ ✓"
+          ]
+        },
+        {
+          "id": "Q5",
+          "type": "独立变式题",
+          "source": "来自用户材料的改写（华工 2023–2024-1 B 卷第 13 题）",
+          "prompt": "求不定积分 $\\displaystyle\\int \\frac{\\arcsin\\sqrt{x}}{\\sqrt{1-x}}\\,dx$。",
+          "comparison": "与例题 4 的区别：分母 $\\sqrt{1-x}$ 不能和 $dx$ 约掉。可以直接分部，把 $\\frac{dx}{\\sqrt{1-x}}$ 整体凑成 $dv$。",
+          "hints": [
+            "提示 1：$\\frac{dx}{\\sqrt{1-x}}=-2\\,d(\\sqrt{1-x})$，取 $u=\\arcsin\\sqrt{x}$，原式 $=-2\\int\\arcsin\\sqrt{x}\\,d(\\sqrt{1-x})$。",
+            "提示 2：$d(\\arcsin\\sqrt{x})=\\frac{1}{\\sqrt{1-x}}\\cdot\\frac{1}{2\\sqrt{x}}dx$，与 $\\sqrt{1-x}$ 相乘后只剩 $\\frac{dx}{2\\sqrt{x}}$。"
+          ],
+          "solution": [
+            "1. 凑 $dv$：$\\frac{dx}{\\sqrt{1-x}}=-2\\,d(\\sqrt{1-x})$，原式 $=-2\\int\\arcsin\\sqrt{x}\\,d(\\sqrt{1-x})$。",
+            "2. 分部：$=-2\\sqrt{1-x}\\arcsin\\sqrt{x}+2\\int\\sqrt{1-x}\\cdot\\frac{1}{\\sqrt{1-x}}\\cdot\\frac{1}{2\\sqrt{x}}dx=-2\\sqrt{1-x}\\arcsin\\sqrt{x}+\\int\\frac{dx}{\\sqrt{x}}$。",
+            "3. 结果：$\\int\\frac{\\arcsin\\sqrt{x}}{\\sqrt{1-x}}dx=-2\\sqrt{1-x}\\arcsin\\sqrt{x}+2\\sqrt{x}+C$。",
+            "4. 也可先令 $\\arcsin\\sqrt{x}=t$，$x=\\sin^2 t$，$dx=2\\sin t\\cos t\\,dt$，化为 $2\\int t\\sin t\\,dt$ 再分部，结果相同。",
+            "5. 求导验算：$\\frac{\\arcsin\\sqrt{x}}{\\sqrt{1-x}}-2\\sqrt{1-x}\\cdot\\frac{1}{\\sqrt{1-x}}\\cdot\\frac{1}{2\\sqrt{x}}+\\frac{1}{\\sqrt{x}}=\\frac{\\arcsin\\sqrt{x}}{\\sqrt{1-x}}$ ✓"
+          ]
+        }
+      ]
+    }
+  ],
+  "mixed_exercises": [
+    {
+      "id": "M1",
+      "type": "跨单元综合题（换元 + 分部 + 凑微分）",
+      "source": "来自用户材料的改写（华工 2023–2024-1 B 卷第 12 题同源）",
+      "prompt": "设 $f(\\ln x)=\\dfrac{\\ln(1+x)}{x}$，求 $\\displaystyle\\int f(x)\\,dx$。",
+      "comparison": "三步串联：先变量代换求出 $f(x)$ 的表达式；再分部积分；最后会遇到 D009 例题 2 的 $\\int\\frac{dx}{1+e^x}$。",
+      "hints": [
+        "提示 1：令 $t=\\ln x$，则 $x=e^t$，得 $f(t)=\\frac{\\ln(1+e^t)}{e^t}$，即 $f(x)=e^{-x}\\ln(1+e^x)$。",
+        "提示 2：取 $u=\\ln(1+e^x)$，$dv=e^{-x}dx=-d(e^{-x})$；分部后剩下 $\\int\\frac{dx}{1+e^x}$，用 D009 的分子补项法。"
+      ],
+      "solution": [
+        "1. **求 $f(x)$**：令 $t=\\ln x$，$x=e^t$，则 $f(t)=\\frac{\\ln(1+e^t)}{e^t}$，故 $f(x)=e^{-x}\\ln(1+e^x)$。",
+        "2. **分部积分**：\n$$\\int e^{-x}\\ln(1+e^x)dx=-\\int\\ln(1+e^x)\\,d(e^{-x})=-e^{-x}\\ln(1+e^x)+\\int e^{-x}\\cdot\\frac{e^x}{1+e^x}dx$$\n$$=-e^{-x}\\ln(1+e^x)+\\int\\frac{dx}{1+e^x}$$",
+        "3. **补项拆分**：$\\int\\frac{dx}{1+e^x}=\\int\\left(1-\\frac{e^x}{1+e^x}\\right)dx=x-\\ln(1+e^x)+C$。",
+        "4. **结果**：\n$$\\int f(x)\\,dx=x-\\ln(1+e^x)-e^{-x}\\ln(1+e^x)+C=x-(1+e^{-x})\\ln(1+e^x)+C$$",
+        "5. **求导验算**：$1+e^{-x}\\ln(1+e^x)-(1+e^{-x})\\cdot\\frac{e^x}{1+e^x}=1+e^{-x}\\ln(1+e^x)-1=e^{-x}\\ln(1+e^x)$ ✓"
+      ]
+    }
+  ],
+  "review_points": [
+    "三角代换对号入座：$\\sqrt{a^2-x^2}$ 配 $x=a\\sin t$，$\\sqrt{a^2+x^2}$ 或 $(x^2+a^2)^k$ 配 $x=a\\tan t$，$\\sqrt{x^2-a^2}$ 配 $x=a\\sec t$；换元行写全 $x$、$dx$、根号三样。",
+    "回代画直角三角形读边比；$\\int\\cos^2 t\\,dt=\\frac{1}{2}(t+\\sin t\\cos t)+C$，保留 $\\sin t\\cos t$ 方便回代。",
+    "根号里是一次式直接设 $t=\\sqrt[n]{ax+b}$；多个根号取根指数最小公倍数；换元后的假分式先拆项。",
+    "分部积分 $\\int u\\,dv=uv-\\int v\\,du$，按「反对幂三指」选 $u$；循环分部两次 $u$ 同类、移项解 $I$；根号套在函数里时先换元再分部。",
+    "每题照例三查：$+C$、$\\ln|\\cdot|$ 绝对值、2 秒求导验算。"
+  ]
+}
