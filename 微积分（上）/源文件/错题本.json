@@ -620,6 +620,88 @@
           "3. 故 $g(1) = \\arctan 1 + 3 = 3 + \\frac{\\pi}{4}$。"
         ]
       }
+    },
+    {
+      "id": "ERR-23",
+      "title": "错题 23：cos²t 降幂积分——符号写反且把 sin 2t 写成 sin t",
+      "simulated": false,
+      "source": "D010 练习 Q1（2026-12-26，华工 2024–2025-1 A 卷第 11 题）",
+      "topic": "K17 三角代换与降幂公式",
+      "error_type": "公式记忆失误/未求导验算",
+      "prompt": "求不定积分 $\\displaystyle\\int \\frac{dx}{(x^2+4)^2}$。",
+      "user_attempt": "正切代换 $x=2\\tan t$、$dx=2\\sec^2 t\\,dt$ 及化简到 $\\frac{1}{8}\\int \\cos^2 t\\,dt$ 全部正确；但下一行写成 $\\frac{1}{16}t - \\frac{1}{32}\\sin t + C$，回代得到 $\\frac{1}{16}\\arctan\\frac{x}{2} - \\frac{1}{32}\\frac{x}{\\sqrt{x^2+4}} + C$。",
+      "wrong_step": "计算 $\\frac{1}{8}\\int \\cos^2 t\\,dt$ 时误写成 $\\frac{1}{16}t - \\frac{1}{32}\\sin t + C$（两处失误：1. 正号写成负号；2. 把 $\\sin 2t$ 漏写成 $\\sin t$）。",
+      "cause": "未先写出降幂公式 $\\cos^2 t = \\frac{1+\\cos 2t}{2}$ 就直接口算积分，导致 $\\int \\cos 2t\\,dt = \\frac{1}{2}\\sin 2t$ 符号出错且丢失了二倍角 `2`。",
+      "first_step": "只要遇到 $\\int \\cos^2 t\\,dt$，老老实实先写一行 $\\cos^2 t = \\frac{1+\\cos 2t}{2}$，再积成 $\\frac{1}{2}t + \\frac{1}{4}\\sin 2t + C = \\frac{1}{2}(t + \\sin t\\cos t) + C$，写完用导数 $\\left(\\frac{t}{2}+\\frac{\\sin 2t}{4}\\right)'=\\frac{1+\\cos 2t}{2}=\\cos^2 t$ 验算。",
+      "correction": "1. 令 $x=2\\tan t$，$t\\in\\left(-\\frac{\\pi}{2},\\frac{\\pi}{2}\\right)$，$dx=2\\sec^2 t\\,dt$，$(x^2+4)^2=16\\sec^4 t$。\n2. 原式 $= \\frac{1}{8}\\int \\cos^2 t\\,dt = \\frac{1}{16}\\int (1+\\cos 2t)\\,dt = \\frac{1}{16}t + \\frac{1}{32}\\sin 2t + C = \\frac{1}{16}(t + \\sin t\\cos t) + C$。\n3. 由三角形 $\\tan t=\\frac{x}{2}$ 得 $\\sin t\\cos t = \\frac{x}{\\sqrt{x^2+4}}\\cdot\\frac{2}{\\sqrt{x^2+4}} = \\frac{2x}{x^2+4}$，故：\n$$\\int \\frac{dx}{(x^2+4)^2} = \\frac{1}{16}\\arctan\\frac{x}{2} + \\frac{x}{8(x^2+4)} + C$$",
+      "mastery": "未掌握",
+      "redo_dates": ["2026-12-27", "2026-12-30"],
+      "redo": {
+        "prompt": "求不定积分 $\\displaystyle\\int \\frac{dx}{(x^2+1)^2}$。",
+        "hints": [
+          "提示 1：令 $x=\\tan t$，化为 $\\int \\cos^2 t\\,dt$，先写降幂公式 $\\frac{1+\\cos 2t}{2}$。",
+          "提示 2：$\\int \\cos^2 t\\,dt = \\frac{1}{2}(t + \\sin t\\cos t) + C$，画三角形回代 $\\sin t\\cos t = \\frac{x}{x^2+1}$。"
+        ],
+        "solution": [
+          "1. 令 $x=\\tan t$，$dx=\\sec^2 t\\,dt$，原式 $= \\int \\frac{\\sec^2 t}{\\sec^4 t}dt = \\int \\cos^2 t\\,dt = \\frac{1}{2}(t+\\sin t\\cos t)+C$。",
+          "2. 回代得：$\\frac{1}{2}\\arctan x + \\frac{x}{2(x^2+1)} + C$。"
+        ]
+      }
+    },
+    {
+      "id": "ERR-24",
+      "title": "错题 24：凑微分系数倒写且漏乘到分部第二项——2t/√(1-t²) 凑成 -1/2 d√(1-t²)",
+      "simulated": false,
+      "source": "D010 练习 Q5（2026-12-26，华工 2023–2024-1 B 卷第 13 题）",
+      "topic": "K17 先换元再分部积分",
+      "error_type": "凑微分系数倒置/展开漏系数",
+      "prompt": "求不定积分 $\\displaystyle\\int \\frac{\\arcsin\\sqrt{x}}{\\sqrt{1-x}}\\,dx$。",
+      "user_attempt": "换元 $t=\\sqrt{x}$、$x=t^2$、$dx=2t\\,dt$ 得到 $\\int \\frac{\\arcsin t}{\\sqrt{1-t^2}}\\cdot 2t\\,dt$ 完全正确；但凑微分时写成 $-\\frac{1}{2}\\int \\arcsin t\\,d(1-t^2)^{1/2}$，下一步又写成 $-\\frac{1}{2}\\arcsin t\\sqrt{1-t^2} + \\int dt$，最终得到 $-\\frac{1}{2}\\sqrt{1-x}\\arcsin\\sqrt{x} + \\sqrt{x} + C$。",
+      "wrong_step": "1) 误把 $\\frac{2t\\,dt}{\\sqrt{1-t^2}}$ 凑成 $-\\frac{1}{2}\\,d\\sqrt{1-t^2}$（应为 $-2\\,d\\sqrt{1-t^2}$）；2) 分部展开时未把外侧系数带入第二项（把 $+\\frac{1}{2}\\int dt$ 错写为 $+\\int dt$）。",
+      "cause": "把 $d(\\sqrt{u}) = \\frac{du}{2\\sqrt{u}}$ 与 $d(u) = 2t\\,dt$ 叠在一起心算时将常数 `2` 除反；且对凑出的微分结果没有顺手展开验算是否等于原式。",
+      "first_step": "在草稿纸单独验算一行：$d(\\sqrt{1-t^2}) = \\frac{-2t}{2\\sqrt{1-t^2}}dt = -\\frac{t}{\\sqrt{1-t^2}}dt$，对比原式分子是 $2t$，立刻确认前面系数是 **`-2`**；分部展开时用中括号整体包住再乘 `-2`。",
+      "correction": "1. 令 $t=\\sqrt{x}$（$0\\le t<1$），$x=t^2$，$dx=2t\\,dt$，原式 $= \\int \\frac{2t\\arcsin t}{\\sqrt{1-t^2}}\\,dt$。\n2. 因 $d(\\sqrt{1-t^2}) = \\frac{-t}{\\sqrt{1-t^2}}dt$，故 $\\frac{2t\\,dt}{\\sqrt{1-t^2}} = -2\\,d(\\sqrt{1-t^2})$：\n$$\\text{原式} = -2\\int \\arcsin t\\,d\\sqrt{1-t^2} = -2\\left[\\sqrt{1-t^2}\\arcsin t - \\int \\sqrt{1-t^2}\\cdot\\frac{1}{\\sqrt{1-t^2}}dt\\right]$$\n$$= -2\\sqrt{1-t^2}\\arcsin t + 2t + C = -2\\sqrt{1-x}\\arcsin\\sqrt{x} + 2\\sqrt{x} + C$$\n3. 求导验算：$\\frac{\\arcsin\\sqrt{x}}{\\sqrt{1-x}} - \\frac{1}{\\sqrt{x}} + \\frac{1}{\\sqrt{x}} = \\frac{\\arcsin\\sqrt{x}}{\\sqrt{1-x}}$ ✓",
+      "mastery": "未掌握",
+      "redo_dates": ["2026-12-27", "2026-12-30"],
+      "redo": {
+        "prompt": "求不定积分 $\\displaystyle\\int \\frac{\\arccos\\sqrt{x}}{\\sqrt{1-x}}\\,dx$。",
+        "hints": [
+          "提示 1：令 $t=\\sqrt{x}$，$dx=2t\\,dt$，单独核对 $d(\\sqrt{1-t^2}) = -\\frac{t}{\\sqrt{1-t^2}}dt$。",
+          "提示 2：原式 $= -2\\left[\\sqrt{1-t^2}\\arccos t - \\int \\sqrt{1-t^2}\\left(-\\frac{1}{\\sqrt{1-t^2}}\\right)dt\\right]$，注意负负得正的符号！"
+        ],
+        "solution": [
+          "1. 原式 $= -2\\int \\arccos t\\,d\\sqrt{1-t^2} = -2\\sqrt{1-t^2}\\arccos t - 2\\int dt = -2\\sqrt{1-t^2}\\arccos t - 2t + C$。",
+          "2. 回代得：$-2\\sqrt{1-x}\\arccos\\sqrt{x} - 2\\sqrt{x} + C$。"
+        ]
+      }
+    },
+    {
+      "id": "ERR-25",
+      "title": "错题 25：分部积分抄漏指数负号——-e⁻ˣ ln(1+eˣ) 抄成 -eˣ ln(1+eˣ)",
+      "simulated": false,
+      "source": "D010 练习 M1（2026-12-26，华工 2023–2024-1 B 卷第 12 题同源）",
+      "topic": "K17 变量代换与分部积分综合",
+      "error_type": "抄写符号丢失/未求导验算",
+      "prompt": "设 $f(\\ln x)=\\dfrac{\\ln(1+x)}{x}$，求 $\\displaystyle\\int f(x)\\,dx$。",
+      "user_attempt": "换元求 $f(x)=e^{-x}\\ln(1+e^x)$、分部凑微分 $-\\int \\ln(1+e^x)\\,de^{-x}$ 以及用 $t=e^x$ 裂项算 $\\int\\frac{dx}{1+e^x}=x-\\ln(1+e^x)+C$ **全部正确且思路极佳**；但分部展开的第一项把 $-e^{-x}\\ln(1+e^x)$ 抄漏了指数负号，写成 $-e^x\\ln(1+e^x)$（同时积分号内仍写对了 $e^{-x}$），导致最终合并成 $x - (1+e^x)\\ln(1+e^x) + C$。",
+      "wrong_step": "从 $-\\int \\ln(1+e^x)\\,d(e^{-x})$ 展开第一项 $uv$ 时，漏抄 $e^{-x}$ 指数上的负号，写成 $-e^x\\ln(1+e^x)$。",
+      "cause": "核心思路完全打通后，长式子换行誊抄时指数小负号脱落（与 ERR-22 漏抄 $\\ln$ 属同一类“临门一脚抄写失误”），且未花 2 秒求导复核。",
+      "first_step": "写分部展开时，把 $v = e^{-x}$ 圈出来照抄两次（一次抄进 $uv$，一次抄进 $-\\int v\\,du$）；合并同类项后花 2 秒求导验算常数 `1` 和指数符号是否消去。",
+      "correction": "1. 令 $t=\\ln x$，$x=e^t$，得 $f(x) = e^{-x}\\ln(1+e^x)$。\n2. 分部积分：$-\\int \\ln(1+e^x)\\,d(e^{-x}) = -e^{-x}\\ln(1+e^x) + \\int \\frac{dx}{1+e^x}$。\n3. 令 $t=e^x$（或分子补项 $1=(1+e^x)-e^x$）得 $\\int \\frac{dx}{1+e^x} = x - \\ln(1+e^x) + C$。\n4. 合并结果：\n$$\\int f(x)\\,dx = x - (1 + e^{-x})\\ln(1+e^x) + C$$\n5. 求导验算：$1 + e^{-x}\\ln(1+e^x) - (1+e^{-x})\\frac{e^x}{1+e^x} = e^{-x}\\ln(1+e^x)$ ✓",
+      "mastery": "未掌握",
+      "redo_dates": ["2026-12-27", "2026-12-30"],
+      "redo": {
+        "prompt": "设 $g(\\ln x) = \\dfrac{\\ln(1+2x)}{x}$，求 $\\displaystyle\\int g(x)\\,dx$。",
+        "hints": [
+          "提示 1：令 $t=\\ln x$ 得 $g(x) = e^{-x}\\ln(1+2e^x)$，分部积分时把 $v=e^{-x}$ 原样抄进 $uv$ 与 $-\\int v\\,du$。",
+          "提示 2：最后一步求导核对常数项 `1` 是否和 $-\\frac{2e^x}{1+2e^x}$ 抵消。"
+        ],
+        "solution": [
+          "1. $\\int g(x)\\,dx = -\\int \\ln(1+2e^x)\\,d(e^{-x}) = -e^{-x}\\ln(1+2e^x) + \\int \\frac{2\\,dx}{1+2e^x}$。",
+          "2. $\\int \\frac{2}{1+2e^x}dx = 2\\int \\left(1 - \\frac{2e^x}{1+2e^x}\\right)dx = 2x - 2\\ln(1+2e^x) + C$。",
+          "3. 结果：$2x - (2 + e^{-x})\\ln(1+2e^x) + C$。"
+        ]
+      }
     }
   ]
 }
