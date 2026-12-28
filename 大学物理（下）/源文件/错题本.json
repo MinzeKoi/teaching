@@ -554,10 +554,10 @@
         "2. $r>R$：$B(r)=\\frac{\\mu_0 I}{2\\pi r}=\\frac{\\mu_0 k R^3}{3r}$。",
         "3. $\\Phi_m(d)=\\frac{\\mu_0 I h}{2\\pi}\\ln\\frac{d+a}{d}$，$F_{\\text{合}}=\\frac{\\mu_0 I I_2 a h}{2\\pi d(d+a)}$（$-\\hat{i}$），$A=\\frac{\\mu_0 I I_2 h}{2\\pi}\\ln\\frac{2d+a}{2(d+a)}<0$。"
       ],
-      "mastery": "未掌握",
+      "mastery": "巩固中",
       "redo_dates": [
-        "2026-12-29",
-        "2026-12-31"
+        "2026-12-30",
+        "2027-01-06"
       ],
       "redo": {
         "prompt": "长直圆柱导体半径为 $R$，电流密度 $j(r)=kr^2$，求柱内 $r<R$ 与柱外 $r>R$ 的磁感应强度 $B(r)$。",
@@ -587,10 +587,10 @@
         "1. $R_2<r<R_3$：$H(r)=\\frac{I(R_3^2-r^2)}{2\\pi r(R_3^2-R_2^2)}$，$B(r)=\\mu_0 H(r)$（$r=R_2$ 接上 $\\frac{I}{2\\pi R_2}$，$r=R_3$ 归零）。",
         "2. 磁化电流：$i'_1=(\\mu_r-1)H(R_1)=\\frac{(\\mu_r-1)I}{2\\pi R_1}$（$+z$），$i'_2=\\frac{(\\mu_r-1)I}{2\\pi R_2}$（$-z$），$I'_1=I'_2=(\\mu_r-1)I$。"
       ],
-      "mastery": "未掌握",
+      "mastery": "巩固中",
       "redo_dates": [
-        "2026-12-29",
-        "2026-12-31"
+        "2026-12-30",
+        "2027-01-06"
       ],
       "redo": {
         "prompt": "长直圆柱导体半径 $R_1$ 通 $+z$ 方向电流 $I$，外包一层内径 $R_1$、外径 $R_2$ 的均匀磁介质（$\\mu_r=5$）。求介质内外表面的磁化面电流密度 $i'_1,i'_2$（含方向）及总磁化电流 $I'_1,I'_2$。",
@@ -620,10 +620,10 @@
         "1. 两段长度分别为 $a = \\frac{L}{4}$、$b = \\frac{3L}{4}$。",
         "2. 两段电动势反向串联相减：$|U_a - U_b| = \\frac{1}{2}B\\omega\\left[\\left(\\frac{3L}{4}\\right)^2 - \\left(\\frac{L}{4}\\right)^2\\right] = \\frac{1}{2}B\\omega\\cdot\\frac{8L^2}{16} = \\frac{1}{4}B\\omega L^2$。"
       ],
-      "mastery": "未掌握",
+      "mastery": "巩固中",
       "redo_dates": [
-        "2026-12-29",
-        "2026-12-31"
+        "2026-12-30",
+        "2027-01-06"
       ],
       "redo": {
         "prompt": "长为 $L$ 的金属棒在垂直纸面向里的匀强磁场 $B$ 中，绕距 $A$ 端 $\\frac{L}{3}$ 处的转轴 $O$ 以角速度 $\\omega$ 逆时针匀速转动，求棒两端开路电压 $U_A - U_B$（含正负号）。",
@@ -645,7 +645,7 @@
       "topic": "K13 动生电动势计算与导体两端电势高低判断",
       "error_type": "矢量叉乘速判失误 + 代值算术漏项",
       "prompt": "（1）QC6：匀强磁场 $\\vec{B}$ 垂直纸面向里，水平金属棒 $ab$（$a$ 左 $b$ 右）竖直向上平动，判开路高电势端；（2）E3：半径 $R=0.20\\,\\text{m}$ 半圆弧在 $B=0.50\\,\\text{T}$（向里）中绕端点 $A$ 以 $\\omega=10\\,\\text{rad/s}$ 顺时针转动，求 $U_A - U_B$。",
-      "user_attempt": "QC6 误选 B（$U_b > U_a$）；E3 等效直弦 $L=2R$、公式 $\\frac{1}{2}B\\omega(2R)^2$ 与负号 $U_B > U_A$ 均正确，但数值算出 $|U|=0.16\\,\\text{V}$（漏乘 $\\frac{1}{2}B\\omega = 2.5$）。",
+      "user_attempt": "QC6 误选 B（$U_b > U_a$）；E3 等效直弦 $L=2R$、公式 $\\frac{1}{2}B\\omega(2R)^2$ 与负号 $U_B > U_A$ 均正确，但数值算出 $|U|=0.16\\,\\text{V}$（漏乘 $\\frac{1}{2}B\\omega = 2.5$）。；D015 3 秒快检 6 复发：向上电流右侧棒向上平动误选 B（U_M - U_N < 0，正确为 A）。",
       "wrong_step": "① 速判 $\\vec{v}\\times\\vec{B}$ 时未固定手势顺序（四指先沿 $\\vec{v}$ 再弯向 $\\vec{B}$）；② E3 写出符号式后跳步口算，把 $(2R)^2=0.16$ 直接当成了最终结果。",
       "cause": "右手叉乘在限时速判时容易和左手定则或电子受力方向混淆；代入数字时省略中间展开步骤导致漏乘系数。",
       "first_step": "① 判电势高低只用统一右手动作：四指沿 $\\vec{v}$ 弯向 $\\vec{B}$，拇指直指电源**正极（高电势）**；② 符号式后面务必把每个数字完整写出一行再相乘。",
@@ -667,6 +667,40 @@
         "solution": [
           "1. 大小：$|U| = \\frac{1}{2}B\\omega(2R)^2 = \\frac{1}{2}\\times 0.40\\times 8.0\\times (0.50)^2 = 1.6\\times 0.25 = 0.40\\,\\text{V}$。",
           "2. 方向：$\\vec{v}$ 向上、$\\vec{B}$ 向外，右手定则得 $\\vec{v}\\times\\vec{B}$ 水平向右指向 $B$ 端，故 $U_B > U_A$，$U_A - U_B = -0.40\\,\\text{V}$。"
+        ]
+      }
+    },
+    {
+      "id": "ERR-21",
+      "title": "错题 21：动生电动势方向与 U_M - U_N 矛盾、远场极限漏二阶展开及积分结果残留 r（D015 E1/E2/M2）",
+      "simulated": false,
+      "source": "D015 练习 E1 / E2 / M2（2026-12-28）",
+      "topic": "K13 动生电动势计算与导体两端电势高低判断",
+      "error_type": "电源内部方向表述反号 + 泰勒展开阶数不足 + 定积分残留变量",
+      "prompt": "（1）E2：半圆环 MeN 算出 $\\mathcal{E}_{MN} = -\\frac{\\mu_0 I v}{2\\pi}\\ln\\frac{a+b}{a-b}$ 且 $U_M - U_N > 0$，写电动势方向；（2）M2：对 $U_O - U_A = \\frac{\\mu_0 I \\omega}{2\\pi}\\left(L + d\\ln\\frac{d}{d+L}\\right)$ 做 $d\\gg L$ 极限检验；（3）E1：定积分 $\\int_{a-L/2}^{a+L/2}\\frac{\\mu_0 I v}{2\\pi r}\\,dr$ 化简。",
+      "user_attempt": "（1）E2 电动势方向写成 $M\\to e\\to N$（与 $U_M > U_N$ 矛盾）；（2）M2 把 $\\ln\\frac{d}{d+L}$ 直接近似为 $0$ 得 $\\frac{\\mu_0 I \\omega L}{2\\pi}$；（3）E1 积分后分母多抄了积分变量 $r$（写成 $\\frac{\\mu_0 I v}{2\\pi r}\\ln\\frac{2a+L}{2a-L}$）。",
+      "wrong_step": "① 电源内部非静电力（电动势）方向永远指向**高电势端**，$U_M > U_N$ 必对应 $N\\to e\\to M$；② $d\\ln\\left(1+\\frac{L}{d}\\right)$ 是 $\\infty\\times 0$ 型，其一次项 $L$ 会与前面的 $L$ 抵消，必须展开至二阶 $\\frac{L}{d}-\\frac{L^2}{2d^2}$；③ 定积分算完后结果中绝不能残留积分哑元 $r$。",
+      "cause": "写方向时未与 $U_M - U_N$ 正负号交叉核对；做远场极限时只取 0 阶近似未检查物理量纲/极限行为（$d\\to\\infty$ 时磁场归零，电动势必归零）；Typst 录入时复制前式漏删 $r$。",
+      "first_step": "① 写完电动势方向后默念“电源内部：低电势 $\\to$ 高电势”核对 $U_M-U_N$；② 遇到 $L - d\\ln(1+L/d)$ 极限立刻用二阶展开 $\\ln(1+u)\\approx u - u^2/2$；③ 定积分结果扫一眼确认不含积分变量。",
+      "correction": [
+        "1. E2：$\\mathcal{E}_{MN} < 0$ 表示实际方向与 $M\\to N$ 相反，即由 $N\\to e\\to M$（指向高电势端 $M$），与 $U_M - U_N = +\\frac{\\mu_0 I v}{2\\pi}\\ln\\frac{a+b}{a-b} > 0$ 一致。",
+        "2. M2：$d\\gg L$ 时 $\\ln\\left(1+\\frac{L}{d}\\right)\\approx \\frac{L}{d}-\\frac{L^2}{2d^2}$，故 $L - d\\ln\\left(1+\\frac{L}{d}\\right)\\approx \\frac{L^2}{2d}$，$U_O - U_A \\approx \\frac{\\mu_0 I \\omega L^2}{4\\pi d} = \\frac{1}{2}B(d)\\omega L^2$。",
+        "3. E1：$U_M - U_N = -\\frac{\\mu_0 I v}{2\\pi}\\ln\\frac{2a+L}{2a-L}$（分母不含 $r$）。"
+      ],
+      "mastery": "未掌握",
+      "redo_dates": [
+        "2026-12-30",
+        "2027-01-06"
+      ],
+      "redo": {
+        "prompt": "已知某非均匀场动生电动势结果为 $\\mathcal{E}_{AB} = -\\frac{\\mu_0 I v}{2\\pi}\\ln\\frac{d+L}{d}$，请写出：（1）电动势实际方向（$A\\to B$ 还是 $B\\to A$）及 $U_A - U_B$ 的正负号；（2）对 $f(d) = L - d\\ln\\left(1+\\frac{L}{d}\\right)$ 求 $d\\gg L$ 时的主项。",
+        "hints": [
+          "提示 1：负号表示方向与积分路径 $A\\to B$ 相反，且电动势指向高电势端。",
+          "提示 2：把 $\\ln(1+u)$ 展开到 $u^2$ 项：$u - \\frac{u^2}{2}$。"
+        ],
+        "solution": [
+          "1. 电动势实际方向为 $B\\to A$，$A$ 端电势高，故 $U_A - U_B = +\\frac{\\mu_0 I v}{2\\pi}\\ln\\frac{d+L}{d} > 0$。",
+          "2. $f(d) \\approx L - d\\left(\\frac{L}{d} - \\frac{L^2}{2d^2}\\right) = \\frac{L^2}{2d}$。"
         ]
       }
     }
