@@ -1,632 +1,688 @@
 {
-  "day": "D011",
+  "kind": "day",
+  "doc_id": "calc-d011",
+  "title": "D011：有理分式 / 三角分式积分与不定积分盲测混刷",
   "date": "2026-12-27",
-  "title": "D011 · 有理分式/三角分式积分与不定积分盲测混刷",
-  "subject": "微积分（上）",
-  "phase": "P3",
-  "mode": "复习",
+  "mode": "复习模式（P3 积分阶段 · 第 3 天）",
   "duration": "90–120 分钟",
-  "knowledge_ids": ["K18", "K16", "K17"],
+  "goals": [
+    "5 分钟清扫 D010 的 3 类高频细节失误（ERR-23 降幂口算、ERR-24 凑微分系数倒置、ERR-25 换行丢负号与 Q4 漏 +C）",
+    "补齐笔记 4.4.1 缺口：打通有理分式四步流水线，掌握一次重根拆项与二次不可约分母的「配导数出 ln + 配方出 arctan」",
+    "补齐笔记 4.4.2 缺口：建立三角函数有理式三层选法（奇偶凑微分优先 → 对称配对 → 万能代换保底）",
+    "完成 5 道分层与真题盲测练习（含 2 道华工期末真题同源题），练成“去章节提示 3 秒定方法 + 2 秒求导验算”的肌肉记忆"
+  ],
+  "prerequisites": [
+    "K16 基本积分表与第一换元凑微分",
+    "K17 第二换元法（三角 / 根式 / 倒代换）与分部积分法"
+  ],
+  "completion_criteria": "独立完成 Q1–Q3 与 M1–M2，每道不定积分均写出 +C、核对换行正负号并完成 2 秒求导验算；同步练习册随机盲刷 6–8 道不定积分总复习题。",
+  "links": {
+    "knowledge": "../../知识清单.html",
+    "plan": "../../备考计划.html",
+    "errors": "../../错题本.html",
+    "prev_day": "../D010-2026-12-26/今日课程.html"
+  },
   "preferences": {
-    "theme": "light",
+    "theme": "dark",
     "palette": "mist",
-    "idle_remind_min": 2,
+    "idle_remind_min": 3,
     "idle_remind_continuous": true,
     "sound_presets": {
-      "nav": "marimba",
-      "success": "arcade",
-      "tap": "drop",
       "idle": "radar"
     }
   },
-  "prerequisites": [
-    "基本积分表与第一换元凑微分（K16）",
-    "三角代换、根式代换与分部积分（K17）"
-  ],
-  "goals": [
-    "5 分钟清扫 D010 的 3 类高频细节失误（降幂口算、凑微分系数、换行丢负号）与漏写 +C",
-    "打通有理分式四步流水线：假分式长除 → 部分分式拆分 → 二次分母配方拆 ln + arctan",
-    "掌握三角函数有理式的阶梯选法：奇偶凑微分优先，恒等配对次之，万能代换保底",
-    "通过 5 道混合盲测练习（含 2 道 SCUT 期末真题改编）练出“看题 3 秒定方法”的直觉"
-  ],
-  "review_points": [
-    "假分式必须先做多项式长除，化为“多项式 + 真分式”再拆分",
-    "二次不可约分母先配分子导数（出 ln），剩余常数项配方（出 arctan）",
-    "三角有理式别一上来就套万能代换；非用不可时牢记 dx = 2/(1+t²) dt",
-    "交卷三查：+C 写了没？上一行系数和负号抄对没？求导 2 秒能还原吗？"
-  ],
-  "completion_criteria": "完成全部 4 个单元卡片与 5 道盲测练习题，截图或附上手写照片发回批改，再从同步练习册不定积分总复习里随机盲刷 6–8 题。",
+  "map": {
+    "title": "D011 · 4 步通关路线",
+    "steps": [
+      {
+        "title": "错题热身",
+        "detail": "ERR-23～25 三连快检，5 分钟堵住细节失分"
+      },
+      {
+        "title": "有理分式（补 4.4.1）",
+        "detail": "假分式先除 → 覆盖法拆项 → 二次配方出 ln + arctan"
+      },
+      {
+        "title": "三角分式（补 4.4.2）",
+        "detail": "奇偶凑微分优先 → 对称配对 → 万能代换保底"
+      },
+      {
+        "title": "盲测雷达 + 真题混刷",
+        "detail": "去掉章节提示 3 秒选法，M1/M2 串联第四章收官"
+      }
+    ]
+  },
   "intro_dialogue": [
     {
       "role": "teacher",
-      "avatar": "🧑‍🏫",
-      "text": "欢迎来到 D011！昨天 D010 你把换元和分部的大骨架都啃下来了，但考场上真正拉开 80 分和 90+ 差距的，往往是**选法速度**和**计算细节**。",
+      "emoji": "👋",
+      "text": "欢迎来到第四章不定积分的收官日！昨天 D010 批改出来其实很提气：三角代换、多根号代换、循环分部这些大框架你全都打通了，丢的 3 道题全是临门一脚的细节冤枉分。",
       "cta": "今天怎么安排？"
     },
     {
       "role": "teacher",
-      "avatar": "🎯",
-      "text": "今天我们干三件事：① 5 分钟排掉昨天踩过的 3 个坑；② 拿下第四章最后一块拼图——**有理分式**和**三角分式**（K18）；③ 去掉章节标签，来一场**不定积分盲测混刷**，练出看题 3 秒定方向的肌肉记忆。"
+      "emoji": "🗺️",
+      "text": "今天我们先花 5 分钟把昨天那三个坑用快检焊死，然后顺手把笔记 4.4 里缺的两块硬货补齐（二次不可约分母的积分套路 + 三角分式奇偶快捷选法），最后做一次**去掉章节提示的盲测混刷**，直接对标华工期末考场。"
     }
   ],
   "units": [
     {
       "id": "U0",
-      "title": "热身排雷：5 分钟清扫 D010 三大失分点",
-      "knowledge_ids": ["K16", "K17"],
-      "cards": [
+      "title": "单元 0：错题热身——5 分钟清扫 D010 三大失分点（ERR-23～25）",
+      "explanation": [
         {
-          "card_id": "U0-C1",
-          "type": "concept",
-          "title": "昨天丢掉的 3 分，今天一分不放",
+          "title": "昨天丢掉的冤枉分，今天用「三查」一分不放",
           "board": [
             {
+              "label": "ERR-23 · cos²t 降幂不口算",
+              "content": "$$\\int \\cos^2 t\\,dt = \\int ==\\frac{1+\\cos 2t}{2}==\\,dt = \\frac{1}{2}t + \\frac{1}{4}\\sin 2t + C = \\frac{1}{2}(t + \\sin t\\cos t) + C$$",
               "step": 1,
-              "label": "ERR-23 · 降幂不口算",
-              "content": "错误写法：口算 $\\int \\cos^2 t\\,dt$ 写成符号错位或 $\\sin t$\n\n正确拆步：\n$$\\int \\cos^2 t\\,dt = \\int \\frac{1+\\cos 2t}{2}\\,dt = \\frac{t}{2} + \\frac{1}{4}\\sin 2t + C$$"
+              "accent": true
             },
             {
-              "step": 2,
-              "label": "ERR-24 · 凑微分看系数",
-              "content": "因为 $d(\\sqrt{1-t^2}) = \\frac{-t}{\\sqrt{1-t^2}}\\,dt$，所以：\n$$\\frac{2t\\,dt}{\\sqrt{1-t^2}} = -2\\,d\\big(\\sqrt{1-t^2}\\big)$$\n（绝不是 $-\\frac{1}{2}\\,d\\sqrt{1-t^2}$！）"
+              "label": "ERR-24 · 凑微分先算导数核系数",
+              "content": "因为 $d(\\sqrt{1-t^2}) = \\frac{-t}{\\sqrt{1-t^2}}\\,dt$，所以：\n$$\\frac{2t\\,dt}{\\sqrt{1-t^2}} = ==-2==\\,d(\\sqrt{1-t^2})$$\n分部展开时务必用**中括号**整体包住再分配外侧系数。",
+              "step": 2
             },
             {
-              "step": 3,
-              "label": "ERR-25 & Q4 · 换行核对 + 交卷三查",
-              "content": "1. **$+C$ 检查**：不定积分结果末尾必写 $+C$，对数必检查 $|u|$\n2. **换行核对**：指数负号（如 $-e^{-x}$）、分部第二项系数逐项对照上一行\n3. **2 秒求导**：写完默求一次导，立刻抓出系数翻倍或正负反了"
+              "label": "ERR-25 & Q4 · 交卷三查铁律",
+              "content": "1. 查 ==$+C$== 和对数绝对值 $|u|$\n2. 查换行抄写：指数负号（如 $-e^{-x}$）与外侧系数对照上一行\n3. 查 **2 秒求导验算**：默求一眼导数，立刻抓出翻倍或符号反了",
+              "step": 3
             }
           ],
           "dialogue": [
             {
               "role": "teacher",
-              "avatar": "🩺",
+              "emoji": "🩺",
               "board_step": 1,
-              "text": "昨天复盘 D010 发现一个好消息：你的核心思路其实是对的，丢分全在**手速快过脑子**。第一处是 $\\cos^2 t$ 积分，千万别跳步口算，老老实实把 ==$\\frac{1+\\cos 2t}{2}$== 写出来再积，系数 $\\frac{1}{4}$ 和 $2t$ 就稳了。",
+              "text": "先看昨天 Q1（ERR-23）：一路换元化到 $\\frac{1}{8}\\int \\cos^2 t\\,dt$ 全对，偏偏口算降幂把正号写反还把 $\\sin 2t$ 漏成 $\\sin t$。以后见到 $\\cos^2 t$，别省那 2 秒，把 $\\frac{1+\\cos 2t}{2}$ 写到纸上再积。",
               "cta": "第二个坑呢？"
             },
             {
               "role": "teacher",
-              "avatar": "🔎",
+              "emoji": "🔎",
               "board_step": 2,
-              "text": "第二处是根式凑微分：$\\sqrt{1-t^2}$ 求导分母自带 $2$，正好把分子 $2t$ 的 $2$ 约成 $-t$；如果你外面本来就有 $2t$，反推回去系数应该是 ==$-2$== 而不是 $-\\frac{1}{2}$。拿不准时，把右边的微分展开乘回去验一眼只要 1 秒。",
-              "cta": "第三个习惯？"
+              "text": "再看 Q5（ERR-24）：$\\sqrt{1-t^2}$ 求导分母自带一个 $2$，正好把分子 $2t$ 的 $2$ 约成 $-t$；所以反推凑 $\\frac{2t\\,dt}{\\sqrt{1-t^2}}$ 时，外面系数是 $-2$ 不是 $-\\frac{1}{2}$。而且分部展开一定要套中括号，免得第二项漏乘系数。",
+              "cta": "还有最后一个习惯"
             },
             {
               "role": "teacher",
-              "avatar": "✅",
+              "emoji": "✅",
               "board_step": 3,
-              "text": "第三处是昨天 Q4 漏了 $+C$、M1 换行把 $-e^{-x}$ 抄成 $-e^x$。从今天这道题开始，每做完一道不定积分就执行**交卷三查**：看 $+C$、对上一行负号系数、2 秒求导验算。"
+              "text": "最后是 Q4 漏了 $+C$、M1 换行把 $-e^{-x}$ 抄成了 $-e^x$。从今天起，每道不定积分收笔固定执行**交卷三查**：看 $+C$、对上一行负号、2 秒求导验算。接下来用 3 道 3 秒快检热个身！"
             }
-          ]
+          ],
+          "plain": "大框架已经稳了，现在专治“手速比脑子快”带来的系数、符号和 +C 扣分。",
+          "takeaway": "降幂先写公式，凑微分反乘验系数，收笔固定三查。"
         }
       ],
       "quick_checks": [
         {
-          "id": "QC0",
-          "qc_type": "choice",
-          "title": "3 秒热身快检",
-          "prompt": "把 $\\displaystyle\\int \\frac{2t}{\\sqrt{1-t^2}}\\,dt$ 凑成 $k\\,d(\\sqrt{1-t^2})$ 的形式，常数 $k$ 等于多少？",
-          "options": ["$-\\frac{1}{2}$", "$-2$", "$2$", "$-1$"],
+          "id": "QC0-1",
+          "title": "3 秒快检（ERR-23 复测）：cos²t 降幂积分",
+          "lead": "先热身第一枪！不跳步，选出 $\\int \\cos^2 t\\,dt$ 化回 $\\sin t\\cos t$ 后的正确结果：",
+          "prompt": "计算 $\\displaystyle\\int \\cos^2 t\\,dt =$ ？",
+          "options": [
+            "$\\frac{1}{2}t - \\frac{1}{4}\\sin t + C$",
+            "$\\frac{1}{2}t + \\frac{1}{2}\\sin t\\cos t + C$",
+            "$\\frac{1}{2}t - \\frac{1}{2}\\sin t\\cos t + C$",
+            "$\\frac{1}{2}t + \\frac{1}{4}\\sin t\\cos t + C$"
+          ],
           "answer": 1,
-          "explanation": "因为 $d(\\sqrt{1-t^2}) = \\frac{-2t}{2\\sqrt{1-t^2}}\\,dt = -\\frac{t}{\\sqrt{1-t^2}}\\,dt$，要凑出 $\\frac{2t}{\\sqrt{1-t^2}}\\,dt$，前面必须乘 $-2$。"
+          "explanation": "$\\cos^2 t = \\frac{1+\\cos 2t}{2}$，积分得 $\\frac{1}{2}t + \\frac{1}{4}\\sin 2t + C$；又 $\\sin 2t = 2\\sin t\\cos t$，故为 $\\frac{1}{2}t + \\frac{1}{2}\\sin t\\cos t + C$。",
+          "plain": "记住 cos² 是加号，sin² 才是减号；sin 2t 展开会多出一个 2，把 1/4 约成 1/2。"
+        },
+        {
+          "id": "QC0-2",
+          "title": "3 秒快检（ERR-24 复测）：根式凑微分系数",
+          "lead": "第二枪专治系数倒置，先在心里求一下右边导数再选：",
+          "prompt": "若 $\\displaystyle\\frac{2t\\,dt}{\\sqrt{1-t^2}} = k\\,d(\\sqrt{1-t^2})$，则常数 $k =$ ？",
+          "options": [
+            "$-\\frac{1}{2}$",
+            "$2$",
+            "$-2$",
+            "$-1$"
+          ],
+          "answer": 2,
+          "explanation": "因为 $d(\\sqrt{1-t^2}) = \\frac{-2t}{2\\sqrt{1-t^2}}\\,dt = -\\frac{t}{\\sqrt{1-t^2}}\\,dt$，两边同乘 $-2$ 才得到 $\\frac{2t\\,dt}{\\sqrt{1-t^2}}$。",
+          "plain": "右边求导只剩 -t/√(1-t²)，要变回 +2t，必须乘 -2。"
+        },
+        {
+          "id": "QC0-3",
+          "title": "3 秒快检（ERR-25 复测）：分部抄写防丢负号",
+          "lead": "最后一枪练火眼金睛，盯紧 $v = e^{-x}$ 的指数负号：",
+          "prompt": "对 $-\\displaystyle\\int \\ln(1+e^x)\\,d(e^{-x})$ 施展分部积分，第一步展开正确的是？",
+          "options": [
+            "$-e^x\\ln(1+e^x) + \\int \\frac{dx}{1+e^x}$",
+            "$-e^{-x}\\ln(1+e^x) + \\int \\frac{dx}{1+e^x}$",
+            "$-e^{-x}\\ln(1+e^x) - \\int \\frac{dx}{1+e^x}$",
+            "$e^{-x}\\ln(1+e^x) - \\int \\frac{dx}{1+e^x}$"
+          ],
+          "answer": 1,
+          "explanation": "按 $-\\int u\\,dv = -uv + \\int v\\,du$，其中 $v=e^{-x}$ 原样照抄进两项：$-e^{-x}\\ln(1+e^x) + \\int e^{-x}\\cdot\\frac{e^x}{1+e^x}\\,dx = -e^{-x}\\ln(1+e^x) + \\int \\frac{dx}{1+e^x}$。",
+          "plain": "把 v = e⁻ˣ 圈出来抄两遍，负号和指数一个都别漏。"
         }
       ]
     },
     {
       "id": "U1",
-      "title": "有理分式积分：四步流水线与二次配方",
-      "knowledge_ids": ["K18"],
-      "cards": [
+      "title": "单元 1：有理分式积分——四步流水线与二次配方补齐（K18）",
+      "explanation": [
         {
-          "card_id": "U1-C1",
-          "type": "concept",
-          "title": "任何有理分式，都能被拆成两种积木",
+          "title": "有理分式为什么不怕？它有一条 100% 走得通的流水线",
           "board": [
             {
-              "step": 1,
-              "label": "四步流水线总览",
-              "content": "遇到 $\\displaystyle\\int \\frac{P(x)}{Q(x)}\\,dx$，按固定顺序拆解，绝不乱碰：",
-              "diagrams": [
-                {
-                  "caption": "有理分式积分四步流水线",
-                  "svg": "<svg viewBox=\"0 0 680 220\" width=\"100%\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"有理分式积分四步流水线\"><defs><marker id=\"arr-u1\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"var(--accent)\"/></marker></defs><rect x=\"20\" y=\"24\" width=\"140\" height=\"72\" rx=\"12\" fill=\"var(--surface, transparent)\" stroke=\"var(--accent)\" stroke-width=\"2\"/><text x=\"90\" y=\"52\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"var(--ink)\">1. 看次数</text><text x=\"90\" y=\"74\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"var(--muted)\">分子≥分母先长除</text><line x1=\"160\" y1=\"60\" x2=\"188\" y2=\"60\" stroke=\"var(--accent)\" stroke-width=\"2\" marker-end=\"url(#arr-u1)\"/><rect x=\"192\" y=\"24\" width=\"144\" height=\"72\" rx=\"12\" fill=\"var(--surface, transparent)\" stroke=\"var(--accent)\" stroke-width=\"2\"/><text x=\"264\" y=\"52\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"var(--ink)\">2. 分解分母</text><text x=\"264\" y=\"74\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"var(--muted)\">一次幂 + 二次不可约</text><line x1=\"336\" y1=\"60\" x2=\"364\" y2=\"60\" stroke=\"var(--accent)\" stroke-width=\"2\" marker-end=\"url(#arr-u1)\"/><rect x=\"368\" y=\"24\" width=\"144\" height=\"72\" rx=\"12\" fill=\"var(--surface, transparent)\" stroke=\"var(--accent)\" stroke-width=\"2\"/><text x=\"440\" y=\"52\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"var(--ink)\">3. 拆部分分式</text><text x=\"440\" y=\"74\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"var(--muted)\">覆盖法/赋值求系数</text><line x1=\"512\" y1=\"60\" x2=\"540\" y2=\"60\" stroke=\"var(--accent)\" stroke-width=\"2\" marker-end=\"url(#arr-u1)\"/><rect x=\"544\" y=\"24\" width=\"116\" height=\"72\" rx=\"12\" fill=\"var(--surface, transparent)\" stroke=\"var(--accent)\" stroke-width=\"2\"/><text x=\"602\" y=\"52\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"var(--ink)\">4. 逐项积分</text><text x=\"602\" y=\"74\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"var(--muted)\">套标准底表 + C</text><line x1=\"602\" y1=\"96\" x2=\"602\" y2=\"124\" stroke=\"var(--border)\" stroke-width=\"1.5\"/><line x1=\"125\" y1=\"124\" x2=\"602\" y2=\"124\" stroke=\"var(--border)\" stroke-width=\"1.5\"/><line x1=\"125\" y1=\"124\" x2=\"125\" y2=\"140\" stroke=\"var(--border)\" stroke-width=\"1.5\"/><line x1=\"355\" y1=\"124\" x2=\"355\" y2=\"140\" stroke=\"var(--border)\" stroke-width=\"1.5\"/><line x1=\"575\" y1=\"124\" x2=\"575\" y2=\"140\" stroke=\"var(--border)\" stroke-width=\"1.5\"/><rect x=\"30\" y=\"142\" width=\"190\" height=\"56\" rx=\"10\" fill=\"none\" stroke=\"var(--border)\" stroke-width=\"1.5\" stroke-dasharray=\"4 3\"/><text x=\"125\" y=\"165\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"600\" fill=\"var(--ink)\">一次因式 A/(x-a)^k</text><text x=\"125\" y=\"185\" text-anchor=\"middle\" font-size=\"11\" fill=\"var(--muted)\">k=1 出 ln|x-a|，k≥2 出幂函数</text><rect x=\"245\" y=\"142\" width=\"220\" height=\"56\" rx=\"10\" fill=\"none\" stroke=\"var(--border)\" stroke-width=\"1.5\" stroke-dasharray=\"4 3\"/><text x=\"355\" y=\"165\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"600\" fill=\"var(--ink)\">二次不可约 (Ax+B)/(x²+px+q)</text><text x=\"355\" y=\"185\" text-anchor=\"middle\" font-size=\"11\" fill=\"var(--muted)\">分子配分母导数出 ln + 常数出 arctan</text><rect x=\"490\" y=\"142\" width=\"170\" height=\"56\" rx=\"10\" fill=\"none\" stroke=\"var(--border)\" stroke-width=\"1.5\" stroke-dasharray=\"4 3\"/><text x=\"575\" y=\"165\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"600\" fill=\"var(--ink)\">最后三查防翻车</text><text x=\"575\" y=\"185\" text-anchor=\"middle\" font-size=\"11\" fill=\"var(--muted)\">绝对值 |u| · 系数符号 · +C</text></svg>"
-                }
-              ]
+              "label": "第 1 步 · 假分式先化真",
+              "content": "若分子次数 $\\ge$ 分母次数，先做多项式除法（或分子配分母拆项）：\n$$\\frac{P(x)}{Q(x)} = \\text{多项式} + \\text{真分式}$$",
+              "step": 1
             },
             {
+              "label": "第 2 步 · 部分分式拆解规则",
+              "content": "- 一次 $k$ 重因式 $(x-a)^k$ $\\longrightarrow$ ==$\\frac{A_1}{x-a} + \\frac{A_2}{(x-a)^2} + \\cdots + \\frac{A_k}{(x-a)^k}$==\n- 二次不可约因式 $x^2+px+q$（$\\Delta<0$） $\\longrightarrow$ ==$\\frac{Mx+N}{x^2+px+q}$==",
               "step": 2,
-              "label": "拆分规则（记住这两条就够用）",
-              "content": "- 一次重因式 $(x-a)^k$：拆出 $k$ 项 $\\frac{A_1}{x-a} + \\frac{A_2}{(x-a)^2} + \\dots + \\frac{A_k}{(x-a)^k}$\n- 二次不可约因式 $x^2+px+q$（$\\Delta<0$）：分子配**一次式** $\\frac{Ax+B}{x^2+px+q}$"
+              "accent": true
             },
             {
-              "step": 3,
-              "label": "二次不可约分母的标准打法",
-              "content": "把分子拆成 **分母的导数** + **剩余常数**：\n$$\\frac{Ax+B}{x^2+px+q} = \\frac{A}{2}\\cdot\\frac{2x+p}{x^2+px+q} + \\frac{B - \\frac{Ap}{2}}{(x+\\frac{p}{2})^2 + (q-\\frac{p^2}{4})}$$\n- 前一项直接出 $\\ln(x^2+px+q)$（恒正可省绝对值）\n- 后一项直接出 $\\arctan$"
+              "label": "第 3 步 · 覆盖法 + 特值法秒求系数",
+              "content": "不必全展开解方程组！\n1. 对单根或重根**最高次项**，用**留数覆盖法**（遮住对应因式代入根）1 秒出数\n2. 剩下的系数靠比较**最高次幂系数**或代 $x=0$ 心算搞定",
+              "step": 3
             }
           ],
           "dialogue": [
             {
               "role": "teacher",
-              "avatar": "🧱",
+              "emoji": "🧱",
               "board_step": 1,
-              "text": "有理分式积分看着吓人，其实它是第四章里**最讲规矩**的题型——只要按黑板上的四步流水线走，**100% 都能积出来**。第一步最容易忘：如果分子次数 $\\ge$ 分母次数，必须先做 ==多项式长除== 化成真分式。",
-              "cta": "拆分怎么写不会漏项？"
+              "text": "有理分式看起来吓人，其实它是第四章最「讲道理」的一类——只要按流水线拆，理论上没有积不出来的。第一步最容易忘：只要分子次数大于等于分母次数，**先拆成多项式 + 真分式**，别直接设待定系数！",
+              "cta": "真分式怎么拆最不容易漏？"
             },
             {
               "role": "teacher",
-              "avatar": "🧩",
+              "emoji": "🧩",
               "board_step": 2,
-              "text": "拆分就看分母的因式：有 $(x-a)^k$ 就从 $1$ 次写到 $k$ 次，一个都不能省；有判别式 $\\Delta < 0$ 的二次因式 $x^2+px+q$，分子一定要设成 ==$Ax+B$==（不能只写常数 $A$）。求系数时，优先代入分母的根（**留数覆盖法**），剩下的再比较最高次系数或代 $x=0$，比硬展开快得多。",
-              "cta": "二次分母怎么积？"
+              "text": "两条铁律记死：分母有 $(x-a)^k$ 重根，就要从 1 次一路写到 $k$ 次，**不能只写最高次**；分母有拆不开的二次项 $x^2+px+q$，分子必须设成一次式 $Mx+N$，不能只写常数 $M$。",
+              "cta": "通分解方程好慢，有快招吗？"
             },
             {
               "role": "teacher",
-              "avatar": "⚡",
+              "emoji": "⚡",
               "board_step": 3,
-              "text": "遇到 $\\frac{Ax+B}{x^2+px+q}$ 别死记长公式，记动作就行：**先拿分子去配分母的导数 $2x+p$**，立刻拿到一个 $\\ln$；剩下的常数项，把分母配方成 $u^2+a^2$，立刻拿到一个 $\\arctan$。"
+              "text": "当然有！考场上千万别把整个多项式展开列三元方程组。先用**覆盖法**秒算单根和重根最高次项的系数，再瞅一眼 $x^2$ 最高次系数和 $x=0$，三五秒钟系数就全出来了。"
             }
-          ]
+          ],
+          "plain": "假分式先降次，真分式按根的阶数拆零件，算系数先用覆盖法抄近道。",
+          "analogy": "就像拆乐高：大块先掰开（长除），再按接口规格分堆（一次重根 / 二次不可约），最后逐块套基本积分表。",
+          "takeaway": "先看分子次数是否 ≥ 分母次数；算系数优先「覆盖法 + 最高次系数」。"
         },
         {
-          "card_id": "U1-E1",
-          "type": "example",
-          "title": "例题 E1：假分式 + 一次重根的完整演示",
-          "problem": "计算不定积分 $\\displaystyle\\int \\frac{x^3+1}{x(x-1)^2}\\,dx$。",
-          "source": "新编题（对应笔记 4.4.1）",
+          "title": "【补笔记 4.4.1 缺口】二次不可约分母的「两步拆分法」",
           "board": [
             {
-              "step": 1,
-              "label": "Step 1 · 假分式先化真分式",
-              "content": "分母展开：$x(x-1)^2 = x^3 - 2x^2 + x$（3 次，与分子同次！）\n$$\\frac{x^3+1}{x^3-2x^2+x} = 1 + \\frac{2x^2-x+1}{x(x-1)^2}$$"
+              "label": "目标结构",
+              "content": "遇到 $\\displaystyle\\int \\frac{Mx+N}{ax^2+bx+c}\\,dx$（其中 $\\Delta = b^2-4ac < 0$，分母拆不开）：",
+              "step": 1
             },
             {
+              "label": "步骤 A · 分子硬凑分母导数 → 出 ln",
+              "content": "分母导数为 $2ax+b$，把分子写成：\n$$Mx+N = k\\,(2ax+b) + r$$\n第一项直接套 $\\displaystyle\\int \\frac{du}{u} = ==\\ln(ax^2+bx+c)==$",
               "step": 2,
-              "label": "Step 2 · 部分分式拆分（覆盖法）",
-              "content": "设 $\\frac{2x^2-x+1}{x(x-1)^2} = \\frac{A}{x} + \\frac{B}{x-1} + \\frac{C}{(x-1)^2}$\n- 令 $x=0$：$A = \\frac{1}{(-1)^2} = 1$\n- 令 $x=1$：$C = \\frac{2-1+1}{1} = 2$\n- 比 $x^2$ 系数：$A + B = 2 \\implies B = 1$"
+              "accent": true
             },
             {
-              "step": 3,
-              "label": "Step 3 · 逐项积分 + 三查",
-              "content": "$$\\int \\left(1 + \\frac{1}{x} + \\frac{1}{x-1} + \\frac{2}{(x-1)^2}\\right)dx$$\n$$= x + \\ln|x| + \\ln|x-1| - \\frac{2}{x-1} + C$$"
+              "label": "步骤 B · 剩余常数项把分母配方 → 出 arctan",
+              "content": "将 $ax^2+bx+c$ 配方为 $a\\big[(x+p)^2 + q^2\\big]$，第二项直接套：\n$$\\int \\frac{du}{u^2+q^2} = ==\\frac{1}{q}\\arctan\\frac{u}{q}== + C$$",
+              "step": 3
             }
           ],
           "dialogue": [
             {
               "role": "teacher",
-              "avatar": "✏️",
+              "emoji": "🔧",
               "board_step": 1,
-              "text": "先看次数：分子 $x^3+1$ 是 3 次，分母 $x(x-1)^2$ 也是 3 次！千万别直接拆部分分式，先凑一个 $1$ 出来，把假分式降成真分式 $\\frac{2x^2-x+1}{x(x-1)^2}$。",
-              "cta": "怎么快速算 A, B, C？"
+              "text": "我翻了你的 4.4.1 笔记，里面只写了二次质因式拆成 $\\frac{Ax+B}{x^2+1}$，还没补上**分母带一次项**（比如 $x^2+2x+5$）怎么积。今天我们 1 分钟把它彻底补齐。",
+              "cta": "第一步怎么消掉分子的 x？"
             },
             {
               "role": "teacher",
-              "avatar": "⚡",
+              "emoji": "🎯",
               "board_step": 2,
-              "text": "通分后分子恒等 $2x^2-x+1 = A(x-1)^2 + Bx(x-1) + Cx$。代入 $x=0$ 秒出 $A=1$，代入 $x=1$ 秒出 $C=2$，最后盯一眼 $x^2$ 的系数 $A+B=2$，立刻得 ==$B=1$==，全程不用解三元方程组。",
-              "cta": "最后积出来注意什么？"
+              "text": "盯紧分子里的 $Mx$：分母 $ax^2+bx+c$ 的导数是 $2ax+b$，我们就**强行把分子配成“分母导数的倍数 + 一个剩余常数”**。前面那块天然凑成 $\\frac{du}{u}$，秒出 $\\ln$（而且 $\\Delta<0$ 恒正，连绝对值都省了）。",
+              "cta": "剩下的常数项怎么处理？"
             },
             {
               "role": "teacher",
-              "avatar": "🎯",
+              "emoji": "🏁",
               "board_step": 3,
-              "text": "注意最后一项 $\\int \\frac{2}{(x-1)^2}\\,dx = -\\frac{2}{x-1}$，负号别漏！两个对数都带上绝对值，补上 $+C$，收工。"
-            }
-          ]
-        },
-        {
-          "card_id": "U1-E2",
-          "type": "example",
-          "title": "例题 E2：二次不可约分母（配导数 + 配方）",
-          "problem": "计算不定积分 $\\displaystyle\\int \\frac{2x+3}{x^2+2x+5}\\,dx$。",
-          "source": "新编题（对应笔记 4.4.1）",
-          "board": [
-            {
-              "step": 1,
-              "label": "Step 1 · 判别式确认不可约",
-              "content": "分母 $x^2+2x+5$ 的 $\\Delta = 4 - 20 = -16 < 0$，无法实分解。\n分母导数为 $(x^2+2x+5)' = 2x+2$。"
-            },
-            {
-              "step": 2,
-              "label": "Step 2 · 分子拆成“导数 + 常数”",
-              "content": "$$\\frac{2x+3}{x^2+2x+5} = \\frac{2x+2}{x^2+2x+5} + \\frac{1}{(x+1)^2 + 2^2}$$"
-            },
-            {
-              "step": 3,
-              "label": "Step 3 · 一项出 ln，一项出 arctan",
-              "content": "$$\\int \\frac{d(x^2+2x+5)}{x^2+2x+5} + \\int \\frac{d(x+1)}{(x+1)^2+2^2}$$\n$$= \\ln(x^2+2x+5) + \\frac{1}{2}\\arctan\\frac{x+1}{2} + C$$"
+              "text": "剩下的分子只剩一个纯常数 $r$，把分母配方成 $(x+p)^2 + q^2$，直接套 $\\frac{1}{q}\\arctan\\frac{x+p}{q}$ 收工！记一句话：**先配导数出 $\\ln$，再配方出 $\\arctan$**。"
             }
           ],
-          "dialogue": [
-            {
-              "role": "teacher",
-              "avatar": "🧭",
-              "board_step": 1,
-              "text": "遇到二次分母先看 $\\Delta$：这里是 $-16 < 0$，说明不能因式分解。马上算出分母导数 $2x+2$。",
-              "cta": "然后怎么拆分子？"
-            },
-            {
-              "role": "teacher",
-              "avatar": "✂️",
-              "board_step": 2,
-              "text": "分子本来是 $2x+3$，正好拆成 $(2x+2) + 1$。前一块分子就是分母的导数，后一块顺手把分母配成 ==$(x+1)^2+2^2$==。",
-              "cta": "积分结果别漏系数！"
-            },
-            {
-              "role": "teacher",
-              "avatar": "💡",
-              "board_step": 3,
-              "text": "套 $\\int \\frac{du}{u^2+a^2} = \\frac{1}{a}\\arctan\\frac{u}{a}+C$，这里 $a=2$，外面的 ==$\\frac{1}{2}$== 千万别漏。因为 $x^2+2x+5 > 0$ 恒成立，对数里可以不写绝对值。"
-            }
-          ]
+          "plain": "二次拆不开的分母，结果永远是「一个 ln 加上一个 arctan」，分子配分母导数负责出 ln，剩下的常数配合分母配方负责出 arctan。",
+          "takeaway": "二次不可约分母口诀：分子配导数出 ln，常数项配方出 arctan。"
         }
       ],
       "pitfalls": [
         {
-          "title": "有理分式三大高频坑",
-          "plain": "① 假分式没先长除就直接待定系数，最后怎么配都不相等；② 重根 $(x-a)^2$ 只写了 $\\frac{A}{(x-a)^2}$ 漏了 $\\frac{B}{x-a}$；③ $\\int \\frac{du}{u^2+a^2}$ 忘记乘外面的 $\\frac{1}{a}$。",
-          "takeaway": "一查次数，二查重根项数，三查 arctan 外的 1/a。"
+          "title": "有理分式拆项两大高发翻车点",
+          "trap": "1. 把 $\\frac{1}{x(x-1)^2}$ 漏拆成 $\\frac{A}{x} + \\frac{B}{(x-1)^2}$（漏了 $\\frac{C}{x-1}$）；\n2. 看到分母是 $(x^2+1)$，分子顺手只设常数 $\\frac{B}{x^2+1}$，漏了 $Bx$。",
+          "fix": "拆完立刻数一眼**待定系数总个数 = 分母多项式总次数**：\n- $x(x-1)^2$ 是 3 次 $\\implies$ 必须有 $A, B, C$ 共 3 个系数；\n- $(x-1)(x^2+1)$ 是 3 次 $\\implies$ 必须设 $\\frac{A}{x-1} + \\frac{Bx+C}{x^2+1}$ 共 3 个系数。",
+          "dialogue": [
+            {
+              "role": "teacher",
+              "emoji": "🚨",
+              "text": "考场上一紧张，重根漏一次项、二次分母分子漏写 $x$ 这两个坑踩得最多。怎么 1 秒自查？",
+              "cta": "怎么查？"
+            },
+            {
+              "role": "teacher",
+              "emoji": "🧮",
+              "text": "数**待定系数个数**！真分式拆完后，待定系数的总数一定严格等于分母的最高次数。次数对不上，立刻就能发现漏了哪一项。"
+            }
+          ],
+          "plain": "待定系数总个数永远等于分母次数，写完拆项数一遍就能防漏。"
         }
       ],
       "quick_checks": [
         {
           "id": "QC1",
-          "qc_type": "choice",
-          "title": "部分分式拆分格式快检",
-          "prompt": "真分式 $\\displaystyle\\frac{x+5}{x(x-2)^2(x^2+4)}$ 拆成部分分式之和，共有几项（按标准实分式）？",
-          "options": ["3 项", "4 项", "5 项", "6 项"],
-          "answer": 1,
-          "explanation": "应拆为 $\\frac{A}{x} + \\frac{B}{x-2} + \\frac{C}{(x-2)^2} + \\frac{Dx+E}{x^2+4}$，共 4 项（5 个待定系数）。"
+          "title": "3 秒快检：部分分式设法查漏",
+          "lead": "先数分母总次数，再选出正确的部分分式展开形式：",
+          "prompt": "将真分式 $\\displaystyle\\frac{x^2+3}{x(x-1)^2(x^2+1)}$ 拆为部分分式，正确的设法是？",
+          "options": [
+            "$\\frac{A}{x} + \\frac{B}{(x-1)^2} + \\frac{Cx+D}{x^2+1}$",
+            "$\\frac{A}{x} + \\frac{B}{x-1} + \\frac{C}{(x-1)^2} + \\frac{D}{x^2+1}$",
+            "$\\frac{A}{x} + \\frac{B}{x-1} + \\frac{C}{(x-1)^2} + \\frac{Dx+E}{x^2+1}$",
+            "$\\frac{A}{x} + \\frac{Bx+C}{(x-1)^2} + \\frac{D}{x^2+1}$"
+          ],
+          "answer": 2,
+          "explanation": "分母总次数为 $1+2+2=5$，需要 5 个待定系数：$(x-1)^2$ 对应 $\\frac{B}{x-1}+\\frac{C}{(x-1)^2}$，不可约二次项 $x^2+1$ 对应 $\\frac{Dx+E}{x^2+1}$。",
+          "plain": "分母 5 次必须有 A,B,C,D,E 五个字母，一次重根从 1 次写到 2 次，二次不可约分子设一次式。"
         },
         {
           "id": "QC2",
-          "qc_type": "choice",
-          "title": "二次分母配方系数快检",
-          "prompt": "$\\displaystyle\\int \\frac{dx}{x^2+2x+5}$ 的正确结果是？",
+          "title": "3 秒快检：二次分母分子配导数",
+          "lead": "练一下刚才补齐的 4.4.1 缺口——分子该怎么拆？",
+          "prompt": "计算 $\\displaystyle\\int \\frac{2x+5}{x^2+2x+5}\\,dx$ 时，为了先出 $\\ln$ 再出 $\\arctan$，分子 $2x+5$ 应拆成？",
           "options": [
-            "$\\arctan\\frac{x+1}{2}+C$",
-            "$\\frac{1}{2}\\arctan\\frac{x+1}{2}+C$",
-            "$\\frac{1}{4}\\arctan\\frac{x+1}{4}+C$",
-            "$\\frac{1}{2}\\ln(x^2+2x+5)+C$"
+            "$(2x+2) + 3$",
+            "$(2x+5) + 0$",
+            "$2(x+2) + 1$",
+            "$(x+1) + (x+4)$"
           ],
-          "answer": 1,
-          "explanation": "$x^2+2x+5=(x+1)^2+2^2$，$a=2$，套公式得 $\\frac{1}{2}\\arctan\\frac{x+1}{2}+C$。"
+          "answer": 0,
+          "explanation": "分母 $x^2+2x+5$ 的导数是 $2x+2$，因此拆成 $(2x+2) + 3$：前项直接得 $\\ln(x^2+2x+5)$，后项配成 $\\frac{3}{(x+1)^2+2^2}$ 得 $\\frac{3}{2}\\arctan\\frac{x+1}{2}$。",
+          "plain": "盯住分母导数 2x+2，把 2x+5 硬拆成 (2x+2) + 3。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "E1",
+          "title": "例题 1：含重根有理分式——覆盖法 + 最高次系数秒算",
+          "source": "来自用户材料的改写（笔记 4.4.1 拆解例题升级为完整积分）",
+          "prompt": "求不定积分 $\\displaystyle\\int \\frac{x+2}{x(x-1)^2}\\,dx$。",
+          "opening": "分母是 $x(x-1)^2$（3 次真分式），这是你笔记 4.4.1 里的原模型。今天我们不用傻傻展开通分，示范怎么用「覆盖法 + 看 $x^2$ 系数」10 秒定出 $A,B,C$。",
+          "opening_emoji": "⚡",
+          "steps": [
+            {
+              "emoji": "1️⃣",
+              "board": "设 $\\displaystyle\\frac{x+2}{x(x-1)^2} = \\frac{A}{x} + \\frac{B}{x-1} + \\frac{C}{(x-1)^2}$，两边同乘 $x(x-1)^2$：\n$$x+2 = A(x-1)^2 + Bx(x-1) + Cx$$",
+              "talk": "分母 3 次，待定系数 $A, B, C$ 共 3 个，一个不少。",
+              "plain": "先按规则设好 3 项，去分母。"
+            },
+            {
+              "emoji": "🎯",
+              "board": "- 令 $x=0$：$2 = A(-1)^2 \\implies A = 2$\n- 令 $x=1$：$3 = C\\cdot 1 \\implies C = 3$\n- 比较 $x^2$ 系数：$0 = A + B \\implies B = -2$",
+              "talk": "看速度！代 $x=0$ 直接出 $A=2$，代 $x=1$ 直接出 $C=3$，再瞅一眼左边没有 $x^2$ 项，所以 $A+B=0$ 立刻出 $B=-2$，全程不用解方程组！",
+              "plain": "代两个根秒出 A 和 C，看 x² 系数秒出 B。"
+            },
+            {
+              "emoji": "✅",
+              "board": "$$\\int \\left(\\frac{2}{x} - \\frac{2}{x-1} + \\frac{3}{(x-1)^2}\\right)dx = 2\\ln|x| - 2\\ln|x-1| - \\frac{3}{x-1} + C = 2\\ln\\left|\\frac{x}{x-1}\\right| - \\frac{3}{x-1} + C$$",
+              "talk": "注意 $\\int \\frac{dx}{(x-1)^2} = -\\frac{1}{x-1}$，负号别抄丢！最后带上 $+C$ 和绝对值。",
+              "plain": "逐项套表，注意 (x-1)⁻² 积分出负号。"
+            }
+          ],
+          "check": "通分验算：$\\frac{2}{x} - \\frac{2}{x-1} + \\frac{3}{(x-1)^2} = \\frac{2(x-1)^2 - 2x(x-1) + 3x}{x(x-1)^2} = \\frac{x+2}{x(x-1)^2}$ ✓",
+          "boundaries": "覆盖法可直接用于**单根**与**重根的最高次项**；重根的低次项用比较最高次系数或代一个简单数（如 $x=2$）补齐即可。"
+        },
+        {
+          "id": "E2",
+          "title": "例题 2：二次不可约分母——配导数出 ln + 配方出 arctan",
+          "source": "新编题（补齐笔记 4.4.1 二次分母完整积分示范）",
+          "prompt": "求不定积分 $\\displaystyle\\int \\frac{3x+5}{x^2+2x+5}\\,dx$。",
+          "opening": "先判一下分母：$x^2+2x+5$ 的 $\\Delta = 4 - 20 < 0$，拆不开。按咱们刚补的两步口诀，先配分母导数 $2x+2$，再配方出 $\\arctan$。",
+          "opening_emoji": "🔧",
+          "steps": [
+            {
+              "emoji": "1️⃣",
+              "board": "分母导数 $(x^2+2x+5)' = 2x+2$，配分子：\n$$3x+5 = \\frac{3}{2}(2x+2) + 2$$",
+              "talk": "先把 $3x$ 写成 $\\frac{3}{2}(2x+2)$，多凑了个 $+3$，原来的 $+5$ 扣掉 $3$ 还剩 $+2$。顺手展开心算一遍：$3x+3+2=3x+5$，稳！",
+              "plain": "把 3x+5 写成 3/2 倍分母导数再加常数 2。"
+            },
+            {
+              "emoji": "2️⃣",
+              "board": "$$\\text{原式} = \\frac{3}{2}\\int \\frac{2x+2}{x^2+2x+5}\\,dx + 2\\int \\frac{dx}{(x+1)^2 + 2^2}$$",
+              "talk": "拆成两摊：左边分子就是分母导数，直接出 $\\ln$；右边把分母配成 $(x+1)^2+2^2$，正好套 $\\frac{1}{a}\\arctan\\frac{u}{a}$。",
+              "plain": "前项出 ln，后项把分母配成完全平方加常数。"
+            },
+            {
+              "emoji": "✅",
+              "board": "$$= \\frac{3}{2}\\ln(x^2+2x+5) + 2\\cdot\\frac{1}{2}\\arctan\\frac{x+1}{2} + C = \\frac{3}{2}\\ln(x^2+2x+5) + \\arctan\\frac{x+1}{2} + C$$",
+              "talk": "外面的 $2$ 和公式里的 $\\frac{1}{2}$ 刚好约掉，且 $x^2+2x+5$ 恒大于 0，对数里不用加绝对值。别忘了 $+C$！",
+              "plain": "套公式约分，写全 +C。"
+            }
+          ],
+          "check": "求导验算：$\\frac{3}{2}\\cdot\\frac{2x+2}{x^2+2x+5} + \\frac{1/2}{1+\\left(\\frac{x+1}{2}\\right)^2} = \\frac{3x+3}{x^2+2x+5} + \\frac{2}{(x+1)^2+4} = \\frac{3x+5}{x^2+2x+5}$ ✓",
+          "boundaries": "若分母首项系数 $a \\neq 1$（如 $2x^2+4x+5$），先把 $\\frac{1}{2}$ 提到积分号外再走这两步，能大幅减少分数算错。"
         }
       ],
       "exercises": [
         {
           "id": "Q1",
-          "title": "练习 Q1 · 一次 + 二次不可约混合拆分",
-          "ex_type": "calculation",
-          "source": "新编题（U1 同构训练）",
-          "knowledge_ids": ["K18"],
-          "prompt": "计算不定积分：\n$$\\int \\frac{x+2}{(x-1)(x^2+1)}\\,dx$$",
+          "type": "同构填步题",
+          "source": "新编题（K18 一次 + 二次不可约混合拆项）",
+          "prompt": "求不定积分 $\\displaystyle\\int \\frac{2x+3}{(x-1)(x^2+1)}\\,dx$。",
+          "comparison": "把 E1 的覆盖法拆项和 E2 的二次分母拆成 ln + arctan 拼在一起，分母 3 次设 3 个系数。",
           "hints": [
-            "先确认是真分式（分子 1 次 < 分母 3 次），设成 $\\frac{A}{x-1} + \\frac{Bx+C}{x^2+1}$。",
-            "令 $x=1$ 可秒得 $A=\\frac{3}{2}$；再比 $x^2$ 系数得 $A+B=0$，令 $x=0$ 得 $C$。",
-            "把 $\\frac{Bx+C}{x^2+1}$ 拆成两项：一项凑 $d(x^2+1)$ 出 $\\ln$，另一项直接出 $\\arctan x$。"
+            "提示 1：设 $\\frac{2x+3}{(x-1)(x^2+1)} = \\frac{A}{x-1} + \\frac{Bx+C}{x^2+1}$，先令 $x=1$ 秒出 $A=\\frac{5}{2}$。",
+            "提示 2：比较 $x^2$ 系数得 $A+B=0 \\implies B=-\\frac{5}{2}$；再令 $x=0$ 得 $3=A-C \\implies C=-\\frac{1}{2}$。"
           ],
-          "solution": "设 $\\frac{x+2}{(x-1)(x^2+1)} = \\frac{A}{x-1} + \\frac{Bx+C}{x^2+1}$，通分得：\n$$x+2 = A(x^2+1) + (Bx+C)(x-1)$$\n- 令 $x=1$：$3 = 2A \\implies A = \\frac{3}{2}$\n- 比较 $x^2$ 系数：$A+B = 0 \\implies B = -\\frac{3}{2}$\n- 令 $x=0$：$2 = A - C \\implies C = \\frac{3}{2} - 2 = -\\frac{1}{2}$\n\n于是：\n$$\\int \\left(\\frac{3/2}{x-1} - \\frac{3}{2}\\cdot\\frac{x}{x^2+1} - \\frac{1}{2}\\cdot\\frac{1}{x^2+1}\\right)dx$$\n$$= \\frac{3}{2}\\ln|x-1| - \\frac{3}{4}\\ln(x^2+1) - \\frac{1}{2}\\arctan x + C$$",
-          "check": "求导验算：$\\frac{3/2}{x-1} - \\frac{3}{4}\\cdot\\frac{2x}{x^2+1} - \\frac{1/2}{x^2+1} = \\frac{3(x^2+1)-(3x+1)(x-1)}{2(x-1)(x^2+1)} = \\frac{2x+4}{2(x-1)(x^2+1)} = \\frac{x+2}{(x-1)(x^2+1)}$，完全吻合！"
+          "solution": [
+            "1. 设 $\\frac{2x+3}{(x-1)(x^2+1)} = \\frac{A}{x-1} + \\frac{Bx+C}{x^2+1}$，去分母得 $2x+3 = A(x^2+1) + (Bx+C)(x-1)$。",
+            "2. 令 $x=1$ 得 $A=\\frac{5}{2}$；看 $x^2$ 系数得 $B=-\\frac{5}{2}$；令 $x=0$ 得 $3=\\frac{5}{2}-C \\implies C=-\\frac{1}{2}$。",
+            "3. 拆开积分：\n$$\\int \\left(\\frac{5/2}{x-1} - \\frac{5}{2}\\cdot\\frac{x}{x^2+1} - \\frac{1/2}{x^2+1}\\right)dx = \\frac{5}{2}\\ln|x-1| - \\frac{5}{4}\\ln(x^2+1) - \\frac{1}{2}\\arctan x + C$$",
+            "4. 2 秒求导验算：$\\frac{5/2}{x-1} - \\frac{5x/2+1/2}{x^2+1} = \\frac{5(x^2+1)-(5x+1)(x-1)}{2(x-1)(x^2+1)} = \\frac{2x+3}{(x-1)(x^2+1)}$ ✓"
+          ]
         },
         {
           "id": "Q2",
-          "title": "练习 Q2 · 含重根的有理分式",
-          "ex_type": "calculation",
-          "source": "新编题（U1 变式训练）",
-          "knowledge_ids": ["K18"],
-          "prompt": "计算不定积分：\n$$\\int \\frac{2x^2+x+1}{x(x+1)^2}\\,dx$$",
+          "type": "独立变式题",
+          "source": "来自用户材料的改写（华工 2019–2020-1 A 卷第 5 题同源）",
+          "prompt": "求不定积分 $\\displaystyle\\int (x+2)\\arctan x\\,dx$。",
+          "comparison": "华工真题经典套路：先分部消去 arctan x，得到有理假分式，再用“多项式 + 真分式”拆开积分。",
           "hints": [
-            "分子 2 次 < 分母 3 次，已是真分式；重根 $(x+1)^2$ 必须拆成 $\\frac{B}{x+1} + \\frac{C}{(x+1)^2}$。",
-            "令 $x=0$ 得 $A=1$；令 $x=-1$ 得 $-C = 2-1+1 = 2 \\implies C=-2$；比 $x^2$ 系数得 $B$。",
-            "积分 $\\int \\frac{-2}{(x+1)^2}\\,dx$ 时注意负负得正！"
+            "提示 1：按“反对幂三指”，把 $x+2$ 凑进微分：$d\\left(\\frac{1}{2}(x+2)^2\\right)$（或 $d\\left(\\frac{1}{2}x^2+2x\\right)$），分部后得到 $-\\frac{1}{2}\\int \\frac{(x+2)^2}{1+x^2}\\,dx$。",
+            "提示 2：把假分式拆开：$\\frac{x^2+4x+4}{1+x^2} = 1 + \\frac{4x}{1+x^2} + \\frac{3}{1+x^2}$，注意前面整体乘 $-\\frac{1}{2}$ 并合并 $\\arctan x$ 同类项。"
           ],
-          "solution": "设 $\\frac{2x^2+x+1}{x(x+1)^2} = \\frac{A}{x} + \\frac{B}{x+1} + \\frac{C}{(x+1)^2}$，通分得：\n$$2x^2+x+1 = A(x+1)^2 + Bx(x+1) + Cx$$\n- 令 $x=0$：$1 = A \\implies A = 1$\n- 令 $x=-1$：$2-1+1 = -C \\implies C = -2$\n- 比较 $x^2$ 系数：$A+B = 2 \\implies B = 1$\n\n逐项积分：\n$$\\int \\left(\\frac{1}{x} + \\frac{1}{x+1} - \\frac{2}{(x+1)^2}\\right)dx = \\ln|x| + \\ln|x+1| + \\frac{2}{x+1} + C$$",
-          "check": "求导验算：$\\frac{1}{x} + \\frac{1}{x+1} - \\frac{2}{(x+1)^2} = \\frac{(x+1)^2 + x(x+1) - 2x}{x(x+1)^2} = \\frac{2x^2+x+1}{x(x+1)^2}$，系数符号全对！"
+          "solution": [
+            "1. 分部积分（令 $u=\\arctan x$，$dv=(x+2)\\,dx = d\\left(\\frac{1}{2}(x+2)^2\\right)$）：\n$$\\text{原式} = \\frac{1}{2}(x+2)^2\\arctan x - \\frac{1}{2}\\int \\frac{(x+2)^2}{1+x^2}\\,dx$$",
+            "2. 假分式拆项：$\\frac{x^2+4x+4}{1+x^2} = 1 + \\frac{4x}{1+x^2} + \\frac{3}{1+x^2}$。",
+            "3. 逐项积分并合并：\n$$= \\frac{1}{2}(x+2)^2\\arctan x - \\frac{1}{2}\\bigl(x + 2\\ln(1+x^2) + 3\\arctan x\\bigr) + C$$\n$$= \\frac{x^2+4x+1}{2}\\arctan x - \\frac{1}{2}x - \\ln(1+x^2) + C$$",
+            "4. 求导验算：$(x+2)\\arctan x + \\frac{x^2+4x+1}{2(1+x^2)} - \\frac{1}{2} - \\frac{2x}{1+x^2} = (x+2)\\arctan x$ ✓"
+          ]
         }
       ]
     },
     {
       "id": "U2",
-      "title": "三角函数有理式：奇偶优先，万能代换保底",
-      "knowledge_ids": ["K18"],
-      "cards": [
+      "title": "单元 2：三角函数有理式——奇偶优先，恒等配对，万能代换保底（K18）",
+      "explanation": [
         {
-          "card_id": "U2-C1",
-          "type": "concept",
-          "title": "别一见三角就套万能代换！先走三阶梯",
+          "title": "【补笔记 4.4.2 缺口】别见三角就万能代换！三层选法阶梯",
           "board": [
             {
+              "label": "第 1 层（最优先）· 奇偶性直接凑微分",
+              "content": "把 $R(\\sin x, \\cos x)$ 做试探替换：\n- 含 $\\sin x$ **奇次幂**（$R(-\\sin x,\\cos x)=-R$）：凑 ==$d(\\cos x)$==，令 $u=\\cos x$\n- 含 $\\cos x$ **奇次幂**（$R(\\sin x,-\\cos x)=-R$）：凑 ==$d(\\sin x)$==，令 $u=\\sin x$\n- 同号偶次（$R(-\\sin x,-\\cos x)=R$）：上下同除 $\\cos^2 x$，凑 ==$d(\\tan x)$==，令 $u=\\tan x$",
               "step": 1,
-              "label": "三阶梯决策树",
-              "content": "万能代换虽万能，但容易把次数翻倍，所以一定要按阶梯选：",
-              "diagrams": [
-                {
-                  "caption": "三角有理式积分三阶梯选法",
-                  "svg": "<svg viewBox=\"0 0 680 235\" width=\"100%\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"三角函数有理式阶梯选法决策树\"><defs><marker id=\"arr-u2\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"var(--accent)\"/></marker></defs><rect x=\"220\" y=\"20\" width=\"240\" height=\"44\" rx=\"12\" fill=\"var(--surface, transparent)\" stroke=\"var(--accent)\" stroke-width=\"2\"/><text x=\"340\" y=\"47\" text-anchor=\"middle\" font-size=\"13.5\" font-weight=\"700\" fill=\"var(--ink)\">遇到 R(sin x, cos x) 积分</text><line x1=\"340\" y1=\"64\" x2=\"340\" y2=\"90\" stroke=\"var(--accent)\" stroke-width=\"1.8\"/><line x1=\"115\" y1=\"90\" x2=\"565\" y2=\"90\" stroke=\"var(--accent)\" stroke-width=\"1.8\"/><line x1=\"115\" y1=\"90\" x2=\"115\" y2=\"112\" stroke=\"var(--accent)\" stroke-width=\"1.8\" marker-end=\"url(#arr-u2)\"/><line x1=\"340\" y1=\"90\" x2=\"340\" y2=\"112\" stroke=\"var(--accent)\" stroke-width=\"1.8\" marker-end=\"url(#arr-u2)\"/><line x1=\"565\" y1=\"90\" x2=\"565\" y2=\"112\" stroke=\"var(--accent)\" stroke-width=\"1.8\" marker-end=\"url(#arr-u2)\"/><rect x=\"24\" y=\"116\" width=\"182\" height=\"96\" rx=\"12\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"1.8\"/><text x=\"115\" y=\"140\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"700\" fill=\"var(--accent)\">首选：奇偶凑微分</text><text x=\"115\" y=\"162\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"var(--ink)\">sin 奇次 → 凑 d(cos x)</text><text x=\"115\" y=\"180\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"var(--ink)\">cos 奇次 → 凑 d(sin x)</text><text x=\"115\" y=\"198\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"var(--muted)\">同偶次 → 凑 d(tan x)</text><rect x=\"249\" y=\"116\" width=\"182\" height=\"96\" rx=\"12\" fill=\"none\" stroke=\"var(--border)\" stroke-width=\"1.8\"/><text x=\"340\" y=\"140\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"700\" fill=\"var(--ink)\">次选：恒等/配对拆项</text><text x=\"340\" y=\"162\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"var(--ink)\">平方 → 降幂 / sec²-1</text><text x=\"340\" y=\"180\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"var(--ink)\">sin/(sin+cos) → 配对</text><text x=\"340\" y=\"198\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"var(--muted)\">1+cos x → 2cos²(x/2)</text><rect x=\"474\" y=\"116\" width=\"182\" height=\"96\" rx=\"12\" fill=\"none\" stroke=\"var(--border)\" stroke-width=\"1.8\" stroke-dasharray=\"5 3\"/><text x=\"565\" y=\"140\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"700\" fill=\"var(--ink)\">保底：万能代换</text><text x=\"565\" y=\"162\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"var(--ink)\">令 t = tan(x/2)</text><text x=\"565\" y=\"180\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"var(--ink)\">dx = 2/(1+t²) dt</text><text x=\"565\" y=\"198\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"var(--muted)\">化为有理分式稳杀</text></svg>"
-                }
-              ]
+              "accent": true
             },
             {
-              "step": 2,
-              "label": "保底武器：万能代换公式组",
-              "content": "令 $t = \\tan\\frac{x}{2}$（$-\\pi < x < \\pi$），则：\n$$\\sin x = \\frac{2t}{1+t^2},\\quad \\cos x = \\frac{1-t^2}{1+t^2},\\quad dx = \\frac{2}{1+t^2}\\,dt$$"
+              "label": "第 2 层（华工高频）· 线性对称配对法",
+              "content": "遇到 $\\displaystyle\\int \\frac{a\\sin x + b\\cos x}{c\\sin x + d\\cos x}\\,dx$：\n把分子配成 ==$A(\\text{分母}) + B(\\text{分母导数})$==，直接出 $Ax + B\\ln|\\text{分母}| + C$！",
+              "step": 2
+            },
+            {
+              "label": "第 3 层（保底大招）· 万能代换三件套",
+              "content": "上面两层都走不通（如 $\\frac{1}{a+b\\cos x}$ 或 $\\frac{1}{1+\\sin x+\\cos x}$），令 $t=\\tan\\frac{x}{2}$：\n$$\\sin x=\\frac{2t}{1+t^2},\\quad \\cos x=\\frac{1-t^2}{1+t^2},\\quad dx = ==\\frac{2}{1+t^2}\\,dt==$$",
+              "step": 3
             }
           ],
           "dialogue": [
             {
               "role": "teacher",
-              "avatar": "🪜",
+              "emoji": "🪜",
               "board_step": 1,
-              "text": "上次 ERR-20 记得吗？遇到 $\\cot^2 x$ 直接用 $\\csc^2 x - 1$ 一步秒杀，如果硬套万能代换就会写满半页纸。所以记住三阶梯：**① 先看奇偶能不能凑 $d(\\sin x)/d(\\cos x)/d(\\tan x)$；② 再看能不能恒等变形或对称配对；③ 都走不通，再请万能代换兜底**。",
-              "cta": "什么时候最适合万能代换？"
+              "text": "你的笔记 4.4.2 里只写了万能代换，但考场上万能代换其实是**最后才掏的保底工具**——因为一换完分母经常变 4 次，算到怀疑人生。先看第 1 层：只要 $\\sin x$ 或 $\\cos x$ 是奇次，抽一个出来凑微分，3 行就能出答案！",
+              "cta": "那分子分母都是 sin x 和 cos x 一次加减呢？"
             },
             {
               "role": "teacher",
-              "avatar": "🧰",
+              "emoji": "🤝",
               "board_step": 2,
-              "text": "只要分母出现**常数和一次 $\\sin x, \\cos x$ 混着加减**（比如 $2+\\cos x$、$1+\\sin x+\\cos x$），奇偶凑微分通常卡壳，这时直接请出 $t=\\tan\\frac{x}{2}$。唯一铁律：换完 $\\sin x, \\cos x$ 后，千万别忘了把 $dx$ 换成 ==$\\frac{2}{1+t^2}\\,dt$==！"
-            }
-          ]
-        },
-        {
-          "card_id": "U2-E3",
-          "type": "example",
-          "title": "例题 E3：万能代换经典母题",
-          "problem": "计算不定积分 $\\displaystyle\\int \\frac{dx}{2+\\cos x}$。",
-          "source": "新编题（对应笔记 4.4.2 经典例题）",
-          "board": [
-            {
-              "step": 1,
-              "label": "Step 1 · 代入万能代换",
-              "content": "令 $t = \\tan\\frac{x}{2}$，则 $\\cos x = \\frac{1-t^2}{1+t^2}$，$dx = \\frac{2}{1+t^2}\\,dt$：\n$$\\int \\frac{1}{2 + \\frac{1-t^2}{1+t^2}}\\cdot\\frac{2}{1+t^2}\\,dt = \\int \\frac{2}{2(1+t^2)+(1-t^2)}\\,dt$$"
-            },
-            {
-              "step": 2,
-              "label": "Step 2 · 化简并套 arctan 公式",
-              "content": "$$= \\int \\frac{2}{3+t^2}\\,dt = \\frac{2}{\\sqrt{3}}\\arctan\\frac{t}{\\sqrt{3}} + C$$"
-            },
-            {
-              "step": 3,
-              "label": "Step 3 · 回代原变量 x",
-              "content": "$$= \\frac{2}{\\sqrt{3}}\\arctan\\left(\\frac{\\tan\\frac{x}{2}}{\\sqrt{3}}\\right) + C$$"
-            }
-          ],
-          "dialogue": [
-            {
-              "role": "teacher",
-              "avatar": "⚙️",
-              "board_step": 1,
-              "text": "分母是 $2+\\cos x$，常数加一次余弦，直接上万能代换。看分子分母里的 $1+t^2$ 正好**一约而空**，爽吧？",
-              "cta": "分母整理完是什么？"
+              "text": "这就轮到第 2 层——华工真题特别爱考的**对称配对法**！比如 $\\frac{\\cos x}{\\sin x+\\cos x}$，把分子配成“分母本身 + 分母导数”，一行拆成常数加 $\\frac{du}{u}$，比万能代换快十倍。",
+              "cta": "什么时候才用万能代换？"
             },
             {
               "role": "teacher",
-              "avatar": "📐",
-              "board_step": 2,
-              "text": "$2+2t^2+1-t^2 = 3+t^2 = (\\sqrt{3})^2 + t^2$，直接出 $\\arctan$！别忘把分子上的 $2$ 和外面的 ==$\\frac{1}{\\sqrt{3}}$== 合起来。",
-              "cta": "最后一步别忘什么？"
-            },
-            {
-              "role": "teacher",
-              "avatar": "🔁",
+              "emoji": "🧰",
               "board_step": 3,
-              "text": "把 $t$ 换回 $\\tan\\frac{x}{2}$，加上 $+C$，干净利落。"
-            }
-          ]
-        },
-        {
-          "card_id": "U2-E4",
-          "type": "example",
-          "title": "例题 E4：比万能代换快 5 倍的「分子配对法」",
-          "problem": "计算不定积分 $\\displaystyle\\int \\frac{\\sin x}{\\sin x+\\cos x}\\,dx$。",
-          "source": "新编题（高频技巧型）",
-          "board": [
-            {
-              "step": 1,
-              "label": "Step 1 · 盯住分母与分母的导数",
-              "content": "分母：$D = \\sin x + \\cos x$\n分母导数：$D' = \\cos x - \\sin x$"
-            },
-            {
-              "step": 2,
-              "label": "Step 2 · 分子配成 D 与 D' 的线性组合",
-              "content": "$$\\sin x = \\frac{1}{2}(\\sin x + \\cos x) - \\frac{1}{2}(\\cos x - \\sin x) = \\frac{1}{2}D - \\frac{1}{2}D'$$"
-            },
-            {
-              "step": 3,
-              "label": "Step 3 · 一步拆开秒杀",
-              "content": "$$\\int \\frac{\\sin x}{\\sin x+\\cos x}\\,dx = \\frac{1}{2}\\int 1\\,dx - \\frac{1}{2}\\int \\frac{d(\\sin x+\\cos x)}{\\sin x+\\cos x}$$\n$$= \\frac{1}{2}x - \\frac{1}{2}\\ln|\\sin x+\\cos x| + C$$"
+              "text": "只有像 $\\frac{1}{2+\\cos x}$ 这种带常数项、前两层都够不着的时候，才请出万能代换 $t=\\tan\\frac{x}{2}$。而且还记得 D009 的 ERR-20 吗？**千万别把 $dx=\\frac{2}{1+t^2}\\,dt$ 漏乘了！**"
             }
           ],
-          "dialogue": [
-            {
-              "role": "teacher",
-              "avatar": "✨",
-              "board_step": 1,
-              "text": "这道题要是硬套万能代换，分母会出现三次多项式，算到怀疑人生。换个视角：只要看到 $\\frac{a\\sin x+b\\cos x}{c\\sin x+d\\cos x}$，就用**分子配对法**——把分子写成**分母**和**分母导数**的组合！",
-              "cta": "怎么配系数？"
-            },
-            {
-              "role": "teacher",
-              "avatar": "🎯",
-              "board_step": 2,
-              "text": "$D=\\sin x+\\cos x$，$D'=\\cos x-\\sin x$，一减就把 $\\cos x$ 消掉了：$D - D' = 2\\sin x$，所以 $\\sin x = ==\\frac{1}{2}(D - D')==$。",
-              "cta": "拆开之后直接积！"
-            },
-            {
-              "role": "teacher",
-              "avatar": "🚀",
-              "board_step": 3,
-              "text": "$\\frac{D}{D}=1$ 积出 $x$，$\\frac{D'}{D}$ 积出 $\\ln|D|$，两行结束战斗！这种题在期末计算大题或填空里遇到就是送分。"
-            }
-          ]
+          "plain": "三角分式就像打怪：能用奇偶凑微分秒杀的绝不配对，能配对秒杀的绝不用万能代换；真用万能代换时死盯 dx 因子。",
+          "takeaway": "一查奇偶凑微分，二查分子配分母导数，三才掏万能代换（必写 dx = 2/(1+t²) dt）。"
         }
       ],
       "pitfalls": [
         {
-          "title": "三角有理式两大避坑点",
-          "plain": "① 万能代换把 $\\sin x, \\cos x$ 换完后，顺手把 $dx$ 写成了 $dt$，漏掉了 $\\frac{2}{1+t^2}$；② 看到 $\\frac{\\sin x}{\\sin x+\\cos x}$ 或 $\\frac{1}{1+\\cos x}$ 直接硬上万能代换，算力白白翻倍。",
-          "takeaway": "能配对/倍角就不万能；用万能必写 dx = 2/(1+t²) dt。"
+          "title": "万能代换两大惨案：滥用 & 漏乘 dx 因子（呼应 ERR-20）",
+          "trap": "1. 见到 $\\cot^2 x$ 或 $\\frac{\\sin^3 x}{1+\\cos^2 x}$ 不看恒等式/奇偶性直接上万能代换，算出一堆高次多项式；\n2. 写了 $dx = \\frac{2}{1+t^2}\\,dt$，代入积分号时却只代了 $\\sin x, \\cos x$ 而把 $\\frac{2}{1+t^2}$ 弄丢。",
+          "fix": "1. $\\tan^2 x = \\sec^2 x - 1$、$\\cot^2 x = \\csc^2 x - 1$ 与奇偶凑微分永远排在万能代换前面；\n2. 万能代换动笔先把 $\\frac{2}{1+t^2}\\,dt$ 写在积分式最右端，然后与分母的 $(1+t^2)$ 约分。",
+          "dialogue": [
+            {
+              "role": "teacher",
+              "emoji": "⚠️",
+              "text": "D009 那道 ERR-20 就是一个活生生的例子：本来 $\\cot^2 x = \\csc^2 x - 1$ 一步秒杀，结果绕进万能代换还把 $\\frac{2}{1+t^2}$ 漏乘了。",
+              "cta": "以后怎么防住？"
+            },
+            {
+              "role": "teacher",
+              "emoji": "🛡️",
+              "text": "记住两个动作：第一，上万能代换前强制问自己 1 秒“能用平方恒等式或奇偶凑微分吗？”；第二，真要换元时，**先把 $\\cdot\\frac{2}{1+t^2}\\,dt$ 写下来**再填前面的分式。"
+            }
+          ],
+          "plain": "万能代换是保底不是首选；一旦选用，先写 dx 因子再化简。"
         }
       ],
       "quick_checks": [
         {
           "id": "QC3",
-          "qc_type": "choice",
-          "title": "三角选法 3 秒判断",
-          "prompt": "计算 $\\displaystyle\\int \\frac{\\cos x}{2\\sin x + \\cos x}\\,dx$，哪种起手最快？",
+          "title": "3 秒快检：三角分式最快切入点",
+          "lead": "别急着算，3 秒判断这道题该用三层阶梯里的哪一层：",
+          "prompt": "计算 $\\displaystyle\\int \\frac{\\sin^3 x}{1+\\cos^2 x}\\,dx$，最快最稳的第一步是？",
           "options": [
-            "万能代换 $t=\\tan(x/2)$",
-            "分子配成“分母与分母导数的线性组合”",
-            "分部积分",
-            "令 $u=\\sin x$"
+            "令 $t=\\tan\\frac{x}{2}$ 做万能代换",
+            "拆成 $\\int \\frac{1-\\cos^2 x}{1+\\cos^2 x}\\sin x\\,dx = -\\int \\frac{1-u^2}{1+u^2}\\,du$（$u=\\cos x$）",
+            "上下同除 $\\cos^2 x$ 凑 $d(\\tan x)$",
+            "直接分部积分"
           ],
           "answer": 1,
-          "explanation": "$\\frac{a\\sin x+b\\cos x}{c\\sin x+d\\cos x}$ 型一律优先分子配对 $A(2\\sin x+\\cos x)+B(2\\cos x-\\sin x)$，直接拆成常数与 $\\ln|$分母$|$。"
+          "explanation": "分子 $\\sin^3 x$ 是 $\\sin x$ 的奇次幂，抽一个 $\\sin x\\,dx = -d(\\cos x)$，剩下的 $\\sin^2 x = 1-\\cos^2 x$ 全变成 $\\cos x$，一步化为假分式 $\\frac{u^2-1}{u^2+1} = 1 - \\frac{2}{u^2+1}$ 秒出答案！",
+          "plain": "看到 sin 或 cos 奇数次，马上抽一个出来凑微分，3 行结束战斗。"
+        },
+        {
+          "id": "QC4",
+          "title": "3 秒快检：万能代换三件套核对",
+          "lead": "焊死 ERR-20 的教训，选出 $t=\\tan\\frac{x}{2}$ 对应的 $dx$：",
+          "prompt": "令 $t=\\tan\\frac{x}{2}$，则 $dx$ 等于？",
+          "options": [
+            "$\\frac{1}{1+t^2}\\,dt$",
+            "$\\frac{2}{1+t^2}\\,dt$",
+            "$\\frac{2t}{1+t^2}\\,dt$",
+            "$\\frac{2}{1-t^2}\\,dt$"
+          ],
+          "answer": 1,
+          "explanation": "由 $x = 2\\arctan t$ 直接求导得 $dx = \\frac{2}{1+t^2}\\,dt$。",
+          "plain": "记不住就用 x = 2 arctan t 现场求导，1 秒出来不会错。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "E3",
+          "title": "例题 3：华工真题核心步——对称配对法秒杀三角线性分式",
+          "source": "来自用户材料的改写（华工 2020–2021-1 A 卷第 12 题核心步骤）",
+          "prompt": "求不定积分 $\\displaystyle\\int \\frac{\\cos t}{\\sin t + \\cos t}\\,dt$。",
+          "opening": "这道积分就是华工 2020–2021-1 A 卷第 12 题换元后的核心关卡！如果硬用万能代换能写满半页纸，用「分母本身 + 分母导数」配对，两行就秒杀。",
+          "opening_emoji": "🤝",
+          "steps": [
+            {
+              "emoji": "1️⃣",
+              "board": "观察分母 $D = \\sin t + \\cos t$，其导数 $D' = \\cos t - \\sin t$。\n把两式相加正好消掉 $\\sin t$：\n$$\\cos t = \\frac{1}{2}\\bigl[(\\sin t + \\cos t) + (\\cos t - \\sin t)\\bigr]$$",
+              "talk": "看这个神奇的巧合：分母是 $\\sin t+\\cos t$，导数是 $\\cos t-\\sin t$，俩一加正好等于 $2\\cos t$！除以 $2$ 就把分子配出来了。",
+              "plain": "分母加分母导数刚好等于 2 cos t。"
+            },
+            {
+              "emoji": "2️⃣",
+              "board": "$$\\text{原式} = \\frac{1}{2}\\int \\left(1 + \\frac{\\cos t - \\sin t}{\\sin t + \\cos t}\\right)dt = \\frac{1}{2}\\int 1\\,dt + \\frac{1}{2}\\int \\frac{d(\\sin t + \\cos t)}{\\sin t + \\cos t}$$",
+              "talk": "拆成两项：第一项是常数 $1$，第二项分子刚好是分母的微分 $d(\\sin t+\\cos t)$！",
+              "plain": "前项积出 t，后项直接凑出 ln|sin t + cos t|。"
+            },
+            {
+              "emoji": "✅",
+              "board": "$$\\int \\frac{\\cos t}{\\sin t + \\cos t}\\,dt = \\frac{1}{2}t + \\frac{1}{2}\\ln|\\sin t + \\cos t| + C$$",
+              "talk": "两行出答案，记得绝对值和 $+C$！一会儿综合题 M1 里你还会再见到它。",
+              "plain": "收工，加绝对值和 +C。"
+            }
+          ],
+          "check": "求导验算：$\\frac{1}{2} + \\frac{1}{2}\\cdot\\frac{\\cos t - \\sin t}{\\sin t + \\cos t} = \\frac{2\\cos t}{2(\\sin t + \\cos t)} = \\frac{\\cos t}{\\sin t + \\cos t}$ ✓",
+          "boundaries": "若是 $\\int \\frac{\\sin t}{\\sin t + \\cos t}\\,dt$，用“分母减分母导数”：$\\sin t = \\frac{1}{2}[(\\sin t+\\cos t)-(\\cos t-\\sin t)]$，结果为 $\\frac{1}{2}t - \\frac{1}{2}\\ln|\\sin t+\\cos t| + C$。"
+        },
+        {
+          "id": "E4",
+          "title": "例题 4：万能代换标准示范——∫ dx / (2 + cos x)",
+          "source": "新编题（补齐笔记 4.4.2 万能代换完整计算例题）",
+          "prompt": "求不定积分 $\\displaystyle\\int \\frac{dx}{2 + \\cos x}$。",
+          "opening": "这里分母有常数 $2$ 加 $\\cos x$，既没法奇偶凑微分，也没法对称配对，正是请出万能代换 $t = \\tan\\frac{x}{2}$ 的标准场景。",
+          "opening_emoji": "🧰",
+          "steps": [
+            {
+              "emoji": "1️⃣",
+              "board": "令 $t = \\tan\\frac{x}{2}$，则 $\\cos x = \\frac{1-t^2}{1+t^2}$，$dx = \\frac{2}{1+t^2}\\,dt$。",
+              "talk": "第一步老规矩，先把 $\\cos x$ 和 $dx$ 一起写齐，绝不漏 $dx$ 的 $\\frac{2}{1+t^2}$。",
+              "plain": "写全万能代换公式和 dx。"
+            },
+            {
+              "emoji": "2️⃣",
+              "board": "$$\\text{原式} = \\int \\frac{1}{2 + \\frac{1-t^2}{1+t^2}}\\cdot\\frac{2}{1+t^2}\\,dt = \\int \\frac{2}{2(1+t^2) + (1-t^2)}\\,dt = \\int \\frac{2}{t^2 + 3}\\,dt$$",
+              "talk": "看！$(1+t^2)$ 乘进分母后，繁分式瞬间消干净，直接化简成最亲切的 $\\frac{2}{t^2+3}$！",
+              "plain": "把 1+t² 乘进分母去繁，整理出 t²+3。"
+            },
+            {
+              "emoji": "✅",
+              "board": "$$= \\frac{2}{\\sqrt{3}}\\arctan\\frac{t}{\\sqrt{3}} + C = \\frac{2}{\\sqrt{3}}\\arctan\\left(\\frac{1}{\\sqrt{3}}\\tan\\frac{x}{2}\\right) + C$$",
+              "talk": "套 $\\frac{1}{a}\\arctan\\frac{t}{a}$（这里 $a=\\sqrt{3}$），最后把 $t$ 换回 $\\tan\\frac{x}{2}$ 并补上 $+C$。",
+              "plain": "套 arctan 公式再把 t 回代为 tan(x/2)。"
+            }
+          ],
+          "check": "求导验算：$\\frac{2}{\\sqrt{3}}\\cdot\\frac{1}{1+\\frac{1}{3}\\tan^2\\frac{x}{2}}\\cdot\\frac{1}{2\\sqrt{3}}\\sec^2\\frac{x}{2} = \\frac{1}{3\\cos^2\\frac{x}{2}+\\sin^2\\frac{x}{2}} = \\frac{1}{2\\cos^2\\frac{x}{2}+1} = \\frac{1}{2+\\cos x}$ ✓",
+          "boundaries": "同理若分母是 $1+2\\cos x$，化简后分母为 $3-t^2$（带负号），这时应套对数公式 $\\frac{1}{2\\sqrt{3}}\\ln\\left|\\frac{\\sqrt{3}+t}{\\sqrt{3}-t}\\right|+C$。"
         }
       ],
       "exercises": [
         {
           "id": "Q3",
-          "title": "练习 Q3 · 万能代换消项实战",
-          "ex_type": "calculation",
-          "source": "新编题（U2 同构训练）",
-          "knowledge_ids": ["K18"],
-          "prompt": "计算不定积分：\n$$\\int \\frac{dx}{1+\\sin x+\\cos x}$$",
+          "type": "独立变式题",
+          "source": "新编题（K18 万能代换消二次项经典手感题）",
+          "prompt": "求不定积分 $\\displaystyle\\int \\frac{dx}{1 + \\sin x + \\cos x}$。",
+          "comparison": "与例题 4 同属万能代换标准题，但代入后分母里的 $t^2$ 会神奇抵消，计算极清爽。",
           "hints": [
-            "分母是常数 + 一次 $\\sin x$ + 一次 $\\cos x$，直接令 $t = \\tan\\frac{x}{2}$。",
-            "代入 $\\sin x=\\frac{2t}{1+t^2},\\cos x=\\frac{1-t^2}{1+t^2},dx=\\frac{2}{1+t^2}\\,dt$，通分后分母的 $t^2$ 会神奇抵消！",
-            "化简完只剩 $\\int \\frac{dt}{1+t}$，记得最后回代 $t=\\tan\\frac{x}{2}$ 并加绝对值和 $+C$。"
+            "提示 1：令 $t = \\tan\\frac{x}{2}$，代入 $\\sin x = \\frac{2t}{1+t^2}$、$\\cos x = \\frac{1-t^2}{1+t^2}$ 与 $dx = \\frac{2}{1+t^2}\\,dt$。",
+            "提示 2：把 $(1+t^2)$ 乘进分母：$(1+t^2) + 2t + (1-t^2) = 2(1+t)$，约掉 $2$ 后直接出 $\\ln$！"
           ],
-          "solution": "令 $t = \\tan\\frac{x}{2}$，则 $\\sin x = \\frac{2t}{1+t^2}$， $\\cos x = \\frac{1-t^2}{1+t^2}$， $dx = \\frac{2}{1+t^2}\\,dt$。\n\n代入原式：\n$$\\int \\frac{1}{1 + \\frac{2t}{1+t^2} + \\frac{1-t^2}{1+t^2}}\\cdot\\frac{2}{1+t^2}\\,dt = \\int \\frac{2}{(1+t^2)+2t+(1-t^2)}\\,dt$$\n$$= \\int \\frac{2}{2+2t}\\,dt = \\int \\frac{dt}{1+t} = \\ln|1+t| + C = \\ln\\left|1+\\tan\\frac{x}{2}\\right| + C$$",
-          "check": "求导验算：$\\frac{\\frac{1}{2}\\sec^2\\frac{x}{2}}{1+\\tan\\frac{x}{2}} = \\frac{1}{2\\cos^2\\frac{x}{2}+2\\sin\\frac{x}{2}\\cos\\frac{x}{2}} = \\frac{1}{1+\\cos x+\\sin x}$，精确还原！"
+          "solution": [
+            "1. 令 $t=\\tan\\frac{x}{2}$，则 $\\sin x=\\frac{2t}{1+t^2}$，$\\cos x=\\frac{1-t^2}{1+t^2}$，$dx=\\frac{2}{1+t^2}\\,dt$。",
+            "2. 代入化简：\n$$\\text{原式} = \\int \\frac{2}{(1+t^2) + 2t + (1-t^2)}\\,dt = \\int \\frac{2}{2(1+t)}\\,dt = \\int \\frac{dt}{1+t}$$",
+            "3. 积分并回代：\n$$= \\ln|1+t| + C = \\ln\\left|1 + \\tan\\frac{x}{2}\\right| + C$$",
+            "4. 求导验算：$\\frac{\\frac{1}{2}\\sec^2\\frac{x}{2}}{1+\\tan\\frac{x}{2}} = \\frac{1}{2\\cos^2\\frac{x}{2} + 2\\sin\\frac{x}{2}\\cos\\frac{x}{2}} = \\frac{1}{1+\\cos x+\\sin x}$ ✓"
+          ]
         }
       ]
     },
     {
       "id": "U3",
-      "title": "不定积分盲测雷达：去掉章节提示 3 秒定方法",
-      "knowledge_ids": ["K16", "K17", "K18"],
-      "cards": [
+      "title": "单元 3：不定积分盲测雷达——去掉章节提示 3 秒定方法（K16–K18 串联）",
+      "explanation": [
         {
-          "card_id": "U3-C1",
-          "type": "concept",
-          "title": "考场 4 步扫描雷达（不靠蒙）",
+          "title": "考场不写章节名：4 步「3 秒扫题决策树」",
           "board": [
             {
+              "label": "第 1 眼 · 拆项 / 恒等变形 / 凑微分",
+              "content": "能分子拆开、用 $\\tan^2 x=\\sec^2 x-1$ 或一眼凑出 $f(u)\\,du$ 的，**最先动手**（最快最不容易错）。",
               "step": 1,
-              "label": "第 1 扫：能直接凑微分或恒等变形吗？",
-              "content": "盯住“某块东西的导数是不是就在旁边”：\n- $x\\,dx \\to \\frac{1}{2}d(x^2)$、$\\frac{dx}{x} \\to d(\\ln x)$、$\\sec^2 x\\,dx \\to d(\\tan x)$\n- 先变形再积分（拆项、降幂、$\\tan^2 x = \\sec^2 x - 1$）"
+              "accent": true
             },
             {
-              "step": 2,
-              "label": "第 2 扫：有根式或特殊结构吗？",
-              "content": "- 含 $\\sqrt{a^2-x^2}$ / $\\sqrt{x^2\\pm a^2}$ 且凑不了微分 → **三角代换**\n- 含 $\\sqrt[n]{ax+b}$ → **根式代换** $t=\\sqrt[n]{ax+b}$\n- 含反三角 / 对数 / 指数×幂 / 指数×三角 → **分部积分**（反对幂指三）"
+              "label": "第 2 眼 · 盯三类标志性结构",
+              "content": "- 含 $\\sqrt{a^2\\pm x^2}, \\sqrt{x^2-a^2}, (x^2+a^2)^2$ $\\to$ **三角代换**\n- 含 $\\sqrt[n]{ax+b}$ 或多个同底根号 $\\to$ **根式代换**（设 $t=$ 根号）\n- 纯多项式分式 $\\to$ **有理分式四步**；三角分式 $\\to$ **奇偶 / 配对 / 万能**",
+              "step": 2
             },
             {
-              "step": 3,
-              "label": "第 3 扫：有理分式 / 三角分式兜底",
-              "content": "- 多项式分式 → 假分式长除 + 部分分式拆分\n- 三角分式 → 奇偶凑微分 → 分子配对/倍角 → 万能代换\n- **高阶加分招**：$e^{ax}[f(x)+\\frac{1}{a}f'(x)]$ 型 → **分部抵消**！"
+              "label": "第 3 眼 · 异类函数乘积上分部",
+              "content": "两类不同函数相乘且凑不出微分 $\\to$ 按 ==「反对幂三指」== 选 $u$ 分部积分；若内部含复合（如 $\\arcsin\\sqrt{x}$），先换元再分部。",
+              "step": 3
             }
           ],
           "dialogue": [
             {
               "role": "teacher",
-              "avatar": "📡",
+              "emoji": "📡",
               "board_step": 1,
-              "text": "平时按章节刷题很容易，因为标题已经剧透了方法；期末卷子可不会写“请用分部积分”。所以上考场先开**三扫雷达**：第一扫永远问自己——**能不能拆一拆、变一变，直接凑微分秒掉**？",
-              "cta": "凑不出来看什么？"
+              "text": "平时按章节刷题都很顺，一到期末卷子就容易发懵，因为卷子不会在题号旁边写“本题考分部积分”。所以我们用一套**3 秒扫题雷达**把第四章收成一张网。第一眼永远先看能不能直接拆项或凑微分。",
+              "cta": "凑不出来再看什么？"
             },
             {
               "role": "teacher",
-              "avatar": "🧭",
+              "emoji": "🔍",
               "board_step": 2,
-              "text": "第二扫看**特征部件**：看到根式想三角/根式代换；看到 $\\ln x, \\arctan x, e^x$ 和别的乘在一起，立刻想到 ==分部积分==（口诀“反对幂指三”，靠前的留在 $u$ 里求导，靠后的放进 $dv$ 里凑微分）。",
+              "text": "第二眼扫标志性外貌：根号平方找三角代换，纯根号找去根号代换，多项式分式和三角分式走今天刚练完的流水线。",
               "cta": "如果都不是呢？"
             },
             {
               "role": "teacher",
-              "avatar": "🔥",
+              "emoji": "🎯",
               "board_step": 3,
-              "text": "第三扫就是今天刚补齐的**有理分式**和**三角分式**流水线。另外再送你一个 SCUT 真题爱考的杀手锏——**分部抵消**，下一张真题例题马上演示！"
-            }
-          ]
-        },
-        {
-          "card_id": "U3-E5",
-          "type": "example",
-          "title": "例题 E5（SCUT 2017 级真题）：分部抵消一招制敌",
-          "problem": "计算不定积分 $\\displaystyle\\int e^{2x}(\\tan x + 1)^2\\,dx$。",
-          "source": "来自用户材料的改写（2017 级微积分（上）期末真题第 13 题）",
-          "board": [
-            {
-              "step": 1,
-              "label": "Step 1 · 展开并恒等变形",
-              "content": "$$(\\tan x + 1)^2 = (\\tan^2 x + 1) + 2\\tan x = \\sec^2 x + 2\\tan x$$\n原式化为：\n$$\\int e^{2x}\\sec^2 x\\,dx + \\int 2e^{2x}\\tan x\\,dx$$"
-            },
-            {
-              "step": 2,
-              "label": "Step 2 · 只对第一项做分部，坐等抵消",
-              "content": "对第一项凑 $d(\\tan x) = \\sec^2 x\\,dx$：\n$$\\int e^{2x}\\,d(\\tan x) = e^{2x}\\tan x - \\int \\tan x\\cdot 2e^{2x}\\,dx$$"
-            },
-            {
-              "step": 3,
-              "label": "Step 3 · 完美抵消出答案",
-              "content": "原式 $= \\left(e^{2x}\\tan x - \\int 2e^{2x}\\tan x\\,dx\\right) + \\int 2e^{2x}\\tan x\\,dx$\n$$= e^{2x}\\tan x + C$$"
+              "text": "第三眼看是不是不同类函数相乘（比如多项式乘 $\\arctan x$ 或 $\\ln x$），直接按「反对幂三指」分部！下一张卡片给你准备了一个交互盲测雷达，先测 6 道题练练第一反应。"
             }
           ],
-          "dialogue": [
-            {
-              "role": "teacher",
-              "avatar": "🎓",
-              "board_step": 1,
-              "text": "这道是华工 2017 级期末真题！乍一看 $e^{2x}(\\tan x+1)^2$ 很吓人，先别慌着换元，把平方展开：$\\tan^2 x + 1$ 立刻变成 ==$\\sec^2 x$==，也就是 $\\tan x$ 的导数！",
-              "cta": "两项都分部吗？"
-            },
-            {
-              "role": "teacher",
-              "avatar": "✋",
-              "board_step": 2,
-              "text": "千万**只分部第一项**！你看第一项是 $\\int e^{2x}\\,d(\\tan x)$，分部一次吐出来的 $-\\int 2e^{2x}\\tan x\\,dx$，跟第二项长得一模一样、符号相反！",
-              "cta": "直接约掉了？"
-            },
-            {
-              "role": "teacher",
-              "avatar": "🏆",
-              "board_step": 3,
-              "text": "直接抵消，答案就是 $e^{2x}\\tan x + C$！求导验算一下：$(e^{2x}\\tan x)' = 2e^{2x}\\tan x + e^{2x}\\sec^2 x = e^{2x}(\\tan x+1)^2$，漂亮极了。"
-            }
-          ]
+          "plain": "考场选法顺序：先凑微分/拆项 → 再看根号/分式特征 → 最后上分部积分。",
+          "takeaway": "一凑二换三分部，收笔固定做三查。"
         }
       ],
       "widgets": [
         {
-          "id": "W1",
-          "title": "交互训练：不定积分选法雷达模拟器",
-          "caption": "点击不同题型，3 秒自测首选方法、备选路径与防坑口诀",
-          "html": "<div class=\"d011-radar\" id=\"d011-radar-root\"><style>.d011-radar{font-family:inherit;color:var(--ink)}.d011-radar-sub{font-size:12.5px;color:var(--muted);margin:0 0 10px 0}.d011-pills{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}.d011-pill{border:1.5px solid var(--border);background:transparent;color:var(--ink);padding:6px 11px;border-radius:999px;font-size:12.5px;cursor:pointer;transition:all .15s ease;font-weight:500}.d011-pill:hover{border-color:var(--accent)}.d011-pill.active{background:var(--accent);color:#fff;border-color:var(--accent)}.d011-panel{border:1.5px solid var(--border);border-radius:12px;padding:12px 14px;display:grid;gap:8px;font-size:13px;line-height:1.55}.d011-row{display:flex;gap:8px;align-items:baseline}.d011-tag{flex:0 0 auto;font-size:11px;font-weight:700;padding:2px 8px;border-radius:6px;border:1px solid var(--accent);color:var(--accent)}.d011-tag.warn{border-color:var(--border);color:var(--muted)}.d011-expr{font-weight:700;font-size:14px;color:var(--accent);margin-bottom:2px}</style><p class=\"d011-radar-sub\">点击一个典型被积函数，练习在 3 秒内锁定「首选方法 → 备选方案 → 防翻车口诀」：</p><div class=\"d011-pills\" role=\"tablist\"></div><div class=\"d011-panel\" aria-live=\"polite\"></div></div><script>(function(){var root=document.getElementById('d011-radar-root');if(!root||root.dataset.init)return;root.dataset.init='1';var cases=[{label:'① 假分式 / 可分解分母',expr:'∫ (x³ + 1) / [x(x - 1)²] dx',first:'多项式长除化真分式 → 部分分式拆分（覆盖法求系数）',second:'若分母是二次不可约，先配方拆成“分子配导数(出 ln) + 常数(出 arctan)”',trap:'重根 (x-1)² 必须写满 A/(x-1) + B/(x-1)²，漏掉一次项会直接无解！'},{label:'② 含 √(1-x²) 根式',expr:'∫ dx / (1 + √(1 - x²))',first:'三角代换 x = sin t（dx = cos t dt），把根式直接消成 cos t',second:'若分子恰好有 x dx，立刻改用第一换元凑 d(1-x²)，比三角代换快 3 倍',trap:'换元结束后一定要画直角三角形回代原变量 x，并核对半角符号！'},{label:'③ 反三角 / 对数 × 幂函数',expr:'∫ (arctan x) / x² dx',first:'分部积分（反对幂指三）：把 arctan x 留在 u，把 1/x² dx 凑成 d(-1/x)',second:'分部后剩下的 1/[x(1+x²)] 用部分分式拆项，一次收尾',trap:'抄写 u·v - ∫ v du 时，换行务必核对负号与系数，别犯 ERR-25！'},{label:'④ 1 / (a + b cos x + c sin x)',expr:'∫ dx / (1 + sin x + cos x)',first:'万能代换 t = tan(x/2)，sin/cos 全化为 t 的有理分式',second:'若只有 1+cos x，直接用倍角 2cos²(x/2) 化 sec²(x/2) 更省事',trap:'千万别忘了 dx = 2/(1+t²) dt，也别忘了最后把 t 换回 tan(x/2)！'},{label:'⑤ e^(ax) × 三角组合',expr:'∫ e^(2x) (tan x + 1)² dx',first:'先展开恒等变形（tan²x+1 = sec²x），看出 [e^(2x) tan x] 的导数结构，部分分部直接抵消',second:'若无抵消结构（如 e^x sin x），连续两次分部积分移项解方程',trap:'不要把两项同时分部，否则来回打转！只分部容易降阶或凑导数的那一项。'}];var pillsEl=root.querySelector('.d011-pills');var panelEl=root.querySelector('.d011-panel');function render(idx){var c=cases[idx];pillsEl.querySelectorAll('.d011-pill').forEach(function(b,i){b.classList.toggle('active',i===idx);b.setAttribute('aria-selected',i===idx?'true':'false');});panelEl.innerHTML='<div class=\"d011-expr\">'+c.expr+'</div><div class=\"d011-row\"><span class=\"d011-tag\">首选</span><span>'+c.first+'</span></div><div class=\"d011-row\"><span class=\"d011-tag warn\">备选</span><span>'+c.second+'</span></div><div class=\"d011-row\"><span class=\"d011-tag warn\">防坑</span><span>'+c.trap+'</span></div>';}cases.forEach(function(c,i){var btn=document.createElement('button');btn.type='button';btn.className='d011-pill';btn.textContent=c.label;btn.addEventListener('click',function(){render(i);});pillsEl.appendChild(btn);});render(0);})();</script>",
+          "title": "交互实验：不定积分 3 秒选法盲测雷达",
+          "caption": "点击上方 6 道无章节提示的积分题，3 秒内选出你认为最快、最稳的首选方法。",
           "dialogue": [
             {
               "role": "teacher",
-              "avatar": "🕹️",
-              "text": "在进入最后两道真题盲测前，把这 5 个典型积分点一遍，脑子里先自己喊出首选方法，再对照面板上的防坑提示。"
+              "emoji": "🎮",
+              "text": "左边雷达里藏了 6 道打乱顺序的经典不定积分，没有任何章节标签。试着每道题**3 秒内**点选你的第一反应方法，看看首判命中率能到几分！",
+              "cta": "点完 6 题后怎么用？"
+            },
+            {
+              "role": "teacher",
+              "emoji": "💡",
+              "text": "如果哪一题第一反应偏了，重点读一下下方弹出的「为什么这样最快」，记住那个结构信号，再切下一张进入华工真题盲测实战。"
             }
-          ]
+          ],
+          "plain": "通过 6 道无标签积分题训练“看结构 3 秒定方法”的条件反射。",
+          "html": "<div class=\"d011-radar\" id=\"d011-radar-root\">\n  <style>\n    .d011-radar { font-family: inherit; color: var(--text); }\n    .d011-radar-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; font-size: 0.9rem; color: var(--muted); }\n    .d011-radar-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }\n    .d011-radar-tab { padding: 5px 10px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface); color: var(--text); cursor: pointer; font-size: 0.85rem; }\n    .d011-radar-tab.active { border-color: var(--accent); background: var(--accent-soft, rgba(79,119,170,0.16)); font-weight: 600; }\n    .d011-radar-tab.done { border-color: var(--ok, #2e8b57); }\n    .d011-radar-card { padding: 14px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface); margin-bottom: 12px; }\n    .d011-radar-expr { font-size: 1.05rem; font-weight: 600; margin: 4px 0 8px; color: var(--text); }\n    .d011-radar-hint { font-size: 0.85rem; color: var(--muted); }\n    .d011-radar-opts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-bottom: 10px; }\n    .d011-radar-opt { padding: 9px 10px; border-radius: 10px; border: 1px solid var(--border); background: var(--bg); color: var(--text); cursor: pointer; text-align: left; font-size: 0.88rem; transition: border-color .15s; }\n    .d011-radar-opt:hover { border-color: var(--accent); }\n    .d011-radar-opt.ok { border-color: var(--ok, #2e8b57); font-weight: 600; }\n    .d011-radar-opt.bad { border-color: var(--warn, #c94a4a); }\n    .d011-radar-fb { padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border); background: var(--bg); font-size: 0.88rem; line-height: 1.55; min-height: 54px; }\n  </style>\n  <div class=\"d011-radar-head\">\n    <span>去掉章节提示，3 秒锁定第一反应方法</span>\n    <span id=\"d011-radar-score\">已完成 0 / 6</span>\n  </div>\n  <div class=\"d011-radar-tabs\" id=\"d011-radar-tabs\"></div>\n  <div class=\"d011-radar-card\">\n    <div class=\"d011-radar-hint\" id=\"d011-radar-tag\">题目 1 / 6</div>\n    <div class=\"d011-radar-expr\" id=\"d011-radar-expr\"></div>\n    <div class=\"d011-radar-hint\">点击下方你认为最快、最稳的首选方法：</div>\n  </div>\n  <div class=\"d011-radar-opts\" id=\"d011-radar-opts\"></div>\n  <div class=\"d011-radar-fb\" id=\"d011-radar-fb\">先看一眼被积函数结构，再点一个按钮测测你的第一反应。</div>\n  <script>\n    (function() {\n      var root = document.getElementById('d011-radar-root');\n      if (!root) return;\n      var items = [\n        {\n          label: '题 1',\n          expr: '∫ (2x + 1) / (x² + 4) dx',\n          ans: 0,\n          why: '【直接拆项 + 凑微分】分母已经配方完成，把分子拆成 2x/(x²+4)（出 ln）和 1/(x²+4)（出 arctan）一步搞定，完全不需要部分分式或三角代换。'\n        },\n        {\n          label: '题 2',\n          expr: '∫ sin³x / (1 + cos²x) dx',\n          ans: 0,\n          why: '【奇偶凑微分】sin x 是奇次幂，拆出 sin x dx = -d(cos x)，剩下 sin²x = 1 - cos²x，令 u = cos x 秒变有理假分式，千万别上万能代换！'\n        },\n        {\n          label: '题 3',\n          expr: '∫ dx / [x(x - 1)²]',\n          ans: 3,\n          why: '【有理部分分式】真分式且分母含一次因式和重根，设 A/x + B/(x-1) + C/(x-1)²，用覆盖法先秒算 A、C，再代 x=2 或看 x² 系数出 B。'\n        },\n        {\n          label: '题 4',\n          expr: '∫ dx / (2 + cos x)',\n          ans: 3,\n          why: '【万能代换保底】分母是 a + b cos x（既无 sin x 奇次可凑，也不满足 tan x 偶次），直接令 t = tan(x/2)，别忘 dx = 2/(1+t²) dt。'\n        },\n        {\n          label: '题 5',\n          expr: '∫ (x + 2) arctan x dx',\n          ans: 2,\n          why: '【分部积分 + 假分式拆项】多项式乘反三角（“反对幂三指”），把 arctan x 留在 u，先分部再把假分式 (x+2)²/(1+x²) 拆成多项式 + 真分式。'\n        },\n        {\n          label: '题 6',\n          expr: '∫ dx / [x + √(1 - x²)]',\n          ans: 1,\n          why: '【三角代换 → 三角分式配对】含 √(1-x²)，先令 x = sin t 消去根号，化为 ∫ cos t / (sin t + cos t) dt，再用“分母本身 + 分母导数”配对秒解。'\n        }\n      ];\n      var methods = [\n        'A. 拆项 / 奇偶凑微分',\n        'B. 三角或根式代换',\n        'C. 分部积分（反对幂三指）',\n        'D. 部分分式 / 万能代换'\n      ];\n      var idx = 0;\n      var solved = {};\n      var tabsEl = root.querySelector('#d011-radar-tabs');\n      var tagEl = root.querySelector('#d011-radar-tag');\n      var exprEl = root.querySelector('#d011-radar-expr');\n      var optsEl = root.querySelector('#d011-radar-opts');\n      var fbEl = root.querySelector('#d011-radar-fb');\n      var scoreEl = root.querySelector('#d011-radar-score');\n\n      function updateScore() {\n        var cnt = Object.keys(solved).length;\n        var okCnt = Object.keys(solved).filter(function(k) { return solved[k]; }).length;\n        scoreEl.textContent = '已完成 ' + cnt + ' / ' + items.length + '（首判命中 ' + okCnt + '）';\n      }\n\n      function render() {\n        var it = items[idx];\n        tabsEl.innerHTML = '';\n        items.forEach(function(item, i) {\n          var b = document.createElement('button');\n          b.type = 'button';\n          b.className = 'd011-radar-tab' + (i === idx ? ' active' : '') + (solved[i] ? ' done' : '');\n          b.textContent = item.label + (solved[i] ? ' ✓' : '');\n          b.addEventListener('click', function() { idx = i; render(); });\n          tabsEl.appendChild(b);\n        });\n        tagEl.textContent = '盲测题 ' + (idx + 1) + ' / ' + items.length;\n        exprEl.textContent = it.expr;\n        optsEl.innerHTML = '';\n        methods.forEach(function(m, mi) {\n          var b = document.createElement('button');\n          b.type = 'button';\n          b.className = 'd011-radar-opt';\n          b.textContent = m;\n          b.addEventListener('click', function() {\n            var all = optsEl.querySelectorAll('.d011-radar-opt');\n            all.forEach(function(el) { el.classList.remove('ok', 'bad'); });\n            if (mi === it.ans) {\n              b.classList.add('ok');\n              if (!(idx in solved)) solved[idx] = true;\n              fbEl.textContent = '判断准确！' + it.why;\n            } else {\n              b.classList.add('bad');\n              all[it.ans].classList.add('ok');\n              if (!(idx in solved)) solved[idx] = false;\n              fbEl.textContent = '再想想更省力的路径：' + it.why;\n            }\n            updateScore();\n            renderTabsState();\n          });\n          optsEl.appendChild(b);\n        });\n        fbEl.textContent = '先看一眼被积函数结构，再点一个按钮测测你的第一反应。';\n        updateScore();\n      }\n\n      function renderTabsState() {\n        var bs = tabsEl.querySelectorAll('.d011-radar-tab');\n        bs.forEach(function(b, i) {\n          b.className = 'd011-radar-tab' + (i === idx ? ' active' : '') + (solved[i] ? ' done' : '');\n          b.textContent = items[i].label + (solved[i] ? ' ✓' : '');\n        });\n      }\n\n      render();\n    })();\n  </script>\n</div>"
         }
       ],
       "quick_checks": [
         {
-          "id": "QC4",
-          "qc_type": "choice",
-          "title": "真题盲测起手式快检",
-          "prompt": "看到 $\\displaystyle\\int \\frac{\\arctan x}{x^2}\\,dx$，第一步最顺手的是？",
+          "id": "QC5",
+          "title": "3 秒盲测快检（华工 2020–2021-1 A 卷第 11 题）",
+          "lead": "来一道真实华工期末考题测测雷达灵敏度——别急着三角代换，先看分子：",
+          "prompt": "计算 $\\displaystyle\\int \\frac{1-x}{\\sqrt{9-4x^2}}\\,dx$，最快最稳的第一步是？",
           "options": [
-            "令 $t = \\arctan x$ 直接换元",
-            "分部积分：把 $\\frac{1}{x^2}\\,dx$ 凑成 $d\\left(-\\frac{1}{x}\\right)$",
-            "把分母 $x^2$ 拆成部分分式",
-            "三角代换 $x = \\tan t$"
+            "直接令 $2x = 3\\sin t$ 做三角代换",
+            "拆成 $\\int \\frac{dx}{\\sqrt{9-4x^2}} - \\int \\frac{x\\,dx}{\\sqrt{9-4x^2}}$，前项套 $\\arcsin$、后项凑 $d(9-4x^2)$",
+            "分子分母同乘 $\\sqrt{9-4x^2}$ 化为有理分式",
+            "用分部积分把 $1-x$ 设为 $u$"
           ],
           "answer": 1,
-          "explanation": "按“反对幂指三”，$\\arctan x$ 排第一留在 $u$ 里求导变成有理式 $\\frac{1}{1+x^2}$，$\\frac{1}{x^2}\\,dx = d(-\\frac{1}{x})$，一步就化为有理分式积分！"
+          "explanation": "拆项最快：$\\int \\frac{dx}{\\sqrt{9-(2x)^2}} = \\frac{1}{2}\\arcsin\\frac{2x}{3}$，$-\\int \\frac{x\\,dx}{\\sqrt{9-4x^2}} = \\frac{1}{8}\\int \\frac{d(9-4x^2)}{\\sqrt{9-4x^2}} = \\frac{1}{4}\\sqrt{9-4x^2}$，两行出答案 $\\frac{1}{2}\\arcsin\\frac{2x}{3} + \\frac{1}{4}\\sqrt{9-4x^2} + C$！",
+          "plain": "有 √(a²-x²) 但分子是一次式时，先拆成“常数项出 arcsin + x 项凑微分”，比三角代换快得多。"
         }
       ]
     }
@@ -634,37 +690,44 @@
   "mixed_exercises": [
     {
       "id": "M1",
-      "title": "盲测实战 M1 · 根式 + 三角代换 + 倍角化简（SCUT 2017 级真题）",
-      "ex_type": "calculation",
-      "source": "来自用户材料的改写（2017 级微积分（上）期末真题第 12 题，已修正原扫描版答案正负号印误）",
-      "knowledge_ids": ["K17", "K18"],
-      "prompt": "计算不定积分（$|x|<1$）：\n$$\\int \\frac{dx}{1+\\sqrt{1-x^2}}$$",
+      "type": "跨单元综合盲测（华工真题）",
+      "source": "来自用户材料的改写（华工 2020–2021-1 A 卷第 12 题）",
+      "prompt": "求不定积分 $\\displaystyle\\int \\frac{dx}{x + \\sqrt{1-x^2}}$。",
+      "comparison": "K17 三角代换 + K18 三角分式对称配对的梦幻联动！做完务必把 $t$ 回代回 $x$ 并求导验算。",
       "hints": [
-        "看到 $\\sqrt{1-x^2}$ 且分子没有 $x\\,dx$，立刻用三角代换：令 $x = \\sin t$（$-\\frac{\\pi}{2}<t<\\frac{\\pi}{2}$），则 $\\sqrt{1-x^2}=\\cos t$。",
-        "代换后得到 $\\int \\frac{\\cos t}{1+\\cos t}\\,dt$，分子写成 $(1+\\cos t) - 1$ 拆开；再用 $1+\\cos t = 2\\cos^2\\frac{t}{2}$ 化出 $\\sec^2\\frac{t}{2}$。",
-        "积出 $t - \\tan\\frac{t}{2} + C$ 后，利用半角公式 $\\tan\\frac{t}{2} = \\frac{\\sin t}{1+\\cos t}$ 结合直角三角形回代原变量 $x$。"
+        "提示 1：看到 $\\sqrt{1-x^2}$，令 $x=\\sin t$，$t\\in\\left(-\\frac{\\pi}{2},\\frac{\\pi}{2}\\right)$，则 $dx=\\cos t\\,dt$，$\\sqrt{1-x^2}=\\cos t$。",
+        "提示 2：原式化为 $\\int \\frac{\\cos t}{\\sin t+\\cos t}\\,dt$（正是刚才的 E3！），用对称配对得 $\\frac{1}{2}t + \\frac{1}{2}\\ln|\\sin t+\\cos t| + C$，再把 $\\sin t=x, \\cos t=\\sqrt{1-x^2}, t=\\arcsin x$ 代回。"
       ],
-      "solution": "令 $x = \\sin t$（$-\\frac{\\pi}{2} < t < \\frac{\\pi}{2}$），则 $dx = \\cos t\\,dt$，$\\sqrt{1-x^2} = \\cos t$。\n\n代入原式并拆项：\n$$\\int \\frac{\\cos t}{1+\\cos t}\\,dt = \\int \\left(1 - \\frac{1}{1+\\cos t}\\right)dt = \\int \\left(1 - \\frac{1}{2\\cos^2\\frac{t}{2}}\\right)dt$$\n$$= t - \\int \\sec^2\\frac{t}{2}\\,d\\left(\\frac{t}{2}\\right) = t - \\tan\\frac{t}{2} + C$$\n\n由半角恒等式 $\\tan\\frac{t}{2} = \\frac{\\sin t}{1+\\cos t} = \\frac{x}{1+\\sqrt{1-x^2}}$（也等价于 $\\frac{1-\\sqrt{1-x^2}}{x}$），回代得：\n$$\\arcsin x - \\frac{x}{1+\\sqrt{1-x^2}} + C$$",
-      "solution_diagram": {
-        "caption": "x = sin t 直角三角形与半角回代示意图",
-        "svg": "<svg viewBox=\"0 0 420 210\" width=\"100%\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"x = sin t 直角三角形回代示意图\"><polygon points=\"56,168 256,168 256,52\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"2.2\" stroke-linejoin=\"round\"/><polyline points=\"240,168 240,152 256,152\" fill=\"none\" stroke=\"var(--muted)\" stroke-width=\"1.5\"/><path d=\"M 94,168 A 38,38 0 0 0 88.8,149\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"1.8\"/><text x=\"104\" y=\"159\" font-size=\"13\" font-weight=\"700\" fill=\"var(--accent)\">t</text><text x=\"142\" y=\"96\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"var(--ink)\">斜边 = 1</text><text x=\"276\" y=\"114\" font-size=\"13\" font-weight=\"700\" fill=\"var(--ink)\">对边 = x</text><text x=\"156\" y=\"190\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"var(--ink)\">邻边 = √(1 - x²)</text><rect x=\"292\" y=\"34\" width=\"110\" height=\"140\" rx=\"10\" fill=\"none\" stroke=\"var(--border)\" stroke-width=\"1.5\" stroke-dasharray=\"4 3\"/><text x=\"347\" y=\"60\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"var(--accent)\">半角回代</text><text x=\"347\" y=\"86\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"var(--ink)\">sin t = x</text><text x=\"347\" y=\"108\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"var(--ink)\">cos t = √(1-x²)</text><text x=\"347\" y=\"134\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"var(--muted)\">tan(t/2) =</text><text x=\"347\" y=\"154\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"var(--ink)\">sin t / (1+cos t)</text></svg>"
-      },
-      "check": "特别提醒：资料里原扫描 PDF 答案把中间的减号误印成了加号！用 $x=0$ 附近一查就知道：原被积函数在 $x=0$ 处值为 $\\frac{1}{2}$，而 $(\\arcsin x - \\frac{x}{1+\\sqrt{1-x^2}})'|_{x=0} = 1 - \\frac{1}{2} = \\frac{1}{2}$（若是加号则会算出 $\\frac{3}{2}$）。自己求导验算永远最靠谱！"
+      "solution": [
+        "1. 令 $x=\\sin t$，$t\\in\\left(-\\frac{\\pi}{2},\\frac{\\pi}{2}\\right)$，则 $dx=\\cos t\\,dt$，$\\sqrt{1-x^2}=\\cos t$。",
+        "2. 代入并对称配对：\n$$\\text{原式} = \\int \\frac{\\cos t}{\\sin t+\\cos t}\\,dt = \\frac{1}{2}\\int \\frac{(\\sin t+\\cos t)+(\\cos t-\\sin t)}{\\sin t+\\cos t}\\,dt$$\n$$= \\frac{1}{2}t + \\frac{1}{2}\\ln|\\sin t+\\cos t| + C$$",
+        "3. 回代原变量 $x$：\n$$\\int \\frac{dx}{x+\\sqrt{1-x^2}} = \\frac{1}{2}\\arcsin x + \\frac{1}{2}\\ln\\left|x+\\sqrt{1-x^2}\\right| + C$$",
+        "4. 求导验算：$\\frac{1}{2\\sqrt{1-x^2}} + \\frac{1 - \\frac{x}{\\sqrt{1-x^2}}}{2(x+\\sqrt{1-x^2})} = \\frac{x+\\sqrt{1-x^2} + \\sqrt{1-x^2}-x}{2\\sqrt{1-x^2}(x+\\sqrt{1-x^2})} = \\frac{1}{x+\\sqrt{1-x^2}}$ ✓"
+      ]
     },
     {
       "id": "M2",
-      "title": "盲测实战 M2 · 分部积分 + 有理分式联手（SCUT 2024–2025 A 卷同源）",
-      "ex_type": "calculation",
-      "source": "来自用户材料的改写（改编自 2024–2025-1 微积分 A 卷第 15 题核心原函数）",
-      "knowledge_ids": ["K17", "K18", "K16"],
-      "prompt": "计算不定积分：\n$$\\int \\frac{\\arctan x}{x^2}\\,dx$$",
+      "type": "跨单元综合盲测（华工真题）",
+      "source": "来自用户材料的改写（华工 2023–2024-1 A 卷第 12 题）",
+      "prompt": "已知 $f'(e^x) = xe^{-x}$，且 $f(1) = 0$，求不定积分 $\\displaystyle\\int f(x)\\,dx$。",
+      "comparison": "K16 凑微分 + 初值定常数（呼应 ERR-22）+ K17 两次分部积分（呼应 ERR-25 抄写三查），完美检验第四章综合硬实力。",
       "hints": [
-        "“反对幂指三”：把 $\\frac{1}{x^2}\\,dx$ 凑成 $d\\left(-\\frac{1}{x}\\right)$，保留 $\\arctan x$ 做分部积分。",
-        "分部后出现 $+\\int \\frac{dx}{x(1+x^2)}$，这是一个标准的有理真分式！",
-        "把 $\\frac{1}{x(1+x^2)}$ 裂项成 $\\frac{1}{x} - \\frac{x}{1+x^2}$（也可以直接分子写 $(1+x^2)-x^2$），一秒拆开积分。"
+        "提示 1：令 $t = e^x$（$x = \\ln t$），得 $f'(t) = \\frac{\\ln t}{t}$，即 $f'(x) = \\frac{\\ln x}{x}$；凑微分 $d(\\ln x)$ 求出 $f(x)$，再用 $f(1)=0$ 定常数。",
+        "提示 2：得到 $f(x) = \\frac{1}{2}(\\ln x)^2$ 后，对 $\\frac{1}{2}\\int (\\ln x)^2\\,dx$ 连续两次分部积分（把 $1\\,dx$ 凑成 $dx$），注意每次展开的负号和最后补 $+C$。"
       ],
-      "solution": "先做分部积分（$u=\\arctan x,\\; dv=\\frac{1}{x^2}\\,dx = d(-\\frac{1}{x})$）：\n$$\\int \\frac{\\arctan x}{x^2}\\,dx = -\\frac{\\arctan x}{x} - \\int \\left(-\\frac{1}{x}\\right)\\frac{1}{1+x^2}\\,dx = -\\frac{\\arctan x}{x} + \\int \\frac{dx}{x(1+x^2)}$$\n\n再对有理真分式巧妙裂项（$1 = (1+x^2) - x^2$）：\n$$\\int \\frac{(1+x^2)-x^2}{x(1+x^2)}\\,dx = \\int \\left(\\frac{1}{x} - \\frac{x}{1+x^2}\\right)dx = \\ln|x| - \\frac{1}{2}\\ln(1+x^2) + C$$\n\n合并得最终结果：\n$$-\\frac{\\arctan x}{x} + \\ln|x| - \\frac{1}{2}\\ln(1+x^2) + C$$",
-      "check": "求导验算：$-\\frac{\\frac{x}{1+x^2}-\\arctan x}{x^2} + \\frac{1}{x} - \\frac{x}{1+x^2} = \\frac{\\arctan x}{x^2} - \\frac{1}{x(1+x^2)} + \\frac{1}{x(1+x^2)} = \\frac{\\arctan x}{x^2}$，一字不差！"
+      "solution": [
+        "1. 令 $t=e^x$（$t>0$），则 $x=\\ln t$，得 $f'(t) = \\frac{\\ln t}{t}$，即 $f'(x) = \\frac{\\ln x}{x}$。",
+        "2. 凑微分求 $f(x)$：$f(x) = \\int \\frac{\\ln x}{x}\\,dx = \\int \\ln x\\,d(\\ln x) = \\frac{1}{2}(\\ln x)^2 + C_1$；代入 $f(1)=0$ 得 $0+C_1=0 \\implies f(x) = \\frac{1}{2}\\ln^2 x$。",
+        "3. 两次分部积分：\n$$\\int \\frac{1}{2}\\ln^2 x\\,dx = \\frac{1}{2}x\\ln^2 x - \\frac{1}{2}\\int x\\cdot\\frac{2\\ln x}{x}\\,dx = \\frac{1}{2}x\\ln^2 x - \\int \\ln x\\,dx$$\n$$= \\frac{1}{2}x\\ln^2 x - (x\\ln x - x) + C = \\frac{1}{2}x\\ln^2 x - x\\ln x + x + C$$",
+        "4. 求导验算：$\\frac{1}{2}\\ln^2 x + \\ln x - (\\ln x + 1) + 1 = \\frac{1}{2}\\ln^2 x = f(x)$ ✓"
+      ]
     }
+  ],
+  "review_points": [
+    "【交卷三查】不定积分收笔必查三件事：① 末尾 $+C$ 与对数 $|u|$；② 换行抄写的负号与外侧系数；③ 2 秒求导验算。",
+    "【有理分式四步】假分式先长除/拆项 → 按分母次数设部分分式（待定系数个数 = 分母次数）→ 覆盖法 + 最高次系数秒算系数 → 二次不可约分母「配导数出 $\\ln$ + 配方出 $\\arctan$」。",
+    "【三角分式三层】一查奇偶性直接凑微分，二查线性分式配「分母本身 + 分母导数」，三才掏万能代换 $t=\\tan\\frac{x}{2}$（必写 $dx=\\frac{2}{1+t^2}\\,dt$）。",
+    "【盲测雷达】去掉章节提示后：先看拆项/凑微分，再扫根号/分式特征，最后异类乘积按「反对幂三指」分部。",
+    "【今日收尾动作】完成本页 5 题后，从同步练习册第四章总复习题中随机盲抽 6–8 题手算计时，卡壳题拍图发我入错题本。"
   ]
 }
