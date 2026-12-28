@@ -1,1 +1,674 @@
-{"kind":"errors","doc_id":"scut-univ-physics-2-errors-v1","title":"大学物理（下）错题本","subject":"大学物理 III（二）· 4 学分","items":[{"id":"ERR-01","title":"错题 1：直棒延长线场强微元分母漏写平方（混成电势量纲）","simulated":false,"source":"D001 单元 1 独立变式题 V1（2026-12-14）","topic":"K01 连续带电体场强积分","error_type":"公式疏漏/未做极限检验","prompt":"一根长为 $L$、总电荷为 $Q$（$Q > 0$）的均匀带电细直棒沿 $x$ 轴放置在 $[0, L]$ 上，求 $x$ 轴延长线上点 $P(L+a, 0)$（$a > 0$）处的电场强度 $\\vec{E}$。","user_attempt":"取电场微元 $dE = \\frac{(Q/L)\\,dx}{4\\pi\\varepsilon_0 (L+a-x)}$，积分得 $E = \\frac{Q}{4\\pi\\varepsilon_0 L}\\ln\\left(1 + \\frac{L}{a}\\right)$。","wrong_step":"第一步写点电荷场强微元时，分母距离 $(L+a-x)$ 漏掉了平方，写成了 $1/r$ 而非 $1/r^2$，导致后续积出 $\\ln$ 形式（实际算成了电势 $U$ 的表达式）。","cause":"列微元公式时手快漏平方，且算完后未做 $a \\gg L$ 极限检验（2026-12-16 首次复做已彻底改掉漏平方，但积分前多带一个负号导致结果为负，且未补写极限检验，待 2026-12-20 二次复做清零）。","first_step":"先默念“场强平方反比、电势一次反比”，写下 $dE = \\frac{dq}{4\\pi\\varepsilon_0 r^2} = \\frac{(Q/L)\\,dx}{4\\pi\\varepsilon_0 (L+a-x)^2}$，再积分。","correction":["1. 电荷元 $dq = \\frac{Q}{L}\\,dx$，到 $P$ 点距离 $r = L+a-x$，所有微元场强均沿 $+x$ 轴，直接标量积分：","$$E = \\int_0^L \\frac{(Q/L)\\,dx}{4\\pi\\varepsilon_0 (L+a-x)^2} = \\frac{Q}{4\\pi\\varepsilon_0 L}\\left[\\frac{1}{L+a-x}\\right]_0^L = \\frac{Q}{4\\pi\\varepsilon_0 L}\\left(\\frac{1}{a} - \\frac{1}{L+a}\\right) = \\frac{Q}{4\\pi\\varepsilon_0 a(L+a)}$$","2. 方向沿 $+x$ 轴。极限检验：$a \\gg L$ 时 $E \\approx \\frac{Q}{4\\pi\\varepsilon_0 a^2}$，与点电荷一致。"],"mastery":"已掌握","redo_dates":["2026-12-16","2026-12-20"],"redo":{"prompt":"一根长为 $L$ 的细直棒沿 $x$ 轴放置在 $[0, L]$ 上，电荷线密度非均匀分布为 $\\lambda(x) = kx$（$k > 0$ 为常数）。求 $x$ 轴延长线上点 $P(L+a, 0)$（$a > 0$）处的电场强度大小，并检查量纲是否正确。","hints":["提示 1：先写电荷元 $dq = kx\\,dx$，注意分母是距离的平方 $(L+a-x)^2$。","提示 2：对分式 $\\frac{x}{(L+a-x)^2}$ 令 $u = L+a-x$（即 $x = L+a-u$，$dx = -du$），拆成两项再积分。"],"solution":["1. 写场强微元（分母带平方）：$$E = \\frac{k}{4\\pi\\varepsilon_0}\\int_0^L \\frac{x\\,dx}{(L+a-x)^2}$$","2. 令 $u = L+a-x$，当 $x=0$ 时 $u=L+a$，当 $x=L$ 时 $u=a$，$dx=-du$：","$$E = \\frac{k}{4\\pi\\varepsilon_0}\\int_a^{L+a} \\frac{(L+a)-u}{u^2}\\,du = \\frac{k}{4\\pi\\varepsilon_0}\\left[-\\frac{L+a}{u} - \\ln u\\right]_a^{L+a}$$","3. 代入上下限化简：$$E = \\frac{k}{4\\pi\\varepsilon_0}\\left(\\frac{L}{a} - \\ln\\frac{L+a}{a}\\right)$$方向沿 $+x$ 轴。","4. **量纲与极限检验**：$[k] = \\text{C/m}^2$，括号内无量纲，整体量纲 $\\frac{\\text{C/m}^2}{\\varepsilon_0} = \\text{N/C}$ 正确；当 $a \\gg L$ 时用 $\\ln(1+t)\\approx t - t^2/2$，得 $E \\approx \\frac{kL^2/2}{4\\pi\\varepsilon_0 a^2} = \\frac{Q_{\\text{总}}}{4\\pi\\varepsilon_0 a^2}$！"]}},{"id":"ERR-02","title":"错题 2：圆环轴线场强求极值时链式求导漏乘系数 2","simulated":false,"source":"D001 跨单元混合题 M2（2026-12-14）","topic":"K01 连续带电体场强积分 / 微积分求极值","error_type":"计算失误","prompt":"半径为 $R$、总电荷为 $Q$（$Q > 0$）的均匀带电细圆环，求其轴线上距环心 $x$ 处（$x > 0$）的电场强度 $E(x)$，并求 $E(x)$ 取得最大值的位置 $x_m$。","user_attempt":"正确求出 $E_z = \\frac{Qx}{4\\pi\\varepsilon_0 (R^2+x^2)^{3/2}}$；求导得 $\\frac{\\partial E_z}{\\partial x} = \\frac{4Q\\pi\\varepsilon_0(R^2+x^2)^{3/2} - 6Qx^2\\pi\\varepsilon_0\\sqrt{R^2+x^2}}{16\\pi^2\\varepsilon_0^2(R^2+x^2)^3} = 0$，解得 $x = \\sqrt{2}R$。","wrong_step":"对分母 $4\\pi\\varepsilon_0(R^2+x^2)^{3/2}$ 求导时，只算了 $4\\pi\\varepsilon_0 \\cdot \\frac{3}{2}(R^2+x^2)^{1/2} \\cdot x = 6\\pi\\varepsilon_0 x\\sqrt{R^2+x^2}$，漏乘了内层 $(R^2+x^2)' = 2x$ 中的系数 $2$（正确系数应为 $4 \\times \\frac{3}{2} \\times 2 = 12$）。","cause":"未先提取常系数 $\\frac{Q}{4\\pi\\varepsilon_0}$ 就直接用商的求导法则，式子冗长导致链式法则内层系数 $2$ 遗漏。","first_step":"求极值前先把所有正的物理常数提到求导号外，只对最简函数 $f(x) = x(R^2+x^2)^{-3/2}$ 求导并令其等于 $0$。","correction":["1. 提出常数 $\\frac{Q}{4\\pi\\varepsilon_0} > 0$，只需使 $f(x) = x(R^2+x^2)^{-3/2}$ 导数为零：","$$f'(x) = (R^2+x^2)^{-3/2} + x\\cdot\\left(-\\frac{3}{2}\\right)(R^2+x^2)^{-5/2}\\cdot(2x) = (R^2+x^2)^{-5/2}\\left[(R^2+x^2) - 3x^2\\right] = 0$$","2. 解得 $R^2 - 2x^2 = 0 \\implies x_m = \\frac{R}{\\sqrt{2}}$（考虑两侧则为 $\\pm\\frac{R}{\\sqrt{2}}$）。"],"mastery":"已掌握","redo_dates":["2026-12-16","2026-12-20"],"redo":{"prompt":"已知某对称带电体轴线上场强表达式为 $E(x) = \\frac{Cx}{(R^2 + x^2)^{5/2}}$（$C > 0, R > 0$ 为常数，$x > 0$）。请先提取常系数，求 $E(x)$ 取得极大值的位置 $x_m$。","hints":["提示 1：丢掉常系数 $C$，只对 $f(x) = x(R^2+x^2)^{-5/2}$ 用乘积求导法则。","提示 2：注意 $\\left[(R^2+x^2)^{-5/2}\\right]' = -\\frac{5}{2}(R^2+x^2)^{-7/2}\\cdot(2x)$，$-\\frac{5}{2} \\times 2 = -5$。"],"solution":["1. 只对 $f(x) = x(R^2+x^2)^{-5/2}$ 求导：","$$f'(x) = (R^2+x^2)^{-5/2} - 5x^2(R^2+x^2)^{-7/2} = (R^2+x^2)^{-7/2}\\left[(R^2+x^2) - 5x^2\\right] = 0$$","2. 由 $R^2 - 4x^2 = 0$ 得 $x_m = \\frac{R}{2}$。"]}},{"id":"ERR-03","title":"错题 3：均匀实心球内分段求电势时积分上下限写反（0 到 r 误代 r 到 R）","simulated":false,"source":"D003 单元 2 同构填步题 A2（2026-12-16）","topic":"K03 场强路径积分法与分段求电势","error_type":"方法/边界条件失误","prompt":"真空中半径为 $R$、总电荷为 $Q$（$Q>0$）的均匀带电绝缘实心球，取无穷远为电势零点。已知球内场强 $E(r)=\\frac{Qr}{4\\pi\\varepsilon_0 R^3}$、球外电势 $U(r)=\\frac{Q}{4\\pi\\varepsilon_0 r}$，求球内任一点（$r<R$）电势 $U(r)$ 及比值 $U(0)/U(R)$。","user_attempt":"写为 $U(r) = \\frac{Q}{4\\pi\\varepsilon_0 R} + \\int_0^r \\frac{Qr}{4\\pi\\varepsilon_0 R^3}\\,dr = \\frac{Q(2R^2 + r^2)}{8\\pi\\varepsilon_0 R^3}$，进而算出 $U(0)/U(R)=1$。","wrong_step":"球内段路径积分把上下限写成了 $\\int_0^r$（从球心积到 $r$），而不是按路径 $r \\to R \\to \\infty$ 写 $\\int_r^R$。结果导致 $U(r)$ 随 $r$ 增大反而升高（违反正电荷场强向外、电势应向外降低），且在 $r=R$ 处与球外电势不连续。","cause":"未把路径拆成“从待求点 $r$ 一路走到零点 $\\infty$”的顺序（$r \\to R \\to \\infty$），也未在算完后做 $r=R$ 连续性检验和 $-\\frac{dU}{dr}=E(r)$ 微分检验。","first_step":"先画出径向路径 $r \\to R \\to \\infty$，严格按“下限=待求点、上限=零点”写下 $U(r) = \\int_r^R E_{\\text{内}}(r')\\,dr' + \\int_R^{\\infty} E_{\\text{外}}(r')\\,dr'$。","correction":["1. 沿路径 $r \\to R \\to \\infty$ 分段积分：","$$U(r) = \\int_r^R \\frac{Qr'}{4\\pi\\varepsilon_0 R^3}\\,dr' + \\int_R^{\\infty} \\frac{Q}{4\\pi\\varepsilon_0 r'^2}\\,dr' = \\frac{Q(R^2 - r^2)}{8\\pi\\varepsilon_0 R^3} + \\frac{Q}{4\\pi\\varepsilon_0 R} = \\frac{Q}{8\\pi\\varepsilon_0 R}\\left(3 - \\frac{r^2}{R^2}\\right)$$","2. 令 $r=0$ 得 $U(0)=\\frac{3Q}{8\\pi\\varepsilon_0 R}$，故 $U(0)/U(R) = \\frac{3}{2} = 1.5$。","3. **双检验**：$r=R$ 时 $U_{\\text{内}}(R)=\\frac{Q}{4\\pi\\varepsilon_0 R}=U_{\\text{外}}(R)$（连续）；$-\\frac{dU}{dr} = \\frac{Qr}{4\\pi\\varepsilon_0 R^3} = E_{\\text{内}}(r)$（符号与大小全对）。"],"mastery":"已掌握","redo_dates":["2026-12-18","2026-12-20"],"redo":{"prompt":"衔接 D002 非均匀球体：半径为 $R$ 的绝缘实心球体电荷体密度 $\\rho(r) = Ar$（$A>0$），已知球内场强 $E_{\\text{内}}(r)=\\frac{Ar^2}{4\\varepsilon_0}$、球外场强 $E_{\\text{外}}(r)=\\frac{AR^4}{4\\varepsilon_0 r^2}$。取无穷远为电势零点，求球内任一点（$r<R$）的电势 $U(r)$ 及比值 $U(0)/U(R)$，并做连续性与负导数检验。","hints":["提示 1：先标路径 $r \\to R \\to \\infty$，写 $U(r) = \\int_r^R \\frac{Ar'^2}{4\\varepsilon_0}\\,dr' + \\int_R^{\\infty} \\frac{AR^4}{4\\varepsilon_0 r'^2}\\,dr'$（注意下限是 $r$、上限是 $R$！）。","提示 2：第一段积出 $\\frac{A(R^3-r^3)}{12\\varepsilon_0}$，第二段积出 $\\frac{AR^3}{4\\varepsilon_0}$，通分合并后立刻代入 $r=R$ 和求 $-\\frac{dU}{dr}$ 检验。"],"solution":["1. **分段路径积分**：$$U(r) = \\int_r^R \\frac{Ar'^2}{4\\varepsilon_0}\\,dr' + \\int_R^{\\infty} \\frac{AR^4}{4\\varepsilon_0 r'^2}\\,dr' = \\frac{A(R^3 - r^3)}{12\\varepsilon_0} + \\frac{AR^3}{4\\varepsilon_0} = \\frac{A}{12\\varepsilon_0}(4R^3 - r^3)$$","2. **比值**：$U(0) = \\frac{AR^3}{3\\varepsilon_0}$，$U(R) = \\frac{AR^3}{4\\varepsilon_0}$，故 $\\frac{U(0)}{U(R)} = \\frac{4}{3}$。","3. **双检验**：$r=R$ 处 $U_{\\text{内}}(R)=\\frac{3AR^3}{12\\varepsilon_0}=\\frac{AR^3}{4\\varepsilon_0}=U_{\\text{外}}(R)$（连续）；$-\\frac{dU}{dr}=\\frac{Ar^2}{4\\varepsilon_0}=E_{\\text{内}}(r)$（完全吻合）。"]}},{"id":"ERR-04","title":"错题 4：三板双侧接地时对中板列静电平衡漏掉外侧两板电场，误推 q₁ = q₂","simulated":false,"source":"D004 单元 1 独立变式题 V1（2026-12-17）","topic":"K04 静电平衡、导体接地与静电屏蔽","error_type":"概念/方法混淆","prompt":"三块面积均为 $S$ 的平行大导体板 $A、B、C$ 依次放置，间距分别为 $d_{AB}=d$、$d_{BC}=3d$。两侧 $A、C$ 均接地，中间 $B$ 板孤立带总电荷 $+Q$（$Q>0$）。求 $B$ 板左右两表面电量 $q_1、q_2$、板间场强 $E_1、E_2$ 及 $B$ 板电势 $U_B$。","user_attempt":"写出 $q_1+q_2=Q$ 后，对 $B$ 板列静电平衡方程 $\\frac{q_1}{2\\varepsilon_0}-\\frac{q_2}{2\\varepsilon_0}=0$ 得 $q_1=q_2=\\frac{1}{2}Q$，与后续正确写出的 $E_1 d_{AB}=E_2 d_{BC}$ 冲突导致卡壳。","wrong_step":"写 $B$ 板内部场强为零时，只计入了 $B$ 板自身两个表面（$q_1、q_2$），漏掉了 $A$ 板右表面（$-q_1$）和 $C$ 板左表面（$-q_2$）在 $B$ 板内部产生的电场。","cause":"忽略了其余带电面对导体内部电场的贡献。实际上 $A_{\\text{右}}(-q_1)$ 与 $B_{\\text{左}}(+q_1)$、$B_{\\text{右}}(+q_2)$ 与 $C_{\\text{左}}(-q_2)$ 各自成对抵消，$B$ 板内部场强恒为 $0$（恒等式），不能给出 $q_1=q_2$；决定左右分配比例的唯一方程是双侧接地等势差方程 $E_1 d_1 = E_2 d_2$。","first_step":"先定最外侧清零与相对面等量异号，写出电荷守恒 $q_1+q_2=Q$，紧接着直接列电势降落方程 $U_B-U_A=U_B-U_C \\implies E_1 d_{AB}=E_2 d_{BC}$。","correction":["1. $A、C$ 接地，故 $A$ 左与 $C$ 右表面电荷均为 $0$；设 $B$ 左右表面为 $q_1、q_2$，则 $A$ 右为 $-q_1$，$C$ 左为 $-q_2$，且 $q_1+q_2=Q$。","2. 两侧匀强场强为 $E_1=\\frac{q_1}{\\varepsilon_0 S}$（向左）、$E_2=\\frac{q_2}{\\varepsilon_0 S}$（向右）。由 $U_A=U_C=0$ 得 $U_B=E_1 d=E_2(3d) \\implies q_1=3q_2$。","3. 联立解得 $q_1=\\frac{3}{4}Q,\\ q_2=\\frac{1}{4}Q$，$E_1=\\frac{3Q}{4\\varepsilon_0 S}$（向左），$E_2=\\frac{Q}{4\\varepsilon_0 S}$（向右），$U_B=\\frac{3Qd}{4\\varepsilon_0 S}$。"],"mastery":"已掌握","redo_dates":["2026-12-20","2026-12-24"],"redo":{"prompt":"三块面积均为 $S$ 的平行大导体板 $A、B、C$ 依次平行放置，间距 $d_{AB}=2d$、$d_{BC}=3d$。$A、C$ 两板均接地，中间 $B$ 板孤立带总电荷 $+5Q$（$Q>0$）。求：（1）$B$ 板左右表面电量 $q_1、q_2$；（2）$B$ 板电势 $U_B$。","hints":["提示 1：不要对 $B$ 板只用自身两面写 $q_1=q_2$！相对面成对抵消后，$B$ 板内部场强自动恒为零。","提示 2：直接联立电荷守恒 $q_1+q_2=5Q$ 与等势差方程 $E_1(2d)=E_2(3d) \\implies 2q_1=3q_2$。"],"solution":["1. 由 $q_1+q_2=5Q$ 与 $U_B=\\frac{q_1}{\\varepsilon_0 S}(2d)=\\frac{q_2}{\\varepsilon_0 S}(3d) \\implies 2q_1=3q_2$，解得 $q_1=3Q$，$q_2=2Q$。","2. $B$ 板电势 $U_B=\\frac{3Q}{\\varepsilon_0 S}\\cdot 2d = \\frac{6Qd}{\\varepsilon_0 S}$。"]}},{"id":"ERR-05","title":"错题 5：内球接地同心球壳误套平板对称式 q₁+q_内-q_外=0，未列 U(R₁)=0 方程","simulated":false,"source":"D004 单元 2 独立变式题 V2（2026-12-17）","topic":"K04 静电平衡、导体接地与静电屏蔽","error_type":"概念/模型混淆","prompt":"两个同心薄导体球壳半径分别为 $R_1=R$、$R_2=3R$。将内球壳接地，使外球壳孤立并带总电荷 $+Q$（$Q>0$），取无穷远与大地为零势点。求内球壳电荷 $q_1$、外球壳内外表面电荷 $q_{\\text{内}}、q_{\\text{外}}$、两球壳间场强 $E(r)$ 与外球壳电势 $U_2$。","user_attempt":"对外球壳写出“静电平衡”方程 $q_1+q_{\\text{内}}-q_{\\text{外}}=0$，与 $q_1=-q_{\\text{内}}$ 联立误推出 $q_{\\text{外}}=0$、$q_1=-Q$，全程未列内球壳接地条件 $U(R_1)=0$。","wrong_step":"把无限大平板的左右叠加规律（两侧面反向叠加）错搬到球壳上：均匀带电球壳在其**内部产生的场强恒为零**，因此外表面电荷 $q_{\\text{外}}$ 在球壳金属体内不产生电场，高斯定理只能给出 $q_1+q_{\\text{内}}=0$，绝不会出现 $-q_{\\text{外}}$ 项。","cause":"混淆了平面对称与球对称的高斯定理特征，且未在第一时间把“内球接地”翻译为数学边界条件 $U(R_1)=0$。","first_step":"看到“内球接地”，第一步立刻写出内球电势叠加方程 $U(R_1)=\\frac{q_1}{4\\pi\\varepsilon_0 R_1}+\\frac{Q}{4\\pi\\varepsilon_0 R_2}=0$ 直接解出 $q_1$。","correction":["1. 内球接地 $\\implies U_1 = \\frac{q_1}{4\\pi\\varepsilon_0 R} + \\frac{Q}{4\\pi\\varepsilon_0 (3R)} = 0 \\implies q_1 = -\\frac{Q}{3}$。","2. 在外球壳金属内作高斯球面（$q_{\\text{外}}$ 在壳内无场强），得 $q_{\\text{内}}=-q_1=+\\frac{Q}{3}$；由外球壳孤立守恒，$q_{\\text{外}}=Q-q_{\\text{内}}=+\\frac{2}{3}Q$。","3. 两球壳间场强 $E(r)=\\frac{|q_1|}{4\\pi\\varepsilon_0 r^2}=\\frac{Q}{12\\pi\\varepsilon_0 r^2}$（径向向内）；外球壳电势 $U_2=\\frac{q_1+Q}{4\\pi\\varepsilon_0(3R)}=\\frac{Q}{18\\pi\\varepsilon_0 R}$。"],"mastery":"巩固中","redo_dates":["2026-12-20","2026-12-24"],"redo":{"prompt":"两个同心薄导体球壳半径分别为 $R_1=R$、$R_2=2R$。现将内球壳接地，外球壳孤立并带总电荷 $-4Q$（$Q>0$）。求：（1）内球壳电荷 $q_1$ 与外球壳外表面电荷 $q_{\\text{外}}$；（2）外球壳电势 $U_2$。","hints":["提示 1：直接列内球电势为零 $U_1=\\frac{q_1}{4\\pi\\varepsilon_0 R}+\\frac{-4Q}{4\\pi\\varepsilon_0(2R)}=0$，注意符号！","提示 2：外球壳外表面电荷 $q_{\\text{外}} = (-4Q) - (-q_1) = -4Q + q_1$，求 $U_2$ 时把总电荷 $q_1+(-4Q)$ 叠加在 $r=2R$ 上。"],"solution":["1. 由 $U_1=\\frac{q_1}{4\\pi\\varepsilon_0 R}+\\frac{-4Q}{4\\pi\\varepsilon_0(2R)}=0$ 解得 $q_1=+2Q$。","2. 外球壳内表面 $q_{\\text{内}}=-q_1=-2Q$，外表面 $q_{\\text{外}}=-4Q-(-2Q)=-2Q$。","3. 外球壳电势 $U_2=\\frac{q_1+(-4Q)}{4\\pi\\varepsilon_0(2R)}=\\frac{-2Q}{8\\pi\\varepsilon_0 R}=-\\frac{Q}{4\\pi\\varepsilon_0 R}$。"]}},{"id":"ERR-06","title":"错题 6：双层电介质交界面求外层内表面极化电荷漏写负号（内表面外法线方向搞反）","simulated":false,"source":"D005 单元 1 独立变式题 V1（2026-12-20）","topic":"K05 电介质极化、电位移 D 与有介质高斯定理","error_type":"符号/法线方向失误","prompt":"一根半径为 $R_1$ 的无限长直金属圆柱，单位长度均匀带有自由电荷 $+\\lambda$（$\\lambda > 0$）。外部同轴紧贴包覆两层均匀各向同性电介质：内层（$R_1 < r < R_2$）相对介电常数为 $\\varepsilon_{r1}$，外层（$R_2 < r < R_3$）相对介电常数为 $\\varepsilon_{r2}$，$r > R_3$ 为真空。求：（1）各区域 $D(r), E(r)$；（2）交界面 $r = R_2$ 处的 $\\sigma'_{1\\text{外}}$、$\\sigma'_{2\\text{内}}$ 与净极化电荷面密度 $\\sigma'_{\\text{净}}$；（3）$\\varepsilon_{r1} > \\varepsilon_{r2}$ 时判断交界面净极化电荷正负。","user_attempt":"正确求出 $D(r)=\\frac{\\lambda}{2\\pi r}$、$E_1, E_2$ 及 $\\sigma'_{1\\text{外}} = \\frac{(\\varepsilon_{r1}-1)\\lambda}{2\\pi\\varepsilon_{r1}R_2}$；但写外层内表面时漏写负号，写成 $\\sigma'_{2\\text{内}} = \\frac{(\\varepsilon_{r2}-1)\\lambda}{2\\pi\\varepsilon_{r2}R_2}$，且未化简 $\\sigma'_{\\text{净}}$；第（1）问初列高斯面曾把自由电荷写成 $\\pi R_1^2 h \\lambda$（混用体密度公式）并漏写真空区 $r > R_3$ 的 $E_3(r)$。","wrong_step":"计算外层电介质内表面（$r = R_2$）极化电荷面密度 $\\sigma'_{2\\text{内}} = \\vec{P}_2\\cdot\\hat{n}_2$ 时，未把外法线取为指向轴心的 $-\\hat{e}_r$，导致 $\\sigma'_{2\\text{内}}$ 漏掉负号。","cause":"对“外法线 $\\hat{n}$ 永远从该电介质内部指向外部”的空间方向不够敏感：对包覆在 $R_2 < r < R_3$ 的外层介质而言，$r = R_2$ 是它的内壁，离开介质必须指向轴心（$-\\hat{e}_r$），与径向向外的 $\\vec{P}_2$ 反向。","first_step":"算任意介质表面 $\\sigma'$ 前，先标出电场线是“穿入”还是“穿出”该介质面：穿入必为负（$-P$），穿出必为正（$+P$）。","correction":["1. 高斯面（半径 $r$、高 $h$）内自由电荷为线密度乘长度 $\\sum q_0 = \\lambda h$，得 $D(r) = \\frac{\\lambda}{2\\pi r}$，三区场强分别为 $E_1 = \\frac{\\lambda}{2\\pi\\varepsilon_0\\varepsilon_{r1}r}$、$E_2 = \\frac{\\lambda}{2\\pi\\varepsilon_0\\varepsilon_{r2}r}$、$E_3 = \\frac{\\lambda}{2\\pi\\varepsilon_0 r}$。","2. 在交界面 $r=R_2$：内层外表面电场线穿出（$\\hat{n}_1 = +\\hat{e}_r$），$\\sigma'_{1\\text{外}} = +\\frac{\\varepsilon_{r1}-1}{\\varepsilon_{r1}}\\frac{\\lambda}{2\\pi R_2}$；外层内表面电场线穿入（$\\hat{n}_2 = -\\hat{e}_r$），$\\sigma'_{2\\text{内}} = -\\frac{\\varepsilon_{r2}-1}{\\varepsilon_{r2}}\\frac{\\lambda}{2\\pi R_2}$。","3. 净极化电荷面密度：$$\\sigma'_{\\text{净}} = \\sigma'_{1\\text{外}} + \\sigma'_{2\\text{内}} = \\left(\\frac{1}{\\varepsilon_{r2}} - \\frac{1}{\\varepsilon_{r1}}\\right)\\frac{\\lambda}{2\\pi R_2}$$ 当 $\\varepsilon_{r1} > \\varepsilon_{r2}$ 时 $\\sigma'_{\\text{净}} > 0$（且 $E_2 > E_1$，电场线变密，印证交界面带正电）。"],"mastery":"已掌握","redo_dates":["2026-12-22","2026-12-26"],"redo":{"prompt":"半径为 $R_1$ 的导体球带自由电荷 $+Q$，球外紧贴两层同心均匀电介质球壳：内层（$R_1 < r < R_2$）相对介电常数 $\\varepsilon_{r1} = 2$，外层（$R_2 < r < R_3$）相对介电常数 $\\varepsilon_{r2} = 5$。求交界面 $r = R_2$ 处的 $\\sigma'_{1\\text{外}}$、$\\sigma'_{2\\text{内}}$ 与净极化电荷面密度 $\\sigma'_{\\text{净}}$，并判断其正负。","hints":["提示 1：在 $r = R_2$ 处，电场线从内层穿出（$\\sigma'_{1\\text{外}} > 0$），同时穿入外层（$\\sigma'_{2\\text{内}} < 0$）。","提示 2：直接套 $\\sigma'_{\\text{净}} = \\left(\\frac{1}{\\varepsilon_{r2}} - \\frac{1}{\\varepsilon_{r1}}\\right)\\frac{Q}{4\\pi R_2^2}$ 复核正负号。"],"solution":["1. $D(R_2) = \\frac{Q}{4\\pi R_2^2}$。内层外表面 $\\sigma'_{1\\text{外}} = +\\frac{2-1}{2}\\frac{Q}{4\\pi R_2^2} = +\\frac{Q}{8\\pi R_2^2}$；外层内表面 $\\sigma'_{2\\text{内}} = -\\frac{5-1}{5}\\frac{Q}{4\\pi R_2^2} = -\\frac{Q}{5\\pi R_2^2}$。","2. 交界面净极化电荷：$\\sigma'_{\\text{净}} = \\left(\\frac{1}{5} - \\frac{1}{2}\\right)\\frac{Q}{4\\pi R_2^2} = -\\frac{3Q}{40\\pi R_2^2} < 0$（带负极化电荷；因 $\\varepsilon_{r2} > \\varepsilon_{r1}$，穿过界面后场强变小、电场线变疏，印证交界面吸收电场线带负电）。"]}},{"id":"ERR-07","title":"错题 7：平行板电容器板间电位移误套单板公式 D = Q/(2S)（多除因子 2）","simulated":false,"source":"D005 单元 2 独立变式题 V2（2026-12-20）","topic":"K05 电介质极化、电位移 D 与有介质高斯定理","error_type":"概念/模型混淆","prompt":"面积为 $S$、间距为 $d$ 的平行板电容器，断开电源且极板带固定自由电荷 $+Q$ 和 $-Q$，板间平行插入厚 $d_1$、相对介电常数为 $\\varepsilon_r$ 的均匀电介质板（其余 $d - d_1$ 为空气）。求空气层 $D_1, E_1$、介质层 $D_2, E_2$ 及两极板电势差 $U$。","user_attempt":"写为 $D_1 = \\frac{Q}{2S}$、$E_1 = \\frac{Q}{2S\\varepsilon_0}$、$D_2 = \\frac{Q}{2S}$、$E_2 = \\frac{Q}{2S\\varepsilon_0\\varepsilon_r}$，进而得出 $U = \\frac{Q}{2S\\varepsilon_0}\\left(d - d_1 + \\frac{d_1}{\\varepsilon_r}\\right)$。","wrong_step":"把平行板电容器板间的电位移写成了 $D = \\frac{Q}{2S}$ 而非 $D = \\frac{Q}{S}$，全题（1）问结果整体少了一倍。","cause":"将“单块无限大带电平面两侧场强 $E = \\frac{\\sigma}{2\\varepsilon_0}$”与“平行板电容器两异号导体板之间的叠加场强 $E = \\frac{\\sigma}{\\varepsilon_0}$（或导体内侧高斯扁盒 $D = \\sigma$）”混淆。","first_step":"对平行板电容器永远记住：两块异号板在板间同向叠加（$\\frac{\\sigma}{2}+\\frac{\\sigma}{2}=\\sigma$），或取一底面在导体板内部（$D=0$）的高斯扁盒，立得 $D = \\sigma = \\frac{Q}{S}$，**绝对没有分母 2**。","correction":["1. 取一底面在正导体极板内部（$D=0$）、另一底面在板间的高斯扁盒，由有介质高斯定理 $D\\cdot\\Delta S = \\sigma\\Delta S$ 得 $D_1 = D_2 = \\sigma = \\frac{Q}{S}$。","2. 空气层 $E_1 = \\frac{Q}{\\varepsilon_0 S}$，介质层 $E_2 = \\frac{Q}{\\varepsilon_0\\varepsilon_r S}$。","3. 两极板电势差：$$U = E_1(d - d_1) + E_2 d_1 = \\frac{Q}{\\varepsilon_0 S}\\left(d - d_1 + \\frac{d_1}{\\varepsilon_r}\\right)$$ 极限检验：当 $d_1 = 0$ 时退化为真空平行板电容器 $U = \\frac{Qd}{\\varepsilon_0 S} = \\frac{Q}{C_0}$。"],"mastery":"已掌握","redo_dates":["2026-12-22","2026-12-26"],"redo":{"prompt":"面积为 $S$、间距为 $d$ 的平行板电容器带固定自由电荷 $\\pm Q$，板间紧贴填满两层不同均匀电介质：厚 $d_1$ 的 $\\varepsilon_{r1}$ 与厚 $d_2$（$d_1 + d_2 = d$）的 $\\varepsilon_{r2}$。求两层中的 $D_1, D_2, E_1, E_2$ 及电容 $C = Q/U$。","hints":["提示 1：板间由两块异号极板共同产生，高斯扁盒一端在导体内（$D=0$），故 $D_1 = D_2 = \\frac{Q}{S}$（没有分母 2！）。","提示 2：写出 $U = E_1 d_1 + E_2 d_2$ 后代入 $C = Q/U$，再用 $\\varepsilon_{r1}=\\varepsilon_{r2}=1$ 验证是否退化为 $\\frac{\\varepsilon_0 S}{d}$。"],"solution":["1. $D_1 = D_2 = \\frac{Q}{S}$，$E_1 = \\frac{Q}{\\varepsilon_0\\varepsilon_{r1} S}$，$E_2 = \\frac{Q}{\\varepsilon_0\\varepsilon_{r2} S}$。","2. $U = \\frac{Q}{\\varepsilon_0 S}\\left(\\frac{d_1}{\\varepsilon_{r1}} + \\frac{d_2}{\\varepsilon_{r2}}\\right)$，故 $C = \\frac{Q}{U} = \\frac{\\varepsilon_0 S}{d_1/\\varepsilon_{r1} + d_2/\\varepsilon_{r2}}$（极限检验 $\\varepsilon_{r1}=\\varepsilon_{r2}=1 \\Rightarrow C = \\frac{\\varepsilon_0 S}{d}$，完全正确）。"]}},{"id":"ERR-08","title":"错题 8：均匀带电球层空腔电势下限代入失误 & 内球接地误套薄球壳电势公式","simulated":false,"source":"D007 阶段验收 B2(2)(3)（2021 级 B 卷第 21 题综合改写）","topic":"K03 分段电势积分 / K04 导体接地电势叠加","error_type":"计算代入失误 + 概念模型混淆","prompt":"均匀带电绝缘球层（体密度 $\\rho > 0$，内半径 $R_1$，外半径 $R_2$，无穷远电势为零）。（2）分段积分求空腔内任一点电势 $U_0$；（3）在空腔内同心放入半径为 $a$（$a < R_1$）的接地导体球，求导体球感应电荷 $q_{\\text{感}}$。","user_attempt":"（2）列式正确，但第一段积分代入下限 $R_1$ 时算成 $\\frac{\\rho}{3\\varepsilon_0}(\\frac{1}{2}R_1^2 + \\frac{R_1^3}{R_2} + \\frac{1}{2}R_2^2)$，最终得 $\\frac{\\rho}{6\\varepsilon_0}(R_1^2 + 3R_2^2)$；（3）列 $U_a = \\frac{q_{\\text{感}}}{4\\pi\\varepsilon_0 a} + \\frac{\\frac{4}{3}\\pi(R_2^3-R_1^3)\\rho}{4\\pi\\varepsilon_0 R_2^2} = 0$，未复用第（2）问的 $U_0$ 且分母多写平方。","wrong_step":"① 积分 $\\left[\\frac{1}{2}r^2 + \\frac{R_1^3}{r}\\right]_{R_1}^{R_2}$ 代入下限 $R_1$ 时漏掉负号与 $-R_1^2$ 项；② 第（3）问把“厚球层空腔电势”错套成“外表面半径 $R_2$ 的薄球壳电势”，且分母写成 $R_2^2$（场强量纲）。","cause":"① 分段积分算完未做“退化极限检验”（令 $R_1=R_2$ 时球层消失，电势必为 $0$）；② 未意识到第（2）问求出的 $U_0$ 本身就是外侧绝缘球层在空腔内（含导体球面 $r=a$）产生的电势，直接叠加即可。（2026-12-23 D009 首轮复做已独立满分通过，待 2026-12-26 二轮复做清零。）","first_step":"（2）逐项写清“上限减下限”并在算完后立刻代 $R_1=R_2$ 检验是否为 $0$；（3）看到在已有电场空腔内放接地导体球，第一步直接写 $U(a) = U_{\\text{原}}(a) + \\frac{q_{\\text{感}}}{4\\pi\\varepsilon_0 a} = 0$。","correction":["1. **第（2）问**：$\\int_{R_1}^{R_2}(r - \\frac{R_1^3}{r^2})dr = \\left(\\frac{1}{2}R_2^2 + \\frac{R_1^3}{R_2}\\right) - \\left(\\frac{1}{2}R_1^2 + R_1^2\\right) = \\frac{1}{2}R_2^2 - \\frac{3}{2}R_1^2 + \\frac{R_1^3}{R_2}$；加上外段 $R_2^2 - \\frac{R_1^3}{R_2}$ 后得 $$U_0 = \\frac{\\rho}{2\\varepsilon_0}(R_2^2 - R_1^2)$$ 退化检验：$R_1=R_2$ 时 $U_0=0$，通过检验。","2. **第（3）问**：因绝缘球层电荷分布不变，球面电势直接叠加：$$U(a) = U_0 + \\frac{q_{\\text{感}}}{4\\pi\\varepsilon_0 a} = 0 \\implies q_{\\text{感}} = -4\\pi\\varepsilon_0 a U_0 = -2\\pi\\rho a(R_2^2 - R_1^2)$$"],"mastery":"巩固中","redo_dates":["2026-12-22","2026-12-26"],"redo":{"prompt":"一个均匀带电绝缘球层（体密度 $\\rho > 0$，内半径 $R$，外半径 $2R$，无穷远电势为零）。（1）直接分段积分求空腔内电势 $U_0$，并用 $R_1=R_2$ 退化检验；（2）在空腔内同心放入半径为 $R/2$ 的接地导体球，求导体球上感应的净电荷 $q_{\\text{感}}$。","hints":["提示 1：第一段原函数 $\\frac{1}{2}r^2 + \\frac{R^3}{r}$ 代入上限 $2R$ 减下限 $R$，注意下限整体带负号。","提示 2：第（2）问直接用 $U(R/2) = U_0 + \\frac{q_{\\text{感}}}{4\\pi\\varepsilon_0 (R/2)} = 0$。"],"solution":["1. $U_0 = \\frac{\\rho}{2\\varepsilon_0}[(2R)^2 - R^2] = \\frac{3\\rho R^2}{2\\varepsilon_0}$。","2. 由 $U_0 + \\frac{q_{\\text{感}}}{2\\pi\\varepsilon_0 R} = 0$，解得 $q_{\\text{感}} = -2\\pi\\varepsilon_0 R U_0 = -3\\pi\\rho R^3$。"]}},{"id":"ERR-09","title":"错题 9：直角折弯载流导线叠加时忽略方向相反（⊙ 与 ⊗ 误做相加）","simulated":false,"source":"D008 单元 1 同构填步题 A1（2026-12-21）","topic":"K07 毕奥-萨伐尔定律与组合载流导线磁场","error_type":"矢量方向叠加失误","prompt":"无限长细直导线在原点 $O(0,0)$ 处弯折成 $90^\\circ$：电流 $I$ 沿 $+x$ 从 $-\\infty$ 流至 $O$（段 1），再沿 $+y$ 从 $O$ 流至 $+\\infty$（段 2）。已知段 1 在 $P(a,a)$（$a>0$）处磁场 $B_1 = \\frac{\\mu_0 I}{4\\pi a}\\left(1 - \\frac{\\sqrt{2}}{2}\\right)$（方向 $\\odot$），求段 2 磁场及 $P$ 点合磁场 $\\vec{B}$。","user_attempt":"正确算出 $B_2 = \\frac{\\mu_0 I}{4\\pi a}\\left(1 + \\frac{\\sqrt{2}}{2}\\right)$（方向 $\\otimes$），但最后一行直接写 $\\vec{B} = B_1 + B_2 = \\frac{\\mu_0 I}{2\\pi a}$。","wrong_step":"已经判对 $\\vec{B}_1$ 向外（$\\odot$）、$\\vec{B}_2$ 向里（$\\otimes$），却在合磁场一步直接标量相加而非相减。","cause":"写完各段方向符号后，最后合并时习惯性把两个数值相加，未把 $\\odot/\\otimes$ 翻译成 $+\\hat{k}/-\\hat{k}$ 代数符号；另外量角时未严格沿电流 $+y$ 方向量取（起点 $\\theta_1=45^\\circ$、终点 $\\theta_2=180^\\circ$）。（2026-12-25 D011 R1 首轮复做独立满分通过，2026-12-26 D013 T1 二轮复做独立满分清零。）","first_step":"叠加前先统一规定正方向（如规定 $\\odot$ 为 $+\\hat{k}$、$\\otimes$ 为 $-\\hat{k}$），把每段写为带正负号的代数分量再相加。","correction":["1. **段 2 磁场**：沿 $+y$ 电流方向，起点 $O$ 处 $\\theta_1 = 45^\\circ$，终点 $+\\infty$ 处 $\\theta_2 = 180^\\circ$，故 $B_2 = \\frac{\\mu_0 I}{4\\pi a}(\\cos 45^\\circ - \\cos 180^\\circ) = \\frac{\\mu_0 I}{4\\pi a}\\left(1 + \\frac{\\sqrt{2}}{2}\\right)$，由右手定则方向垂直纸面向里（$\\otimes$，即 $-\\hat{k}$）。","2. **反向矢量叠加**：$\\vec{B}_1$ 沿 $+\\hat{k}$、$\\vec{B}_2$ 沿 $-\\hat{k}$ 且 $B_2 > B_1$，故 $$B = B_2 - B_1 = \\frac{\\mu_0 I}{4\\pi a}\\left[\\left(1 + \\frac{\\sqrt{2}}{2}\\right) - \\left(1 - \\frac{\\sqrt{2}}{2}\\right)\\right] = \\frac{\\sqrt{2}\\,\\mu_0 I}{4\\pi a}$$ 方向垂直纸面向里（$\\otimes$）。"],"mastery":"已掌握","redo_dates":[],"redo":{"prompt":"两根相互垂直的半无限长直导线在原点 $O$ 处平滑相连：电流 $I$ 沿 $+x$ 从 $-\\infty$ 流至 $O$（段 1），再沿 $-y$ 从 $O$ 流至 $-\\infty$（段 2）。求第四象限点 $Q(a, -a)$（$a>0$）处的合磁感应强度 $\\vec{B}$ 的大小与方向。","hints":["提示 1：先判两段在 $Q(a,-a)$ 处的方向：段 1（沿 $+x$）在下方产生 $\\otimes$；段 2（沿 $-y$）在右侧产生 $\\odot$，两者反向！","提示 2：沿电流方向量角：段 1 有 $\\theta_1=0, \\theta_2=45^\\circ$；段 2 有 $\\theta_1=45^\\circ, \\theta_2=180^\\circ$。"],"solution":["1. 段 1：$B_1 = \\frac{\\mu_0 I}{4\\pi a}(1 - \\frac{\\sqrt{2}}{2})$（方向 $\\otimes$）；段 2：$B_2 = \\frac{\\mu_0 I}{4\\pi a}(1 + \\frac{\\sqrt{2}}{2})$（方向 $\\odot$）。","2. 两者反向且 $B_2 > B_1$，合磁场 $B = B_2 - B_1 = \\frac{\\sqrt{2}\\,\\mu_0 I}{4\\pi a}$，方向垂直纸面向外（$\\odot$）。"]}},{"id":"ERR-10","title":"错题 10：无限长直导线磁场误套半无限长系数（2πR 写成 4πR）","simulated":false,"source":"D008 单元 2 同构填步题 A2（2026-12-22）","topic":"K07 毕奥-萨伐尔定律与组合载流导线磁场","error_type":"审题/公式系数混淆","prompt":"半径为 $R$ 的圆线圈位于 $xy$ 平面、圆心在原点 $O$，通逆时针电流 $I_1$（$\\vec{B}_1 = \\frac{\\mu_0 I_1}{2R}\\hat{k}$）；另有一根**无限长**直导线平行于 $z$ 轴、垂直穿过 $(R, 0, 0)$，通沿 $+z$ 方向的电流 $I_2$。求原点 $O$ 处合磁感应强度矢量 $\\vec{B}$ 与大小 $B$。","user_attempt":"方向判对（$-\\hat{j}$），但写成 $\\vec{B}_2 = -\\frac{\\mu_0 I_2}{4\\pi R}\\hat{j}$，导致最终合场大小算成 $\\frac{\\mu_0}{2R}\\sqrt{I_1^2 + \\frac{I_2^2}{4\\pi^2}}$。","wrong_step":"将“无限长直导线”磁场公式 $\\frac{\\mu_0 I}{2\\pi a}$ 误套成了“半无限长直导线端点正垂线”公式 $\\frac{\\mu_0 I}{4\\pi a}$。","cause":"连续做了多道半无限长直导线题后产生惯性，读题时未圈出“无限长”与“半无限长”关键词。（2026-12-25 D011 R2 首轮复做通过，2026-12-26 D013 T1 二轮独立满分清零。）","first_step":"读到每段直导线立刻用笔圈出“无限长（分母 $2\\pi a$）”还是“半无限长（分母 $4\\pi a$）”，再代公式。","correction":["1. **无限长直导线**：$B_2 = \\frac{\\mu_0 I_2}{2\\pi R}$，由 $\\hat{k}\\times(-\\hat{i}) = -\\hat{j}$ 得 $\\vec{B}_2 = -\\frac{\\mu_0 I_2}{2\\pi R}\\hat{j}$。","2. **正交矢量合成**：$$\\vec{B} = -\\frac{\\mu_0 I_2}{2\\pi R}\\hat{j} + \\frac{\\mu_0 I_1}{2R}\\hat{k}, \\qquad |\\vec{B}| = \\frac{\\mu_0}{2R}\\sqrt{I_1^2 + \\frac{I_2^2}{\\pi^2}}$$"],"mastery":"已掌握","redo_dates":[],"redo":{"prompt":"半径为 $R$ 的完整圆环位于 $yz$ 平面、圆心在原点 $O$，从 $+x$ 方向看通逆时针电流 $I$；另有一根**无限长**直导线沿直线 $y=0, z=R$ 平行于 $x$ 轴放置，通沿 $+x$ 方向的相同电流 $I$。求原点 $O$ 处的合磁感应强度矢量 $\\vec{B}$ 与大小 $B$。","hints":["提示 1：圆环在原点产生 $\\vec{B}_1 = \\frac{\\mu_0 I}{2R}\\hat{i}$；直导线是**无限长**，分母是 $2\\pi R$ 不是 $4\\pi R$！","提示 2：直导线电流方向 $+\\hat{i}$，从 $(0,0,R)$ 指向原点为 $-\\hat{k}$，用 $\\hat{i}\\times(-\\hat{k})$ 定方向。"],"solution":["1. 圆环磁场 $\\vec{B}_1 = \\frac{\\mu_0 I}{2R}\\hat{i}$；无限长直导线磁场大小 $B_2 = \\frac{\\mu_0 I}{2\\pi R}$，方向 $\\hat{i}\\times(-\\hat{k}) = +\\hat{j}$，即 $\\vec{B}_2 = \\frac{\\mu_0 I}{2\\pi R}\\hat{j}$。","2. 合磁场 $\\vec{B} = \\frac{\\mu_0 I}{2R}\\hat{i} + \\frac{\\mu_0 I}{2\\pi R}\\hat{j}$，大小 $B = \\frac{\\mu_0 I}{2R}\\sqrt{1 + \\frac{1}{\\pi^2}}$。"]}},{"id":"ERR-11","title":"错题 11：霍尔效应 P/N 型半导体判别翻号（误判电子偏转方向与电势高低）","simulated":false,"source":"D010 单元 2 同构填步题 A2(1)（2026-12-23）","topic":"K09 洛伦兹力、带电粒子运动与霍尔效应","error_type":"矢量方向/极性判别翻号","prompt":"一长方体半导体霍尔元件沿 $+x$ 轴通有电流 $I = 2.0\\text{ mA}$，沿 $+z$ 轴（厚度 $d = 1.0\\text{ mm}$）加有匀强磁场 $B = 0.40\\text{ T}$。实验测得下边缘（$-y$ 侧）电势高于上边缘（$+y$ 侧），电势差 $U_{\\text{下}} - U_{\\text{上}} = 5.0\\text{ mV}$。判断该半导体是 P 型还是 N 型，并写出受力方向依据。","user_attempt":"作答“是 N 型，电子偏向 $+y$ 方向”（第 2 问 $R_H = 6.25\\times 10^{-3}$、$n = 10^{21}$ 数值正确但缺单位）。","wrong_step":"判断载流子偏转方向时将 $\\vec{I}\\times\\vec{B}$ 方向搞反，误以为电子向 $+y$ 偏转（实际无论空穴还是电子均向 $-y$ 下边缘偏转）。","cause":"在 $I$ 沿 $+x$、$B$ 沿 $+z$ 时未先统一算出 $\\hat{e}_x\\times\\hat{e}_z = -\\hat{e}_y$，或对电子的“漂移速度反向”与“电荷负号”漏翻一次号（2026-12-26 D013 T3 独立满分通过，已清零）。","first_step":"判霍尔极性永远固定两步走：① 先用右手算 $\\vec{I}\\times\\vec{B}$，定出**所有载流子共同的偏转侧**；② 看题干该侧电势高还是低——该侧高则为 **P 型（正电荷聚集）**，该侧低（对侧高）则为 **N 型/金属（负电荷聚集）**。","correction":["1. 电流沿 $+x$、磁场沿 $+z$，按右手叉乘 $\\hat{e}_x \\times \\hat{e}_z = -\\hat{e}_y$，无论空穴还是电子均向下边缘（$-y$ 侧）偏转。","2. 题干测得下边缘（$-y$ 侧）电势高，说明下边缘聚集的是正电荷（空穴），故该半导体为 **P 型半导体**。","3. 第（2）问补齐单位：$R_H = 6.25\\times 10^{-3}\\text{ m}^3/\\text{C}$，$n = 1.0\\times 10^{21}\\text{ m}^{-3}$。"],"mastery":"已掌握","redo_dates":[],"redo":{"prompt":"一块长方体半导体薄片沿 $+y$ 方向通有稳恒电流 $I$，置于沿 $+z$ 方向（垂直纸面向外 $\\odot$）的匀强磁场 $\\vec{B}$ 中。若实验测得左边缘（$-x$ 侧）电势高于右边缘（$+x$ 侧），判断该半导体是 P 型还是 N 型，并写出载流子偏转方向。","hints":["提示 1：先算 $\\vec{I}\\times\\vec{B} \\propto \\hat{e}_y \\times \\hat{e}_z = +\\hat{e}_x$，说明无论正负载流子都偏向**右边缘（$+x$ 侧）**。","提示 2：右边缘偏转聚集载流子，但左边缘电势更高（即右边缘电势低），说明右边缘聚集的是正电荷还是负电荷？"],"solution":["1. 由 $\\hat{e}_y \\times \\hat{e}_z = +\\hat{e}_x$，无论正负载流子均向右边缘（$+x$ 侧）偏转。","2. 题干测得左边缘（$-x$ 侧）电势高于右边缘（$+x$ 侧），说明右边缘带负电（聚集电子），故该半导体为 **N 型半导体**。"]}},{"id":"ERR-12","title":"错题 12：非均匀磁场倾斜载流导线误用「等效分解」丢掉水平安培力分量","simulated":false,"source":"D011 单元 1 独立变式题 V1（2026-12-25）","topic":"K10 安培力、磁矩、磁力矩与磁场做功","error_type":"概念/模型混淆 + 叉乘符号失误","prompt":"无限长直导线通沿 $+y$ 方向的稳恒电流 $I_1$。在其右侧同一平面（$xy$ 平面）内放置一根长为 $L$ 的直导线 $ab$，与 $+y$ 方向夹角为 $\\theta = 30^\\circ$：近端 $a$ 距长直导线为 $d$，远端 $b$ 位于 $a$ 的右上方。若 $ab$ 中通有从 $a$ 流向 $b$ 的稳恒电流 $I_2$，求导线 $ab$ 所受安培力的大小与方向。","user_attempt":"旁注「直接等效」把斜导线拆成水平段与竖直段，只积分了水平段 $d\\vec{F} = I_2 d\\vec{x}\\times\\vec{B}(x) = \\frac{\\mu_0 I_1 I_2}{2\\pi x}dx\\cdot(-\\hat{j})$，得出 $\\vec{F} = -\\frac{\\mu_0 I_1 I_2}{2\\pi}\\ln(1+\\frac{L}{2d})\\hat{j}$。","wrong_step":"① 拆成 $d\\vec{l} = dx\\,\\hat{i} + dy\\,\\hat{j}$ 后直接丢弃了竖直微元 $dy\\,\\hat{j}$ 产生的水平安培力 $dF_x = -I_2 B(x)\\,dy\\,\\hat{i}$（结果大小少了一半且方向错误）；② 叉乘 $\\hat{i}\\times(-\\hat{k}) = +\\hat{j}$ 写成了 $-\\hat{j}$。","cause":"把匀强磁场中的等效法则错迁到非均匀磁场中，且做微元矢量分解时漏算了 $dy = \\cot 30^\\circ dx = \\sqrt{3}dx$ 对应的 $x$ 方向受力分量。（2026-12-26 D013 T5 独立满分通过，已清零。）","first_step":"共面倾斜导线在 $B_1(\\otimes)$ 中，直接确认 $d\\vec{l}\\perp\\vec{B}$ 且各微元受力同向（均垂直于导线指向左上方），用几何换元 $dl = \\frac{dx}{\\sin\\theta}$ 一次性标量积分；若走正交分解，必须同时积分 $F_x$ 与 $F_y$ 再矢量合成。","correction":["1. 在距 $I_1$ 为 $x$ 处，$\\vec{B}(x) = -\\frac{\\mu_0 I_1}{2\\pi x}\\hat{k}$。因 $d\\vec{l}$ 在 $xy$ 平面内，故 $d\\vec{l}\\perp\\vec{B}$，$dF = I_2 B(x)\\,dl$。","2. 由 $x = d + l\\sin 30^\\circ$ 得 $dl = \\frac{dx}{\\sin 30^\\circ} = 2\\,dx$，远端 $x_b = d + \\frac{L}{2}$。","3. 各微元受力方向相同（纸面内垂直于 $ab$ 指向左上方），积分得 $$F = \\int_d^{d+L/2} \\frac{\\mu_0 I_1 I_2}{2\\pi x}\\cdot 2\\,dx = \\frac{\\mu_0 I_1 I_2}{\\pi}\\ln\\left(1 + \\frac{L}{2d}\\right)$$（或分分量算：$F_y = +\\frac{\\mu_0 I_1 I_2}{2\\pi}\\ln(1+\\frac{L}{2d})$，$F_x = -\\frac{\\sqrt{3}\\mu_0 I_1 I_2}{2\\pi}\\ln(1+\\frac{L}{2d})$，合成大小同为 $\\frac{\\mu_0 I_1 I_2}{\\pi}\\ln(1+\\frac{L}{2d})$）。"],"mastery":"已掌握","redo_dates":[],"redo":{"prompt":"无限长直导线通沿 $+y$ 方向的稳恒电流 $I_1$，在其右侧 $xy$ 平面内放一长 $L$、与 $+y$ 轴成 $45^\\circ$ 角的直导线 $ab$（近端 $a$ 距 $I_1$ 为 $d$，远端 $b$ 在 $a$ 右上方），通从 $a$ 到 $b$ 的电流 $I_2$。求 $ab$ 所受安培力的大小与方向。","hints":["提示 1：$d\\vec{l}\\perp\\vec{B}$ 恒成立，用 $dl = \\frac{dx}{\\sin 45^\\circ} = \\sqrt{2}\\,dx$，上限 $x_b = d + \\frac{\\sqrt{2}}{2}L$。","提示 2：右手定则判定 $d\\vec{F}$ 垂直于 $ab$ 指向左上方（与 $+y$ 轴正向成 $45^\\circ$ 偏向 $I_1$）。"],"solution":["1. $F = \\int_d^{d+\\frac{\\sqrt{2}}{2}L} \\frac{\\mu_0 I_1 I_2}{2\\pi x}\\cdot \\sqrt{2}\\,dx = \\frac{\\sqrt{2}\\mu_0 I_1 I_2}{2\\pi}\\ln\\left(1 + \\frac{\\sqrt{2}L}{2d}\\right)$。","2. 方向：在 $xy$ 平面内垂直于 $ab$ 指向左上方。"]}},{"id":"ERR-13","title":"错题 13：磁矩公式错写为 p_m = NISB（多乘磁场 B 导致磁力矩多乘一次 B）","simulated":false,"source":"D011 A2（2026-12-25） / D013 T4 复发（2026-12-26）","topic":"K10 安培力、磁矩、磁力矩与磁场做功","error_type":"公式记忆混淆","prompt":"一匝数 $N = 20$、面积 $S = 0.05\\,\\text{m}^2$ 的矩形线圈通有恒定电流 $I = 2.0\\,\\text{A}$，置于 $B = 0.40\\,\\text{T}$ 的匀强磁场中。求：(1) 线圈平面平行于 $\\vec{B}$ 时的磁力矩；(2) 线圈平面与 $\\vec{B}$ 成 $60^\\circ$ 时的磁力矩。","user_attempt":"D011 写为 $\\vec{p}_m = NISB$；D013 T4(2) 再次错写为 $p_m = NIB$、$M = p_m\\cdot S\\sin 30^\\circ$，混淆 $B$ 与 $S$ 且误用平面夹角 $\\sin 30^\\circ$。", "wrong_step":"把磁矩定义 $\\vec{p}_m = NIS\\hat{n}$（单位 $\\text{A}\\cdot\\text{m}^2$）与磁力矩 $M = p_m B\\sin\\varphi = p_m B\\cos\\alpha$ 混淆。", "cause":"未区分线圈自身属性（磁矩 $p_m = NIS$，与外磁场 $B$ 无关）和外场作用量（磁力矩 $M = p_m B \\sin\\varphi$），且未区分法线夹角 $\\varphi$ 与平面夹角 $\\alpha$。", "first_step":"写下磁矩公式前先默念：磁矩是线圈自带的「小磁针强弱」，只取决于 $N、I、S$，**绝不含 $B$**（单位 $\\text{A}\\cdot\\text{m}^2$）；给平面夹角 $\\alpha$ 时立刻用 $M = p_m B\\cos\\alpha$。", "correction":["1. 磁矩大小 $p_m = NIS = 20\\times 2.0\\times 0.05 = 2.0\\,\\text{A}\\cdot\\text{m}^2$。","2. (1) $M_1 = p_m B\\cos 0^\\circ = 2.0\\times 0.40 = 0.80\\,\\text{N}\\cdot\\text{m}$；(2) $M_2 = p_m B\\cos 60^\\circ = 0.40\\,\\text{N}\\cdot\\text{m}$。"],"mastery":"未掌握","redo_dates":["2026-12-28","2026-12-30"],"redo":{"prompt":"匝数 $N = 50$、面积 $S = 0.02\\,\\text{m}^2$ 的圆形线圈通恒定电流 $I = 3.0\\,\\text{A}$，置于 $B = 0.50\\,\\text{T}$ 匀强磁场中。求：(1) 线圈的磁矩大小 $p_m$；(2) 线圈平面与 $\\vec{B}$ 成 $30^\\circ$ 角时的磁力矩大小 $M$。","hints":["提示 1：$p_m = NIS$（不含 $B$！单位 $\\text{A}\\cdot\\text{m}^2$）。","提示 2：给的是平面夹角 $30^\\circ$，故 $M = p_m B \\cos 30^\\circ$。"],"solution":["1. $p_m = NIS = 50\\times 3.0\\times 0.02 = 3.0\\,\\text{A}\\cdot\\text{m}^2$。","2. $M = p_m B\\cos 30^\\circ = 3.0\\times 0.50\\times \\frac{\\sqrt{3}}{2} = \\frac{3\\sqrt{3}}{4}\\,\\text{N}\\cdot\\text{m} \\approx 1.30\\,\\text{N}\\cdot\\text{m}$。"]}},{"id":"ERR-14","title":"错题 14：安培力叉乘方向反号（A1/M1）与磁力做功 A = I(Φ_末 - Φ_初) 符号/倍数失误（A3/QC5）","simulated":false,"source":"D011 A1、M1(1)、A3 及 3 秒快检 QC5（2026-12-25）","topic":"K10 安培力、磁矩、磁力矩与磁场做功","error_type":"矢量方向/正负号失误","prompt":"汇总 D011 三处隐性符号失误：① A1 电流向左（$-\\hat{i}$）在 $\\vec{B}(-\\hat{k})$ 中的安培力方向；② M1(1) 长直导线旁近边同向的矩形线圈合力方向；③ A3 线圈远离长直导线平移做功 $A = I_2(\\Phi_1 - \\Phi_0)$ 与 QC5 翻转 $180^\\circ$ 做功。","user_attempt":"A1 写出 $+\\hat{j}$（漏掉电流向左的负号）；M1(1) 把近边同向相吸写成了 $+\\hat{i}$ 向右；A3 对数相减算成 $\\Phi_0 - \\Phi_1 = +\\frac{\\mu_0 I_1 I_2 b}{2\\pi}\\ln(1+\\frac{a}{2d+a})$（漏负号）；QC5 翻转 $180^\\circ$ 选了 $-IBS$（漏因子 2）。","wrong_step":"① 叉乘遇负轴（$-\\hat{i}\\times -\\hat{k} = -\\hat{j}$）易漏符号，且平行导线未用「同向相吸、反向相斥」直觉复核；② 算 $A = I(\\Phi_{\\text{末}} - \\Phi_{\\text{初}})$ 时未用物理直觉（克服引力拉远必做负功、翻转 $180^\\circ$ 磁通量由 $+BS$ 变 $-BS$ 变化 $-2BS$）做终审。","cause":"代数演算结束后缺少 2 秒「物理直觉复核」步骤。（2026-12-26 D013 B1 方向与负功逻辑已掌握，但全题漏 $\\mu_0$。）","first_step":"① 算完安培力方向，立刻用左手定则或「同向相吸、反向相斥」验一遍；② 算完 $A = I\\Delta\\Phi_m$，立刻检查磁通量是变大还是变小（变大做正功，变小做负功，翻转 $180^\\circ$ 是 $-2\\Phi_1$）。","correction":["1. A1：电流向左（$-\\hat{i}$）、磁场向里（$-\\hat{k}$），$(-\\hat{i})\\times(-\\hat{k}) = -\\hat{j}$（竖直向下）。","2. M1(1)：近边与 $I_1$ 同向相吸，受力指向 $I_1$（$-\\hat{i}$ 向左），合力 $F_{\\text{合}} = \\frac{\\mu_0 I_1 I_2 ab}{2\\pi d(d+a)}$（向左）。","3. A3：远离拉动使磁通量减小，$A = I_2(\\Phi_1 - \\Phi_0) = \\frac{\\mu_0 I_1 I_2 b}{2\\pi}\\ln\\frac{2d+a}{2(d+a)} = -\\frac{\\mu_0 I_1 I_2 b}{2\\pi}\\ln(1+\\frac{a}{2d+a}) < 0$；QC5：$\\Delta\\Phi = -BS - BS = -2BS \\implies A = -2IBS$。"],"mastery":"巩固中","redo_dates":["2026-12-28"],"redo":{"prompt":"无限长直导线通向下的电流 $I_1$，其右侧共面放一单匝矩形线圈（高 $b$、宽 $a$，近边距 $d$），通有逆时针恒定电流 $I_2$（即近边电流与 $I_1$ 同向向下）。(1) 判断线圈所受合安培力方向；(2) 若将线圈平行靠近长直导线移至近边距 $d/2$，磁力做正功还是负功？写出做功表达式。","hints":["提示 1：近边与 $I_1$ 同向 $\\implies$ 相吸（指向 $I_1$，即向左）。","提示 2：线圈顺着引力靠近 $I_1$，磁通量增大，故磁力必做正功！"],"solution":["1. (1) 近边同向相吸且磁场更强，故合安培力方向水平向左（指向长直导线）。","2. (2) 顺着引力靠近，磁通量增大，磁力做正功：$A = I_2(\\Phi_2 - \\Phi_1) = \\frac{\\mu_0 I_1 I_2 b}{2\\pi}\\ln\\frac{d+2a}{d+a} > 0$。"]}},{"id":"ERR-15","title":"错题 15：带窄空气隙铁芯螺绕环未分段列安培环路定理，误将 H_气 通乘整段铁芯长（V2）","simulated":false,"source":"D012 V2（2026-12-26）","topic":"K11 磁介质中的安培环路定理与磁场强度 H","error_type":"物理模型/分段公式误用","prompt":"一环形铁芯上密绕 $N = 400$ 匝线圈，铁芯部分中心线长 $l_{\\text{铁}} = 0.40\\,\\text{m}$、相对磁导率 $\\mu_r = 1000$，环上切出一条宽 $d = 2.0\\,\\text{mm}$ 的窄空气隙（忽略边缘漏磁）。若要求空气隙内的磁感应强度达到 $B = 0.50\\,\\text{T}$，求：(1) 所需励磁电流 $I$；(2) 空气隙磁压降 $H_{\\text{气}}d$ 占总安匝 $NI$ 的百分比。","user_attempt":"D012 误将 $H_{\\text{气}}$ 通乘 $l_{\\text{铁}}$；D013 T6 分段列式与 $B=0.2\\pi\\,\\text{T}$、$H_{\\text{气}}=5\\times 10^5\\,\\text{A/m}$ 均已做对，仅最后 $H_{\\text{铁}}=H_{\\text{气}}/1000$ 误算为 $5\\times 10^{10}\\,\\text{A/m}$。", "wrong_step":"混淆了铁芯内 $H_{\\text{铁}} = \\frac{B}{\\mu_0\\mu_r}$ 与气隙内 $H_{\\text{气}} = \\frac{B}{\\mu_0}$（二者相差 $\\mu_r = 1000$ 倍），算完后未做「$H_{\\text{铁}} \\ll H_{\\text{气}}$」数量级检验。", "cause":"串联磁路模型已基本掌握，但在求 $H_{\\text{铁}}$ 数值时未做物理量级校验。", "first_step":"遇到「铁芯 + 空气隙」，先写 $B_{\\text{铁}} = B_{\\text{气}} = B$ 与 $H_{\\text{铁}}l_{\\text{铁}} + H_{\\text{气}}d = NI$；算出 $H_{\\text{铁}}$ 后立刻确认它比 $H_{\\text{气}}$ 小 $\\mu_r$ 倍。", "correction":["1. 串联磁路中 $B_{\\text{铁}} = B_{\\text{气}} = B$，分段安培环路定理：$NI = H_{\\text{铁}}l_{\\text{铁}} + H_{\\text{气}}d = \\frac{B}{\\mu_0}\\left(\\frac{l_{\\text{铁}}}{\\mu_r} + d\\right)$。","2. 代入数值：$\\frac{l_{\\text{铁}}}{\\mu_r} + d = \\frac{0.40}{1000} + 2.0\\times 10^{-3} = 2.4\\times 10^{-3}\\,\\text{m}$，$NI = \\frac{1.25}{\\pi}\\times 10^6 \\times 2.4\\times 10^{-3} = \\frac{3000}{\\pi}\\,\\text{A}$，故 $I = \\frac{NI}{N} = \\frac{15}{2\\pi}\\,\\text{A} \\approx 2.39\\,\\text{A}$。","3. 空气隙磁压降占比：$\\frac{H_{\\text{气}}d}{NI} = \\frac{d}{l_{\\text{铁}}/\\mu_r + d} = \\frac{2.0}{0.40 + 2.0} = \\frac{5}{6} \\approx 83.3\\%$。"],"mastery":"巩固中","redo_dates":["2026-12-28"],"redo":{"prompt":"环形铁芯密绕 $N = 500$ 匝，铁芯平均长度 $l_{\\text{铁}} = 0.50\\,\\text{m}$、$\\mu_r = 500$，切出宽 $d = 1.0\\,\\text{mm}$ 的窄空气隙（忽略漏磁）。若通入电流 $I = 1.0\\,\\text{A}$，求：(1) 气隙中的磁感应强度 $B$；(2) 铁芯与气隙各自消耗的磁压降占比。","hints":["提示 1：串联磁路 $B_{\\text{铁}} = B_{\\text{气}} = B$，先算等效气隙长度 $l_{\\text{铁}}/\\mu_r + d$。","提示 2：本题中 $l_{\\text{铁}}/\\mu_r = 1.0\\,\\text{mm}$ 恰好等于 $d = 1.0\\,\\text{mm}$，两段磁压降各占多少？"],"solution":["1. $NI = \\frac{B}{\\mu_0}\\left(\\frac{l_{\\text{铁}}}{\\mu_r} + d\\right)$，其中 $\\frac{l_{\\text{铁}}}{\\mu_r} = \\frac{0.50}{500} = 1.0\\,\\text{mm}$，$l_{\\text{铁}}/\\mu_r + d = 2.0\\times 10^{-3}\\,\\text{m}$。","2. $B = \\frac{\\mu_0 NI}{2.0\\times 10^{-3}} = \\frac{4\\pi\\times 10^{-7}\\times 500}{2.0\\times 10^{-3}} = 0.10\\pi\\,\\text{T} \\approx 0.314\\,\\text{T}$。","3. 铁芯与气隙磁压降占比各为 $50\\%$。"]}},{"id":"ERR-16","title":"错题 16：两半不同介质拼接螺绕环漏乘周长 l 致全题量纲失配，且易混淆 H 与 B 连续性（M2）","simulated":false,"source":"D012 M2（2026-12-26）","topic":"K11 磁介质中的安培环路定理与磁场强度 H","error_type":"符号漏项/量纲失误与概念辨析","prompt":"细长密绕螺绕环平均周长 $l$、总匝数 $N$、电流 $I$，环内两半长度（各 $l/2$）分别充满相对磁导率为 $\\mu_{r1}, \\mu_{r2}$ 的均匀线性磁介质（忽略漏磁）。求：(1) $B_1$ 与 $B_2$ 是否相等及物理依据；(2) $B, H_1, H_2$；(3) $\\mu_{r2}=1,\\ \\mu_{r1}\\gg 1$ 时的极限行为与物理含义。","user_attempt":"初稿误写「$B$ 不相等，因为 $H$ 相等」，后划掉改回「相等」（未写磁场高斯定理依据）；第 (2) 问环路方程写成 $H_1\\cdot\\frac{1}{2} + H_2\\cdot\\frac{1}{2} = NI$，漏掉周长 $l$，导致后续 $B = \\frac{2NI\\mu_0\\mu_{r1}\\mu_{r2}}{\\mu_{r1}+\\mu_{r2}}$、$H_1, H_2$ 及第 (3) 问极限全部缺少分母 $l$。","wrong_step":"① 初始直觉误以为串联介质环路中 $H$ 处处相等（实为穿过分界面的法向 $B_n$ 连续，故 $B_1=B_2$）；② 将半周长 $l/2$ 抄成 $1/2$，丢掉长度变量 $l$ 后未做量纲检查（$H$ 单位为 $\\text{A/m}$，分母必含长度 $l$）。","cause":"代写符号变量时抄漏 $l$，且算完解析式后未花 2 秒核对量纲与 $\\mu_0$（同次练习 V1 的 $r>R_2$ 也出现漏乘 $\\mu_0$）。","first_step":"① 串联介质界面优先用 $\\oiint\\vec{B}\\cdot d\\vec{S}=0$ 定 $B_1=B_2=B$；② 环路积分 $\\oint \\vec{H}\\cdot d\\vec{l}$ 每一项都必须带长度（如 $l/2$）；③ 得出结果立刻扫一眼量纲：$H \\sim \\frac{NI}{l}$、$B \\sim \\frac{\\mu_0 NI}{l}$。","correction":["1. (1) 相等（$B_1 = B_2 = B$）。依据：由磁场高斯定理 $\\oiint\\vec{B}\\cdot d\\vec{S} = 0$，忽略漏磁时分界面法向磁感应强度连续。","2. (2) $H_1\\frac{l}{2} + H_2\\frac{l}{2} = NI \\implies \\frac{Bl}{2\\mu_0}(\\frac{1}{\\mu_{r1}}+\\frac{1}{\\mu_{r2}}) = NI \\implies B = \\frac{2\\mu_0\\mu_{r1}\\mu_{r2}NI}{(\\mu_{r1}+\\mu_{r2})l}$，$H_1 = \\frac{2\\mu_{r2}NI}{(\\mu_{r1}+\\mu_{r2})l}$，$H_2 = \\frac{2\\mu_{r1}NI}{(\\mu_{r1}+\\mu_{r2})l}$。","3. (3) $\\mu_{r2}=1,\\ \\mu_{r1}\\gg 1$ 时：$B\\to\\frac{2\\mu_0 NI}{l}$，$H_1\\to\\frac{2NI}{\\mu_{r1}l}\\to 0$，$H_2\\to\\frac{2NI}{l}$；总磁压降 $NI$ 几乎全落在真空半环上。"],"mastery":"未掌握","redo_dates":["2026-12-28","2026-12-30"],"redo":{"prompt":"一细长密绕螺绕环平均周长为 $l$、总匝数 $N$、电流 $I$，其中 $3/4$ 周长填满相对磁导率 $\\mu_{r1}$ 的铁芯，其余 $1/4$ 周长填满相对磁导率 $\\mu_{r2}$ 的介质（忽略漏磁）。求：(1) 两段介质的共同磁感应强度 $B$；(2) 两段中的 $H_1, H_2$，并用量纲检查结果。","hints":["提示 1：分清两段路径长度分别为 $\\frac{3l}{4}$ 和 $\\frac{l}{4}$，别漏掉 $l$！","提示 2：检验 $\\mu_{r1}=\\mu_{r2}=\\mu_r$ 时是否退化为均匀螺绕环 $B = \\mu_0\\mu_r NI / l$。"],"solution":["1. $H_1\\frac{3l}{4} + H_2\\frac{l}{4} = NI \\implies \\frac{Bl}{4\\mu_0}\\left(\\frac{3}{\\mu_{r1}} + \\frac{1}{\\mu_{r2}}\\right) = NI \\implies B = \\frac{4\\mu_0\\mu_{r1}\\mu_{r2}NI}{(3\\mu_{r2}+\\mu_{r1})l}$。","2. $H_1 = \\frac{4\\mu_{r2}NI}{(3\\mu_{r2}+\\mu_{r1})l}$，$H_2 = \\frac{4\\mu_{r1}NI}{(3\\mu_{r2}+\\mu_{r1})l}$；分母均含长度 $l$，且 $\\mu_{r1}=\\mu_{r2}=\\mu_r$ 时退化为 $B = \\frac{\\mu_0\\mu_r NI}{l}$、$H_1=H_2=\\frac{NI}{l}$。"]}},{"id":"ERR-17","title":"错题 17：非均匀载流圆柱柱内误用均匀面积比且全题漏乘 μ₀（D013 B1）","simulated":false,"source":"D013 B1（2026-12-26）","topic":"K08 安培环路定理与磁场高斯定理","error_type":"非均匀积分误用均匀公式 + 漏乘 μ₀","prompt":"长直圆柱导体半径为 $R$，电流密度 $j(r)=kr$，求柱内外磁场分布 $B(r)$ 及右侧矩形线圈的磁通量、合安培力与平移做功。","user_attempt":"总电流 $I=\\frac{2}{3}\\pi k R^3$ 正确，但柱内 $r<R$ 写成 $\\frac{1}{2\\pi r}\\cdot\\frac{\\pi r^2}{\\pi R^2}\\cdot I$（误用均匀面积比），且全题 $B(r)$、$\\Phi_m$、$F$、$A$ 均漏乘 $\\mu_0$。","wrong_step":"① 电流密度 $j(r)=kr$ 非均匀时，柱内包围电流须按 $I_{\\text{内}}=\\int_0^r k r'\\cdot 2\\pi r'\\,dr'=\\frac{2}{3}\\pi k r^3=I\\frac{r^3}{R^3}$ 积分，不能套 $\\frac{r^2}{R^2}$；② 真空中安培环路定理右边是 $\\mu_0\\sum I$，算完后未做 $\\mu_0$ 量纲自检。","cause":"把 $H(r)$ 与 $B(r)$ 混写，且看到圆柱截面就习惯性套均匀电流比例。","first_step":"看到非均匀 $j(r)$ 立刻把上下限写成 $\\int_0^r j(r')2\\pi r'\\,dr'$；写完 $B(r)$ 立刻用 2 秒核对分子是否带 $\\mu_0$。","correction":["1. $r<R$：$I_{\\text{内}}=\\int_0^r 2\\pi k r'^2\\,dr'=\\frac{2}{3}\\pi k r^3$，故 $B(r)=\\frac{\\mu_0 k r^2}{3}=\\frac{\\mu_0 I r^2}{2\\pi R^3}$。","2. $r>R$：$B(r)=\\frac{\\mu_0 I}{2\\pi r}=\\frac{\\mu_0 k R^3}{3r}$。","3. $\\Phi_m(d)=\\frac{\\mu_0 I h}{2\\pi}\\ln\\frac{d+a}{d}$，$F_{\\text{合}}=\\frac{\\mu_0 I I_2 a h}{2\\pi d(d+a)}$（$-\\hat{i}$），$A=\\frac{\\mu_0 I I_2 h}{2\\pi}\\ln\\frac{2d+a}{2(d+a)}<0$。"],"mastery":"未掌握","redo_dates":["2026-12-28","2026-12-30"],"redo":{"prompt":"长直圆柱导体半径为 $R$，电流密度 $j(r)=kr^2$，求柱内 $r<R$ 与柱外 $r>R$ 的磁感应强度 $B(r)$。","hints":["提示 1：非均匀电流必须重新积分 $I_{\\text{内}}=\\int_0^r k r'^2\\cdot 2\\pi r'\\,dr'$。","提示 2：检查 $r=R$ 处柱内柱外是否连续，以及结果是否带 $\\mu_0$。"],"solution":["1. $r<R$：$I_{\\text{内}}=\\frac{1}{2}\\pi k r^4$，$B(r)=\\frac{\\mu_0 k r^3}{4}$。","2. $r>R$：$I=\\frac{1}{2}\\pi k R^4$，$B(r)=\\frac{\\mu_0 k R^4}{4r}$。"]}},{"id":"ERR-18","title":"错题 18：同轴电缆外导体化简丢 1-、磁化强度误写 M=(μ_r-1)B 且磁化电流方向反号（D013 B2）","simulated":false,"source":"D013 B2（2026-12-26）","topic":"K11 磁介质中的安培环路定理与磁场强度 H","error_type":"代数化简漏项 + 磁化强度公式与方向混淆","prompt":"同轴电缆内半径 $R_1$、介质区 $R_1<r<R_2$（$\\mu_r$）、外导体 $R_2<r<R_3$（反向电流 $I$），求全空间 $H(r),B(r)$ 及介质内外表面磁化面电流密度与总磁化电流。","user_attempt":"① $R_2<r<R_3$ 列式 $I - \\frac{r^2-R_2^2}{R_3^2-R_2^2}I$ 正确，但化简丢了 $1-$ 写成 $\\frac{r^2-R_2^2}{R_3^2-R_2^2}$；② 写 $i'_1=M_1=(\\mu_r-1)B(R_1)$ 导致多乘 $\\mu_0\\mu_r$；③ 内表面方向写成 $-z$、外表面写成 $+z$。","wrong_step":"① 通分 $1-\\frac{r^2-R_2^2}{R_3^2-R_2^2}=\\frac{R_3^2-r^2}{R_3^2-R_2^2}$，未代入边界 $r=R_3$ 验证归零；② 磁化强度是 $\\vec{M}=(\\mu_r-1)\\vec{H}$ 而非 $(\\mu_r-1)\\vec{B}$；③ 由 $\\vec{i}'=\\vec{M}\\times\\hat{n}$ 且顺磁/铁磁介质须增强内部磁场，内表面 $r=R_1$ 磁化电流必与内导体同向（$+z$）。","cause":"未做边界值 $r=R_2,R_3$ 连续性自检；混淆 $M=\\chi_m H$ 与 $B=\\mu_0\\mu_r H$。","first_step":"① 写完外导体 $H(r)$ 立刻代入 $r=R_3$ 验证是否为 0；② 默念「$M$ 跟 $H$ 同量纲（$\\text{A/m}$），绝不能带 $\\mu_0$」；③ 用「$\\mu_r>1$ 增强介质内磁场」一秒定内表面 $+z$、外表面 $-z$。","correction":["1. $R_2<r<R_3$：$H(r)=\\frac{I(R_3^2-r^2)}{2\\pi r(R_3^2-R_2^2)}$，$B(r)=\\mu_0 H(r)$（$r=R_2$ 接上 $\\frac{I}{2\\pi R_2}$，$r=R_3$ 归零）。","2. 磁化电流：$i'_1=(\\mu_r-1)H(R_1)=\\frac{(\\mu_r-1)I}{2\\pi R_1}$（$+z$），$i'_2=\\frac{(\\mu_r-1)I}{2\\pi R_2}$（$-z$），$I'_1=I'_2=(\\mu_r-1)I$。"],"mastery":"未掌握","redo_dates":["2026-12-28","2026-12-30"],"redo":{"prompt":"长直圆柱导体半径 $R_1$ 通 $+z$ 方向电流 $I$，外包一层内径 $R_1$、外径 $R_2$ 的均匀磁介质（$\\mu_r=5$）。求介质内外表面的磁化面电流密度 $i'_1,i'_2$（含方向）及总磁化电流 $I'_1,I'_2$。","hints":["提示 1：$M=(\\mu_r-1)H$，不含 $\\mu_0$ 与 $\\mu_r$！","提示 2：$\\mu_r=5>1$ 增强介质内磁场，内表面与 $I$ 同向还是反向？"],"solution":["1. $H(r)=\\frac{I}{2\\pi r}$，$M(r)=4H(r)=\\frac{2I}{\\pi r}$。","2. 内表面 $i'_1=\\frac{2I}{\\pi R_1}$（$+z$），外表面 $i'_2=\\frac{2I}{\\pi R_2}$（$-z$），总磁化电流 $I'_1=I'_2=4I$。"]}}]}
+{
+  "kind": "errors",
+  "doc_id": "scut-univ-physics-2-errors-v1",
+  "title": "大学物理（下）错题本",
+  "subject": "大学物理 III（二）· 4 学分",
+  "items": [
+    {
+      "id": "ERR-01",
+      "title": "错题 1：直棒延长线场强微元分母漏写平方（混成电势量纲）",
+      "simulated": false,
+      "source": "D001 单元 1 独立变式题 V1（2026-12-14）",
+      "topic": "K01 连续带电体场强积分",
+      "error_type": "公式疏漏/未做极限检验",
+      "prompt": "一根长为 $L$、总电荷为 $Q$（$Q > 0$）的均匀带电细直棒沿 $x$ 轴放置在 $[0, L]$ 上，求 $x$ 轴延长线上点 $P(L+a, 0)$（$a > 0$）处的电场强度 $\\vec{E}$。",
+      "user_attempt": "取电场微元 $dE = \\frac{(Q/L)\\,dx}{4\\pi\\varepsilon_0 (L+a-x)}$，积分得 $E = \\frac{Q}{4\\pi\\varepsilon_0 L}\\ln\\left(1 + \\frac{L}{a}\\right)$。",
+      "wrong_step": "第一步写点电荷场强微元时，分母距离 $(L+a-x)$ 漏掉了平方，写成了 $1/r$ 而非 $1/r^2$，导致后续积出 $\\ln$ 形式（实际算成了电势 $U$ 的表达式）。",
+      "cause": "列微元公式时手快漏平方，且算完后未做 $a \\gg L$ 极限检验（2026-12-16 首次复做已彻底改掉漏平方，但积分前多带一个负号导致结果为负，且未补写极限检验，待 2026-12-20 二次复做清零）。",
+      "first_step": "先默念“场强平方反比、电势一次反比”，写下 $dE = \\frac{dq}{4\\pi\\varepsilon_0 r^2} = \\frac{(Q/L)\\,dx}{4\\pi\\varepsilon_0 (L+a-x)^2}$，再积分。",
+      "correction": [
+        "1. 电荷元 $dq = \\frac{Q}{L}\\,dx$，到 $P$ 点距离 $r = L+a-x$，所有微元场强均沿 $+x$ 轴，直接标量积分：",
+        "$$E = \\int_0^L \\frac{(Q/L)\\,dx}{4\\pi\\varepsilon_0 (L+a-x)^2} = \\frac{Q}{4\\pi\\varepsilon_0 L}\\left[\\frac{1}{L+a-x}\\right]_0^L = \\frac{Q}{4\\pi\\varepsilon_0 L}\\left(\\frac{1}{a} - \\frac{1}{L+a}\\right) = \\frac{Q}{4\\pi\\varepsilon_0 a(L+a)}$$",
+        "2. 方向沿 $+x$ 轴。极限检验：$a \\gg L$ 时 $E \\approx \\frac{Q}{4\\pi\\varepsilon_0 a^2}$，与点电荷一致。"
+      ],
+      "mastery": "已掌握",
+      "redo_dates": [
+        "2026-12-16",
+        "2026-12-20"
+      ],
+      "redo": {
+        "prompt": "一根长为 $L$ 的细直棒沿 $x$ 轴放置在 $[0, L]$ 上，电荷线密度非均匀分布为 $\\lambda(x) = kx$（$k > 0$ 为常数）。求 $x$ 轴延长线上点 $P(L+a, 0)$（$a > 0$）处的电场强度大小，并检查量纲是否正确。",
+        "hints": [
+          "提示 1：先写电荷元 $dq = kx\\,dx$，注意分母是距离的平方 $(L+a-x)^2$。",
+          "提示 2：对分式 $\\frac{x}{(L+a-x)^2}$ 令 $u = L+a-x$（即 $x = L+a-u$，$dx = -du$），拆成两项再积分。"
+        ],
+        "solution": [
+          "1. 写场强微元（分母带平方）：$$E = \\frac{k}{4\\pi\\varepsilon_0}\\int_0^L \\frac{x\\,dx}{(L+a-x)^2}$$",
+          "2. 令 $u = L+a-x$，当 $x=0$ 时 $u=L+a$，当 $x=L$ 时 $u=a$，$dx=-du$：",
+          "$$E = \\frac{k}{4\\pi\\varepsilon_0}\\int_a^{L+a} \\frac{(L+a)-u}{u^2}\\,du = \\frac{k}{4\\pi\\varepsilon_0}\\left[-\\frac{L+a}{u} - \\ln u\\right]_a^{L+a}$$",
+          "3. 代入上下限化简：$$E = \\frac{k}{4\\pi\\varepsilon_0}\\left(\\frac{L}{a} - \\ln\\frac{L+a}{a}\\right)$$方向沿 $+x$ 轴。",
+          "4. **量纲与极限检验**：$[k] = \\text{C/m}^2$，括号内无量纲，整体量纲 $\\frac{\\text{C/m}^2}{\\varepsilon_0} = \\text{N/C}$ 正确；当 $a \\gg L$ 时用 $\\ln(1+t)\\approx t - t^2/2$，得 $E \\approx \\frac{kL^2/2}{4\\pi\\varepsilon_0 a^2} = \\frac{Q_{\\text{总}}}{4\\pi\\varepsilon_0 a^2}$！"
+        ]
+      }
+    },
+    {
+      "id": "ERR-02",
+      "title": "错题 2：圆环轴线场强求极值时链式求导漏乘系数 2",
+      "simulated": false,
+      "source": "D001 跨单元混合题 M2（2026-12-14）",
+      "topic": "K01 连续带电体场强积分 / 微积分求极值",
+      "error_type": "计算失误",
+      "prompt": "半径为 $R$、总电荷为 $Q$（$Q > 0$）的均匀带电细圆环，求其轴线上距环心 $x$ 处（$x > 0$）的电场强度 $E(x)$，并求 $E(x)$ 取得最大值的位置 $x_m$。",
+      "user_attempt": "正确求出 $E_z = \\frac{Qx}{4\\pi\\varepsilon_0 (R^2+x^2)^{3/2}}$；求导得 $\\frac{\\partial E_z}{\\partial x} = \\frac{4Q\\pi\\varepsilon_0(R^2+x^2)^{3/2} - 6Qx^2\\pi\\varepsilon_0\\sqrt{R^2+x^2}}{16\\pi^2\\varepsilon_0^2(R^2+x^2)^3} = 0$，解得 $x = \\sqrt{2}R$。",
+      "wrong_step": "对分母 $4\\pi\\varepsilon_0(R^2+x^2)^{3/2}$ 求导时，只算了 $4\\pi\\varepsilon_0 \\cdot \\frac{3}{2}(R^2+x^2)^{1/2} \\cdot x = 6\\pi\\varepsilon_0 x\\sqrt{R^2+x^2}$，漏乘了内层 $(R^2+x^2)' = 2x$ 中的系数 $2$（正确系数应为 $4 \\times \\frac{3}{2} \\times 2 = 12$）。",
+      "cause": "未先提取常系数 $\\frac{Q}{4\\pi\\varepsilon_0}$ 就直接用商的求导法则，式子冗长导致链式法则内层系数 $2$ 遗漏。",
+      "first_step": "求极值前先把所有正的物理常数提到求导号外，只对最简函数 $f(x) = x(R^2+x^2)^{-3/2}$ 求导并令其等于 $0$。",
+      "correction": [
+        "1. 提出常数 $\\frac{Q}{4\\pi\\varepsilon_0} > 0$，只需使 $f(x) = x(R^2+x^2)^{-3/2}$ 导数为零：",
+        "$$f'(x) = (R^2+x^2)^{-3/2} + x\\cdot\\left(-\\frac{3}{2}\\right)(R^2+x^2)^{-5/2}\\cdot(2x) = (R^2+x^2)^{-5/2}\\left[(R^2+x^2) - 3x^2\\right] = 0$$",
+        "2. 解得 $R^2 - 2x^2 = 0 \\implies x_m = \\frac{R}{\\sqrt{2}}$（考虑两侧则为 $\\pm\\frac{R}{\\sqrt{2}}$）。"
+      ],
+      "mastery": "已掌握",
+      "redo_dates": [
+        "2026-12-16",
+        "2026-12-20"
+      ],
+      "redo": {
+        "prompt": "已知某对称带电体轴线上场强表达式为 $E(x) = \\frac{Cx}{(R^2 + x^2)^{5/2}}$（$C > 0, R > 0$ 为常数，$x > 0$）。请先提取常系数，求 $E(x)$ 取得极大值的位置 $x_m$。",
+        "hints": [
+          "提示 1：丢掉常系数 $C$，只对 $f(x) = x(R^2+x^2)^{-5/2}$ 用乘积求导法则。",
+          "提示 2：注意 $\\left[(R^2+x^2)^{-5/2}\\right]' = -\\frac{5}{2}(R^2+x^2)^{-7/2}\\cdot(2x)$，$-\\frac{5}{2} \\times 2 = -5$。"
+        ],
+        "solution": [
+          "1. 只对 $f(x) = x(R^2+x^2)^{-5/2}$ 求导：",
+          "$$f'(x) = (R^2+x^2)^{-5/2} - 5x^2(R^2+x^2)^{-7/2} = (R^2+x^2)^{-7/2}\\left[(R^2+x^2) - 5x^2\\right] = 0$$",
+          "2. 由 $R^2 - 4x^2 = 0$ 得 $x_m = \\frac{R}{2}$。"
+        ]
+      }
+    },
+    {
+      "id": "ERR-03",
+      "title": "错题 3：均匀实心球内分段求电势时积分上下限写反（0 到 r 误代 r 到 R）",
+      "simulated": false,
+      "source": "D003 单元 2 同构填步题 A2（2026-12-16）",
+      "topic": "K03 场强路径积分法与分段求电势",
+      "error_type": "方法/边界条件失误",
+      "prompt": "真空中半径为 $R$、总电荷为 $Q$（$Q>0$）的均匀带电绝缘实心球，取无穷远为电势零点。已知球内场强 $E(r)=\\frac{Qr}{4\\pi\\varepsilon_0 R^3}$、球外电势 $U(r)=\\frac{Q}{4\\pi\\varepsilon_0 r}$，求球内任一点（$r<R$）电势 $U(r)$ 及比值 $U(0)/U(R)$。",
+      "user_attempt": "写为 $U(r) = \\frac{Q}{4\\pi\\varepsilon_0 R} + \\int_0^r \\frac{Qr}{4\\pi\\varepsilon_0 R^3}\\,dr = \\frac{Q(2R^2 + r^2)}{8\\pi\\varepsilon_0 R^3}$，进而算出 $U(0)/U(R)=1$。",
+      "wrong_step": "球内段路径积分把上下限写成了 $\\int_0^r$（从球心积到 $r$），而不是按路径 $r \\to R \\to \\infty$ 写 $\\int_r^R$。结果导致 $U(r)$ 随 $r$ 增大反而升高（违反正电荷场强向外、电势应向外降低），且在 $r=R$ 处与球外电势不连续。",
+      "cause": "未把路径拆成“从待求点 $r$ 一路走到零点 $\\infty$”的顺序（$r \\to R \\to \\infty$），也未在算完后做 $r=R$ 连续性检验和 $-\\frac{dU}{dr}=E(r)$ 微分检验。",
+      "first_step": "先画出径向路径 $r \\to R \\to \\infty$，严格按“下限=待求点、上限=零点”写下 $U(r) = \\int_r^R E_{\\text{内}}(r')\\,dr' + \\int_R^{\\infty} E_{\\text{外}}(r')\\,dr'$。",
+      "correction": [
+        "1. 沿路径 $r \\to R \\to \\infty$ 分段积分：",
+        "$$U(r) = \\int_r^R \\frac{Qr'}{4\\pi\\varepsilon_0 R^3}\\,dr' + \\int_R^{\\infty} \\frac{Q}{4\\pi\\varepsilon_0 r'^2}\\,dr' = \\frac{Q(R^2 - r^2)}{8\\pi\\varepsilon_0 R^3} + \\frac{Q}{4\\pi\\varepsilon_0 R} = \\frac{Q}{8\\pi\\varepsilon_0 R}\\left(3 - \\frac{r^2}{R^2}\\right)$$",
+        "2. 令 $r=0$ 得 $U(0)=\\frac{3Q}{8\\pi\\varepsilon_0 R}$，故 $U(0)/U(R) = \\frac{3}{2} = 1.5$。",
+        "3. **双检验**：$r=R$ 时 $U_{\\text{内}}(R)=\\frac{Q}{4\\pi\\varepsilon_0 R}=U_{\\text{外}}(R)$（连续）；$-\\frac{dU}{dr} = \\frac{Qr}{4\\pi\\varepsilon_0 R^3} = E_{\\text{内}}(r)$（符号与大小全对）。"
+      ],
+      "mastery": "已掌握",
+      "redo_dates": [
+        "2026-12-18",
+        "2026-12-20"
+      ],
+      "redo": {
+        "prompt": "衔接 D002 非均匀球体：半径为 $R$ 的绝缘实心球体电荷体密度 $\\rho(r) = Ar$（$A>0$），已知球内场强 $E_{\\text{内}}(r)=\\frac{Ar^2}{4\\varepsilon_0}$、球外场强 $E_{\\text{外}}(r)=\\frac{AR^4}{4\\varepsilon_0 r^2}$。取无穷远为电势零点，求球内任一点（$r<R$）的电势 $U(r)$ 及比值 $U(0)/U(R)$，并做连续性与负导数检验。",
+        "hints": [
+          "提示 1：先标路径 $r \\to R \\to \\infty$，写 $U(r) = \\int_r^R \\frac{Ar'^2}{4\\varepsilon_0}\\,dr' + \\int_R^{\\infty} \\frac{AR^4}{4\\varepsilon_0 r'^2}\\,dr'$（注意下限是 $r$、上限是 $R$！）。",
+          "提示 2：第一段积出 $\\frac{A(R^3-r^3)}{12\\varepsilon_0}$，第二段积出 $\\frac{AR^3}{4\\varepsilon_0}$，通分合并后立刻代入 $r=R$ 和求 $-\\frac{dU}{dr}$ 检验。"
+        ],
+        "solution": [
+          "1. **分段路径积分**：$$U(r) = \\int_r^R \\frac{Ar'^2}{4\\varepsilon_0}\\,dr' + \\int_R^{\\infty} \\frac{AR^4}{4\\varepsilon_0 r'^2}\\,dr' = \\frac{A(R^3 - r^3)}{12\\varepsilon_0} + \\frac{AR^3}{4\\varepsilon_0} = \\frac{A}{12\\varepsilon_0}(4R^3 - r^3)$$",
+          "2. **比值**：$U(0) = \\frac{AR^3}{3\\varepsilon_0}$，$U(R) = \\frac{AR^3}{4\\varepsilon_0}$，故 $\\frac{U(0)}{U(R)} = \\frac{4}{3}$。",
+          "3. **双检验**：$r=R$ 处 $U_{\\text{内}}(R)=\\frac{3AR^3}{12\\varepsilon_0}=\\frac{AR^3}{4\\varepsilon_0}=U_{\\text{外}}(R)$（连续）；$-\\frac{dU}{dr}=\\frac{Ar^2}{4\\varepsilon_0}=E_{\\text{内}}(r)$（完全吻合）。"
+        ]
+      }
+    },
+    {
+      "id": "ERR-04",
+      "title": "错题 4：三板双侧接地时对中板列静电平衡漏掉外侧两板电场，误推 q₁ = q₂",
+      "simulated": false,
+      "source": "D004 单元 1 独立变式题 V1（2026-12-17）",
+      "topic": "K04 静电平衡、导体接地与静电屏蔽",
+      "error_type": "概念/方法混淆",
+      "prompt": "三块面积均为 $S$ 的平行大导体板 $A、B、C$ 依次放置，间距分别为 $d_{AB}=d$、$d_{BC}=3d$。两侧 $A、C$ 均接地，中间 $B$ 板孤立带总电荷 $+Q$（$Q>0$）。求 $B$ 板左右两表面电量 $q_1、q_2$、板间场强 $E_1、E_2$ 及 $B$ 板电势 $U_B$。",
+      "user_attempt": "写出 $q_1+q_2=Q$ 后，对 $B$ 板列静电平衡方程 $\\frac{q_1}{2\\varepsilon_0}-\\frac{q_2}{2\\varepsilon_0}=0$ 得 $q_1=q_2=\\frac{1}{2}Q$，与后续正确写出的 $E_1 d_{AB}=E_2 d_{BC}$ 冲突导致卡壳。",
+      "wrong_step": "写 $B$ 板内部场强为零时，只计入了 $B$ 板自身两个表面（$q_1、q_2$），漏掉了 $A$ 板右表面（$-q_1$）和 $C$ 板左表面（$-q_2$）在 $B$ 板内部产生的电场。",
+      "cause": "忽略了其余带电面对导体内部电场的贡献。实际上 $A_{\\text{右}}(-q_1)$ 与 $B_{\\text{左}}(+q_1)$、$B_{\\text{右}}(+q_2)$ 与 $C_{\\text{左}}(-q_2)$ 各自成对抵消，$B$ 板内部场强恒为 $0$（恒等式），不能给出 $q_1=q_2$；决定左右分配比例的唯一方程是双侧接地等势差方程 $E_1 d_1 = E_2 d_2$。",
+      "first_step": "先定最外侧清零与相对面等量异号，写出电荷守恒 $q_1+q_2=Q$，紧接着直接列电势降落方程 $U_B-U_A=U_B-U_C \\implies E_1 d_{AB}=E_2 d_{BC}$。",
+      "correction": [
+        "1. $A、C$ 接地，故 $A$ 左与 $C$ 右表面电荷均为 $0$；设 $B$ 左右表面为 $q_1、q_2$，则 $A$ 右为 $-q_1$，$C$ 左为 $-q_2$，且 $q_1+q_2=Q$。",
+        "2. 两侧匀强场强为 $E_1=\\frac{q_1}{\\varepsilon_0 S}$（向左）、$E_2=\\frac{q_2}{\\varepsilon_0 S}$（向右）。由 $U_A=U_C=0$ 得 $U_B=E_1 d=E_2(3d) \\implies q_1=3q_2$。",
+        "3. 联立解得 $q_1=\\frac{3}{4}Q,\\ q_2=\\frac{1}{4}Q$，$E_1=\\frac{3Q}{4\\varepsilon_0 S}$（向左），$E_2=\\frac{Q}{4\\varepsilon_0 S}$（向右），$U_B=\\frac{3Qd}{4\\varepsilon_0 S}$。"
+      ],
+      "mastery": "已掌握",
+      "redo_dates": [
+        "2026-12-20",
+        "2026-12-24"
+      ],
+      "redo": {
+        "prompt": "三块面积均为 $S$ 的平行大导体板 $A、B、C$ 依次平行放置，间距 $d_{AB}=2d$、$d_{BC}=3d$。$A、C$ 两板均接地，中间 $B$ 板孤立带总电荷 $+5Q$（$Q>0$）。求：（1）$B$ 板左右表面电量 $q_1、q_2$；（2）$B$ 板电势 $U_B$。",
+        "hints": [
+          "提示 1：不要对 $B$ 板只用自身两面写 $q_1=q_2$！相对面成对抵消后，$B$ 板内部场强自动恒为零。",
+          "提示 2：直接联立电荷守恒 $q_1+q_2=5Q$ 与等势差方程 $E_1(2d)=E_2(3d) \\implies 2q_1=3q_2$。"
+        ],
+        "solution": [
+          "1. 由 $q_1+q_2=5Q$ 与 $U_B=\\frac{q_1}{\\varepsilon_0 S}(2d)=\\frac{q_2}{\\varepsilon_0 S}(3d) \\implies 2q_1=3q_2$，解得 $q_1=3Q$，$q_2=2Q$。",
+          "2. $B$ 板电势 $U_B=\\frac{3Q}{\\varepsilon_0 S}\\cdot 2d = \\frac{6Qd}{\\varepsilon_0 S}$。"
+        ]
+      }
+    },
+    {
+      "id": "ERR-05",
+      "title": "错题 5：内球接地同心球壳误套平板对称式 q₁+q_内-q_外=0，未列 U(R₁)=0 方程",
+      "simulated": false,
+      "source": "D004 单元 2 独立变式题 V2（2026-12-17）",
+      "topic": "K04 静电平衡、导体接地与静电屏蔽",
+      "error_type": "概念/模型混淆",
+      "prompt": "两个同心薄导体球壳半径分别为 $R_1=R$、$R_2=3R$。将内球壳接地，使外球壳孤立并带总电荷 $+Q$（$Q>0$），取无穷远与大地为零势点。求内球壳电荷 $q_1$、外球壳内外表面电荷 $q_{\\text{内}}、q_{\\text{外}}$、两球壳间场强 $E(r)$ 与外球壳电势 $U_2$。",
+      "user_attempt": "对外球壳写出“静电平衡”方程 $q_1+q_{\\text{内}}-q_{\\text{外}}=0$，与 $q_1=-q_{\\text{内}}$ 联立误推出 $q_{\\text{外}}=0$、$q_1=-Q$，全程未列内球壳接地条件 $U(R_1)=0$。",
+      "wrong_step": "把无限大平板的左右叠加规律（两侧面反向叠加）错搬到球壳上：均匀带电球壳在其**内部产生的场强恒为零**，因此外表面电荷 $q_{\\text{外}}$ 在球壳金属体内不产生电场，高斯定理只能给出 $q_1+q_{\\text{内}}=0$，绝不会出现 $-q_{\\text{外}}$ 项。",
+      "cause": "混淆了平面对称与球对称的高斯定理特征，且未在第一时间把“内球接地”翻译为数学边界条件 $U(R_1)=0$。",
+      "first_step": "看到“内球接地”，第一步立刻写出内球电势叠加方程 $U(R_1)=\\frac{q_1}{4\\pi\\varepsilon_0 R_1}+\\frac{Q}{4\\pi\\varepsilon_0 R_2}=0$ 直接解出 $q_1$。",
+      "correction": [
+        "1. 内球接地 $\\implies U_1 = \\frac{q_1}{4\\pi\\varepsilon_0 R} + \\frac{Q}{4\\pi\\varepsilon_0 (3R)} = 0 \\implies q_1 = -\\frac{Q}{3}$。",
+        "2. 在外球壳金属内作高斯球面（$q_{\\text{外}}$ 在壳内无场强），得 $q_{\\text{内}}=-q_1=+\\frac{Q}{3}$；由外球壳孤立守恒，$q_{\\text{外}}=Q-q_{\\text{内}}=+\\frac{2}{3}Q$。",
+        "3. 两球壳间场强 $E(r)=\\frac{|q_1|}{4\\pi\\varepsilon_0 r^2}=\\frac{Q}{12\\pi\\varepsilon_0 r^2}$（径向向内）；外球壳电势 $U_2=\\frac{q_1+Q}{4\\pi\\varepsilon_0(3R)}=\\frac{Q}{18\\pi\\varepsilon_0 R}$。"
+      ],
+      "mastery": "巩固中",
+      "redo_dates": [
+        "2026-12-20",
+        "2026-12-24"
+      ],
+      "redo": {
+        "prompt": "两个同心薄导体球壳半径分别为 $R_1=R$、$R_2=2R$。现将内球壳接地，外球壳孤立并带总电荷 $-4Q$（$Q>0$）。求：（1）内球壳电荷 $q_1$ 与外球壳外表面电荷 $q_{\\text{外}}$；（2）外球壳电势 $U_2$。",
+        "hints": [
+          "提示 1：直接列内球电势为零 $U_1=\\frac{q_1}{4\\pi\\varepsilon_0 R}+\\frac{-4Q}{4\\pi\\varepsilon_0(2R)}=0$，注意符号！",
+          "提示 2：外球壳外表面电荷 $q_{\\text{外}} = (-4Q) - (-q_1) = -4Q + q_1$，求 $U_2$ 时把总电荷 $q_1+(-4Q)$ 叠加在 $r=2R$ 上。"
+        ],
+        "solution": [
+          "1. 由 $U_1=\\frac{q_1}{4\\pi\\varepsilon_0 R}+\\frac{-4Q}{4\\pi\\varepsilon_0(2R)}=0$ 解得 $q_1=+2Q$。",
+          "2. 外球壳内表面 $q_{\\text{内}}=-q_1=-2Q$，外表面 $q_{\\text{外}}=-4Q-(-2Q)=-2Q$。",
+          "3. 外球壳电势 $U_2=\\frac{q_1+(-4Q)}{4\\pi\\varepsilon_0(2R)}=\\frac{-2Q}{8\\pi\\varepsilon_0 R}=-\\frac{Q}{4\\pi\\varepsilon_0 R}$。"
+        ]
+      }
+    },
+    {
+      "id": "ERR-06",
+      "title": "错题 6：双层电介质交界面求外层内表面极化电荷漏写负号（内表面外法线方向搞反）",
+      "simulated": false,
+      "source": "D005 单元 1 独立变式题 V1（2026-12-20）",
+      "topic": "K05 电介质极化、电位移 D 与有介质高斯定理",
+      "error_type": "符号/法线方向失误",
+      "prompt": "一根半径为 $R_1$ 的无限长直金属圆柱，单位长度均匀带有自由电荷 $+\\lambda$（$\\lambda > 0$）。外部同轴紧贴包覆两层均匀各向同性电介质：内层（$R_1 < r < R_2$）相对介电常数为 $\\varepsilon_{r1}$，外层（$R_2 < r < R_3$）相对介电常数为 $\\varepsilon_{r2}$，$r > R_3$ 为真空。求：（1）各区域 $D(r), E(r)$；（2）交界面 $r = R_2$ 处的 $\\sigma'_{1\\text{外}}$、$\\sigma'_{2\\text{内}}$ 与净极化电荷面密度 $\\sigma'_{\\text{净}}$；（3）$\\varepsilon_{r1} > \\varepsilon_{r2}$ 时判断交界面净极化电荷正负。",
+      "user_attempt": "正确求出 $D(r)=\\frac{\\lambda}{2\\pi r}$、$E_1, E_2$ 及 $\\sigma'_{1\\text{外}} = \\frac{(\\varepsilon_{r1}-1)\\lambda}{2\\pi\\varepsilon_{r1}R_2}$；但写外层内表面时漏写负号，写成 $\\sigma'_{2\\text{内}} = \\frac{(\\varepsilon_{r2}-1)\\lambda}{2\\pi\\varepsilon_{r2}R_2}$，且未化简 $\\sigma'_{\\text{净}}$；第（1）问初列高斯面曾把自由电荷写成 $\\pi R_1^2 h \\lambda$（混用体密度公式）并漏写真空区 $r > R_3$ 的 $E_3(r)$。",
+      "wrong_step": "计算外层电介质内表面（$r = R_2$）极化电荷面密度 $\\sigma'_{2\\text{内}} = \\vec{P}_2\\cdot\\hat{n}_2$ 时，未把外法线取为指向轴心的 $-\\hat{e}_r$，导致 $\\sigma'_{2\\text{内}}$ 漏掉负号。",
+      "cause": "对“外法线 $\\hat{n}$ 永远从该电介质内部指向外部”的空间方向不够敏感：对包覆在 $R_2 < r < R_3$ 的外层介质而言，$r = R_2$ 是它的内壁，离开介质必须指向轴心（$-\\hat{e}_r$），与径向向外的 $\\vec{P}_2$ 反向。",
+      "first_step": "算任意介质表面 $\\sigma'$ 前，先标出电场线是“穿入”还是“穿出”该介质面：穿入必为负（$-P$），穿出必为正（$+P$）。",
+      "correction": [
+        "1. 高斯面（半径 $r$、高 $h$）内自由电荷为线密度乘长度 $\\sum q_0 = \\lambda h$，得 $D(r) = \\frac{\\lambda}{2\\pi r}$，三区场强分别为 $E_1 = \\frac{\\lambda}{2\\pi\\varepsilon_0\\varepsilon_{r1}r}$、$E_2 = \\frac{\\lambda}{2\\pi\\varepsilon_0\\varepsilon_{r2}r}$、$E_3 = \\frac{\\lambda}{2\\pi\\varepsilon_0 r}$。",
+        "2. 在交界面 $r=R_2$：内层外表面电场线穿出（$\\hat{n}_1 = +\\hat{e}_r$），$\\sigma'_{1\\text{外}} = +\\frac{\\varepsilon_{r1}-1}{\\varepsilon_{r1}}\\frac{\\lambda}{2\\pi R_2}$；外层内表面电场线穿入（$\\hat{n}_2 = -\\hat{e}_r$），$\\sigma'_{2\\text{内}} = -\\frac{\\varepsilon_{r2}-1}{\\varepsilon_{r2}}\\frac{\\lambda}{2\\pi R_2}$。",
+        "3. 净极化电荷面密度：$$\\sigma'_{\\text{净}} = \\sigma'_{1\\text{外}} + \\sigma'_{2\\text{内}} = \\left(\\frac{1}{\\varepsilon_{r2}} - \\frac{1}{\\varepsilon_{r1}}\\right)\\frac{\\lambda}{2\\pi R_2}$$ 当 $\\varepsilon_{r1} > \\varepsilon_{r2}$ 时 $\\sigma'_{\\text{净}} > 0$（且 $E_2 > E_1$，电场线变密，印证交界面带正电）。"
+      ],
+      "mastery": "已掌握",
+      "redo_dates": [
+        "2026-12-22",
+        "2026-12-26"
+      ],
+      "redo": {
+        "prompt": "半径为 $R_1$ 的导体球带自由电荷 $+Q$，球外紧贴两层同心均匀电介质球壳：内层（$R_1 < r < R_2$）相对介电常数 $\\varepsilon_{r1} = 2$，外层（$R_2 < r < R_3$）相对介电常数 $\\varepsilon_{r2} = 5$。求交界面 $r = R_2$ 处的 $\\sigma'_{1\\text{外}}$、$\\sigma'_{2\\text{内}}$ 与净极化电荷面密度 $\\sigma'_{\\text{净}}$，并判断其正负。",
+        "hints": [
+          "提示 1：在 $r = R_2$ 处，电场线从内层穿出（$\\sigma'_{1\\text{外}} > 0$），同时穿入外层（$\\sigma'_{2\\text{内}} < 0$）。",
+          "提示 2：直接套 $\\sigma'_{\\text{净}} = \\left(\\frac{1}{\\varepsilon_{r2}} - \\frac{1}{\\varepsilon_{r1}}\\right)\\frac{Q}{4\\pi R_2^2}$ 复核正负号。"
+        ],
+        "solution": [
+          "1. $D(R_2) = \\frac{Q}{4\\pi R_2^2}$。内层外表面 $\\sigma'_{1\\text{外}} = +\\frac{2-1}{2}\\frac{Q}{4\\pi R_2^2} = +\\frac{Q}{8\\pi R_2^2}$；外层内表面 $\\sigma'_{2\\text{内}} = -\\frac{5-1}{5}\\frac{Q}{4\\pi R_2^2} = -\\frac{Q}{5\\pi R_2^2}$。",
+          "2. 交界面净极化电荷：$\\sigma'_{\\text{净}} = \\left(\\frac{1}{5} - \\frac{1}{2}\\right)\\frac{Q}{4\\pi R_2^2} = -\\frac{3Q}{40\\pi R_2^2} < 0$（带负极化电荷；因 $\\varepsilon_{r2} > \\varepsilon_{r1}$，穿过界面后场强变小、电场线变疏，印证交界面吸收电场线带负电）。"
+        ]
+      }
+    },
+    {
+      "id": "ERR-07",
+      "title": "错题 7：平行板电容器板间电位移误套单板公式 D = Q/(2S)（多除因子 2）",
+      "simulated": false,
+      "source": "D005 单元 2 独立变式题 V2（2026-12-20）",
+      "topic": "K05 电介质极化、电位移 D 与有介质高斯定理",
+      "error_type": "概念/模型混淆",
+      "prompt": "面积为 $S$、间距为 $d$ 的平行板电容器，断开电源且极板带固定自由电荷 $+Q$ 和 $-Q$，板间平行插入厚 $d_1$、相对介电常数为 $\\varepsilon_r$ 的均匀电介质板（其余 $d - d_1$ 为空气）。求空气层 $D_1, E_1$、介质层 $D_2, E_2$ 及两极板电势差 $U$。",
+      "user_attempt": "写为 $D_1 = \\frac{Q}{2S}$、$E_1 = \\frac{Q}{2S\\varepsilon_0}$、$D_2 = \\frac{Q}{2S}$、$E_2 = \\frac{Q}{2S\\varepsilon_0\\varepsilon_r}$，进而得出 $U = \\frac{Q}{2S\\varepsilon_0}\\left(d - d_1 + \\frac{d_1}{\\varepsilon_r}\\right)$。",
+      "wrong_step": "把平行板电容器板间的电位移写成了 $D = \\frac{Q}{2S}$ 而非 $D = \\frac{Q}{S}$，全题（1）问结果整体少了一倍。",
+      "cause": "将“单块无限大带电平面两侧场强 $E = \\frac{\\sigma}{2\\varepsilon_0}$”与“平行板电容器两异号导体板之间的叠加场强 $E = \\frac{\\sigma}{\\varepsilon_0}$（或导体内侧高斯扁盒 $D = \\sigma$）”混淆。",
+      "first_step": "对平行板电容器永远记住：两块异号板在板间同向叠加（$\\frac{\\sigma}{2}+\\frac{\\sigma}{2}=\\sigma$），或取一底面在导体板内部（$D=0$）的高斯扁盒，立得 $D = \\sigma = \\frac{Q}{S}$，**绝对没有分母 2**。",
+      "correction": [
+        "1. 取一底面在正导体极板内部（$D=0$）、另一底面在板间的高斯扁盒，由有介质高斯定理 $D\\cdot\\Delta S = \\sigma\\Delta S$ 得 $D_1 = D_2 = \\sigma = \\frac{Q}{S}$。",
+        "2. 空气层 $E_1 = \\frac{Q}{\\varepsilon_0 S}$，介质层 $E_2 = \\frac{Q}{\\varepsilon_0\\varepsilon_r S}$。",
+        "3. 两极板电势差：$$U = E_1(d - d_1) + E_2 d_1 = \\frac{Q}{\\varepsilon_0 S}\\left(d - d_1 + \\frac{d_1}{\\varepsilon_r}\\right)$$ 极限检验：当 $d_1 = 0$ 时退化为真空平行板电容器 $U = \\frac{Qd}{\\varepsilon_0 S} = \\frac{Q}{C_0}$。"
+      ],
+      "mastery": "已掌握",
+      "redo_dates": [
+        "2026-12-22",
+        "2026-12-26"
+      ],
+      "redo": {
+        "prompt": "面积为 $S$、间距为 $d$ 的平行板电容器带固定自由电荷 $\\pm Q$，板间紧贴填满两层不同均匀电介质：厚 $d_1$ 的 $\\varepsilon_{r1}$ 与厚 $d_2$（$d_1 + d_2 = d$）的 $\\varepsilon_{r2}$。求两层中的 $D_1, D_2, E_1, E_2$ 及电容 $C = Q/U$。",
+        "hints": [
+          "提示 1：板间由两块异号极板共同产生，高斯扁盒一端在导体内（$D=0$），故 $D_1 = D_2 = \\frac{Q}{S}$（没有分母 2！）。",
+          "提示 2：写出 $U = E_1 d_1 + E_2 d_2$ 后代入 $C = Q/U$，再用 $\\varepsilon_{r1}=\\varepsilon_{r2}=1$ 验证是否退化为 $\\frac{\\varepsilon_0 S}{d}$。"
+        ],
+        "solution": [
+          "1. $D_1 = D_2 = \\frac{Q}{S}$，$E_1 = \\frac{Q}{\\varepsilon_0\\varepsilon_{r1} S}$，$E_2 = \\frac{Q}{\\varepsilon_0\\varepsilon_{r2} S}$。",
+          "2. $U = \\frac{Q}{\\varepsilon_0 S}\\left(\\frac{d_1}{\\varepsilon_{r1}} + \\frac{d_2}{\\varepsilon_{r2}}\\right)$，故 $C = \\frac{Q}{U} = \\frac{\\varepsilon_0 S}{d_1/\\varepsilon_{r1} + d_2/\\varepsilon_{r2}}$（极限检验 $\\varepsilon_{r1}=\\varepsilon_{r2}=1 \\Rightarrow C = \\frac{\\varepsilon_0 S}{d}$，完全正确）。"
+        ]
+      }
+    },
+    {
+      "id": "ERR-08",
+      "title": "错题 8：均匀带电球层空腔电势下限代入失误 & 内球接地误套薄球壳电势公式",
+      "simulated": false,
+      "source": "D007 阶段验收 B2(2)(3)（2021 级 B 卷第 21 题综合改写）",
+      "topic": "K03 分段电势积分 / K04 导体接地电势叠加",
+      "error_type": "计算代入失误 + 概念模型混淆",
+      "prompt": "均匀带电绝缘球层（体密度 $\\rho > 0$，内半径 $R_1$，外半径 $R_2$，无穷远电势为零）。（2）分段积分求空腔内任一点电势 $U_0$；（3）在空腔内同心放入半径为 $a$（$a < R_1$）的接地导体球，求导体球感应电荷 $q_{\\text{感}}$。",
+      "user_attempt": "（2）列式正确，但第一段积分代入下限 $R_1$ 时算成 $\\frac{\\rho}{3\\varepsilon_0}(\\frac{1}{2}R_1^2 + \\frac{R_1^3}{R_2} + \\frac{1}{2}R_2^2)$，最终得 $\\frac{\\rho}{6\\varepsilon_0}(R_1^2 + 3R_2^2)$；（3）列 $U_a = \\frac{q_{\\text{感}}}{4\\pi\\varepsilon_0 a} + \\frac{\\frac{4}{3}\\pi(R_2^3-R_1^3)\\rho}{4\\pi\\varepsilon_0 R_2^2} = 0$，未复用第（2）问的 $U_0$ 且分母多写平方。",
+      "wrong_step": "① 积分 $\\left[\\frac{1}{2}r^2 + \\frac{R_1^3}{r}\\right]_{R_1}^{R_2}$ 代入下限 $R_1$ 时漏掉负号与 $-R_1^2$ 项；② 第（3）问把“厚球层空腔电势”错套成“外表面半径 $R_2$ 的薄球壳电势”，且分母写成 $R_2^2$（场强量纲）。",
+      "cause": "① 分段积分算完未做“退化极限检验”（令 $R_1=R_2$ 时球层消失，电势必为 $0$）；② 未意识到第（2）问求出的 $U_0$ 本身就是外侧绝缘球层在空腔内（含导体球面 $r=a$）产生的电势，直接叠加即可。（2026-12-23 D009 首轮复做已独立满分通过，待 2026-12-26 二轮复做清零。）",
+      "first_step": "（2）逐项写清“上限减下限”并在算完后立刻代 $R_1=R_2$ 检验是否为 $0$；（3）看到在已有电场空腔内放接地导体球，第一步直接写 $U(a) = U_{\\text{原}}(a) + \\frac{q_{\\text{感}}}{4\\pi\\varepsilon_0 a} = 0$。",
+      "correction": [
+        "1. **第（2）问**：$\\int_{R_1}^{R_2}(r - \\frac{R_1^3}{r^2})dr = \\left(\\frac{1}{2}R_2^2 + \\frac{R_1^3}{R_2}\\right) - \\left(\\frac{1}{2}R_1^2 + R_1^2\\right) = \\frac{1}{2}R_2^2 - \\frac{3}{2}R_1^2 + \\frac{R_1^3}{R_2}$；加上外段 $R_2^2 - \\frac{R_1^3}{R_2}$ 后得 $$U_0 = \\frac{\\rho}{2\\varepsilon_0}(R_2^2 - R_1^2)$$ 退化检验：$R_1=R_2$ 时 $U_0=0$，通过检验。",
+        "2. **第（3）问**：因绝缘球层电荷分布不变，球面电势直接叠加：$$U(a) = U_0 + \\frac{q_{\\text{感}}}{4\\pi\\varepsilon_0 a} = 0 \\implies q_{\\text{感}} = -4\\pi\\varepsilon_0 a U_0 = -2\\pi\\rho a(R_2^2 - R_1^2)$$"
+      ],
+      "mastery": "巩固中",
+      "redo_dates": [
+        "2026-12-22",
+        "2026-12-26"
+      ],
+      "redo": {
+        "prompt": "一个均匀带电绝缘球层（体密度 $\\rho > 0$，内半径 $R$，外半径 $2R$，无穷远电势为零）。（1）直接分段积分求空腔内电势 $U_0$，并用 $R_1=R_2$ 退化检验；（2）在空腔内同心放入半径为 $R/2$ 的接地导体球，求导体球上感应的净电荷 $q_{\\text{感}}$。",
+        "hints": [
+          "提示 1：第一段原函数 $\\frac{1}{2}r^2 + \\frac{R^3}{r}$ 代入上限 $2R$ 减下限 $R$，注意下限整体带负号。",
+          "提示 2：第（2）问直接用 $U(R/2) = U_0 + \\frac{q_{\\text{感}}}{4\\pi\\varepsilon_0 (R/2)} = 0$。"
+        ],
+        "solution": [
+          "1. $U_0 = \\frac{\\rho}{2\\varepsilon_0}[(2R)^2 - R^2] = \\frac{3\\rho R^2}{2\\varepsilon_0}$。",
+          "2. 由 $U_0 + \\frac{q_{\\text{感}}}{2\\pi\\varepsilon_0 R} = 0$，解得 $q_{\\text{感}} = -2\\pi\\varepsilon_0 R U_0 = -3\\pi\\rho R^3$。"
+        ]
+      }
+    },
+    {
+      "id": "ERR-09",
+      "title": "错题 9：直角折弯载流导线叠加时忽略方向相反（⊙ 与 ⊗ 误做相加）",
+      "simulated": false,
+      "source": "D008 单元 1 同构填步题 A1（2026-12-21）",
+      "topic": "K07 毕奥-萨伐尔定律与组合载流导线磁场",
+      "error_type": "矢量方向叠加失误",
+      "prompt": "无限长细直导线在原点 $O(0,0)$ 处弯折成 $90^\\circ$：电流 $I$ 沿 $+x$ 从 $-\\infty$ 流至 $O$（段 1），再沿 $+y$ 从 $O$ 流至 $+\\infty$（段 2）。已知段 1 在 $P(a,a)$（$a>0$）处磁场 $B_1 = \\frac{\\mu_0 I}{4\\pi a}\\left(1 - \\frac{\\sqrt{2}}{2}\\right)$（方向 $\\odot$），求段 2 磁场及 $P$ 点合磁场 $\\vec{B}$。",
+      "user_attempt": "正确算出 $B_2 = \\frac{\\mu_0 I}{4\\pi a}\\left(1 + \\frac{\\sqrt{2}}{2}\\right)$（方向 $\\otimes$），但最后一行直接写 $\\vec{B} = B_1 + B_2 = \\frac{\\mu_0 I}{2\\pi a}$。",
+      "wrong_step": "已经判对 $\\vec{B}_1$ 向外（$\\odot$）、$\\vec{B}_2$ 向里（$\\otimes$），却在合磁场一步直接标量相加而非相减。",
+      "cause": "写完各段方向符号后，最后合并时习惯性把两个数值相加，未把 $\\odot/\\otimes$ 翻译成 $+\\hat{k}/-\\hat{k}$ 代数符号；另外量角时未严格沿电流 $+y$ 方向量取（起点 $\\theta_1=45^\\circ$、终点 $\\theta_2=180^\\circ$）。（2026-12-25 D011 R1 首轮复做独立满分通过，2026-12-26 D013 T1 二轮复做独立满分清零。）",
+      "first_step": "叠加前先统一规定正方向（如规定 $\\odot$ 为 $+\\hat{k}$、$\\otimes$ 为 $-\\hat{k}$），把每段写为带正负号的代数分量再相加。",
+      "correction": [
+        "1. **段 2 磁场**：沿 $+y$ 电流方向，起点 $O$ 处 $\\theta_1 = 45^\\circ$，终点 $+\\infty$ 处 $\\theta_2 = 180^\\circ$，故 $B_2 = \\frac{\\mu_0 I}{4\\pi a}(\\cos 45^\\circ - \\cos 180^\\circ) = \\frac{\\mu_0 I}{4\\pi a}\\left(1 + \\frac{\\sqrt{2}}{2}\\right)$，由右手定则方向垂直纸面向里（$\\otimes$，即 $-\\hat{k}$）。",
+        "2. **反向矢量叠加**：$\\vec{B}_1$ 沿 $+\\hat{k}$、$\\vec{B}_2$ 沿 $-\\hat{k}$ 且 $B_2 > B_1$，故 $$B = B_2 - B_1 = \\frac{\\mu_0 I}{4\\pi a}\\left[\\left(1 + \\frac{\\sqrt{2}}{2}\\right) - \\left(1 - \\frac{\\sqrt{2}}{2}\\right)\\right] = \\frac{\\sqrt{2}\\,\\mu_0 I}{4\\pi a}$$ 方向垂直纸面向里（$\\otimes$）。"
+      ],
+      "mastery": "已掌握",
+      "redo_dates": [],
+      "redo": {
+        "prompt": "两根相互垂直的半无限长直导线在原点 $O$ 处平滑相连：电流 $I$ 沿 $+x$ 从 $-\\infty$ 流至 $O$（段 1），再沿 $-y$ 从 $O$ 流至 $-\\infty$（段 2）。求第四象限点 $Q(a, -a)$（$a>0$）处的合磁感应强度 $\\vec{B}$ 的大小与方向。",
+        "hints": [
+          "提示 1：先判两段在 $Q(a,-a)$ 处的方向：段 1（沿 $+x$）在下方产生 $\\otimes$；段 2（沿 $-y$）在右侧产生 $\\odot$，两者反向！",
+          "提示 2：沿电流方向量角：段 1 有 $\\theta_1=0, \\theta_2=45^\\circ$；段 2 有 $\\theta_1=45^\\circ, \\theta_2=180^\\circ$。"
+        ],
+        "solution": [
+          "1. 段 1：$B_1 = \\frac{\\mu_0 I}{4\\pi a}(1 - \\frac{\\sqrt{2}}{2})$（方向 $\\otimes$）；段 2：$B_2 = \\frac{\\mu_0 I}{4\\pi a}(1 + \\frac{\\sqrt{2}}{2})$（方向 $\\odot$）。",
+          "2. 两者反向且 $B_2 > B_1$，合磁场 $B = B_2 - B_1 = \\frac{\\sqrt{2}\\,\\mu_0 I}{4\\pi a}$，方向垂直纸面向外（$\\odot$）。"
+        ]
+      }
+    },
+    {
+      "id": "ERR-10",
+      "title": "错题 10：无限长直导线磁场误套半无限长系数（2πR 写成 4πR）",
+      "simulated": false,
+      "source": "D008 单元 2 同构填步题 A2（2026-12-22）",
+      "topic": "K07 毕奥-萨伐尔定律与组合载流导线磁场",
+      "error_type": "审题/公式系数混淆",
+      "prompt": "半径为 $R$ 的圆线圈位于 $xy$ 平面、圆心在原点 $O$，通逆时针电流 $I_1$（$\\vec{B}_1 = \\frac{\\mu_0 I_1}{2R}\\hat{k}$）；另有一根**无限长**直导线平行于 $z$ 轴、垂直穿过 $(R, 0, 0)$，通沿 $+z$ 方向的电流 $I_2$。求原点 $O$ 处合磁感应强度矢量 $\\vec{B}$ 与大小 $B$。",
+      "user_attempt": "方向判对（$-\\hat{j}$），但写成 $\\vec{B}_2 = -\\frac{\\mu_0 I_2}{4\\pi R}\\hat{j}$，导致最终合场大小算成 $\\frac{\\mu_0}{2R}\\sqrt{I_1^2 + \\frac{I_2^2}{4\\pi^2}}$。",
+      "wrong_step": "将“无限长直导线”磁场公式 $\\frac{\\mu_0 I}{2\\pi a}$ 误套成了“半无限长直导线端点正垂线”公式 $\\frac{\\mu_0 I}{4\\pi a}$。",
+      "cause": "连续做了多道半无限长直导线题后产生惯性，读题时未圈出“无限长”与“半无限长”关键词。（2026-12-25 D011 R2 首轮复做通过，2026-12-26 D013 T1 二轮独立满分清零。）",
+      "first_step": "读到每段直导线立刻用笔圈出“无限长（分母 $2\\pi a$）”还是“半无限长（分母 $4\\pi a$）”，再代公式。",
+      "correction": [
+        "1. **无限长直导线**：$B_2 = \\frac{\\mu_0 I_2}{2\\pi R}$，由 $\\hat{k}\\times(-\\hat{i}) = -\\hat{j}$ 得 $\\vec{B}_2 = -\\frac{\\mu_0 I_2}{2\\pi R}\\hat{j}$。",
+        "2. **正交矢量合成**：$$\\vec{B} = -\\frac{\\mu_0 I_2}{2\\pi R}\\hat{j} + \\frac{\\mu_0 I_1}{2R}\\hat{k}, \\qquad |\\vec{B}| = \\frac{\\mu_0}{2R}\\sqrt{I_1^2 + \\frac{I_2^2}{\\pi^2}}$$"
+      ],
+      "mastery": "已掌握",
+      "redo_dates": [],
+      "redo": {
+        "prompt": "半径为 $R$ 的完整圆环位于 $yz$ 平面、圆心在原点 $O$，从 $+x$ 方向看通逆时针电流 $I$；另有一根**无限长**直导线沿直线 $y=0, z=R$ 平行于 $x$ 轴放置，通沿 $+x$ 方向的相同电流 $I$。求原点 $O$ 处的合磁感应强度矢量 $\\vec{B}$ 与大小 $B$。",
+        "hints": [
+          "提示 1：圆环在原点产生 $\\vec{B}_1 = \\frac{\\mu_0 I}{2R}\\hat{i}$；直导线是**无限长**，分母是 $2\\pi R$ 不是 $4\\pi R$！",
+          "提示 2：直导线电流方向 $+\\hat{i}$，从 $(0,0,R)$ 指向原点为 $-\\hat{k}$，用 $\\hat{i}\\times(-\\hat{k})$ 定方向。"
+        ],
+        "solution": [
+          "1. 圆环磁场 $\\vec{B}_1 = \\frac{\\mu_0 I}{2R}\\hat{i}$；无限长直导线磁场大小 $B_2 = \\frac{\\mu_0 I}{2\\pi R}$，方向 $\\hat{i}\\times(-\\hat{k}) = +\\hat{j}$，即 $\\vec{B}_2 = \\frac{\\mu_0 I}{2\\pi R}\\hat{j}$。",
+          "2. 合磁场 $\\vec{B} = \\frac{\\mu_0 I}{2R}\\hat{i} + \\frac{\\mu_0 I}{2\\pi R}\\hat{j}$，大小 $B = \\frac{\\mu_0 I}{2R}\\sqrt{1 + \\frac{1}{\\pi^2}}$。"
+        ]
+      }
+    },
+    {
+      "id": "ERR-11",
+      "title": "错题 11：霍尔效应 P/N 型半导体判别翻号（误判电子偏转方向与电势高低）",
+      "simulated": false,
+      "source": "D010 单元 2 同构填步题 A2(1)（2026-12-23）",
+      "topic": "K09 洛伦兹力、带电粒子运动与霍尔效应",
+      "error_type": "矢量方向/极性判别翻号",
+      "prompt": "一长方体半导体霍尔元件沿 $+x$ 轴通有电流 $I = 2.0\\text{ mA}$，沿 $+z$ 轴（厚度 $d = 1.0\\text{ mm}$）加有匀强磁场 $B = 0.40\\text{ T}$。实验测得下边缘（$-y$ 侧）电势高于上边缘（$+y$ 侧），电势差 $U_{\\text{下}} - U_{\\text{上}} = 5.0\\text{ mV}$。判断该半导体是 P 型还是 N 型，并写出受力方向依据。",
+      "user_attempt": "作答“是 N 型，电子偏向 $+y$ 方向”（第 2 问 $R_H = 6.25\\times 10^{-3}$、$n = 10^{21}$ 数值正确但缺单位）。",
+      "wrong_step": "判断载流子偏转方向时将 $\\vec{I}\\times\\vec{B}$ 方向搞反，误以为电子向 $+y$ 偏转（实际无论空穴还是电子均向 $-y$ 下边缘偏转）。",
+      "cause": "在 $I$ 沿 $+x$、$B$ 沿 $+z$ 时未先统一算出 $\\hat{e}_x\\times\\hat{e}_z = -\\hat{e}_y$，或对电子的“漂移速度反向”与“电荷负号”漏翻一次号（2026-12-26 D013 T3 独立满分通过，已清零）。",
+      "first_step": "判霍尔极性永远固定两步走：① 先用右手算 $\\vec{I}\\times\\vec{B}$，定出**所有载流子共同的偏转侧**；② 看题干该侧电势高还是低——该侧高则为 **P 型（正电荷聚集）**，该侧低（对侧高）则为 **N 型/金属（负电荷聚集）**。",
+      "correction": [
+        "1. 电流沿 $+x$、磁场沿 $+z$，按右手叉乘 $\\hat{e}_x \\times \\hat{e}_z = -\\hat{e}_y$，无论空穴还是电子均向下边缘（$-y$ 侧）偏转。",
+        "2. 题干测得下边缘（$-y$ 侧）电势高，说明下边缘聚集的是正电荷（空穴），故该半导体为 **P 型半导体**。",
+        "3. 第（2）问补齐单位：$R_H = 6.25\\times 10^{-3}\\text{ m}^3/\\text{C}$，$n = 1.0\\times 10^{21}\\text{ m}^{-3}$。"
+      ],
+      "mastery": "已掌握",
+      "redo_dates": [],
+      "redo": {
+        "prompt": "一块长方体半导体薄片沿 $+y$ 方向通有稳恒电流 $I$，置于沿 $+z$ 方向（垂直纸面向外 $\\odot$）的匀强磁场 $\\vec{B}$ 中。若实验测得左边缘（$-x$ 侧）电势高于右边缘（$+x$ 侧），判断该半导体是 P 型还是 N 型，并写出载流子偏转方向。",
+        "hints": [
+          "提示 1：先算 $\\vec{I}\\times\\vec{B} \\propto \\hat{e}_y \\times \\hat{e}_z = +\\hat{e}_x$，说明无论正负载流子都偏向**右边缘（$+x$ 侧）**。",
+          "提示 2：右边缘偏转聚集载流子，但左边缘电势更高（即右边缘电势低），说明右边缘聚集的是正电荷还是负电荷？"
+        ],
+        "solution": [
+          "1. 由 $\\hat{e}_y \\times \\hat{e}_z = +\\hat{e}_x$，无论正负载流子均向右边缘（$+x$ 侧）偏转。",
+          "2. 题干测得左边缘（$-x$ 侧）电势高于右边缘（$+x$ 侧），说明右边缘带负电（聚集电子），故该半导体为 **N 型半导体**。"
+        ]
+      }
+    },
+    {
+      "id": "ERR-12",
+      "title": "错题 12：非均匀磁场倾斜载流导线误用「等效分解」丢掉水平安培力分量",
+      "simulated": false,
+      "source": "D011 单元 1 独立变式题 V1（2026-12-25）",
+      "topic": "K10 安培力、磁矩、磁力矩与磁场做功",
+      "error_type": "概念/模型混淆 + 叉乘符号失误",
+      "prompt": "无限长直导线通沿 $+y$ 方向的稳恒电流 $I_1$。在其右侧同一平面（$xy$ 平面）内放置一根长为 $L$ 的直导线 $ab$，与 $+y$ 方向夹角为 $\\theta = 30^\\circ$：近端 $a$ 距长直导线为 $d$，远端 $b$ 位于 $a$ 的右上方。若 $ab$ 中通有从 $a$ 流向 $b$ 的稳恒电流 $I_2$，求导线 $ab$ 所受安培力的大小与方向。",
+      "user_attempt": "旁注「直接等效」把斜导线拆成水平段与竖直段，只积分了水平段 $d\\vec{F} = I_2 d\\vec{x}\\times\\vec{B}(x) = \\frac{\\mu_0 I_1 I_2}{2\\pi x}dx\\cdot(-\\hat{j})$，得出 $\\vec{F} = -\\frac{\\mu_0 I_1 I_2}{2\\pi}\\ln(1+\\frac{L}{2d})\\hat{j}$。",
+      "wrong_step": "① 拆成 $d\\vec{l} = dx\\,\\hat{i} + dy\\,\\hat{j}$ 后直接丢弃了竖直微元 $dy\\,\\hat{j}$ 产生的水平安培力 $dF_x = -I_2 B(x)\\,dy\\,\\hat{i}$（结果大小少了一半且方向错误）；② 叉乘 $\\hat{i}\\times(-\\hat{k}) = +\\hat{j}$ 写成了 $-\\hat{j}$。",
+      "cause": "把匀强磁场中的等效法则错迁到非均匀磁场中，且做微元矢量分解时漏算了 $dy = \\cot 30^\\circ dx = \\sqrt{3}dx$ 对应的 $x$ 方向受力分量。（2026-12-26 D013 T5 独立满分通过，已清零。）",
+      "first_step": "共面倾斜导线在 $B_1(\\otimes)$ 中，直接确认 $d\\vec{l}\\perp\\vec{B}$ 且各微元受力同向（均垂直于导线指向左上方），用几何换元 $dl = \\frac{dx}{\\sin\\theta}$ 一次性标量积分；若走正交分解，必须同时积分 $F_x$ 与 $F_y$ 再矢量合成。",
+      "correction": [
+        "1. 在距 $I_1$ 为 $x$ 处，$\\vec{B}(x) = -\\frac{\\mu_0 I_1}{2\\pi x}\\hat{k}$。因 $d\\vec{l}$ 在 $xy$ 平面内，故 $d\\vec{l}\\perp\\vec{B}$，$dF = I_2 B(x)\\,dl$。",
+        "2. 由 $x = d + l\\sin 30^\\circ$ 得 $dl = \\frac{dx}{\\sin 30^\\circ} = 2\\,dx$，远端 $x_b = d + \\frac{L}{2}$。",
+        "3. 各微元受力方向相同（纸面内垂直于 $ab$ 指向左上方），积分得 $$F = \\int_d^{d+L/2} \\frac{\\mu_0 I_1 I_2}{2\\pi x}\\cdot 2\\,dx = \\frac{\\mu_0 I_1 I_2}{\\pi}\\ln\\left(1 + \\frac{L}{2d}\\right)$$（或分分量算：$F_y = +\\frac{\\mu_0 I_1 I_2}{2\\pi}\\ln(1+\\frac{L}{2d})$，$F_x = -\\frac{\\sqrt{3}\\mu_0 I_1 I_2}{2\\pi}\\ln(1+\\frac{L}{2d})$，合成大小同为 $\\frac{\\mu_0 I_1 I_2}{\\pi}\\ln(1+\\frac{L}{2d})$）。"
+      ],
+      "mastery": "已掌握",
+      "redo_dates": [],
+      "redo": {
+        "prompt": "无限长直导线通沿 $+y$ 方向的稳恒电流 $I_1$，在其右侧 $xy$ 平面内放一长 $L$、与 $+y$ 轴成 $45^\\circ$ 角的直导线 $ab$（近端 $a$ 距 $I_1$ 为 $d$，远端 $b$ 在 $a$ 右上方），通从 $a$ 到 $b$ 的电流 $I_2$。求 $ab$ 所受安培力的大小与方向。",
+        "hints": [
+          "提示 1：$d\\vec{l}\\perp\\vec{B}$ 恒成立，用 $dl = \\frac{dx}{\\sin 45^\\circ} = \\sqrt{2}\\,dx$，上限 $x_b = d + \\frac{\\sqrt{2}}{2}L$。",
+          "提示 2：右手定则判定 $d\\vec{F}$ 垂直于 $ab$ 指向左上方（与 $+y$ 轴正向成 $45^\\circ$ 偏向 $I_1$）。"
+        ],
+        "solution": [
+          "1. $F = \\int_d^{d+\\frac{\\sqrt{2}}{2}L} \\frac{\\mu_0 I_1 I_2}{2\\pi x}\\cdot \\sqrt{2}\\,dx = \\frac{\\sqrt{2}\\mu_0 I_1 I_2}{2\\pi}\\ln\\left(1 + \\frac{\\sqrt{2}L}{2d}\\right)$。",
+          "2. 方向：在 $xy$ 平面内垂直于 $ab$ 指向左上方。"
+        ]
+      }
+    },
+    {
+      "id": "ERR-13",
+      "title": "错题 13：磁矩公式错写为 p_m = NISB（多乘磁场 B 导致磁力矩多乘一次 B）",
+      "simulated": false,
+      "source": "D011 A2（2026-12-25） / D013 T4 复发（2026-12-26）",
+      "topic": "K10 安培力、磁矩、磁力矩与磁场做功",
+      "error_type": "公式记忆混淆",
+      "prompt": "一匝数 $N = 20$、面积 $S = 0.05\\,\\text{m}^2$ 的矩形线圈通有恒定电流 $I = 2.0\\,\\text{A}$，置于 $B = 0.40\\,\\text{T}$ 的匀强磁场中。求：(1) 线圈平面平行于 $\\vec{B}$ 时的磁力矩；(2) 线圈平面与 $\\vec{B}$ 成 $60^\\circ$ 时的磁力矩。",
+      "user_attempt": "D011 写为 $\\vec{p}_m = NISB$；D013 T4(2) 再次错写为 $p_m = NIB$、$M = p_m\\cdot S\\sin 30^\\circ$，混淆 $B$ 与 $S$ 且误用平面夹角 $\\sin 30^\\circ$。",
+      "wrong_step": "把磁矩定义 $\\vec{p}_m = NIS\\hat{n}$（单位 $\\text{A}\\cdot\\text{m}^2$）与磁力矩 $M = p_m B\\sin\\varphi = p_m B\\cos\\alpha$ 混淆。",
+      "cause": "未区分线圈自身属性（磁矩 $p_m = NIS$，与外磁场 $B$ 无关）和外场作用量（磁力矩 $M = p_m B \\sin\\varphi$），且未区分法线夹角 $\\varphi$ 与平面夹角 $\\alpha$。",
+      "first_step": "写下磁矩公式前先默念：磁矩是线圈自带的「小磁针强弱」，只取决于 $N、I、S$，**绝不含 $B$**（单位 $\\text{A}\\cdot\\text{m}^2$）；给平面夹角 $\\alpha$ 时立刻用 $M = p_m B\\cos\\alpha$。",
+      "correction": [
+        "1. 磁矩大小 $p_m = NIS = 20\\times 2.0\\times 0.05 = 2.0\\,\\text{A}\\cdot\\text{m}^2$。",
+        "2. (1) $M_1 = p_m B\\cos 0^\\circ = 2.0\\times 0.40 = 0.80\\,\\text{N}\\cdot\\text{m}$；(2) $M_2 = p_m B\\cos 60^\\circ = 0.40\\,\\text{N}\\cdot\\text{m}$。"
+      ],
+      "mastery": "巩固中",
+      "redo_dates": [
+        "2026-12-30"
+      ],
+      "redo": {
+        "prompt": "匝数 $N = 50$、面积 $S = 0.02\\,\\text{m}^2$ 的圆形线圈通恒定电流 $I = 3.0\\,\\text{A}$，置于 $B = 0.50\\,\\text{T}$ 匀强磁场中。求：(1) 线圈的磁矩大小 $p_m$；(2) 线圈平面与 $\\vec{B}$ 成 $30^\\circ$ 角时的磁力矩大小 $M$。",
+        "hints": [
+          "提示 1：$p_m = NIS$（不含 $B$！单位 $\\text{A}\\cdot\\text{m}^2$）。",
+          "提示 2：给的是平面夹角 $30^\\circ$，故 $M = p_m B \\cos 30^\\circ$。"
+        ],
+        "solution": [
+          "1. $p_m = NIS = 50\\times 3.0\\times 0.02 = 3.0\\,\\text{A}\\cdot\\text{m}^2$。",
+          "2. $M = p_m B\\cos 30^\\circ = 3.0\\times 0.50\\times \\frac{\\sqrt{3}}{2} = \\frac{3\\sqrt{3}}{4}\\,\\text{N}\\cdot\\text{m} \\approx 1.30\\,\\text{N}\\cdot\\text{m}$。"
+        ]
+      }
+    },
+    {
+      "id": "ERR-14",
+      "title": "错题 14：安培力叉乘方向反号（A1/M1）与磁力做功 A = I(Φ_末 - Φ_初) 符号/倍数失误（A3/QC5）",
+      "simulated": false,
+      "source": "D011 A1、M1(1)、A3 及 3 秒快检 QC5（2026-12-25）",
+      "topic": "K10 安培力、磁矩、磁力矩与磁场做功",
+      "error_type": "矢量方向/正负号失误",
+      "prompt": "汇总 D011 三处隐性符号失误：① A1 电流向左（$-\\hat{i}$）在 $\\vec{B}(-\\hat{k})$ 中的安培力方向；② M1(1) 长直导线旁近边同向的矩形线圈合力方向；③ A3 线圈远离长直导线平移做功 $A = I_2(\\Phi_1 - \\Phi_0)$ 与 QC5 翻转 $180^\\circ$ 做功。",
+      "user_attempt": "A1 写出 $+\\hat{j}$（漏掉电流向左的负号）；M1(1) 把近边同向相吸写成了 $+\\hat{i}$ 向右；A3 对数相减算成 $\\Phi_0 - \\Phi_1 = +\\frac{\\mu_0 I_1 I_2 b}{2\\pi}\\ln(1+\\frac{a}{2d+a})$（漏负号）；QC5 翻转 $180^\\circ$ 选了 $-IBS$（漏因子 2）。",
+      "wrong_step": "① 叉乘遇负轴（$-\\hat{i}\\times -\\hat{k} = -\\hat{j}$）易漏符号，且平行导线未用「同向相吸、反向相斥」直觉复核；② 算 $A = I(\\Phi_{\\text{末}} - \\Phi_{\\text{初}})$ 时未用物理直觉（克服引力拉远必做负功、翻转 $180^\\circ$ 磁通量由 $+BS$ 变 $-BS$ 变化 $-2BS$）做终审。",
+      "cause": "代数演算结束后缺少 2 秒「物理直觉复核」步骤。（2026-12-26 D013 B1 方向与负功逻辑已掌握，但全题漏 $\\mu_0$。）",
+      "first_step": "① 算完安培力方向，立刻用左手定则或「同向相吸、反向相斥」验一遍；② 算完 $A = I\\Delta\\Phi_m$，立刻检查磁通量是变大还是变小（变大做正功，变小做负功，翻转 $180^\\circ$ 是 $-2\\Phi_1$）。",
+      "correction": [
+        "1. A1：电流向左（$-\\hat{i}$）、磁场向里（$-\\hat{k}$），$(-\\hat{i})\\times(-\\hat{k}) = -\\hat{j}$（竖直向下）。",
+        "2. M1(1)：近边与 $I_1$ 同向相吸，受力指向 $I_1$（$-\\hat{i}$ 向左），合力 $F_{\\text{合}} = \\frac{\\mu_0 I_1 I_2 ab}{2\\pi d(d+a)}$（向左）。",
+        "3. A3：远离拉动使磁通量减小，$A = I_2(\\Phi_1 - \\Phi_0) = \\frac{\\mu_0 I_1 I_2 b}{2\\pi}\\ln\\frac{2d+a}{2(d+a)} = -\\frac{\\mu_0 I_1 I_2 b}{2\\pi}\\ln(1+\\frac{a}{2d+a}) < 0$；QC5：$\\Delta\\Phi = -BS - BS = -2BS \\implies A = -2IBS$。"
+      ],
+      "mastery": "巩固中",
+      "redo_dates": [
+        "2026-12-28"
+      ],
+      "redo": {
+        "prompt": "无限长直导线通向下的电流 $I_1$，其右侧共面放一单匝矩形线圈（高 $b$、宽 $a$，近边距 $d$），通有逆时针恒定电流 $I_2$（即近边电流与 $I_1$ 同向向下）。(1) 判断线圈所受合安培力方向；(2) 若将线圈平行靠近长直导线移至近边距 $d/2$，磁力做正功还是负功？写出做功表达式。",
+        "hints": [
+          "提示 1：近边与 $I_1$ 同向 $\\implies$ 相吸（指向 $I_1$，即向左）。",
+          "提示 2：线圈顺着引力靠近 $I_1$，磁通量增大，故磁力必做正功！"
+        ],
+        "solution": [
+          "1. (1) 近边同向相吸且磁场更强，故合安培力方向水平向左（指向长直导线）。",
+          "2. (2) 顺着引力靠近，磁通量增大，磁力做正功：$A = I_2(\\Phi_2 - \\Phi_1) = \\frac{\\mu_0 I_1 I_2 b}{2\\pi}\\ln\\frac{d+2a}{d+a} > 0$。"
+        ]
+      }
+    },
+    {
+      "id": "ERR-15",
+      "title": "错题 15：带窄空气隙铁芯螺绕环未分段列安培环路定理，误将 H_气 通乘整段铁芯长（V2）",
+      "simulated": false,
+      "source": "D012 V2（2026-12-26）",
+      "topic": "K11 磁介质中的安培环路定理与磁场强度 H",
+      "error_type": "物理模型/分段公式误用",
+      "prompt": "一环形铁芯上密绕 $N = 400$ 匝线圈，铁芯部分中心线长 $l_{\\text{铁}} = 0.40\\,\\text{m}$、相对磁导率 $\\mu_r = 1000$，环上切出一条宽 $d = 2.0\\,\\text{mm}$ 的窄空气隙（忽略边缘漏磁）。若要求空气隙内的磁感应强度达到 $B = 0.50\\,\\text{T}$，求：(1) 所需励磁电流 $I$；(2) 空气隙磁压降 $H_{\\text{气}}d$ 占总安匝 $NI$ 的百分比。",
+      "user_attempt": "D012 误将 $H_{\\text{气}}$ 通乘 $l_{\\text{铁}}$；D013 T6 分段列式与 $B=0.2\\pi\\,\\text{T}$、$H_{\\text{气}}=5\\times 10^5\\,\\text{A/m}$ 均已做对，仅最后 $H_{\\text{铁}}=H_{\\text{气}}/1000$ 误算为 $5\\times 10^{10}\\,\\text{A/m}$。",
+      "wrong_step": "混淆了铁芯内 $H_{\\text{铁}} = \\frac{B}{\\mu_0\\mu_r}$ 与气隙内 $H_{\\text{气}} = \\frac{B}{\\mu_0}$（二者相差 $\\mu_r = 1000$ 倍），算完后未做「$H_{\\text{铁}} \\ll H_{\\text{气}}$」数量级检验。",
+      "cause": "串联磁路模型已基本掌握，但在求 $H_{\\text{铁}}$ 数值时未做物理量级校验。",
+      "first_step": "遇到「铁芯 + 空气隙」，先写 $B_{\\text{铁}} = B_{\\text{气}} = B$ 与 $H_{\\text{铁}}l_{\\text{铁}} + H_{\\text{气}}d = NI$；算出 $H_{\\text{铁}}$ 后立刻确认它比 $H_{\\text{气}}$ 小 $\\mu_r$ 倍。",
+      "correction": [
+        "1. 串联磁路中 $B_{\\text{铁}} = B_{\\text{气}} = B$，分段安培环路定理：$NI = H_{\\text{铁}}l_{\\text{铁}} + H_{\\text{气}}d = \\frac{B}{\\mu_0}\\left(\\frac{l_{\\text{铁}}}{\\mu_r} + d\\right)$。",
+        "2. 代入数值：$\\frac{l_{\\text{铁}}}{\\mu_r} + d = \\frac{0.40}{1000} + 2.0\\times 10^{-3} = 2.4\\times 10^{-3}\\,\\text{m}$，$NI = \\frac{1.25}{\\pi}\\times 10^6 \\times 2.4\\times 10^{-3} = \\frac{3000}{\\pi}\\,\\text{A}$，故 $I = \\frac{NI}{N} = \\frac{15}{2\\pi}\\,\\text{A} \\approx 2.39\\,\\text{A}$。",
+        "3. 空气隙磁压降占比：$\\frac{H_{\\text{气}}d}{NI} = \\frac{d}{l_{\\text{铁}}/\\mu_r + d} = \\frac{2.0}{0.40 + 2.0} = \\frac{5}{6} \\approx 83.3\\%$。"
+      ],
+      "mastery": "巩固中",
+      "redo_dates": [
+        "2026-12-28"
+      ],
+      "redo": {
+        "prompt": "环形铁芯密绕 $N = 500$ 匝，铁芯平均长度 $l_{\\text{铁}} = 0.50\\,\\text{m}$、$\\mu_r = 500$，切出宽 $d = 1.0\\,\\text{mm}$ 的窄空气隙（忽略漏磁）。若通入电流 $I = 1.0\\,\\text{A}$，求：(1) 气隙中的磁感应强度 $B$；(2) 铁芯与气隙各自消耗的磁压降占比。",
+        "hints": [
+          "提示 1：串联磁路 $B_{\\text{铁}} = B_{\\text{气}} = B$，先算等效气隙长度 $l_{\\text{铁}}/\\mu_r + d$。",
+          "提示 2：本题中 $l_{\\text{铁}}/\\mu_r = 1.0\\,\\text{mm}$ 恰好等于 $d = 1.0\\,\\text{mm}$，两段磁压降各占多少？"
+        ],
+        "solution": [
+          "1. $NI = \\frac{B}{\\mu_0}\\left(\\frac{l_{\\text{铁}}}{\\mu_r} + d\\right)$，其中 $\\frac{l_{\\text{铁}}}{\\mu_r} = \\frac{0.50}{500} = 1.0\\,\\text{mm}$，$l_{\\text{铁}}/\\mu_r + d = 2.0\\times 10^{-3}\\,\\text{m}$。",
+          "2. $B = \\frac{\\mu_0 NI}{2.0\\times 10^{-3}} = \\frac{4\\pi\\times 10^{-7}\\times 500}{2.0\\times 10^{-3}} = 0.10\\pi\\,\\text{T} \\approx 0.314\\,\\text{T}$。",
+          "3. 铁芯与气隙磁压降占比各为 $50\\%$。"
+        ]
+      }
+    },
+    {
+      "id": "ERR-16",
+      "title": "错题 16：两半不同介质拼接螺绕环漏乘周长 l 致全题量纲失配，且易混淆 H 与 B 连续性（M2）",
+      "simulated": false,
+      "source": "D012 M2（2026-12-26）",
+      "topic": "K11 磁介质中的安培环路定理与磁场强度 H",
+      "error_type": "符号漏项/量纲失误与概念辨析",
+      "prompt": "细长密绕螺绕环平均周长 $l$、总匝数 $N$、电流 $I$，环内两半长度（各 $l/2$）分别充满相对磁导率为 $\\mu_{r1}, \\mu_{r2}$ 的均匀线性磁介质（忽略漏磁）。求：(1) $B_1$ 与 $B_2$ 是否相等及物理依据；(2) $B, H_1, H_2$；(3) $\\mu_{r2}=1,\\ \\mu_{r1}\\gg 1$ 时的极限行为与物理含义。",
+      "user_attempt": "初稿误写「$B$ 不相等，因为 $H$ 相等」，后划掉改回「相等」（未写磁场高斯定理依据）；第 (2) 问环路方程写成 $H_1\\cdot\\frac{1}{2} + H_2\\cdot\\frac{1}{2} = NI$，漏掉周长 $l$，导致后续 $B = \\frac{2NI\\mu_0\\mu_{r1}\\mu_{r2}}{\\mu_{r1}+\\mu_{r2}}$、$H_1, H_2$ 及第 (3) 问极限全部缺少分母 $l$。",
+      "wrong_step": "① 初始直觉误以为串联介质环路中 $H$ 处处相等（实为穿过分界面的法向 $B_n$ 连续，故 $B_1=B_2$）；② 将半周长 $l/2$ 抄成 $1/2$，丢掉长度变量 $l$ 后未做量纲检查（$H$ 单位为 $\\text{A/m}$，分母必含长度 $l$）。",
+      "cause": "代写符号变量时抄漏 $l$，且算完解析式后未花 2 秒核对量纲与 $\\mu_0$（同次练习 V1 的 $r>R_2$ 也出现漏乘 $\\mu_0$）。",
+      "first_step": "① 串联介质界面优先用 $\\oiint\\vec{B}\\cdot d\\vec{S}=0$ 定 $B_1=B_2=B$；② 环路积分 $\\oint \\vec{H}\\cdot d\\vec{l}$ 每一项都必须带长度（如 $l/2$）；③ 得出结果立刻扫一眼量纲：$H \\sim \\frac{NI}{l}$、$B \\sim \\frac{\\mu_0 NI}{l}$。",
+      "correction": [
+        "1. (1) 相等（$B_1 = B_2 = B$）。依据：由磁场高斯定理 $\\oiint\\vec{B}\\cdot d\\vec{S} = 0$，忽略漏磁时分界面法向磁感应强度连续。",
+        "2. (2) $H_1\\frac{l}{2} + H_2\\frac{l}{2} = NI \\implies \\frac{Bl}{2\\mu_0}(\\frac{1}{\\mu_{r1}}+\\frac{1}{\\mu_{r2}}) = NI \\implies B = \\frac{2\\mu_0\\mu_{r1}\\mu_{r2}NI}{(\\mu_{r1}+\\mu_{r2})l}$，$H_1 = \\frac{2\\mu_{r2}NI}{(\\mu_{r1}+\\mu_{r2})l}$，$H_2 = \\frac{2\\mu_{r1}NI}{(\\mu_{r1}+\\mu_{r2})l}$。",
+        "3. (3) $\\mu_{r2}=1,\\ \\mu_{r1}\\gg 1$ 时：$B\\to\\frac{2\\mu_0 NI}{l}$，$H_1\\to\\frac{2NI}{\\mu_{r1}l}\\to 0$，$H_2\\to\\frac{2NI}{l}$；总磁压降 $NI$ 几乎全落在真空半环上。"
+      ],
+      "mastery": "未掌握",
+      "redo_dates": [
+        "2026-12-28",
+        "2026-12-30"
+      ],
+      "redo": {
+        "prompt": "一细长密绕螺绕环平均周长为 $l$、总匝数 $N$、电流 $I$，其中 $3/4$ 周长填满相对磁导率 $\\mu_{r1}$ 的铁芯，其余 $1/4$ 周长填满相对磁导率 $\\mu_{r2}$ 的介质（忽略漏磁）。求：(1) 两段介质的共同磁感应强度 $B$；(2) 两段中的 $H_1, H_2$，并用量纲检查结果。",
+        "hints": [
+          "提示 1：分清两段路径长度分别为 $\\frac{3l}{4}$ 和 $\\frac{l}{4}$，别漏掉 $l$！",
+          "提示 2：检验 $\\mu_{r1}=\\mu_{r2}=\\mu_r$ 时是否退化为均匀螺绕环 $B = \\mu_0\\mu_r NI / l$。"
+        ],
+        "solution": [
+          "1. $H_1\\frac{3l}{4} + H_2\\frac{l}{4} = NI \\implies \\frac{Bl}{4\\mu_0}\\left(\\frac{3}{\\mu_{r1}} + \\frac{1}{\\mu_{r2}}\\right) = NI \\implies B = \\frac{4\\mu_0\\mu_{r1}\\mu_{r2}NI}{(3\\mu_{r2}+\\mu_{r1})l}$。",
+          "2. $H_1 = \\frac{4\\mu_{r2}NI}{(3\\mu_{r2}+\\mu_{r1})l}$，$H_2 = \\frac{4\\mu_{r1}NI}{(3\\mu_{r2}+\\mu_{r1})l}$；分母均含长度 $l$，且 $\\mu_{r1}=\\mu_{r2}=\\mu_r$ 时退化为 $B = \\frac{\\mu_0\\mu_r NI}{l}$、$H_1=H_2=\\frac{NI}{l}$。"
+        ]
+      }
+    },
+    {
+      "id": "ERR-17",
+      "title": "错题 17：非均匀载流圆柱柱内误用均匀面积比且全题漏乘 μ₀（D013 B1）",
+      "simulated": false,
+      "source": "D013 B1（2026-12-26）",
+      "topic": "K08 安培环路定理与磁场高斯定理",
+      "error_type": "非均匀积分误用均匀公式 + 漏乘 μ₀",
+      "prompt": "长直圆柱导体半径为 $R$，电流密度 $j(r)=kr$，求柱内外磁场分布 $B(r)$ 及右侧矩形线圈的磁通量、合安培力与平移做功。",
+      "user_attempt": "总电流 $I=\\frac{2}{3}\\pi k R^3$ 正确，但柱内 $r<R$ 写成 $\\frac{1}{2\\pi r}\\cdot\\frac{\\pi r^2}{\\pi R^2}\\cdot I$（误用均匀面积比），且全题 $B(r)$、$\\Phi_m$、$F$、$A$ 均漏乘 $\\mu_0$。；D014 热身快检 2 复发：选了漏乘 $\\mu_0$ 的 $\\frac{kr^3}{4}$（正确为 $\\frac{\\mu_0 kr^3}{4}$）。",
+      "wrong_step": "① 电流密度 $j(r)=kr$ 非均匀时，柱内包围电流须按 $I_{\\text{内}}=\\int_0^r k r'\\cdot 2\\pi r'\\,dr'=\\frac{2}{3}\\pi k r^3=I\\frac{r^3}{R^3}$ 积分，不能套 $\\frac{r^2}{R^2}$；② 真空中安培环路定理右边是 $\\mu_0\\sum I$，算完后未做 $\\mu_0$ 量纲自检。",
+      "cause": "把 $H(r)$ 与 $B(r)$ 混写，且看到圆柱截面就习惯性套均匀电流比例。",
+      "first_step": "看到非均匀 $j(r)$ 立刻把上下限写成 $\\int_0^r j(r')2\\pi r'\\,dr'$；写完 $B(r)$ 立刻用 2 秒核对分子是否带 $\\mu_0$。",
+      "correction": [
+        "1. $r<R$：$I_{\\text{内}}=\\int_0^r 2\\pi k r'^2\\,dr'=\\frac{2}{3}\\pi k r^3$，故 $B(r)=\\frac{\\mu_0 k r^2}{3}=\\frac{\\mu_0 I r^2}{2\\pi R^3}$。",
+        "2. $r>R$：$B(r)=\\frac{\\mu_0 I}{2\\pi r}=\\frac{\\mu_0 k R^3}{3r}$。",
+        "3. $\\Phi_m(d)=\\frac{\\mu_0 I h}{2\\pi}\\ln\\frac{d+a}{d}$，$F_{\\text{合}}=\\frac{\\mu_0 I I_2 a h}{2\\pi d(d+a)}$（$-\\hat{i}$），$A=\\frac{\\mu_0 I I_2 h}{2\\pi}\\ln\\frac{2d+a}{2(d+a)}<0$。"
+      ],
+      "mastery": "未掌握",
+      "redo_dates": [
+        "2026-12-29",
+        "2026-12-31"
+      ],
+      "redo": {
+        "prompt": "长直圆柱导体半径为 $R$，电流密度 $j(r)=kr^2$，求柱内 $r<R$ 与柱外 $r>R$ 的磁感应强度 $B(r)$。",
+        "hints": [
+          "提示 1：非均匀电流必须重新积分 $I_{\\text{内}}=\\int_0^r k r'^2\\cdot 2\\pi r'\\,dr'$。",
+          "提示 2：检查 $r=R$ 处柱内柱外是否连续，以及结果是否带 $\\mu_0$。"
+        ],
+        "solution": [
+          "1. $r<R$：$I_{\\text{内}}=\\frac{1}{2}\\pi k r^4$，$B(r)=\\frac{\\mu_0 k r^3}{4}$。",
+          "2. $r>R$：$I=\\frac{1}{2}\\pi k R^4$，$B(r)=\\frac{\\mu_0 k R^4}{4r}$。"
+        ]
+      }
+    },
+    {
+      "id": "ERR-18",
+      "title": "错题 18：同轴电缆外导体化简丢 1-、磁化强度误写 M=(μ_r-1)B 且磁化电流方向反号（D013 B2）",
+      "simulated": false,
+      "source": "D013 B2（2026-12-26）",
+      "topic": "K11 磁介质中的安培环路定理与磁场强度 H",
+      "error_type": "代数化简漏项 + 磁化强度公式与方向混淆",
+      "prompt": "同轴电缆内半径 $R_1$、介质区 $R_1<r<R_2$（$\\mu_r$）、外导体 $R_2<r<R_3$（反向电流 $I$），求全空间 $H(r),B(r)$ 及介质内外表面磁化面电流密度与总磁化电流。",
+      "user_attempt": "① $R_2<r<R_3$ 列式 $I - \\frac{r^2-R_2^2}{R_3^2-R_2^2}I$ 正确，但化简丢了 $1-$ 写成 $\\frac{r^2-R_2^2}{R_3^2-R_2^2}$；② 写 $i'_1=M_1=(\\mu_r-1)B(R_1)$ 导致多乘 $\\mu_0\\mu_r$；③ 内表面方向写成 $-z$、外表面写成 $+z$。；D014 热身快检 3 复发：内表面磁化电流方向再次误选 $-z$（正确为 $+z$）。",
+      "wrong_step": "① 通分 $1-\\frac{r^2-R_2^2}{R_3^2-R_2^2}=\\frac{R_3^2-r^2}{R_3^2-R_2^2}$，未代入边界 $r=R_3$ 验证归零；② 磁化强度是 $\\vec{M}=(\\mu_r-1)\\vec{H}$ 而非 $(\\mu_r-1)\\vec{B}$；③ 由 $\\vec{i}'=\\vec{M}\\times\\hat{n}$ 且顺磁/铁磁介质须增强内部磁场，内表面 $r=R_1$ 磁化电流必与内导体同向（$+z$）。",
+      "cause": "未做边界值 $r=R_2,R_3$ 连续性自检；混淆 $M=\\chi_m H$ 与 $B=\\mu_0\\mu_r H$。",
+      "first_step": "① 写完外导体 $H(r)$ 立刻代入 $r=R_3$ 验证是否为 0；② 默念「$M$ 跟 $H$ 同量纲（$\\text{A/m}$），绝不能带 $\\mu_0$」；③ 用「$\\mu_r>1$ 增强介质内磁场」一秒定内表面 $+z$、外表面 $-z$。",
+      "correction": [
+        "1. $R_2<r<R_3$：$H(r)=\\frac{I(R_3^2-r^2)}{2\\pi r(R_3^2-R_2^2)}$，$B(r)=\\mu_0 H(r)$（$r=R_2$ 接上 $\\frac{I}{2\\pi R_2}$，$r=R_3$ 归零）。",
+        "2. 磁化电流：$i'_1=(\\mu_r-1)H(R_1)=\\frac{(\\mu_r-1)I}{2\\pi R_1}$（$+z$），$i'_2=\\frac{(\\mu_r-1)I}{2\\pi R_2}$（$-z$），$I'_1=I'_2=(\\mu_r-1)I$。"
+      ],
+      "mastery": "未掌握",
+      "redo_dates": [
+        "2026-12-29",
+        "2026-12-31"
+      ],
+      "redo": {
+        "prompt": "长直圆柱导体半径 $R_1$ 通 $+z$ 方向电流 $I$，外包一层内径 $R_1$、外径 $R_2$ 的均匀磁介质（$\\mu_r=5$）。求介质内外表面的磁化面电流密度 $i'_1,i'_2$（含方向）及总磁化电流 $I'_1,I'_2$。",
+        "hints": [
+          "提示 1：$M=(\\mu_r-1)H$，不含 $\\mu_0$ 与 $\\mu_r$！",
+          "提示 2：$\\mu_r=5>1$ 增强介质内磁场，内表面与 $I$ 同向还是反向？"
+        ],
+        "solution": [
+          "1. $H(r)=\\frac{I}{2\\pi r}$，$M(r)=4H(r)=\\frac{2I}{\\pi r}$。",
+          "2. 内表面 $i'_1=\\frac{2I}{\\pi R_1}$（$+z$），外表面 $i'_2=\\frac{2I}{\\pi R_2}$（$-z$），总磁化电流 $I'_1=I'_2=4I$。"
+        ]
+      }
+    },
+    {
+      "id": "ERR-19",
+      "title": "错题 19：偏心转动导体棒开路电压误套整棒公式 1/2 BωL²，漏用反向串联平方差（D014 QC7）",
+      "simulated": false,
+      "source": "D014 3 秒快检 7（2026-12-27）",
+      "topic": "K13 动生电动势计算与导体两端电势高低判断",
+      "error_type": "公式适用条件误用",
+      "prompt": "长为 $L$ 的金属棒在垂直于棒转动平面的匀强磁场 $B$ 中，绕距 $a$ 端 $\\frac{L}{4}$ 处的转轴 $O$ 以角速度 $\\omega$ 匀速转动，求棒两端电势差 $|U_a - U_b|$。",
+      "user_attempt": "选了 A（$\\frac{1}{2}B\\omega L^2$），直接把整棒长度 $L$ 代入绕端点转动公式。",
+      "wrong_step": "转轴 $O$ 在棒中间时，$Oa$ 段与 $Ob$ 段的速度方向相反，两段电动势 $\\vec{v}\\times\\vec{B}$ 同时指向 $O$（或同时背离 $O$），属于**反向串联相减**，绝不是绕端点转动的 $\\frac{1}{2}B\\omega L^2$。",
+      "cause": "看到“长为 $L$ 的金属棒转动”条件反射套用 $\\frac{1}{2}B\\omega L^2$，未先确认转轴在端点还是棒内。",
+      "first_step": "做转动棒题前先圈出转轴 $O$ 位置：在端点用 $\\frac{1}{2}B\\omega L^2$；在棒内分段 $a, b$ 立刻用反向串联平方差 $|U_a - U_b| = \\frac{1}{2}B\\omega|b^2 - a^2|$。",
+      "correction": [
+        "1. 两段长度分别为 $a = \\frac{L}{4}$、$b = \\frac{3L}{4}$。",
+        "2. 两段电动势反向串联相减：$|U_a - U_b| = \\frac{1}{2}B\\omega\\left[\\left(\\frac{3L}{4}\\right)^2 - \\left(\\frac{L}{4}\\right)^2\\right] = \\frac{1}{2}B\\omega\\cdot\\frac{8L^2}{16} = \\frac{1}{4}B\\omega L^2$。"
+      ],
+      "mastery": "未掌握",
+      "redo_dates": [
+        "2026-12-29",
+        "2026-12-31"
+      ],
+      "redo": {
+        "prompt": "长为 $L$ 的金属棒在垂直纸面向里的匀强磁场 $B$ 中，绕距 $A$ 端 $\\frac{L}{3}$ 处的转轴 $O$ 以角速度 $\\omega$ 逆时针匀速转动，求棒两端开路电压 $U_A - U_B$（含正负号）。",
+        "hints": [
+          "提示 1：两段长度 $a = \\frac{L}{3}$、$b = \\frac{2L}{3}$，大小用 $\\frac{1}{2}B\\omega(b^2 - a^2)$。",
+          "提示 2：逆时针转动时两段 $\\vec{v}\\times\\vec{B}$ 均指向转轴 $O$，较长段 $OB$ 降压更大，故 $U_B$ 更低。"
+        ],
+        "solution": [
+          "1. 大小：$|U_A - U_B| = \\frac{1}{2}B\\omega\\left[\\left(\\frac{2L}{3}\\right)^2 - \\left(\\frac{L}{3}\\right)^2\\right] = \\frac{1}{2}B\\omega\\cdot\\frac{3L^2}{9} = \\frac{1}{6}B\\omega L^2$。",
+          "2. 符号：两段均以 $O$ 为高电势端，$U_O - U_B > U_O - U_A$，故 $U_A > U_B$，$U_A - U_B = +\\frac{1}{6}B\\omega L^2$。"
+        ]
+      }
+    },
+    {
+      "id": "ERR-20",
+      "title": "错题 20：动生电动势 v×B 速判反号及转动公式代值漏乘系数（D014 QC6 & E3）",
+      "simulated": false,
+      "source": "D014 3 秒快检 6 & 练习 E3（2026-12-27）",
+      "topic": "K13 动生电动势计算与导体两端电势高低判断",
+      "error_type": "矢量叉乘速判失误 + 代值算术漏项",
+      "prompt": "（1）QC6：匀强磁场 $\\vec{B}$ 垂直纸面向里，水平金属棒 $ab$（$a$ 左 $b$ 右）竖直向上平动，判开路高电势端；（2）E3：半径 $R=0.20\\,\\text{m}$ 半圆弧在 $B=0.50\\,\\text{T}$（向里）中绕端点 $A$ 以 $\\omega=10\\,\\text{rad/s}$ 顺时针转动，求 $U_A - U_B$。",
+      "user_attempt": "QC6 误选 B（$U_b > U_a$）；E3 等效直弦 $L=2R$、公式 $\\frac{1}{2}B\\omega(2R)^2$ 与负号 $U_B > U_A$ 均正确，但数值算出 $|U|=0.16\\,\\text{V}$（漏乘 $\\frac{1}{2}B\\omega = 2.5$）。",
+      "wrong_step": "① 速判 $\\vec{v}\\times\\vec{B}$ 时未固定手势顺序（四指先沿 $\\vec{v}$ 再弯向 $\\vec{B}$）；② E3 写出符号式后跳步口算，把 $(2R)^2=0.16$ 直接当成了最终结果。",
+      "cause": "右手叉乘在限时速判时容易和左手定则或电子受力方向混淆；代入数字时省略中间展开步骤导致漏乘系数。",
+      "first_step": "① 判电势高低只用统一右手动作：四指沿 $\\vec{v}$ 弯向 $\\vec{B}$，拇指直指电源**正极（高电势）**；② 符号式后面务必把每个数字完整写出一行再相乘。",
+      "correction": [
+        "1. QC6：$\\vec{v}$ 向上、$\\vec{B}$ 向里，右手定则得 $\\vec{v}\\times\\vec{B}$ 水平向左指向 $a$ 端，故 $U_a > U_b$（选 A）。",
+        "2. E3：$|U| = \\frac{1}{2}B\\omega(2R)^2 = \\frac{1}{2}\\times 0.50\\times 10\\times (0.40)^2 = 2.5\\times 0.16 = 0.40\\,\\text{V}$，又 $U_B > U_A$，故 $U_A - U_B = -0.40\\,\\text{V}$。"
+      ],
+      "mastery": "未掌握",
+      "redo_dates": [
+        "2026-12-29",
+        "2026-12-31"
+      ],
+      "redo": {
+        "prompt": "匀强磁场 $B=0.40\\,\\text{T}$ 垂直纸面**向外**，半径 $R=0.25\\,\\text{m}$ 的半圆弧金属丝 $ACB$ 绕端点 $A$ 以 $\\omega=8.0\\,\\text{rad/s}$ 逆时针匀速转动。求开路电压 $U_A - U_B$（明确正负号）。",
+        "hints": [
+          "提示 1：等效直弦 $L = 2R = 0.50\\,\\text{m}$，先写完整代值式 $\\frac{1}{2}\\times 0.40\\times 8.0\\times (0.50)^2$。",
+          "提示 2：设 $AB$ 水平（$A$ 左 $B$ 右），逆时针转动时 $\\vec{v}$ 向上，$\\vec{B}$ 向外，用右手定则判 $\\vec{v}\\times\\vec{B}$ 指向。"
+        ],
+        "solution": [
+          "1. 大小：$|U| = \\frac{1}{2}B\\omega(2R)^2 = \\frac{1}{2}\\times 0.40\\times 8.0\\times (0.50)^2 = 1.6\\times 0.25 = 0.40\\,\\text{V}$。",
+          "2. 方向：$\\vec{v}$ 向上、$\\vec{B}$ 向外，右手定则得 $\\vec{v}\\times\\vec{B}$ 水平向右指向 $B$ 端，故 $U_B > U_A$，$U_A - U_B = -0.40\\,\\text{V}$。"
+        ]
+      }
+    }
+  ]
+}

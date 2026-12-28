@@ -288,7 +288,7 @@
       "module": "电磁感应与磁能",
       "title": "法拉第电磁感应定律与楞次定律",
       "priority": "高",
-      "status": "掌握待测",
+      "status": "已掌握",
       "prerequisites": [
         "K08"
       ],
@@ -306,7 +306,7 @@
       "module": "电磁感应与磁能",
       "title": "动生电动势计算与导体两端电势高低判断",
       "priority": "高",
-      "status": "掌握待测",
+      "status": "学习中",
       "prerequisites": [
         "K09",
         "K12"
