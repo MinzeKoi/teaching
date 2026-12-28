@@ -1,18 +1,10 @@
 {
-  "doc_id": "phys2-d014",
   "kind": "day",
-  "subject": "大学物理（下）",
-  "title": "D014 · 电磁感应核心：法拉第定律、动生与感生电动势",
-  "subtitle": "K12 复习模式 · 含 D013 5 分钟热身补漏（ERR-13 / ERR-17 / ERR-18）",
+  "doc_id": "phys-d014-2026-12-27",
+  "title": "D014 · 法拉第电磁感应定律与动生电动势基础",
   "date": "2026-12-27",
   "mode": "复习模式",
   "duration": "90–110 分钟",
-  "goals": [
-    "5 分钟钉死 D013 三大失分点：磁力矩平面夹角余弦、非均匀电流积分与 $\\mu_0$ 系数、同轴外导体边界验零与磁化强度公式",
-    "熟练运用法拉第电磁感应定律、楞次定律及感应电荷量公式 $\\Delta q = N|\\Delta\\Phi_m|/R$",
-    "攻克华工期末高频动生电动势双模型：长直载流导线旁平动棒积分与转动折线等效弦结论",
-    "掌握圆柱形变化磁场内外的涡旋电场 $E_i(r)$ 分布与直棒感生电动势的辅助闭合三角形法"
-  ],
   "preferences": {
     "theme": "light",
     "palette": "mist",
@@ -25,591 +17,702 @@
       "idle": "radar"
     }
   },
+  "goals": [
+    "5 分钟定向清零 D013 三大失分点（ERR-13 磁矩与夹角、ERR-17 非均匀柱内积分与 μ₀、ERR-18 磁化强度 M 与外边界归零）",
+    "掌握法拉第电磁感应定律、右手螺旋符号规则、楞次定律与感应电量公式 q = N|ΔΦm|/R（K12）",
+    "掌握动生电动势定义式 ℰ = ∫(v×B)·dl、电源内部高低电势判断，以及匀强磁场平动与转动导体棒计算（K13 基础）"
+  ],
+  "prerequisites": [
+    "K08 安培环路定理与磁通量计算",
+    "K09 洛伦兹力 F = qv×B 与右手叉乘方向判断"
+  ],
+  "completion_criteria": [
+    "3 道热身快检 + 4 道新课快检全部一次准确",
+    "独立完成 5 道实战练习（E1–E3 + M1–M2），电势高低与正负号零失误"
+  ],
+  "map": {
+    "title": "今日推进路线（热身焊漏 → K12 法拉第 → K13 动生基础 → 5 题过关）",
+    "steps": [
+      {
+        "title": "热身补漏",
+        "detail": "5 分钟钉死 D013 三把防错锁"
+      },
+      {
+        "title": "法拉第定律",
+        "detail": "负号规则 + 楞次定律 + 感应电量"
+      },
+      {
+        "title": "动生基础",
+        "detail": "v×B 判高电势 + 平动/转动/等效弦"
+      },
+      {
+        "title": "实战闯关",
+        "detail": "5 道梯度题验收（为明天非均匀积分铺路）"
+      }
+    ]
+  },
+  "intro_dialogue": [
+    {
+      "role": "teacher",
+      "emoji": "👋",
+      "text": "这版 `D014` 彻底重做干净啦！我们严格按备考计划推进，今天专注攻克**第 19 章 19-1 法拉第定律**与 **19-2 匀强磁场动生电动势基础**（非均匀场积分留到明天 D015，涡旋电场留到 D016，不贪多不串台）。",
+      "cta": "先看热身安排"
+    },
+    {
+      "role": "teacher",
+      "emoji": "🔧",
+      "text": "开篇花 5 分钟，先把昨天 D013 验收里暴露的 3 个小习惯（`ERR-13 / 17 / 18`）上三把防错锁，用 3 道 3 秒快检直接清零。",
+      "cta": "好，马上开刷！"
+    },
+    {
+      "role": "teacher",
+      "emoji": "⚡",
+      "text": "后面配了 **2 个双视图联动实验室**、**2 道全配图分步例题**和 **5 道分层实战题**。重点抓死两件事：感应电量别多乘 $N$，切割磁感线时导体棒是**电源内部**！"
+    }
+  ],
   "units": [
     {
-      "id": "u0",
-      "title": "U0 · 5 分钟热身补漏：钉死 D013 三大失分点",
-      "tag": "热身补漏",
-      "cards": [
+      "id": "U1",
+      "title": "单元 1：5 分钟定向热身——清零 D013 三把防错锁",
+      "knowledge_ids": [
+        "K08",
+        "K10",
+        "K11"
+      ],
+      "explanation": [
         {
-          "id": "u0-c1",
-          "type": "concept",
-          "title": "D013 复盘体检：ERR-13 / ERR-17 / ERR-18 三把防错锁",
+          "title": "上新课前，先给昨天 D013 的三个失分点上锁",
           "board": [
             {
-              "step": 0,
-              "label": "D013 三把防错锁 · 1",
-              "content": "**锁 1（ERR-13 磁矩与磁力矩）**：磁矩大小 $p_m = ==NIS==$（与外磁场 $B$ 无关）。若题给**线圈平面**与 $\\vec{B}$ 夹角为 $\\alpha$，则法线夹角 $\\theta = 90^\\circ - \\alpha$，力矩为 $M = p_m B \\sin\\theta = ==p_m B \\cos\\alpha==$。",
-              "accent": false
-            },
-            {
+              "label": "防错锁 1 · 磁矩与磁力矩（ERR-13）",
+              "content": "磁矩是线圈**自身属性**，绝不含外磁场 $B$：\n$$p_m = ==NIS== \\quad (\\text{单位：A}\\cdot\\text{m}^2)$$\n磁力矩大小：\n$$M = p_m B\\sin\\varphi = p_m B==\\cos\\alpha==$$\n（$\\varphi$ 为法线 $\\hat{n}$ 与 $\\vec{B}$ 夹角，$\\alpha$ 为**线圈平面**与 $\\vec{B}$ 夹角）",
               "step": 1,
-              "label": "要点 2",
-              "content": "**锁 2（ERR-17 非均匀电流与 $\\mu_0$）**：遇到 $j(r)=kr$ 时绝不能套均匀面积比 $r^2/R^2$，必须积分 $I_{\\text{内}} = ==\\int_0^r j(r') 2\\pi r' dr'==$；由 $H$ 写 $B$ 时立刻检查有没有漏乘 ==$\\mu_0$==。",
-              "accent": false
+              "accent": true
             },
             {
-              "step": 2,
-              "label": "要点 3",
-              "content": "**锁 3（ERR-18 同轴外导体与磁介质）**：外导体内包电流必须减掉回流电流，化简后代入 $r=R_3$ 验零；磁化强度 $\\vec{M} = ==(\\mu_r - 1)\\vec{H}==$（是 $H$ 不是 $B$）；顺磁质（$\\mu_r > 1$）内表面磁化电流与内芯电流**同向**，外表面**反向**。",
-              "accent": true
+              "label": "防错锁 2 · 非均匀柱内电流与 μ₀ 自检（ERR-17）",
+              "content": "电流密度 $j(r)$ 非均匀时，严禁套用均匀面积比 $\\frac{r^2}{R^2}$，必须直接积分：\n$$I_{\\text{内}}(r) = ==\\int_0^r j(r')\\cdot 2\\pi r'\\,dr'==$$\n写完任何真空磁场结果 $B(r)$，花 1 秒查分子带不带 ==$\\mu_0$==。",
+              "step": 2
+            },
+            {
+              "label": "防错锁 3 · 磁化强度 M 与外边界归零（ERR-18）",
+              "content": "- 磁化强度与 $H$ 同量纲（$\\text{A/m}$），**不含 $\\mu_0$**：$\\vec{M} = (\\mu_r - 1)==\\vec{H}==$\n- 同轴电缆外导体 $R_2<r<R_3$ 通分：$1 - \\frac{r^2-R_2^2}{R_3^2-R_2^2} = \\frac{R_3^2-r^2}{R_3^2-R_2^2}$，立刻代 $r=R_3$ 验证是否归 $0$。\n- 顺/铁磁介质（$\\mu_r>1$）增强内部磁场 ⇒ 内表面磁化电流与中心电流**同向**。",
+              "step": 3
             }
           ],
           "dialogue": [
             {
               "role": "teacher",
-              "emoji": "👨‍🏫",
-              "board_step": 0,
-              "text": "开电磁感应新章之前，我们花 5 分钟把昨天 D013 的三个失分点彻底钉死。第一把锁是 **ERR-13**：磁矩 $p_m = NIS$ 只看电流、匝数和面积，跟外部 $B$ 没关系；算力矩 $M = p_m B \\sin\\theta$ 时，一定要看清题目给的是**法线夹角**还是**平面夹角**。",
+              "emoji": "🔒",
+              "board_step": 1,
+              "text": "昨天稳恒磁场主干方法已经过关，丢分全集中在三个顺手写错的小动作上。第一把锁：磁矩 $p_m = NIS$ 就像小磁针自带的强弱，跟外界有没有磁场 $B$ 没关系；题干一给**平面夹角 $\\alpha$**，立刻把 $\\sin$ 换成 $\\cos\\alpha$！",
               "cta": "看第二把锁"
             },
             {
               "role": "teacher",
-              "emoji": "👨‍🏫",
-              "board_step": 1,
-              "text": "第二把锁是 **ERR-17**：电流密度 $j(r)=kr$ 随半径变化，就不能偷懒写 $I \\cdot (r^2/R^2)$，必须老老实实对 $2\\pi r' dr'$ 积分；而且算出 $H$ 后转成 $B = \\mu_0 H$，千万别把 $\\mu_0$ 落在草稿纸上。",
+              "emoji": "🔍",
+              "board_step": 2,
+              "text": "第二把锁：看到 $j(r)=kr$ 或 $kr^2$，手千万别抖着去写 $r^2/R^2$，老老实实积 $\\int_0^r j(r')2\\pi r'\\,dr'$。而且写完 $B$ 一定回头瞄一眼 $\\mu_0$ 在不在，别把 $H$ 当成 $B$。",
               "cta": "看第三把锁"
             },
             {
               "role": "teacher",
-              "emoji": "👨‍🏫",
-              "board_step": 2,
-              "text": "第三把锁是 **ERR-18**：同轴电缆外导体区域算完 $I_{\\text{内}}$，花 1 秒把 $r=R_3$ 代进去——必须严格等于 $0$！另外记住 $\\vec{M}=(\\mu_r-1)\\vec{H}$，不要写成 $(\\mu_r-1)\\vec{B}$。下面 3 道 30 秒快检，全对就立刻切入电磁感应！"
+              "emoji": "🧭",
+              "board_step": 3,
+              "text": "第三把锁：$M=(\\mu_r-1)H$ 跟着 $H$ 走，不是跟着 $B$ 走；外导体表达式算完代 $r=R_3$ 看归不归零，一秒抓出丢掉的 $1-$。下面用 3 道快检当场验收！"
             }
-          ]
+          ],
+          "plain": "磁矩不含 B、给平面角用 cos；非均匀电流必积分、写完 B 查 μ₀；M 乘 H 不乘 B、外边界代 R₃ 验零。",
+          "takeaway": "三把防错锁每道大题只花 5 秒自检，就能稳捡回 10 分。"
         }
       ],
       "quick_checks": [
         {
-          "id": "u0-q1",
-          "kind": "single",
-          "prompt": "（ERR-13 快检）匝数为 $N$、面积为 $S$、通电流 $I$ 的平面线圈，其**线圈平面**与匀强磁场 $\\vec{B}$ 成 $30^\\circ$ 角，则它所受磁力矩大小为：",
+          "id": "QC1",
+          "title": "热身快检 1 · 清零 ERR-13",
+          "emoji": "⚡",
+          "lead": "用防错锁 1 秒杀这道复刷题：注意题干给的是平面夹角！",
+          "prompt": "匝数 $N=50$、面积 $S=0.02\\,\\text{m}^2$ 的圆形线圈通电流 $I=3.0\\,\\text{A}$，置于 $B=0.50\\,\\text{T}$ 匀强磁场中，线圈平面与 $\\vec{B}$ 成 $30^\\circ$。线圈磁矩 $p_m$ 与所受磁力矩 $M$ 分别为：",
           "options": [
-            "$NISB \\sin 30^\\circ = \\dfrac{1}{2} NISB$",
-            "$NISB \\cos 30^\\circ = \\dfrac{\\sqrt{3}}{2} NISB$",
-            "$NISB$",
-            "$0$"
-          ],
-          "answer": 1,
-          "explanation": "线圈平面与 $\\vec{B}$ 夹角 $\\alpha = 30^\\circ$，故磁矩（法线）与 $\\vec{B}$ 夹角 $\\theta = 90^\\circ - 30^\\circ = 60^\\circ$，$M = p_m B \\sin 60^\\circ = NISB\\cos 30^\\circ = \\frac{\\sqrt{3}}{2}NISB$。"
-        },
-        {
-          "id": "u0-q2",
-          "kind": "single",
-          "prompt": "（ERR-17 快检）半径为 $R$ 的无限长直圆柱体，轴向电流密度分布为 $j(r) = kr$（$k$ 为常量），则圆柱内部距轴 $r$ 处的磁感应强度 $B(r)$ 为：",
-          "options": [
-            "$\\dfrac{1}{3} k r^2$",
-            "$\\dfrac{1}{3} \\mu_0 k r^2$",
-            "$\\dfrac{1}{2} \\mu_0 k r^2$",
-            "$\\dfrac{1}{2} \\mu_0 k r$"
-          ],
-          "answer": 1,
-          "explanation": "$I_{\\text{内}} = \\int_0^r (kr') \\cdot 2\\pi r' dr' = \\frac{2}{3}\\pi k r^3$，由安培环路定理 $B\\cdot 2\\pi r = \\mu_0 I_{\\text{内}}$ 得 $B(r) = \\frac{1}{3}\\mu_0 k r^2$。切忌漏掉 $\\mu_0$！"
-        },
-        {
-          "id": "u0-q3",
-          "kind": "single",
-          "prompt": "（ERR-18 快检）各向同性线性磁介质（相对磁导率 $\\mu_r > 1$）中，磁化强度 $\\vec{M}$ 与磁场强度 $\\vec{H}$ 的关系为：",
-          "options": [
-            "$\\vec{M} = (\\mu_r - 1)\\vec{B}$",
-            "$\\vec{M} = \\mu_r \\vec{H}$",
-            "$\\vec{M} = (\\mu_r - 1)\\vec{H}$",
-            "$\\vec{M} = \\mu_0 (\\mu_r - 1)\\vec{H}$"
+            "$p_m = 1.5\\,\\text{A}\\cdot\\text{m}^2$，$M = 0.75\\,\\text{N}\\cdot\\text{m}$",
+            "$p_m = 3.0\\,\\text{A}\\cdot\\text{m}^2$，$M = 0.75\\,\\text{N}\\cdot\\text{m}$",
+            "$p_m = 3.0\\,\\text{A}\\cdot\\text{m}^2$，$M = \\frac{3\\sqrt{3}}{4}\\,\\text{N}\\cdot\\text{m}$",
+            "$p_m = 1.5\\,\\text{A}\\cdot\\text{m}^2$，$M = \\frac{3\\sqrt{3}}{8}\\,\\text{N}\\cdot\\text{m}$"
           ],
           "answer": 2,
-          "explanation": "定义 $\\vec{M} = \\chi_m \\vec{H} = (\\mu_r - 1)\\vec{H}$，量纲与 $\\vec{H}$ 同为 $\\text{A/m}$，不含 $\\mu_0$ 也不是乘 $\\vec{B}$。"
+          "explanation": "$p_m = NIS = 50\\times 3.0\\times 0.02 = 3.0\\,\\text{A}\\cdot\\text{m}^2$（不含 $B$）；给平面夹角 $\\alpha=30^\\circ$，故 $M = p_m B\\cos 30^\\circ = 3.0\\times 0.50\\times\\frac{\\sqrt{3}}{2} = \\frac{3\\sqrt{3}}{4}\\,\\text{N}\\cdot\\text{m}$。",
+          "plain": "先算 p_m = NIS = 3.0，再用平面夹角 cos30° 乘 B，稳拿！"
+        },
+        {
+          "id": "QC2",
+          "title": "热身快检 2 · 清零 ERR-17",
+          "emoji": "⚡",
+          "lead": "看到非均匀电流密度，立刻动用积分与 μ₀ 自检！",
+          "prompt": "半径为 $R$ 的无限长直圆柱导体，内部电流密度分布为 $j(r)=kr^2$（$k$ 为常量）。柱内 $r<R$ 处的磁感应强度大小 $B(r)$ 为：",
+          "options": [
+            "$\\dfrac{k r^3}{4}$",
+            "$\\dfrac{\\mu_0 k r^3}{4}$",
+            "$\\dfrac{\\mu_0 k r^2}{3}$",
+            "$\\dfrac{\\mu_0 k R^2 r}{4}$"
+          ],
+          "answer": 1,
+          "explanation": "$I_{\\text{内}}=\\int_0^r k r'^2\\cdot 2\\pi r'\\,dr'=\\frac{1}{2}\\pi k r^4$，由 $2\\pi r B(r)=\\mu_0 I_{\\text{内}}$ 得 $B(r)=\\frac{\\mu_0 k r^3}{4}$。选项 A 漏了 $\\mu_0$，选项 D 误套了均匀面积比。",
+          "plain": "积分出 r⁴ 除以 2πr 得 r³，再检查分子带 μ₀，锁定 B。"
+        },
+        {
+          "id": "QC3",
+          "title": "热身快检 3 · 清零 ERR-18",
+          "emoji": "⚡",
+          "lead": "记死 M 跟 H 同量纲，以及 μ_r > 1 增强内部磁场！",
+          "prompt": "半径 $R_1$ 的长直导线通 $+z$ 方向电流 $I$，外包一层内径 $R_1$、外径 $R_2$ 的均匀磁介质（$\\mu_r = 5$）。介质内表面 $r=R_1$ 处的磁化面电流密度 $i'_1$ 大小和方向为：",
+          "options": [
+            "$\\dfrac{2I}{\\pi R_1}$，沿 $+z$ 方向",
+            "$\\dfrac{2I}{\\pi R_1}$，沿 $-z$ 方向",
+            "$\\dfrac{2\\mu_0 I}{\\pi R_1}$，沿 $+z$ 方向",
+            "$\\dfrac{5I}{2\\pi R_1}$，沿 $+z$ 方向"
+          ],
+          "answer": 0,
+          "explanation": "$H(R_1)=\\frac{I}{2\\pi R_1}$，$i'_1=M(R_1)=(\\mu_r-1)H(R_1)=4\\cdot\\frac{I}{2\\pi R_1}=\\frac{2I}{\\pi R_1}$（不含 $\\mu_0$）；$\\mu_r=5>1$ 需增强介质内磁场，故内表面磁化电流与中心电流同向（$+z$）。",
+          "plain": "系数是 μ_r - 1 = 4，不含 μ₀，且内表面与中心电流同向。"
         }
       ]
     },
     {
-      "id": "u1",
-      "title": "U1 · 法拉第电磁感应定律与楞次定律",
-      "tag": "核心规律",
-      "cards": [
+      "id": "U2",
+      "title": "单元 2：法拉第电磁感应定律、楞次定律与感应电量（K12）",
+      "knowledge_ids": [
+        "K12"
+      ],
+      "explanation": [
         {
-          "id": "u1-c1",
-          "type": "concept",
-          "title": "法拉第定律的负号与楞次定律的“阻碍变化”",
+          "title": "法拉第电磁感应定律：负号规则与三条变化渠道",
+          "diagram": {
+            "title": "回路绕行方向 L 与法线 n̂ 的右手螺旋配对",
+            "caption": "先选定绕行正方向 L → 右手定法线 n̂ → 算 Φm → 算 ℰ = -N dΦm/dt",
+            "svg": "<svg viewBox=\"0 0 420 220\" width=\"100%\" style=\"max-width:420px;display:block;margin:0 auto\" aria-label=\"法拉第定律回路绕行方向与右手螺旋法线示意图\">\n  <defs>\n    <marker id=\"arr-acc-f\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\">\n      <path d=\"M1,1 L9,5 L1,9 z\" fill=\"var(--accent)\"/>\n    </marker>\n    <marker id=\"arr-warn-f\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\">\n      <path d=\"M1,1 L9,5 L1,9 z\" fill=\"var(--warn)\"/>\n    </marker>\n    <marker id=\"arr-txt-f\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\">\n      <path d=\"M1,1 L9,5 L1,9 z\" fill=\"var(--text)\"/>\n    </marker>\n  </defs>\n  <!-- 磁感线 B -->\n  <g stroke=\"var(--muted)\" stroke-width=\"1.5\" stroke-dasharray=\"5 4\" opacity=\"0.75\">\n    <line x1=\"110\" y1=\"185\" x2=\"155\" y2=\"38\" marker-end=\"url(#arr-txt-f)\"/>\n    <line x1=\"185\" y1=\"185\" x2=\"230\" y2=\"38\" marker-end=\"url(#arr-txt-f)\"/>\n    <line x1=\"260\" y1=\"185\" x2=\"305\" y2=\"38\" marker-end=\"url(#arr-txt-f)\"/>\n  </g>\n  <text x=\"314\" y=\"44\" font-size=\"14\" font-weight=\"700\" fill=\"var(--text)\" text-anchor=\"start\">B</text>\n  <!-- 闭合回路椭圆 -->\n  <ellipse cx=\"205\" cy=\"130\" rx=\"110\" ry=\"42\" fill=\"var(--accent)\" fill-opacity=\"0.09\" stroke=\"var(--accent)\" stroke-width=\"2.6\"/>\n  <!-- 绕行正方向箭头（逆时针） -->\n  <path d=\"M 135 164 A 110 42 0 0 0 250 168\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"3\" marker-end=\"url(#arr-acc-f)\"/>\n  <text x=\"200\" y=\"194\" font-size=\"13\" font-weight=\"700\" fill=\"var(--accent)\" text-anchor=\"middle\">自选回路绕行正方向 L（四指）</text>\n  <!-- 法线 n -->\n  <line x1=\"205\" y1=\"130\" x2=\"205\" y2=\"42\" stroke=\"var(--warn)\" stroke-width=\"2.8\" marker-end=\"url(#arr-warn-f)\"/>\n  <circle cx=\"205\" cy=\"130\" r=\"3.5\" fill=\"var(--warn)\"/>\n  <text x=\"193\" y=\"54\" font-size=\"14\" font-weight=\"700\" fill=\"var(--warn)\" text-anchor=\"end\">n̂（拇指）</text>\n  <!-- 夹角弧线 -->\n  <path d=\"M 205 88 A 42 42 0 0 1 220 91\" fill=\"none\" stroke=\"var(--text)\" stroke-width=\"1.6\"/>\n  <text x=\"223\" y=\"84\" font-size=\"12\" fill=\"var(--text)\" text-anchor=\"start\">θ</text>\n  <!-- 标注 -->\n  <text x=\"34\" y=\"34\" font-size=\"12\" fill=\"var(--muted)\" text-anchor=\"start\">Φm = ∬ B·dS</text>\n  <text x=\"34\" y=\"52\" font-size=\"12\" fill=\"var(--muted)\" text-anchor=\"start\">ℰ = -N dΦm/dt</text>\n</svg>",
+            "collapsible": true,
+            "default_open": true
+          },
           "board": [
             {
-              "step": 0,
-              "label": "法拉第定律与方向铁律 · 1",
-              "content": "**法拉第电磁感应定律**：对 $N$ 匝紧密绕制线圈，总磁通链 $\\Psi = N\\Phi_m$，感应电动势为：\n$$\n\\varepsilon_i = ==-\\frac{d\\Psi}{dt} = -N\\frac{d\\Phi_m}{dt}==\n$$",
-              "accent": false
-            },
-            {
+              "label": "核心公式：磁通链与法拉第定律",
+              "content": "对 $N$ 匝紧密绕制的闭合线圈，总磁通链 $\\Psi = N\\Phi_m$，感应电动势为：\n$$\\mathcal{E} = -\\frac{d\\Psi}{dt} = ==-N\\frac{d\\Phi_m}{dt}==$$",
               "step": 1,
-              "label": "要点 2",
-              "content": "**负号的几何意义**：先任选回路绕行正方向，用**右手螺旋定则**确定面元法线正方向 $\\hat{n}$；若算得 $\\varepsilon_i > 0$，则实际电动势与所选绕行方向==相同==；若 $\\varepsilon_i < 0$，则==相反==。",
-              "accent": false
+              "accent": true
             },
             {
-              "step": 2,
-              "label": "要点 3",
-              "content": "**楞次定律速判口诀**：感应电流的磁场总是阻碍引起它的**磁通量变化**（增反减同、来拒去留、增缩减扩），绝不是阻碍原磁场本身。",
-              "accent": true
+              "label": "负号的严格用法（右手螺旋）",
+              "content": "1. 任选回路绕行正方向 $L$，用**右手螺旋定则**确定面积法线正方向 $\\hat{n}$；\n2. 写出带符号的 $\\Phi_m(t)=\\iint_S \\vec{B}\\cdot d\\vec{S}$ 并求导；\n3. 若算得 $\\mathcal{E}>0$，实际电动势与所选 $L$ ==相同==；若 $\\mathcal{E}<0$，则与 $L$ ==相反==。",
+              "step": 2
+            },
+            {
+              "label": "拆解 Φm = BS cosθ 的三种变化来源",
+              "content": "- **$B$ 变、回路不动** → 感生电动势（D016 专题）\n- **$B$ 稳恒、导体动（$S$ 或 $\\theta$ 变）** → 动生电动势（今天下一单元 + 明天 D015）\n- **两者同时变** → 总电动势 = 动生 + 感生，法拉第定律依然统一适用！",
+              "step": 3
             }
           ],
           "dialogue": [
             {
               "role": "teacher",
-              "emoji": "👨‍🏫",
-              "board_step": 0,
-              "text": "正式进入 **K12 电磁感应**！华工期末这部分固定占 **1 道 10 分计算大题 + 多道选填**，性价比极高。先看总纲：只要穿过闭合回路的磁通量 $\\Phi_m$ 随时间变化，就有 $\\varepsilon_i = -N\\frac{d\\Phi_m}{dt}$。",
-              "cta": "负号怎么用？"
-            },
-            {
-              "role": "teacher",
-              "emoji": "👨‍🏫",
+              "emoji": "🚀",
               "board_step": 1,
-              "text": "计算题里最稳的做法是**大小和方向分开处理**：用公式先算出 $|\\varepsilon_i| = N\\left|\\frac{d\\Phi_m}{dt}\\right|$，或者统一按右手定则选好 $\\hat{n}$ 算代数值，再用楞次定律二次核对方向，保证万无一失。",
-              "cta": "楞次定律易错点"
+              "text": "热身完毕，正式开启**第十九章电磁感应**！整个电磁感应的总司令就这一条公式：穿过回路的磁通量**变化得越快**，感应电动势就越大，记作 $\\mathcal{E} = -N\\frac{d\\Phi_m}{dt}$。",
+              "cta": "那个负号在计算题里怎么用？"
             },
             {
               "role": "teacher",
-              "emoji": "👨‍🏫",
+              "emoji": "✋",
               "board_step": 2,
-              "text": "切记楞次定律阻碍的是**变化**（$\\Delta\\Phi_m$），不是原磁通 $\\Phi_m$。原磁场在增强，感应磁场就反向顶回去；原磁场在减弱，感应磁场反而同向帮一把！"
+              "text": "看左边示意图：负号不是摆设，它把**绕行正方向 $L$** 和 **法线 $\\hat{n}$** 用右手螺旋绑在了一起。大题里最稳的做法是双保险——先按右手螺旋选好 $\\hat{n}$ 算代数值，再用楞次定律复核方向！",
+              "cta": "磁通量有哪几种变法？"
+            },
+            {
+              "role": "teacher",
+              "emoji": "🔀",
+              "board_step": 3,
+              "text": "因为 $\\Phi_m = BS\\cos\\theta$，所以让磁通量变无非两条路：要么磁场 $B$ 自己随时间变（感生），要么导体动起来改变面积 $S$ 或角度 $\\theta$（动生）。今天先把法拉第定律和匀强场动生打穿！"
             }
           ],
-          "pitfalls": [
-            "容易把 $N$ 匝线圈当成单匝漏乘 $N$：看到“$N$ 匝线圈”立刻写 $\\Psi = N\\Phi_m$。",
-            "$\\Phi_m = 0$ 的瞬间不代表 $\\varepsilon_i = 0$！例如线圈在匀强磁场中转到与 $\\vec{B}$ 平行瞬间，$\\Phi_m = 0$，但变化率 $\\left|\\frac{d\\Phi_m}{dt}\\right|$ 恰好最大。"
-          ]
+          "plain": "法拉第定律管总账：磁通量变化率决定电动势大小，右手螺旋 + 负号决定方向。",
+          "takeaway": "大小看 |dΨ/dt|，方向用「右手螺旋配负号 + 楞次定律」双保险核对。"
         },
         {
-          "id": "u1-c2",
-          "type": "concept",
-          "title": "感应电流与感应电荷量：只看始末，不看快慢",
+          "title": "楞次定律与感应电荷量：只看始末，不看快慢",
           "board": [
             {
-              "step": 0,
-              "label": "感应电荷量公式 · 1",
-              "content": "**瞬时感应电流**：回路总电阻为 $R$ 时，$I_i = \\frac{|\\varepsilon_i|}{R} = \\frac{N}{R}\\left|\\frac{d\\Phi_m}{dt}\\right|$。",
-              "accent": false
+              "label": "楞次定律三句速判口诀",
+              "content": "感应电流的磁场总是**阻碍引起它的磁通量变化**（注意是阻碍*变化*，不是阻碍原磁场本身）：\n- 原磁通增强 → 感应磁场与原磁场**反向**（增反）；\n- 原磁通减弱 → 感应磁场与原磁场**同向**（减同）；\n- 效果层面：**来拒去留、增缩减扩**。",
+              "step": 1
             },
             {
-              "step": 1,
-              "label": "要点 2",
-              "content": "**感应电荷量**：在 $t_1 \\to t_2$ 时间内流过回路任一截面的总电荷量为：\n$$\n\\Delta q = \\int_{t_1}^{t_2} I_i\\,dt = ==\\frac{N|\\Delta\\Phi_m|}{R}== = \\frac{N|\\Phi_{m2} - \\Phi_{m1}|}{R}\n$$",
-              "accent": false
-            },
-            {
+              "label": "瞬时感应电流与总感应电荷量",
+              "content": "闭合回路总电阻为 $R$ 时，瞬时感应电流：\n$$I(t) = \\frac{\\mathcal{E}(t)}{R} = -\\frac{N}{R}\\frac{d\\Phi_m}{dt}$$\n在 $t_1 \\to t_2$ 时间内通过导线横截面的总感应电荷量：\n$$q = \\left|\\int_{t_1}^{t_2} I(t)\\,dt\\right| = ==\\frac{N|\\Delta\\Phi_m|}{R}== = ==\\frac{|\\Delta\\Psi|}{R}==$$",
               "step": 2,
-              "label": "要点 3",
-              "content": "**核心结论**：$\\Delta q$ 只取决于磁通量的**始末变化量** $|\\Delta\\Phi_m|$ 和回路总电阻 $R$，与变化的**快慢（时间长短或转速）完全无关**！",
               "accent": true
+            },
+            {
+              "label": "物理直觉：为什么跟快慢无关？",
+              "content": "把磁铁插得越快，感应电流 $I$ 越大，但持续时间 $\\Delta t$ 同比缩短，$I\\cdot\\Delta t$ 乘积不变！所以 $q$ **只取决于始末磁通量之差与总电阻 $R$**。",
+              "step": 3
             }
           ],
           "dialogue": [
             {
               "role": "teacher",
-              "emoji": "👨‍🏫",
-              "board_step": 0,
-              "text": "选填题里还有一个超高频送分点——求某过程流过截面的**感应电荷量** $\\Delta q$。",
-              "cta": "推导一下"
-            },
-            {
-              "role": "teacher",
-              "emoji": "👨‍🏫",
+              "emoji": "🧲",
               "board_step": 1,
-              "text": "把 $I_i = \\frac{N}{R}\\left|\\frac{d\\Phi_m}{dt}\\right|$ 对时间积分，$dt$ 一约分，直接得到 $\\Delta q = \\frac{N|\\Delta\\Phi_m|}{R}$。",
-              "cta": "注意什么坑？"
+              "text": "楞次定律其实特别像“唱反调的老大爷”：你往里塞磁感线（增强），它就反向顶你；你往外抽磁感线（减弱），它反而同向拉着你不让走。核心永远是四个字——**增反减同**。",
+              "cta": "感应电量公式怎么推出来的？"
             },
             {
               "role": "teacher",
-              "emoji": "👨‍🏫",
+              "emoji": "⚡",
               "board_step": 2,
-              "text": "题目常问“若线圈翻转 $180^\\circ$，快转和慢转流过的电荷量哪个大？”——答案是**一样大**！但注意如果磁通先增后减，单向电荷量要分段算；如果是翻转 $180^\\circ$，从 $+\\Phi_m$ 变到 $-\\Phi_m$，变化量是 $2\\Phi_m$，别漏了这个 $2$。"
+              "text": "把 $I = -\\frac{N}{R}\\frac{d\\Phi_m}{dt}$ 两边对时间积分，$dt$ 直接约掉！结果极其干净：$q = \\frac{N|\\Delta\\Phi_m|}{R}$。选填题和实验题最爱考这个！",
+              "cta": "那拉得快和拉得慢电量一样吗？"
+            },
+            {
+              "role": "teacher",
+              "emoji": "💡",
+              "board_step": 3,
+              "text": "一模一样！拉得快只是瞬时电动势大、瞬时发热功率大，但时间短，总电量只认起点和终点的 $\\Delta\\Phi_m$。不过注意：焦耳热 $Q$ 跟快慢有关，拉得越快发热越多！"
             }
-          ]
+          ],
+          "plain": "感应电量 q = N|ΔΦm|/R 只看起点和终点磁通量差，跟过程快慢毫无关系。",
+          "analogy": "就像把一桶水倒进下水道：倒得快水流猛（I 大）但很快倒完（Δt 短），流过去的总水量（q）永远只取决于桶里少掉了多少水（ΔΦm）。",
+          "takeaway": "求电量 q 首选 q = N|ΔΦm|/R = |ΔΨ|/R，千万别傻傻去硬积 I(t) dt。"
+        }
+      ],
+      "pitfalls": [
+        {
+          "title": "避坑 1：单匝 Φm 和总磁通链 Ψ = NΦm 千万别重复乘 N！",
+          "trap": "先写了总磁通链 $\\Psi = N\\Phi_m$，算感应电量时又顺手写成 $q = \\dfrac{N|\\Delta\\Psi|}{R}$，结果把匝数 $N$ 多乘了一遍变成 $N^2$；或者压根忘了乘 $N$。",
+          "fix": "死守一对一配对：\n- 用**单匝磁通量 $\\Phi_m$** → 乘 $N$：$\\mathcal{E}=-N\\frac{d\\Phi_m}{dt}$，$q=\\frac{N|\\Delta\\Phi_m|}{R}$；\n- 用**总磁通链 $\\Psi$** → **不再乘 $N$**：$\\mathcal{E}=-\\frac{d\\Psi}{dt}$，$q=\\frac{|\\Delta\\Psi|}{R}$。",
+          "dialogue": [
+            {
+              "role": "teacher",
+              "emoji": "🚨",
+              "text": "这个坑在笔记和考场上特别隐蔽！$\\Psi$ 本身已经把 $N$ 匝打包进去了（$\\Psi = N\\Phi_m$），所以见到 $\\Psi$ 就绝不能在前面再多写一个 $N$！"
+            }
+          ],
+          "plain": "Φm 配 N，Ψ 不配 N，二选一绝不混用。"
+        },
+        {
+          "title": "避坑 2：线圈翻转 180°，磁通量变化量是 2BS，不是 0！",
+          "trap": "看到线圈从垂直磁场位置翻转 $180^\\circ$，觉得面积没变、磁场没变，直接写 $\\Delta\\Phi_m = BS - BS = 0$。",
+          "fix": "磁通量是带正负号的标量！固定线圈法线 $\\hat{n}$ 随线圈一起翻转：\n$$\\Phi_1 = +BS, \\quad \\Phi_2 = -BS \\implies |\\Delta\\Phi_m| = |\\Phi_2 - \\Phi_1| = ==2BS==$$",
+          "dialogue": [
+            {
+              "role": "teacher",
+              "emoji": "🔄",
+              "text": "记住法线 $\\hat{n}$ 是粘在线圈上的！翻了个面，原来磁感线从背面穿向正面（$+BS$），现在变成从正面穿向背面（$-BS$），一正一负相减正好是 $2BS$！"
+            }
+          ],
+          "plain": "翻转 180° 是从 +BS 变到 -BS，差值翻倍为 2BS。"
         }
       ],
       "quick_checks": [
         {
-          "id": "u1-q1",
-          "kind": "single",
-          "prompt": "关于法拉第电磁感应定律，下列说法**正确**的是：",
-          "options": [
-            "穿过回路的磁通量 $\\Phi_m$ 越大，感应电动势一定越大",
-            "穿过回路的磁通量 $\\Phi_m = 0$ 时，感应电动势必为 $0$",
-            "穿过回路的磁通量变化量 $\\Delta\\Phi_m$ 越大，感应电动势一定越大",
-            "感应电动势大小只取决于磁通量对时间的变化率 $\\left|\\dfrac{d\\Phi_m}{dt}\\right|$"
-          ],
-          "answer": 3,
-          "explanation": "$\\varepsilon_i = -N\\frac{d\\Phi_m}{dt}$，只与变化率有关，与 $\\Phi_m$ 本身大小或总变化量 $\\Delta\\Phi_m$（不除以时间）无直接单调关系。"
-        },
-        {
-          "id": "u1-q2",
-          "kind": "single",
-          "prompt": "一面积为 $S$、匝数为 $N$、总电阻为 $R$ 的平面线圈垂直置于匀强磁场 $B$ 中，现将其绕某直径快速翻转 $180^\\circ$，则流过线圈截面的感应电荷量 $\\Delta q$ 为：",
+          "id": "QC4",
+          "title": "3 秒快检 4 · 线圈翻转感应电量",
+          "emoji": "⚡",
+          "lead": "用刚刚避坑卡里的两条铁律，3 秒口算！",
+          "prompt": "匝数为 $N$、面积为 $S$、总电阻为 $R$ 的平面线圈，初始时线圈平面垂直于匀强磁场 $B$。现将线圈迅速翻转 $180^\\circ$，此过程中通过线圈截面的总感应电荷量 $q$ 为：",
           "options": [
             "$0$",
             "$\\dfrac{NBS}{R}$",
             "$\\dfrac{2NBS}{R}$",
-            "与翻转时间 $\\Delta t$ 成反比"
+            "$\\dfrac{2N^2 BS}{R}$"
           ],
           "answer": 2,
-          "explanation": "初态 $\\Phi_{m1} = BS$，翻转 $180^\\circ$ 后末态 $\\Phi_{m2} = -BS$，故 $|\\Delta\\Phi_m| = 2BS$，$\\Delta q = \\frac{N|\\Delta\\Phi_m|}{R} = \\frac{2NBS}{R}$，与翻转快慢无关。"
-        }
-      ]
-    },
-    {
-      "id": "u2",
-      "title": "U2 · 动生电动势：平动切割、非均匀场积分与转动棒",
-      "tag": "期末高频",
-      "cards": [
-        {
-          "id": "u2-c1",
-          "type": "concept",
-          "title": "动生电动势本质：洛伦兹力充当非静电力",
-          "board": [
-            {
-              "step": 0,
-              "label": "动生电动势通用公式与电势高低 · 1",
-              "content": "**非静电场强**：磁场不随时间变化、导体以速度 $\\vec{v}$ 运动时，单位正电荷受到的洛伦兹力非静电力为 $\\vec{E}_k = ==\\vec{v} \\times \\vec{B}==$。",
-              "accent": false
-            },
-            {
-              "step": 1,
-              "label": "要点 2",
-              "content": "**通用线积分公式**：对任意形状运动导体段 $a \\to b$：\n$$\n\\varepsilon_{ab} = ==\\int_a^b (\\vec{v} \\times \\vec{B}) \\cdot d\\vec{l}==\n$$",
-              "accent": false
-            },
-            {
-              "step": 2,
-              "label": "要点 3",
-              "content": "**开路电势高低铁律**：动生导体相当于电源，在电源**内部**，非静电力 $\\vec{v} \\times \\vec{B}$ 推动正电荷由**低电势指向高电势**。所以 ==$\\vec{v}\\times\\vec{B}$ 指向的那一端电势高==！",
-              "accent": true
-            }
-          ],
-          "dialogue": [
-            {
-              "role": "teacher",
-              "emoji": "👨‍🏫",
-              "board_step": 0,
-              "text": "磁通量 $\\Phi_m = \\iint \\vec{B}\\cdot d\\vec{S}$ 的变化有两种原因：一是导体动了（$S$ 变），产生**动生电动势**；二是磁场变了（$B$ 变），产生**感生电动势**。本单元先吃透动生。",
-              "cta": "怎么套公式？"
-            },
-            {
-              "role": "teacher",
-              "emoji": "👨‍🏫",
-              "board_step": 1,
-              "text": "核心公式就这一条：$\\varepsilon_{ab} = \\int_a^b (\\vec{v}\\times\\vec{B})\\cdot d\\vec{l}$。如果 $v, B$ 处处均匀且两两垂直，它就退化成中学熟悉的 $BLv$；但在大物期末里，**$B(r)$ 不均匀**或**$v(r)=\\omega r$ 不均匀**才是常态，所以必须老老实实取微元 $dr$ 积分。",
-              "cta": "电势高低老判反怎么办？"
-            },
-            {
-              "role": "teacher",
-              "emoji": "👨‍🏫",
-              "board_step": 2,
-              "text": "记住一句话就绝不会判反：**伸右手算 $\\vec{v}\\times\\vec{B}$，箭头指哪头，哪头就是电源正极（高电势）！**因为内部非静电力把正电荷搬去高电势端。"
-            }
-          ]
+          "explanation": "$\\Phi_1 = +BS$，$\\Phi_2 = -BS$，$|\\Delta\\Phi_m|=2BS$，代入 $q = \\frac{N|\\Delta\\Phi_m|}{R} = \\frac{2NBS}{R}$。选项 D 犯了重复乘 $N$ 的错误。",
+          "plain": "翻转 180° 变化量 2BS，再乘单次 N 除以 R。"
         },
         {
-          "id": "u2-c2",
-          "type": "concept",
-          "title": "华工期末两大必杀模型：直导线旁平动棒 & 转动等效弦",
-          "board": [
-            {
-              "step": 0,
-              "label": "两大高频动生模型速查 · 1",
-              "content": "**模型 1 · 长直载流导线旁平动棒**：棒长 $L = r_2 - r_1$ 垂直于电流 $I$，以恒速 $v$ 平行于电流运动。距导线 $r$ 处 $B(r) = \\frac{\\mu_0 I}{2\\pi r}$，积分得：\n$$\n\\varepsilon = \\int_{r_1}^{r_2} v \\frac{\\mu_0 I}{2\\pi r}\\,dr = ==\\frac{\\mu_0 I v}{2\\pi} \\ln\\frac{r_2}{r_1}==\n$$",
-              "accent": false
-            },
-            {
-              "step": 1,
-              "label": "要点 2",
-              "content": "**模型 2 · 匀强磁场中绕端点转动棒**：长 $L$ 的直棒在匀强磁场 $B$ 中以角速度 $\\omega$ 绕一端 $O$ 转动，$v(r)=\\omega r$，积分得：\n$$\n\\varepsilon = \\int_0^L B(\\omega r)\\,dr = ==\\frac{1}{2} B \\omega L^2==\n$$",
-              "accent": false
-            },
-            {
-              "step": 2,
-              "label": "要点 3",
-              "content": "**杀手锏 · 转动弯曲导线等效弦**：任意形状平面导线 $ab$ 在匀强磁场 $\\vec{B}$ 中绕垂直平面轴 $O$ 以角速度 $\\omega$ 转动，电动势只取决于两端点到转轴的距离 $r_a, r_b$：\n$$\n|\\varepsilon_{ab}| = ==\\frac{1}{2} B \\omega |r_b^2 - r_a^2|==\n$$\n若一端就在转轴 $O$ 上（$r_a = 0$），则直接等于连接 $O$ 与另一端点 $b$ 的**等效直弦**长度平方的一半乘 $B\\omega$！",
-              "accent": true
-            }
-          ],
-          "dialogue": [
-            {
-              "role": "teacher",
-              "emoji": "👨‍🏫",
-              "board_step": 0,
-              "text": "看这两类华工真题常客。模型 1 是 `习题05 Q8` 同款：长直导线周围磁场按 $1/r$ 衰减，金属棒平行于导线平动时，每一小段 $dr$ 的 $v$ 相同但 $B(r)$ 不同，积出来必然带一个 $\\ln\\frac{r_2}{r_1}$。",
-              "cta": "再看转动模型"
-            },
-            {
-              "role": "teacher",
-              "emoji": "👨‍🏫",
-              "board_step": 1,
-              "text": "模型 2 是匀强磁场转动棒：这回 $B$ 均匀了，但各点线速度 $v = \\omega r$ 随半径线性增大，积分得到 $\\frac{1}{2}B\\omega L^2$。如果是金属轮子有 4 根辐条，它们其实是**并联**的，所以轮心到轮缘的电动势仍然是单根的 $\\frac{1}{2}B\\omega R^2$，不是乘 4！",
-              "cta": "弯曲导线怎么秒杀？"
-            },
-            {
-              "role": "teacher",
-              "emoji": "👨‍🏫",
-              "board_step": 2,
-              "text": "注意 `2022级A卷 Q16` 考的就是弯曲导线绕 $O$ 点转动！把曲线 $ab$ 和两条半径 $Oa, Ob$ 想象成一个闭合刚体回路：它在匀强磁场里整体转动，磁通量根本不变，所以总电动势为 0！因此曲线 $ab$ 的电动势就等于两半径电动势之差 $\\frac{1}{2}B\\omega|r_b^2 - r_a^2|$，3 秒出答案！"
-            }
-          ],
-          "pitfalls": [
-            "金属车轮多根辐条在匀强磁场中转动：各辐条从圆心到轮缘并联，电动势仍为 $\\frac{1}{2}B\\omega R^2 = \\pi n B R^2$（$\\omega = 2\\pi n$），切忌乘以辐条数 $4$。",
-            "转动弯曲导线时，$\\frac{1}{2}B\\omega|r_b^2 - r_a^2|$ 中的 $r_a, r_b$ 是端点到**转轴 $O$**的距离，不是圆弧半径本身！"
-          ]
-        }
-      ],
-      "quick_checks": [
-        {
-          "id": "u2-q1",
-          "kind": "single",
-          "prompt": "（来自用户材料的改写 · 习题05 Q6）有四根金属辐条、半径为 $R$ 的金属轮子，在垂直轮面向里的匀强磁场 $B$ 中以转速 $n$（单位 $\\text{r/s}$）顺时针转动，则轮心 $O$ 与轮缘 $b$ 之间的感应电动势大小及高电势点为：",
+          "id": "QC5",
+          "title": "3 秒快检 5 · 感应电量与转动快慢",
+          "emoji": "⚡",
+          "kind": "boolean",
+          "lead": "判断下面这句话对不对：",
+          "prompt": "同一闭合线圈在匀强磁场中从垂直位置转过 $90^\\circ$，转得越快，产生的感应电动势越大，因此通过线圈截面的总感应电荷量也越大。",
           "options": [
-            "$4\\pi n B R^2$，$O$ 点电势高",
-            "$\\pi n B R^2$，$O$ 点电势高",
-            "$\\pi n B R^2$，$b$ 点电势高",
-            "$\\dfrac{1}{2}\\pi n B R^2$，$O$ 点电势高"
+            "正确",
+            "错误"
           ],
           "answer": 1,
-          "explanation": "四根辐条并联，电动势等于单根辐条：$\\varepsilon = \\frac{1}{2}B\\omega R^2 = \\frac{1}{2}B(2\\pi n)R^2 = \\pi n B R^2$。顺时针转动、$\\vec{B}$ 入纸，对任意辐条用右手定则得 $\\vec{v}\\times\\vec{B}$ 指向轮心 $O$，故 $O$ 点电势高。"
-        },
-        {
-          "id": "u2-q2",
-          "kind": "single",
-          "prompt": "一任意形状平面导线 $ab$ 在垂直平面的匀强磁场 $B$ 中绕固定轴 $O$ 以角速度 $\\omega$ 匀速转动，已知 $Oa = R$、$Ob = 2R$，则导线 $ab$ 两端的动生电动势大小为：",
-          "options": [
-            "$\\dfrac{1}{2} B \\omega R^2$",
-            "$\\dfrac{3}{2} B \\omega R^2$",
-            "$2 B \\omega R^2$",
-            "需知道导线 $ab$ 的具体弧长才能确定"
-          ],
-          "answer": 1,
-          "explanation": "利用闭合刚体总电动势为零的结论：$|\\varepsilon_{ab}| = \\frac{1}{2}B\\omega|r_b^2 - r_a^2| = \\frac{1}{2}B\\omega(4R^2 - R^2) = \\frac{3}{2}B\\omega R^2$，与中间路径形状无关。"
+          "explanation": "错误！转得越快，瞬时电动势 $\\mathcal{E}$ 和电流 $I$ 确实越大，但转动时间 $\\Delta t$ 同比缩短；总感应电量 $q = \\frac{N|\\Delta\\Phi_m|}{R} = \\frac{NBS}{R}$ 只与始末磁通量差和电阻有关，与快慢无关。",
+          "plain": "电动势看快慢，总电量只看始末！"
         }
       ],
       "widgets": [
         {
-          "id": "u2-w1",
-          "title": "交互实验 · 转动导体棒动生电动势双视图实验室",
-          "caption": "拖动转速 ω、棒长 L 与磁场 B，观察电势极性与 ε 随 L 的二次增长曲线",
-          "html": "<div id=\"w-u2-motional\" style=\"font-family:inherit;color:var(--text);\"><div style=\"display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:10px;\"><label style=\"font-size:13px;display:flex;align-items:center;gap:6px;\">转速 ω: <strong id=\"w2-omega-val\" style=\"color:var(--accent);\">4.0</strong> rad/s<input id=\"w2-omega\" type=\"range\" min=\"1\" max=\"10\" step=\"0.5\" value=\"4\" style=\"width:110px;\"></label><label style=\"font-size:13px;display:flex;align-items:center;gap:6px;\">棒长 L: <strong id=\"w2-len-val\" style=\"color:var(--warn);\">0.50</strong> m<input id=\"w2-len\" type=\"range\" min=\"0.2\" max=\"1.0\" step=\"0.05\" value=\"0.5\" style=\"width:110px;\"></label><label style=\"font-size:13px;display:flex;align-items:center;gap:6px;\">磁场 B: <strong id=\"w2-b-val\" style=\"color:var(--accent);\">0.40</strong> T<input id=\"w2-b\" type=\"range\" min=\"0.1\" max=\"1.0\" step=\"0.1\" value=\"0.4\" style=\"width:90px;\"></label></div><div style=\"display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;\"><div style=\"background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:8px;\"><div style=\"font-size:12px;color:var(--muted);margin-bottom:4px;\">视图 A · 匀强磁场转动导体棒（B 垂直入纸）</div><svg id=\"w2-svg-scene\" viewBox=\"0 0 240 175\" width=\"100%\"></svg></div><div style=\"background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:8px;\"><div style=\"font-size:12px;color:var(--muted);margin-bottom:4px;\">视图 B · 动生电动势 ε = ½BωL² 随 L 的二次曲线</div><svg id=\"w2-svg-chart\" viewBox=\"0 0 240 175\" width=\"100%\"></svg></div></div><div id=\"w2-readout\" style=\"margin-top:8px;font-size:13px;padding:8px 10px;border-radius:8px;background:var(--surface);border:1px solid var(--border);\"></div></div><script>(() => {const root = document.getElementById('w-u2-motional');if (!root) return;const sOmega = root.querySelector('#w2-omega');const sLen = root.querySelector('#w2-len');const sB = root.querySelector('#w2-b');const vOmega = root.querySelector('#w2-omega-val');const vLen = root.querySelector('#w2-len-val');const vB = root.querySelector('#w2-b-val');const svgScene = root.querySelector('#w2-svg-scene');const svgChart = root.querySelector('#w2-svg-chart');const readout = root.querySelector('#w2-readout');function render() {const omega = parseFloat(sOmega.value);const L = parseFloat(sLen.value);const B = parseFloat(sB.value);vOmega.textContent = omega.toFixed(1);vLen.textContent = L.toFixed(2);vB.textContent = B.toFixed(2);const emf = 0.5 * B * omega * L * L;const rPx = 22 + L * 54;const cx = 115, cy = 92;const ang = -0.55;const x2 = cx + rPx * Math.cos(ang);const y2 = cy + rPx * Math.sin(ang);svgScene.innerHTML = '<circle cx=\"' + cx + '\" cy=\"' + cy + '\" r=\"' + rPx.toFixed(1) + '\" fill=\"var(--accent)\" fill-opacity=\"0.06\" stroke=\"var(--border)\" stroke-dasharray=\"4 3\"/><line x1=\"' + cx + '\" y1=\"' + cy + '\" x2=\"' + x2.toFixed(1) + '\" y2=\"' + y2.toFixed(1) + '\" stroke=\"var(--text)\" stroke-width=\"4\" stroke-linecap=\"round\"/><circle cx=\"' + cx + '\" cy=\"' + cy + '\" r=\"4.5\" fill=\"var(--warn)\"/><circle cx=\"' + x2.toFixed(1) + '\" cy=\"' + y2.toFixed(1) + '\" r=\"4.5\" fill=\"var(--accent)\"/><text x=\"' + (cx - 18) + '\" y=\"' + (cy + 16) + '\" font-size=\"12\" font-weight=\"700\" fill=\"var(--warn)\">O (+)</text><text x=\"' + (x2 + 6).toFixed(1) + '\" y=\"' + (y2 - 4).toFixed(1) + '\" font-size=\"12\" font-weight=\"700\" fill=\"var(--accent)\">A (-)</text><text x=\"16\" y=\"24\" font-size=\"11\" fill=\"var(--muted)\">顺时针转动：v × B 指向圆心 O</text><text x=\"16\" y=\"162\" font-size=\"11\" fill=\"var(--muted)\">扫过面积速率 dS/dt = ½ωL²</text>';const x0 = 34, y0 = 148, x1 = 222, y1 = 22;const maxEmf = Math.max(0.5 * B * omega * 1.0 * 1.0, 0.2);let pts = '';for (let i = 0; i <= 24; i++) {const li = 0.2 + (0.8 * i) / 24;const ei = 0.5 * B * omega * li * li;const px = x0 + ((li - 0.2) / 0.8) * (x1 - x0);const py = y0 - (ei / maxEmf) * (y0 - y1);pts += (i === 0 ? 'M' : 'L') + px.toFixed(1) + ' ' + py.toFixed(1) + ' ';}const curX = x0 + ((L - 0.2) / 0.8) * (x1 - x0);const curY = y0 - (emf / maxEmf) * (y0 - y1);svgChart.innerHTML = '<line x1=\"' + x0 + '\" y1=\"' + y0 + '\" x2=\"' + x1 + '\" y2=\"' + y0 + '\" stroke=\"var(--muted)\" stroke-width=\"1.4\"/><line x1=\"' + x0 + '\" y1=\"' + y0 + '\" x2=\"' + x0 + '\" y2=\"' + y1 + '\" stroke=\"var(--muted)\" stroke-width=\"1.4\"/><path d=\"' + pts + '\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"2.4\"/><line x1=\"' + curX.toFixed(1) + '\" y1=\"' + curY.toFixed(1) + '\" x2=\"' + curX.toFixed(1) + '\" y2=\"' + y0 + '\" stroke=\"var(--warn)\" stroke-dasharray=\"3 3\"/><circle cx=\"' + curX.toFixed(1) + '\" cy=\"' + curY.toFixed(1) + '\" r=\"4.5\" fill=\"var(--warn)\"/><text x=\"14\" y=\"28\" font-size=\"11\" fill=\"var(--text)\">ε</text><text x=\"206\" y=\"164\" font-size=\"11\" fill=\"var(--text)\">L (m)</text><text x=\"' + Math.min(curX + 6, 150).toFixed(1) + '\" y=\"' + Math.max(curY - 8, 30).toFixed(1) + '\" font-size=\"11\" font-weight=\"700\" fill=\"var(--warn)\">' + emf.toFixed(3) + ' V</text>';readout.innerHTML = '当前动生电动势 <strong>ε = ½ B ω L² = ' + emf.toFixed(3) + ' V</strong>（L 加倍，ε 变为 <strong>4 倍</strong>；顺时针转动时圆心 O 电势高于端点 A）。';}[sOmega, sLen, sB].forEach(el => el.addEventListener('input', render));render();})();</script>"
+          "title": "交互实验 1 · 旋转线圈 Φm(θ) 与 ℰ(θ) 双视图联动实验室",
+          "caption": "拖动夹角 θ 和角速度 ω，观察中性面（θ=0°, 180°）与平行面（θ=90°, 270°）的 90° 相位差",
+          "html": "<div class=\"w-coil-lab\" style=\"font-family:inherit;color:var(--text);\">\n  <div style=\"display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:10px;padding:10px 12px;border-radius:10px;background:var(--surface);border:1px solid var(--border,rgba(128,128,128,0.22));\">\n    <label style=\"font-size:13px;display:flex;align-items:center;gap:8px;flex:1 1 180px;\">\n      <span>夹角 θ = <strong class=\"w-theta-val\">30°</strong></span>\n      <input type=\"range\" class=\"w-theta\" min=\"0\" max=\"360\" step=\"5\" value=\"30\" style=\"flex:1;accent-color:var(--accent);\"/>\n    </label>\n    <label style=\"font-size:13px;display:flex;align-items:center;gap:8px;flex:1 1 150px;\">\n      <span>角速度 ω = <strong class=\"w-omega-val\">2.0</strong> rad/s</span>\n      <input type=\"range\" class=\"w-omega\" min=\"1.0\" max=\"3.0\" step=\"0.5\" value=\"2.0\" style=\"flex:1;accent-color:var(--warn);\"/>\n    </label>\n  </div>\n  <div style=\"display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;\">\n    <svg class=\"w-geo-svg\" viewBox=\"0 0 240 200\" width=\"100%\" style=\"background:var(--surface);border-radius:10px;border:1px solid var(--border,rgba(128,128,128,0.2));\">\n      <defs>\n        <marker id=\"wc-acc\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M1,1 L9,5 L1,9 z\" fill=\"var(--accent)\"/></marker>\n        <marker id=\"wc-warn\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M1,1 L9,5 L1,9 z\" fill=\"var(--warn)\"/></marker>\n      </defs>\n      <g stroke=\"var(--muted)\" stroke-width=\"1.3\" stroke-dasharray=\"4 4\" opacity=\"0.65\">\n        <line x1=\"28\" y1=\"54\" x2=\"212\" y2=\"54\" marker-end=\"url(#wc-acc)\"/>\n        <line x1=\"28\" y1=\"100\" x2=\"212\" y2=\"100\" marker-end=\"url(#wc-acc)\"/>\n        <line x1=\"28\" y1=\"146\" x2=\"212\" y2=\"146\" marker-end=\"url(#wc-acc)\"/>\n      </g>\n      <text x=\"206\" y=\"42\" font-size=\"12\" font-weight=\"700\" fill=\"var(--muted)\" text-anchor=\"end\">匀强磁场 B →</text>\n      <line class=\"w-coil-line\" x1=\"120\" y1=\"48\" x2=\"120\" y2=\"152\" stroke=\"var(--text)\" stroke-width=\"5\" stroke-linecap=\"round\"/>\n      <line class=\"w-norm-line\" x1=\"120\" y1=\"100\" x2=\"178\" y2=\"100\" stroke=\"var(--warn)\" stroke-width=\"2.6\" marker-end=\"url(#wc-warn)\"/>\n      <circle cx=\"120\" cy=\"100\" r=\"4\" fill=\"var(--accent)\"/>\n      <text class=\"w-norm-txt\" x=\"182\" y=\"96\" font-size=\"12\" font-weight=\"700\" fill=\"var(--warn)\" text-anchor=\"start\">n̂</text>\n      <text x=\"120\" y=\"182\" font-size=\"11\" fill=\"var(--muted)\" text-anchor=\"middle\">线圈截面（法线 n̂ 与 B 夹角 θ）</text>\n    </svg>\n    <svg class=\"w-plot-svg\" viewBox=\"0 0 280 200\" width=\"100%\" style=\"background:var(--surface);border-radius:10px;border:1px solid var(--border,rgba(128,128,128,0.2));\">\n      <line x1=\"36\" y1=\"100\" x2=\"260\" y2=\"100\" stroke=\"var(--muted)\" stroke-width=\"1.2\"/>\n      <line x1=\"36\" y1=\"26\" x2=\"36\" y2=\"174\" stroke=\"var(--muted)\" stroke-width=\"1.2\"/>\n      <text x=\"256\" y=\"114\" font-size=\"11\" fill=\"var(--muted)\" text-anchor=\"end\">θ</text>\n      <text x=\"42\" y=\"34\" font-size=\"11\" fill=\"var(--accent)\" text-anchor=\"start\">Φm (虚) / ℰ (实)</text>\n      <text x=\"92\" y=\"186\" font-size=\"10\" fill=\"var(--muted)\" text-anchor=\"middle\">90°</text>\n      <text x=\"148\" y=\"186\" font-size=\"10\" fill=\"var(--muted)\" text-anchor=\"middle\">180°</text>\n      <text x=\"204\" y=\"186\" font-size=\"10\" fill=\"var(--muted)\" text-anchor=\"middle\">270°</text>\n      <path class=\"w-phi-path\" d=\"\" fill=\"none\" stroke=\"var(--muted)\" stroke-width=\"1.8\" stroke-dasharray=\"4 3\"/>\n      <path class=\"w-emf-path\" d=\"\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"2.5\"/>\n      <line class=\"w-vline\" x1=\"55\" y1=\"30\" x2=\"55\" y2=\"170\" stroke=\"var(--warn)\" stroke-width=\"1.2\" stroke-dasharray=\"3 3\"/>\n      <circle class=\"w-dot-phi\" cx=\"55\" cy=\"100\" r=\"4\" fill=\"var(--muted)\"/>\n      <circle class=\"w-dot-emf\" cx=\"55\" cy=\"100\" r=\"5\" fill=\"var(--warn)\"/>\n      <text class=\"w-special\" x=\"256\" y=\"34\" font-size=\"10\" font-weight=\"700\" fill=\"var(--warn)\" text-anchor=\"end\">90°处 Φ=0, ℰ最大</text>\n    </svg>\n  </div>\n  <div class=\"w-readout\" style=\"margin-top:8px;font-size:12.5px;display:flex;flex-wrap:wrap;gap:14px;padding:6px 10px;border-radius:8px;background:var(--surface);\"></div>\n</div>\n<script>\n(function(){\n  var root = document.currentScript.previousElementSibling;\n  if (!root || !root.classList.contains('w-coil-lab')) return;\n  var slT = root.querySelector('.w-theta');\n  var slW = root.querySelector('.w-omega');\n  var valT = root.querySelector('.w-theta-val');\n  var valW = root.querySelector('.w-omega-val');\n  var coilLine = root.querySelector('.w-coil-line');\n  var normLine = root.querySelector('.w-norm-line');\n  var normTxt = root.querySelector('.w-norm-txt');\n  var phiPath = root.querySelector('.w-phi-path');\n  var emfPath = root.querySelector('.w-emf-path');\n  var vline = root.querySelector('.w-vline');\n  var dotPhi = root.querySelector('.w-dot-phi');\n  var dotEmf = root.querySelector('.w-dot-emf');\n  var readout = root.querySelector('.w-readout');\n\n  function update(){\n    var deg = parseFloat(slT.value);\n    var omega = parseFloat(slW.value);\n    var rad = deg * Math.PI / 180;\n    valT.textContent = deg + '°';\n    valW.textContent = omega.toFixed(1);\n\n    // 线圈法线与水平向右的 B 夹角为 rad（逆时针）\n    var nx = Math.cos(rad), ny = -Math.sin(rad);\n    // 线圈平面垂直于法线：方向 (-ny, nx) = (sin(rad), cos(rad))\n    var cx = Math.sin(rad) * 52, cy = Math.cos(rad) * 52;\n    coilLine.setAttribute('x1', (120 - cx).toFixed(1));\n    coilLine.setAttribute('y1', (100 - cy).toFixed(1));\n    coilLine.setAttribute('x2', (120 + cx).toFixed(1));\n    coilLine.setAttribute('y2', (100 + cy).toFixed(1));\n    var nEndX = 120 + nx * 56, nEndY = 100 + ny * 56;\n    normLine.setAttribute('x2', nEndX.toFixed(1));\n    normLine.setAttribute('y2', nEndY.toFixed(1));\n    normTxt.setAttribute('x', (120 + nx * 68).toFixed(1));\n    normTxt.setAttribute('y', (100 + ny * 68 + 4).toFixed(1));\n\n    // 绘制双曲线（x: 36..252 对应 0..360°）\n    var dPhi = [], dEmf = [];\n    for (var a = 0; a <= 360; a += 6) {\n      var r = a * Math.PI / 180;\n      var x = 36 + (a / 360) * 216;\n      var yP = 100 - 44 * Math.cos(r);\n      var yE = 100 - (20 * omega) * Math.sin(r);\n      dPhi.push((a === 0 ? 'M' : 'L') + x.toFixed(1) + ',' + yP.toFixed(1));\n      dEmf.push((a === 0 ? 'M' : 'L') + x.toFixed(1) + ',' + yE.toFixed(1));\n    }\n    phiPath.setAttribute('d', dPhi.join(' '));\n    emfPath.setAttribute('d', dEmf.join(' '));\n\n    var curX = 36 + (deg / 360) * 216;\n    var curPhi = Math.cos(rad);\n    var curEmf = omega * Math.sin(rad);\n    vline.setAttribute('x1', curX.toFixed(1));\n    vline.setAttribute('x2', curX.toFixed(1));\n    dotPhi.setAttribute('cx', curX.toFixed(1));\n    dotPhi.setAttribute('cy', (100 - 44 * curPhi).toFixed(1));\n    dotEmf.setAttribute('cx', curX.toFixed(1));\n    dotEmf.setAttribute('cy', (100 - 20 * curEmf).toFixed(1));\n\n    var state = (deg % 180 === 0) ? '中性面：Φm 最大，ℰ = 0' : (deg % 180 === 90 ? '平行面：Φm = 0，|ℰ| 达峰值！' : '一般位置：两者相位差 90°');\n    readout.innerHTML = '<span>Φm / BS = <strong>' + curPhi.toFixed(2) + '</strong></span>' +\n      '<span>ℰ / (NBS) = <strong style=\"color:var(--accent)\">' + curEmf.toFixed(2) + '</strong></span>' +\n      '<span style=\"color:var(--warn);font-weight:600\">' + state + '</span>';\n  }\n  slT.addEventListener('input', update);\n  slW.addEventListener('input', update);\n  update();\n})();\n</script>",
+          "dialogue": [
+            {
+              "role": "teacher",
+              "emoji": "🎛️",
+              "text": "把滑块先拖到 $\\theta = 0^\\circ$（中性面）：此时磁感线垂直穿过线圈，**磁通量 $\\Phi_m$ 最大**，但看右边曲线——此时 $\\cos\\theta$ 处于波峰切线是平的，所以变化率 $\\mathcal{E} = 0$！",
+              "cta": "再拖到 90° 看看"
+            },
+            {
+              "role": "teacher",
+              "emoji": "📈",
+              "text": "再把 $\\theta$ 拖到 $90^\\circ$（线圈与磁场平行）：虽然这一瞬间穿过线圈的磁通量 $\\Phi_m = 0$，但它是**过零点最陡峭**的时刻，所以感应电动势 $|\\mathcal{E}|$ 反而达到最大值 $NBS\\omega$！",
+              "cta": "调大角速度 ω 试试"
+            },
+            {
+              "role": "teacher",
+              "emoji": "💡",
+              "text": "调大 $\\omega$ 你会发现：虚线 $\\Phi_m$ 高度纹丝不动，但实线 $\\mathcal{E}$ 的峰值被直接拉高！这就是「$\\Phi_m$ 看位置，$\\mathcal{E}$ 看变化快慢」的直观画面。"
+            }
+          ],
+          "plain": "磁通量最大时电动势为零，磁通量为零时电动势反而最大！"
         }
       ],
       "examples": [
         {
-          "id": "u2-e1",
-          "title": "例题 1 · 长直载流导线旁平动金属棒的动生电动势（模板示范）",
-          "source_label": "来自用户材料的改写",
+          "id": "EX1",
+          "title": "例题 1 · 均匀减弱磁场中的瞬时电动势与感应电量",
+          "source": "改编自《习题 05》19-1 基础题型",
+          "prompt": "一匝数 $N=100$、半径 $r=0.10\\,\\text{m}$、总电阻 $R=2.0\\,\\Omega$ 的圆形线圈，垂直置于方向垂直纸面向里的匀强磁场中。磁场随时间按 $B(t) = 0.80 - 0.20t\\;\\text{(SI)}$ 变化。求：(1) 线圈中的感应电动势大小及感应电流方向；(2) 从 $t=0$ 到 $t=4.0\\,\\text{s}$ 内通过线圈截面的总感应电荷量 $q$。",
           "diagram": {
-            "svg": "<svg viewBox=\"0 0 460 220\" width=\"100%\" role=\"img\" aria-label=\"长直载流导线旁平动导体棒示意图\"><defs><marker id=\"arr-u2e1\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"var(--accent)\"/></marker><marker id=\"arr-u2e1-w\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"var(--warn)\"/></marker></defs><rect x=\"8\" y=\"8\" width=\"444\" height=\"204\" rx=\"12\" fill=\"var(--surface)\" stroke=\"var(--border)\" stroke-width=\"1\"/><line x1=\"78\" y1=\"26\" x2=\"78\" y2=\"196\" stroke=\"var(--accent)\" stroke-width=\"3\"/><line x1=\"78\" y1=\"95\" x2=\"78\" y2=\"48\" stroke=\"var(--accent)\" stroke-width=\"3\" marker-end=\"url(#arr-u2e1)\"/><text x=\"58\" y=\"56\" font-size=\"14\" font-weight=\"700\" fill=\"var(--accent)\">I</text><g stroke=\"var(--muted)\" stroke-width=\"1.3\" opacity=\"0.75\"><circle cx=\"145\" cy=\"52\" r=\"7\" fill=\"none\"/><path d=\"M141 48 L149 56 M149 48 L141 56\"/><circle cx=\"245\" cy=\"52\" r=\"7\" fill=\"none\"/><path d=\"M241 48 L249 56 M249 48 L241 56\"/><circle cx=\"345\" cy=\"52\" r=\"7\" fill=\"none\"/><path d=\"M341 48 L349 56 M349 48 L341 56\"/><circle cx=\"145\" cy=\"170\" r=\"7\" fill=\"none\"/><path d=\"M141 166 L149 174 M149 166 L141 174\"/><circle cx=\"245\" cy=\"170\" r=\"7\" fill=\"none\"/><path d=\"M241 166 L249 174 M249 166 L241 174\"/><circle cx=\"345\" cy=\"170\" r=\"7\" fill=\"none\"/><path d=\"M341 166 L349 174 M349 166 L341 174\"/></g><text x=\"336\" y=\"34\" font-size=\"12\" fill=\"var(--muted)\">B(r) 垂直入纸</text><line x1=\"168\" y1=\"112\" x2=\"352\" y2=\"112\" stroke=\"var(--text)\" stroke-width=\"5\" stroke-linecap=\"round\"/><circle cx=\"168\" cy=\"112\" r=\"4\" fill=\"var(--warn)\"/><circle cx=\"352\" cy=\"112\" r=\"4\" fill=\"var(--accent)\"/><text x=\"158\" y=\"136\" font-size=\"13\" font-weight=\"700\" fill=\"var(--warn)\">A (+)</text><text x=\"342\" y=\"136\" font-size=\"13\" font-weight=\"700\" fill=\"var(--accent)\">B (-)</text><rect x=\"242\" y=\"106\" width=\"22\" height=\"12\" rx=\"2\" fill=\"var(--warn)\" opacity=\"0.35\" stroke=\"var(--warn)\" stroke-width=\"1.2\"/><text x=\"244\" y=\"136\" font-size=\"12\" fill=\"var(--warn)\">dr</text><line x1=\"253\" y1=\"104\" x2=\"253\" y2=\"68\" stroke=\"var(--warn)\" stroke-width=\"2.2\" marker-end=\"url(#arr-u2e1-w)\"/><text x=\"263\" y=\"82\" font-size=\"13\" font-weight=\"700\" fill=\"var(--warn)\">v</text><line x1=\"242\" y1=\"112\" x2=\"196\" y2=\"112\" stroke=\"var(--warn)\" stroke-width=\"2.4\" marker-end=\"url(#arr-u2e1-w)\"/><text x=\"186\" y=\"96\" font-size=\"12\" font-weight=\"700\" fill=\"var(--warn)\">v × B</text><line x1=\"78\" y1=\"154\" x2=\"168\" y2=\"154\" stroke=\"var(--muted)\" stroke-width=\"1.2\" stroke-dasharray=\"4 3\"/><text x=\"114\" y=\"149\" font-size=\"12\" fill=\"var(--text)\">r<tspan dy=\"3\" font-size=\"9\">1</tspan></text><line x1=\"78\" y1=\"186\" x2=\"352\" y2=\"186\" stroke=\"var(--muted)\" stroke-width=\"1.2\" stroke-dasharray=\"4 3\"/><text x=\"208\" y=\"181\" font-size=\"12\" fill=\"var(--text)\">r<tspan dy=\"3\" font-size=\"9\">2</tspan></text></svg>",
-            "caption": "长直导线 I 旁，金属杆 AB 垂直导线并以恒速 v 向上平动",
+            "title": "例题 1 线圈与衰减磁场示意图",
+            "caption": "选顺时针为绕行正方向 L，对应法线 n̂ 垂直纸面向里",
+            "svg": "<svg viewBox=\"0 0 440 220\" width=\"100%\" style=\"max-width:440px;display:block;margin:0 auto\" aria-label=\"例题1 圆形线圈置于向里减弱磁场示意图\">\n  <defs>\n    <marker id=\"arr-e1\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\">\n      <path d=\"M1,1 L9,5 L1,9 z\" fill=\"var(--accent)\"/>\n    </marker>\n  </defs>\n  <!-- 磁场区域虚线框 -->\n  <rect x=\"44\" y=\"24\" width=\"212\" height=\"172\" rx=\"10\" fill=\"var(--accent)\" fill-opacity=\"0.04\" stroke=\"var(--muted)\" stroke-dasharray=\"5 4\" stroke-width=\"1.2\"/>\n  <!-- 垂直纸面向里 × 符号 -->\n  <g stroke=\"var(--muted)\" stroke-width=\"1.6\" opacity=\"0.75\">\n    <path d=\"M66,46 L76,56 M76,46 L66,56\"/>\n    <path d=\"M145,46 L155,56 M155,46 L145,56\"/>\n    <path d=\"M224,46 L234,56 M234,46 L224,56\"/>\n    <path d=\"M66,105 L76,115 M76,105 L66,115\"/>\n    <path d=\"M224,105 L234,115 M234,105 L224,115\"/>\n    <path d=\"M66,164 L76,174 M76,164 L66,174\"/>\n    <path d=\"M145,164 L155,174 M155,164 L145,174\"/>\n    <path d=\"M224,164 L234,174 M234,164 L224,174\"/>\n  </g>\n  <!-- 圆形线圈 -->\n  <circle cx=\"150\" cy=\"110\" r=\"56\" fill=\"var(--surface)\" fill-opacity=\"0.45\" stroke=\"var(--accent)\" stroke-width=\"2.8\"/>\n  <!-- 顺时针绕行方向箭头 -->\n  <path d=\"M 150 54 A 56 56 0 0 1 206 110\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"3\" marker-end=\"url(#arr-e1)\"/>\n  <!-- 半径标注 -->\n  <line x1=\"150\" y1=\"110\" x2=\"188\" y2=\"148\" stroke=\"var(--text)\" stroke-width=\"1.5\"/>\n  <circle cx=\"150\" cy=\"110\" r=\"3\" fill=\"var(--text)\"/>\n  <text x=\"176\" y=\"128\" font-size=\"12\" fill=\"var(--text)\" text-anchor=\"start\">r = 0.10 m</text>\n  <!-- 右侧参数说明 -->\n  <text x=\"274\" y=\"54\" font-size=\"13\" font-weight=\"700\" fill=\"var(--text)\" text-anchor=\"start\">B(t) 垂直向里 ×</text>\n  <text x=\"274\" y=\"76\" font-size=\"12\" fill=\"var(--muted)\" text-anchor=\"start\">B(t) = 0.80 - 0.20t</text>\n  <text x=\"274\" y=\"102\" font-size=\"12\" fill=\"var(--accent)\" text-anchor=\"start\">选顺时针为正 L</text>\n  <text x=\"274\" y=\"122\" font-size=\"12\" fill=\"var(--accent)\" text-anchor=\"start\">→ 法线 n̂ 向里</text>\n  <text x=\"274\" y=\"152\" font-size=\"12\" fill=\"var(--warn)\" text-anchor=\"start\">B 减弱 → 顺时针补足</text>\n  <text x=\"274\" y=\"172\" font-size=\"12\" fill=\"var(--muted)\" text-anchor=\"start\">N=100, R=2.0 Ω</text>\n</svg>",
+            "collapsible": true,
             "default_open": true
           },
-          "prompt": "如图所示，无限长直导线通有向上恒定电流 $I$。同一平面内有一垂直于导线的金属杆 $AB$，两端距导线分别为 $r_1$ 和 $r_2$（$r_1 < r_2$），金属杆以恒定速率 $v$ 沿平行于电流 $I$ 的方向向上运动。求：（1）金属杆中的动生电动势大小；（2）$A$、$B$ 两端哪端电势高？",
+          "opening": "这道题演示一套**考场零失误的标准三步书写**：先定正方向写 $\\Phi_m(t)$，再求导算 $\\mathcal{E}$ 并用楞次定律双保险验方向，最后用始末磁通差秒杀电量。",
+          "opening_emoji": "✍️",
           "steps": [
-            "**步骤 1 · 确定磁场分布与方向**：由右手螺旋定则，长直导线右侧磁场 $\\vec{B}$ 垂直纸面向里，距导线 $r$ 处大小为 $B(r) = \\dfrac{\\mu_0 I}{2\\pi r}$。",
-            "**步骤 2 · 判断 $\\vec{v}\\times\\vec{B}$ 方向（电势极性）**：$\\vec{v}$ 向上、$\\vec{B}$ 垂直入纸，由右手定则可知 $\\vec{v}\\times\\vec{B}$ 水平向**左**（由 $B$ 指向 $A$），因此 $A$ 端为电源正极，**$A$ 端电势高于 $B$ 端**。",
-            "**步骤 3 · 取微元 $dr$ 积分求大小**：取距导线 $r$ 处长 $dr$ 的微元，因 $\\vec{v}\\perp\\vec{B}$ 且 $(\\vec{v}\\times\\vec{B})$ 与杆共线，微元电动势 $d\\varepsilon = v B(r)\\,dr = \\dfrac{\\mu_0 I v}{2\\pi r}\\,dr$。积分得：\n$$\n\\varepsilon = \\int_{r_1}^{r_2} \\frac{\\mu_0 I v}{2\\pi r}\\,dr = \\frac{\\mu_0 I v}{2\\pi}\\ln\\frac{r_2}{r_1}\n$$"
+            {
+              "emoji": "1️⃣",
+              "board": "**选定正方向并写磁通量 $\\Phi_m(t)$**：\n取顺时针为回路绕行正方向，由右手螺旋定则，法线 $\\hat{n}$ 垂直纸面向里（与 $\\vec{B}$ 同向）。\n$$S = \\pi r^2 = \\pi (0.10)^2 = 0.01\\pi\\,\\text{m}^2$$\n$$\\Phi_m(t) = B(t)S = 0.01\\pi (0.80 - 0.20t)\\,\\text{Wb}$$",
+              "talk": "第一步先把方向契约立好：选顺时针，法线就向里，跟磁场同向，所以 $\\Phi_m$ 前面直接带正号，不用操心额外的负号。"
+            },
+            {
+              "emoji": "2️⃣",
+              "board": "**求感应电动势与方向复核**：\n$$\\mathcal{E} = -N\\frac{d\\Phi_m}{dt} = -100\\times 0.01\\pi\\times (-0.20) = +0.20\\pi\\,\\text{V} \\approx 0.628\\,\\text{V}$$\n因为 $\\mathcal{E} > 0$，实际感应电动势与所选正方向相同，即**顺时针方向**。",
+              "talk": "求导时别漏掉外面的负号和 $N=100$！算出来是正值说明顺时针；马上用楞次定律复核：向里的 $B$ 在减小，感应磁场也要向里补足，右手一握正是顺时针，双保险吻合！"
+            },
+            {
+              "emoji": "3️⃣",
+              "board": "**求 $t=0 \\to 4.0\\,\\text{s}$ 的总感应电荷量**：\n$t=0$ 时 $B(0)=0.80\\,\\text{T}$，$t=4.0\\,\\text{s}$ 时 $B(4.0)=0$：\n$$|\\Delta\\Phi_m| = |0 - 0.80\\times 0.01\\pi| = 0.008\\pi\\,\\text{Wb}$$\n$$q = \\frac{N|\\Delta\\Phi_m|}{R} = \\frac{100\\times 0.008\\pi}{2.0} = 0.40\\pi\\,\\text{C} \\approx 1.26\\,\\text{C}$$",
+              "talk": "求电量直接抓 $t=0$ 和 $t=4$ 两个端点磁通量做差，一步出结果！你也可以用恒定电流 $I=\\mathcal{E}/R=0.10\\pi\\,\\text{A}$ 乘以 $4\\,\\text{s}$ 交叉验算，正好也是 $0.40\\pi\\,\\text{C}$。"
+            }
           ],
-          "takeaway": "遇到长直导线旁平动金属杆，固定三步走：① 写 $B(r)=\\frac{\\mu_0 I}{2\\pi r}$；② 右手判 $\\vec{v}\\times\\vec{B}$ 定高低电势；③ 从 $r_1$ 积到 $r_2$ 出 $\\ln(r_2/r_1)$。"
+          "check": "方向交叉核对（右手螺旋正负号 == 楞次定律）+ 匝数 $N$ 只乘了一次。",
+          "boundaries": "本题 $B(t)$ 线性变化故 $I$ 恒定；若 $B(t)$ 是指数或正弦衰减，$I(t)$ 不再恒定，此时 $q = N|\\Delta\\Phi_m|/R$ 的威力就彻底体现出来了！"
         }
       ],
       "exercises": [
         {
-          "id": "u2-ex1",
-          "title": "练习 1 · 长直导线旁平动金属杆数值计算",
-          "source_label": "来自用户材料的改写",
-          "prompt": "（改写自 `习题05 Q8`）金属杆 $AB$ 与无限长直载流导线共面且相互垂直，导线中通有向上电流 $I = 40\\text{ A}$。已知金属杆近端 $A$ 距导线 $r_1 = 0.10\\text{ m}$，远端 $B$ 距导线 $r_2 = 0.20\\text{ m}$，金属杆以恒定速率 $v = 2.0\\text{ m/s}$ 沿平行于电流方向向上匀速运动。已知 $\\mu_0 = 4\\pi \\times 10^{-7}\\text{ T}\\cdot\\text{m/A}$，$\\ln 2 \\approx 0.69$。求金属杆中的感应电动势大小，并指出 $A$、$B$ 哪端电势高。",
-          "answer": "$\\varepsilon = 1.104 \\times 10^{-5}\\text{ V}$（约 $1.1 \\times 10^{-5}\\text{ V}$），$A$ 端电势高。",
-          "solution": "代入长直导线旁平动棒公式：\n$$\n\\varepsilon = \\frac{\\mu_0 I v}{2\\pi}\\ln\\frac{r_2}{r_1} = \\frac{4\\pi\\times 10^{-7}\\times 40\\times 2.0}{2\\pi}\\ln\\frac{0.20}{0.10} = 1.6\\times 10^{-5}\\times 0.69 \\approx 1.10\\times 10^{-5}\\text{ V}\n$$\n由右手定则，$\\vec{v}$ 向上、$\\vec{B}$ 入纸，$\\vec{v}\\times\\vec{B}$ 指向 $A$ 端，故 **$A$ 端电势高**。",
+          "id": "E1",
+          "type": "同构基础题",
+          "source": "新编题（参照《习题 05》19-1 指数衰减磁场题型）",
+          "title": "练习 1 · 指数衰减磁场中的电动势与总感应电量",
+          "prompt": "边长 $a=0.20\\,\\text{m}$、匝数 $N=50$、总电阻 $R=5.0\\,\\Omega$ 的正方形线圈，垂直置于方向垂直纸面向里的匀强磁场中。磁场按 $B(t) = 0.50 e^{-2t}\\;\\text{(SI)}$ 规律衰减。求：\n(1) $t=0$ 时刻线圈中的感应电动势大小及感应电流方向；\n(2) 从 $t=0$ 到 $t\\to\\infty$ 全过程中通过线圈截面的总感应电荷量 $q$。",
+          "comparison": "与例题 1 相比，把线性变化换成了指数衰减 $e^{-2t}$：瞬时电动势随时间变化，但第 (2) 问求总电量依然只需要始末磁通量差！",
+          "hints": [
+            "提示 1：先算面积 $S = a^2 = 0.04\\,\\text{m}^2$，写出 $\\Phi_m(t)=B(t)S$ 并对 $t$ 求导（注意链式法则 $\\frac{d}{dt}e^{-2t} = -2e^{-2t}$）。",
+            "提示 2：第 (2) 问无需积分，直接代 $t=0$（$B=0.50\\,\\text{T}$）和 $t\\to\\infty$（$B=0$）进 $q = \\frac{N|\\Delta\\Phi_m|}{R}$。"
+          ],
+          "solution": [
+            "1. 选顺时针为回路绕行正方向（法线向里与 $\\vec{B}$ 同向），线圈面积 $S = a^2 = 0.04\\,\\text{m}^2$，单匝磁通量 $\\Phi_m(t) = 0.50 e^{-2t}\\times 0.04 = 0.02 e^{-2t}\\,\\text{Wb}$。",
+            "2. 感应电动势 $\\mathcal{E}(t) = -N\\frac{d\\Phi_m}{dt} = -50\\times 0.02\\times (-2 e^{-2t}) = 2.0 e^{-2t}\\,\\text{V}$。在 $t=0$ 时，$\\mathcal{E}(0) = 2.0\\,\\text{V}$；因 $\\mathcal{E}>0$（且向里磁通减弱），感应电流为**顺时针方向**。",
+            "3. 从 $t=0$ 到 $t\\to\\infty$，$\\Phi_m(0) = 0.02\\,\\text{Wb}$，$\\Phi_m(\\infty) = 0$，故总感应电荷量：\n$$q = \\frac{N|\\Delta\\Phi_m|}{R} = \\frac{50\\times 0.02}{5.0} = 0.20\\,\\text{C}$$"
+          ],
           "solution_diagram": {
-            "svg": "<svg viewBox=\"0 0 460 220\" width=\"100%\" role=\"img\" aria-label=\"长直载流导线旁平动导体棒示意图\"><defs><marker id=\"arr-u2ex1\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"var(--accent)\"/></marker><marker id=\"arr-u2ex1-w\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"var(--warn)\"/></marker></defs><rect x=\"8\" y=\"8\" width=\"444\" height=\"204\" rx=\"12\" fill=\"var(--surface)\" stroke=\"var(--border)\" stroke-width=\"1\"/><line x1=\"78\" y1=\"26\" x2=\"78\" y2=\"196\" stroke=\"var(--accent)\" stroke-width=\"3\"/><line x1=\"78\" y1=\"95\" x2=\"78\" y2=\"48\" stroke=\"var(--accent)\" stroke-width=\"3\" marker-end=\"url(#arr-u2ex1)\"/><text x=\"58\" y=\"56\" font-size=\"14\" font-weight=\"700\" fill=\"var(--accent)\">I</text><text x=\"336\" y=\"34\" font-size=\"12\" fill=\"var(--muted)\">B(r) 垂直入纸</text><line x1=\"168\" y1=\"112\" x2=\"352\" y2=\"112\" stroke=\"var(--text)\" stroke-width=\"5\" stroke-linecap=\"round\"/><circle cx=\"168\" cy=\"112\" r=\"4\" fill=\"var(--warn)\"/><circle cx=\"352\" cy=\"112\" r=\"4\" fill=\"var(--accent)\"/><text x=\"158\" y=\"136\" font-size=\"13\" font-weight=\"700\" fill=\"var(--warn)\">A (+)</text><text x=\"342\" y=\"136\" font-size=\"13\" font-weight=\"700\" fill=\"var(--accent)\">B (-)</text><line x1=\"253\" y1=\"104\" x2=\"253\" y2=\"68\" stroke=\"var(--warn)\" stroke-width=\"2.2\" marker-end=\"url(#arr-u2ex1-w)\"/><text x=\"263\" y=\"82\" font-size=\"13\" font-weight=\"700\" fill=\"var(--warn)\">v</text><line x1=\"242\" y1=\"112\" x2=\"196\" y2=\"112\" stroke=\"var(--warn)\" stroke-width=\"2.4\" marker-end=\"url(#arr-u2ex1-w)\"/><text x=\"186\" y=\"96\" font-size=\"12\" font-weight=\"700\" fill=\"var(--warn)\">v × B</text><line x1=\"78\" y1=\"154\" x2=\"168\" y2=\"154\" stroke=\"var(--muted)\" stroke-width=\"1.2\" stroke-dasharray=\"4 3\"/><text x=\"114\" y=\"149\" font-size=\"12\" fill=\"var(--text)\">r<tspan dy=\"3\" font-size=\"9\">1</tspan></text><line x1=\"78\" y1=\"186\" x2=\"352\" y2=\"186\" stroke=\"var(--muted)\" stroke-width=\"1.2\" stroke-dasharray=\"4 3\"/><text x=\"208\" y=\"181\" font-size=\"12\" fill=\"var(--text)\">r<tspan dy=\"3\" font-size=\"9\">2</tspan></text></svg>",
-            "caption": "参考受力与极性示意图（A 端为高电势）"
-          }
-        },
-        {
-          "id": "u2-ex2",
-          "title": "练习 2 · 转动四分之三圆弧折线的动生电动势",
-          "source_label": "来自用户材料的改写",
-          "prompt": "（改写自 `2022级A卷 Q16`）一根细导线由长为 $R$ 的直线段 $Oa$ 与半径为 $R$ 的四分之三圆弧 $acb$ 在 $a$ 点相连而成：直线段 $Oa$ 水平向右延伸，圆弧的圆心 $C$ 位于 $Oa$ 的延长线上（即 $OC = 2R$），圆弧从 $a$ 点出发沿顺时针方向绕过圆心 $C$ 上方、右侧至圆心正下方的端点 $b$（即 $Cb \\perp OC$ 且 $Cb = R$）。整根导线置于垂直纸面向里的匀强磁场 $\\vec{B}$ 中，以角速度 $\\omega$ 绕 $O$ 点在纸面内顺时针匀速转动。求导线 $Oacb$ 两端（$O$ 与 $b$ 之间）的动生电动势大小，并判断 $O$、$b$ 哪端电势高。",
-          "answer": "$\\varepsilon = \\dfrac{5}{2} B \\omega R^2$，$O$ 点电势高。",
-          "solution": "由于整个导线在匀强磁场中绕 $O$ 点做刚体转动，导线两端的动生电动势只与首尾端点到转轴 $O$ 的距离有关（等效为直弦 $Ob$ 绕 $O$ 转动）。\n在直角三角形 $OCb$ 中，$OC = Oa + aC = 2R$，$Cb = R$，故等效弦长平方为：\n$$\nOb^2 = OC^2 + Cb^2 = (2R)^2 + R^2 = 5R^2\n$$\n因此动生电动势大小为：\n$$\n\\varepsilon = \\frac{1}{2} B \\omega \\cdot Ob^2 = \\frac{5}{2} B \\omega R^2\n$$\n对等效直弦 $Ob$，顺时针转动且 $\\vec{B}$ 垂直入纸，由右手定则得 $\\vec{v}\\times\\vec{B}$ 沿弦指向转轴 $O$，故 **$O$ 点电势高**。",
-          "solution_diagram": {
-            "svg": "<svg viewBox=\"0 0 460 230\" width=\"100%\" role=\"img\" aria-label=\"绕端点转动的四分之三圆弧与等效弦示意图\"><defs><marker id=\"arr-u2s2\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"var(--accent)\"/></marker></defs><rect x=\"8\" y=\"8\" width=\"444\" height=\"214\" rx=\"12\" fill=\"var(--surface)\" stroke=\"var(--border)\" stroke-width=\"1\"/><text x=\"364\" y=\"66\" font-size=\"12\" fill=\"var(--muted)\">B 垂直入纸</text><line x1=\"120\" y1=\"125\" x2=\"185\" y2=\"125\" stroke=\"var(--text)\" stroke-width=\"3.2\"/><path d=\"M 185 125 A 65 65 0 1 1 250 190\" fill=\"none\" stroke=\"var(--text)\" stroke-width=\"3.2\"/><line x1=\"120\" y1=\"125\" x2=\"250\" y2=\"190\" stroke=\"var(--warn)\" stroke-width=\"2.4\" stroke-dasharray=\"6 4\"/><line x1=\"185\" y1=\"125\" x2=\"250\" y2=\"125\" stroke=\"var(--muted)\" stroke-width=\"1.2\" stroke-dasharray=\"3 3\"/><line x1=\"250\" y1=\"125\" x2=\"250\" y2=\"190\" stroke=\"var(--muted)\" stroke-width=\"1.2\" stroke-dasharray=\"3 3\"/><path d=\"M 240 125 L 240 135 L 250 135\" fill=\"none\" stroke=\"var(--muted)\" stroke-width=\"1.2\"/><circle cx=\"120\" cy=\"125\" r=\"4.5\" fill=\"var(--accent)\"/><circle cx=\"185\" cy=\"125\" r=\"3.5\" fill=\"var(--text)\"/><circle cx=\"250\" cy=\"125\" r=\"3\" fill=\"var(--muted)\"/><circle cx=\"250\" cy=\"190\" r=\"4.5\" fill=\"var(--warn)\"/><text x=\"102\" y=\"130\" font-size=\"13\" font-weight=\"700\" fill=\"var(--accent)\">O</text><text x=\"178\" y=\"114\" font-size=\"13\" font-weight=\"700\" fill=\"var(--text)\">a</text><text x=\"255\" y=\"122\" font-size=\"12\" fill=\"var(--muted)\">C</text><text x=\"260\" y=\"198\" font-size=\"13\" font-weight=\"700\" fill=\"var(--warn)\">b</text><text x=\"146\" y=\"116\" font-size=\"12\" fill=\"var(--text)\">R</text><text x=\"212\" y=\"116\" font-size=\"12\" fill=\"var(--muted)\">R</text><text x=\"258\" y=\"162\" font-size=\"12\" fill=\"var(--muted)\">R</text><text x=\"138\" y=\"182\" font-size=\"12\" font-weight=\"700\" fill=\"var(--warn)\">等效弦 Ob = √5 R</text><path d=\"M 88 94 A 42 42 0 0 1 132 82\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"2\" marker-end=\"url(#arr-u2s2)\"/><text x=\"86\" y=\"80\" font-size=\"13\" font-weight=\"700\" fill=\"var(--accent)\">ω</text></svg>",
-            "caption": "等效弦 Ob 与直角三角形 OCb 几何关系"
+            "title": "练习 1 解析示意图",
+            "caption": "向里磁场减弱 → 感应电流顺时针；总电量只看 t=0 与 t→∞ 磁通差",
+            "svg": "<svg viewBox=\"0 0 380 200\" width=\"100%\" style=\"max-width:380px;display:block;margin:0 auto\" aria-label=\"练习1 正方形线圈衰减磁场示意图\">\n  <defs>\n    <marker id=\"arr-se1\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\">\n      <path d=\"M1,1 L9,5 L1,9 z\" fill=\"var(--accent)\"/>\n    </marker>\n  </defs>\n  <rect x=\"46\" y=\"38\" width=\"124\" height=\"124\" rx=\"4\" fill=\"var(--accent)\" fill-opacity=\"0.08\" stroke=\"var(--accent)\" stroke-width=\"2.6\"/>\n  <path d=\"M 78 38 L 138 38\" stroke=\"var(--accent)\" stroke-width=\"3\" marker-end=\"url(#arr-se1)\"/>\n  <g stroke=\"var(--muted)\" stroke-width=\"1.6\">\n    <path d=\"M74,66 L84,76 M84,66 L74,76\"/>\n    <path d=\"M132,66 L142,76 M142,66 L132,76\"/>\n    <path d=\"M74,124 L84,134 M84,124 L74,134\"/>\n    <path d=\"M132,124 L142,134 M142,124 L132,134\"/>\n  </g>\n  <text x=\"108\" y=\"182\" font-size=\"12\" fill=\"var(--text)\" text-anchor=\"middle\">边长 a = 0.20 m（顺时针 I）</text>\n  <text x=\"196\" y=\"64\" font-size=\"13\" font-weight=\"700\" fill=\"var(--text)\" text-anchor=\"start\">B(t) = 0.50 e^(-2t) (×)</text>\n  <text x=\"196\" y=\"92\" font-size=\"12\" fill=\"var(--muted)\" text-anchor=\"start\">Φm(0) = 0.02 Wb</text>\n  <text x=\"196\" y=\"114\" font-size=\"12\" fill=\"var(--muted)\" text-anchor=\"start\">Φm(∞) = 0</text>\n  <text x=\"196\" y=\"142\" font-size=\"12\" font-weight=\"700\" fill=\"var(--accent)\" text-anchor=\"start\">q = N|ΔΦm|/R = 0.20 C</text>\n</svg>",
+            "collapsible": true,
+            "default_open": true
           }
         }
       ]
     },
     {
-      "id": "u3",
-      "title": "U3 · 感生电动势与涡旋电场（变化磁场 $dB/dt$）",
-      "tag": "核心压轴",
-      "cards": [
+      "id": "U3",
+      "title": "单元 3：动生电动势本质、电势高低与匀强场平动/转动棒（K13 基础）",
+      "knowledge_ids": [
+        "K13"
+      ],
+      "explanation": [
         {
-          "id": "u3-c1",
-          "type": "concept",
-          "title": "麦克斯韦涡旋电场假说：非保守场没有电势",
+          "title": "动生电动势的微观本质：导体棒就是一块“电源”",
+          "diagram": {
+            "title": "洛伦兹力充当非静电力与高低电势形成图",
+            "caption": "v×B 指向正极（高电势端），自由电子被推向负极（低电势端）",
+            "svg": "<svg viewBox=\"0 0 450 220\" width=\"100%\" style=\"max-width:450px;display:block;margin:0 auto\" aria-label=\"动生电动势洛伦兹力微观机制与高低电势示意图\">\n  <defs>\n    <marker id=\"arr-m-acc\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\">\n      <path d=\"M1,1 L9,5 L1,9 z\" fill=\"var(--accent)\"/>\n    </marker>\n    <marker id=\"arr-m-warn\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\">\n      <path d=\"M1,1 L9,5 L1,9 z\" fill=\"var(--warn)\"/>\n    </marker>\n    <marker id=\"arr-m-txt\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\">\n      <path d=\"M1,1 L9,5 L1,9 z\" fill=\"var(--text)\"/>\n    </marker>\n  </defs>\n  <!-- 磁场背景 × -->\n  <g stroke=\"var(--muted)\" stroke-width=\"1.5\" opacity=\"0.65\">\n    <path d=\"M46,42 L56,52 M56,42 L46,52\"/>\n    <path d=\"M116,42 L126,52 M126,42 L116,52\"/>\n    <path d=\"M276,42 L286,52 M286,42 L276,52\"/>\n    <path d=\"M46,166 L56,176 M56,166 L46,176\"/>\n    <path d=\"M116,166 L126,176 M126,166 L116,176\"/>\n    <path d=\"M276,166 L286,176 M286,166 L276,176\"/>\n  </g>\n  <text x=\"52\" y=\"114\" font-size=\"13\" font-weight=\"700\" fill=\"var(--muted)\" text-anchor=\"middle\">B 向里 ×</text>\n  <!-- 导体棒 -->\n  <rect x=\"176\" y=\"44\" width=\"24\" height=\"132\" rx=\"6\" fill=\"var(--accent)\" fill-opacity=\"0.16\" stroke=\"var(--text)\" stroke-width=\"2.2\"/>\n  <text x=\"188\" y=\"34\" font-size=\"14\" font-weight=\"700\" fill=\"var(--warn)\" text-anchor=\"middle\">a (+ 高电势)</text>\n  <text x=\"188\" y=\"198\" font-size=\"14\" font-weight=\"700\" fill=\"var(--accent)\" text-anchor=\"middle\">b (- 低电势)</text>\n  <!-- 速度 v -->\n  <line x1=\"204\" y1=\"110\" x2=\"262\" y2=\"110\" stroke=\"var(--text)\" stroke-width=\"2.6\" marker-end=\"url(#arr-m-txt)\"/>\n  <text x=\"234\" y=\"100\" font-size=\"14\" font-weight=\"700\" fill=\"var(--text)\" text-anchor=\"middle\">v</text>\n  <!-- 非静电力场 K = v × B 向上 -->\n  <line x1=\"154\" y1=\"146\" x2=\"154\" y2=\"70\" stroke=\"var(--warn)\" stroke-width=\"2.8\" marker-end=\"url(#arr-m-warn)\"/>\n  <text x=\"144\" y=\"112\" font-size=\"13\" font-weight=\"700\" fill=\"var(--warn)\" text-anchor=\"end\">v × B</text>\n  <!-- 电子受力向下 -->\n  <circle cx=\"188\" cy=\"110\" r=\"7\" fill=\"var(--accent)\"/>\n  <text x=\"188\" y=\"114\" font-size=\"11\" font-weight=\"700\" fill=\"var(--surface)\" text-anchor=\"middle\">e⁻</text>\n  <line x1=\"188\" y1=\"119\" x2=\"188\" y2=\"156\" stroke=\"var(--accent)\" stroke-width=\"2.4\" marker-end=\"url(#arr-m-acc)\"/>\n  <!-- 右侧说明 -->\n  <text x=\"292\" y=\"82\" font-size=\"12\" font-weight=\"700\" fill=\"var(--warn)\" text-anchor=\"start\">电源内部：</text>\n  <text x=\"292\" y=\"102\" font-size=\"12\" fill=\"var(--text)\" text-anchor=\"start\">v×B 指向正极 (+)</text>\n  <text x=\"292\" y=\"128\" font-size=\"12\" fill=\"var(--accent)\" text-anchor=\"start\">电子被推向 b (-)</text>\n  <text x=\"292\" y=\"154\" font-size=\"12\" fill=\"var(--muted)\" text-anchor=\"start\">开路：Ua - Ub = Blv</text>\n</svg>",
+            "collapsible": true,
+            "default_open": true
+          },
           "board": [
             {
-              "step": 0,
-              "label": "感生电动势与涡旋电场核心公式 · 1",
-              "content": "**物理本质**：导体静止、磁场随时间变化时，变化的磁场在周围空间激发出**涡旋电场（感生电场）** $\\vec{E}_i$，它对自由电荷的作用力充当非静电力。",
-              "accent": false
-            },
-            {
+              "label": "非静电力场强与动生电动势定义式",
+              "content": "导体随速度 $\\vec{v}$ 切割磁场 $\\vec{B}$ 时，单位正电荷受到的洛伦兹力充当**非静电力场强**：\n$$\\vec{K}_m = ==\\vec{v}\\times\\vec{B}==$$\n任意形状导体从 $b$ 到 $a$ 的动生电动势一般式：\n$$\\mathcal{E}_{ba} = \\int_b^a ==(\\vec{v}\\times\\vec{B})\\cdot d\\vec{l}==$$",
               "step": 1,
-              "label": "要点 2",
-              "content": "**感生电动势与环路定理**：\n$$\n\\varepsilon_i = \\oint_L \\vec{E}_i \\cdot d\\vec{l} = ==-\\iint_S \\frac{\\partial \\vec{B}}{\\partial t} \\cdot d\\vec{S}==\n$$",
-              "accent": false
+              "accent": true
             },
             {
-              "step": 2,
-              "label": "要点 3",
-              "content": "**与静电场的根本区别**：静电场 $\\oint \\vec{E}_s \\cdot d\\vec{l} = 0$（保守场，可定义电势）；涡旋电场 $\\oint \\vec{E}_i \\cdot d\\vec{l} \\neq 0$（==非保守场，电场线闭合，无电势概念==，积分与路径有关！）。",
+              "label": "平动直棒特例（匀强磁场）",
+              "content": "当 $\\vec{B}$ 匀强、直棒平动时，可把 $\\vec{v}\\times\\vec{B}$ 提出积分号：\n- 三者互相垂直：$|\\mathcal{E}| = ==Blv==$\n- 棒身与速度成夹角 $\\alpha$（均垂直于 $\\vec{B}$）：$|\\mathcal{E}| = Blv\\sin\\alpha = B v L_{\\perp}$",
+              "step": 2
+            },
+            {
+              "label": "开路电压 Ua - Ub 的铁律",
+              "content": "切割磁感线的导体是**电源内部**！\n- $\\vec{v}\\times\\vec{B}$ 方向就是电源内部从**低电势（负极）指向高电势（正极）**的方向；\n- 达到静电平衡（开路）时：$U_{\\text{高}} - U_{\\text{低}} = |\\mathcal{E}|$。",
+              "step": 3,
               "accent": true
             }
           ],
           "dialogue": [
             {
               "role": "teacher",
-              "emoji": "👨‍🏫",
-              "board_step": 0,
-              "text": "现在看电磁感应的另一半——导体完全不动，但磁场随时间变化。电荷明明没速度，洛伦兹力为 0，那谁在推电荷？麦克斯韦给出答案：**变化的磁场本身会激发涡旋电场 $\\vec{E}_i$**。",
-              "cta": "环路公式怎么写？"
-            },
-            {
-              "role": "teacher",
-              "emoji": "👨‍🏫",
+              "emoji": "🔋",
               "board_step": 1,
-              "text": "把法拉第定律的左边写成 $\\oint \\vec{E}_i \\cdot d\\vec{l}$，右边写成 $-\\iint \\frac{\\partial\\vec{B}}{\\partial t}\\cdot d\\vec{S}$，就得到了涡旋电场的基本方程——注意即使空间里**没有金属线圈**，只要磁场在变，涡旋电场依然存在！",
-              "cta": "静电场 vs 涡旋电场"
+              "text": "如果一根金属棒根本没连成闭合回路，只是孤零零地在磁场里飞，法拉第定律里连“面积 $S$”都没有，怎么算电动势？靠的就是微观本质——**洛伦兹力把正负电荷分开**！",
+              "cta": "一般式怎么退化成 Blv？"
             },
             {
               "role": "teacher",
-              "emoji": "👨‍🏫",
+              "emoji": "📐",
               "board_step": 2,
-              "text": "概念选择题最爱考对比：静电场由静止电荷激发、电场线起于正电荷止于负电荷、环流为 0；涡旋电场由变化磁场激发、**无头无尾呈闭合曲线**、环流不为 0，所以不能定义电势！"
+              "text": "当磁场均匀、整根棒速度相同时，积分直接变成点乘 $(\\vec{v}\\times\\vec{B})\\cdot\\vec{L}$。如果棒斜着飞，记住只取**垂直于速度 $\\vec{v}$ 的有效投影长度 $L_\\perp = L\\sin\\alpha$** 就行。",
+              "cta": "那怎么一秒分清哪端电势高？"
+            },
+            {
+              "role": "teacher",
+              "emoji": "👍",
+              "board_step": 3,
+              "text": "看左边图，伸出右手做叉乘 $\\vec{v}\\times\\vec{B}$：**大拇指指向的就是正极（高电势端）**！因为导体棒现在相当于电池内部，非静电力把正电荷往正极搬，所以高电势端永远在 $\\vec{v}\\times\\vec{B}$ 箭头那一头！"
             }
-          ]
+          ],
+          "plain": "动生电动势靠 v×B 搬电荷：积分公式管所有情况，右手 v×B 指向高电势端。",
+          "takeaway": "判断 U_M - U_N 正负号：先用右手定 v×B 找高电势端，再决定加正号还是负号！"
         },
         {
-          "id": "u3-c2",
-          "type": "concept",
-          "title": "圆柱形变化磁场内外 $E_i(r)$ 分布与辅助闭合三角形法",
+          "title": "匀强磁场中的转动导体棒与等效直弦法",
+          "diagram": {
+            "title": "转动直棒微元切分（左）与弯曲导线等效直弦（右）",
+            "caption": "匀强磁场中，任意弯曲导线绕 O 转动，动生电动势只取决于端点到 O 的距离",
+            "svg": "<svg viewBox=\"0 0 420 220\" width=\"100%\" style=\"max-width:420px;display:block;margin:0 auto\" aria-label=\"匀强磁场转动导体棒微元切分与等效弦示意图\">\n  <defs>\n    <marker id=\"arr-r-acc\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\">\n      <path d=\"M1,1 L9,5 L1,9 z\" fill=\"var(--accent)\"/>\n    </marker>\n    <marker id=\"arr-r-warn\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\">\n      <path d=\"M1,1 L9,5 L1,9 z\" fill=\"var(--warn)\"/>\n    </marker>\n  </defs>\n  <!-- 磁场 × -->\n  <g stroke=\"var(--muted)\" stroke-width=\"1.4\" opacity=\"0.6\">\n    <path d=\"M46,42 L54,50 M54,42 L46,50\"/>\n    <path d=\"M210,42 L218,50 M218,42 L210,50\"/>\n    <path d=\"M46,174 L54,182 M54,174 L46,182\"/>\n    <path d=\"M210,174 L218,182 M218,174 L210,182\"/>\n  </g>\n  <!-- 左半：直棒微元 -->\n  <circle cx=\"64\" cy=\"140\" r=\"5\" fill=\"var(--text)\"/>\n  <text x=\"52\" y=\"156\" font-size=\"13\" font-weight=\"700\" fill=\"var(--text)\" text-anchor=\"end\">O</text>\n  <line x1=\"64\" y1=\"140\" x2=\"206\" y2=\"140\" stroke=\"var(--text)\" stroke-width=\"4\" stroke-linecap=\"round\"/>\n  <text x=\"212\" y=\"156\" font-size=\"13\" font-weight=\"700\" fill=\"var(--text)\" text-anchor=\"start\">A</text>\n  <!-- 微元 dr -->\n  <rect x=\"134\" y=\"135\" width=\"16\" height=\"10\" fill=\"var(--warn)\" rx=\"2\"/>\n  <text x=\"142\" y=\"164\" font-size=\"12\" font-weight=\"700\" fill=\"var(--warn)\" text-anchor=\"middle\">dr（距 O 为 r）</text>\n  <!-- 线速度 v = ωr -->\n  <line x1=\"142\" y1=\"133\" x2=\"142\" y2=\"86\" stroke=\"var(--accent)\" stroke-width=\"2.4\" marker-end=\"url(#arr-r-acc)\"/>\n  <text x=\"150\" y=\"96\" font-size=\"12\" font-weight=\"700\" fill=\"var(--accent)\" text-anchor=\"start\">v = ωr</text>\n  <!-- 角速度弧 -->\n  <path d=\"M 196 124 A 132 132 0 0 0 184 96\" fill=\"none\" stroke=\"var(--muted)\" stroke-width=\"1.8\" marker-end=\"url(#arr-r-acc)\"/>\n  <text x=\"202\" y=\"106\" font-size=\"13\" font-weight=\"700\" fill=\"var(--muted)\" text-anchor=\"start\">ω</text>\n  <!-- v x B 指向 O -->\n  <line x1=\"130\" y1=\"122\" x2=\"86\" y2=\"122\" stroke=\"var(--warn)\" stroke-width=\"2.4\" marker-end=\"url(#arr-r-warn)\"/>\n  <text x=\"108\" y=\"114\" font-size=\"11\" font-weight=\"700\" fill=\"var(--warn)\" text-anchor=\"middle\">v×B (O 高)</text>\n  <!-- 右半：弯曲导线等效直弦 -->\n  <line x1=\"252\" y1=\"30\" x2=\"252\" y2=\"190\" stroke=\"var(--muted)\" stroke-dasharray=\"4 4\" stroke-width=\"1.2\" opacity=\"0.6\"/>\n  <circle cx=\"282\" cy=\"148\" r=\"4.5\" fill=\"var(--text)\"/>\n  <text x=\"274\" y=\"164\" font-size=\"12\" font-weight=\"700\" fill=\"var(--text)\" text-anchor=\"end\">O</text>\n  <path d=\"M 282 148 Q 332 58 386 126\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"3\"/>\n  <line x1=\"282\" y1=\"148\" x2=\"386\" y2=\"126\" stroke=\"var(--warn)\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/>\n  <circle cx=\"386\" cy=\"126\" r=\"4\" fill=\"var(--accent)\"/>\n  <text x=\"392\" y=\"124\" font-size=\"12\" font-weight=\"700\" fill=\"var(--text)\" text-anchor=\"start\">P</text>\n  <text x=\"334\" y=\"76\" font-size=\"12\" fill=\"var(--accent)\" text-anchor=\"middle\">任意弯曲导线</text>\n  <text x=\"340\" y=\"164\" font-size=\"12\" font-weight=\"700\" fill=\"var(--warn)\" text-anchor=\"middle\">等效直弦 L = |OP|</text>\n  <text x=\"334\" y=\"186\" font-size=\"12\" fill=\"var(--muted)\" text-anchor=\"middle\">ℰ = ½ Bω L²</text>\n</svg>",
+            "collapsible": true,
+            "default_open": true
+          },
           "board": [
             {
-              "step": 0,
-              "label": "圆柱形均匀变化磁场（半径 R）两大必背结论 · 1",
-              "content": "**区域 1（内部 $r \\le R$）**：取半径为 $r$ 的同心圆环路，$E_i \\cdot 2\\pi r = \\pi r^2 \\left|\\frac{dB}{dt}\\right|$，得：\n$$\nE_i(r) = ==\\frac{r}{2}\\left|\\frac{dB}{dt}\\right|== \\quad (r \\le R\\text{，随 }r\\text{ 线性增大})\n$$",
-              "accent": false
-            },
-            {
+              "label": "绕一端 O 匀速转动的直棒",
+              "content": "棒上不同点线速度不同（$v(r) = \\omega r$），不能直接乘 $L$，必须取微元 $dr$ 积分：\n$$d\\mathcal{E} = B(\\omega r)\\,dr \\implies \\mathcal{E} = \\int_0^L B\\omega r\\,dr = ==\\frac{1}{2}B\\omega L^2==$$\n（记忆巧招：相当于整根棒以**中点平均速度 $\\bar{v}=\\frac{1}{2}\\omega L$** 切割磁感线！）",
               "step": 1,
-              "label": "要点 2",
-              "content": "**区域 2（外部 $r > R$）**：磁场只存在于 $R$ 以内，环路包围的有效面积封顶为 $\\pi R^2$，得：\n$$\nE_i(r) = ==\\frac{R^2}{2r}\\left|\\frac{dB}{dt}\\right|== \\quad (r > R\\text{，随 }r\\text{ 反比衰减})\n$$",
-              "accent": false
+              "accent": true
             },
             {
-              "step": 2,
-              "label": "要点 3",
-              "content": "**直导体棒杀招（辅助闭合三角形法）**：求圆柱形磁场内直棒 $MN$ 上的感生电动势，将其两端与圆心 $O$ 连成闭合三角形 $OMN$。因沿半径 $OM$、$ON$ 处处有 ==$\\vec{E}_i \\perp d\\vec{l}$==，两半径积分为 0，直接得：\n$$\n|\\varepsilon_{MN}| = ==S_{\\triangle OMN} \\left|\\frac{dB}{dt}\\right|==\n$$",
-              "accent": true
+              "label": "一般情形：两端距转轴为 r₁, r₂",
+              "content": "若金属棒（或任意弯曲导线）两端 $A, B$ 到转轴 $O$ 的距离分别为 $r_1, r_2$，则两端间动生电动势大小统一为：\n$$|\\mathcal{E}_{AB}| = ==\\frac{1}{2}B\\omega |r_2^2 - r_1^2|==$$",
+              "step": 2
+            },
+            {
+              "label": "匀强磁场两大等效秒杀法则",
+              "content": "- **平动弯曲导线**：等效于连接首尾两端的直弦，再向垂直于 $\\vec{v}$ 方向投影；\n- **绕端点 $O$ 转动的弯曲导线（如半圆弧、折线）**：等效于连接转轴 $O$ 与另一端点 $P$ 的**直弦 $OP$**，即 $\\mathcal{E}=\\frac{1}{2}B\\omega |OP|^2$！",
+              "step": 3
             }
           ],
           "dialogue": [
             {
               "role": "teacher",
-              "emoji": "👨‍🏫",
-              "board_step": 0,
-              "text": "对称性计算题里，最经典的就是**无限长圆柱形均匀变化磁场**（或长直螺线管）。在内部 $r \\le R$，同心圆环路包围的面积是 $\\pi r^2$，一约分得到 $E_i = \\frac{r}{2}\\left|\\frac{dB}{dt}\\right|$，线性上升。",
-              "cta": "外部 r > R 呢？"
-            },
-            {
-              "role": "teacher",
-              "emoji": "👨‍🏫",
+              "emoji": "🌀",
               "board_step": 1,
-              "text": "到了外部 $r > R$，虽然那里**没有磁场**（$B=0$），但涡旋电场**不为零**！因为环路依然套住了中间半径为 $R$ 的变化磁场区，有效面积锁死在 $\\pi R^2$，所以 $E_i = \\frac{R^2}{2r}\\left|\\frac{dB}{dt}\\right|$，在 $r=R$ 处连续并达到峰值。",
-              "cta": "怎么求直棒上的感生电动势？"
+              "text": "转动棒跟平动棒唯一区别在于：靠近转轴的点动得慢，远端动得快（$v=\\omega r$）。所以把棒切碎成一段段 $dr$ 积起来，恰好得到超好记的 $\\frac{1}{2}B\\omega L^2$。",
+              "cta": "如果转轴不在端点呢？"
             },
             {
               "role": "teacher",
-              "emoji": "👨‍🏫",
+              "emoji": "📏",
               "board_step": 2,
-              "text": "如果题目在圆柱磁场里放一根**直导体棒 $MN$**，千万别傻傻做向量投影积分！把 $O-M-N$ 连成辅助三角形，因为同心圆涡旋电场处处垂直于半径，所以沿两条半径 $OM, ON$ 的线积分严格等于 0！于是直棒上的感生电动势就等于三角形面积乘 $\\left|\\frac{dB}{dt}\\right|$，超级优雅！"
+              "text": "转轴不在端点也不怕！积分上下限从 $r_1$ 积到 $r_2$，或者以转轴拆成两段反向串联，结论都是 $\\frac{1}{2}B\\omega |r_2^2 - r_1^2|$。这个平方差公式在选填题里能省一半时间！",
+              "cta": "那半圆弧、L 形折线绕端点转怎么办？"
+            },
+            {
+              "role": "teacher",
+              "emoji": "✨",
+              "board_step": 3,
+              "text": "看右边示意图！在**匀强磁场**里，把弯曲导线和直弦 $OP$ 拼成一个闭合环绕 $O$ 转动，整个环穿过磁通量不变（总电动势为 $0$），所以弯曲导线的电动势**严格等于直弦 $OP$ 的电动势**！（切记：只限匀强磁场，明天 D015 的非均匀磁场不能直接连弦！）"
             }
           ],
-          "pitfalls": [
-            "切忌认为“螺线管外部 $B=0$ 所以外部 $E_i=0$”！只要内部磁场在变化，外部依然存在按 $1/r$ 衰减的涡旋电场。",
-            "辅助三角形法只适用于**轴对称**的圆柱形变化磁场（保证沿半径 $\\vec{E}_i \\perp d\\vec{l}$）。"
-          ]
+          "plain": "绕端点转用 ½BωL²，偏心转用平方差 ½Bω|r₂²-r₁²|，匀强场弯曲导线直接连首尾直弦。",
+          "takeaway": "等效直弦法的黄金前提：磁场必须是匀强磁场！"
+        }
+      ],
+      "pitfalls": [
+        {
+          "title": "避坑 3：电源内部看电势——别把高、低电势端写反！",
+          "trap": "误把切割磁感线的导体棒当成外电路电阻，认为 $\\vec{v}\\times\\vec{B}$ 方向是“电流从高电势流向低电势”，导致 $U_a - U_b$ 差一个负号；或把转动棒的动生电动势误称为感生电动势。",
+          "fix": "切记两件事：\n1. 磁场稳恒、导体运动产生的是**动生电动势**（不是感生）；\n2. 导体棒是**电源内部**，$\\vec{v}\\times\\vec{B}$ 永远从低电势指向==高电势==（正极）。",
+          "dialogue": [
+            {
+              "role": "teacher",
+              "emoji": "⚠️",
+              "text": "开路电压 $U_M - U_N$ 的正负号是期末大题最容易白丢 2 分的地方。写答案前一定拿右手比一下 $\\vec{v}\\times\\vec{B}$：箭头指着谁，谁就是正极高电势！"
+            }
+          ],
+          "plain": "导体棒 = 电池内部，v×B 指向高电势正极。"
+        },
+        {
+          "title": "避坑 4：绕棒中间某点转动，千万别直接套 ½BωL²！",
+          "trap": "一根长 $L$ 的棒绕距左端 $a$ 的点 $O$ 转动，直接代公式 $\\frac{1}{2}B\\omega L^2$，忘了转轴两侧的电动势方向相反。",
+          "fix": "以转轴 $O$ 拆成两段 $a$ 和 $b=L-a$，两段电动势都指向 $O$（或都背离 $O$），属于**反向串联**：\n$$|U_A - U_B| = \\frac{1}{2}B\\omega ==|b^2 - a^2|==$$\n特别地，绕**中点**（$a=b=L/2$）转动时，$|U_A - U_B| = ==0==$！",
+          "dialogue": [
+            {
+              "role": "teacher",
+              "emoji": "⚖️",
+              "text": "想象一下，转轴左边往下甩、右边往上甩，速度方向恰好相反！所以两边的 $\\vec{v}\\times\\vec{B}$ 面对面顶在一起，必然是**相减**而不是相加。"
+            }
+          ],
+          "plain": "偏心转动是两段反向串联，总电压用平方差 ½Bω|b² - a²|。"
         }
       ],
       "quick_checks": [
         {
-          "id": "u3-q1",
-          "kind": "single",
-          "prompt": "关于涡旋电场（感生电场）$\\vec{E}_i$，下列说法**错误**的是：",
+          "id": "QC6",
+          "title": "3 秒快检 6 · 动生电动势高低电势速判",
+          "emoji": "⚡",
+          "lead": "伸出右手做一次 v×B，3 秒锁定正极！",
+          "prompt": "匀强磁场 $\\vec{B}$ 垂直纸面向里，水平放置的金属棒 $ab$（$a$ 在左、$b$ 在右）沿纸面**竖直向上**平动。开路时哪一端电势高？",
           "options": [
-            "涡旋电场线是无头无尾的闭合曲线",
-            "即使空间中不存在闭合导体回路，变化的磁场仍会激发涡旋电场",
-            "涡旋电场是保守力场，可以定义感生电势",
-            "长直螺线管外部虽无磁场，但电流变化时外部仍存在涡旋电场"
-          ],
-          "answer": 2,
-          "explanation": "涡旋电场满足 $\\oint \\vec{E}_i \\cdot d\\vec{l} = -\\frac{d\\Phi_m}{dt} \\neq 0$，是非保守场，不能定义电势。"
-        },
-        {
-          "id": "u3-q2",
-          "kind": "single",
-          "prompt": "半径为 $R$ 的无限长圆柱形均匀磁场以恒定变化率 $\\frac{dB}{dt}$ 增强，则距轴线 $r_1 = \\dfrac{R}{2}$ 处与 $r_2 = 2R$ 处的涡旋电场强度大小之比 $E_i(r_1) : E_i(r_2)$ 为：",
-          "options": [
-            "$1 : 1$",
-            "$1 : 2$",
-            "$2 : 1$",
-            "$1 : 4$"
+            "$a$ 端电势高（$U_a > U_b$）",
+            "$b$ 端电势高（$U_b > U_a$）",
+            "两端电势相等（$U_a = U_b$）",
+            "取决于棒的电阻大小"
           ],
           "answer": 0,
-          "explanation": "$r_1 = R/2$ 时 $E_i(r_1) = \\frac{1}{2}\\cdot\\frac{R}{2}\\frac{dB}{dt} = \\frac{R}{4}\\frac{dB}{dt}$；$r_2 = 2R$ 时 $E_i(r_2) = \\frac{R^2}{2(2R)}\\frac{dB}{dt} = \\frac{R}{4}\\frac{dB}{dt}$。两者恰好相等，比为 $1:1$！"
+          "explanation": "$\\vec{v}$ 竖直向上，$\\vec{B}$ 垂直纸面向里，右手定则得 $\\vec{v}\\times\\vec{B}$ 水平向左（指向 $a$ 端）。导体棒为电源内部，故 $a$ 端为高电势正极，$U_a > U_b$。",
+          "plain": "v 向上叉乘 B 向里，大拇指指向左端 a，a 端高！"
+        },
+        {
+          "id": "QC7",
+          "title": "3 秒快检 7 · 偏心转动导体棒电压",
+          "emoji": "⚡",
+          "lead": "直接调用平方差公式 ½Bω|b² - a²|！",
+          "prompt": "长为 $L$ 的金属棒在垂直于棒转动平面的匀强磁场 $B$ 中，绕距 $a$ 端 $\\dfrac{L}{4}$ 处的转轴 $O$ 以角速度 $\\omega$ 匀速转动，则棒两端电势差 $|U_a - U_b|$ 为：",
+          "options": [
+            "$\\dfrac{1}{2}B\\omega L^2$",
+            "$\\dfrac{1}{4}B\\omega L^2$",
+            "$\\dfrac{5}{16}B\\omega L^2$",
+            "$\\dfrac{9}{32}B\\omega L^2$"
+          ],
+          "answer": 1,
+          "explanation": "两段长度分别为 $a=\\frac{L}{4}$、$b=\\frac{3L}{4}$，反向串联相减：$|U_a-U_b| = \\frac{1}{2}B\\omega\\left[\\left(\\frac{3L}{4}\\right)^2 - \\left(\\frac{L}{4}\\right)^2\\right] = \\frac{1}{2}B\\omega\\cdot\\frac{8L^2}{16} = \\frac{1}{4}B\\omega L^2$。",
+          "plain": "(3/4)² - (1/4)² = 8/16 = 1/2，再乘 1/2 得 1/4 BωL²。"
         }
       ],
       "widgets": [
         {
-          "id": "u3-w1",
-          "title": "交互实验 · 圆柱形变化磁场涡旋电场 Eᵢ(r) 双视图",
-          "caption": "拖动探测半径 r/R，观察穿过 r=R 边界时 Eᵢ 从线性增长切换为 1/r 衰减",
-          "html": "<div id=\"w-u3-vortex\" style=\"font-family:inherit;color:var(--text);\"><div style=\"display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:10px;\"><label style=\"font-size:13px;display:flex;align-items:center;gap:6px;\">探测半径 r/R: <strong id=\"w3-r-val\" style=\"color:var(--warn);\">0.70</strong><input id=\"w3-r\" type=\"range\" min=\"0.1\" max=\"2.5\" step=\"0.05\" value=\"0.7\" style=\"width:130px;\"></label><label style=\"font-size:13px;display:flex;align-items:center;gap:6px;\">磁场变化率 dB/dt: <strong id=\"w3-db-val\" style=\"color:var(--accent);\">0.40</strong> T/s<input id=\"w3-db\" type=\"range\" min=\"0.1\" max=\"1.0\" step=\"0.05\" value=\"0.4\" style=\"width:110px;\"></label></div><div style=\"display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;\"><div style=\"background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:8px;\"><div style=\"font-size:12px;color:var(--muted);margin-bottom:4px;\">视图 A · 圆柱形磁场截面与探测回路（R = 0.10 m）</div><svg id=\"w3-svg-scene\" viewBox=\"0 0 240 175\" width=\"100%\"></svg></div><div style=\"background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:8px;\"><div style=\"font-size:12px;color:var(--muted);margin-bottom:4px;\">视图 B · 涡旋电场 Eᵢ(r) 分段曲线（内线性 / 外反比）</div><svg id=\"w3-svg-chart\" viewBox=\"0 0 240 175\" width=\"100%\"></svg></div></div><div id=\"w3-readout\" style=\"margin-top:8px;font-size:13px;padding:8px 10px;border-radius:8px;background:var(--surface);border:1px solid var(--border);\"></div></div><script>(() => {const root = document.getElementById('w-u3-vortex');if (!root) return;const sR = root.querySelector('#w3-r');const sDb = root.querySelector('#w3-db');const vR = root.querySelector('#w3-r-val');const vDb = root.querySelector('#w3-db-val');const svgScene = root.querySelector('#w3-svg-scene');const svgChart = root.querySelector('#w3-svg-chart');const readout = root.querySelector('#w3-readout');const R = 0.10;function calcE(ratio, db) {const r = ratio * R;return ratio <= 1 ? 0.5 * r * db : (0.5 * R * R * db) / r;}function render() {const ratio = parseFloat(sR.value);const db = parseFloat(sDb.value);vR.textContent = ratio.toFixed(2);vDb.textContent = db.toFixed(2);const E = calcE(ratio, db);const Emax = 0.5 * R * db;const cx = 120, cy = 88, rBase = 30;const rProbe = Math.min(ratio * rBase, 76);svgScene.innerHTML = '<circle cx=\"' + cx + '\" cy=\"' + cy + '\" r=\"' + rBase + '\" fill=\"var(--accent)\" fill-opacity=\"0.12\" stroke=\"var(--accent)\" stroke-width=\"2\"/><circle cx=\"' + cx + '\" cy=\"' + cy + '\" r=\"' + rProbe.toFixed(1) + '\" fill=\"none\" stroke=\"var(--warn)\" stroke-width=\"2.2\" stroke-dasharray=\"5 3\"/><circle cx=\"' + cx + '\" cy=\"' + cy + '\" r=\"3\" fill=\"var(--text)\"/><text x=\"16\" y=\"22\" font-size=\"11\" fill=\"var(--accent)\">实线圆：磁场区 r ≤ R</text><text x=\"16\" y=\"164\" font-size=\"11\" fill=\"var(--warn)\">虚线圆：当前探测半径 r = ' + ratio.toFixed(2) + ' R</text>';const x0 = 34, y0 = 148, x1 = 222, y1 = 26;const xR = x0 + (1.0 / 2.5) * (x1 - x0);let pIn = 'M ' + x0 + ' ' + y0 + ' L ' + xR.toFixed(1) + ' ' + y1;let pOut = 'M ' + xR.toFixed(1) + ' ' + y1 + ' ';for (let i = 1; i <= 20; i++) {const rt = 1.0 + (1.5 * i) / 20;const px = x0 + (rt / 2.5) * (x1 - x0);const py = y0 - (1 / rt) * (y0 - y1);pOut += 'L ' + px.toFixed(1) + ' ' + py.toFixed(1) + ' ';}const curX = x0 + (ratio / 2.5) * (x1 - x0);const curY = y0 - (E / Emax) * (y0 - y1);svgChart.innerHTML = '<line x1=\"' + x0 + '\" y1=\"' + y0 + '\" x2=\"' + x1 + '\" y2=\"' + y0 + '\" stroke=\"var(--muted)\" stroke-width=\"1.4\"/><line x1=\"' + x0 + '\" y1=\"' + y0 + '\" x2=\"' + x0 + '\" y2=\"' + (y1 - 8) + '\" stroke=\"var(--muted)\" stroke-width=\"1.4\"/><path d=\"' + pIn + '\" fill=\"none\" stroke=\"var(--warn)\" stroke-width=\"2.4\"/><path d=\"' + pOut + '\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"2.4\"/><line x1=\"' + xR.toFixed(1) + '\" y1=\"' + y1 + '\" x2=\"' + xR.toFixed(1) + '\" y2=\"' + y0 + '\" stroke=\"var(--muted)\" stroke-dasharray=\"3 3\"/><circle cx=\"' + curX.toFixed(1) + '\" cy=\"' + curY.toFixed(1) + '\" r=\"4.5\" fill=\"var(--warn)\"/><text x=\"' + (xR - 4).toFixed(1) + '\" y=\"164\" font-size=\"11\" fill=\"var(--text)\">R</text><text x=\"198\" y=\"164\" font-size=\"11\" fill=\"var(--text)\">r</text><text x=\"14\" y=\"26\" font-size=\"11\" fill=\"var(--text)\">E</text>';const region = ratio <= 1 ? '磁场内部 (r ≤ R)：Eᵢ = ½ r (dB/dt)，随 r 线性增大' : '磁场外部 (r > R)：Eᵢ = R²/(2r)·(dB/dt)，磁通封顶故随 r 反比衰减';readout.innerHTML = '当前 <strong>Eᵢ = ' + (E * 1000).toFixed(2) + ' mV/m</strong>（峰值在 r = R 处：' + (Emax * 1000).toFixed(2) + ' mV/m）。' + region + '。';}[sR, sDb].forEach(el => el.addEventListener('input', render));render();})();</script>"
+          "title": "交互实验 2 · 偏心转动导体棒电势差双视图实验室",
+          "caption": "拖动转轴位置 a/L，实时观察两段反向串联如何让 UA - UB 从正到零再到负",
+          "html": "<div class=\"w-pivot-lab\" style=\"font-family:inherit;color:var(--text);\">\n  <div style=\"display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:10px;padding:10px 12px;border-radius:10px;background:var(--surface);border:1px solid var(--border,rgba(128,128,128,0.22));\">\n    <label style=\"font-size:13px;display:flex;align-items:center;gap:8px;flex:1 1 220px;\">\n      <span>转轴位置 a/L = <strong class=\"wp-a-val\">0.25</strong></span>\n      <input type=\"range\" class=\"wp-a\" min=\"0\" max=\"1\" step=\"0.05\" value=\"0.25\" style=\"flex:1;accent-color:var(--accent);\"/>\n    </label>\n    <span style=\"font-size:12px;color:var(--muted);\">设 ½BωL² = 1.00 V（B 向里 ×，逆时针转动）</span>\n  </div>\n  <div style=\"display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;\">\n    <svg viewBox=\"0 0 260 190\" width=\"100%\" style=\"background:var(--surface);border-radius:10px;border:1px solid var(--border,rgba(128,128,128,0.2));\">\n      <defs>\n        <marker id=\"wp-warn\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M1,1 L9,5 L1,9 z\" fill=\"var(--warn)\"/></marker>\n      </defs>\n      <text x=\"130\" y=\"28\" font-size=\"11\" fill=\"var(--muted)\" text-anchor=\"middle\">两段 v×B 均指向转轴 O（反向串联）</text>\n      <line x1=\"34\" y1=\"96\" x2=\"226\" y2=\"96\" stroke=\"var(--text)\" stroke-width=\"5\" stroke-linecap=\"round\"/>\n      <text x=\"34\" y=\"122\" font-size=\"13\" font-weight=\"700\" fill=\"var(--text)\" text-anchor=\"middle\">A</text>\n      <text x=\"226\" y=\"122\" font-size=\"13\" font-weight=\"700\" fill=\"var(--text)\" text-anchor=\"middle\">B</text>\n      <circle class=\"wp-pivot\" cx=\"82\" cy=\"96\" r=\"6.5\" fill=\"var(--warn)\" stroke=\"var(--surface)\" stroke-width=\"2\"/>\n      <text class=\"wp-pivot-lbl\" x=\"82\" y=\"124\" font-size=\"12\" font-weight=\"700\" fill=\"var(--warn)\" text-anchor=\"middle\">O</text>\n      <line class=\"wp-arr-l\" x1=\"42\" y1=\"78\" x2=\"72\" y2=\"78\" stroke=\"var(--warn)\" stroke-width=\"2.4\" marker-end=\"url(#wp-warn)\"/>\n      <line class=\"wp-arr-r\" x1=\"218\" y1=\"78\" x2=\"92\" y2=\"78\" stroke=\"var(--warn)\" stroke-width=\"2.4\" marker-end=\"url(#wp-warn)\"/>\n      <text class=\"wp-hi-txt\" x=\"130\" y=\"164\" font-size=\"12\" font-weight=\"700\" fill=\"var(--accent)\" text-anchor=\"middle\">A 端电势高于 B 端</text>\n    </svg>\n    <svg viewBox=\"0 0 280 190\" width=\"100%\" style=\"background:var(--surface);border-radius:10px;border:1px solid var(--border,rgba(128,128,128,0.2));\">\n      <line x1=\"40\" y1=\"96\" x2=\"256\" y2=\"96\" stroke=\"var(--muted)\" stroke-width=\"1.2\"/>\n      <line x1=\"40\" y1=\"26\" x2=\"40\" y2=\"166\" stroke=\"var(--muted)\" stroke-width=\"1.2\"/>\n      <text x=\"46\" y=\"34\" font-size=\"11\" fill=\"var(--accent)\" text-anchor=\"start\">UA - UB (V)</text>\n      <text x=\"252\" y=\"110\" font-size=\"10\" fill=\"var(--muted)\" text-anchor=\"end\">a/L</text>\n      <text x=\"40\" y=\"178\" font-size=\"10\" fill=\"var(--muted)\" text-anchor=\"middle\">0</text>\n      <text x=\"142\" y=\"178\" font-size=\"10\" fill=\"var(--warn)\" text-anchor=\"middle\">0.5 (归零)</text>\n      <text x=\"244\" y=\"178\" font-size=\"10\" fill=\"var(--muted)\" text-anchor=\"middle\">1.0</text>\n      <!-- 线性趋势线：a/L=0 -> +1 (y=40), a/L=0.5 -> 0 (y=96), a/L=1 -> -1 (y=152) -->\n      <line x1=\"40\" y1=\"40\" x2=\"244\" y2=\"152\" stroke=\"var(--accent)\" stroke-width=\"2.6\"/>\n      <circle cx=\"142\" cy=\"96\" r=\"3.5\" fill=\"var(--muted)\"/>\n      <line class=\"wp-vline\" x1=\"91\" y1=\"30\" x2=\"91\" y2=\"162\" stroke=\"var(--warn)\" stroke-width=\"1.2\" stroke-dasharray=\"3 3\"/>\n      <circle class=\"wp-dot\" cx=\"91\" cy=\"68\" r=\"5\" fill=\"var(--warn)\"/>\n      <text class=\"wp-dot-lbl\" x=\"100\" y=\"64\" font-size=\"11\" font-weight=\"700\" fill=\"var(--warn)\" text-anchor=\"start\">+0.50 V</text>\n    </svg>\n  </div>\n  <div class=\"wp-readout\" style=\"margin-top:8px;font-size:12.5px;display:flex;flex-wrap:wrap;gap:14px;padding:6px 10px;border-radius:8px;background:var(--surface);\"></div>\n</div>\n<script>\n(function(){\n  var root = document.currentScript.previousElementSibling;\n  if (!root || !root.classList.contains('w-pivot-lab')) return;\n  var sl = root.querySelector('.wp-a');\n  var valA = root.querySelector('.wp-a-val');\n  var pivot = root.querySelector('.wp-pivot');\n  var pivotLbl = root.querySelector('.wp-pivot-lbl');\n  var arrL = root.querySelector('.wp-arr-l');\n  var arrR = root.querySelector('.wp-arr-r');\n  var hiTxt = root.querySelector('.wp-hi-txt');\n  var vline = root.querySelector('.wp-vline');\n  var dot = root.querySelector('.wp-dot');\n  var dotLbl = root.querySelector('.wp-dot-lbl');\n  var readout = root.querySelector('.wp-readout');\n\n  function update(){\n    var ratio = parseFloat(sl.value);\n    valA.textContent = ratio.toFixed(2);\n    var px = 34 + ratio * 192;\n    pivot.setAttribute('cx', px.toFixed(1));\n    pivotLbl.setAttribute('x', px.toFixed(1));\n\n    if (ratio < 0.08) {\n      arrL.style.opacity = '0';\n    } else {\n      arrL.style.opacity = '1';\n      arrL.setAttribute('x1', '38');\n      arrL.setAttribute('x2', (px - 10).toFixed(1));\n    }\n    if (ratio > 0.92) {\n      arrR.style.opacity = '0';\n    } else {\n      arrR.style.opacity = '1';\n      arrR.setAttribute('x1', '222');\n      arrR.setAttribute('x2', (px + 10).toFixed(1));\n    }\n\n    var uAB = 1 - 2 * ratio; // 以 ½BωL² 为 1 V\n    var gx = 40 + ratio * 204;\n    var gy = 96 - uAB * 56;\n    vline.setAttribute('x1', gx.toFixed(1));\n    vline.setAttribute('x2', gx.toFixed(1));\n    dot.setAttribute('cx', gx.toFixed(1));\n    dot.setAttribute('cy', gy.toFixed(1));\n    dotLbl.setAttribute('x', (ratio > 0.72 ? gx - 10 : gx + 10).toFixed(1));\n    dotLbl.setAttribute('text-anchor', ratio > 0.72 ? 'end' : 'start');\n    dotLbl.setAttribute('y', (gy - 6).toFixed(1));\n    dotLbl.textContent = (uAB >= 0 ? '+' : '') + uAB.toFixed(2) + ' V';\n\n    if (Math.abs(uAB) < 1e-6) {\n      hiTxt.textContent = '绕中点转动：两段抵消，UA = UB';\n    } else if (uAB > 0) {\n      hiTxt.textContent = '左段更短 → A 端电势高于 B 端';\n    } else {\n      hiTxt.textContent = '右段更短 → B 端电势高于 A 端';\n    }\n    var bRatio = 1 - ratio;\n    readout.innerHTML = '<span>左段 a/L = <strong>' + ratio.toFixed(2) + '</strong></span>' +\n      '<span>右段 b/L = <strong>' + bRatio.toFixed(2) + '</strong></span>' +\n      '<span>UA - UB = <strong style=\"color:var(--accent)\">' + (uAB >= 0 ? '+' : '') + uAB.toFixed(2) + ' × (½BωL²)</strong></span>';\n  }\n  sl.addEventListener('input', update);\n  update();\n})();\n</script>",
+          "dialogue": [
+            {
+              "role": "teacher",
+              "emoji": "🎛️",
+              "text": "先把滑块放在 `a/L = 0.25`（就是刚刚快检 7 的位置）：左段 $OA$ 短、右段 $OB$ 长，两段 $\\vec{v}\\times\\vec{B}$ 都指向转轴 $O$。因为 $O$ 比 $B$ 高得多、只比 $A$ 高一点点，所以最终 **$A$ 端电势高于 $B$ 端**！",
+              "cta": "拖到中点 0.50 看看"
+            },
+            {
+              "role": "teacher",
+              "emoji": "⚖️",
+              "text": "拖到 `a/L = 0.50`：两段一样长，势均力敌，曲线刚好穿过零点，$U_A - U_B = 0$！再往右拖超过中点，$U_A - U_B$ 立刻翻负，变成 $B$ 端电势更高。"
+            }
+          ],
+          "plain": "转轴靠哪端近，那一端受“反向抵消”损失越小，反而离高电势的转轴 O 越近！"
         }
       ],
       "examples": [
         {
-          "id": "u3-e1",
-          "title": "例题 2 · 圆柱形变化磁场中直导体棒的感生电动势",
-          "source_label": "新编题",
+          "id": "EX2",
+          "title": "例题 2 · 偏心转动金属棒的开路电压 UA - UB（含符号）",
+          "source": "改编自《习题 05》19-2 转动导体棒经典题",
+          "prompt": "长为 $L$ 的金属棒 $AB$ 置于垂直纸面向里的匀强磁场 $B$ 中，绕棒上距 $A$ 端 $a = \\frac{L}{4}$ 的点 $O$ 在纸面内以角速度 $\\omega$ **逆时针**匀速转动。求：(1) 转轴 $O$ 与两端 $A, B$ 各自的电势差；(2) 两端开路电压 $U_A - U_B$（明确正负号）。",
           "diagram": {
-            "svg": "<svg viewBox=\"0 0 460 230\" width=\"100%\" role=\"img\" aria-label=\"圆柱形变化磁场中直导体棒与辅助闭合三角形示意图\"><defs><marker id=\"arr-u3e1\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"var(--accent)\"/></marker><marker id=\"arr-u3e1-w\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"var(--warn)\"/></marker></defs><rect x=\"8\" y=\"8\" width=\"444\" height=\"214\" rx=\"12\" fill=\"var(--surface)\" stroke=\"var(--border)\" stroke-width=\"1\"/><circle cx=\"210\" cy=\"118\" r=\"84\" fill=\"var(--accent)\" fill-opacity=\"0.08\" stroke=\"var(--accent)\" stroke-width=\"2\" stroke-dasharray=\"6 4\"/><polygon points=\"210,118 152,158 268,158\" fill=\"var(--warn)\" fill-opacity=\"0.16\" stroke=\"none\"/><line x1=\"210\" y1=\"118\" x2=\"152\" y2=\"158\" stroke=\"var(--accent)\" stroke-width=\"1.8\" stroke-dasharray=\"5 3\"/><line x1=\"210\" y1=\"118\" x2=\"268\" y2=\"158\" stroke=\"var(--accent)\" stroke-width=\"1.8\" stroke-dasharray=\"5 3\"/><line x1=\"210\" y1=\"118\" x2=\"210\" y2=\"158\" stroke=\"var(--muted)\" stroke-width=\"1.3\" stroke-dasharray=\"3 3\"/><text x=\"215\" y=\"144\" font-size=\"12\" fill=\"var(--text)\">h</text><line x1=\"152\" y1=\"158\" x2=\"268\" y2=\"158\" stroke=\"var(--warn)\" stroke-width=\"4.2\" stroke-linecap=\"round\"/><line x1=\"184\" y1=\"158\" x2=\"236\" y2=\"158\" stroke=\"var(--warn)\" stroke-width=\"2\" marker-end=\"url(#arr-u3e1-w)\"/><circle cx=\"210\" cy=\"118\" r=\"3.5\" fill=\"var(--accent)\"/><circle cx=\"152\" cy=\"158\" r=\"4\" fill=\"var(--warn)\"/><circle cx=\"268\" cy=\"158\" r=\"4\" fill=\"var(--warn)\"/><text x=\"206\" y=\"108\" font-size=\"13\" font-weight=\"700\" fill=\"var(--accent)\">O</text><text x=\"134\" y=\"172\" font-size=\"13\" font-weight=\"700\" fill=\"var(--warn)\">M</text><text x=\"274\" y=\"172\" font-size=\"13\" font-weight=\"700\" fill=\"var(--warn)\">N</text><path d=\"M 272 72 A 76 76 0 0 0 198 43\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"2\" marker-end=\"url(#arr-u3e1)\"/><text x=\"276\" y=\"54\" font-size=\"12\" font-weight=\"700\" fill=\"var(--accent)\">E<tspan dy=\"3\" font-size=\"9\">i</tspan> 逆时针</text><text x=\"312\" y=\"106\" font-size=\"12\" fill=\"var(--text)\">沿半径 OM、ON：</text><text x=\"312\" y=\"124\" font-size=\"12\" fill=\"var(--accent)\">E<tspan dy=\"3\" font-size=\"9\">i</tspan> ⊥ dl ⇒ 积分为 0</text><text x=\"312\" y=\"150\" font-size=\"12\" fill=\"var(--warn)\">ε<tspan dy=\"3\" font-size=\"9\">MN</tspan> = S<tspan dy=\"3\" font-size=\"9\">△OMN</tspan>·(dB/dt)</text></svg>",
-            "caption": "利用辅助闭合三角形 OMN 求解直棒 MN 的感生电动势",
+            "title": "例题 2 偏心转动金属棒示意图",
+            "caption": "逆时针转动时，左段速度向下、右段速度向上，两段 v×B 均指向转轴 O",
+            "svg": "<svg viewBox=\"0 0 440 210\" width=\"100%\" style=\"max-width:440px;display:block;margin:0 auto\" aria-label=\"例题2 偏心转轴转动金属棒示意图\">\n  <defs>\n    <marker id=\"arr-e2-acc\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\">\n      <path d=\"M1,1 L9,5 L1,9 z\" fill=\"var(--accent)\"/>\n    </marker>\n    <marker id=\"arr-e2-warn\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\">\n      <path d=\"M1,1 L9,5 L1,9 z\" fill=\"var(--warn)\"/>\n    </marker>\n  </defs>\n  <!-- 磁场 × -->\n  <g stroke=\"var(--muted)\" stroke-width=\"1.4\" opacity=\"0.6\">\n    <path d=\"M52,38 L60,46 M60,38 L52,46\"/>\n    <path d=\"M210,38 L218,46 M218,38 L210,46\"/>\n    <path d=\"M358,38 L366,46 M366,38 L358,46\"/>\n    <path d=\"M52,164 L60,172 M60,164 L52,172\"/>\n    <path d=\"M358,164 L366,172 M366,164 L358,172\"/>\n  </g>\n  <!-- 金属棒 A-O-B -->\n  <line x1=\"76\" y1=\"108\" x2=\"346\" y2=\"108\" stroke=\"var(--text)\" stroke-width=\"4.5\" stroke-linecap=\"round\"/>\n  <circle cx=\"144\" cy=\"108\" r=\"6\" fill=\"var(--warn)\" stroke=\"var(--surface)\" stroke-width=\"2\"/>\n  <text x=\"76\" y=\"132\" font-size=\"13\" font-weight=\"700\" fill=\"var(--text)\" text-anchor=\"middle\">A</text>\n  <text x=\"144\" y=\"132\" font-size=\"13\" font-weight=\"700\" fill=\"var(--warn)\" text-anchor=\"middle\">O（转轴）</text>\n  <text x=\"346\" y=\"132\" font-size=\"13\" font-weight=\"700\" fill=\"var(--text)\" text-anchor=\"middle\">B</text>\n  <!-- 长度标注 -->\n  <text x=\"110\" y=\"152\" font-size=\"12\" fill=\"var(--muted)\" text-anchor=\"middle\">a = L/4</text>\n  <text x=\"245\" y=\"152\" font-size=\"12\" fill=\"var(--muted)\" text-anchor=\"middle\">b = 3L/4</text>\n  <!-- 逆时针转动速度箭头 -->\n  <line x1=\"94\" y1=\"112\" x2=\"94\" y2=\"146\" stroke=\"var(--accent)\" stroke-width=\"2.2\" marker-end=\"url(#arr-e2-acc)\"/>\n  <text x=\"82\" y=\"146\" font-size=\"11\" fill=\"var(--accent)\" text-anchor=\"end\">v左</text>\n  <line x1=\"296\" y1=\"104\" x2=\"296\" y2=\"58\" stroke=\"var(--accent)\" stroke-width=\"2.4\" marker-end=\"url(#arr-e2-acc)\"/>\n  <text x=\"304\" y=\"72\" font-size=\"11\" font-weight=\"700\" fill=\"var(--accent)\" text-anchor=\"start\">v右 (ω 逆时针)</text>\n  <!-- 两段 v×B 均指向 O -->\n  <line x1=\"96\" y1=\"92\" x2=\"132\" y2=\"92\" stroke=\"var(--warn)\" stroke-width=\"2.4\" marker-end=\"url(#arr-e2-warn)\"/>\n  <line x1=\"274\" y1=\"92\" x2=\"164\" y2=\"92\" stroke=\"var(--warn)\" stroke-width=\"2.4\" marker-end=\"url(#arr-e2-warn)\"/>\n  <text x=\"220\" y=\"84\" font-size=\"12\" font-weight=\"700\" fill=\"var(--warn)\" text-anchor=\"middle\">两段 v×B 均指向 O（反向串联）</text>\n  <text x=\"220\" y=\"186\" font-size=\"12\" fill=\"var(--text)\" text-anchor=\"middle\">UA - UB = (UO - UB) - (UO - UA) = ½Bω(b² - a²)</text>\n</svg>",
+            "collapsible": true,
             "default_open": true
           },
-          "prompt": "半径为 $R$ 的无限长圆柱形区域内有垂直纸面向里的均匀磁场，其磁感应强度以恒定变化率 $\\dfrac{dB}{dt} = k > 0$ 均匀增大。在垂直轴线的横截面内放一根长为 $L$ 的直导体棒 $MN$（完全位于磁场内部），已知棒中点到轴心 $O$ 的垂直距离为 $h$。求直导体棒 $MN$ 中的感生电动势大小及方向。",
+          "opening": "这道题最容易在**谁电势高**上绕晕。记住核心招数：**把转轴 $O$ 当成参考零点**，分别写出 $U_O - U_A$ 和 $U_O - U_B$，一相减绝对不会错！",
+          "opening_emoji": "🎯",
           "steps": [
-            "**步骤 1 · 构造辅助闭合回路**：连接轴心 $O$ 与棒两端 $M$、$N$，构成闭合三角形回路 $O \\to M \\to N \\to O$。",
-            "**步骤 2 · 消去半径段积分**：由轴对称性，涡旋电场 $\\vec{E}_i$ 处处沿同心圆切线方向（因 $\\vec{B}$ 入纸增强，由楞次定律 $\\vec{E}_i$ 为**逆时针**方向）。因此沿半径 $OM$ 与 $NO$ 处处有 $\\vec{E}_i \\perp d\\vec{l}$，两段线积分严格为 $0$。",
-            "**步骤 3 · 应用法拉第定律求直棒电动势**：\n$$\n\\varepsilon_{MN} = \\oint_{OMNO} \\vec{E}_i \\cdot d\\vec{l} = S_{\\triangle OMN}\\cdot \\frac{dB}{dt} = \\frac{1}{2} L h k\n$$\n方向沿逆时针绕行方向，即由 **$M$ 指向 $N$**（$N$ 端电势高于 $M$ 端）。"
+            {
+              "emoji": "1️⃣",
+              "board": "**分别判定两段 $\\vec{v}\\times\\vec{B}$ 方向**：\n设棒处于水平位置（$A$ 在左，$B$ 在右），逆时针转动：\n- 右段 $OB$（长 $b=\\frac{3L}{4}$）：$\\vec{v}$ 向上，$\\vec{B}$ 向里 ⇒ $\\vec{v}\\times\\vec{B}$ 向左**指向 $O$**（$O$ 高于 $B$）；\n- 左段 $OA$（长 $a=\\frac{L}{4}$）：$\\vec{v}$ 向下，$\\vec{B}$ 向里 ⇒ $\\vec{v}\\times\\vec{B}$ 向右**指向 $O$**（$O$ 高于 $A$）。",
+              "talk": "先看方向！转轴两边一边往上翘、一边往下压，用右手叉乘一比，发现两边箭头都齐刷刷指向转轴 $O$，说明 $O$ 点是整根棒电势最高的“山顶”。"
+            },
+            {
+              "emoji": "2️⃣",
+              "board": "**微元积分求两段各自电动势**：\n$$U_O - U_A = \\int_0^a B\\omega r\\,dr = \\frac{1}{2}B\\omega a^2 = \\frac{1}{32}B\\omega L^2$$\n$$U_O - U_B = \\int_0^b B\\omega r\\,dr = \\frac{1}{2}B\\omega b^2 = \\frac{9}{32}B\\omega L^2$$",
+              "talk": "既然 $O$ 是山顶，往左走到 $A$ 只需要下很矮一段坡（$\\frac{1}{32}$），往右走到 $B$ 要下很深一段坡（$\\frac{9}{32}$）。"
+            },
+            {
+              "emoji": "3️⃣",
+              "board": "**做差求 $U_A - U_B$**：\n$$U_A - U_B = (U_O - U_B) - (U_O - U_A) = \\frac{9}{32}B\\omega L^2 - \\frac{1}{32}B\\omega L^2 = +\\frac{1}{4}B\\omega L^2$$\n故 $A$ 端电势高于 $B$ 端，$U_A - U_B = +\\dfrac{1}{4}B\\omega L^2$。",
+              "talk": "两式一减，$U_O$ 自动消掉，直接算出 $U_A - U_B = +\\frac{1}{4}B\\omega L^2 > 0$！以转轴 $O$ 做桥梁，符号永远不会搞反。"
+            }
           ],
-          "takeaway": "直棒在圆柱形变化磁场里的感生电动势，一律连圆心做辅助三角形：$|\\varepsilon_{MN}| = \\frac{1}{2} L h \\left|\\frac{dB}{dt}\\right|$，方向顺着 $\\vec{E}_i$ 切向分量。"
+          "check": "代入特例复核：若 $a=0$（$O$ 与 $A$ 重合），则 $U_A - U_B = +\\frac{1}{2}B\\omega L^2 > 0$，与 $O$ 电势最高完全吻合！",
+          "boundaries": "若题目改为**顺时针**转动，则两段 $\\vec{v}\\times\\vec{B}$ 均背离 $O$（$O$ 成为电势最低的“谷底”），最终结果变为 $U_A - U_B = -\\frac{1}{4}B\\omega L^2$。"
         }
       ],
       "exercises": [
         {
-          "id": "u3-ex1",
-          "title": "练习 3 · 无限长螺线管内外的涡旋电场计算",
-          "source_label": "来自用户材料的改写",
-          "prompt": "（改写自 `习题05 Q9`）无限长直通电螺线管的横截面半径 $R = 0.10\\text{ m}$，内部均匀磁场垂直纸面向里，且以 $\\dfrac{dB}{dt} = 0.40\\text{ T/s}$ 的恒定变化率增强。求：（1）螺线管内部距轴线 $r_1 = 0.05\\text{ m}$ 处的涡旋电场强度 $E_1$；（2）螺线管外部距轴线 $r_2 = 0.20\\text{ m}$ 处的涡旋电场强度 $E_2$；（3）两处涡旋电场的方向（顺时针或逆时针）。",
-          "answer": "$E_1 = 0.010\\text{ V/m}$，$E_2 = 0.010\\text{ V/m}$，两处方向均为逆时针。",
-          "solution": "（1）内部 $r_1 = 0.05\\text{ m} < R$：\n$$\nE_1 = \\frac{r_1}{2}\\frac{dB}{dt} = \\frac{0.05}{2}\\times 0.40 = 0.010\\text{ V/m}\n$$\n（2）外部 $r_2 = 0.20\\text{ m} > R$，有效磁通面积为 $\\pi R^2$：\n$$\nE_2 = \\frac{R^2}{2r_2}\\frac{dB}{dt} = \\frac{0.10^2}{2\\times 0.20}\\times 0.40 = 0.010\\text{ V/m}\n$$\n（3）因磁场垂直纸面向里且增强，由楞次定律，涡旋电场激发的感应电流须产生垂直纸面向外的磁场来阻碍增强，故两处涡旋电场方向均为**逆时针**。",
+          "id": "E2",
+          "type": "同构填步题",
+          "source": "新编题（参照《习题 05》19-2 平动斜棒题型）",
+          "title": "练习 2 · 匀强磁场中斜向平动导体棒的开路电压",
+          "prompt": "匀强磁场 $B=0.40\\,\\text{T}$ 方向垂直纸面**向外**。长为 $L=0.50\\,\\text{m}$ 的直导体棒 $MN$ 在纸面内以 $v=4.0\\,\\text{m/s}$ 水平向右匀速平动，棒身 $M\\to N$ 方向与速度 $\\vec{v}$ 的夹角为 $30^\\circ$（$M$ 在左下，$N$ 在右上）。求开路电压 $U_M - U_N$（必须写明正负号）。",
+          "comparison": "考查一般式 $\\mathcal{E}=(\\vec{v}\\times\\vec{B})\\cdot\\vec{L}$ 中的有效投影长度 $L\\sin 30^\\circ$，以及 $\\vec{B}$ 变为**向外**时的高低电势判断。",
+          "hints": [
+            "提示 1：注意磁场方向是垂直纸面**向外**！伸出右手算 $\\vec{v}$（向右）$\\times\\vec{B}$（向外），方向是竖直向上还是竖直向下？",
+            "提示 2：大小用 $|\\mathcal{E}| = B v L \\sin 30^\\circ$，再根据高电势端确定 $U_M - U_N$ 是正还是负。"
+          ],
+          "solution": [
+            "1. **判定方向**：$\\vec{v}$ 水平向右（$+\\hat{i}$），$\\vec{B}$ 垂直纸面向外（$+\\hat{k}$），由右手定则得 $\\vec{v}\\times\\vec{B}$ 竖直向下（$-\\hat{j}$）。",
+            "2. 因为 $M$ 在左下、$N$ 在右上，沿棒身从 $N$ 指向 $M$ 有向下分量，即非静电力 $\\vec{v}\\times\\vec{B}$ 沿棒指向 $M$ 端，故 **$M$ 端电势高于 $N$ 端**（$U_M > U_N$）。",
+            "3. **计算大小**：有效切割长度 $L_\\perp = L\\sin 30^\\circ = 0.25\\,\\text{m}$，故\n$$|\\mathcal{E}| = B v L \\sin 30^\\circ = 0.40\\times 4.0\\times 0.50\\times 0.5 = 0.40\\,\\text{V}$$\n因此开路电压 $U_M - U_N = +0.40\\,\\text{V}$。"
+          ],
           "solution_diagram": {
-            "svg": "<svg viewBox=\"0 0 460 220\" width=\"100%\" role=\"img\" aria-label=\"无限长螺线管内外涡旋电场分布图\"><defs><marker id=\"arr-u3s1\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"var(--accent)\"/></marker></defs><rect x=\"8\" y=\"8\" width=\"444\" height=\"204\" rx=\"12\" fill=\"var(--surface)\" stroke=\"var(--border)\" stroke-width=\"1\"/><circle cx=\"128\" cy=\"112\" r=\"50\" fill=\"var(--accent)\" fill-opacity=\"0.1\" stroke=\"var(--accent)\" stroke-width=\"2\"/><circle cx=\"128\" cy=\"112\" r=\"25\" fill=\"none\" stroke=\"var(--warn)\" stroke-width=\"1.6\" stroke-dasharray=\"4 3\"/><circle cx=\"128\" cy=\"112\" r=\"78\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"1.5\" stroke-dasharray=\"4 3\"/><circle cx=\"128\" cy=\"112\" r=\"3\" fill=\"var(--text)\"/><text x=\"132\" y=\"106\" font-size=\"11\" fill=\"var(--warn)\">r<tspan dy=\"3\" font-size=\"8\">1</tspan></text><text x=\"164\" y=\"92\" font-size=\"11\" fill=\"var(--accent)\">R</text><text x=\"192\" y=\"62\" font-size=\"11\" fill=\"var(--text)\">r<tspan dy=\"3\" font-size=\"8\">2</tspan></text><line x1=\"252\" y1=\"178\" x2=\"432\" y2=\"178\" stroke=\"var(--text)\" stroke-width=\"1.6\" marker-end=\"url(#arr-u3s1)\"/><line x1=\"252\" y1=\"178\" x2=\"252\" y2=\"34\" stroke=\"var(--text)\" stroke-width=\"1.6\" marker-end=\"url(#arr-u3s1)\"/><text x=\"260\" y=\"42\" font-size=\"12\" font-weight=\"700\" fill=\"var(--text)\">E<tspan dy=\"3\" font-size=\"9\">i</tspan>(r)</text><text x=\"424\" y=\"196\" font-size=\"12\" fill=\"var(--text)\">r</text><line x1=\"252\" y1=\"178\" x2=\"316\" y2=\"62\" stroke=\"var(--warn)\" stroke-width=\"2.6\"/><path d=\"M 316 62 Q 348 122 420 152\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"2.6\"/><line x1=\"316\" y1=\"62\" x2=\"316\" y2=\"178\" stroke=\"var(--muted)\" stroke-width=\"1.2\" stroke-dasharray=\"3 3\"/><text x=\"311\" y=\"196\" font-size=\"12\" fill=\"var(--text)\">R</text><text x=\"274\" y=\"104\" font-size=\"11\" fill=\"var(--warn)\">∝ r</text><text x=\"364\" y=\"114\" font-size=\"11\" fill=\"var(--accent)\">∝ 1/r</text></svg>",
-            "caption": "螺线管内外涡旋电场分布与分段曲线"
+            "title": "练习 2 解析示意图",
+            "caption": "B 向外、v 向右 → v×B 向下指向 M，故 UM > UN",
+            "svg": "<svg viewBox=\"0 0 380 200\" width=\"100%\" style=\"max-width:380px;display:block;margin:0 auto\" aria-label=\"练习2 斜向平动导体棒分解示意图\">\n  <defs>\n    <marker id=\"arr-se2-acc\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\">\n      <path d=\"M1,1 L9,5 L1,9 z\" fill=\"var(--accent)\"/>\n    </marker>\n    <marker id=\"arr-se2-warn\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\">\n      <path d=\"M1,1 L9,5 L1,9 z\" fill=\"var(--warn)\"/>\n    </marker>\n  </defs>\n  <!-- B 向外圆点 -->\n  <g fill=\"none\" stroke=\"var(--muted)\" stroke-width=\"1.4\">\n    <circle cx=\"54\" cy=\"44\" r=\"6\"/><circle cx=\"54\" cy=\"44\" r=\"1.8\" fill=\"var(--muted)\"/>\n    <circle cx=\"320\" cy=\"44\" r=\"6\"/><circle cx=\"320\" cy=\"44\" r=\"1.8\" fill=\"var(--muted)\"/>\n  </g>\n  <text x=\"68\" y=\"48\" font-size=\"12\" fill=\"var(--muted)\" text-anchor=\"start\">B 向外 ⊙</text>\n  <!-- 导体棒 MN 与水平成 30° -->\n  <line x1=\"92\" y1=\"150\" x2=\"232\" y2=\"70\" stroke=\"var(--text)\" stroke-width=\"4\" stroke-linecap=\"round\"/>\n  <text x=\"80\" y=\"160\" font-size=\"13\" font-weight=\"700\" fill=\"var(--warn)\" text-anchor=\"end\">M (+)</text>\n  <text x=\"240\" y=\"68\" font-size=\"13\" font-weight=\"700\" fill=\"var(--text)\" text-anchor=\"start\">N (-)</text>\n  <!-- 速度 v 水平向右 -->\n  <line x1=\"162\" y1=\"110\" x2=\"254\" y2=\"110\" stroke=\"var(--accent)\" stroke-width=\"2.6\" marker-end=\"url(#arr-se2-acc)\"/>\n  <text x=\"262\" y=\"114\" font-size=\"13\" font-weight=\"700\" fill=\"var(--accent)\" text-anchor=\"start\">v</text>\n  <!-- 有效投影 L sin30° -->\n  <line x1=\"232\" y1=\"70\" x2=\"232\" y2=\"150\" stroke=\"var(--warn)\" stroke-width=\"2\" stroke-dasharray=\"4 4\"/>\n  <line x1=\"92\" y1=\"150\" x2=\"232\" y2=\"150\" stroke=\"var(--muted)\" stroke-width=\"1.2\" stroke-dasharray=\"3 3\"/>\n  <text x=\"142\" y=\"144\" font-size=\"12\" fill=\"var(--muted)\" text-anchor=\"middle\">30°</text>\n  <!-- v x B 向下 -->\n  <line x1=\"162\" y1=\"114\" x2=\"162\" y2=\"168\" stroke=\"var(--warn)\" stroke-width=\"2.4\" marker-end=\"url(#arr-se2-warn)\"/>\n  <text x=\"170\" y=\"166\" font-size=\"12\" font-weight=\"700\" fill=\"var(--warn)\" text-anchor=\"start\">v×B 向下（指向 M）</text>\n  <text x=\"242\" y=\"142\" font-size=\"12\" fill=\"var(--warn)\" text-anchor=\"start\">L⊥ = L sin30°</text>\n</svg>",
+            "collapsible": true,
+            "default_open": true
+          }
+        },
+        {
+          "id": "E3",
+          "type": "独立变式题",
+          "source": "新编题（参照《习题 05》19-2 转动弯曲导线题型）",
+          "title": "练习 3 · 匀强磁场中绕端点转动的半圆弧金属丝",
+          "prompt": "半径为 $R=0.20\\,\\text{m}$ 的半圆形金属丝 $ACB$ 置于垂直纸面**向里**的匀强磁场 $B=0.50\\,\\text{T}$ 中，现使它绕端点 $A$ 在纸面内以角速度 $\\omega=10\\,\\text{rad/s}$ **顺时针**匀速转动。求两端间的开路电压 $U_A - U_B$（明确正负号）。",
+          "comparison": "把直棒换成半圆弧，且改为顺时针转动——检验你是否敢用匀强磁场等效直弦法，并把电势正负号判准。",
+          "hints": [
+            "提示 1：在匀强磁场中，绕端点 $A$ 转动的半圆弧 $ACB$ 等效于连接首尾的直弦 $AB$（长度 $L = 2R$）。",
+            "提示 2：把直径 $AB$ 放在水平位置（$A$ 在左、$B$ 在右），顺时针转动时 $B$ 点速度向下，用 $\\vec{v}\\times\\vec{B}$ 判出 $A$ 和 $B$ 谁电势高。"
+          ],
+          "solution": [
+            "1. **等效直弦法**：因磁场匀强，将半圆弧 $ACB$ 与直弦 $AB$ 组成闭合回路绕 $A$ 转动时磁通量恒定，故 $\\mathcal{E}_{ACB} = \\mathcal{E}_{AB}$，等效直棒长度 $L = 2R = 0.40\\,\\text{m}$。",
+            "2. **计算大小**：\n$$|\\mathcal{E}| = \\frac{1}{2}B\\omega L^2 = \\frac{1}{2}B\\omega (2R)^2 = 2B\\omega R^2 = 2\\times 0.50\\times 10\\times (0.20)^2 = 0.40\\,\\text{V}$$",
+            "3. **判定电势高低**：设 $AB$ 水平（$A$ 在左、$B$ 在右），顺时针转动时棒上各点速度 $\\vec{v}$ 竖直向下，$\\vec{B}$ 垂直纸面向里，由右手定则 $\\vec{v}\\times\\vec{B}$ 水平向右**指向 $B$ 端**。故 $B$ 端电势高于 $A$ 端，即 $U_A - U_B = -0.40\\,\\text{V}$。"
+          ],
+          "solution_diagram": {
+            "title": "练习 3 解析示意图",
+            "caption": "等效直弦 AB 长 2R；顺时针转动时 v×B 指向 B，故 UA - UB < 0",
+            "svg": "<svg viewBox=\"0 0 380 200\" width=\"100%\" style=\"max-width:380px;display:block;margin:0 auto\" aria-label=\"练习3 绕端点转动半圆弧等效弦示意图\">\n  <defs>\n    <marker id=\"arr-se3-acc\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\">\n      <path d=\"M1,1 L9,5 L1,9 z\" fill=\"var(--accent)\"/>\n    </marker>\n    <marker id=\"arr-se3-warn\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\">\n      <path d=\"M1,1 L9,5 L1,9 z\" fill=\"var(--warn)\"/>\n    </marker>\n  </defs>\n  <!-- B 向里 × -->\n  <g stroke=\"var(--muted)\" stroke-width=\"1.4\" opacity=\"0.65\">\n    <path d=\"M52,38 L60,46 M60,38 L52,46\"/>\n    <path d=\"M320,38 L328,46 M328,38 L320,46\"/>\n  </g>\n  <text x=\"68\" y=\"46\" font-size=\"12\" fill=\"var(--muted)\" text-anchor=\"start\">B 向里 ×</text>\n  <!-- 半圆弧 ACB -->\n  <path d=\"M 96 126 A 70 70 0 0 1 236 126\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"3.2\"/>\n  <line x1=\"96\" y1=\"126\" x2=\"236\" y2=\"126\" stroke=\"var(--warn)\" stroke-width=\"2.2\" stroke-dasharray=\"5 4\"/>\n  <circle cx=\"96\" cy=\"126\" r=\"5\" fill=\"var(--text)\"/>\n  <circle cx=\"236\" cy=\"126\" r=\"4.5\" fill=\"var(--warn)\"/>\n  <text x=\"86\" y=\"142\" font-size=\"13\" font-weight=\"700\" fill=\"var(--text)\" text-anchor=\"end\">A（轴 -）</text>\n  <text x=\"244\" y=\"142\" font-size=\"13\" font-weight=\"700\" fill=\"var(--warn)\" text-anchor=\"start\">B (+)</text>\n  <text x=\"166\" y=\"48\" font-size=\"12\" fill=\"var(--accent)\" text-anchor=\"middle\">半圆弧 C（半径 R）</text>\n  <!-- 顺时针速度箭头 -->\n  <line x1=\"236\" y1=\"130\" x2=\"236\" y2=\"174\" stroke=\"var(--accent)\" stroke-width=\"2.4\" marker-end=\"url(#arr-se3-acc)\"/>\n  <text x=\"246\" y=\"168\" font-size=\"12\" fill=\"var(--accent)\" text-anchor=\"start\">vB（顺时针 ω）</text>\n  <!-- v×B 指向 B -->\n  <line x1=\"130\" y1=\"112\" x2=\"210\" y2=\"112\" stroke=\"var(--warn)\" stroke-width=\"2.4\" marker-end=\"url(#arr-se3-warn)\"/>\n  <text x=\"170\" y=\"104\" font-size=\"12\" font-weight=\"700\" fill=\"var(--warn)\" text-anchor=\"middle\">v×B 指向 B（L=2R）</text>\n</svg>",
+            "collapsible": true,
+            "default_open": true
           }
         }
       ]
@@ -617,35 +720,59 @@
   ],
   "mixed_exercises": [
     {
-      "id": "m-ex1",
-      "title": "期末压轴 1（10 分）· 变电流长直导线旁的直角三角形线框",
-      "source_label": "来自用户材料的改写",
-      "prompt": "（改写自 `2022级A卷 Q23`，10 分）无限长直导线 $AB$ 中通有沿导线向上的电流 $I(t)$，且以 $\\dfrac{dI}{dt} = 2.0\\text{ A/s}$ 的恒定变化率均匀增长。在导线右侧同一平面内放置一个直角三角形线框 $CDE$：直角顶点为 $C$，直角边 $CD$ 平行于导线、长为 $b = 0.20\\text{ m}$ 且距导线 $d = 0.10\\text{ m}$，另一直角边 $CE$ 垂直于导线向右延伸、长为 $a = 0.10\\text{ m}$。已知 $\\mu_0 = 4\\pi \\times 10^{-7}\\text{ T}\\cdot\\text{m/A}$，$\\ln 2 \\approx 0.693$。求：（1）任意时刻穿过线框 $CDE$ 的磁通量 $\\Phi_m$ 表达式；（2）线框中产生的感应电动势大小及感应电流方向（顺时针或逆时针）。",
-      "answer": "$\\Phi_m = \\dfrac{\\mu_0 I b}{2\\pi}\\left[\\dfrac{d+a}{a}\\ln\\dfrac{d+a}{d} - 1\\right]$；$\\varepsilon \\approx 3.09 \\times 10^{-8}\\text{ V}$，逆时针方向。",
-      "solution": "（1）在导线右侧取距导线 $x$ 处、宽 $dx$ 的竖直细长面元（$d \\le x \\le d+a$）。由相似三角形关系，细条高度为：\n$$\nl(x) = b\\cdot\\frac{d + a - x}{a}\n$$\n该处磁感应强度 $B(x) = \\dfrac{\\mu_0 I}{2\\pi x}$（垂直纸面向里），故穿过线框的总磁通量为：\n$$\n\\Phi_m = \\int_d^{d+a} \\frac{\\mu_0 I}{2\\pi x}\\cdot b\\frac{d+a-x}{a}\\,dx = \\frac{\\mu_0 I b}{2\\pi a}\\int_d^{d+a}\\left(\\frac{d+a}{x} - 1\\right)dx = \\frac{\\mu_0 I b}{2\\pi}\\left[\\frac{d+a}{a}\\ln\\frac{d+a}{d} - 1\\right]\n$$\n（2）对时间求导得感应电动势大小：\n$$\n\\varepsilon = \\left|\\frac{d\\Phi_m}{dt}\\right| = \\frac{\\mu_0 b}{2\\pi}\\left(\\frac{d+a}{a}\\ln\\frac{d+a}{d} - 1\\right)\\frac{dI}{dt}\n$$\n代入 $d = 0.10\\text{ m}$、$a = 0.10\\text{ m}$、$b = 0.20\\text{ m}$、$\\frac{dI}{dt} = 2.0\\text{ A/s}$：\n$$\n\\varepsilon = \\frac{4\\pi\\times 10^{-7}\\times 0.20}{2\\pi}\\left(2\\ln 2 - 1\\right)\\times 2.0 = 8.0\\times 10^{-8}\\times (1.386 - 1) \\approx 3.09 \\times 10^{-8}\\text{ V}\n$$\n因向里磁通量随 $I$ 增大而增强，由楞次定律，感应电流方向为**逆时针**。",
+      "id": "M1",
+      "type": "跨单元综合题",
+      "source": "新编题（K12 楞次定律 + K13 动生电动势 + K10 安培力平衡）",
+      "title": "混合题 1 · 倾斜导轨上导体棒的动生电动势与最大稳态速度",
+      "prompt": "倾角 $\\theta=30^\\circ$ 的光滑平行长直金属导轨间距 $L=0.50\\,\\text{m}$，顶端接一阻值 $R=2.0\\,\\Omega$ 的定值电阻（导轨与金属棒电阻不计）。整个装置置于垂直导轨平面向上的匀强磁场 $B=1.0\\,\\text{T}$ 中。质量 $m=0.10\\,\\text{kg}$ 的导体棒垂直导轨放置并由静止释放（取 $g=10\\,\\text{m/s}^2$）。求：\n(1) 棒下滑速度为 $v$ 时，感应电动势 $\\mathcal{E}$ 与所受安培力 $F_A$ 的表达式及安培力方向；\n(2) 棒下滑能达到的最大稳定速度 $v_m$。",
+      "comparison": "把今天的动生电动势与前几天的安培力串联起来，是期末中档计算题的经典套路。",
+      "hints": [
+        "提示 1：$\\mathcal{E}=BLv$，$I=\\mathcal{E}/R$，$F_A=BIL=\\frac{B^2 L^2 v}{R}$，由楞次定律“来拒去留”可知安培力必阻碍下滑（沿导轨向上）。",
+        "提示 2：加速度为 $0$ 时达到最大速度，即 $mg\\sin\\theta = F_A$。"
+      ],
+      "solution": [
+        "1. 棒以速度 $v$ 沿导轨下滑切割磁感线，动生电动势 $\\mathcal{E} = BLv$，闭合回路电流 $I = \\frac{\\mathcal{E}}{R} = \\frac{BLv}{R}$。",
+        "2. 所受安培力大小 $F_A = BIL = \\frac{B^2 L^2 v}{R}$；由楞次定律（阻碍相对运动），安培力方向**沿导轨向上**。",
+        "3. 当安培力与重力沿斜面分力平衡时，加速度 $a=0$，速度达最大值 $v_m$：\n$$mg\\sin\\theta = \\frac{B^2 L^2 v_m}{R} \\implies v_m = \\frac{mgR\\sin\\theta}{B^2 L^2} = \\frac{0.10\\times 10\\times 2.0\\times 0.5}{1.0^2\\times 0.50^2} = 4.0\\,\\text{m/s}$$"
+      ],
       "solution_diagram": {
-        "svg": "<svg viewBox=\"0 0 460 230\" width=\"100%\" role=\"img\" aria-label=\"长直导线旁直角三角形线框磁通积分示意图\"><defs><marker id=\"arr-mix1\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"var(--accent)\"/></marker></defs><rect x=\"8\" y=\"8\" width=\"444\" height=\"214\" rx=\"12\" fill=\"var(--surface)\" stroke=\"var(--border)\" stroke-width=\"1\"/><line x1=\"86\" y1=\"24\" x2=\"86\" y2=\"202\" stroke=\"var(--accent)\" stroke-width=\"3\"/><line x1=\"86\" y1=\"120\" x2=\"86\" y2=\"56\" stroke=\"var(--accent)\" stroke-width=\"3\" marker-end=\"url(#arr-mix1)\"/><text x=\"58\" y=\"64\" font-size=\"14\" font-weight=\"700\" fill=\"var(--accent)\">I(t)</text><text x=\"54\" y=\"42\" font-size=\"12\" fill=\"var(--muted)\">A</text><text x=\"54\" y=\"196\" font-size=\"12\" fill=\"var(--muted)\">B</text><polygon points=\"176,174 176,54 316,174\" fill=\"var(--accent)\" fill-opacity=\"0.08\" stroke=\"var(--text)\" stroke-width=\"2.6\"/><rect x=\"232\" y=\"102\" width=\"16\" height=\"72\" fill=\"var(--warn)\" fill-opacity=\"0.35\" stroke=\"var(--warn)\" stroke-width=\"1.4\"/><text x=\"160\" y=\"182\" font-size=\"13\" font-weight=\"700\" fill=\"var(--text)\">C</text><text x=\"160\" y=\"54\" font-size=\"13\" font-weight=\"700\" fill=\"var(--text)\">D</text><text x=\"322\" y=\"182\" font-size=\"13\" font-weight=\"700\" fill=\"var(--text)\">E</text><text x=\"234\" y=\"94\" font-size=\"12\" font-weight=\"700\" fill=\"var(--warn)\">l(x)</text><text x=\"232\" y=\"194\" font-size=\"12\" font-weight=\"700\" fill=\"var(--warn)\">dx</text><line x1=\"86\" y1=\"174\" x2=\"176\" y2=\"174\" stroke=\"var(--muted)\" stroke-width=\"1.2\" stroke-dasharray=\"4 3\"/><text x=\"126\" y=\"168\" font-size=\"12\" fill=\"var(--text)\">d</text><text x=\"156\" y=\"118\" font-size=\"12\" fill=\"var(--text)\">b</text><text x=\"242\" y=\"210\" font-size=\"12\" fill=\"var(--text)\">a</text><text x=\"280\" y=\"72\" font-size=\"12\" fill=\"var(--text)\">由相似三角形：</text><text x=\"280\" y=\"92\" font-size=\"12\" font-weight=\"700\" fill=\"var(--warn)\">l(x) = b·(d+a-x)/a</text><text x=\"280\" y=\"114\" font-size=\"12\" fill=\"var(--accent)\">B 垂直入纸增强 ⇒ I<tspan dy=\"3\" font-size=\"9\">感</tspan> 逆时针</text></svg>",
-        "caption": "直角三角形线框竖直微元积分与相似比示意"
+        "title": "混合题 1 侧视受力平衡图",
+        "caption": "达到稳态速度 vm 时，沿导轨向上的安培力恰好平衡 mg sinθ",
+        "svg": "<svg viewBox=\"0 0 400 210\" width=\"100%\" style=\"max-width:400px;display:block;margin:0 auto\" aria-label=\"混合题1 倾斜导轨导体棒受力平衡示意图\">\n  <defs>\n    <marker id=\"arr-m1-acc\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\">\n      <path d=\"M1,1 L9,5 L1,9 z\" fill=\"var(--accent)\"/>\n    </marker>\n    <marker id=\"arr-m1-warn\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\">\n      <path d=\"M1,1 L9,5 L1,9 z\" fill=\"var(--warn)\"/>\n    </marker>\n  </defs>\n  <!-- 斜面侧视 -->\n  <line x1=\"56\" y1=\"168\" x2=\"344\" y2=\"168\" stroke=\"var(--muted)\" stroke-width=\"1.5\"/>\n  <line x1=\"76\" y1=\"168\" x2=\"316\" y2=\"48\" stroke=\"var(--text)\" stroke-width=\"2.6\"/>\n  <text x=\"116\" y=\"162\" font-size=\"12\" fill=\"var(--muted)\" text-anchor=\"start\">θ = 30°</text>\n  <!-- 导体棒截面 -->\n  <circle cx=\"196\" cy=\"108\" r=\"9\" fill=\"var(--accent)\" fill-opacity=\"0.25\" stroke=\"var(--accent)\" stroke-width=\"2.4\"/>\n  <!-- 沿斜面下滑分力 mg sinθ -->\n  <line x1=\"188\" y1=\"112\" x2=\"130\" y2=\"141\" stroke=\"var(--text)\" stroke-width=\"2.4\" marker-end=\"url(#arr-m1-acc)\"/>\n  <text x=\"124\" y=\"132\" font-size=\"12\" font-weight=\"700\" fill=\"var(--text)\" text-anchor=\"end\">mg sinθ</text>\n  <!-- 沿斜面向上安培力 FA -->\n  <line x1=\"204\" y1=\"104\" x2=\"262\" y2=\"75\" stroke=\"var(--warn)\" stroke-width=\"2.6\" marker-end=\"url(#arr-m1-warn)\"/>\n  <text x=\"268\" y=\"88\" font-size=\"12\" font-weight=\"700\" fill=\"var(--warn)\" text-anchor=\"start\">FA = B²L²v/R</text>\n  <!-- 垂直斜面向上 B -->\n  <line x1=\"166\" y1=\"74\" x2=\"146\" y2=\"34\" stroke=\"var(--accent)\" stroke-width=\"2\" marker-end=\"url(#arr-m1-acc)\"/>\n  <text x=\"136\" y=\"40\" font-size=\"12\" font-weight=\"700\" fill=\"var(--accent)\" text-anchor=\"end\">B 垂直导轨向上</text>\n  <text x=\"200\" y=\"192\" font-size=\"12\" fill=\"var(--muted)\" text-anchor=\"middle\">稳态平衡：mg sinθ = B²L²vm / R  ⇒  vm = 4.0 m/s</text>\n</svg>",
+        "collapsible": true,
+        "default_open": true
       }
     },
     {
-      "id": "m-ex2",
-      "title": "期末压轴 2（10 分）· 动生与感生双机制同框：变电流旁平动矩形框",
-      "source_label": "新编题",
-      "prompt": "无限长直导线通有向上随时间变化的电流 $I(t) = I_0 + kt$（$I_0, k > 0$）。导线右侧共面放置一矩形线框，高为 $b$（平行于导线）、宽为 $a$（垂直于导线）。$t=0$ 时线框左边距导线 $x_0$，此后线框以恒定速度 $v$ 水平向右远离导线平动。求 $t$ 时刻线框中的总感应电动势 $\\varepsilon(t)$（规定逆时针为正方向），并指出哪一项是感生电动势、哪一项是动生电动势。",
-      "answer": "$\\varepsilon(t) = \\dfrac{\\mu_0 k b}{2\\pi}\\ln\\dfrac{x_0+vt+a}{x_0+vt} - \\dfrac{\\mu_0 (I_0+kt) b v}{2\\pi}\\left(\\dfrac{1}{x_0+vt} - \\dfrac{1}{x_0+vt+a}\\right)$。",
-      "solution": "设 $t$ 时刻线框左边距导线 $x(t) = x_0 + vt$，穿过线框垂直入纸的磁通量为：\n$$\n\\Phi_m(t) = \\int_{x(t)}^{x(t)+a} \\frac{\\mu_0 I(t)}{2\\pi r} b\\,dr = \\frac{\\mu_0 b}{2\\pi} I(t) \\ln\\frac{x(t)+a}{x(t)}\n$$\n按法拉第定律，取垂直入纸为法线正方向（对应顺时针绕行），则逆时针方向为正的感应电动势为 $\\varepsilon(t) = +\\frac{d\\Phi_m}{dt}$（由全导数法则展开为两项）：\n$$\n\\varepsilon(t) = \\underbrace{\\frac{\\mu_0 b}{2\\pi}\\frac{dI}{dt}\\ln\\frac{x+a}{x}}_{\\text{感生电动势（逆时针）}} + \\underbrace{\\frac{\\mu_0 b I(t)}{2\\pi}\\left(\\frac{1}{x+a} - \\frac{1}{x}\\right)v}_{\\text{动生电动势（顺时针，为负）}}\n$$\n代入 $I(t)=I_0+kt$、$\\frac{dI}{dt}=k$、$x=x_0+vt$ 得：\n$$\n\\varepsilon(t) = \\frac{\\mu_0 k b}{2\\pi}\\ln\\frac{x_0+vt+a}{x_0+vt} - \\frac{\\mu_0 (I_0+kt) b v}{2\\pi}\\left(\\frac{1}{x_0+vt} - \\frac{1}{x_0+vt+a}\\right)\n$$\n物理意义自检：第一项由电流增长引起，阻碍入纸磁通增加故为逆时针（正）；第二项由线框右移远离引起，阻碍入纸磁通减少故为顺时针（负）。两者方向相反！",
+      "id": "M2",
+      "type": "跨单元综合题",
+      "source": "改编自《习题 05》法拉第圆盘发电机模型（K12 + K13）",
+      "title": "混合题 2 · 法拉第圆盘发电机的电动势、电流方向与电量",
+      "prompt": "半径 $R=0.20\\,\\text{m}$ 的金属圆盘置于垂直盘面**向里**的匀强磁场 $B=0.50\\,\\text{T}$ 中，绕中心轴 $O$ 以角速度 $\\omega=20\\,\\text{rad/s}$ **逆时针**匀速转动。用电刷分别接触圆心 $O$ 和边缘 $P$，外接电阻 $R_{\\text{外}}=1.0\\,\\Omega$（圆盘及导线内阻不计）。求：\n(1) 圆心 $O$ 与边缘 $P$ 哪端电势高？开路电动势 $\\mathcal{E}$ 多大？\n(2) 外电阻中的电流大小、方向（$O\\to P$ 还是 $P\\to O$），以及 $10\\,\\text{s}$ 内通过外电阻的总电荷量 $q$。",
+      "comparison": "圆盘可看成无数根并联的转动辐条，把转动棒公式和直流外电路闭合起来，注意区分**电源内部**与**外电路**的电流方向！",
+      "hints": [
+        "提示 1：取一根水平向右的辐条 $OP$，逆时针转动时速度向上，$\\vec{B}$ 向里，先判圆盘内部 $\\vec{v}\\times\\vec{B}$ 指向 $O$ 还是 $P$。",
+        "提示 2：电动势等于单根辐条电动势 $\\mathcal{E} = \\frac{1}{2}B\\omega R^2$；外电路电流从高电势端流向低电势端。"
+      ],
+      "solution": [
+        "1. 把金属圆盘视作无数根长 $R$ 的转动辐条并联。取向右辐条 $OP$，逆时针转动时线速度 $\\vec{v}$ 向上，$\\vec{B}$ 向里，故 $\\vec{v}\\times\\vec{B}$ 向左**指向圆心 $O$**。圆盘相当于电源内部，因此**圆心 $O$ 电势高于边缘 $P$**。",
+        "2. 开路电动势：\n$$\\mathcal{E} = \\frac{1}{2}B\\omega R^2 = \\frac{1}{2}\\times 0.50\\times 20\\times (0.20)^2 = 0.20\\,\\text{V}$$",
+        "3. 接通外电阻后，外电路电流从高电势 $O$ 经 $R_{\\text{外}}$ 流向低电势 $P$（**$O \\to P$**），大小 $I = \\frac{\\mathcal{E}}{R_{\\text{外}}} = \\frac{0.20}{1.0} = 0.20\\,\\text{A}$。$10\\,\\text{s}$ 内通过外电阻的总电荷量 $q = I t = 0.20\\times 10 = 2.0\\,\\text{C}$。"
+      ],
       "solution_diagram": {
-        "svg": "<svg viewBox=\"0 0 460 220\" width=\"100%\" role=\"img\" aria-label=\"变电流长直导线旁平动矩形线框示意图\"><defs><marker id=\"arr-mix2\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"var(--accent)\"/></marker><marker id=\"arr-mix2-w\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"var(--warn)\"/></marker></defs><rect x=\"8\" y=\"8\" width=\"444\" height=\"204\" rx=\"12\" fill=\"var(--surface)\" stroke=\"var(--border)\" stroke-width=\"1\"/><line x1=\"78\" y1=\"24\" x2=\"78\" y2=\"196\" stroke=\"var(--accent)\" stroke-width=\"3\"/><line x1=\"78\" y1=\"115\" x2=\"78\" y2=\"52\" stroke=\"var(--accent)\" stroke-width=\"3\" marker-end=\"url(#arr-mix2)\"/><text x=\"26\" y=\"66\" font-size=\"13\" font-weight=\"700\" fill=\"var(--accent)\">I(t)=I<tspan dy=\"3\" font-size=\"9\">0</tspan>+kt</text><rect x=\"184\" y=\"62\" width=\"110\" height=\"96\" fill=\"var(--accent)\" fill-opacity=\"0.08\" stroke=\"var(--text)\" stroke-width=\"2.6\"/><text x=\"234\" y=\"54\" font-size=\"12\" fill=\"var(--text)\">a</text><text x=\"170\" y=\"114\" font-size=\"12\" fill=\"var(--text)\">b</text><line x1=\"294\" y1=\"110\" x2=\"352\" y2=\"110\" stroke=\"var(--warn)\" stroke-width=\"2.5\" marker-end=\"url(#arr-mix2-w)\"/><text x=\"358\" y=\"114\" font-size=\"13\" font-weight=\"700\" fill=\"var(--warn)\">v</text><line x1=\"78\" y1=\"176\" x2=\"184\" y2=\"176\" stroke=\"var(--muted)\" stroke-width=\"1.3\" stroke-dasharray=\"4 3\"/><text x=\"102\" y=\"194\" font-size=\"12\" fill=\"var(--text)\">x(t) = x<tspan dy=\"3\" font-size=\"9\">0</tspan> + vt</text><text x=\"314\" y=\"76\" font-size=\"12\" fill=\"var(--accent)\">感生：I 增大 (反抗)</text><text x=\"314\" y=\"152\" font-size=\"12\" fill=\"var(--warn)\">动生：远离减弱 (补偿)</text></svg>",
-        "caption": "动生与感生双机制叠加示意（方向相反，全导数一步到位）"
+        "title": "混合题 2 法拉第圆盘与外电路示意图",
+        "caption": "圆盘内部 v×B 指向圆心 O（正极），外电路电流从 O 流经 R外 回到 P",
+        "svg": "<svg viewBox=\"0 0 400 210\" width=\"100%\" style=\"max-width:400px;display:block;margin:0 auto\" aria-label=\"混合题2 法拉第圆盘发电机与外电路示意图\">\n  <defs>\n    <marker id=\"arr-m2-acc\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\">\n      <path d=\"M1,1 L9,5 L1,9 z\" fill=\"var(--accent)\"/>\n    </marker>\n    <marker id=\"arr-m2-warn\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\">\n      <path d=\"M1,1 L9,5 L1,9 z\" fill=\"var(--warn)\"/>\n    </marker>\n  </defs>\n  <!-- 金属圆盘 -->\n  <circle cx=\"136\" cy=\"108\" r=\"64\" fill=\"var(--accent)\" fill-opacity=\"0.1\" stroke=\"var(--accent)\" stroke-width=\"2.6\"/>\n  <circle cx=\"136\" cy=\"108\" r=\"4.5\" fill=\"var(--warn)\"/>\n  <text x=\"126\" y=\"102\" font-size=\"12\" font-weight=\"700\" fill=\"var(--warn)\" text-anchor=\"end\">O (+)</text>\n  <!-- 辐条 OP -->\n  <line x1=\"136\" y1=\"108\" x2=\"200\" y2=\"108\" stroke=\"var(--warn)\" stroke-width=\"2.6\" stroke-dasharray=\"4 3\"/>\n  <text x=\"206\" y=\"102\" font-size=\"12\" font-weight=\"700\" fill=\"var(--text)\" text-anchor=\"start\">P (-)</text>\n  <!-- v×B 指向 O -->\n  <line x1=\"184\" y1=\"120\" x2=\"148\" y2=\"120\" stroke=\"var(--warn)\" stroke-width=\"2.2\" marker-end=\"url(#arr-m2-warn)\"/>\n  <text x=\"166\" y=\"136\" font-size=\"11\" fill=\"var(--warn)\" text-anchor=\"middle\">v×B</text>\n  <!-- 逆时针 ω -->\n  <path d=\"M 184 62 A 66 66 0 0 0 144 44\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"2\" marker-end=\"url(#arr-m2-acc)\"/>\n  <text x=\"174\" y=\"42\" font-size=\"12\" font-weight=\"700\" fill=\"var(--accent)\" text-anchor=\"start\">ω 逆时针 (B 向里 ×)</text>\n  <!-- 外电路电阻 -->\n  <polyline points=\"136,108 136,184 328,184 328,108 200,108\" fill=\"none\" stroke=\"var(--text)\" stroke-width=\"2\"/>\n  <rect x=\"314\" y=\"128\" width=\"28\" height=\"36\" rx=\"4\" fill=\"var(--surface)\" stroke=\"var(--text)\" stroke-width=\"2\"/>\n  <text x=\"352\" y=\"150\" font-size=\"12\" font-weight=\"700\" fill=\"var(--text)\" text-anchor=\"start\">R外</text>\n  <!-- 外电路电流方向 O→下→右→上→P -->\n  <line x1=\"210\" y1=\"184\" x2=\"262\" y2=\"184\" stroke=\"var(--accent)\" stroke-width=\"2.6\" marker-end=\"url(#arr-m2-acc)\"/>\n  <text x=\"236\" y=\"176\" font-size=\"12\" font-weight=\"700\" fill=\"var(--accent)\" text-anchor=\"middle\">外电路电流 I</text>\n</svg>",
+        "collapsible": true,
+        "default_open": true
       }
     }
   ],
   "review_points": [
-    "**D013 三把防错锁**：平面夹角 $\\alpha \\Rightarrow M=p_mB\\cos\\alpha$；非均匀电流 $j=kr$ 必须积分 $I_{\\text{内}}$ 且别漏 $\\mu_0$；同轴外导体验零 $H(R_3)=0$ 与 $\\vec{M}=(\\mu_r-1)\\vec{H}$。",
-    "**法拉第与感应电荷**：$\\varepsilon_i = -N\\dfrac{d\\Phi_m}{dt}$；$\\Delta q = \\dfrac{N|\\Delta\\Phi_m|}{R}$ 只看始末磁通变化量，与快慢无关。",
-    "**动生电动势**：$\\varepsilon = \\int (\\vec{v}\\times\\vec{B})\\cdot d\\vec{l}$，电源内部 $\\vec{v}\\times\\vec{B}$ 指向高电势；直导线旁平动出 $\\ln(r_2/r_1)$；绕轴转动任意折线直接用等效半径差 $\\dfrac{1}{2}B\\omega|r_b^2 - r_a^2|$。",
-    "**感生与涡旋电场**：非保守场无电势；圆柱形变化磁场内 $E_i=\\dfrac{r}{2}\\left|\\dfrac{dB}{dt}\\right|$、外 $E_i=\\dfrac{R^2}{2r}\\left|\\dfrac{dB}{dt}\\right|$；直棒感生连圆心用辅助三角形 $S_{\\triangle}\\left|\\dfrac{dB}{dt}\\right|$。",
-    "**动生 + 感生同框**：先写出含 $I(t)$ 和 $x(t)$ 的磁通量 $\\Phi_m(t)$，再对时间求全导数 $\\dfrac{d\\Phi_m}{dt}$，一步拿到总电动势并自然拆出两项。"
+    "【D013 三把防错锁】p_m = NIS 不含 B（平面角用 cos）；非均匀 j(r) 必积分且写完 B 查 μ₀；M = (μ_r - 1)H 不含 μ₀，外导体代 R₃ 验归零。",
+    "【法拉第定律与楞次定律】ℰ = -N dΦm/dt，先用右手螺旋定 L 与 n̂ 算代数值，再用楞次定律「增反减同」双保险核对方向。",
+    "【感应电量铁律】q = N|ΔΦm|/R = |ΔΨ|/R，只看始末磁通差、不看快慢；切忌对 Ψ 再重复乘 N；翻转 180° 时 |ΔΦm| = 2BS。",
+    "【动生电动势与高电势】导体棒是电源内部，v×B 指向高电势正极；平动斜棒取垂直速度投影 L⊥ = L sinα。",
+    "【转动导体棒速记】绕端点 ½BωL²，偏心转动反向串联用平方差 ½Bω|b² - a²|（绕中点归零），匀强磁场弯曲导线直接连首尾直弦。"
   ]
 }
