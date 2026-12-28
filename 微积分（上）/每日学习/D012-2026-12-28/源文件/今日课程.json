@@ -1,0 +1,706 @@
+{
+  "kind": "day",
+  "doc_id": "calc-d012",
+  "title": "D012：定积分定义、对称性估值与含参变限积分求导",
+  "date": "2026-12-28",
+  "mode": "复习模式（P3 积分阶段 · 第 4 天）",
+  "duration": "90–120 分钟",
+  "goals": [
+    "3 分钟复测 D011 两类根式首步选法（ERR-26 一步三角代换 vs ERR-27 线性分子先拆项），顺手固化对数加绝对值习惯",
+    "打通定积分定义求数列和式极限的三步流水线，掌握对称区间奇偶性、半圆几何面积秒算与积分第一中值定理（K19）",
+    "彻底攻克华工冲 90+ 必考重头戏：复合变限积分求导、被积函数含外变量 x 的换元/拆项以及变限积分 + 洛必达极限（K20）",
+    "独立完成 5 道分层与真题同源练习（覆盖 2019–2024 华工期末高频模型），零直接对内层 x 误求导"
+  ],
+  "prerequisites": [
+    "K07 复合函数链式求导法则",
+    "K11 洛必达法则与导数定义",
+    "K16–K18 不定积分换元与基础积分表"
+  ],
+  "completion_criteria": "U0 错题热身 2 题全对，独立完成 Q1–Q3 与 M1–M2，确保含外变量 x 的变限积分 100% 先移出/换元再求导；同步练习册抽刷和式极限 2 题 + 变限积分求导/极限 4 题。",
+  "links": {
+    "knowledge": "../../知识清单.html",
+    "plan": "../../备考计划.html",
+    "errors": "../../错题本.html",
+    "prev_day": "../D011-2026-12-27/今日课程.html"
+  },
+  "preferences": {
+    "theme": "light",
+    "palette": "parchment",
+    "idle_remind_min": 3,
+    "idle_remind_continuous": true,
+    "sound_presets": {
+      "idle": "radar"
+    }
+  },
+  "map": {
+    "title": "D012 · 3 步通关路线",
+    "steps": [
+      {
+        "title": "错题热身（ERR-26～27）",
+        "detail": "3 分钟焊死根式分式首步选法，告别绕路与丢分支"
+      },
+      {
+        "title": "定积分定义与对称速算（K19）",
+        "detail": "和式极限提 1/n 流水线 + 奇偶/半圆几何秒算 + 估值中值"
+      },
+      {
+        "title": "含参变限积分与洛必达（K20）",
+        "detail": "复合上下限求导 + 请外变量 x 出门三招 + 真题综合 M1/M2"
+      }
+    ]
+  },
+  "intro_dialogue": [
+    {
+      "role": "teacher",
+      "emoji": "👋",
+      "text": "欢迎进入第 5 章定积分！昨天 D011 批改非常漂亮，有理分式和万能代换已经完全打通（K18 直接晋级已掌握），连最容易漏的 +C 也全带齐了。",
+      "cta": "今天重点攻什么？"
+    },
+    {
+      "role": "teacher",
+      "emoji": "🎯",
+      "text": "今天是冲 90+ 的**超级提分日**！先用 3 分钟把昨天两道根式选法小坑（ERR-26、ERR-27）焊死，然后直奔第 5 章两大高频考点：**和式极限/对称性几何秒算**，以及华工几乎年年考的**含参变限积分求导与极限**。"
+    }
+  ],
+  "units": [
+    {
+      "id": "U0",
+      "title": "单元 0：错题热身——3 分钟焊死根式首步选法（ERR-26～27）",
+      "explanation": [
+        {
+          "title": "同样带根号，什么时候拆项？什么时候一步三角代换？",
+          "board": [
+            {
+              "label": "ERR-27 · 分子线性 / 分母单一根号 → 先拆项",
+              "content": "$$\\int \\frac{Ax+B}{\\sqrt{a^2-b^2x^2}}\\,dx = B\\int \\frac{dx}{\\sqrt{a^2-b^2x^2}} + A\\int \\frac{x\\,dx}{\\sqrt{a^2-b^2x^2}}$$\n常数项直接出 ==$\\arcsin$==，$x$ 项直接凑 ==$d(a^2-b^2x^2)$==，**无需三角代换**。",
+              "step": 1,
+              "accent": true
+            },
+            {
+              "label": "ERR-26 · 分母含 x ± √(a²-x²) 拆不开 → 一步三角代换",
+              "content": "直接令 ==$x = a\\sin t$==（$t\\in\\left(-\\frac{\\pi}{2},\\frac{\\pi}{2}\\right)$），天然保证 $\\sqrt{a^2-x^2}=a\\cos t\\ge 0$ 覆盖整个 $(-a,a)$。\n严禁先令 $t=\\sqrt{a^2-x^2}$ 再反解 $x=\\sqrt{a^2-t^2}$（会丢失 $x<0$ 分支！）。",
+              "step": 2
+            },
+            {
+              "label": "Q1 / Q3 小提醒 · 对数绝对值随手加",
+              "content": "不定积分出对数时，只要真数可能为负（如 $x-1$、$1+\\tan\\frac{x}{2}$），顺手写 ==$\\ln|u|$==；仅 $x^2+1$ 这类恒正式可省。",
+              "step": 3
+            }
+          ],
+          "dialogue": [
+            {
+              "role": "teacher",
+              "emoji": "🧭",
+              "board_step": 1,
+              "text": "昨天你在根式分式上恰好把两招用反了：遇到 $\\frac{1-x}{\\sqrt{9-4x^2}}$ 这种分母只有单个根号的，**第一反应一定是拆分子**！常数出 $\\arcsin$，$x$ 项凑微分，5 秒搞定。",
+              "cta": "那什么时候才三角代换？"
+            },
+            {
+              "role": "teacher",
+              "emoji": "⚡",
+              "board_step": 2,
+              "text": "遇到 $\\frac{1}{x+\\sqrt{1-x^2}}$ 这种根号和 $x$ 黏在分母里拆不开的，才直接**一步令 $x=\\sin t$**。别先令 $t=\\sqrt{1-x^2}$，因为平方反解 $x=\\pm\\sqrt{1-t^2}$ 一不小心就把 $x<0$ 的半边扔掉了。",
+              "cta": "还有一个小细节"
+            },
+            {
+              "role": "teacher",
+              "emoji": "✅",
+              "board_step": 3,
+              "text": "昨天 Q1、Q3 算得都对，就是末尾对数忘了套绝对值。以后写完 $\\ln$ 顺手补两竖！下面用 2 道 3 秒快检把这组选法彻底定型。"
+            }
+          ],
+          "plain": "分母单根号先拆项凑微分；分母根号加 x 拆不开，一步三角代换覆盖全定义域。",
+          "takeaway": "能拆项绝不换元，要换元一步 x=a sin t 到位，对数随手加绝对值。"
+        }
+      ],
+      "quick_checks": [
+        {
+          "id": "QC0-1",
+          "title": "3 秒快检（ERR-27 复测）：线性分子配单根号分母",
+          "lead": "不急着动笔算，2 秒内选出计算 $\\int \\frac{2+3x}{\\sqrt{4-9x^2}}\\,dx$ 最快最稳的第一步：",
+          "prompt": "计算 $\\displaystyle\\int \\frac{2+3x}{\\sqrt{4-9x^2}}\\,dx$，首选第一步是？",
+          "options": [
+            "令 $3x=2\\sin t$ 做三角代换",
+            "拆成两项：常数项套 $\\arcsin\\frac{3x}{2}$，$x$ 项凑 $d(4-9x^2)$",
+            "令 $u=\\sqrt{4-9x^2}$ 做根式代换",
+            "分母有理化再拆部分分式"
+          ],
+          "answer": 1,
+          "explanation": "分子是线性函数 $2+3x$、分母是单一根号 $\\sqrt{4-9x^2}$：前项 $\\frac{2}{3}\\int\\frac{d(3x)}{\\sqrt{2^2-(3x)^2}}=\\frac{2}{3}\\arcsin\\frac{3x}{2}$，后项 $3\\cdot(-\\frac{1}{18})\\int(4-9x^2)^{-1/2}d(4-9x^2)=-\\frac{1}{3}\\sqrt{4-9x^2}$，完全免回代！",
+          "plain": "看到 (Ax+B)/√(a²-b²x²)，永远先拆项，第一换元比三角代换快一倍。"
+        },
+        {
+          "id": "QC0-2",
+          "title": "3 秒快检（ERR-26 复测）：分母含 x 与 √(4-x²) 相减",
+          "lead": "再来一枪！面对分母拆不开的 $\\int \\frac{dx}{\\sqrt{4-x^2}-x}$，怎么换元既快又不丢 $x<0$ 分支？",
+          "prompt": "计算 $\\displaystyle\\int \\frac{dx}{\\sqrt{4-x^2}-x}$，最稳妥的第一步是？",
+          "options": [
+            "令 $t=\\sqrt{4-x^2}$，反解 $x=\\sqrt{4-t^2}$",
+            "直接分子分母同乘 $\\sqrt{4-x^2}+x$ 拆开",
+            "一步令 $x=2\\sin t$（$t\\in(-\\frac{\\pi}{2},\\frac{\\pi}{2})$），化为三角对称配对",
+            "用万能代换 $u=\\tan\\frac{x}{2}$"
+          ],
+          "answer": 2,
+          "explanation": "令 $x=2\\sin t$（$t\\in(-\\frac{\\pi}{2},\\frac{\\pi}{2})$），则 $\\sqrt{4-x^2}=2\\cos t\\ge 0$ 在全区间 $(-2,2)$ 成立，原式一步变为 $\\int\\frac{\\cos t}{\\cos t-\\sin t}\\,dt$，直接对称配对出答案；选 A 会丢失 $x<0$ 分支且绕两层代换。",
+          "plain": "拆不开的 √(a²-x²) ± x，一步 x = a sin t 最干净。"
+        }
+      ]
+    },
+    {
+      "id": "U1",
+      "title": "单元 1：定积分定义（和式极限）、对称性速算与积分中值（K19）",
+      "explanation": [
+        {
+          "title": "和式极限秒变定积分：抓牢「1/n 换 dx，k/n 换 x」",
+          "board": [
+            {
+              "label": "定积分定义的实战翻译",
+              "content": "$$\\lim_{n\\to\\infty} \\frac{1}{n} \\sum_{k=1}^{n} f\\!\\left(\\frac{k}{n}\\right) = ==\\int_0^1 f(x)\\,dx==$$",
+              "step": 1,
+              "accent": true
+            },
+            {
+              "label": "三步拆解流水线",
+              "content": "1. **提步长**：从和式里强行提出一个 ==$\\frac{1}{n}$==，它就是 $dx$\n2. **凑网格**：把剩下的项全部改写成只含 ==$\\frac{k}{n}$== 的函数 $f\\!\\left(\\frac{k}{n}\\right)$\n3. **定上下限**：看 $\\frac{k}{n}$ 的起点与终点（若 $k$ 从 $1$ 到 $mn$，上限就是 ==$m$==）",
+              "step": 2
+            }
+          ],
+          "diagram": {
+            "title": "曲边梯形 n 等分黎曼和几何示意",
+            "caption": "每一小条宽 1/n、高 f(k/n)，n→∞ 时所有小矩形面积和就是定积分。",
+            "svg": "<svg viewBox=\"0 0 460 220\" width=\"100%\" style=\"max-width:460px;display:block;margin:0 auto;\" role=\"img\" aria-label=\"曲边梯形等分黎曼和示意图\">\n  <rect x=\"4\" y=\"4\" width=\"452\" height=\"212\" rx=\"12\" fill=\"var(--surface)\" stroke=\"var(--border)\" stroke-width=\"1\"/>\n  <!-- 坐标轴 -->\n  <line x1=\"46\" y1=\"174\" x2=\"424\" y2=\"174\" stroke=\"var(--text)\" stroke-width=\"1.6\"/>\n  <polygon points=\"424,174 416,170 416,178\" fill=\"var(--text)\"/>\n  <line x1=\"56\" y1=\"186\" x2=\"56\" y2=\"28\" stroke=\"var(--text)\" stroke-width=\"1.6\"/>\n  <polygon points=\"56,28 52,36 60,36\" fill=\"var(--text)\"/>\n  <text x=\"430\" y=\"178\" font-size=\"12\" fill=\"var(--text)\" text-anchor=\"start\">x</text>\n  <text x=\"56\" y=\"20\" font-size=\"12\" fill=\"var(--text)\" text-anchor=\"middle\">y</text>\n  <text x=\"44\" y=\"188\" font-size=\"11\" fill=\"var(--muted)\" text-anchor=\"end\">0</text>\n  <!-- 6 个矩形条（[0,1] 等分） -->\n  <rect x=\"56\" y=\"160\" width=\"52\" height=\"14\" fill=\"var(--accent)\" fill-opacity=\"0.16\" stroke=\"var(--accent)\" stroke-width=\"1.2\"/>\n  <rect x=\"108\" y=\"148\" width=\"52\" height=\"26\" fill=\"var(--accent)\" fill-opacity=\"0.16\" stroke=\"var(--accent)\" stroke-width=\"1.2\"/>\n  <rect x=\"160\" y=\"130\" width=\"52\" height=\"44\" fill=\"var(--accent)\" fill-opacity=\"0.16\" stroke=\"var(--accent)\" stroke-width=\"1.2\"/>\n  <rect x=\"212\" y=\"106\" width=\"52\" height=\"68\" fill=\"var(--accent)\" fill-opacity=\"0.28\" stroke=\"var(--accent)\" stroke-width=\"1.8\"/>\n  <rect x=\"264\" y=\"76\" width=\"52\" height=\"98\" fill=\"var(--accent)\" fill-opacity=\"0.16\" stroke=\"var(--accent)\" stroke-width=\"1.2\"/>\n  <rect x=\"316\" y=\"42\" width=\"52\" height=\"132\" fill=\"var(--accent)\" fill-opacity=\"0.16\" stroke=\"var(--accent)\" stroke-width=\"1.2\"/>\n  <!-- 曲线 y = f(x) -->\n  <path d=\"M 56 168 Q 212 140 368 42\" fill=\"none\" stroke=\"var(--warn)\" stroke-width=\"2.4\"/>\n  <text x=\"378\" y=\"46\" font-size=\"12\" font-weight=\"600\" fill=\"var(--warn)\" text-anchor=\"start\">y = f(x)</text>\n  <!-- 第 k 条标注 -->\n  <line x1=\"212\" y1=\"184\" x2=\"264\" y2=\"184\" stroke=\"var(--accent)\" stroke-width=\"1.5\"/>\n  <line x1=\"212\" y1=\"179\" x2=\"212\" y2=\"189\" stroke=\"var(--accent)\" stroke-width=\"1.5\"/>\n  <line x1=\"264\" y1=\"179\" x2=\"264\" y2=\"189\" stroke=\"var(--accent)\" stroke-width=\"1.5\"/>\n  <text x=\"238\" y=\"202\" font-size=\"11.5\" font-weight=\"600\" fill=\"var(--accent)\" text-anchor=\"middle\">宽 Δx = 1/n</text>\n  <text x=\"238\" y=\"96\" font-size=\"11.5\" font-weight=\"600\" fill=\"var(--accent)\" text-anchor=\"middle\">高 f(k/n)</text>\n  <text x=\"368\" y=\"190\" font-size=\"11.5\" fill=\"var(--text)\" text-anchor=\"middle\">1</text>\n</svg>",
+            "default_open": true
+          },
+          "dialogue": [
+            {
+              "role": "teacher",
+              "emoji": "🧩",
+              "board_step": 1,
+              "text": "你笔记 5.1.2 已经写过定积分定义啦。考场上它最经典的考法是**反过来用**：给你一个长得吓人的无穷项求和极限，直接求根本加不动，但只要看出它是一排宽 $\\frac{1}{n}$、高 $f(\\frac{k}{n})$ 的小矩形，瞬间就能翻译成定积分！",
+              "cta": "实操怎么最快翻译？"
+            },
+            {
+              "role": "teacher",
+              "emoji": "⚙️",
+              "board_step": 2,
+              "text": "记住三步动作：先从外头硬抠一个 $\\frac{1}{n}$ 当 $dx$，再把里面每个 $k$ 都配成 $\\frac{k}{n}$ 当 $x$，最后**一定要瞄一眼求和上限**——到 $n$ 才是 $[0,1]$，要是到 $2n$ 上限就是 $2$！"
+            }
+          ],
+          "plain": "看到 n 项相加且分母带 n 的同次幂，立刻试着提 1/n、凑 k/n 变成定积分。",
+          "takeaway": "1/n 变 dx，k/n 变 x，上下限看 k/n 的起止点。"
+        },
+        {
+          "title": "对称区间奇偶秒杀、半圆几何面积与积分中值定理",
+          "board": [
+            {
+              "label": "对称区间 [-a, a] 奇偶拆项（笔记补充重点）",
+              "content": "若 $f(x)$ 在 $[-a,a]$ 上可积：\n- 奇函数：$\\displaystyle\\int_{-a}^{a} f(x)\\,dx = ==0==$\n- 偶函数：$\\displaystyle\\int_{-a}^{a} f(x)\\,dx = ==2\\int_0^a f(x)\\,dx==$",
+              "step": 1,
+              "accent": true
+            },
+            {
+              "label": "半圆面积几何秒算",
+              "content": "$$\\int_{-a}^{a} \\sqrt{a^2-x^2}\\,dx = ==\\frac{1}{2}\\pi a^2==, \\qquad \\int_{0}^{a} \\sqrt{a^2-x^2}\\,dx = \\frac{1}{4}\\pi a^2$$",
+              "step": 2
+            },
+            {
+              "label": "估值定理与积分第一中值定理（笔记 5.1.5–5.1.7）",
+              "content": "- 估值：$m(b-a) \\le \\int_a^b f(x)\\,dx \\le M(b-a)$（$a\\le b$）\n- 中值：$f$ 连续且 ==$g(x)$ 在 $[a,b]$ 不变号== $\\implies \\int_a^b f(x)g(x)\\,dx = f(\\xi)\\int_a^b g(x)\\,dx$",
+              "step": 3
+            }
+          ],
+          "diagram": {
+            "title": "对称区间奇函数抵消 vs 上半圆几何面积",
+            "caption": "填空题见到 [-a, a] 与 √(a²-x²)，先拆奇偶再套圆面积，3 秒拿满分。",
+            "svg": "<svg viewBox=\"0 0 460 210\" width=\"100%\" style=\"max-width:460px;display:block;margin:0 auto;\" role=\"img\" aria-label=\"对称区间奇函数抵消与上半圆面积示意图\">\n  <rect x=\"4\" y=\"4\" width=\"452\" height=\"202\" rx=\"12\" fill=\"var(--surface)\" stroke=\"var(--border)\" stroke-width=\"1\"/>\n  <!-- 左半：奇函数正负抵消 -->\n  <text x=\"118\" y=\"26\" font-size=\"12\" font-weight=\"600\" fill=\"var(--warn)\" text-anchor=\"middle\">奇函数在 [-a, a] 抵消为 0</text>\n  <line x1=\"28\" y1=\"115\" x2=\"208\" y2=\"115\" stroke=\"var(--text)\" stroke-width=\"1.4\"/>\n  <line x1=\"118\" y1=\"180\" x2=\"118\" y2=\"42\" stroke=\"var(--text)\" stroke-width=\"1.4\"/>\n  <path d=\"M 48 160 Q 83 158 118 115 L 118 115 L 48 115 Z\" fill=\"var(--warn)\" fill-opacity=\"0.20\"/>\n  <path d=\"M 118 115 Q 153 72 188 70 L 188 115 Z\" fill=\"var(--warn)\" fill-opacity=\"0.20\"/>\n  <path d=\"M 48 160 Q 83 158 118 115 Q 153 72 188 70\" fill=\"none\" stroke=\"var(--warn)\" stroke-width=\"2.2\"/>\n  <text x=\"84\" y=\"138\" font-size=\"12\" font-weight=\"600\" fill=\"var(--warn)\" text-anchor=\"middle\">-S</text>\n  <text x=\"152\" y=\"102\" font-size=\"12\" font-weight=\"600\" fill=\"var(--warn)\" text-anchor=\"middle\">+S</text>\n  <text x=\"48\" y=\"106\" font-size=\"11\" fill=\"var(--muted)\" text-anchor=\"middle\">-a</text>\n  <text x=\"188\" y=\"130\" font-size=\"11\" fill=\"var(--muted)\" text-anchor=\"middle\">a</text>\n  <!-- 分隔虚线 -->\n  <line x1=\"230\" y1=\"22\" x2=\"230\" y2=\"188\" stroke=\"var(--border)\" stroke-width=\"1\" stroke-dasharray=\"4 4\"/>\n  <!-- 右半：上半圆几何面积 -->\n  <text x=\"344\" y=\"26\" font-size=\"12\" font-weight=\"600\" fill=\"var(--accent)\" text-anchor=\"middle\">√(a²-x²) = 半径 a 的上半圆</text>\n  <line x1=\"252\" y1=\"156\" x2=\"436\" y2=\"156\" stroke=\"var(--text)\" stroke-width=\"1.4\"/>\n  <line x1=\"344\" y1=\"176\" x2=\"344\" y2=\"48\" stroke=\"var(--text)\" stroke-width=\"1.4\"/>\n  <path d=\"M 274 156 A 70 70 0 0 1 414 156 Z\" fill=\"var(--accent)\" fill-opacity=\"0.22\" stroke=\"var(--accent)\" stroke-width=\"2.2\"/>\n  <text x=\"344\" y=\"124\" font-size=\"12.5\" font-weight=\"600\" fill=\"var(--accent)\" text-anchor=\"middle\">面积 = ½πa²</text>\n  <text x=\"274\" y=\"172\" font-size=\"11\" fill=\"var(--muted)\" text-anchor=\"middle\">-a</text>\n  <text x=\"414\" y=\"172\" font-size=\"11\" fill=\"var(--muted)\" text-anchor=\"middle\">a</text>\n  <text x=\"356\" y=\"82\" font-size=\"11\" fill=\"var(--muted)\" text-anchor=\"start\">a</text>\n</svg>",
+            "default_open": true
+          },
+          "dialogue": [
+            {
+              "role": "teacher",
+              "emoji": "⚡",
+              "board_step": 1,
+              "text": "你笔记 5.1.4 里没单列对称区间性质，但华工填空题特别偏爱它！只要看到积分限是 $[-a,a]$，**千万别急着找原函数**，先扫描被积函数里的奇函数项，直接一笔划掉归零。",
+              "cta": "配上半圆更好用？"
+            },
+            {
+              "role": "teacher",
+              "emoji": "🌗",
+              "board_step": 2,
+              "text": "对！$\\sqrt{a^2-x^2}$ 就是圆心在原点、半径为 $a$ 的上半圆。看到 $\\int_{-a}^a \\sqrt{a^2-x^2}\\,dx$ 直接写 $\\frac{1}{2}\\pi a^2$，连三角代换都省了，速度直接拉满。",
+              "cta": "中值定理有什么坑？"
+            },
+            {
+              "role": "teacher",
+              "emoji": "📌",
+              "board_step": 3,
+              "text": "积分第一中值定理你笔记推导得很清楚，考场只盯着一个前提：**陪跑函数 $g(x)$ 必须在 $[a,b]$ 上不变号**！只要 $g(x)$ 变号，不等式同乘 $g(x)$ 就会翻号，定理立刻失效。"
+            }
+          ],
+          "plain": "对称区间先砍奇函数，遇到 √(a²-x²) 直接用半圆面积，中值定理牢记 g(x) 不变号。",
+          "takeaway": "见 [-a, a] 先判奇偶，见 √(a²-x²) 默念 ½πa²，用中值查 g(x) 不变号。"
+        }
+      ],
+      "pitfalls": [
+        {
+          "title": "避坑：和式极限漏看上限 & 非对称/发散区间乱用奇偶性",
+          "trap": "1. 见到 $\\frac{1}{n}\\sum_{k=1}^{2n} f(\\frac{k}{n})$ 惯性写成 $\\int_0^1 f(x)\\,dx$；\n2. 在 $[0,2]$ 上或对发散积分 $\\int_{-1}^1 \\frac{dx}{x}$ 盲目写“奇函数积分为 $0$”。",
+          "fix": "1. 积分上下限严格由 ==$\\lim_{n\\to\\infty}\\frac{k_{\\min}}{n}$== 与 ==$\\lim_{n\\to\\infty}\\frac{k_{\\max}}{n}$== 决定；\n2. 用奇偶性前两查：区间**关于原点对称** + 积分**存在（可积或反常收敛）**。",
+          "dialogue": [
+            {
+              "role": "warn",
+              "emoji": "🚧",
+              "text": "这两个坑都是选填题最爱埋的“3 秒秒杀陷阱”：求和号上面写着 $2n$ 或 $3n$，手一滑写成 $\\int_0^1$ 就直接丢 3 分。",
+              "cta": "另一个坑呢？"
+            },
+            {
+              "role": "teacher",
+              "emoji": "🛡️",
+              "text": "奇函数积分为 $0$ 也一样：像 $\\int_{-1}^1 \\frac{dx}{x}$ 在 $x=0$ 处是发散瑕积分，根本不能写等于 $0$（过两天 D014 讲反常积分还会深挖它），今天先养成“用前查对称、查连续/可积”的反射！"
+            }
+          ],
+          "plain": "和式上限决定积分上限；奇函数归零必须满足对称且可积/收敛。"
+        }
+      ],
+      "quick_checks": [
+        {
+          "id": "QC1-1",
+          "title": "3 秒快检：看准和式上限再变定积分",
+          "lead": "盯紧求和号顶上的上限，别被肌肉记忆骗了！",
+          "prompt": "极限 $\\displaystyle\\lim_{n\\to\\infty}\\frac{1}{n}\\sum_{k=1}^{2n}\\frac{1}{1+(k/n)^2}$ 等于（　）",
+          "options": [
+            "$\\displaystyle\\int_0^1 \\frac{1}{1+x^2}\\,dx = \\frac{\\pi}{4}$",
+            "$\\displaystyle\\int_0^2 \\frac{1}{1+x^2}\\,dx = \\arctan 2$",
+            "$\\displaystyle 2\\int_0^1 \\frac{1}{1+x^2}\\,dx = \\frac{\\pi}{2}$",
+            "$\\displaystyle\\int_1^2 \\frac{1}{1+x^2}\\,dx = \\arctan 2 - \\frac{\\pi}{4}$"
+          ],
+          "answer": 1,
+          "explanation": "令 $x_k = \\frac{k}{n}$，步长 $\\Delta x = \\frac{1}{n}$；当 $k=1$ 时 $x_1=\\frac{1}{n}\\to 0$，当 $k=2n$ 时 $x_{2n}=\\frac{2n}{n}=2$，故积分区间是 $[0,2]$，答案为 $\\int_0^2 \\frac{1}{1+x^2}\\,dx = \\arctan 2$。",
+          "plain": "k 走到 2n，k/n 就从 0 走到 2，区间自然是 [0, 2]。"
+        },
+        {
+          "id": "QC1-2",
+          "title": "3 秒快检：对称区间奇偶 + 半圆面积口算",
+          "lead": "不列不定积分，3 秒直接口算出结果：",
+          "prompt": "定积分 $\\displaystyle\\int_{-1}^{1} (x^3 + 4)\\sqrt{1-x^2}\\,dx =$（　）",
+          "options": [
+            "$\\pi$",
+            "$2\\pi$",
+            "$4\\pi$",
+            "$0$"
+          ],
+          "answer": 1,
+          "explanation": "区间 $[-1,1]$ 关于原点对称：$x^3\\sqrt{1-x^2}$ 是奇函数，积分为 $0$；剩下 $4\\int_{-1}^1 \\sqrt{1-x^2}\\,dx = 4\\times\\frac{1}{2}\\pi\\cdot 1^2 = 2\\pi$。",
+          "plain": "x³ 那项是奇函数直接扔掉，4 倍单位上半圆面积就是 4 × π/2 = 2π。"
+        }
+      ],
+      "widgets": [
+        {
+          "title": "交互实验：黎曼和如何随分割份数 n 逼近定积分",
+          "caption": "拖动分割份数 n，切换右端点 / 左端点 / 中点取法，观察上方矩形面积与下方收敛趋势曲线如何同步逼近 1/3。",
+          "dialogue": [
+            {
+              "role": "teacher",
+              "emoji": "🧪",
+              "text": "左边做了一个双视图联动实验：上面画的是 $y=x^2$ 在 $[0,1]$ 上的 $n$ 等分矩形，下面画的是黎曼和 $S_n$ 随 $n$ 变化的收敛曲线。试着把滑块往右拖，看红点怎么贴近绿色虚线 $\\frac{1}{3}$！",
+              "cta": "再切换取法看看？"
+            },
+            {
+              "role": "teacher",
+              "emoji": "💡",
+              "text": "点一下「左端点」「右端点」「中点」：无论怎么取样本点，只要 $n\\to\\infty$ 最终都收敛到同一个极限 $\\frac{1}{3}$——这就是为什么我们算和式极限时，$\\frac{k}{n}$ 或 $\\frac{k-1}{n}$ 都能放心写成 $x$。"
+            }
+          ],
+          "plain": "直观看到无论取左端点、右端点还是中点，分割越细，黎曼和都稳稳收敛到定积分值。",
+          "html": "<div class=\"d012-rm\" id=\"d012-rm-root\">\n  <style>\n    .d012-rm { font-family: inherit; color: var(--text); }\n    .d012-rm-ctrl { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 10px; font-size: 0.88rem; }\n    .d012-rm-ctrl input[type=\"range\"] { flex: 1; min-width: 120px; accent-color: var(--accent); }\n    .d012-rm-modes { display: flex; gap: 6px; }\n    .d012-rm-btn { padding: 4px 10px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface); color: var(--text); cursor: pointer; font-size: 0.82rem; }\n    .d012-rm-btn.active { border-color: var(--accent); background: var(--accent-soft, rgba(79,119,170,0.16)); font-weight: 600; }\n    .d012-rm-stats { display: flex; flex-wrap: wrap; gap: 12px; padding: 8px 12px; border-radius: 10px; border: 1px solid var(--border); background: var(--bg); font-size: 0.84rem; margin-top: 8px; }\n    .d012-rm-stats strong { color: var(--accent); }\n    .d012-rm-grid { display: grid; grid-template-columns: 1fr; gap: 8px; }\n  </style>\n  <div class=\"d012-rm-ctrl\">\n    <label for=\"d012-rm-n\">分割份数 <strong id=\"d012-rm-n-val\">n = 8</strong></label>\n    <input id=\"d012-rm-n\" type=\"range\" min=\"2\" max=\"40\" step=\"1\" value=\"8\"/>\n    <div class=\"d012-rm-modes\" id=\"d012-rm-modes\">\n      <button type=\"button\" class=\"d012-rm-btn active\" data-mode=\"right\">右端点 k/n</button>\n      <button type=\"button\" class=\"d012-rm-btn\" data-mode=\"left\">左端点 (k-1)/n</button>\n      <button type=\"button\" class=\"d012-rm-btn\" data-mode=\"mid\">中点</button>\n    </div>\n  </div>\n  <div class=\"d012-rm-grid\">\n    <svg id=\"d012-rm-geo\" viewBox=\"0 0 460 180\" width=\"100%\" style=\"display:block;border-radius:10px;border:1px solid var(--border);background:var(--surface);\" role=\"img\" aria-label=\"黎曼和几何分割动态图\"></svg>\n    <svg id=\"d012-rm-trend\" viewBox=\"0 0 460 140\" width=\"100%\" style=\"display:block;border-radius:10px;border:1px solid var(--border);background:var(--surface);\" role=\"img\" aria-label=\"黎曼和随分割份数收敛趋势图\"></svg>\n  </div>\n  <div class=\"d012-rm-stats\" id=\"d012-rm-stats\"></div>\n  <script>\n    (() => {\n      const root = document.getElementById('d012-rm-root');\n      if (!root) return;\n      const slider = root.querySelector('#d012-rm-n');\n      const nVal = root.querySelector('#d012-rm-n-val');\n      const geoSvg = root.querySelector('#d012-rm-geo');\n      const trendSvg = root.querySelector('#d012-rm-trend');\n      const statsEl = root.querySelector('#d012-rm-stats');\n      const modeBtns = Array.from(root.querySelectorAll('.d012-rm-btn'));\n      let mode = 'right';\n      const EXACT = 1 / 3;\n\n      function calcSum(n, m) {\n        let s = 0;\n        for (let k = 1; k <= n; k++) {\n          let x = k / n;\n          if (m === 'left') x = (k - 1) / n;\n          else if (m === 'mid') x = (k - 0.5) / n;\n          s += (x * x) / n;\n        }\n        return s;\n      }\n\n      function render() {\n        const n = parseInt(slider.value, 10);\n        nVal.textContent = 'n = ' + n;\n        const val = calcSum(n, mode);\n        const err = Math.abs(val - EXACT);\n\n        // 1. 几何分割图（y = x^2 on [0,1]）\n        const gx0 = 56, gx1 = 412, gy0 = 152, gy1 = 28;\n        const gw = gx1 - gx0, gh = gy0 - gy1;\n        let rects = '';\n        for (let k = 1; k <= n; k++) {\n          let xSample = k / n;\n          if (mode === 'left') xSample = (k - 1) / n;\n          else if (mode === 'mid') xSample = (k - 0.5) / n;\n          const h = (xSample * xSample) * gh;\n          const rx = gx0 + ((k - 1) / n) * gw;\n          const rw = gw / n;\n          rects += '<rect x=\"' + rx.toFixed(1) + '\" y=\"' + (gy0 - h).toFixed(1) + '\" width=\"' + rw.toFixed(1) + '\" height=\"' + h.toFixed(1) + '\" fill=\"var(--accent)\" fill-opacity=\"0.22\" stroke=\"var(--accent)\" stroke-width=\"0.9\"/>';\n        }\n        let curvePts = [];\n        for (let i = 0; i <= 40; i++) {\n          const x = i / 40;\n          curvePts.push((gx0 + x * gw).toFixed(1) + ',' + (gy0 - x * x * gh).toFixed(1));\n        }\n        geoSvg.innerHTML =\n          '<line x1=\"42\" y1=\"' + gy0 + '\" x2=\"430\" y2=\"' + gy0 + '\" stroke=\"var(--text)\" stroke-width=\"1.3\"/>' +\n          '<line x1=\"' + gx0 + '\" y1=\"164\" x2=\"' + gx0 + '\" y2=\"20\" stroke=\"var(--text)\" stroke-width=\"1.3\"/>' +\n          rects +\n          '<polyline points=\"' + curvePts.join(' ') + '\" fill=\"none\" stroke=\"var(--warn)\" stroke-width=\"2.2\"/>' +\n          '<text x=\"' + gx0 + '\" y=\"170\" font-size=\"11\" fill=\"var(--muted)\" text-anchor=\"middle\">0</text>' +\n          '<text x=\"' + gx1 + '\" y=\"170\" font-size=\"11\" fill=\"var(--muted)\" text-anchor=\"middle\">1</text>' +\n          '<text x=\"418\" y=\"34\" font-size=\"11.5\" font-weight=\"600\" fill=\"var(--warn)\" text-anchor=\"end\">y = x²</text>' +\n          '<text x=\"70\" y=\"34\" font-size=\"11.5\" fill=\"var(--muted)\" text-anchor=\"start\">几何视图：n 个矩形面积之和</text>';\n\n        // 2. 趋势收敛曲线图（S_n vs n in [2,40], y in [0.1, 0.65]）\n        const tx0 = 56, tx1 = 416, ty0 = 116, ty1 = 24;\n        const tw = tx1 - tx0, th = ty0 - ty1;\n        const yMin = 0.12, yMax = 0.62;\n        const mapX = (k) => tx0 + ((k - 2) / 38) * tw;\n        const mapY = (v) => ty0 - ((Math.max(yMin, Math.min(yMax, v)) - yMin) / (yMax - yMin)) * th;\n        let tPts = [];\n        for (let k = 2; k <= 40; k++) {\n          tPts.push(mapX(k).toFixed(1) + ',' + mapY(calcSum(k, mode)).toFixed(1));\n        }\n        const exY = mapY(EXACT);\n        const curX = mapX(n);\n        const curY = mapY(val);\n        trendSvg.innerHTML =\n          '<line x1=\"' + tx0 + '\" y1=\"' + ty0 + '\" x2=\"430\" y2=\"' + ty0 + '\" stroke=\"var(--text)\" stroke-width=\"1.2\"/>' +\n          '<line x1=\"' + tx0 + '\" y1=\"124\" x2=\"' + tx0 + '\" y2=\"18\" stroke=\"var(--text)\" stroke-width=\"1.2\"/>' +\n          '<line x1=\"' + tx0 + '\" y1=\"' + exY.toFixed(1) + '\" x2=\"' + tx1 + '\" y2=\"' + exY.toFixed(1) + '\" stroke=\"var(--ok, #2e8b57)\" stroke-width=\"1.3\" stroke-dasharray=\"5 4\"/>' +\n          '<text x=\"' + (tx1 + 4) + '\" y=\"' + (exY + 4).toFixed(1) + '\" font-size=\"10.5\" font-weight=\"600\" fill=\"var(--ok, #2e8b57)\" text-anchor=\"start\">1/3</text>' +\n          '<polyline points=\"' + tPts.join(' ') + '\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"2\"/>' +\n          '<line x1=\"' + curX.toFixed(1) + '\" y1=\"' + ty0 + '\" x2=\"' + curX.toFixed(1) + '\" y2=\"' + curY.toFixed(1) + '\" stroke=\"var(--warn)\" stroke-width=\"1.2\" stroke-dasharray=\"3 3\"/>' +\n          '<circle cx=\"' + curX.toFixed(1) + '\" cy=\"' + curY.toFixed(1) + '\" r=\"4.8\" fill=\"var(--warn)\"/>' +\n          '<text x=\"70\" y=\"28\" font-size=\"11.5\" fill=\"var(--muted)\" text-anchor=\"start\">收敛趋势：Sₙ 随 n 增大逼近真实积分 1/3</text>' +\n          '<text x=\"' + tx0 + '\" y=\"132\" font-size=\"10.5\" fill=\"var(--muted)\" text-anchor=\"middle\">n=2</text>' +\n          '<text x=\"' + tx1 + '\" y=\"132\" font-size=\"10.5\" fill=\"var(--muted)\" text-anchor=\"middle\">n=40</text>';\n\n        statsEl.innerHTML =\n          '<span>当前黎曼和 Sₙ = <strong>' + val.toFixed(4) + '</strong></span>' +\n          '<span>真实定积分 ∫₀¹ x²dx = <strong>0.3333</strong></span>' +\n          '<span>误差 |Sₙ - 1/3| = <strong>' + err.toFixed(4) + '</strong></span>';\n      }\n\n      slider.addEventListener('input', render);\n      modeBtns.forEach((b) => {\n        b.addEventListener('click', () => {\n          modeBtns.forEach((x) => x.classList.remove('active'));\n          b.classList.add('active');\n          mode = b.dataset.mode;\n          render();\n        });\n      });\n      render();\n    })();\n  </script>\n</div>"
+        }
+      ],
+      "examples": [
+        {
+          "id": "E1",
+          "title": "例题 1：和式极限转化为定积分（2021–2022 华工真题同源）",
+          "source": "来自用户材料的改写（华工 2021–2022-1 A 卷第三大题）",
+          "prompt": "求极限 $\\displaystyle\\lim_{n\\to\\infty}\\frac{1}{n^3}\\sum_{k=1}^{n} k\\sqrt{n^2-k^2}$。",
+          "diagram": {
+            "title": "和式极限对应的曲边梯形面积",
+            "caption": "提出 1/n 后，原和式等价于 y = x√(1-x²) 在 [0,1] 下的面积。",
+            "svg": "<svg viewBox=\"0 0 460 205\" width=\"100%\" style=\"max-width:460px;display:block;margin:0 auto;\" role=\"img\" aria-label=\"和式极限对应曲边梯形面积示意图\">\n  <rect x=\"4\" y=\"4\" width=\"452\" height=\"197\" rx=\"12\" fill=\"var(--surface)\" stroke=\"var(--border)\" stroke-width=\"1\"/>\n  <line x1=\"52\" y1=\"162\" x2=\"416\" y2=\"162\" stroke=\"var(--text)\" stroke-width=\"1.5\"/>\n  <polygon points=\"416,162 408,158 408,166\" fill=\"var(--text)\"/>\n  <line x1=\"64\" y1=\"174\" x2=\"64\" y2=\"28\" stroke=\"var(--text)\" stroke-width=\"1.5\"/>\n  <polygon points=\"64,28 60,36 68,36\" fill=\"var(--text)\"/>\n  <text x=\"424\" y=\"166\" font-size=\"12\" fill=\"var(--text)\" text-anchor=\"start\">x</text>\n  <text x=\"64\" y=\"20\" font-size=\"12\" fill=\"var(--text)\" text-anchor=\"middle\">y</text>\n  <!-- 曲线 y = x*sqrt(1-x^2), x in [0,1], max at x=0.707, y=0.5 -->\n  <path d=\"M 64 162 C 130 112 210 56 268 56 C 312 56 346 105 352 162 Z\" fill=\"var(--accent)\" fill-opacity=\"0.18\"/>\n  <path d=\"M 64 162 C 130 112 210 56 268 56 C 312 56 346 105 352 162\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"2.4\"/>\n  <!-- 一个代表微元条 -->\n  <rect x=\"200\" y=\"76\" width=\"24\" height=\"86\" fill=\"var(--warn)\" fill-opacity=\"0.22\" stroke=\"var(--warn)\" stroke-width=\"1.4\"/>\n  <text x=\"212\" y=\"178\" font-size=\"11\" fill=\"var(--warn)\" text-anchor=\"middle\">k/n</text>\n  <text x=\"352\" y=\"178\" font-size=\"11.5\" fill=\"var(--text)\" text-anchor=\"middle\">1</text>\n  <text x=\"54\" y=\"176\" font-size=\"11\" fill=\"var(--muted)\" text-anchor=\"end\">0</text>\n  <text x=\"276\" y=\"44\" font-size=\"12\" font-weight=\"600\" fill=\"var(--accent)\" text-anchor=\"middle\">y = x√(1-x²)</text>\n  <text x=\"212\" y=\"128\" font-size=\"11.5\" font-weight=\"600\" fill=\"var(--text)\" text-anchor=\"middle\">S = 1/3</text>\n</svg>",
+            "default_open": true
+          },
+          "opening": "这道题是华工 7 分大题！乍看外面是 $\\frac{1}{n^3}$、里面有 $k$ 又有 $\\sqrt{n^2-k^2}$，别慌，把 $\\frac{1}{n^3}$ 拆成三个 $\\frac{1}{n}$ 分配进去，立马现出原形。",
+          "opening_emoji": "🔍",
+          "steps": [
+            {
+              "emoji": "1️⃣",
+              "board": "将 $\\frac{1}{n^3} = \\frac{1}{n}\\cdot\\frac{1}{n}\\cdot\\frac{1}{n}$ 分配给步长、$k$ 和根号：\n$$\\frac{1}{n^3}\\sum_{k=1}^n k\\sqrt{n^2-k^2} = \\frac{1}{n}\\sum_{k=1}^n \\frac{k}{n}\\sqrt{1-\\left(\\frac{k}{n}\\right)^2}$$",
+              "talk": "一个 $\\frac{1}{n}$ 留在外面当 $dx$，一个给 $k$ 变成 $\\frac{k}{n}$，最后一个钻进根号变成 $\\frac{1}{n^2}$，刚好把 $n^2-k^2$ 化成 $1-(\\frac{k}{n})^2$！",
+              "plain": "把 1/n³ 一拆三，各自归位。"
+            },
+            {
+              "emoji": "2️⃣",
+              "board": "由定积分定义（$k=1\\to n$，区间 $[0,1]$）：\n$$\\text{原式} = \\int_0^1 x\\sqrt{1-x^2}\\,dx$$",
+              "talk": "检查一下上限：$k$ 到 $n$，所以 $\\frac{k}{n}$ 从 $0$ 走到 $1$，完美变成 $\\int_0^1 x\\sqrt{1-x^2}\\,dx$。",
+              "plain": "1/n 变 dx，k/n 变 x，区间 [0, 1]。"
+            },
+            {
+              "emoji": "✅",
+              "board": "凑微分 $x\\,dx = -\\frac{1}{2}d(1-x^2)$：\n$$\\int_0^1 x\\sqrt{1-x^2}\\,dx = -\\frac{1}{2}\\int_0^1 (1-x^2)^{1/2}\\,d(1-x^2) = \\left[-\\frac{1}{3}(1-x^2)^{3/2}\\right]_0^1 = 0 - \\left(-\\frac{1}{3}\\right) = \\frac{1}{3}$$",
+              "talk": "注意这里直接凑微分最顺手，不用三角代换！代上下限时别把下限的负负得正搞反，最后得 $\\frac{1}{3}$。",
+              "plain": "凑微分秒算，注意下限减负号变正。"
+            }
+          ],
+          "check": "估值自检：被积函数 $x\\sqrt{1-x^2}$ 在 $[0,1]$ 上非负且最大值在 $x=\\frac{\\sqrt{2}}{2}$ 处为 $\\frac{1}{2}$，面积应在 $(0, \\frac{1}{2})$ 内，$\\frac{1}{3}\\approx 0.333$ 合理 ✓",
+          "boundaries": "分配 $n$ 的幂次时，务必确认外侧刚好剩一个 $\\frac{1}{n}$；若多出或缺少 $n$ 的幂次，说明极限可能趋于 $0$ 或 $\\infty$，不能直接套定积分定义。"
+        },
+        {
+          "id": "E2",
+          "title": "例题 2：对称区间三合一速算（奇偶 + 绝对值 + 半圆面积）",
+          "source": "来自用户材料的改写（华工 2023–2024-1 B 卷第 6 题变式）",
+          "prompt": "计算定积分 $\\displaystyle\\int_{-2}^{2} \\left(x^2\\sin x + |x| + \\sqrt{4-x^2}\\right)dx$。",
+          "diagram": {
+            "title": "对称区间拆分与半径为 2 的上半圆",
+            "caption": "第一项奇函数抵消，第二项偶函数翻倍，第三项直接用半圆面积。",
+            "svg": "<svg viewBox=\"0 0 460 210\" width=\"100%\" style=\"max-width:460px;display:block;margin:0 auto;\" role=\"img\" aria-label=\"对称区间奇函数抵消与上半圆面积示意图\">\n  <rect x=\"4\" y=\"4\" width=\"452\" height=\"202\" rx=\"12\" fill=\"var(--surface)\" stroke=\"var(--border)\" stroke-width=\"1\"/>\n  <!-- 左半：奇函数正负抵消 -->\n  <text x=\"118\" y=\"26\" font-size=\"12\" font-weight=\"600\" fill=\"var(--warn)\" text-anchor=\"middle\">奇函数在 [-a, a] 抵消为 0</text>\n  <line x1=\"28\" y1=\"115\" x2=\"208\" y2=\"115\" stroke=\"var(--text)\" stroke-width=\"1.4\"/>\n  <line x1=\"118\" y1=\"180\" x2=\"118\" y2=\"42\" stroke=\"var(--text)\" stroke-width=\"1.4\"/>\n  <path d=\"M 48 160 Q 83 158 118 115 L 118 115 L 48 115 Z\" fill=\"var(--warn)\" fill-opacity=\"0.20\"/>\n  <path d=\"M 118 115 Q 153 72 188 70 L 188 115 Z\" fill=\"var(--warn)\" fill-opacity=\"0.20\"/>\n  <path d=\"M 48 160 Q 83 158 118 115 Q 153 72 188 70\" fill=\"none\" stroke=\"var(--warn)\" stroke-width=\"2.2\"/>\n  <text x=\"84\" y=\"138\" font-size=\"12\" font-weight=\"600\" fill=\"var(--warn)\" text-anchor=\"middle\">-S</text>\n  <text x=\"152\" y=\"102\" font-size=\"12\" font-weight=\"600\" fill=\"var(--warn)\" text-anchor=\"middle\">+S</text>\n  <text x=\"48\" y=\"106\" font-size=\"11\" fill=\"var(--muted)\" text-anchor=\"middle\">-a</text>\n  <text x=\"188\" y=\"130\" font-size=\"11\" fill=\"var(--muted)\" text-anchor=\"middle\">a</text>\n  <!-- 分隔虚线 -->\n  <line x1=\"230\" y1=\"22\" x2=\"230\" y2=\"188\" stroke=\"var(--border)\" stroke-width=\"1\" stroke-dasharray=\"4 4\"/>\n  <!-- 右半：上半圆几何面积 -->\n  <text x=\"344\" y=\"26\" font-size=\"12\" font-weight=\"600\" fill=\"var(--accent)\" text-anchor=\"middle\">√(a²-x²) = 半径 a 的上半圆</text>\n  <line x1=\"252\" y1=\"156\" x2=\"436\" y2=\"156\" stroke=\"var(--text)\" stroke-width=\"1.4\"/>\n  <line x1=\"344\" y1=\"176\" x2=\"344\" y2=\"48\" stroke=\"var(--text)\" stroke-width=\"1.4\"/>\n  <path d=\"M 274 156 A 70 70 0 0 1 414 156 Z\" fill=\"var(--accent)\" fill-opacity=\"0.22\" stroke=\"var(--accent)\" stroke-width=\"2.2\"/>\n  <text x=\"344\" y=\"124\" font-size=\"12.5\" font-weight=\"600\" fill=\"var(--accent)\" text-anchor=\"middle\">面积 = ½πa²</text>\n  <text x=\"274\" y=\"172\" font-size=\"11\" fill=\"var(--muted)\" text-anchor=\"middle\">-a</text>\n  <text x=\"414\" y=\"172\" font-size=\"11\" fill=\"var(--muted)\" text-anchor=\"middle\">a</text>\n  <text x=\"356\" y=\"82\" font-size=\"11\" fill=\"var(--muted)\" text-anchor=\"start\">a</text>\n</svg>",
+            "default_open": true
+          },
+          "opening": "看到 $[-2,2]$ 先别低头算原函数！我们把三项分别按“奇函数归零、偶函数翻倍、半圆几何面积”逐个击破，10 秒就能收工。",
+          "opening_emoji": "⚡",
+          "steps": [
+            {
+              "emoji": "1️⃣",
+              "board": "按线性性拆成三项：\n$$I = \\int_{-2}^{2} x^2\\sin x\\,dx + \\int_{-2}^{2} |x|\\,dx + \\int_{-2}^{2} \\sqrt{4-x^2}\\,dx$$",
+              "talk": "三项在 $[-2,2]$ 上都连续可积，而且区间关于原点对称，放心拆！",
+              "plain": "先确认对称且连续，拆成三段。"
+            },
+            {
+              "emoji": "2️⃣",
+              "board": "- 第一项：$x^2\\sin x$ 为奇函数 $\\implies \\int_{-2}^2 x^2\\sin x\\,dx = 0$\n- 第二项：$|x|$ 为偶函数 $\\implies \\int_{-2}^2 |x|\\,dx = 2\\int_0^2 x\\,dx = 2\\cdot\\left[\\frac{1}{2}x^2\\right]_0^2 = 4$\n- 第三项：半径 $a=2$ 的上半圆 $\\implies \\int_{-2}^2 \\sqrt{4-x^2}\\,dx = \\frac{1}{2}\\pi\\cdot 2^2 = 2\\pi$",
+              "talk": "看这效率：第一项直接划 0；第二项用偶函数翻倍顺带把绝对值脱掉；第三项直接套半径 $2$ 的半圆面积 $2\\pi$！",
+              "plain": "奇消、偶翻倍脱绝对值、半圆套面积。"
+            },
+            {
+              "emoji": "✅",
+              "board": "$$I = 0 + 4 + 2\\pi = 4 + 2\\pi$$",
+              "talk": "三项一加，答案就是 $4+2\\pi$，零复杂计算，完全不怕算错符号。",
+              "plain": "合并得出 4 + 2π。"
+            }
+          ],
+          "check": "每一项均非负（首项为 0，$|x|$ 面积为两个直角边 2 的三角形之和 $2\\times 2=4$，半圆面积 $2\\pi$），几何核对完全吻合 ✓",
+          "boundaries": "遇到 $|x|$ 这类含绝对值的偶函数，利用对称区间化为 $2\\int_0^a$ 既能减半区间又能顺手去绝对值，一举两得。"
+        }
+      ],
+      "exercises": [
+        {
+          "id": "Q1",
+          "type": "同构填步题",
+          "source": "来自用户材料的改写（华工 2019–2020-1 A 卷第 1(2) 题变式）",
+          "prompt": "求极限 $\\displaystyle\\lim_{n\\to\\infty}\\sum_{k=1}^{n}\\frac{n}{n^2+4k^2}$。",
+          "comparison": "与例题 1 同属定积分定义求极限：分子分母同除 n²，自动掉出一个 1/n 和 (k/n)²。",
+          "hints": [
+            "提示 1：分子分母同除以 $n^2$，把每一项改写成 $\\frac{1}{n}\\cdot\\frac{1}{1+4(k/n)^2}$。",
+            "提示 2：转化为定积分 $\\int_0^1 \\frac{1}{1+(2x)^2}\\,dx$，凑微分 $d(2x)$ 注意前面补 $\\frac{1}{2}$。"
+          ],
+          "solution": [
+            "1. 分子分母同除以 $n^2$：\n$$\\sum_{k=1}^{n}\\frac{n}{n^2+4k^2} = \\frac{1}{n}\\sum_{k=1}^{n}\\frac{1}{1+4\\left(\\frac{k}{n}\\right)^2}$$",
+            "2. 由定积分定义（$k=1\\to n$，对应区间 $[0,1]$）：\n$$\\text{原式} = \\int_0^1 \\frac{1}{1+4x^2}\\,dx$$",
+            "3. 凑微分 $dx = \\frac{1}{2}d(2x)$：\n$$\\frac{1}{2}\\int_0^1 \\frac{d(2x)}{1+(2x)^2} = \\frac{1}{2}\\arctan(2x)\\Big|_0^1 = \\frac{1}{2}\\arctan 2$$"
+          ]
+        },
+        {
+          "id": "Q2",
+          "type": "独立变式题",
+          "source": "来自用户材料的改写（华工 2023–2024-1 B 卷第 6 题同源变式）",
+          "prompt": "设 $a>0$，计算定积分 $\\displaystyle\\int_{-a}^{a} \\left(1 + x\\cos(x^2)\\right)\\sqrt{a^2-x^2}\\,dx$。",
+          "comparison": "检验对称区间奇偶判别与半圆几何意义速算；注意判断 x cos(x²) 的奇偶性。",
+          "hints": [
+            "提示 1：展开成两项，判断 $x\\cos(x^2)\\sqrt{a^2-x^2}$ 是奇函数还是偶函数（把 $x$ 换成 $-x$ 验一下）。",
+            "提示 2：剩余项 $\\int_{-a}^a \\sqrt{a^2-x^2}\\,dx$ 直接用半径为 $a$ 的上半圆面积。"
+          ],
+          "solution_diagram": {
+            "title": "半径为 a 的上半圆面积示意",
+            "caption": "奇函数项抵消后，积分值即半径为 a 的上半圆面积 ½πa²。",
+            "svg": "<svg viewBox=\"0 0 420 190\" width=\"100%\" style=\"max-width:420px;display:block;margin:0 auto;\" role=\"img\" aria-label=\"上半圆面积解析示意图\">\n  <rect x=\"4\" y=\"4\" width=\"412\" height=\"182\" rx=\"12\" fill=\"var(--surface)\" stroke=\"var(--border)\" stroke-width=\"1\"/>\n  <line x1=\"44\" y1=\"148\" x2=\"380\" y2=\"148\" stroke=\"var(--text)\" stroke-width=\"1.5\"/>\n  <line x1=\"210\" y1=\"166\" x2=\"210\" y2=\"26\" stroke=\"var(--text)\" stroke-width=\"1.5\"/>\n  <path d=\"M 116 148 A 94 94 0 0 1 304 148 Z\" fill=\"var(--accent)\" fill-opacity=\"0.22\" stroke=\"var(--accent)\" stroke-width=\"2.2\"/>\n  <text x=\"210\" y=\"114\" font-size=\"13\" font-weight=\"600\" fill=\"var(--accent)\" text-anchor=\"middle\">S = ½πa²</text>\n  <text x=\"116\" y=\"164\" font-size=\"11.5\" fill=\"var(--muted)\" text-anchor=\"middle\">-a</text>\n  <text x=\"304\" y=\"164\" font-size=\"11.5\" fill=\"var(--muted)\" text-anchor=\"middle\">a</text>\n  <text x=\"224\" y=\"54\" font-size=\"11.5\" fill=\"var(--muted)\" text-anchor=\"start\">y = √(a²-x²)</text>\n</svg>",
+            "default_open": true
+          },
+          "solution": [
+            "1. 展开被积函数：\n$$\\int_{-a}^{a}\\sqrt{a^2-x^2}\\,dx + \\int_{-a}^{a} x\\cos(x^2)\\sqrt{a^2-x^2}\\,dx$$",
+            "2. 令 $g(x)=x\\cos(x^2)\\sqrt{a^2-x^2}$，则 $g(-x)=(-x)\\cos(x^2)\\sqrt{a^2-x^2}=-g(x)$，为 $[-a,a]$ 上的连续奇函数，故第二项积分为 $0$。",
+            "3. 第一项表示圆心在原点、半径为 $a$ 的上半圆面积，故：\n$$\\text{原式} = \\frac{1}{2}\\pi a^2$$"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "U2",
+      "title": "单元 2：复合变限积分求导与含外变量 x 的换元/拆项（K20）",
+      "explanation": [
+        {
+          "title": "复合变限积分求导：代上限乘导，减代下限乘导",
+          "board": [
+            {
+              "label": "核心公式（f 连续，φ、ψ 可导）",
+              "content": "$$\\frac{d}{dx}\\int_{\\varphi(x)}^{\\psi(x)} f(t)\\,dt = ==f(\\psi(x))\\psi'(x) - f(\\varphi(x))\\varphi'(x)==$$",
+              "step": 1,
+              "accent": true
+            },
+            {
+              "label": "高频特例速记",
+              "content": "- 常数到 $x$：$\\frac{d}{dx}\\int_a^x f(t)\\,dt = f(x)$\n- $x$ 到常数：$\\frac{d}{dx}\\int_x^a f(t)\\,dt = ==-f(x)==$（下限带负号！）\n- 积分变量 $t$ 是**哑变量**，求导结果里绝不能再残留 $t$！",
+              "step": 2
+            }
+          ],
+          "diagram": {
+            "title": "为什么积分上限函数的导数就是 f(x)？",
+            "caption": "上限向右挪 Δx，面积多出一根高 f(x)、宽 Δx 的细条，ΔΦ/Δx → f(x)。",
+            "svg": "<svg viewBox=\"0 0 460 210\" width=\"100%\" style=\"max-width:460px;display:block;margin:0 auto;\" role=\"img\" aria-label=\"积分上限函数求导几何直观图\">\n  <rect x=\"4\" y=\"4\" width=\"452\" height=\"202\" rx=\"12\" fill=\"var(--surface)\" stroke=\"var(--border)\" stroke-width=\"1\"/>\n  <line x1=\"46\" y1=\"166\" x2=\"424\" y2=\"166\" stroke=\"var(--text)\" stroke-width=\"1.5\"/>\n  <polygon points=\"424,166 416,162 416,170\" fill=\"var(--text)\"/>\n  <line x1=\"58\" y1=\"178\" x2=\"58\" y2=\"28\" stroke=\"var(--text)\" stroke-width=\"1.5\"/>\n  <polygon points=\"58,28 54,36 62,36\" fill=\"var(--text)\"/>\n  <text x=\"430\" y=\"170\" font-size=\"12\" fill=\"var(--text)\" text-anchor=\"start\">t</text>\n  <text x=\"58\" y=\"20\" font-size=\"12\" fill=\"var(--text)\" text-anchor=\"middle\">y</text>\n  <!-- 已累积面积 Φ(x) -->\n  <path d=\"M 100 166 L 100 112 C 165 64 235 66 286 88 L 286 166 Z\" fill=\"var(--accent)\" fill-opacity=\"0.16\"/>\n  <!-- 增量细条 ΔΦ ≈ f(x)·Δx -->\n  <path d=\"M 286 166 L 286 88 L 316 96 L 316 166 Z\" fill=\"var(--warn)\" fill-opacity=\"0.28\" stroke=\"var(--warn)\" stroke-width=\"1.6\"/>\n  <!-- 曲线 y = f(t) -->\n  <path d=\"M 80 124 C 155 60 240 64 385 124\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"2.4\"/>\n  <text x=\"195\" y=\"132\" font-size=\"12.5\" font-weight=\"600\" fill=\"var(--accent)\" text-anchor=\"middle\">Φ(x) = ∫ f(t)dt</text>\n  <text x=\"358\" y=\"84\" font-size=\"12\" font-weight=\"600\" fill=\"var(--warn)\" text-anchor=\"middle\">ΔΦ ≈ f(x)·Δx</text>\n  <line x1=\"322\" y1=\"88\" x2=\"306\" y2=\"108\" stroke=\"var(--warn)\" stroke-width=\"1.2\"/>\n  <text x=\"100\" y=\"182\" font-size=\"11.5\" fill=\"var(--muted)\" text-anchor=\"middle\">a</text>\n  <text x=\"286\" y=\"182\" font-size=\"11.5\" font-weight=\"600\" fill=\"var(--text)\" text-anchor=\"middle\">x</text>\n  <text x=\"324\" y=\"182\" font-size=\"11\" fill=\"var(--warn)\" text-anchor=\"middle\">x+Δx</text>\n  <text x=\"382\" y=\"114\" font-size=\"11.5\" fill=\"var(--accent)\" text-anchor=\"middle\">y=f(t)</text>\n</svg>",
+            "default_open": true
+          },
+          "dialogue": [
+            {
+              "role": "teacher",
+              "emoji": "💡",
+              "board_step": 1,
+              "text": "先看一眼左边的几何图：把面积函数 $\\Phi(x)$ 的右边界往右多推一点点 $\\Delta x$，面积增量就是那根高 $f(x)$、宽 $\\Delta x$ 的细条，所以变化率自然是 $f(x)$。如果上下限本身还是 $x$ 的函数，套上链式法则就是**代上限乘上限导，减代下限乘下限导**。",
+              "cta": "有哪些细节最容易漏？"
+            },
+            {
+              "role": "teacher",
+              "emoji": "👀",
+              "board_step": 2,
+              "text": "就两处：一是下限求导前面自带**负号**；二是很多同学忘了乘外层导数 $\\psi'(x)$ 或 $\\varphi'(x)$。只要按口诀逐个检查，普通变限求导就是白送分！"
+            }
+          ],
+          "plain": "把积分上限函数想成“向右拉动的面积”，拉动速度就是边界高度乘边界移动速度。",
+          "takeaway": "代上限乘上限导，减代下限乘下限导，结果绝不留 t。"
+        },
+        {
+          "title": "华工冲 90+ 必考：被积函数含外变量 x 怎么“请出门”？",
+          "board": [
+            {
+              "label": "招式 1：外变量是独立乘积因子 → 直接提出来",
+              "content": "$$\\int_0^x e^{t^2-x^2}(1+t^2)\\,dt = ==e^{-x^2}==\\int_0^x (1+t^2)e^{t^2}\\,dt$$\n对 $t$ 积分时 $x$ 就是常数，提出来再求导或移到分母用洛必达。",
+              "step": 1,
+              "accent": true
+            },
+            {
+              "label": "招式 2：线性多项式因子 (x - t) → 展开拆项",
+              "content": "$$\\int_0^x (x-t)f(t)\\,dt = x\\int_0^x f(t)\\,dt - \\int_0^x t f(t)\\,dt$$\n求导得 $==\\int_0^x f(t)\\,dt==$（$xf(x)$ 刚好一正一负抵消！），再求导得 $f(x)$。",
+              "step": 2
+            },
+            {
+              "label": "招式 3：x 藏在 f(x-t) 或 f(x²-t²) 内部 → 先换元改限",
+              "content": "令 $u = x-t$（或 $u = x^2-t^2$），**把 $x$ 当常数求 $du$ 并同步改上下限**：\n$$\\int_0^x t f(x^2-t^2)\\,dt \\xlongequal{u=x^2-t^2} ==\\frac{1}{2}\\int_0^{x^2} f(u)\\,du==$$\n把被积函数洗成纯 $u$ 函数后，再套复合变限求导！",
+              "step": 3
+            }
+          ],
+          "dialogue": [
+            {
+              "role": "teacher",
+              "emoji": "🔥",
+              "board_step": 1,
+              "text": "接下来是今天最值钱的一张卡！华工期末考变限积分，十次有八次都会**故意在被积函数里塞一个外变量 $x$**。最简单的是乘积型，比如 $e^{t^2-x^2}=e^{-x^2}\\cdot e^{t^2}$，对 $t$ 积分时 $e^{-x^2}$ 就是个常数，直接拎出去！",
+              "cta": "要是乘在多项式里呢？"
+            },
+            {
+              "role": "teacher",
+              "emoji": "✂️",
+              "board_step": 2,
+              "text": "见到 $(x-t)f(t)$ 就展开拆成两项，把 $x$ 提到前面，再用乘积求导。你会发现神奇的事情：$x f(x)$ 和 $-x f(x)$ 必然抵消，一阶导干干净净只剩 $\\int_0^x f(t)\\,dt$！",
+              "cta": "要是 x 躲在 f(...) 括号里呢？"
+            },
+            {
+              "role": "teacher",
+              "emoji": "🪄",
+              "board_step": 3,
+              "text": "这招最关键！如果 $x$ 躲在 $f(x-t)$ 或 $f(x^2-t^2)$ 括号里面拎不出来，就**立刻换元**令 $u=x-t$ 或 $u=x^2-t^2$。记住此时 $x$ 是常数，算出 $du$ 的同时把 $t=0$ 和 $t=x$ 代进去**改写 $u$ 的上下限**，就把 $x$ 成功赶到上下限上去了！"
+            }
+          ],
+          "plain": "变限求导公式要求被积函数里只能有积分变量 t；只要混进了 x，先用“提、拆、换”三招把 x 请出门再求导。",
+          "takeaway": "一提因子、二拆括号、三换元改限——被积函数不见 x，才能动手求导！"
+        }
+      ],
+      "pitfalls": [
+        {
+          "title": "本节头号红线：严禁对含 x 的被积函数直接套变限求导公式",
+          "trap": "算 $\\frac{d}{dx}\\int_0^x f(x-t)\\,dt$ 时，直接把上限 $t=x$ 代进去写成 $f(x-x)=f(0)$！",
+          "fix": "先换元 $u=x-t$，同步改限得 $\\int_0^x f(u)\\,du$，再求导得 ==$f(x)$==（不是 $f(0)$！）。",
+          "dialogue": [
+            {
+              "role": "warn",
+              "emoji": "🚨",
+              "text": "千万别踩这个大坑！当 $x$ 变化时，不仅积分上限在动，里面的被积函数 $f(x-t)$ 也在跟着整体平移，直接代 $t=x$ 会漏掉整块变化率。",
+              "cta": "怎么保证考场绝不犯？"
+            },
+            {
+              "role": "teacher",
+              "emoji": "🛡️",
+              "text": "给自己立一条铁规：**落笔求导前，眼睛先扫一遍积分号里面的式子有没有 $x$**。只要发现有 $x$，先“提 / 拆 / 换”洗干净，再动求导笔！"
+            }
+          ],
+          "plain": "积分号里面有 x 就不能直接代上限求导，必须先把 x 移到外面或上下限上。"
+        }
+      ],
+      "quick_checks": [
+        {
+          "id": "QC2-1",
+          "title": "3 秒快检：上下限都是函数的变限求导",
+          "lead": "默念口诀“代上限乘上限导，减代下限乘下限导”：",
+          "prompt": "$\\displaystyle\\frac{d}{dx}\\int_{x}^{x^2} \\sin(t^2)\\,dt =$（　）",
+          "options": [
+            "$\\sin(x^4) - \\sin(x^2)$",
+            "$2x\\sin(x^4) - \\sin(x^2)$",
+            "$2x\\sin(x^2) - \\sin(x^2)$",
+            "$\\sin(x^4) - 2x\\sin(x^2)$"
+          ],
+          "answer": 1,
+          "explanation": "上限 $t=x^2$ 代入得 $\\sin((x^2)^2)=\\sin(x^4)$，再乘 $(x^2)'=2x$；减去下限 $t=x$ 代入得 $\\sin(x^2)$ 乘 $x'=1$，故为 $2x\\sin(x^4)-\\sin(x^2)$。",
+          "plain": "上下限都要代入 t，并且分别乘上各自的导数。"
+        },
+        {
+          "id": "QC2-2",
+          "title": "3 秒快检：含外变量 x 的换元改限",
+          "lead": "对 $F(x)=\\int_0^x t f(x^2-t^2)\\,dt$ 令 $u=x^2-t^2$（$x$ 看作常数），注意负号与上下限翻转：",
+          "prompt": "令 $u=x^2-t^2$ 后，$F(x)=\\displaystyle\\int_0^x t f(x^2-t^2)\\,dt$ 化为（　）",
+          "options": [
+            "$\\displaystyle -\\frac{1}{2}\\int_0^{x^2} f(u)\\,du$",
+            "$\\displaystyle \\frac{1}{2}\\int_0^{x^2} f(u)\\,du$",
+            "$\\displaystyle \\frac{1}{2}\\int_0^x f(u)\\,du$",
+            "$\\displaystyle \\int_0^{x^2} f(u)\\,du$"
+          ],
+          "answer": 1,
+          "explanation": "对 $t$ 求微分（$x$ 为常数）：$du=-2t\\,dt \\implies t\\,dt=-\\frac{1}{2}du$；当 $t=0$ 时 $u=x^2$，当 $t=x$ 时 $u=0$。于是 $F(x)=-\\frac{1}{2}\\int_{x^2}^0 f(u)\\,du = \\frac{1}{2}\\int_0^{x^2} f(u)\\,du$。",
+          "plain": "du = -2t dt 带来的负号，正好把从 x² 到 0 的上下限翻成从 0 到 x²。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "E3",
+          "title": "例题 3：卷积型含参变限积分求一、二阶导（2019–2020 华工真题同源）",
+          "source": "来自用户材料的改写（华工 2019–2020-1 A 卷第 9 题升级）",
+          "prompt": "设 $f(x)$ 连续，$y = \\displaystyle\\int_0^x t\\,f(x-t)\\,dt$，求 $y'$ 与 $y''$。",
+          "opening": "被积函数 $t\\,f(x-t)$ 里藏着外变量 $x$，绝对不能直接求导！看怎么用“换元改限 + 拆出 $x$”两步把它收拾得服服帖帖。",
+          "opening_emoji": "🪄",
+          "steps": [
+            {
+              "emoji": "1️⃣",
+              "board": "令 $u = x-t$（视 $x$ 为常数），则 $t = x-u$，$dt = -du$。\n改限：$t=0 \\Rightarrow u=x$，$t=x \\Rightarrow u=0$。\n$$y = \\int_x^0 (x-u)f(u)(-du) = \\int_0^x (x-u)f(u)\\,du$$",
+              "talk": "先用换元把 $x$ 从 $f$ 的括号里请出来；$-du$ 的负号顺手把 $\\int_x^0$ 翻成 $\\int_0^x$，非常干净。",
+              "plain": "换元 u = x - t 并同步改上下限。"
+            },
+            {
+              "emoji": "2️⃣",
+              "board": "展开括号并把外变量 $x$ 提到积分号外：\n$$y = x\\int_0^x f(u)\\,du - \\int_0^x u f(u)\\,du$$",
+              "talk": "现在两个积分号里面全都只剩 $u$ 了，彻底满足变限求导条件！",
+              "plain": "拆项提 x，被积函数洗干净。"
+            },
+            {
+              "emoji": "✅",
+              "board": "对 $x$ 求导（第一项用乘积求导）：\n$$y' = 1\\cdot\\int_0^x f(u)\\,du + x f(x) - x f(x) = \\int_0^x f(u)\\,du$$\n再求一次导：\n$$y'' = f(x)$$",
+              "talk": "看！$+xf(x)$ 和 $-xf(x)$ 自动抵消，一阶导就是 $\\int_0^x f(u)\\,du$（所以真题问 $dy$ 就是 $\\left(\\int_0^x f(u)\\,du\\right)dx$），二阶导直接等于 $f(x)$！",
+              "plain": "乘积求导后抵消出简洁结果，再求导得 f(x)。"
+            }
+          ],
+          "check": "代特例 $f(x)=1$ 验算：$y=\\int_0^x t\\,dt = \\frac{1}{2}x^2 \\implies y'=x=\\int_0^x 1\\,du$，$y''=1=f(x)$ ✓",
+          "boundaries": "若题干问微分 $dy$，记得在 $y'$ 后面补乘 $dx$。"
+        },
+        {
+          "id": "E4",
+          "title": "例题 4：含外变量变限积分 + 洛必达求极限（2023–2024 华工真题同源）",
+          "source": "来自用户材料的改写（华工 2023–2024-1 B 卷第 11 题变式）",
+          "prompt": "求极限 $\\displaystyle\\lim_{x\\to+\\infty}\\frac{1}{x}\\int_0^x (2+t^2)e^{t^2-x^2}\\,dt$。",
+          "opening": "华工非常爱考这种“指数里带着 $-x^2$ 的变限积分求极限”！千万别去算不定积分（$e^{t^2}$ 根本积不出来），把 $e^{-x^2}$ 拎出去放到分母，一次洛必达直接秒杀。",
+          "opening_emoji": "🚀",
+          "steps": [
+            {
+              "emoji": "1️⃣",
+              "board": "拆分 $e^{t^2-x^2} = e^{-x^2}\\cdot e^{t^2}$，把与 $t$ 无关的 $e^{-x^2}$ 提到积分号外并移到分母：\n$$\\text{原式} = \\lim_{x\\to+\\infty}\\frac{\\displaystyle\\int_0^x (2+t^2)e^{t^2}\\,dt}{x e^{x^2}}$$",
+              "talk": "这一步最关键！拎出 $e^{-x^2}$ 后，分子是纯 $t$ 的变限积分，分母是 $xe^{x^2}$。",
+              "plain": "把 e^{-x²} 提到分母变成 e^{x²}。"
+            },
+            {
+              "emoji": "2️⃣",
+              "board": "判定型别：$x\\to+\\infty$ 时，分母 $x e^{x^2}\\to+\\infty$；分子 $\\int_0^x (2+t^2)e^{t^2}\\,dt \\ge \\int_0^x 2\\,dt = 2x \\to +\\infty$，属 $\\frac{\\infty}{\\infty}$ 型，用洛必达法则：\n$$\\text{原式} = \\lim_{x\\to+\\infty}\\frac{(2+x^2)e^{x^2}}{e^{x^2} + x\\cdot 2x e^{x^2}}$$",
+              "talk": "分母 $xe^{x^2}$ 求导用乘积法则：$e^{x^2} + 2x^2 e^{x^2}$，别漏了链式法则里的 $2x$！",
+              "plain": "确认 ∞/∞ 型，上下同时求导。"
+            },
+            {
+              "emoji": "✅",
+              "board": "分子分母同约去 $e^{x^2}$：\n$$\\text{原式} = \\lim_{x\\to+\\infty}\\frac{2+x^2}{1+2x^2} = \\frac{1}{2}$$",
+              "talk": "约掉 $e^{x^2}$ 后就是最简单的抓大头，$\\frac{x^2}{2x^2}=\\frac{1}{2}$，干脆利落拿满 7 分！",
+              "plain": "约掉 e^{x²} 后抓最高次幂系数得 1/2。"
+            }
+          ],
+          "check": "检查分母导数：$(xe^{x^2})' = 1\\cdot e^{x^2} + x\\cdot (2xe^{x^2}) = (1+2x^2)e^{x^2}$ ✓",
+          "boundaries": "遇到 $e^{t^2}$、$\\sin(t^2)$、$\\frac{\\sin t}{t}$ 这类“积不出来”的被积函数，几乎 100% 是要你用**变限积分求导 + 洛必达**，不要试图找原函数！"
+        }
+      ],
+      "exercises": [
+        {
+          "id": "Q3",
+          "type": "同构填步题",
+          "source": "新编题（K20 复合上下限变限积分求导）",
+          "prompt": "设 $F(x) = \\displaystyle\\int_{x^2}^{x^3} \\frac{\\sin t}{t}\\,dt$（$x>0$），求 $F'(x)$ 及 $F'(1)$。",
+          "comparison": "直接应用复合变限积分求导公式，同时检验上下限化简与代值。",
+          "hints": [
+            "提示 1：被积函数 $\\frac{\\sin t}{t}$ 不含外变量 $x$，可直接套“代上限乘上限导，减代下限乘下限导”。",
+            "提示 2：代入后把 $\\frac{3x^2}{x^3}$ 和 $\\frac{2x}{x^2}$ 约分，再令 $x=1$。"
+          ],
+          "solution": [
+            "1. 套用复合变限积分求导公式：\n$$F'(x) = \\frac{\\sin(x^3)}{x^3}\\cdot (x^3)' - \\frac{\\sin(x^2)}{x^2}\\cdot (x^2)'$$",
+            "2. 化简系数：\n$$F'(x) = \\frac{\\sin(x^3)}{x^3}\\cdot 3x^2 - \\frac{\\sin(x^2)}{x^2}\\cdot 2x = \\frac{3\\sin(x^3) - 2\\sin(x^2)}{x}$$",
+            "3. 代入 $x=1$：\n$$F'(1) = \\frac{3\\sin 1 - 2\\sin 1}{1} = \\sin 1$$"
+          ]
+        }
+      ]
+    }
+  ],
+  "mixed_exercises": [
+    {
+      "id": "M1",
+      "type": "真题综合压轴题",
+      "source": "来自用户材料的改写（华工 2020–2021-1 A 卷第 4 题变式）",
+      "prompt": "设 $F(x) = \\displaystyle\\int_0^x t\\,f(x^2-t^2)\\,dt$，其中 $f(x)$ 在 $x=0$ 的某邻域内可导，且 $f(0)=0,\\; f'(0)=2$，求极限 $\\displaystyle\\lim_{x\\to 0}\\frac{F(x)}{\\sin^4 x}$。",
+      "comparison": "串联 K20 含参变限换元 + 复合求导 + K01 等价无穷小 + K11 洛必达 + K06 导数定义（注意最后一步不能再洛必达！）。",
+      "hints": [
+        "提示 1：先令 $u=x^2-t^2$ 把 $F(x)$ 化为 $\\frac{1}{2}\\int_0^{x^2} f(u)\\,du$，再求导得 $F'(x)=x f(x^2)$。",
+        "提示 2：分母 $\\sin^4 x \\sim x^4$，对 $\\frac{F(x)}{x^4}$ 用一次洛必达化为 $\\frac{f(x^2)}{4x^2}$；注意题干没说 $f'$ 连续或二阶可导，最后一步改用**导数定义** $\\frac{f(x^2)-f(0)}{x^2-0}\\to f'(0)$！"
+      ],
+      "solution": [
+        "1. 换元去内层 $x$：令 $u=x^2-t^2$（$x$ 为常数），则 $t\\,dt = -\\frac{1}{2}du$；$t=0\\Rightarrow u=x^2$，$t=x\\Rightarrow u=0$：\n$$F(x) = -\\frac{1}{2}\\int_{x^2}^0 f(u)\\,du = \\frac{1}{2}\\int_0^{x^2} f(u)\\,du$$",
+        "2. 复合变限求导：\n$$F'(x) = \\frac{1}{2}f(x^2)\\cdot 2x = x f(x^2)$$",
+        "3. 等价无穷小替换 $\\sin^4 x \\sim x^4$（$x\\to 0$），且 $F(0)=0$，属 $\\frac{0}{0}$ 型，使用一次洛必达法则：\n$$\\lim_{x\\to 0}\\frac{F(x)}{\\sin^4 x} = \\lim_{x\\to 0}\\frac{F(x)}{x^4} = \\lim_{x\\to 0}\\frac{F'(x)}{4x^3} = \\lim_{x\\to 0}\\frac{x f(x^2)}{4x^3} = \\frac{1}{4}\\lim_{x\\to 0}\\frac{f(x^2)}{x^2}$$",
+        "4. 利用 $f(0)=0$ 与导数定义（不能再对 $f(x^2)$ 用洛必达，因为题干未给 $f'(x)$ 在 $0$ 处连续）：\n$$\\frac{1}{4}\\lim_{x\\to 0}\\frac{f(x^2)-f(0)}{x^2-0} = \\frac{1}{4}f'(0) = \\frac{1}{4}\\times 2 = \\frac{1}{2}$$"
+      ]
+    },
+    {
+      "id": "M2",
+      "type": "真题综合大题",
+      "source": "来自用户材料的改写（华工 2023–2024-1 A 卷第 11 题变式）",
+      "prompt": "求函数 $g(x) = \\displaystyle\\int_0^x \\frac{2t-2}{t^2-2t+2}\\,dt$ 在闭区间 $[0, 2]$ 上的最大值和最小值。",
+      "comparison": "串联 K20 变限积分求导判单调极值 + K16 凑微分算定积分 + K14 闭区间最值三步走。",
+      "hints": [
+        "提示 1：直接对变限积分求导得 $g'(x) = \\frac{2x-2}{x^2-2x+2}$，判断分母恒正并找唯一驻点 $x=1$。",
+        "提示 2：利用 $d(t^2-2t+2)=(2t-2)\\,dt$ 凑微分算出 $g(x)$ 的显式表达式，再比较驻点 $x=1$ 与端点 $x=0,2$ 的函数值。"
+      ],
+      "solution_diagram": {
+        "title": "g(x) 在 [0, 2] 上的单调性与最值图",
+        "caption": "在 x=1 处取唯一极小/最小值 -ln 2，在两端点 x=0 和 x=2 处均取最大值 0。",
+        "svg": "<svg viewBox=\"0 0 440 205\" width=\"100%\" style=\"max-width:440px;display:block;margin:0 auto;\" role=\"img\" aria-label=\"变限积分函数在区间[0,2]上的单调性与最值图\">\n  <rect x=\"4\" y=\"4\" width=\"432\" height=\"197\" rx=\"12\" fill=\"var(--surface)\" stroke=\"var(--border)\" stroke-width=\"1\"/>\n  <line x1=\"56\" y1=\"62\" x2=\"396\" y2=\"62\" stroke=\"var(--text)\" stroke-width=\"1.5\"/>\n  <polygon points=\"396,62 388,58 388,66\" fill=\"var(--text)\"/>\n  <line x1=\"88\" y1=\"182\" x2=\"88\" y2=\"26\" stroke=\"var(--text)\" stroke-width=\"1.5\"/>\n  <polygon points=\"88,26 84,34 92,34\" fill=\"var(--text)\"/>\n  <text x=\"404\" y=\"66\" font-size=\"12\" fill=\"var(--text)\" text-anchor=\"start\">x</text>\n  <text x=\"88\" y=\"20\" font-size=\"12\" fill=\"var(--text)\" text-anchor=\"middle\">g(x)</text>\n  <!-- 曲线：g(0)=0, g(1)=-ln2≈-0.693, g(2)=0 -->\n  <path d=\"M 88 62 Q 160 144 218 144 Q 276 144 348 62\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"2.5\"/>\n  <line x1=\"218\" y1=\"62\" x2=\"218\" y2=\"144\" stroke=\"var(--muted)\" stroke-width=\"1.2\" stroke-dasharray=\"4 4\"/>\n  <circle cx=\"88\" cy=\"62\" r=\"4.5\" fill=\"var(--ok, #2e8b57)\"/>\n  <circle cx=\"348\" cy=\"62\" r=\"4.5\" fill=\"var(--ok, #2e8b57)\"/>\n  <circle cx=\"218\" cy=\"144\" r=\"5\" fill=\"var(--warn)\"/>\n  <text x=\"88\" y=\"48\" font-size=\"11.5\" font-weight=\"600\" fill=\"var(--ok, #2e8b57)\" text-anchor=\"middle\">极大/最大 (0, 0)</text>\n  <text x=\"348\" y=\"48\" font-size=\"11.5\" font-weight=\"600\" fill=\"var(--ok, #2e8b57)\" text-anchor=\"middle\">最大 (2, 0)</text>\n  <text x=\"218\" y=\"166\" font-size=\"11.5\" font-weight=\"600\" fill=\"var(--warn)\" text-anchor=\"middle\">最小 (1, -ln2)</text>\n  <text x=\"148\" y=\"114\" font-size=\"11\" fill=\"var(--muted)\" text-anchor=\"middle\">g'(x)&lt;0 递减</text>\n  <text x=\"290\" y=\"114\" font-size=\"11\" fill=\"var(--muted)\" text-anchor=\"middle\">g'(x)&gt;0 递增</text>\n</svg>",
+        "default_open": true
+      },
+      "solution": [
+        "1. 求导找驻点：\n$$g'(x) = \\frac{2x-2}{x^2-2x+2}$$\n因分母 $x^2-2x+2 = (x-1)^2+1 > 0$ 恒成立，令 $g'(x)=0$ 得唯一驻点 $x=1\\in(0,2)$。",
+        "2. 判单调性：当 $x\\in[0,1)$ 时 $g'(x)<0$，$g(x)$ 严格递减；当 $x\\in(1,2]$ 时 $g'(x)>0$，$g(x)$ 严格递增。故 $x=1$ 为 $[0,2]$ 上的唯一最小值点。",
+        "3. 凑微分计算函数值（因 $t^2-2t+2>0$ 恒正，对数内可不加绝对值）：\n$$g(x) = \\int_0^x \\frac{d(t^2-2t+2)}{t^2-2t+2} = \\ln(t^2-2t+2)\\Big|_0^x = \\ln\\frac{x^2-2x+2}{2}$$",
+        "4. 比较驻点与端点值：\n- 最小值：$g(1) = \\ln\\frac{1}{2} = -\\ln 2$\n- 端点值：$g(0) = 0$，$g(2) = \\ln\\frac{4-4+2}{2} = \\ln 1 = 0$\n因此，$g(x)$ 在 $[0,2]$ 上的最大值为 $0$（在 $x=0,2$ 处取到），最小值为 $-\\ln 2$（在 $x=1$ 处取到）。"
+      ]
+    }
+  ],
+  "review_points": [
+    "根式分式 2 秒首步：分子线性 + 单根号分母先拆项（ERR-27）；分母含 x±√(a²-x²) 拆不开，一步令 x=a sin t（ERR-26）；对数随手加绝对值。",
+    "和式极限三步走：提 1/n 变 dx、凑 k/n 变 x、看 k/n 起止点定积分上下限（上限 2n 对应积分上限 2）。",
+    "对称区间 [-a, a] 优先看奇偶：奇函数直接归零，偶函数翻倍，√(a²-x²) 直接套半圆面积 ½πa²；积分第一中值定理要求 g(x) 不变号。",
+    "复合变限积分求导口诀：代上限乘上限导，减代下限乘下限导；只要被积函数含外变量 x，严禁直接求导，先用“提因子 / 拆括号 / 换元改限”把 x 请出门。",
+    "变限积分求极限题干若只给 f(x) 在某点可导（未给 f' 连续），洛必达一次后立刻转用导数定义，不要违规连用第二次洛必达。"
+  ]
+}
