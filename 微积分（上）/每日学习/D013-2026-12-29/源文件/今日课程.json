@@ -1,0 +1,623 @@
+{
+  "kind": "day",
+  "doc_id": "calc-d013",
+  "title": "D013：定积分换元/分部、点火公式与区间再现专题",
+  "date": "2026-12-29",
+  "mode": "复习模式（P3 积分阶段 · 第 5 天 / 阶段三验收）",
+  "duration": "90–120 分钟",
+  "links": {
+    "knowledge": "../../知识清单.html",
+    "plan": "../../备考计划.html",
+    "errors": "../../错题本.html",
+    "prev_day": "../D012-2026-12-28/今日课程.html"
+  },
+  "preferences": {
+    "theme": "light",
+    "palette": "parchment",
+    "idle_remind_min": 3,
+    "idle_remind_continuous": true,
+    "sound_presets": {
+      "idle": "radar"
+    }
+  },
+  "goals": [
+    "3 分钟排查今日到期的 P2 错题防呆点（ERR-17～19）并确认定积分换元“换限不回代”的铁律",
+    "熟练掌握定积分换元法与定积分分部法（边界直接代值、凑常项约分、递推提速），消灭回代浪费与符号手滑（K20/K21）",
+    "背熟并灵活运用点火公式（Wallis 公式）及 [0, π] 区间对称折半规律，2 秒秒杀高次三角定积分（K21）",
+    "吃透区间再现公式及其两大华工必考推论（含 2023–2024-1 B 卷第 14 题同源证明与应用），独立完成 5 道分层与综合题通过阶段三验收"
+  ],
+  "prerequisites": [
+    "K16–K18 不定积分凑微分、第二换元与分部积分",
+    "K19 对称区间奇偶性与几何意义速算",
+    "K20 变限积分与微积分基本定理（牛顿-莱布尼茨公式）"
+  ],
+  "completion_criteria": "U0 热身 2 题全对，独立完成 Q1–Q3 与 M1–M2 共 5 道题，中档定积分单题控制在 5 分钟内；课后同步练习册抽刷 6 道定积分技巧题并复做今日到期的 P2 错题 ERR-17～19。",
+  "map": {
+    "title": "今日阶段三验收路线",
+    "steps": [
+      "U0：P2 到期错题与换元防呆 3 分钟快检",
+      "U1：定积分换元“换限不回代” + 分部边界速算",
+      "U2：点火公式双阶乘 + 区间再现镜像消元实验",
+      "综合：换元联动区间再现 + 阶段三验收压轴（5 题闭环）"
+    ]
+  },
+  "intro_dialogue": [
+    {
+      "role": "teacher",
+      "emoji": "🎯",
+      "text": "今天是阶段三（积分计算手感拉练）的**收官验收日**！前四天咱们把不定积分和变限积分都啃下来了，今天专门攻克定积分里最能帮你**把 5 分钟算题压缩到 30 秒**的三大王牌：换元换限、点火公式、区间再现。",
+      "cta": "看看今天重点考什么 ↓"
+    },
+    {
+      "role": "teacher",
+      "emoji": "🔥",
+      "text": "华工期末卷里，**区间再现证明与应用**（像 2023–2024-1 B 卷第 14 题那类）几乎是冲 90+ 的送分拉分题——看穿 $t=a+b-x$ 镜像叠加，两行就能把讨厌的 $x$ 变没。准备好了咱们先花 3 分钟热身！",
+      "cta": ""
+    }
+  ],
+  "units": [
+    {
+      "id": "U0",
+      "title": "单元 0：阶段三验收热身——P2 到期错题（ERR-17～19）与积分防呆",
+      "explanation": [
+        {
+          "title": "今日到期错题雷达 + P3 验收防呆清单",
+          "board": [
+            {
+              "label": "今日到期 P2 错题（课后复做）",
+              "step": 1,
+              "content": "- **ERR-17**：$x \\to -\\infty$ 时，$\\sqrt{x^2} = ==-x==$（漏负号会丢掉整条斜渐近线）\n- **ERR-18**：曲率公式 $K = \\dfrac{|y''|}{==(1 + y'^2)^{3/2}==}$（分母绝对不能漏写 $y'$ 的平方）\n- **ERR-19**：有理假分式求导前先拆项，商求导分母别漏平方"
+            },
+            {
+              "label": "P3 积分计算高危手滑点",
+              "step": 2,
+              "content": "- **ERR-23**：$\\cos^2 t = \\dfrac{1 + \\cos 2t}{2}$，积分是 $\\dfrac{1}{2}t + \\dfrac{1}{4}\\sin 2t$（正号、二倍角！）\n- **定积分核心提速**：换元时同步把上下限换成 $t$ 的范围，算完直接代上下限，==绝不用回代原变量 $x$=="
+            }
+          ],
+          "dialogue": [
+            {
+              "role": "teacher",
+              "emoji": "🧭",
+              "text": "在正式冲今天的新专题前，先瞄一眼你错题本里今天（12/29）刚好到期复做的 3 条 P2 错题：根号负无穷开方、曲率分母平方、商求导分母平方——全是“思路对但小细节扣大分”的典型。",
+              "board_step": 1,
+              "cta": "再看积分防呆 ↓"
+            },
+            {
+              "role": "tip",
+              "emoji": "⚡",
+              "text": "到了今天的定积分，好消息是你再也不用像不定积分那样画三角形回代 $x$ 了！只要把上下限同步换成 $t$，直接代入就能出数。先做两道 3 秒快检暖暖手！",
+              "board_step": 2
+            }
+          ],
+          "plain": "定积分换元比不定积分省事一半，因为目标是一个常数，换完上下限直接算 $t$ 的定积分即可。",
+          "takeaway": "课后记得花 10 分钟把错题本里 ERR-17～19 的再做一题手算清掉。"
+        }
+      ],
+      "quick_checks": [
+        {
+          "id": "QC0-1",
+          "title": "3 秒复测 ERR-17：x→-∞ 根式提公因子",
+          "emoji": "⚡",
+          "lead": "考场求 $y = \\sqrt{x^2 + 4x}$ 在 $x \\to -\\infty$ 时的斜渐近线斜率 $k = \\lim_{x \\to -\\infty} \\frac{\\sqrt{x^2 + 4x}}{x}$，结果是多少？",
+          "prompt": "计算 $\\displaystyle\\lim_{x \\to -\\infty} \\frac{\\sqrt{x^2 + 4x}}{x}$：",
+          "options": [
+            "$1$",
+            "$-1$",
+            "$2$",
+            "不存在"
+          ],
+          "answer": 1,
+          "explanation": "当 $x < 0$ 时 $\\sqrt{x^2} = |x| = -x$，所以 $\\frac{\\sqrt{x^2+4x}}{x} = \\frac{-x\\sqrt{1+4/x}}{x} = -\\sqrt{1+4/x} \\to -1$。",
+          "plain": "见到 $x \\to -\\infty$ 和偶次根号，第一时间在草稿纸上写下 $\\sqrt{x^2} = -x$！"
+        },
+        {
+          "id": "QC0-2",
+          "kind": "boolean",
+          "title": "3 秒判坑：定积分换元后能直接用非单调代换吗？",
+          "emoji": "🛑",
+          "lead": "有人算 $\\int_{-1}^1 x^2\\,dx$ 时，令 $t = x^2$，代入下限 $x=-1 \\Rightarrow t=1$，上限 $x=1 \\Rightarrow t=1$，于是得出原积分 $= \\int_1^1 \\cdots dt = 0$。请问这种做法正确吗？",
+          "prompt": "判断：对 $\\int_{-1}^1 x^2\\,dx$ 直接令 $t = x^2$ 得到新上下限均为 $1$，从而得出积分为 $0$，这一做法是否正确？",
+          "options": [
+            "正确，换元换限即可",
+            "错误，t = x² 在 [-1, 1] 上不单调，反解 x = ±√t 有双分支"
+          ],
+          "answer": 1,
+          "explanation": "$\\int_{-1}^1 x^2\\,dx = \\frac{2}{3} \\neq 0$。定积分换元法要求代换在区间上满足单值光滑对应（若凑微分 $d(x^2)$ 须把被积函数写成 $g(x^2)\\cdot 2x\\,dx$，而这里剩余的 $x = \\pm\\sqrt{t}$ 在 $[-1,0]$ 与 $[0,1]$ 符号不同，不能合并）。",
+          "plain": "对称区间上遇到偶函数（如 $x^2$），第一步永远先用偶对称折半成 $2\\int_0^1 x^2\\,dx$，再换元就单调且全正了！"
+        }
+      ]
+    },
+    {
+      "id": "U1",
+      "title": "单元 1：定积分换元“换限不回代”与定积分分部（K20 / K21）",
+      "explanation": [
+        {
+          "title": "定积分换元法：为什么换元必换限，算完绝不回代？",
+          "board": [
+            {
+              "label": "定积分换元公式（笔记 5.3.1）",
+              "step": 1,
+              "content": "$$\\int_a^b f(x)\\,dx = \\int_{\\alpha}^{\\beta} f[\\varphi(t)]\\,\\varphi'(t)\\,dt$$\n其中 $\\varphi(\\alpha) = a,\\; \\varphi(\\beta) = b$，$\\varphi(t)$ 在 $[\\alpha,\\beta]$ 上有连续导数且值域落在 $f$ 连续区间内。"
+            },
+            {
+              "label": "考场提速两铁律",
+              "step": 2,
+              "content": "1. **换元必换限**：写完“令 $x=\\varphi(t)$”的同一行，立刻写“当 $x=a$ 时 $t=\\alpha$；当 $x=b$ 时 $t=\\beta$”。\n2. **绝不回代**：把 $t$ 的原函数算出来后，==直接代入 $t=\\beta$ 减 $t=\\alpha$==，省去画直角三角形回代 $x$ 的时间与失误。\n3. **开方保正**：根式/三角代换后，务必检查 $t \\in [\\alpha,\\beta]$ 上 $\\cos t$ 或 $\\sin t$ 是否 $\\ge 0$。"
+            }
+          ],
+          "diagram": {
+            "title": "定积分换元上下限同步映射图",
+            "caption": "积分值只取决于区间与函数，换到 t 世界后直接算完收工",
+            "svg": "<svg viewBox=\"0 0 460 175\" width=\"100%\" role=\"img\" aria-label=\"定积分换元上下限同步映射示意图\" style=\"max-width:460px;display:block;margin:0 auto;\">\n  <rect x=\"20\" y=\"24\" width=\"175\" height=\"122\" rx=\"12\" fill=\"var(--surface)\" stroke=\"var(--border)\" stroke-width=\"1.5\"/>\n  <text x=\"107\" y=\"48\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"var(--text)\">原变量 x 区间</text>\n  <line x1=\"42\" y1=\"95\" x2=\"172\" y2=\"95\" stroke=\"var(--text)\" stroke-width=\"2\"/>\n  <circle cx=\"58\" cy=\"95\" r=\"5\" fill=\"var(--accent)\"/>\n  <circle cx=\"156\" cy=\"95\" r=\"5\" fill=\"var(--warn)\"/>\n  <text x=\"58\" y=\"118\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"12\" fill=\"var(--accent)\">x = a</text>\n  <text x=\"156\" y=\"118\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"12\" fill=\"var(--warn)\">x = b</text>\n  <text x=\"107\" y=\"76\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"11\" fill=\"var(--muted)\">积分 [a, b]</text>\n\n  <line x1=\"202\" y1=\"85\" x2=\"256\" y2=\"85\" stroke=\"var(--accent)\" stroke-width=\"2.2\"/>\n  <polygon points=\"256,80 266,85 256,90\" fill=\"var(--accent)\"/>\n  <text x=\"231\" y=\"68\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"var(--accent)\">x = φ(t)</text>\n  <text x=\"231\" y=\"105\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"11\" fill=\"var(--muted)\">同步换限</text>\n\n  <rect x=\"272\" y=\"24\" width=\"168\" height=\"122\" rx=\"12\" fill=\"var(--surface)\" stroke=\"var(--accent)\" stroke-width=\"1.8\"/>\n  <text x=\"356\" y=\"48\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"var(--accent)\">新变量 t 区间</text>\n  <line x1=\"294\" y1=\"95\" x2=\"418\" y2=\"95\" stroke=\"var(--text)\" stroke-width=\"2\"/>\n  <circle cx=\"310\" cy=\"95\" r=\"5\" fill=\"var(--accent)\"/>\n  <circle cx=\"402\" cy=\"95\" r=\"5\" fill=\"var(--warn)\"/>\n  <text x=\"310\" y=\"118\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"12\" fill=\"var(--accent)\">t = α</text>\n  <text x=\"402\" y=\"118\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"12\" fill=\"var(--warn)\">t = β</text>\n  <text x=\"356\" y=\"76\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"11\" fill=\"var(--muted)\">直接代 α, β 出数</text>\n</svg>",
+            "collapsible": true,
+            "default_open": true
+          },
+          "dialogue": [
+            {
+              "role": "teacher",
+              "emoji": "💡",
+              "text": "做不定积分时，三角代换最烦人的是最后还要画个直角三角形把 $\\sin t, \\cos t$ 换回 $x$。到了定积分，咱们要算的只是一个**具体的数字**，根本不需要知道原函数长什么样！",
+              "board_step": 1,
+              "cta": "那考场怎么操作最省事？ ↓"
+            },
+            {
+              "role": "teacher",
+              "emoji": "✍️",
+              "text": "你在草稿纸和答题卡上养成肌肉记忆：只要写了 `令 t = ...`，立刻在后面跟一句 `x=a→t=α, x=b→t=β`。哪怕 $\\alpha > \\beta$ 也没关系，照样写进下限和上限，利用交换上下限变负号顺手消掉负号就行。",
+              "board_step": 2
+            }
+          ],
+          "plain": "定积分换元就像换币种结账：把金额和汇率一起换成新币种，直接算总价，千万别算完再换回旧币种。",
+          "takeaway": "凑微分（第一换元）如果不引入新字母 $t$，上下限保持 $a,b$ 不变；只要引入了新字母 $t$，上下限必须同步换！"
+        },
+        {
+          "title": "定积分分部积分：边界先出数，巧凑常数能少算一半",
+          "board": [
+            {
+              "label": "定积分分部公式",
+              "step": 1,
+              "content": "$$\\int_a^b u(x)\\,dv(x) = ==\\Big[u(x)v(x)\\Big]_a^b== - \\int_a^b v(x)\\,du(x)$$"
+            },
+            {
+              "label": "冲 90+ 两大实战巧技",
+              "step": 2,
+              "content": "1. **边界先代值**：第一项 $[uv]_a^b$ 往往直接算出具体常数（甚至在 $0$ 或 $\\pi$ 处直接归零），立刻落袋为安，不拖到最后。\n2. **凑微分时自由加常数 $C$**：因为 $d(v+C)=dv$，算 $\\int_0^1 x\\arctan x\\,dx$ 时把 $x\\,dx$ 凑成 ==$d\\left(\\dfrac{x^2+1}{2}\\right)$==，下一步分母 $1+x^2$ 直接约掉！"
+            }
+          ],
+          "dialogue": [
+            {
+              "role": "teacher",
+              "emoji": "🚀",
+              "text": "定积分分部公式和不定积分几乎一样，唯一的差别是前面那项 $uv$ 要套上中括号 $\\Big[uv\\Big]_a^b$。千万别攒着最后一起代上下限——算完一步立刻把 $a,b$ 代进去，式子瞬间短一半！",
+              "board_step": 1,
+              "cta": "还有什么提速绝招？ ↓"
+            },
+            {
+              "role": "teacher",
+              "emoji": "✨",
+              "text": "记住“自由加常数”的神技！见到 $\\arctan x$ 后面跟着 $x\\,dx$，别老老实实写 $d(\\frac{1}{2}x^2)$，顺手补个 $+1$ 写成 $d(\\frac{x^2+1}{2})$。一分部，$x^2+1$ 和 $\\frac{1}{1+x^2}$ 迎面相撞直接约成 $1$，连假分式拆分都省了！",
+              "board_step": 2
+            }
+          ],
+          "plain": "选 $u, dv$ 依然遵循“反对幂三指”顺序；定积分里每分部一次就立刻结算 $[uv]_a^b$，防止符号雪球越滚越大。",
+          "takeaway": "含 $\\arctan x$ 凑 $d(x^2+1)$，含 $\\ln(1+x)$ 凑 $d(x+1)$，是期末提速屡试不爽的小魔法。"
+        }
+      ],
+      "pitfalls": [
+        {
+          "title": "定积分换元两大翻车现场：忘换限 & 开方忘加绝对值",
+          "trap": "1. 写完“令 $t = \\sqrt{x}$”后，积分号上还是抄着原题的 $\\int_1^4$，算出结果偏差几倍。\n2. 算 $\\int_0^\\pi \\sqrt{1 - \\cos 2x}\\,dx$ 时直接写成 $\\int_0^\\pi \\sqrt{2}\\cos x\\,dx$ 或在 $[\\frac{\\pi}{2},\\pi]$ 区间把 $\\sqrt{\\cos^2 x}$ 直接开成 $\\cos x$（其实该区间 $\\cos x \\le 0$，应为 $-\\cos x$！）。",
+          "fix": "1. **换元三件套同行写齐**：变量关系 + $dx$ 表达式 + 上下限映射，缺一不下笔。\n2. **去根号必先写绝对值**：$\\sqrt{A^2} = |A|$，再看当前积分区间上 $A$ 的正负号分段拆绝对值。",
+          "dialogue": [
+            {
+              "role": "warn",
+              "emoji": "🚨",
+              "text": "批改历年试卷时，定积分换元丢分最多的根本不是不会积，而是**换完变量 $t$ 忘了改上下限**！尤其是草稿纸算得快的时候，顺手把原题的 $0$ 到 $1$ 抄了下来。",
+              "cta": "开方符号怎么防错？ ↓"
+            },
+            {
+              "role": "teacher",
+              "emoji": "🛡️",
+              "text": "还有见到 $\\sqrt{1+\\cos 2x} = \\sqrt{2}|\\cos x|$ 这种题，千万别凭直觉直接脱掉根号！先老老实实戴上绝对值帽子，看一眼上下限跨没跨过零点（比如 $\\frac{\\pi}{2}$），跨过了就一刀切开分两段算。"
+            }
+          ],
+          "plain": "换元必换限，去根号先戴绝对值。"
+        }
+      ],
+      "quick_checks": [
+        {
+          "id": "QC1-1",
+          "title": "3 秒换限核对",
+          "emoji": "⚡",
+          "lead": "对 $\\displaystyle\\int_1^e \\frac{\\ln x}{x}\\,dx$ 令 $t = \\ln x$，换元后的正确定积分表达式是哪一个？",
+          "prompt": "令 $t = \\ln x$，则 $\\displaystyle\\int_1^e \\frac{\\ln x}{x}\\,dx$ 化为：",
+          "options": [
+            "$\\displaystyle\\int_1^e t\\,dt$",
+            "$\\displaystyle\\int_0^1 t\\,dt$",
+            "$\\displaystyle\\int_0^1 \\frac{t}{e^t}\\,dt$",
+            "$\\displaystyle\\int_1^e \\frac{t}{x}\\,dt$"
+          ],
+          "answer": 1,
+          "explanation": "令 $t = \\ln x$，则 $dt = \\frac{1}{x}\\,dx$；当 $x=1$ 时 $t=0$，当 $x=e$ 时 $t=1$，故原式 $= \\int_0^1 t\\,dt = \\frac{1}{2}$。",
+          "plain": "选项 A 就是典型的“换元忘换限”陷阱！"
+        },
+        {
+          "id": "QC1-2",
+          "kind": "fill",
+          "title": "3 秒口算定积分分部",
+          "emoji": "⏱️",
+          "lead": "用分部积分口算一下 $\\int_0^1 x e^x\\,dx$，直接填最终数值！",
+          "prompt": "计算 $\\displaystyle\\int_0^1 x e^x\\,dx =$ ______（填整数或分数）",
+          "accept": [
+            "1",
+            "1.0"
+          ],
+          "placeholder": "输入结果，如 1",
+          "explanation": "$\\int_0^1 x\\,d(e^x) = [x e^x]_0^1 - \\int_0^1 e^x\\,dx = (e - 0) - (e - 1) = 1$。",
+          "plain": "边界立刻代值，$e$ 和 $-e$ 当场抵消，只剩 $+1$。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "E1",
+          "title": "例题 1：无理根式与高次分式的定积分换元（顺手复盘 ERR-23）",
+          "source": "新编题（对照 D010 ERR-23 复盘）",
+          "prompt": "计算下列定积分：\n(1) $\\displaystyle\\int_0^2 x\\sqrt{4 - x^2}\\,dx$；\n(2) $\\displaystyle\\int_0^1 \\frac{dx}{(1 + x^2)^2}$。",
+          "diagram": {
+            "title": "第 (2) 问正切代换与上下限映射图",
+            "caption": "x 从 0 到 1 对应角度 t 从 0 到 π/4，全程无需回代 x",
+            "svg": "<svg viewBox=\"0 0 440 185\" width=\"100%\" role=\"img\" aria-label=\"正切代换区间对应与角度范围图\" style=\"max-width:440px;display:block;margin:0 auto;\">\n  <line x1=\"36\" y1=\"145\" x2=\"210\" y2=\"145\" stroke=\"var(--text)\" stroke-width=\"1.8\"/>\n  <line x1=\"56\" y1=\"160\" x2=\"56\" y2=\"28\" stroke=\"var(--text)\" stroke-width=\"1.8\"/>\n  <line x1=\"56\" y1=\"145\" x2=\"176\" y2=\"48\" stroke=\"var(--accent)\" stroke-width=\"2.4\"/>\n  <line x1=\"176\" y1=\"48\" x2=\"176\" y2=\"145\" stroke=\"var(--warn)\" stroke-width=\"2\" stroke-dasharray=\"5,4\"/>\n  <path d=\"M 90 145 A 34 34 0 0 0 82 124\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"1.8\"/>\n  <text x=\"100\" y=\"133\" text-anchor=\"start\" dominant-baseline=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"var(--accent)\">t</text>\n  <text x=\"116\" y=\"160\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"12\" fill=\"var(--text)\">1</text>\n  <text x=\"192\" y=\"98\" text-anchor=\"start\" dominant-baseline=\"middle\" font-size=\"12\" fill=\"var(--warn)\">x</text>\n  <text x=\"102\" y=\"84\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"12\" fill=\"var(--accent)\">√(1+x²)</text>\n\n  <rect x=\"242\" y=\"34\" width=\"176\" height=\"118\" rx=\"10\" fill=\"var(--surface)\" stroke=\"var(--border)\" stroke-width=\"1.5\"/>\n  <text x=\"330\" y=\"56\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"var(--text)\">换元 x = tan t</text>\n  <text x=\"330\" y=\"82\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"12\" fill=\"var(--accent)\">x = 0 → t = 0</text>\n  <text x=\"330\" y=\"106\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"12\" fill=\"var(--warn)\">x = 1 → t = π/4</text>\n  <text x=\"330\" y=\"132\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"11\" fill=\"var(--muted)\">无需画图回代 x！</text>\n</svg>",
+            "collapsible": true,
+            "default_open": true
+          },
+          "opening": "两道题故意放在一起对比：第 (1) 问分子有现成的 $x\\,dx$，千万别急着三角代换，直接凑根号内部最快；第 (2) 问才是真正该上正切代换的，正好检验一下咱们把 ERR-23 的 $\\cos^2 t$ 降幂治好了没！",
+          "opening_emoji": "🔍",
+          "steps": [
+            {
+              "emoji": "1️⃣",
+              "board": "**第 (1) 问（根式凑微分 / 整体换元）**：\n令 $t = 4 - x^2$，则 $dt = -2x\\,dx \\implies x\\,dx = -\\frac{1}{2}dt$。\n换限：$x=0 \\Rightarrow t=4$；$x=2 \\Rightarrow t=0$。",
+              "talk": "看到外面乘着 $x$，第一反应永远是**凑微分**（想起 ERR-27 了吗？）。令 $t=4-x^2$，注意下限 $4$ 比上限 $0$ 大，正好和前面的负号抵消！"
+            },
+            {
+              "emoji": "2️⃣",
+              "board": "$$\\int_0^2 x\\sqrt{4 - x^2}\\,dx = \\int_4^0 \\sqrt{t}\\left(-\\frac{1}{2}dt\\right) = \\frac{1}{2}\\int_0^4 t^{\\frac{1}{2}}\\,dt = \\frac{1}{2}\\cdot\\left[\\frac{2}{3}t^{\\frac{3}{2}}\\right]_0^4 = \\frac{1}{3}\\cdot 8 = \\frac{8}{3}$$",
+              "talk": "交换上下限把负号吃掉，直接把 $t=4$ 代进 $t^{3/2}=8$，三秒钟算出 $\\frac{8}{3}$，压根不用回代 $x$！"
+            },
+            {
+              "emoji": "3️⃣",
+              "board": "**第 (2) 问（正切代换）**：\n令 $x = \\tan t$，则 $dx = \\sec^2 t\\,dt$，$1+x^2 = \\sec^2 t$。\n换限：$x=0 \\Rightarrow t=0$；$x=1 \\Rightarrow t=\\dfrac{\\pi}{4}$。\n$$\\text{原式} = \\int_0^{\\frac{\\pi}{4}} \\frac{\\sec^2 t}{\\sec^4 t}\\,dt = \\int_0^{\\frac{\\pi}{4}} \\cos^2 t\\,dt$$",
+              "talk": "第 (2) 问分母是 $(1+x^2)^2$，分子没有 $x$，果断令 $x=\\tan t$。上下限直接变成 $0$ 到 $\\frac{\\pi}{4}$，积分化简为熟悉的 $\\int_0^{\\pi/4} \\cos^2 t\\,dt$。"
+            },
+            {
+              "emoji": "4️⃣",
+              "board": "**老老实实写降幂（防 ERR-23 重演）**：\n$$\\int_0^{\\frac{\\pi}{4}} \\frac{1 + \\cos 2t}{2}\\,dt = \\left[\\frac{1}{2}t + \\frac{1}{4}\\sin 2t\\right]_0^{\\frac{\\pi}{4}} = \\frac{\\pi}{8} + \\frac{1}{4}\\sin\\frac{\\pi}{2} = \\frac{\\pi}{8} + \\frac{1}{4}$$",
+              "talk": "盯紧这行：先写 $\\frac{1+\\cos 2t}{2}$，积出**加号**和**二倍角** $\\frac{1}{4}\\sin 2t$，代 $t=\\frac{\\pi}{4}$ 得 $\\sin\\frac{\\pi}{2}=1$，最终 $\\frac{\\pi}{8}+\\frac{1}{4}$。比不定积分回代省了一大截！"
+            }
+          ]
+        },
+        {
+          "id": "E2",
+          "title": "例题 2：定积分分部 + 凑常数约分提速",
+          "source": "来自用户材料的改写（华工期末高频模型）",
+          "prompt": "计算定积分：$\\displaystyle\\int_0^1 x\\arctan x\\,dx$。",
+          "opening": "这道题按“反对幂三指”，肯定是把 $x\\,dx$ 凑进微分号。但别急着写 $d(\\frac{1}{2}x^2)$，咱们试试刚才学的“自由加常数”技巧，看看有多丝滑！",
+          "opening_emoji": "✨",
+          "steps": [
+            {
+              "emoji": "1️⃣",
+              "board": "**巧凑微分（加常数 $+1$）**：\n因为 $d\\left(\\dfrac{x^2 + 1}{2}\\right) = x\\,dx$，故\n$$\\int_0^1 x\\arctan x\\,dx = \\frac{1}{2}\\int_0^1 \\arctan x\\,d(x^2 + 1)$$",
+              "talk": "为什么偏偏加个 $+1$？因为咱们预判了下一步 $\\arctan x$ 求导会出现分母 $1+x^2$，提前把 $x^2+1$ 准备好等着约分！"
+            },
+            {
+              "emoji": "2️⃣",
+              "board": "**分部展开并立即结算边界**：\n$$= \\frac{1}{2}\\Big[(x^2 + 1)\\arctan x\\Big]_0^1 - \\frac{1}{2}\\int_0^1 (x^2 + 1)\\cdot\\frac{1}{1 + x^2}\\,dx$$",
+              "talk": "看后面那个积分：$(x^2+1)$ 和 $\\frac{1}{1+x^2}$ 完美抵消成 $1$！前面边界代入 $x=1$ 得 $2\\cdot\\frac{\\pi}{4}=\\frac{\\pi}{2}$，代入 $x=0$ 得 $0$。"
+            },
+            {
+              "emoji": "3️⃣",
+              "board": "$$= \\frac{1}{2}\\left(2\\cdot\\frac{\\pi}{4} - 0\\right) - \\frac{1}{2}\\int_0^1 1\\,dx = \\frac{\\pi}{4} - \\frac{1}{2}$$",
+              "talk": "三行搞定！如果你不加 $+1$，后面还要拆 $\\frac{x^2}{1+x^2}=1-\\frac{1}{1+x^2}$ 再算一遍 $\\arctan$，足足慢一倍且多一次代值风险。"
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "id": "Q1",
+          "title": "练习 1（同构填步）：根式定积分换元换限",
+          "level": "基础巩固",
+          "source": "新编题",
+          "prompt": "计算定积分：$\\displaystyle\\int_1^4 \\frac{dx}{\\sqrt{x}(1 + \\sqrt{x})}$（要求：显式写出新上下限，不回代 $x$）。",
+          "hints": [
+            "提示 1：令 $t = \\sqrt{x}$（或直接凑 $d(\\sqrt{x}) = \\frac{dx}{2\\sqrt{x}}$），则 $x = t^2,\\; dx = 2t\\,dt$。",
+            "提示 2：换限：$x=1 \\Rightarrow t=1$，$x=4 \\Rightarrow t=2$，化为 $2\\int_1^2 \\frac{dt}{1+t}$。"
+          ],
+          "solution": "1. 令 $t = \\sqrt{x}$，则 $x = t^2,\\; dx = 2t\\,dt$。\n2. 同步换限：$x = 1 \\Rightarrow t = 1$；$x = 4 \\Rightarrow t = 2$。\n3. 代入计算（无需回代）：\n$$\\int_1^4 \\frac{dx}{\\sqrt{x}(1 + \\sqrt{x})} = \\int_1^2 \\frac{2t\\,dt}{t(1 + t)} = 2\\int_1^2 \\frac{dt}{1 + t} = 2\\Big[\\ln(1 + t)\\Big]_1^2 = 2(\\ln 3 - \\ln 2) = 2\\ln\\frac{3}{2}$$"
+        },
+        {
+          "id": "Q2",
+          "title": "练习 2（独立变式）：定积分分部 + 凑微分",
+          "level": "中档高频",
+          "source": "来自用户材料的改写",
+          "prompt": "计算定积分：$\\displaystyle\\int_0^{\\frac{\\pi}{4}} x\\sec^2 x\\,dx$。",
+          "hints": [
+            "提示 1：回忆 $(\\tan x)' = \\sec^2 x$，立刻把 $\\sec^2 x\\,dx$ 凑成 $d(\\tan x)$。",
+            "提示 2：分部后剩下 $-\\int_0^{\\pi/4} \\tan x\\,dx = -\\int_0^{\\pi/4}\\frac{\\sin x}{\\cos x}dx = \\int_0^{\\pi/4}\\frac{d(\\cos x)}{\\cos x}$，注意 $\\cos\\frac{\\pi}{4}=\\frac{\\sqrt{2}}{2}$ 与负号！"
+          ],
+          "solution": "1. 凑微分并用定积分分部公式：\n$$\\int_0^{\\frac{\\pi}{4}} x\\sec^2 x\\,dx = \\int_0^{\\frac{\\pi}{4}} x\\,d(\\tan x) = \\Big[x\\tan x\\Big]_0^{\\frac{\\pi}{4}} - \\int_0^{\\frac{\\pi}{4}} \\tan x\\,dx$$\n2. 边界立即代值：$\\frac{\\pi}{4}\\cdot 1 - 0 = \\frac{\\pi}{4}$。\n3. 计算剩余积分：\n$$-\\int_0^{\\frac{\\pi}{4}} \\frac{\\sin x}{\\cos x}\\,dx = \\int_0^{\\frac{\\pi}{4}} \\frac{d(\\cos x)}{\\cos x} = \\Big[\\ln|\\cos x|\\Big]_0^{\\frac{\\pi}{4}} = \\ln\\frac{\\sqrt{2}}{2} - \\ln 1 = -\\frac{1}{2}\\ln 2$$\n4. 合并结果：$\\dfrac{\\pi}{4} - \\dfrac{1}{2}\\ln 2$。"
+        }
+      ]
+    },
+    {
+      "id": "U2",
+      "title": "单元 2：点火公式（Wallis）与区间再现必杀技（K21）",
+      "explanation": [
+        {
+          "title": "点火公式（华里士公式）与 [0, π] 区间对称折半",
+          "board": [
+            {
+              "label": "点火公式核心（笔记 5.3.2，严格限定 [0, π/2]）",
+              "step": 1,
+              "content": "$$I_n = \\int_0^{\\frac{\\pi}{2}} \\sin^n x\\,dx = \\int_0^{\\frac{\\pi}{2}} \\cos^n x\\,dx = \\frac{(n-1)!!}{n!!} \\cdot \\begin{cases} ==\\dfrac{\\pi}{2}==, & n \\text{ 为正偶数} \\\\[6pt] ==1==, & n \\text{ 为正奇数} \\end{cases}$$\n常用秒背：$I_2=\\frac{\\pi}{4},\\; I_3=\\frac{2}{3},\\; I_4=\\frac{3\\pi}{16},\\; I_5=\\frac{8}{15},\\; I_6=\\frac{5\\pi}{32}$。"
+            },
+            {
+              "label": "区间扩展到 [0, π] 的对称法则",
+              "step": 2,
+              "content": "- $\\displaystyle\\int_0^\\pi \\sin^n x\\,dx = ==2 I_n==$（因为 $\\sin(\\pi-x)=\\sin x$，图像关于 $x=\\frac{\\pi}{2}$ 偶对称）\n- $\\displaystyle\\int_0^\\pi \\cos^n x\\,dx = \\begin{cases} 2 I_n, & n \\text{ 为偶数} \\\\ ==0==, & n \\text{ 为奇数} \\end{cases}$（因为 $\\cos(\\pi-x)=-\\cos x$）\n- 混合幂次 $\\int_0^{\\pi/2} \\sin^m x\\cos^n x\\,dx$：若一偶一奇直接凑微分；若双偶就把低次用 $\\cos^2 x = 1-\\sin^2 x$ 拆成 $I_k$ 差值！"
+            }
+          ],
+          "diagram": {
+            "title": "sin^n x 与 cos^n x 在 [0, π] 上的对称性对比",
+            "caption": "套点火公式前，先看上下限是不是 [0, π/2]，不是就按对称性折半或归零",
+            "svg": "<svg viewBox=\"0 0 460 195\" width=\"100%\" role=\"img\" aria-label=\"sin x 与 cos x 在 0 到 pi 上的对称性对比图\" style=\"max-width:460px;display:block;margin:0 auto;\">\n  <!-- Left: sin^n x on [0, pi] -->\n  <line x1=\"28\" y1=\"138\" x2=\"214\" y2=\"138\" stroke=\"var(--text)\" stroke-width=\"1.5\"/>\n  <line x1=\"40\" y1=\"158\" x2=\"40\" y2=\"34\" stroke=\"var(--text)\" stroke-width=\"1.5\"/>\n  <path d=\"M 40 138 Q 120 26 200 138 Z\" fill=\"var(--accent)\" fill-opacity=\"0.18\" stroke=\"var(--accent)\" stroke-width=\"2.2\"/>\n  <line x1=\"120\" y1=\"36\" x2=\"120\" y2=\"148\" stroke=\"var(--warn)\" stroke-width=\"1.6\" stroke-dasharray=\"5,4\"/>\n  <text x=\"120\" y=\"24\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"var(--accent)\">sin^n x 关于 x = π/2 偶对称</text>\n  <text x=\"40\" y=\"156\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"11\" fill=\"var(--muted)\">0</text>\n  <text x=\"120\" y=\"160\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"11\" fill=\"var(--warn)\">π/2</text>\n  <text x=\"200\" y=\"156\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"11\" fill=\"var(--muted)\">π</text>\n  <text x=\"120\" y=\"178\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"11\" fill=\"var(--text)\">左右两半完全相等 → 2 I_n</text>\n\n  <!-- Right: cos^n x on [0, pi] -->\n  <line x1=\"246\" y1=\"104\" x2=\"436\" y2=\"104\" stroke=\"var(--text)\" stroke-width=\"1.5\"/>\n  <line x1=\"258\" y1=\"158\" x2=\"258\" y2=\"34\" stroke=\"var(--text)\" stroke-width=\"1.5\"/>\n  <path d=\"M 258 48 Q 305 56 340 104 L 258 104 Z\" fill=\"var(--accent)\" fill-opacity=\"0.18\"/>\n  <path d=\"M 340 104 Q 375 152 422 160 L 422 104 Z\" fill=\"var(--warn)\" fill-opacity=\"0.18\"/>\n  <path d=\"M 258 48 Q 305 56 340 104 Q 375 152 422 160\" fill=\"none\" stroke=\"var(--warn)\" stroke-width=\"2.2\"/>\n  <line x1=\"340\" y1=\"36\" x2=\"340\" y2=\"156\" stroke=\"var(--muted)\" stroke-width=\"1.4\" stroke-dasharray=\"4,4\"/>\n  <text x=\"340\" y=\"24\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"var(--warn)\">cos^(奇数) x 正负抵消为 0</text>\n  <text x=\"258\" y=\"120\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"11\" fill=\"var(--muted)\">0</text>\n  <text x=\"340\" y=\"120\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"11\" fill=\"var(--text)\">π/2</text>\n  <text x=\"422\" y=\"120\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"11\" fill=\"var(--muted)\">π</text>\n  <text x=\"340\" y=\"178\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"11\" fill=\"var(--text)\">奇次归 0；偶次翻倍成 2 I_n</text>\n</svg>",
+            "collapsible": true,
+            "default_open": true
+          },
+          "dialogue": [
+            {
+              "role": "teacher",
+              "emoji": "🔥",
+              "text": "为什么叫“点火公式”？因为它从 $n$ 开始隔项往下乘：$\\frac{n-1}{n}\\cdot\\frac{n-3}{n-2}\\cdots$，像火箭倒数点火 `5, 4, 3, 2, 1` 一样一路乘到底！最后落到 $\\frac{1}{2}$ 就再乘 $\\frac{\\pi}{2}$（偶），落到 $\\frac{2}{3}$ 就乘 $1$（奇）。",
+              "board_step": 1,
+              "cta": "如果题目给的区间是 [0, π] 呢？ ↓"
+            },
+            {
+              "role": "teacher",
+              "emoji": "🪞",
+              "text": "瞄一眼左边的对称图你就永远不会忘：$\\sin x$ 在 $[0,\\pi]$ 上是一个对称拱门，所以 $\\sin^n x$ 永远翻倍成 $2I_n$；而 $\\cos x$ 前半正、后半负，奇数次直接正负抵消归零，偶数次平方变正才翻倍成 $2I_n$！",
+              "board_step": 2
+            }
+          ],
+          "plain": "点火公式只认 $[0, \\frac{\\pi}{2}]$！遇到 $[0,\\pi]$ 或 $[-\\frac{\\pi}{2},\\frac{\\pi}{2}]$ 先折半再点火。",
+          "takeaway": "双偶次混合积分（如 $\\sin^4 x\\cos^2 x$）把 $\\cos^2 x$ 换成 $1-\\sin^2 x$，拆成 $I_4 - I_6$ 两秒出答案。"
+        },
+        {
+          "title": "区间再现公式（King's Property）与三大华工秒杀模型",
+          "board": [
+            {
+              "label": "区间再现核心公式（令 t = a + b - x）",
+              "step": 1,
+              "content": "$$I = \\int_a^b f(x)\\,dx = \\int_a^b ==f(a + b - x)==\\,dx = \\frac{1}{2}\\int_a^b \\Big[f(x) + f(a + b - x)\\Big]\\,dx$$"
+            },
+            {
+              "label": "华工期末三大必杀推论",
+              "step": 2,
+              "content": "1. **消孤立 $x$ 因子（2023–2024 B 卷第 14 题同源）**：\n$$\\int_0^\\pi x f(\\sin x)\\,dx = ==\\frac{\\pi}{2}\\int_0^\\pi f(\\sin x)\\,dx==$$\n2. **分母对称相加消元**：\n$$\\int_a^b \\frac{f(x)}{f(x) + f(a+b-x)}\\,dx = ==\\frac{b - a}{2}==$$\n3. **周期平移不变**：若 $f$ 以 $T$ 为周期，则 $\\int_a^{a+T} f(x)\\,dx = \\int_0^T f(x)\\,dx$。"
+            }
+          ],
+          "dialogue": [
+            {
+              "role": "teacher",
+              "emoji": "🪄",
+              "text": "有时候考场会冒出 $\\int_0^\\pi \\frac{x\\sin x}{1+\\cos^2 x}\\,dx$ 这种“怪胎”——分子上孤零零挂着一个 $x$，既不能凑进 $\\sin x$ 里，分部积分又会积出一堆 $\\arctan(\\cos x)$ 根本算不下去。这时候怎么把 $x$ 凭空变没？",
+              "board_step": 1,
+              "cta": "怎么把 x 变没？ ↓"
+            },
+            {
+              "role": "teacher",
+              "emoji": "🎯",
+              "text": "让整个积分区间**左右镜像翻转**！令 $t = a+b-x$，区间 $[a,b]$ 原封不动地“再现”出来，而原本的 $x$ 变成了 $a+b-x$。把原式和镜像式一相加，$x + (a+b-x) = a+b$，讨厌的变量 $x$ 直接蒸发成常数！",
+              "board_step": 2
+            }
+          ],
+          "plain": "区间再现的本质就是“把不对称的曲线左右照镜子，和自己叠加取平均”，一叠加往往把最难算的部分消成常数。",
+          "takeaway": "考场见到 $[0,\\pi]$ 上带 $x$ 且其余全是 $\\sin x$ 或 $\\cos^2 x$ 的积分，或者 $[0,\\frac{\\pi}{2}]$ 上 $\\sin$ 与 $\\cos$ 轮换对称的分式，1 秒条件反射套区间再现！"
+        }
+      ],
+      "pitfalls": [
+        {
+          "title": "点火公式与区间再现两大误用雷区",
+          "trap": "1. 把 $\\int_0^\\pi \\sin^4 x\\,dx$ 直接当成 $[0,\\frac{\\pi}{2}]$ 套点火公式写成 $\\frac{3\\pi}{16}$（漏乘 $2$！）。\n2. 见到 $\\int_0^\\pi x\\cos x\\,dx$ 就无脑套推论写成 $\\frac{\\pi}{2}\\int_0^\\pi \\cos x\\,dx = 0$（大错特错！因为 $\\cos(\\pi-x) = -\\cos x \\neq \\cos x$，不满足 $f(\\pi-x)=f(x)$，实际上 $\\int_0^\\pi x\\cos x\\,dx = -2$！）。",
+          "fix": "1. 点火公式前先默念一遍上下限：**是不是 $0$ 到 $\\frac{\\pi}{2}$？**\n2. 用消 $x$ 推论前花 1 秒验条件：把 $x$ 换成 $\\pi - x$ 后，剩下的被积函数**必须保持不变**（例如含 $\\sin x$、$\\cos^2 x$、$|\\cos x|$ 都可以，但单独的 $\\cos x$ 或 $\\cos^3 x$ 绝对不行！）。",
+          "dialogue": [
+            {
+              "role": "warn",
+              "emoji": "⚠️",
+              "text": "消 $x$ 公式 $\\int_0^\\pi x f(\\sin x)\\,dx = \\frac{\\pi}{2}\\int_0^\\pi f(\\sin x)\\,dx$ 太好用了，好用到很多同学看到 $[0,\\pi]$ 带 $x$ 就闭眼乱套！记住：它能成立全靠 $f(\\sin(\\pi-x))=f(\\sin x)$。",
+              "cta": "如果分母是 1 + cos²x 呢？ ↓"
+            },
+            {
+              "role": "teacher",
+              "emoji": "✅",
+              "text": "$\\cos^2(\\pi-x) = (-\\cos x)^2 = \\cos^2 x = 1 - \\sin^2 x$，它是关于 $\\sin x$ 的函数，完全满足条件！但如果是 $\\cos x$ 一次方，一换 $\\pi-x$ 就翻负号了，千万不能套，老实分部积分就行。"
+            }
+          ],
+          "plain": "验条件只需 1 秒：把 $\\pi-x$ 代进除 $x$ 以外的部分，不变就能套，变号就走分部。"
+        }
+      ],
+      "widgets": [
+        {
+          "title": "互动实验：区间再现镜像叠加双视图",
+          "caption": "拖动滑块观测对称点 x₀ 与 a+b-x₀，直观看到原曲线与镜像曲线取平均后如何瞬间化繁为简",
+          "html": "<div id=\"d013-king-lab\" style=\"font-family:inherit;color:var(--text);\">\n  <div style=\"display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px;\">\n    <button type=\"button\" data-model=\"trig\" class=\"d013-mode-btn\" style=\"padding:5px 10px;border-radius:8px;border:1.5px solid var(--accent);background:var(--accent);color:var(--surface);cursor:pointer;font-size:12px;font-weight:600;\">模型 A：sinᵖx / (sinᵖx + cosᵖx)</button>\n    <button type=\"button\" data-model=\"xsin\" class=\"d013-mode-btn\" style=\"padding:5px 10px;border-radius:8px;border:1.5px solid var(--border);background:var(--surface);color:var(--text);cursor:pointer;font-size:12px;font-weight:600;\">模型 B：x·sin x / (1+cos²x)</button>\n  </div>\n  <div style=\"display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;align-items:start;\">\n    <div>\n      <div style=\"font-size:12px;font-weight:700;margin-bottom:4px;color:var(--text);\">① 原函数 f(x) 与镜像 f(a+b-x)</div>\n      <svg id=\"d013-svg-left\" viewBox=\"0 0 280 185\" width=\"100%\" style=\"display:block;border:1px solid var(--border);border-radius:10px;background:var(--surface);\"></svg>\n    </div>\n    <div>\n      <div style=\"font-size:12px;font-weight:700;margin-bottom:4px;color:var(--accent);\">② 实时联动：对称平均 ½[f(x)+f(a+b-x)]</div>\n      <svg id=\"d013-svg-right\" viewBox=\"0 0 280 185\" width=\"100%\" style=\"display:block;border:1px solid var(--border);border-radius:10px;background:var(--surface);\"></svg>\n    </div>\n  </div>\n  <div style=\"margin-top:10px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;font-size:12px;\">\n    <label style=\"flex:1 1 170px;display:flex;align-items:center;gap:8px;\">\n      <span>观测点 x₀</span>\n      <input id=\"d013-x-slider\" type=\"range\" min=\"0.05\" max=\"0.95\" step=\"0.01\" value=\"0.28\" style=\"flex:1;\">\n    </label>\n    <label id=\"d013-p-wrap\" style=\"flex:1 1 140px;display:flex;align-items:center;gap:8px;\">\n      <span>幂次 p</span>\n      <input id=\"d013-p-slider\" type=\"range\" min=\"0.5\" max=\"4\" step=\"0.5\" value=\"2\" style=\"flex:1;\">\n      <strong id=\"d013-p-val\">2.0</strong>\n    </label>\n  </div>\n  <div id=\"d013-readout\" style=\"margin-top:8px;padding:8px 10px;border-radius:8px;border:1px solid var(--border);background:var(--surface);font-size:12px;line-height:1.55;\"></div>\n</div>\n<script>\n(function(){\n  const root = document.getElementById('d013-king-lab');\n  if (!root) return;\n  const svgL = root.querySelector('#d013-svg-left');\n  const svgR = root.querySelector('#d013-svg-right');\n  const xSlider = root.querySelector('#d013-x-slider');\n  const pSlider = root.querySelector('#d013-p-slider');\n  const pWrap = root.querySelector('#d013-p-wrap');\n  const pVal = root.querySelector('#d013-p-val');\n  const readout = root.querySelector('#d013-readout');\n  const modeBtns = root.querySelectorAll('.d013-mode-btn');\n  let mode = 'trig';\n\n  function evalFn(u, p) {\n    if (mode === 'trig') {\n      const x = u * (Math.PI / 2);\n      const s = Math.pow(Math.max(0, Math.sin(x)), p);\n      const c = Math.pow(Math.max(0, Math.cos(x)), p);\n      return s / (s + c);\n    } else {\n      const x = u * Math.PI;\n      return (x * Math.sin(x)) / (1 + Math.cos(x) * Math.cos(x));\n    }\n  }\n\n  function render() {\n    const u0 = parseFloat(xSlider.value);\n    const p = parseFloat(pSlider.value);\n    pVal.textContent = p.toFixed(1);\n    pWrap.style.display = (mode === 'trig') ? 'flex' : 'none';\n\n    const W = 280, H = 185;\n    const padL = 34, padR = 22, padT = 24, padB = 30;\n    const plotW = W - padL - padR, plotH = H - padT - padB;\n    const yMax = (mode === 'trig') ? 1.15 : 2.1;\n    const toX = u => padL + u * plotW;\n    const toY = y => padT + (1 - Math.min(y, yMax) / yMax) * plotH;\n\n    let dF = '', dM = '', dAvg = '', dArea = '';\n    const N = 80;\n    for (let i = 0; i <= N; i++) {\n      const u = i / N;\n      const yf = evalFn(u, p);\n      const ym = evalFn(1 - u, p);\n      const ya = 0.5 * (yf + ym);\n      const px = toX(u).toFixed(1);\n      dF += (i === 0 ? 'M ' : 'L ') + px + ' ' + toY(yf).toFixed(1) + ' ';\n      dM += (i === 0 ? 'M ' : 'L ') + px + ' ' + toY(ym).toFixed(1) + ' ';\n      dAvg += (i === 0 ? 'M ' : 'L ') + px + ' ' + toY(ya).toFixed(1) + ' ';\n      dArea += (i === 0 ? 'M ' + px + ' ' + toY(0).toFixed(1) + ' L ' : 'L ') + px + ' ' + toY(ya).toFixed(1) + ' ';\n    }\n    dArea += 'L ' + toX(1).toFixed(1) + ' ' + toY(0).toFixed(1) + ' Z';\n\n    const y0 = evalFn(u0, p);\n    const ym0 = evalFn(1 - u0, p);\n    const ya0 = 0.5 * (y0 + ym0);\n    const xLabelEnd = (mode === 'trig') ? 'π/2' : 'π';\n    const xLabelMid = (mode === 'trig') ? 'π/4' : 'π/2';\n    const x0Str = (mode === 'trig') ? (u0 * 0.5).toFixed(2) + 'π' : u0.toFixed(2) + 'π';\n    const xmStr = (mode === 'trig') ? ((1 - u0) * 0.5).toFixed(2) + 'π' : (1 - u0).toFixed(2) + 'π';\n\n    svgL.innerHTML =\n      '<line x1=\"' + padL + '\" y1=\"' + toY(0).toFixed(1) + '\" x2=\"' + (W - padR) + '\" y2=\"' + toY(0).toFixed(1) + '\" stroke=\"var(--text)\" stroke-width=\"1.3\"/>' +\n      '<line x1=\"' + padL + '\" y1=\"' + padT + '\" x2=\"' + padL + '\" y2=\"' + toY(0).toFixed(1) + '\" stroke=\"var(--text)\" stroke-width=\"1.3\"/>' +\n      '<line x1=\"' + toX(0.5).toFixed(1) + '\" y1=\"' + padT + '\" x2=\"' + toX(0.5).toFixed(1) + '\" y2=\"' + toY(0).toFixed(1) + '\" stroke=\"var(--muted)\" stroke-width=\"1\" stroke-dasharray=\"3,3\"/>' +\n      '<path d=\"' + dF + '\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"2.2\"/>' +\n      '<path d=\"' + dM + '\" fill=\"none\" stroke=\"var(--warn)\" stroke-width=\"1.8\" stroke-dasharray=\"5,4\"/>' +\n      '<line x1=\"' + toX(u0).toFixed(1) + '\" y1=\"' + toY(0).toFixed(1) + '\" x2=\"' + toX(u0).toFixed(1) + '\" y2=\"' + toY(Math.max(y0, ym0)).toFixed(1) + '\" stroke=\"var(--muted)\" stroke-width=\"1.2\" stroke-dasharray=\"3,2\"/>' +\n      '<circle cx=\"' + toX(u0).toFixed(1) + '\" cy=\"' + toY(y0).toFixed(1) + '\" r=\"4.5\" fill=\"var(--accent)\"/>' +\n      '<circle cx=\"' + toX(u0).toFixed(1) + '\" cy=\"' + toY(ym0).toFixed(1) + '\" r=\"4.5\" fill=\"var(--warn)\"/>' +\n      '<text x=\"' + padL + '\" y=\"' + (H - 12) + '\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"10\" fill=\"var(--muted)\">0</text>' +\n      '<text x=\"' + toX(0.5).toFixed(1) + '\" y=\"' + (H - 12) + '\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"10\" fill=\"var(--muted)\">' + xLabelMid + '</text>' +\n      '<text x=\"' + (W - padR) + '\" y=\"' + (H - 12) + '\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"10\" fill=\"var(--muted)\">' + xLabelEnd + '</text>' +\n      '<text x=\"' + (W - padR - 2) + '\" y=\"16\" text-anchor=\"end\" dominant-baseline=\"middle\" font-size=\"10\" fill=\"var(--accent)\">实线 f(x) · 虚线 f(a+b-x)</text>';\n\n    const peakLabel = (mode === 'trig') ? '恒等于 1/2！' : '峰值 π/2 (x=π/2)';\n    const peakY = (mode === 'trig') ? toY(0.5) : toY(Math.PI / 2);\n\n    svgR.innerHTML =\n      '<line x1=\"' + padL + '\" y1=\"' + toY(0).toFixed(1) + '\" x2=\"' + (W - padR) + '\" y2=\"' + toY(0).toFixed(1) + '\" stroke=\"var(--text)\" stroke-width=\"1.3\"/>' +\n      '<line x1=\"' + padL + '\" y1=\"' + padT + '\" x2=\"' + padL + '\" y2=\"' + toY(0).toFixed(1) + '\" stroke=\"var(--text)\" stroke-width=\"1.3\"/>' +\n      '<path d=\"' + dArea + '\" fill=\"var(--accent)\" fill-opacity=\"0.16\"/>' +\n      '<path d=\"' + dAvg + '\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"2.4\"/>' +\n      '<line x1=\"' + toX(u0).toFixed(1) + '\" y1=\"' + toY(0).toFixed(1) + '\" x2=\"' + toX(u0).toFixed(1) + '\" y2=\"' + toY(ya0).toFixed(1) + '\" stroke=\"var(--warn)\" stroke-width=\"1.3\" stroke-dasharray=\"3,2\"/>' +\n      '<circle cx=\"' + toX(u0).toFixed(1) + '\" cy=\"' + toY(ya0).toFixed(1) + '\" r=\"4.8\" fill=\"var(--warn)\"/>' +\n      '<text x=\"' + toX(0.5).toFixed(1) + '\" y=\"' + Math.max(18, peakY - 12).toFixed(1) + '\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"10\" font-weight=\"700\" fill=\"var(--accent)\">' + peakLabel + '</text>' +\n      '<text x=\"' + padL + '\" y=\"' + (H - 12) + '\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"10\" fill=\"var(--muted)\">0</text>' +\n      '<text x=\"' + toX(0.5).toFixed(1) + '\" y=\"' + (H - 12) + '\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"10\" fill=\"var(--muted)\">' + xLabelMid + '</text>' +\n      '<text x=\"' + (W - padR) + '\" y=\"' + (H - 12) + '\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"10\" fill=\"var(--muted)\">' + xLabelEnd + '</text>';\n\n    if (mode === 'trig') {\n      readout.innerHTML =\n        '<strong>当前观测：</strong>x₀ = ' + x0Str + '（对称点 ' + xmStr + '）｜ f(x₀) = <strong>' + y0.toFixed(3) + '</strong>，f(π/2 − x₀) = <strong>' + ym0.toFixed(3) + '</strong>' +\n        '<br><strong>对称平均：</strong>½[f(x₀) + f(π/2 − x₀)] = <strong style=\"color:var(--accent);\">' + ya0.toFixed(3) + '</strong>（无论幂次 p 取多少，合成曲线恒为水平线 0.5，积分直接等于 ½ × π/2 = <strong>π/4</strong>）';\n    } else {\n      readout.innerHTML =\n        '<strong>当前观测：</strong>x₀ = ' + x0Str + '（对称点 ' + xmStr + '）｜ f(x₀) = <strong>' + y0.toFixed(3) + '</strong>，f(π − x₀) = <strong>' + ym0.toFixed(3) + '</strong>' +\n        '<br><strong>对称平均：</strong>½[f(x₀) + f(π − x₀)] = <strong style=\"color:var(--accent);\">' + ya0.toFixed(3) + '</strong> = (π/2)·sin(x₀)/(1+cos²x₀)（孤立因子 x 彻底消去，积分值 <strong>π²/4 ≈ 2.467</strong>）';\n    }\n  }\n\n  modeBtns.forEach(btn => {\n    btn.addEventListener('click', () => {\n      mode = btn.dataset.model;\n      modeBtns.forEach(b => {\n        const active = b.dataset.model === mode;\n        b.style.background = active ? 'var(--accent)' : 'var(--surface)';\n        b.style.color = active ? 'var(--surface)' : 'var(--text)';\n        b.style.borderColor = active ? 'var(--accent)' : 'var(--border)';\n      });\n      render();\n    });\n  });\n  xSlider.addEventListener('input', render);\n  pSlider.addEventListener('input', render);\n  render();\n})();\n</script>",
+          "dialogue": [
+            {
+              "role": "teacher",
+              "emoji": "🧪",
+              "text": "左图是原函数 $f(x)$（实线）和它的镜像 $f(a+b-x)$（虚线），右图是两者取平均 $\\frac{1}{2}[f(x)+f(a+b-x)]$ 的合成曲线。先在**模型 A** 下拖动幂次 $p$：不管你把 $p$ 拉到 $0.5$ 还是 $4.0$，右图的合成曲线是不是死死钉在 $y=0.5$ 这条水平线上？",
+              "cta": "再切换模型 B 看看 ↓"
+            },
+            {
+              "role": "teacher",
+              "emoji": "👀",
+              "text": "点一下上方切换到**模型 B**（$x\\sin x/(1+\\cos^2 x)$）：左图两条曲线一左一右歪着，拖动 $x_0$ 看看右图——歪掉的 $x$ 因子被镜像完完全全拉正成一条关于 $\\frac{\\pi}{2}$ 完美对称的纯三角曲线！这就是区间再现的几何真相。"
+            }
+          ],
+          "plain": "面积不变、形状拉正：镜像平均把歪斜难算的被积函数，直接变成对称好算的函数。"
+        }
+      ],
+      "quick_checks": [
+        {
+          "id": "QC2-1",
+          "title": "3 秒点火公式速算",
+          "emoji": "🔥",
+          "lead": "不列降幂公式，直接用点火公式双阶乘算出 $\\int_0^{\\pi/2} \\sin^4 x\\,dx$ 和 $\\int_0^{\\pi/2} \\cos^5 x\\,dx$！",
+          "prompt": "$\\displaystyle\\int_0^{\\frac{\\pi}{2}} \\sin^4 x\\,dx$ 与 $\\displaystyle\\int_0^{\\frac{\\pi}{2}} \\cos^5 x\\,dx$ 的值依次为：",
+          "options": [
+            "$\\dfrac{3\\pi}{16}$ 与 $\\dfrac{8}{15}$",
+            "$\\dfrac{3}{8}$ 与 $\\dfrac{8\\pi}{15}$",
+            "$\\dfrac{3\\pi}{8}$ 与 $\\dfrac{4}{15}$",
+            "$\\dfrac{3\\pi}{16}$ 与 $\\dfrac{8\\pi}{30}$"
+          ],
+          "answer": 0,
+          "explanation": "$I_4 = \\frac{3}{4}\\cdot\\frac{1}{2}\\cdot\\frac{\\pi}{2} = \\frac{3\\pi}{16}$（偶乘 $\\frac{\\pi}{2}$）；$I_5 = \\frac{4}{5}\\cdot\\frac{2}{3}\\cdot 1 = \\frac{8}{15}$（奇乘 $1$）。",
+          "plain": "偶乘 $\\frac{\\pi}{2}$，奇乘 $1$，绝对不会搞混！"
+        },
+        {
+          "id": "QC2-2",
+          "title": "3 秒区间再现秒杀",
+          "emoji": "⚡",
+          "lead": "遇到分子分母 $\\sin$ 和 $\\cos$ 轮换对称的定积分，别傻傻换元，直接看区间长度的一半！",
+          "prompt": "计算 $\\displaystyle\\int_0^{\\frac{\\pi}{2}} \\frac{\\sqrt{\\sin x}}{\\sqrt{\\sin x} + \\sqrt{\\cos x}}\\,dx$：",
+          "options": [
+            "$\\dfrac{\\pi}{2}$",
+            "$\\dfrac{\\pi}{4}$",
+            "$1$",
+            "$\\dfrac{\\pi}{8}$"
+          ],
+          "answer": 1,
+          "explanation": "令 $t = \\frac{\\pi}{2} - x$，分子变成 $\\sqrt{\\cos t}$，分母不变；两式相加得 $2I = \\int_0^{\\pi/2} 1\\,dx = \\frac{\\pi}{2}$，故 $I = \\frac{\\pi}{4}$。",
+          "plain": "记住通用秒杀结论：$\\int_a^b \\frac{f(x)}{f(x)+f(a+b-x)}dx = \\frac{b-a}{2}$。"
+        }
+      ],
+      "examples": [
+        {
+          "id": "E3",
+          "title": "例题 3：对称折半 + 点火公式秒杀混合三角高次幂",
+          "source": "新编题",
+          "prompt": "计算定积分：$\\displaystyle\\int_0^\\pi \\sin^4 x\\cos^2 x\\,dx$。",
+          "diagram": {
+            "title": "区间 [0, π] 偶对称折半示意图",
+            "caption": "sin⁴x·cos²x 在 x → π-x 下保持不变，故可先折半到 [0, π/2] 再套点火公式",
+            "svg": "<svg viewBox=\"0 0 460 195\" width=\"100%\" role=\"img\" aria-label=\"sin x 与 cos x 在 0 到 pi 上的对称性对比图\" style=\"max-width:460px;display:block;margin:0 auto;\">\n  <!-- Left: sin^n x on [0, pi] -->\n  <line x1=\"28\" y1=\"138\" x2=\"214\" y2=\"138\" stroke=\"var(--text)\" stroke-width=\"1.5\"/>\n  <line x1=\"40\" y1=\"158\" x2=\"40\" y2=\"34\" stroke=\"var(--text)\" stroke-width=\"1.5\"/>\n  <path d=\"M 40 138 Q 120 26 200 138 Z\" fill=\"var(--accent)\" fill-opacity=\"0.18\" stroke=\"var(--accent)\" stroke-width=\"2.2\"/>\n  <line x1=\"120\" y1=\"36\" x2=\"120\" y2=\"148\" stroke=\"var(--warn)\" stroke-width=\"1.6\" stroke-dasharray=\"5,4\"/>\n  <text x=\"120\" y=\"24\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"var(--accent)\">sin^n x 关于 x = π/2 偶对称</text>\n  <text x=\"40\" y=\"156\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"11\" fill=\"var(--muted)\">0</text>\n  <text x=\"120\" y=\"160\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"11\" fill=\"var(--warn)\">π/2</text>\n  <text x=\"200\" y=\"156\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"11\" fill=\"var(--muted)\">π</text>\n  <text x=\"120\" y=\"178\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"11\" fill=\"var(--text)\">左右两半完全相等 → 2 I_n</text>\n\n  <!-- Right: cos^n x on [0, pi] -->\n  <line x1=\"246\" y1=\"104\" x2=\"436\" y2=\"104\" stroke=\"var(--text)\" stroke-width=\"1.5\"/>\n  <line x1=\"258\" y1=\"158\" x2=\"258\" y2=\"34\" stroke=\"var(--text)\" stroke-width=\"1.5\"/>\n  <path d=\"M 258 48 Q 305 56 340 104 L 258 104 Z\" fill=\"var(--accent)\" fill-opacity=\"0.18\"/>\n  <path d=\"M 340 104 Q 375 152 422 160 L 422 104 Z\" fill=\"var(--warn)\" fill-opacity=\"0.18\"/>\n  <path d=\"M 258 48 Q 305 56 340 104 Q 375 152 422 160\" fill=\"none\" stroke=\"var(--warn)\" stroke-width=\"2.2\"/>\n  <line x1=\"340\" y1=\"36\" x2=\"340\" y2=\"156\" stroke=\"var(--muted)\" stroke-width=\"1.4\" stroke-dasharray=\"4,4\"/>\n  <text x=\"340\" y=\"24\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"var(--warn)\">cos^(奇数) x 正负抵消为 0</text>\n  <text x=\"258\" y=\"120\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"11\" fill=\"var(--muted)\">0</text>\n  <text x=\"340\" y=\"120\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"11\" fill=\"var(--text)\">π/2</text>\n  <text x=\"422\" y=\"120\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"11\" fill=\"var(--muted)\">π</text>\n  <text x=\"340\" y=\"178\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"11\" fill=\"var(--text)\">奇次归 0；偶次翻倍成 2 I_n</text>\n</svg>",
+            "collapsible": true,
+            "default_open": true
+          },
+          "opening": "遇到 $[0,\\pi]$ 上的双偶次混合三角积分，千万别用二倍角公式硬拆三次方！两步就能出答案：先折半回 $[0,\\frac{\\pi}{2}]$，再把 $\\cos^2 x$ 换成 $1-\\sin^2 x$ 直接点火！",
+          "opening_emoji": "🔥",
+          "steps": [
+            {
+              "emoji": "1️⃣",
+              "board": "**检查关于 $x=\\dfrac{\\pi}{2}$ 的对称性并折半**：\n因为 $\\sin^4(\\pi-x)\\cos^2(\\pi-x) = \\sin^4 x(-\\cos x)^2 = \\sin^4 x\\cos^2 x$，故\n$$\\int_0^\\pi \\sin^4 x\\cos^2 x\\,dx = 2\\int_0^{\\frac{\\pi}{2}} \\sin^4 x\\cos^2 x\\,dx$$",
+              "talk": "第一步先验 $\\pi-x$ 对称性，确认是偶对称，把 $[0,\\pi]$ 折半变成 $2$ 倍的 $[0,\\frac{\\pi}{2}]$，这样就能合法请出点火公式了！"
+            },
+            {
+              "emoji": "2️⃣",
+              "board": "**把低次 $\\cos^2 x$ 换成 $1-\\sin^2 x$ 拆项**：\n$$= 2\\int_0^{\\frac{\\pi}{2}} \\sin^4 x(1 - \\sin^2 x)\\,dx = 2\\left(I_4 - I_6\\right)$$",
+              "talk": "一拆就变成纯正的 $I_4 - I_6$！连一个多余的代换都不需要。"
+            },
+            {
+              "emoji": "3️⃣",
+              "board": "**套点火公式直接出数**：\n$$I_4 = \\frac{3}{4}\\cdot\\frac{1}{2}\\cdot\\frac{\\pi}{2} = \\frac{3\\pi}{16}, \\qquad I_6 = \\frac{5}{6}\\cdot I_4 = \\frac{5\\pi}{32}$$\n$$\\text{原式} = 2\\left(\\frac{3\\pi}{16} - \\frac{5\\pi}{32}\\right) = 2\\cdot\\frac{\\pi}{32} = \\frac{\\pi}{16}$$",
+              "talk": "小窍门：$I_6$ 其实就是 $\\frac{5}{6}I_4$，所以 $I_4 - I_6 = \\frac{1}{6}I_4 = \\frac{\\pi}{32}$，乘以 $2$ 立得 $\\frac{\\pi}{16}$！是不是快到飞起？"
+            }
+          ]
+        },
+        {
+          "id": "E4",
+          "title": "例题 4：区间再现经典证明与应用（2023–2024-1 B 卷第 14 题同源）",
+          "source": "来自用户材料的改写（同源 2023–2024-1 微积分 B 卷第 14 题）",
+          "prompt": "(1) 设 $f(u)$ 在 $[0,1]$ 上连续，证明：$$\\int_0^\\pi x f(\\sin x)\\,dx = \\frac{\\pi}{2}\\int_0^\\pi f(\\sin x)\\,dx$$\n(2) 利用 (1) 的结论，计算定积分：$$\\int_0^\\pi \\frac{x\\sin x}{1 + \\cos^2 x}\\,dx$$",
+          "diagram": {
+            "title": "区间再现镜像消去孤立因子 x 示意图",
+            "caption": "令 t = π - x 后，原曲线与镜像曲线面积相等，相加得 π·f(sin x)",
+            "svg": "<svg viewBox=\"0 0 460 206\" width=\"100%\" role=\"img\" aria-label=\"区间再现 x 到 pi-x 镜像叠加消去 x 因子示意图\" style=\"max-width:460px;display:block;margin:0 auto;\">\n  <line x1=\"36\" y1=\"145\" x2=\"424\" y2=\"145\" stroke=\"var(--text)\" stroke-width=\"1.6\"/>\n  <line x1=\"56\" y1=\"160\" x2=\"56\" y2=\"26\" stroke=\"var(--text)\" stroke-width=\"1.6\"/>\n  <!-- x*sin(x) skewed right -->\n  <path d=\"M 56 145 C 145 135 235 30 315 58 C 360 74 388 112 406 145\" fill=\"var(--accent)\" fill-opacity=\"0.14\" stroke=\"var(--accent)\" stroke-width=\"2.4\"/>\n  <!-- (pi-x)*sin(x) skewed left -->\n  <path d=\"M 56 145 C 74 112 102 74 147 58 C 227 30 317 135 406 145\" fill=\"none\" stroke=\"var(--warn)\" stroke-width=\"2\" stroke-dasharray=\"6,4\"/>\n  <!-- Midline pi/2 -->\n  <line x1=\"231\" y1=\"30\" x2=\"231\" y2=\"152\" stroke=\"var(--muted)\" stroke-width=\"1.5\" stroke-dasharray=\"4,4\"/>\n  <text x=\"231\" y=\"166\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"11\" fill=\"var(--muted)\">对称轴 x = π/2</text>\n  <text x=\"56\" y=\"164\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"11\" fill=\"var(--muted)\">0</text>\n  <text x=\"406\" y=\"164\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"11\" fill=\"var(--muted)\">π</text>\n  <text x=\"336\" y=\"42\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"var(--accent)\">y = x f(sin x)</text>\n  <text x=\"130\" y=\"42\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"var(--warn)\">y = (π-x) f(sin x)</text>\n  <text x=\"231\" y=\"182\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"11\" fill=\"var(--text)\">两曲线面积相等 → 相加得 π f(sin x)，x 彻底消失！</text>\n</svg>",
+            "collapsible": true,
+            "default_open": true
+          },
+          "opening": "这道题是华工期末的**超级经典母题**！第一问让你证公式，第二问让你立刻用。记住证明的书写规范，每一分步骤分都要拿稳！",
+          "opening_emoji": "🏆",
+          "steps": [
+            {
+              "emoji": "1️⃣",
+              "board": "**证明 (1)——令 $t = \\pi - x$ 做区间再现**：\n设 $I = \\int_0^\\pi x f(\\sin x)\\,dx$。令 $t = \\pi - x$，则 $x = \\pi - t,\\; dx = -dt$；\n当 $x=0$ 时 $t=\\pi$，当 $x=\\pi$ 时 $t=0$。",
+              "talk": "证明第一步千万写规范：交代清楚 $x=\\pi-t$、$dx=-dt$ 和上下限互换，阅卷老师扫一眼就给满分。"
+            },
+            {
+              "emoji": "2️⃣",
+              "board": "$$I = \\int_\\pi^0 (\\pi - t)f(\\sin(\\pi - t))(-dt) = \\int_0^\\pi (\\pi - t)f(\\sin t)\\,dt$$\n因定积分与积分变量字母无关，将 $t$ 换写为 $x$：\n$$I = \\pi\\int_0^\\pi f(\\sin x)\\,dx - \\int_0^\\pi x f(\\sin x)\\,dx = \\pi\\int_0^\\pi f(\\sin x)\\,dx - I$$",
+              "talk": "利用 $\\sin(\\pi-t)=\\sin t$ 以及“交换上下限消负号”，展开后右边又冒出了一个 $-I$！把 $-I$ 移到左边变成 $2I$，两边除以 $2$ 就证完了！"
+            },
+            {
+              "emoji": "3️⃣",
+              "board": "**移项即得证**：\n$$2I = \\pi\\int_0^\\pi f(\\sin x)\\,dx \\implies \\int_0^\\pi x f(\\sin x)\\,dx = \\frac{\\pi}{2}\\int_0^\\pi f(\\sin x)\\,dx$$\n**计算 (2)——验证 $f(\\sin x)$ 结构**：\n因 $\\cos^2 x = 1 - \\sin^2 x$，故 $\\dfrac{\\sin x}{1+\\cos^2 x} = \\dfrac{\\sin x}{2 - \\sin^2 x}$ 满足 $f(\\sin x)$ 结构。",
+              "talk": "用 (1) 之前先花半句话点明 $\\cos^2 x = 1-\\sin^2 x$，说明它确实是 $f(\\sin x)$，这样严谨度直接拉满！"
+            },
+            {
+              "emoji": "4️⃣",
+              "board": "**消去 $x$ 后直接凑 $d(\\cos x)$**：\n$$\\int_0^\\pi \\frac{x\\sin x}{1 + \\cos^2 x}\\,dx = \\frac{\\pi}{2}\\int_0^\\pi \\frac{\\sin x}{1 + \\cos^2 x}\\,dx = -\\frac{\\pi}{2}\\int_0^\\pi \\frac{d(\\cos x)}{1 + \\cos^2 x}$$\n$$= -\\frac{\\pi}{2}\\Big[\\arctan(\\cos x)\\Big]_0^\\pi = -\\frac{\\pi}{2}\\left(-\\frac{\\pi}{4} - \\frac{\\pi}{4}\\right) = \\frac{\\pi^2}{4}$$",
+              "talk": "消掉 $x$ 之后，分子剩下 $\\sin x\\,dx = -d(\\cos x)$，分母是 $1+\\cos^2 x$，一步直接出 $\\arctan(\\cos x)$！代入 $\\pi$ 和 $0$ 算出 $\\frac{\\pi^2}{4}$。记住这个套路，考场稳拿大题满分！"
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "id": "Q3",
+          "title": "练习 3（独立变式）：区间再现 + 凑 cos x 拆假分式",
+          "level": "冲 90+ 核心",
+          "source": "来自用户材料的改写（同源 2023–2024-1 B 卷第 14 题变式）",
+          "prompt": "计算定积分：$\\displaystyle\\int_0^\\pi \\frac{x\\sin^3 x}{1 + \\cos^2 x}\\,dx$。",
+          "hints": [
+            "提示 1：先验证 $\\frac{\\sin^3 x}{1+\\cos^2 x}$ 满足 $f(\\sin x)$，用区间再现把 $x$ 消成 $\\frac{\\pi}{2}$。",
+            "提示 2：把 $\\sin^3 x$ 拆成 $(1 - \\cos^2 x)\\sin x$，令 $t = \\cos x$（注意换限 $1 \\to -1$ 与负号抵消），再用假分式拆项 $\\frac{1-t^2}{1+t^2} = \\frac{2}{1+t^2} - 1$。"
+          ],
+          "solution": "1. 因 $\\cos^2 x = 1 - \\sin^2 x$，被积函数中除 $x$ 外的部分为 $f(\\sin x)$，由区间再现推论得：\n$$I = \\frac{\\pi}{2}\\int_0^\\pi \\frac{\\sin^3 x}{1 + \\cos^2 x}\\,dx = \\frac{\\pi}{2}\\int_0^\\pi \\frac{(1 - \\cos^2 x)\\sin x}{1 + \\cos^2 x}\\,dx$$\n2. 令 $t = \\cos x$，则 $dt = -\\sin x\\,dx$；换限 $x=0 \\Rightarrow t=1$，$x=\\pi \\Rightarrow t=-1$：\n$$I = \\frac{\\pi}{2}\\int_1^{-1} \\frac{1 - t^2}{1 + t^2}(-dt) = \\frac{\\pi}{2}\\int_{-1}^1 \\frac{1 - t^2}{1 + t^2}\\,dt$$\n3. 利用偶函数对称性折半并拆假分式 $\\frac{1-t^2}{1+t^2} = \\frac{2 - (1+t^2)}{1+t^2} = \\frac{2}{1+t^2} - 1$：\n$$I = \\pi\\int_0^1 \\left(\\frac{2}{1 + t^2} - 1\\right)dt = \\pi\\Big[2\\arctan t - t\\Big]_0^1 = \\pi\\left(\\frac{\\pi}{2} - 1\\right) = \\frac{\\pi^2}{2} - \\pi$$"
+        }
+      ]
+    }
+  ],
+  "mixed_exercises": [
+    {
+      "id": "M1",
+      "title": "综合 1（阶段三压轴联动）：正切换元 + 区间再现双连击",
+      "level": "冲 90+ 压轴",
+      "source": "来自用户材料的改写（华工期末与竞赛经典神题）",
+      "prompt": "计算定积分：$\\displaystyle\\int_0^1 \\frac{\\ln(1 + x)}{1 + x^2}\\,dx$。",
+      "hints": [
+        "提示 1：分母出现 $1+x^2$，第一步大胆令 $x = \\tan t$，同步换限 $0 \\to \\frac{\\pi}{4}$，你会惊喜地发现分母和 $dx$ 彻底抵消，只剩 $\\int_0^{\\pi/4} \\ln(1+\\tan t)\\,dt$！",
+        "提示 2：对 $I = \\int_0^{\\pi/4} \\ln(1+\\tan t)\\,dt$ 使用区间再现 $u = \\frac{\\pi}{4} - t$，结合 $\\tan(\\frac{\\pi}{4}-u) = \\frac{1-\\tan u}{1+\\tan u}$，算一下 $1 + \\tan(\\frac{\\pi}{4}-u)$ 等于什么！"
+      ],
+      "solution": "1. **第一步（正切代换 + 换限）**：令 $x = \\tan t$，$dx = \\sec^2 t\\,dt$；$x=0 \\Rightarrow t=0$，$x=1 \\Rightarrow t=\\frac{\\pi}{4}$：\n$$I = \\int_0^{\\frac{\\pi}{4}} \\frac{\\ln(1 + \\tan t)}{\\sec^2 t}\\cdot\\sec^2 t\\,dt = \\int_0^{\\frac{\\pi}{4}} \\ln(1 + \\tan t)\\,dt$$\n2. **第二步（区间再现）**：令 $u = \\frac{\\pi}{4} - t$，利用 $\\tan\\left(\\frac{\\pi}{4} - u\\right) = \\frac{1 - \\tan u}{1 + \\tan u}$ 得：\n$$1 + \\tan\\left(\\frac{\\pi}{4} - u\\right) = 1 + \\frac{1 - \\tan u}{1 + \\tan u} = \\frac{2}{1 + \\tan u}$$\n3. **拆对数并移项**：\n$$I = \\int_0^{\\frac{\\pi}{4}} \\ln\\frac{2}{1 + \\tan u}\\,du = \\int_0^{\\frac{\\pi}{4}} \\ln 2\\,du - \\int_0^{\\frac{\\pi}{4}} \\ln(1 + \\tan u)\\,du = \\frac{\\pi}{4}\\ln 2 - I$$\n4. 故 $2I = \\dfrac{\\pi}{4}\\ln 2 \\implies I = \\dfrac{\\pi}{8}\\ln 2$。"
+    },
+    {
+      "id": "M2",
+      "title": "综合 2（阶段三全章验收）：抽象函数分部 + 奇偶对称点火公式",
+      "level": "阶段三验收",
+      "source": "新编题（K19 + K20 + K21 综合检验）",
+      "prompt": "完成以下两小题：\n(1) 设 $f(x)$ 在 $[0,1]$ 上二阶连续可导，且 $f(0)=1,\\; f(1)=2,\\; f'(1)=3$，求 $\\displaystyle\\int_0^1 x f''(x)\\,dx$；\n(2) 计算定积分 $\\displaystyle\\int_{-\\frac{\\pi}{2}}^{\\frac{\\pi}{2}} \\left(x^3\\cos^2 x + \\cos^4 x\\right)dx$。",
+      "hints": [
+        "提示 1：第 (1) 问把 $f''(x)\\,dx$ 写成 $d(f'(x))$ 做一次定积分分部，再用牛顿-莱布尼茨公式 $\\int_0^1 f'(x)\\,dx = f(1) - f(0)$。",
+        "提示 2：第 (2) 问积分区间 $[-\\frac{\\pi}{2},\\frac{\\pi}{2}]$ 关于原点对称！先判两项的奇偶性，奇函数直接归零，偶函数折半到 $[0,\\frac{\\pi}{2}]$ 后套点火公式 $I_4$。"
+      ],
+      "solution": "1. **第 (1) 问（定积分分部 + 微积分基本定理）**：\n$$\\int_0^1 x f''(x)\\,dx = \\int_0^1 x\\,d\\big(f'(x)\\big) = \\Big[x f'(x)\\Big]_0^1 - \\int_0^1 f'(x)\\,dx$$\n$$= \\big(1\\cdot f'(1) - 0\\big) - \\big(f(1) - f(0)\\big) = 3 - (2 - 1) = 2$$\n2. **第 (2) 问（对称奇偶 + 点火公式）**：\n区间 $[-\\frac{\\pi}{2},\\frac{\\pi}{2}]$ 关于原点对称。$x^3\\cos^2 x$ 为奇函数，积分为 $0$；$\\cos^4 x$ 为偶函数，故\n$$\\int_{-\\frac{\\pi}{2}}^{\\frac{\\pi}{2}} \\left(x^3\\cos^2 x + \\cos^4 x\\right)dx = 0 + 2\\int_0^{\\frac{\\pi}{2}} \\cos^4 x\\,dx = 2\\cdot\\frac{3}{4}\\cdot\\frac{1}{2}\\cdot\\frac{\\pi}{2} = \\frac{3\\pi}{8}$$"
+    }
+  ],
+  "review_points": [
+    "定积分换元铁律：换元必换限，算完直接代入新上下限出数，绝不回代原变量；去偶次根号先加绝对值再看区间符号。",
+    "定积分分部提速：每步立刻结算边界项 [uv]_a^b；凑微分时可自由补常数（如 x dx = d((x²+1)/2)）以提前约分。",
+    "点火公式（严格限定 [0, π/2]）：I_n = (n-1)!!/n!! · (π/2 若偶，1 若奇)；[0, π] 上 sin^n x 翻倍为 2I_n，cos^n x 奇归零偶翻倍。",
+    "区间再现 t = a+b-x：两大必杀技为 ∫_0^π x f(sin x)dx = (π/2)∫_0^π f(sin x)dx（必先验 f(π-x)=f(x)）与轮换对称分式直接得 (b-a)/2。",
+    "阶段三课后收尾：同步练习册抽刷 6 道定积分技巧题，并复做今日到期的 P2 错题 ERR-17～19，明天 D014 进入 P4 补齐反常积分笔记缺口！"
+  ]
+}
