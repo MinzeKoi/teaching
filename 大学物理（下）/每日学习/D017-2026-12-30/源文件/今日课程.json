@@ -1,0 +1,698 @@
+{
+  "kind": "day",
+  "doc_id": "phys-d017-2026-12-30",
+  "title": "D017 · 自感系数 L、磁场能量与电磁学大题阶段验收",
+  "date": "2026-12-30",
+  "mode": "复习模式",
+  "duration": "100–120 分钟",
+  "preferences": {
+    "theme": "light",
+    "palette": "mist",
+    "idle_remind_min": 0,
+    "idle_remind_continuous": true,
+    "sound_presets": {
+      "nav": "marimba",
+      "success": "arcade",
+      "tap": "drop",
+      "idle": "radar"
+    }
+  },
+  "goals": [
+    "5 分钟定向热身彻底清零昨日 `ERR-22`（柱内外 $E_i(r)$ 除 $2\\pi r$ 与有效面积 $\\pi R^2$、圆周切向方向、涡旋场非保守性）、`ERR-23`（楞次绕向、全导数拆项、对数上下限）并间隔复查 `ERR-16`",
+    "掌握自感系数定义四步法（设 $I$ $\\to$ 求 $B$ $\\to$ 求全磁通 $\\Psi$ $\\to$ $L=\\Psi/I$），熟练推导长直螺线管、矩形截面螺绕环与同轴电缆自感（考纲跳过互感与第 20 章）",
+    "打通磁场储能 $W_m=\\frac{1}{2}LI^2$ 与磁能密度 $w_m=\\frac{B^2}{2\\mu}$ 积分，学会用能量法一步反推含实心内导体的总自感系数",
+    "限时 45 分钟完成电磁学三大 10 分计算题阶段验收（静电积分 + 稳恒磁分段 + 电磁感应收口），正式完结电磁学全部考纲"
+  ],
+  "prerequisites": [
+    "`K08` 安培环路定理分段求 $B(r)$ 与磁通量 $\\Phi_m$ 积分",
+    "`K11` 磁介质中 $B = \\mu_0\\mu_r H$ 与磁场强度 $H$ 的环路定理",
+    "`K12`–`K14` 法拉第电磁感应定律、楞次定律、动生与感生电动势"
+  ],
+  "completion_criteria": "4 道热身快检 + 4 道新课快检全部准确；独立完成 K15 的 3 道新课练习（E1–E3）；在 45 分钟内独立完成电磁学三大验收题（M1–M3）并提交反馈，实现 K08、K14、K15 同步收口。",
+  "map": {
+    "title": "今日推进路线（热身清零 → 自感四步法 → 磁能密度与能量法 → 电磁学 45 分钟大题验收）",
+    "steps": [
+      {
+        "title": "5 分钟热身",
+        "detail": "定向清零 ERR-22/23 + 复查 ERR-16"
+      },
+      {
+        "title": "自感四步法",
+        "detail": "螺线管 / 螺绕环 / 同轴电缆（跳过互感）"
+      },
+      {
+        "title": "磁场能量",
+        "detail": "$w_m = B^2/(2\\mu)$ 积分与能量法求 $L$"
+      },
+      {
+        "title": "阶段大验收",
+        "detail": "限时 45 分钟：静电 + 稳恒磁 + 感应各 1 题"
+      }
+    ]
+  },
+  "intro_dialogue": [
+    {
+      "role": "teacher",
+      "emoji": "🎯",
+      "text": "欢迎来到 **D017**，今天是整个电磁学板块的**收官之战**！拿下今天的 **自感系数 $L$ 与磁场能量（K15）**，再做完限时 45 分钟的三大计算题验收，明天（12 月 31 日）就可以轻装切入近代物理了。",
+      "cta": "先看热身怎么安排"
+    },
+    {
+      "role": "teacher",
+      "emoji": "🔧",
+      "text": "开篇花 5 分钟做 4 道精准热身快检，把昨天刚抓出来的 `ERR-22`（涡旋场强漏除 $2\\pi r$、柱外面积越界、底部切向判反）和 `ERR-23`（楞次绕向、全导数拆项），连同二阶段遗留的 `ERR-16`（量纲与 $\\mu_0$ 核对）一次性钉死。",
+      "cta": "新课内容多吗？"
+    },
+    {
+      "role": "teacher",
+      "emoji": "🚀",
+      "text": "好消息：考纲明确**跳过互感和第 20 章电磁波**！今天新课只聚焦两条超级清爽的主线——**自感四步法**和**磁能密度积分**，配了 2 个可播放双视图动画实验室、2 道全配图例题、3 道新课分层题，以及最后 3 道电磁学综合验收大题。出发！"
+    }
+  ],
+  "units": [
+    {
+      "id": "U1",
+      "title": "单元 1：5 分钟定向热身——清零 ERR-22、ERR-23 与复查 ERR-16",
+      "knowledge_ids": [
+        "K14",
+        "K11"
+      ],
+      "cards": [
+        {
+          "type": "concept",
+          "title": "热身速览：三把防错锁，先把昨天的坑填平",
+          "board": [
+            {
+              "label": "防错锁 1（治 ERR-22）",
+              "content": "求圆柱变化磁场涡旋场强 $E_i(r)$，永远完整写出：\n$$E_i \\cdot ==2\\pi r== = S_{\\text{有效}} \\left|\\frac{dB}{dt}\\right|, \\quad S_{\\text{有效}} = ==\\pi \\min(r, R)^2==$$\n涡旋电场是非保守场（$\\oint \\vec{E}_i\\cdot d\\vec{l} \\neq 0$），**不能定义感生电势**！",
+              "step": 1
+            },
+            {
+              "label": "防错锁 2（治 ERR-23）",
+              "content": "楞次绕向口诀（向里为正）：\n- 向里磁通增大 $\\implies$ 感应电流 ==逆时针==（激发向外磁场抵消）\n- 向里磁通减小 $\\implies$ 感应电流 ==顺时针==（激发向里磁场补充）\n\n对数积分上限 $>$ 下限时，$\\int_a^b \\frac{dx}{x} = ==\\ln\\frac{b}{a} > 0==$；总磁通求导 $-\\frac{d\\Phi_m}{dt}$ 是**总电动势**，拆项才分感生与动生。",
+              "step": 2
+            },
+            {
+              "label": "防错锁 3（间隔复查 ERR-16）",
+              "content": "有磁介质的环路定理算出解析式后，2 秒扫量纲：\n$$H \\sim \\frac{NI}{l}\\;(\\text{A/m}), \\qquad B = \\mu_0\\mu_r H \\sim \\frac{\\mu_0 NI}{l}\\;(\\text{T})$$\n每一段环路积分 $H_i l_i$ 绝不能漏乘长度 $l_i$，算 $B$ 绝不能漏乘 $\\mu_0$！",
+              "step": 3
+            }
+          ],
+          "dialogue": [
+            {
+              "role": "teacher",
+              "emoji": "🔎",
+              "text": "昨天 D016 的异形线框建模你已经完全上手了，丢分全集中在 3 个固定动作上。第一把锁盯住 `ERR-22`：算 $E_i$ 必须除以周长 $2\\pi r$，且柱外 $r>R$ 的磁通只占半径 $R$ 的圆！",
+              "board_step": 1,
+              "cta": "看第二把锁"
+            },
+            {
+              "role": "teacher",
+              "emoji": "🧭",
+              "text": "第二把锁治 `ERR-23`：判断绕向别在脑子里绕弯，直接用右手大拇指对着纸面——要抵消向里增大就拇指朝外（逆时针），要补充向里减小就拇指朝里（顺时针）。",
+              "board_step": 2,
+              "cta": "看第三把锁"
+            },
+            {
+              "role": "teacher",
+              "emoji": "📏",
+              "text": "第三把锁顺手把二阶段 `ERR-16` 拿出来遛一遛：今天写自感与磁能公式也会频繁用到 $H$ 和 $B$，每次写完解析式扫一眼长度 $l$ 和 $\\mu_0$ 在不在，2 秒就能救回 4 分！",
+              "board_step": 3
+            }
+          ],
+          "plain": "求 $E_i$ 除 $2\\pi r$ 且有效半径取 $\\min(r, R)$；向里增逆时针、向里减顺时针；算 $B$ 必带 $\\mu_0$、环路必带长度 $l$。",
+          "takeaway": "下面连过 4 道 3 秒快检，全部一次拿下就正式开启新课！"
+        },
+        {
+          "type": "quick_check",
+          "id": "QC1",
+          "title": "热身快检 1（ERR-22 复查）：柱外涡旋场强别漏除周长也别越界",
+          "emoji": "⚡",
+          "lead": "半径 $R = 0.10\\,\\text{m}$ 的圆柱内有垂直纸面向里均匀增大的磁场，$\\frac{dB}{dt} = 1.0\\,\\text{T/s}$。问圆柱**外部** $r = 0.20\\,\\text{m}$ 处的涡旋电场强度 $E_i$ 大小和方向是？",
+          "prompt": "已知 $R = 0.10\\,\\text{m}$，$\\frac{dB}{dt} = 1.0\\,\\text{T/s}$（向里增大），求 $r = 0.20\\,\\text{m} > R$ 处的 $E_i$：",
+          "options": [
+            "$0.10\\,\\text{V/m}$，逆时针",
+            "$0.025\\,\\text{V/m}$，逆时针",
+            "$0.025\\,\\text{V/m}$，顺时针",
+            "$0.01\\pi\\,\\text{V/m}$，逆时针"
+          ],
+          "answer": 1,
+          "explanation": "柱外 $r > R$ 时，穿过半径 $r$ 圆面的有效磁通面积仅为 $\\pi R^2$，由 $E_i \\cdot 2\\pi r = \\pi R^2 \\frac{dB}{dt}$ 得 $E_i = \\frac{R^2}{2r}\\frac{dB}{dt} = \\frac{0.01}{0.40}\\times 1.0 = 0.025\\,\\text{V/m}$；向里磁场增大 $\\implies$ 涡旋场为**逆时针**。选项 A 误用了 $\\pi r^2$，选项 D 漏除以 $2\\pi r$。",
+          "plain": "柱外公式 $E_i = \\frac{R^2}{2r}\\left|\\frac{dB}{dt}\\right|$：分子永远锁死在磁场边界 $R^2$，分母除以 $2r$。"
+        },
+        {
+          "type": "quick_check",
+          "id": "QC2",
+          "title": "热身快检 2（ERR-22 复查）：圆周底部水平棒的高电势端",
+          "emoji": "🧭",
+          "lead": "还是刚才那个向里增大、涡旋场**逆时针**旋转的圆柱磁场。一根水平静止导体棒 $AB$（$A$ 在左，$B$ 在右）切在磁场圆的**正下方**。哪一端电势更高？",
+          "prompt": "逆时针涡旋电场中，位于圆心正下方的水平导体棒 $AB$（左 $A$ 右 $B$），电势高低关系为：",
+          "options": [
+            "$U_A > U_B$（左端高）",
+            "$U_B > U_A$（右端高）",
+            "$U_A = U_B$（电势相等）",
+            "无法判断，因为圆外磁场为零"
+          ],
+          "answer": 1,
+          "explanation": "把时钟表盘倒着转（逆时针）：12 点钟位置切线朝左，**6 点钟（正下方）位置切线朝右**！所以涡旋场非静电力推动正电荷从 $A$ 流向 $B$，正电荷聚在右端 $B$，故 $U_B > U_A$。",
+          "plain": "逆时针转圈：顶上朝左、底下朝右、右边朝上、左边朝下；箭头指向哪端，哪端就是高电势端。"
+        },
+        {
+          "type": "quick_check",
+          "id": "QC3",
+          "title": "热身快检 3（ERR-23 复查）：楞次绕向 + 全导数拆项",
+          "emoji": "🔄",
+          "lead": "U 形光滑导轨上，向里磁场 $B(t) = B_0 - kt$（正在**减弱**），同时导体棒向右匀速运动使回路面积**增大**。此时感生电动势 $\\mathcal{E}_i$ 与动生电动势 $\\mathcal{E}_m$ 的绕向分别是？",
+          "prompt": "向里磁场 $B(t)$ 减弱 + 导轨回路面积 $S(t)$ 增大，两者各自激发的感应电动势绕向为：",
+          "options": [
+            "感生顺时针，动生顺时针（同向相加）",
+            "感生顺时针，动生逆时针（反向相减）",
+            "感生逆时针，动生顺时针（反向相减）",
+            "感生逆时针，动生逆时针（同向相加）"
+          ],
+          "answer": 1,
+          "explanation": "冻结面积看磁场：向里磁场减弱 $\\implies$ 感生电动势需向里补充 $\\implies$ **顺时针**；冻结磁场看面积：回路向右拉大，向里磁通增大 $\\implies$ 动生电动势需向外抵消 $\\implies$ **逆时针**。两者方向相反，求总电动势时相减（与直接算 $-\\frac{d(BS)}{dt} = -S\\frac{dB}{dt} - B\\frac{dS}{dt}$ 中一正一负完全对应）。",
+          "plain": "分别冻结另一个量看向里磁通是增还是减：向里减=顺时针，向里增=逆时针。"
+        },
+        {
+          "type": "quick_check",
+          "id": "QC4",
+          "title": "热身快检 4（ERR-16 间隔复查）：串联双介质螺绕环的量纲与连续性",
+          "emoji": "📏",
+          "lead": "平均周长为 $l$、总匝数 $N$、通电流 $I$ 的螺绕环，左右两半分别充满 $\\mu_{r1}$ 与 $\\mu_{r2}$ 磁介质。下面哪个是环内磁感应强度 $B$ 的正确表达式？",
+          "prompt": "两半各占周长 $l/2$ 的串联磁介质螺绕环，环内处处相等的磁感应强度 $B$ 为：",
+          "options": [
+            "$B = \\frac{2\\mu_0\\mu_{r1}\\mu_{r2}NI}{(\\mu_{r1}+\\mu_{r2})l}$",
+            "$B = \\frac{2\\mu_0\\mu_{r1}\\mu_{r2}NI}{\\mu_{r1}+\\mu_{r2}}$",
+            "$B = \\frac{\\mu_0(\\mu_{r1}+\\mu_{r2})NI}{2l}$",
+            "$B = \\frac{2\\mu_{r1}\\mu_{r2}NI}{(\\mu_{r1}+\\mu_{r2})l}$"
+          ],
+          "answer": 0,
+          "explanation": "串联磁路截面磁通连续故 $B_1 = B_2 = B$，由 $\\oint \\vec{H}\\cdot d\\vec{l} = H_1\\frac{l}{2} + H_2\\frac{l}{2} = \\frac{B}{\\mu_0\\mu_{r1}}\\frac{l}{2} + \\frac{B}{\\mu_0\\mu_{r2}}\\frac{l}{2} = NI$，解得 $B = \\frac{2\\mu_0\\mu_{r1}\\mu_{r2}NI}{(\\mu_{r1}+\\mu_{r2})l}$。选项 B 漏了分母 $l$，选项 D 漏了分子 $\\mu_0$，选项 C 误把 $H$ 当成相等。",
+          "plain": "串联磁路先锁定 $B$ 相等，再把每段 $H_i l_i$ 加起来等于 $NI$，最后扫一眼分子有 $\\mu_0$、分母有 $l$。"
+        }
+      ]
+    },
+    {
+      "id": "U2",
+      "title": "单元 2：自感系数 L 与标准四步法（K15 核心一，跳过互感）",
+      "knowledge_ids": [
+        "K15"
+      ],
+      "cards": [
+        {
+          "type": "concept",
+          "title": "为什么线圈通电时电流不能瞬间突变？自感定义与四步法",
+          "board": [
+            {
+              "label": "自感定义与自感电动势",
+              "content": "回路自身电流 $I$ 激发穿过自身的全磁通（磁链）$\\Psi = N\\Phi_m$。当周围无铁磁质饱和时 $\\Psi \\propto I$，定义**自感系数**：\n$$L = ==\\frac{\\Psi}{I}== \\quad (\\text{单位：亨利 }\\text{H})$$\n电流变化时产生阻碍电流变化的**自感电动势**：\n$$\\mathcal{E}_L = -\\frac{d\\Psi}{dt} = ==-L\\frac{dI}{dt}==$$",
+              "step": 1
+            },
+            {
+              "label": "求自感系数 $L$ 的通用四步法",
+              "content": "1. **设电流**：假设回路通有稳恒电流 $I$；\n2. **求磁场**：用安培环路定理写出空间磁感应强度 $B(r)$；\n3. **求磁链**：先积分求单匝磁通 $\\Phi_m = \\iint B\\,dS$，再乘匝数得全磁通 ==$\\Psi = N\\Phi_m$==；\n4. **作比消 $I$**：代入 $L = \\Psi / I$，电流 $I$ 必定消干净！",
+              "step": 2
+            },
+            {
+              "label": "考纲必背三大结论（跳过互感）",
+              "content": "- **无限长直螺线管**（单位长度匝数 $n = N/l$，体积 $V = Sl$）：\n$$L = ==\\mu n^2 V== = \\mu n^2 S l$$\n- **矩形截面螺绕环**（内径 $R_1$、外径 $R_2$、高 $h$、总匝数 $N$）：\n$$L = \\frac{\\mu N^2 h}{2\\pi}\\ln\\frac{R_2}{R_1}$$\n- **同轴电缆单位长度外自感**（仅计间隙 $R_1 < r < R_2$）：\n$$L_0 = \\frac{L}{l} = ==\\frac{\\mu}{2\\pi}\\ln\\frac{R_2}{R_1}==$$",
+              "step": 3
+            }
+          ],
+          "dialogue": [
+            {
+              "role": "teacher",
+              "emoji": "💡",
+              "text": "你以前在电路里背过 $u_L = L\\frac{di}{dt}$，今天我们从电磁场底层把它彻底打通！当线圈里电流 $I$ 变大时，它自己激发的磁场也变大，根据楞次定律，它就会给自己感应出一个反向电动势来“踩刹车”——这就是**自感**。",
+              "board_step": 1,
+              "cta": "那怎么算一个器件的自感 L？"
+            },
+            {
+              "role": "teacher",
+              "emoji": "🧩",
+              "text": "还记得静电学算电容 $C = Q/U$ 的四步法吗？算自感 $L = \\Psi/I$ 跟它完全是对偶镜像！都是“先假设通 $I$ → 算场 $B$ → 积分算磁链 $\\Psi$ → 除以 $I$ 把 $I$ 消掉”。",
+              "board_step": 2,
+              "cta": "考纲要考哪几个模型？"
+            },
+            {
+              "role": "teacher",
+              "emoji": "📌",
+              "text": "考纲明确**不考互感**，也不考第 20 章。你只要把黑板下面这三个模型（长直螺线管、矩形螺绕环、同轴电缆）吃透，考场上自感题就是白给分！下面先用动画看看 $L$ 怎么随几何尺寸变化。",
+              "board_step": 3
+            }
+          ],
+          "plain": "自感系数 $L$ 是电流的“电磁惯性”，只由器件的几何形状、匝数和磁介质 $\\mu$ 决定，跟通多大电流 $I$ 没关系。",
+          "analogy": "就像电容 $C = Q/U$ 只看极板几何与 $\\varepsilon$ 一样，自感 $L = \\Psi/I$ 只看线圈几何、匝数平方 $N^2$ 与磁导率 $\\mu$。",
+          "takeaway": "记住口诀：设 $I$ $\\to$ 求 $B$ $\\to$ 积 $\\Psi = N\\Phi_m$ $\\to$ $L = \\Psi/I$（$I$ 必消去）。"
+        },
+        {
+          "type": "widget",
+          "title": "动画实验 1：同轴电缆 / 矩形螺绕环几何参数与自感系数联动观察",
+          "caption": "切换同轴电缆与矩形螺绕环，拖动半径比 $R_2/R_1$ 与相对磁导率 $\\mu_r$，或点击播放观察窄条 $dr$ 扫过磁通区域与右侧 $L \\propto \\mu_r \\ln(R_2/R_1)$ 曲线的实时联动。",
+          "html": "<div id=\"w-self-induct-lab\" style=\"font-family:var(--font-sans,sans-serif)\">\n  <style>\n    #w-self-induct-lab .wi-bar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:8px}\n    #w-self-induct-lab .wi-btn{padding:4px 10px;border-radius:6px;border:1px solid var(--border);background:var(--surface);color:var(--text);font-size:12px;cursor:pointer;white-space:nowrap}\n    #w-self-induct-lab .wi-btn.active{background:var(--accent);color:var(--surface);border-color:var(--accent)}\n    #w-self-induct-lab .wi-grid{display:grid;grid-template-columns:1.05fr 1.1fr;gap:10px;align-items:stretch}\n    @media(max-width:640px){#w-self-induct-lab .wi-grid{grid-template-columns:1fr}}\n    #w-self-induct-lab .wi-box{border:1px solid var(--border);border-radius:10px;padding:6px;background:var(--surface)}\n    #w-self-induct-lab .wi-ctrl{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:8px;font-size:12px;color:var(--text)}\n    #w-self-induct-lab .wi-ctrl label{white-space:nowrap;font-weight:600}\n    #w-self-induct-lab .wi-ctrl input[type=range]{flex:1;min-width:90px}\n    #w-self-induct-lab .wi-read{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px;font-size:12px;color:var(--muted);padding:6px 8px;border-radius:8px;background:var(--surface-2,var(--surface));border:1px solid var(--border)}\n    #w-self-induct-lab .wi-read b{color:var(--text)}\n  </style>\n  <div class=\"wi-bar\">\n    <button type=\"button\" class=\"wi-btn\" data-act=\"play\">▶ 播放扫描</button>\n    <button type=\"button\" class=\"wi-btn\" data-act=\"slow\">0.5× 慢放</button>\n    <button type=\"button\" class=\"wi-btn\" data-act=\"reset\">↺ 重置</button>\n    <span style=\"flex:1\"></span>\n    <button type=\"button\" class=\"wi-btn active\" data-mode=\"coax\">同轴电缆</button>\n    <button type=\"button\" class=\"wi-btn\" data-mode=\"toroid\">矩形螺绕环</button>\n  </div>\n  <div class=\"wi-grid\">\n    <div class=\"wi-box\">\n      <svg viewBox=\"0 0 240 190\" width=\"100%\" style=\"display:block\" role=\"img\" aria-label=\"同轴电缆与矩形螺绕环磁通窄条积分示意图\">\n        <text id=\"wi-left-title\" x=\"120\" y=\"20\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"var(--text)\">同轴电缆纵剖面（窄条 dr）</text>\n        <line x1=\"34\" y1=\"34\" x2=\"34\" y2=\"162\" stroke=\"var(--muted)\" stroke-width=\"1.4\" stroke-dasharray=\"4 3\"/>\n        <text x=\"34\" y=\"176\" text-anchor=\"middle\" font-size=\"10\" fill=\"var(--muted)\">对称轴</text>\n        <rect x=\"46\" y=\"42\" width=\"22\" height=\"110\" fill=\"var(--muted)\" fill-opacity=\"0.22\" stroke=\"var(--text)\" stroke-width=\"1.5\"/>\n        <text x=\"57\" y=\"100\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"600\" fill=\"var(--text)\">R<tspan dy=\"2\" font-size=\"8\">1</tspan></text>\n        <rect id=\"wi-gap\" x=\"68\" y=\"42\" width=\"90\" height=\"110\" fill=\"var(--accent)\" fill-opacity=\"0.10\" stroke=\"var(--accent)\" stroke-width=\"1.5\"/>\n        <rect id=\"wi-strip\" x=\"96\" y=\"42\" width=\"12\" height=\"110\" fill=\"var(--warn)\" fill-opacity=\"0.38\" stroke=\"var(--warn)\" stroke-width=\"1.4\"/>\n        <line id=\"wi-r2-line\" x1=\"158\" y1=\"38\" x2=\"158\" y2=\"156\" stroke=\"var(--text)\" stroke-width=\"2.4\"/>\n        <text id=\"wi-r2-lbl\" x=\"158\" y=\"172\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"700\" fill=\"var(--text)\">R<tspan dy=\"2\" font-size=\"8\">2</tspan></text>\n        <text id=\"wi-b-lbl\" x=\"113\" y=\"88\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"700\" fill=\"var(--accent)\">B ∝ 1/r</text>\n        <text id=\"wi-strip-lbl\" x=\"113\" y=\"106\" text-anchor=\"middle\" font-size=\"10\" fill=\"var(--warn)\">窄条 dr</text>\n      </svg>\n    </div>\n    <div class=\"wi-box\">\n      <svg viewBox=\"0 0 250 190\" width=\"100%\" style=\"display:block\" role=\"img\" aria-label=\"自感系数随半径比对数增长趋势曲线\">\n        <text x=\"128\" y=\"20\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"var(--text)\">自感随 R<tspan dy=\"2\" font-size=\"8\">2</tspan><tspan dy=\"-2\">/R</tspan><tspan dy=\"2\" font-size=\"8\">1</tspan><tspan dy=\"-2\"> 呈对数增长</tspan></text>\n        <line x1=\"36\" y1=\"154\" x2=\"226\" y2=\"154\" stroke=\"var(--muted)\" stroke-width=\"1.2\"/>\n        <line x1=\"36\" y1=\"32\" x2=\"36\" y2=\"154\" stroke=\"var(--muted)\" stroke-width=\"1.2\"/>\n        <text x=\"224\" y=\"170\" text-anchor=\"end\" font-size=\"10\" fill=\"var(--muted)\">R<tspan dy=\"2\" font-size=\"8\">2</tspan><tspan dy=\"-2\">/R</tspan><tspan dy=\"2\" font-size=\"8\">1</tspan></text>\n        <text x=\"28\" y=\"40\" text-anchor=\"end\" font-size=\"10\" fill=\"var(--muted)\">L</text>\n        <path id=\"wi-curve\" d=\"M 36 154 L 220 48\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"2.2\"/>\n        <line id=\"wi-vref\" x1=\"110\" y1=\"88\" x2=\"110\" y2=\"154\" stroke=\"var(--warn)\" stroke-width=\"1.2\" stroke-dasharray=\"3 2\"/>\n        <line id=\"wi-href\" x1=\"36\" y1=\"88\" x2=\"110\" y2=\"88\" stroke=\"var(--warn)\" stroke-width=\"1.1\" stroke-dasharray=\"3 2\"/>\n        <circle id=\"wi-pt\" cx=\"110\" cy=\"88\" r=\"4.5\" fill=\"var(--warn)\"/>\n        <text x=\"148\" y=\"54\" text-anchor=\"middle\" font-size=\"10\" fill=\"var(--accent)\">L ∝ μ·ln(R<tspan dy=\"2\" font-size=\"8\">2</tspan><tspan dy=\"-2\">/R</tspan><tspan dy=\"2\" font-size=\"8\">1</tspan><tspan dy=\"-2\">)</tspan></text>\n        <text x=\"42\" y=\"169\" text-anchor=\"start\" font-size=\"9\" fill=\"var(--muted)\">1.2</text>\n        <text x=\"130\" y=\"169\" text-anchor=\"middle\" font-size=\"9\" fill=\"var(--muted)\">3.0</text>\n        <text x=\"212\" y=\"169\" text-anchor=\"middle\" font-size=\"9\" fill=\"var(--muted)\">5.0</text>\n      </svg>\n    </div>\n  </div>\n  <div class=\"wi-ctrl\">\n    <label for=\"wi-ratio\">半径比 R<sub>2</sub>/R<sub>1</sub></label>\n    <input id=\"wi-ratio\" type=\"range\" min=\"1.2\" max=\"5.0\" step=\"0.1\" value=\"2.5\"/>\n    <label for=\"wi-mur\">磁介质 μ<sub>r</sub></label>\n    <input id=\"wi-mur\" type=\"range\" min=\"1\" max=\"5\" step=\"0.5\" value=\"1\"/>\n  </div>\n  <div class=\"wi-read\" id=\"wi-readout\">模型：<b>同轴电缆</b> ｜ R<sub>2</sub>/R<sub>1</sub> = <b>2.50</b> ｜ μ<sub>r</sub> = <b>1.0</b> ｜ 相对自感 μ<sub>r</sub>·ln(R<sub>2</sub>/R<sub>1</sub>) = <b>0.92</b>（与电流 I 无关）</div>\n  <script>(function(){\n    var root=document.getElementById('w-self-induct-lab');\n    if(!root)return;\n    var gap=root.querySelector('#wi-gap'), strip=root.querySelector('#wi-strip');\n    var r2Line=root.querySelector('#wi-r2-line'), r2Lbl=root.querySelector('#wi-r2-lbl');\n    var bLbl=root.querySelector('#wi-b-lbl'), sLbl=root.querySelector('#wi-strip-lbl'), leftTitle=root.querySelector('#wi-left-title');\n    var curve=root.querySelector('#wi-curve'), vref=root.querySelector('#wi-vref'), href=root.querySelector('#wi-href'), pt=root.querySelector('#wi-pt');\n    var slRatio=root.querySelector('#wi-ratio'), slMur=root.querySelector('#wi-mur'), readout=root.querySelector('#wi-readout');\n    var btnPlay=root.querySelector('[data-act=\"play\"]'), btnSlow=root.querySelector('[data-act=\"slow\"]');\n    var mode='coax', curRatio=2.5, scanPhase=0.35, playing=false, slow=false, rafId=0, lastTs=0;\n    var MAX_VAL=5*Math.log(5.0);\n    function rebuildCurve(mur){\n      var d='';\n      for(var i=0;i<=38;i++){\n        var rr=1.2 + (i/38)*3.8;\n        var val=mur*Math.log(rr);\n        var px=36 + ((rr-1.2)/3.8)*184;\n        var py=154 - Math.min(1, val/MAX_VAL)*114;\n        d += (i===0?'M ':' L ') + px.toFixed(1) + ' ' + py.toFixed(1);\n      }\n      curve.setAttribute('d', d);\n    }\n    function render(){\n      var rr=curRatio, mur=parseFloat(slMur.value);\n      rebuildCurve(mur);\n      var gapW=28 + ((rr-1.2)/3.8)*114;\n      var xR2=68 + gapW;\n      gap.setAttribute('width', gapW.toFixed(1));\n      r2Line.setAttribute('x1', xR2.toFixed(1)); r2Line.setAttribute('x2', xR2.toFixed(1));\n      r2Lbl.setAttribute('x', Math.min(220, xR2).toFixed(1));\n      var stripW=Math.min(12, gapW*0.24);\n      var stripX=68 + scanPhase*(gapW - stripW);\n      strip.setAttribute('x', stripX.toFixed(1)); strip.setAttribute('width', stripW.toFixed(1));\n      var midX=68 + gapW*0.5;\n      bLbl.setAttribute('x', midX.toFixed(1));\n      sLbl.setAttribute('x', midX.toFixed(1));\n      leftTitle.textContent = mode==='coax' ? '同轴电缆纵剖面（窄条 dr）' : '矩形螺绕环截面（窄条 dr）';\n      var val=mur*Math.log(rr);\n      var px=36 + ((rr-1.2)/3.8)*184;\n      var py=154 - Math.min(1, val/MAX_VAL)*114;\n      vref.setAttribute('x1', px.toFixed(1)); vref.setAttribute('x2', px.toFixed(1)); vref.setAttribute('y1', py.toFixed(1));\n      href.setAttribute('x2', px.toFixed(1)); href.setAttribute('y1', py.toFixed(1)); href.setAttribute('y2', py.toFixed(1));\n      pt.setAttribute('cx', px.toFixed(1)); pt.setAttribute('cy', py.toFixed(1));\n      var name = mode==='coax' ? '同轴电缆（L₀ = μ/(2π)·ln(R₂/R₁)）' : '矩形螺绕环（L = μN²h/(2π)·ln(R₂/R₁)）';\n      readout.innerHTML = '模型：<b>'+name+'</b> ｜ R<sub>2</sub>/R<sub>1</sub> = <b>'+rr.toFixed(2)+'</b> ｜ μ<sub>r</sub> = <b>'+mur.toFixed(1)+'</b> ｜ 因子 μ<sub>r</sub>·ln(R<sub>2</sub>/R<sub>1</sub>) = <b>'+val.toFixed(2)+'</b>';\n    }\n    function isCardActive(){\n      if(document.body.classList.contains('overview-mode')) return false;\n      var card=root.closest('.swipe-card,.card');\n      return !card || card.classList.contains('is-active');\n    }\n    function tick(ts){\n      if(!playing){rafId=0;return;}\n      if(!lastTs) lastTs=ts;\n      var dt=Math.min(0.1, Math.max(0, (ts-lastTs)/1000));\n      lastTs=ts;\n      if(isCardActive()){\n        curRatio += dt*(slow?0.45:0.95);\n        if(curRatio>5.0) curRatio=1.2;\n        scanPhase = (scanPhase + dt*(slow?0.35:0.75)) % 1;\n        slRatio.value=curRatio.toFixed(1);\n        render();\n      }\n      rafId=requestAnimationFrame(tick);\n    }\n    root.addEventListener('click', function(e){\n      var b=e.target.closest('button'); if(!b) return;\n      if(b.dataset.mode){\n        mode=b.dataset.mode;\n        root.querySelectorAll('[data-mode]').forEach(function(x){x.classList.toggle('active', x===b);});\n        render();\n      }else if(b.dataset.act==='play'){\n        if(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches && !playing){render();return;}\n        playing=!playing; lastTs=0;\n        btnPlay.textContent=playing?'⏸ 暂停':'▶ 播放扫描';\n        btnPlay.classList.toggle('active', playing);\n        if(playing && !rafId) rafId=requestAnimationFrame(tick);\n      }else if(b.dataset.act==='slow'){\n        slow=!slow; btnSlow.classList.toggle('active', slow);\n      }else if(b.dataset.act==='reset'){\n        playing=false; slow=false; curRatio=2.5; scanPhase=0.35; slRatio.value='2.5'; slMur.value='1';\n        btnPlay.textContent='▶ 播放扫描'; btnPlay.classList.remove('active'); btnSlow.classList.remove('active');\n        render();\n      }\n    });\n    slRatio.addEventListener('input', function(){ curRatio=parseFloat(slRatio.value); render(); });\n    slMur.addEventListener('input', render);\n    render();\n  })();</script>\n</div>",
+          "dialogue": [
+            {
+              "role": "teacher",
+              "emoji": "🎛️",
+              "text": "点击「▶ 播放扫描」看看左侧橙色窄条 $dr$ 是怎么扫过磁场间隙的！因为 $B(r) \\propto 1/r$ 越往外越弱，所以每多拉大一点外半径 $R_2$，新增的磁通越来越少，右侧曲线呈现平缓的**对数增长**。",
+              "cta": "如果把磁介质的相对磁导率调大呢？"
+            },
+            {
+              "role": "teacher",
+              "emoji": "🔍",
+              "text": "把下面第二个滑块 $\\mu_r$ 往右拖：整条曲线直接按比例向上抬升！这说明往线圈或同轴电缆里填高磁导率介质（如铁芯），自感系数 $L$ 直接放大 $\\mu_r$ 倍。"
+            }
+          ],
+          "plain": "同轴电缆和矩形螺绕环本质上都是对 $1/r$ 做径向窄条积分，所以几何因子永远长成 $\\ln(R_2/R_1)$。"
+        },
+        {
+          "type": "quick_check",
+          "id": "QC5",
+          "title": "3 秒快检 5：自感系数 L 与电流 I、匝数 N 的关系",
+          "emoji": "⚡",
+          "lead": "把一个空气芯长直螺线管的电流 $I$ 增大为原来的 $2$ 倍，同时把单位长度匝数 $n$ 也增大为原来的 $2$ 倍（长度 $l$ 和截面积 $S$ 不变）。自感系数 $L$ 变为原来的多少倍？",
+          "prompt": "空气芯长直螺线管：$I \\to 2I$，$n \\to 2n$（$S, l$ 不变），则自感系数 $L$ 变为原来的：",
+          "options": [
+            "$2$ 倍",
+            "$4$ 倍",
+            "$8$ 倍",
+            "不变"
+          ],
+          "answer": 1,
+          "explanation": "由 $L = \\mu_0 n^2 S l$ 可知，自感系数 $L$ **与电流 $I$ 无关**，且正比于 $n^2$！所以 $n$ 翻倍让 $L$ 变为 $2^2 = 4$ 倍，$I$ 翻倍对 $L$ 毫无影响。",
+          "plain": "电流 $I$ 翻倍只会让磁链 $\\Psi$ 跟着翻倍，比值 $L = \\Psi/I$ 纹丝不动；真正影响 $L$ 的是 $n^2$（匝数平方）。"
+        },
+        {
+          "type": "quick_check",
+          "id": "QC6",
+          "title": "3 秒快检 6：自感电动势方向与电流增减",
+          "emoji": "🔋",
+          "lead": "某电感线圈 $L = 0.2\\,\\text{H}$，通有向右的电流 $I$，现电流以 $\\frac{dI}{dt} = -5\\,\\text{A/s}$ 的速率**减小**。线圈产生的自感电动势大小和方向是？",
+          "prompt": "$L = 0.2\\,\\text{H}$，向右电流以 $5\\,\\text{A/s}$ 速率减小，则自感电动势 $\\mathcal{E}_L$ 为：",
+          "options": [
+            "$1.0\\,\\text{V}$，方向向右（与原电流同向）",
+            "$1.0\\,\\text{V}$，方向向左（与原电流反向）",
+            "$0.04\\,\\text{V}$，方向向右",
+            "$0\\,\\text{V}$"
+          ],
+          "answer": 0,
+          "explanation": "大小 $|\\mathcal{E}_L| = L\\left|\\frac{dI}{dt}\\right| = 0.2 \\times 5 = 1.0\\,\\text{V}$；因为向右的电流正在**减小**，自感电动势要“拉住它不让它降得太快”，所以方向**向右**（与原电流同向，扮演辅助电源）。",
+          "plain": "增反减同：电流增大时自感电动势顶着它（反向），电流减小时自感电动势推着它（同向）。"
+        },
+        {
+          "type": "pitfall",
+          "title": "避坑：全磁通漏乘匝数 N，或把自感系数写成含电流 I 的式子",
+          "trap": "算螺线管或螺绕环自感时，只算出单匝磁通 $\\Phi_m$ 就直接除以 $I$，结果少了关键的因子 $N$（最终少了一个 $N$，变成 $N$ 而不是 $N^2$）！",
+          "fix": "记住**“磁场 $B$ 带一个 $N$，全磁通 $\\Psi = N\\Phi_m$ 再乘一个 $N$”**，所以多匝线圈的自感系数 $L$ 必然正比于 ==$N^2$==（或 $n^2$）！且最后表达式里**绝不可能残留电流 $I$**。",
+          "dialogue": [
+            {
+              "role": "teacher",
+              "emoji": "🚨",
+              "text": "这个坑在考场上特别隐蔽：你用安培环路定理算出 $B = \\frac{\\mu N I}{2\\pi r}$ 时已经用过一次 $N$ 了，积分算完 $\\Phi_m$ 觉得“式子里已经有 $N$ 了”，就忘了全磁通还要再乘一次 $N$！",
+              "cta": "怎么一眼自检？"
+            },
+            {
+              "role": "teacher",
+              "emoji": "✅",
+              "text": "写完多匝线圈的 $L$ 立刻盯住 $N$ 的指数——只要不是 $N^2$（或 $n^2$），百分之百漏乘了匝数！再扫一眼有没有漏掉 $\\mu$、有没有残留 $I$，三秒防翻车。"
+            }
+          ],
+          "plain": "多匝线圈自感必含 $N^2$；单匝闭合回路（如同轴电缆）$N=1$；任何线性自感表达式里绝不含 $I$。"
+        },
+        {
+          "type": "example",
+          "title": "例题 1：矩形截面螺绕环的自感系数（四步法 + 薄环极限自检）",
+          "source": "来自课程核心模型改写（第 19 章 19-3）",
+          "prompt": "一密绕矩形截面螺绕环，总匝数为 $N$，内半径为 $R_1$，外半径为 $R_2$，截面高度为 $h$，环内充满相对磁导率为 $\\mu_r$ 的均匀各向同性磁介质。\n\n（1）求该螺绕环的自感系数 $L$；\n（2）当环很细薄（$d = R_2 - R_1 \\ll R_1$）时，验证 $L$ 退化为长直螺线管公式 $L \\approx \\mu n^2 V$。",
+          "diagram": {
+            "title": "例题 1 配图：矩形截面螺绕环纵剖面与径向窄条",
+            "caption": "磁感线垂直穿过矩形截面，同一半径 $r$ 上 $B(r)$ 相等，故竖直切窄条 $dS = h\\,dr$。",
+            "svg": "<svg viewBox=\"0 0 420 220\" width=\"100%\" style=\"max-width:420px;display:block;margin:0 auto\" role=\"img\" aria-label=\"矩形截面螺绕环自感系数四步法示意图\">\n  <defs>\n    <marker id=\"ex1-arr\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\">\n      <path d=\"M 0 1.5 L 9 5 L 0 8.5 z\" fill=\"var(--accent)\"/>\n    </marker>\n    <marker id=\"ex1-arr-m\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\">\n      <path d=\"M 0 1.5 L 9 5 L 0 8.5 z\" fill=\"var(--muted)\"/>\n    </marker>\n  </defs>\n  <line x1=\"68\" y1=\"24\" x2=\"68\" y2=\"196\" stroke=\"var(--muted)\" stroke-width=\"1.4\" stroke-dasharray=\"5 3\"/>\n  <text x=\"68\" y=\"208\" text-anchor=\"middle\" font-size=\"11\" fill=\"var(--muted)\">对称轴 OO'</text>\n  <rect x=\"148\" y=\"54\" width=\"144\" height=\"104\" fill=\"var(--accent)\" fill-opacity=\"0.10\" stroke=\"var(--text)\" stroke-width=\"2.2\"/>\n  <rect x=\"206\" y=\"54\" width=\"18\" height=\"104\" fill=\"var(--warn)\" fill-opacity=\"0.34\" stroke=\"var(--warn)\" stroke-width=\"1.5\"/>\n  <text x=\"215\" y=\"44\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"var(--warn)\">dr</text>\n  <text x=\"308\" y=\"110\" text-anchor=\"start\" font-size=\"13\" font-weight=\"600\" fill=\"var(--text)\">h</text>\n  <line x1=\"68\" y1=\"176\" x2=\"148\" y2=\"176\" stroke=\"var(--muted)\" stroke-width=\"1.2\" marker-start=\"url(#ex1-arr-m)\" marker-end=\"url(#ex1-arr-m)\"/>\n  <text x=\"108\" y=\"192\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--text)\">R<tspan dy=\"2\" font-size=\"9\">1</tspan></text>\n  <line x1=\"68\" y1=\"138\" x2=\"215\" y2=\"138\" stroke=\"var(--warn)\" stroke-width=\"1.2\" stroke-dasharray=\"3 2\" marker-end=\"url(#ex1-arr)\"/>\n  <text x=\"112\" y=\"132\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"600\" fill=\"var(--warn)\">r</text>\n  <line x1=\"68\" y1=\"34\" x2=\"292\" y2=\"34\" stroke=\"var(--muted)\" stroke-width=\"1.2\" marker-start=\"url(#ex1-arr-m)\" marker-end=\"url(#ex1-arr-m)\"/>\n  <text x=\"180\" y=\"28\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--text)\">R<tspan dy=\"2\" font-size=\"9\">2</tspan></text>\n  <circle cx=\"258\" cy=\"96\" r=\"9\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"1.5\"/>\n  <line x1=\"252\" y1=\"90\" x2=\"264\" y2=\"102\" stroke=\"var(--accent)\" stroke-width=\"1.5\"/>\n  <line x1=\"264\" y1=\"90\" x2=\"252\" y2=\"102\" stroke=\"var(--accent)\" stroke-width=\"1.5\"/>\n  <text x=\"258\" y=\"122\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"600\" fill=\"var(--accent)\">B(r) 垂直截面</text>\n</svg>",
+            "default_open": true
+          },
+          "opening": "这道题把安培环路定理、非均匀磁通积分、磁介质和自感四步法串在了一起，咱们一步步走一遍标准得分板书。",
+          "opening_emoji": "✍️",
+          "steps": [
+            {
+              "emoji": "1️⃣",
+              "board": "**第 1 步（设电流）与第 2 步（求磁场）**：\n设绕组通有稳恒电流 $I$。在环内取半径为 $r$（$R_1 < r < R_2$）的同心圆环路，由有介质安培环路定理：\n$$\\oint_L \\vec{H}\\cdot d\\vec{l} = H \\cdot 2\\pi r = NI \\implies H(r) = \\frac{NI}{2\\pi r}$$\n因此环内磁感应强度为：\n$$B(r) = \\mu_0\\mu_r H(r) = \\frac{\\mu_0\\mu_r NI}{2\\pi r}$$",
+              "talk": "先设电流 $I$，再用 $H$ 的环路定理算出 $H(r)$，立刻乘 $\\mu_0\\mu_r$ 得到 $B(r)$。注意同一半径 $r$ 上 $B$ 大小相等，方向垂直穿过矩形截面。"
+            },
+            {
+              "emoji": "2️⃣",
+              "board": "**第 3 步（积分求单匝磁通 $\\Phi_m$ 与全磁通 $\\Psi$）**：\n在矩形截面上取距离对称轴 $r$ 处、宽为 $dr$、高为 $h$ 的竖直窄条 $dS = h\\,dr$：\n$$\\Phi_m = \\int_{R_1}^{R_2} B(r) h\\,dr = \\int_{R_1}^{R_2} \\frac{\\mu_0\\mu_r NI}{2\\pi r} h\\,dr = \\frac{\\mu_0\\mu_r NI h}{2\\pi}\\ln\\frac{R_2}{R_1}$$\n乘以总匝数 $N$ 得全磁通（磁链）：\n$$\\Psi = N\\Phi_m = \\frac{\\mu_0\\mu_r N^2 I h}{2\\pi}\\ln\\frac{R_2}{R_1}$$",
+              "talk": "这里千万盯着两件事：第一，积分上限 $R_2 > R_1$，所以是 $\\ln\\frac{R_2}{R_1} > 0$；第二，算出单匝 $\\Phi_m$ 后**立刻乘 $N$**变成 $N^2$！"
+            },
+            {
+              "emoji": "3️⃣",
+              "board": "**第 4 步（作比消 $I$ 得 $L$）与薄环极限自检**：\n$$L = \\frac{\\Psi}{I} = \\frac{\\mu_0\\mu_r N^2 h}{2\\pi}\\ln\\frac{R_2}{R_1}$$\n**薄环自检**（$R_2 = R_1 + d$ 且 $d \\ll R_1$）：利用一阶展开 $\\ln\\left(1 + \\frac{d}{R_1}\\right) \\approx \\frac{d}{R_1}$，\n$$L \\approx \\frac{\\mu N^2 h d}{2\\pi R_1} = \\mu \\left(\\frac{N}{2\\pi R_1}\\right)^2 (hd \\cdot 2\\pi R_1) = \\mu n^2 V$$\n与长直螺线管公式完美吻合！",
+              "talk": "除以 $I$ 后 $I$ 干干净净消失了，留下 $N^2$、$\\mu_0\\mu_r$ 和长度量纲 $h$。最后顺手用薄环近似验算，直接退化回 $\\mu n^2 V$，稳如泰山！"
+            }
+          ]
+        },
+        {
+          "type": "exercise",
+          "id": "E1",
+          "title": "实战练习 E1：同轴电缆的单位长度外自感系数（K15 四步法）",
+          "source": "来自《习题 05》核心模型改写",
+          "prompt": "一根很长的同轴电缆，内导体为半径 $R_1$ 的圆柱，外导体为半径 $R_2$ 的薄圆筒，两导体中通有大小相等、方向相反的稳恒电流 $I$，其间充满相对磁导率为 $\\mu_r$ 的均匀绝缘磁介质。若忽略内导体内部的磁通量（只计两导体间隙 $R_1 < r < R_2$ 的磁场），求该同轴电缆**单位长度的自感系数** $L_0$。",
+          "hints": [
+            "提示 1：在间隙 $R_1 < r < R_2$ 内取半径 $r$ 的圆环，穿过环路的净电流只有内导体电流 $I$，故 $B(r) = \\frac{\\mu_0\\mu_r I}{2\\pi r}$。",
+            "提示 2：取长度为 $l$ 的一段电缆，在纵剖面间隙 $[R_1, R_2]$ 内切平行轴线的窄条 $dS = l\\,dr$ 积分求磁通量 $\\Phi_m$；同轴电缆构成单匝回路（$N=1$），最后算 $L_0 = \\frac{\\Phi_m}{I l}$。"
+          ],
+          "solution_diagram": {
+            "title": "E1 解答配图：同轴电缆间隙磁通积分窄条",
+            "svg": "<svg viewBox=\"0 0 420 210\" width=\"100%\" style=\"max-width:420px;display:block;margin:0 auto\" role=\"img\" aria-label=\"同轴电缆单位长度自感系数积分示意图\">\n  <defs>\n    <marker id=\"e1-arr\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\">\n      <path d=\"M 0 1.5 L 9 5 L 0 8.5 z\" fill=\"var(--accent)\"/>\n    </marker>\n  </defs>\n  <line x1=\"64\" y1=\"24\" x2=\"64\" y2=\"188\" stroke=\"var(--muted)\" stroke-width=\"1.3\" stroke-dasharray=\"4 3\"/>\n  <rect x=\"64\" y=\"42\" width=\"54\" height=\"126\" fill=\"var(--muted)\" fill-opacity=\"0.22\" stroke=\"var(--text)\" stroke-width=\"1.8\"/>\n  <text x=\"91\" y=\"108\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"600\" fill=\"var(--text)\">内导体</text>\n  <rect x=\"118\" y=\"42\" width=\"144\" height=\"126\" fill=\"var(--accent)\" fill-opacity=\"0.09\" stroke=\"var(--accent)\" stroke-width=\"1.6\"/>\n  <rect x=\"176\" y=\"42\" width=\"18\" height=\"126\" fill=\"var(--warn)\" fill-opacity=\"0.34\" stroke=\"var(--warn)\" stroke-width=\"1.5\"/>\n  <line x1=\"262\" y1=\"36\" x2=\"262\" y2=\"174\" stroke=\"var(--text)\" stroke-width=\"3\"/>\n  <text x=\"274\" y=\"108\" text-anchor=\"start\" font-size=\"11\" font-weight=\"600\" fill=\"var(--text)\">外薄管回流 (−I)</text>\n  <text x=\"185\" y=\"34\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"var(--warn)\">窄条 l·dr</text>\n  <text x=\"91\" y=\"186\" text-anchor=\"middle\" font-size=\"11\" fill=\"var(--text)\">R<tspan dy=\"2\" font-size=\"8\">1</tspan></text>\n  <text x=\"262\" y=\"190\" text-anchor=\"middle\" font-size=\"11\" fill=\"var(--text)\">R<tspan dy=\"2\" font-size=\"8\">2</tspan></text>\n  <text x=\"185\" y=\"186\" text-anchor=\"middle\" font-size=\"11\" fill=\"var(--accent)\">仅间隙 [R<tspan dy=\"2\" font-size=\"8\">1</tspan><tspan dy=\"-2\">, R</tspan><tspan dy=\"2\" font-size=\"8\">2</tspan><tspan dy=\"-2\">] 计入外自感</tspan></text>\n</svg>",
+            "default_open": true
+          },
+          "solution": [
+            "1. **设电流并求间隙磁场**：设内导体电流为 $+I$，外薄管回流为 $-I$。在间隙 $R_1 < r < R_2$ 内，由安培环路定理 $H\\cdot 2\\pi r = I$，得\n$$B(r) = \\frac{\\mu_0\\mu_r I}{2\\pi r}$$",
+            "2. **求长度为 $l$ 一段的磁通量**：磁场垂直穿过沿轴线截取的纵剖面矩形（长 $l$，宽 $R_2 - R_1$），取面积元 $dS = l\\,dr$：\n$$\\Phi_m = \\int_{R_1}^{R_2} \\frac{\\mu_0\\mu_r I}{2\\pi r} l\\,dr = \\frac{\\mu_0\\mu_r I l}{2\\pi}\\ln\\frac{R_2}{R_1}$$",
+            "3. **求单位长度自感系数**：单匝回路 $\\Psi = \\Phi_m$，故\n$$L_0 = \\frac{L}{l} = \\frac{\\Phi_m}{I l} = \\frac{\\mu_0\\mu_r}{2\\pi}\\ln\\frac{R_2}{R_1}$$"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "U3",
+      "title": "单元 3：磁场能量、磁能密度与能量法求自感（K15 核心二）",
+      "knowledge_ids": [
+        "K15"
+      ],
+      "cards": [
+        {
+          "type": "concept",
+          "title": "磁场也存着能量！宏观储能公式与局域磁能密度",
+          "board": [
+            {
+              "label": "自感线圈储存的总磁场能量",
+              "content": "建立电流 $0 \\to I$ 过程中，电源克服自感电动势做功转化为磁场能量：\n$$W_m = \\int_0^I L i\\,di = ==\\frac{1}{2}LI^2== = \\frac{1}{2}\\Psi I = \\frac{\\Psi^2}{2L}$$",
+              "step": 1
+            },
+            {
+              "label": "磁场能量密度 $w_m$（单位体积磁能）",
+              "content": "与静电场能量密度 $w_e = \\frac{1}{2}\\vec{D}\\cdot\\vec{E}$ 完全对偶，磁场能量定域在磁场空间中：\n$$w_m = \\frac{1}{2}\\vec{B}\\cdot\\vec{H} = ==\\frac{B^2}{2\\mu}== = \\frac{1}{2}\\mu H^2 \\quad (\\text{单位：}\\text{J/m}^3)$$\n全空间总磁能为体积分：\n$$W_m = \\iiint_V w_m\\,dV = \\iiint_V \\frac{B^2}{2\\mu}\\,dV$$",
+              "step": 2
+            },
+            {
+              "label": "王牌大招：能量法反推自感系数 $L$",
+              "content": "遇到**实心导体内部也有磁场**（各处磁感线只套住部分电流，定义法极易出错）时，直接用能量法一步秒杀：\n$$\\text{先分区求 } B(r) \\longrightarrow \\text{积分求 } W_m = \\sum \\int \\frac{B^2}{2\\mu}\\,dV \\longrightarrow ==L = \\frac{2W_m}{I^2}==$$",
+              "step": 3
+            }
+          ],
+          "dialogue": [
+            {
+              "role": "teacher",
+              "emoji": "⚡",
+              "text": "静电学里我们学过电容器储能 $W_e = \\frac{1}{2}CU^2$，磁场里完全对应：给电感通上电流 $I$，它就像拉满的弹弓一样把能量存进磁场里，大小就是 $W_m = \\frac{1}{2}LI^2$。",
+              "board_step": 1,
+              "cta": "那能量到底存在哪儿？"
+            },
+            {
+              "role": "teacher",
+              "emoji": "🌌",
+              "text": "只要空间里有磁场 $B$，每一立方米空间里就存着 $w_m = \\frac{B^2}{2\\mu}$ 的能量！注意分母上是 $2\\mu$（不是乘 $\\mu$），因为 $w_m = \\frac{1}{2}BH$，把 $H = B/\\mu$ 代进去自然就到分母去了。",
+              "board_step": 2,
+              "cta": "为什么要用能量法反推自感 L？"
+            },
+            {
+              "role": "teacher",
+              "emoji": "🎯",
+              "text": "如果题目**不忽略实心内导体内部的磁场**，内芯里的磁感线只交链了一部分电流，用 $L = \\Psi/I$ 很容易算晕；而能量法根本不管“交链了几成电流”，只要把内芯和间隙的 $w_m$ 各自积分相加，再乘 $2$ 除以 $I^2$ 就直接出总自感！",
+              "board_step": 3
+            }
+          ],
+          "plain": "宏观 $W_m = \\frac{1}{2}LI^2$，微观 $w_m = \\frac{B^2}{2\\mu}$；遇到实心导体内部磁通，无脑切能量法 $L = \\frac{2W_m}{I^2}$。",
+          "analogy": "把磁场能量想象成房间里空气的热量：不用管热量怎么传进来的，把每个角落的能量密度 $w_m$ 加起来就是总能量 $W_m$。",
+          "takeaway": "记住电/磁能量密度对偶：$w_e = \\frac{1}{2}\\varepsilon E^2 = \\frac{D^2}{2\\varepsilon}$ vs $w_m = \\frac{1}{2}\\mu H^2 = \\frac{B^2}{2\\mu}$。"
+        },
+        {
+          "type": "widget",
+          "title": "动画实验 2：同轴电缆横截面磁场与磁能密度分布联动图",
+          "caption": "拖动探针半径 $r/R_1$ 或点击「▶ 扫描半径」，对比实心内导体（$w_m \\propto r^2$）、间隙（$w_m \\propto 1/r^2$）与管外（$w_m = 0$）的能量分布。",
+          "html": "<div id=\"w-mag-energy-lab\" style=\"font-family:var(--font-sans,sans-serif)\">\n  <style>\n    #w-mag-energy-lab .wm-bar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:8px}\n    #w-mag-energy-lab .wm-btn{padding:4px 10px;border-radius:6px;border:1px solid var(--border);background:var(--surface);color:var(--text);font-size:12px;cursor:pointer;white-space:nowrap}\n    #w-mag-energy-lab .wm-btn.active{background:var(--accent);color:var(--surface);border-color:var(--accent)}\n    #w-mag-energy-lab .wm-grid{display:grid;grid-template-columns:0.95fr 1.2fr;gap:10px;align-items:stretch}\n    @media(max-width:640px){#w-mag-energy-lab .wm-grid{grid-template-columns:1fr}}\n    #w-mag-energy-lab .wm-box{border:1px solid var(--border);border-radius:10px;padding:6px;background:var(--surface)}\n    #w-mag-energy-lab .wm-ctrl{display:flex;align-items:center;gap:8px;margin-top:8px;font-size:12px;color:var(--text)}\n    #w-mag-energy-lab .wm-ctrl label{white-space:nowrap;font-weight:600}\n    #w-mag-energy-lab .wm-ctrl input[type=range]{flex:1;min-width:110px}\n    #w-mag-energy-lab .wm-read{margin-top:8px;font-size:12px;color:var(--muted);padding:6px 8px;border-radius:8px;background:var(--surface-2,var(--surface));border:1px solid var(--border)}\n    #w-mag-energy-lab .wm-read b{color:var(--text)}\n  </style>\n  <div class=\"wm-bar\">\n    <button type=\"button\" class=\"wm-btn\" data-act=\"play\">▶ 扫描半径</button>\n    <button type=\"button\" class=\"wm-btn\" data-act=\"reset\">↺ 重置</button>\n    <span style=\"flex:1\"></span>\n    <span style=\"font-size:11px;color:var(--muted)\">假设外管半径 R<sub>2</sub> = 2.5 R<sub>1</sub>（外部 r &gt; R<sub>2</sub> 处 B = 0）</span>\n  </div>\n  <div class=\"wm-grid\">\n    <div class=\"wm-box\">\n      <svg viewBox=\"0 0 200 190\" width=\"100%\" style=\"display:block\" role=\"img\" aria-label=\"同轴电缆横截面磁能密度探测示意图\">\n        <text x=\"100\" y=\"18\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"var(--text)\">同轴电缆横截面</text>\n        <circle cx=\"100\" cy=\"100\" r=\"68\" fill=\"var(--accent)\" fill-opacity=\"0.09\" stroke=\"var(--text)\" stroke-width=\"2.2\"/>\n        <circle cx=\"100\" cy=\"100\" r=\"27.2\" fill=\"var(--muted)\" fill-opacity=\"0.24\" stroke=\"var(--accent)\" stroke-width=\"1.6\"/>\n        <circle id=\"wm-probe-ring\" cx=\"100\" cy=\"100\" r=\"27.2\" fill=\"none\" stroke=\"var(--warn)\" stroke-width=\"2.2\" stroke-dasharray=\"5 3\"/>\n        <circle cx=\"100\" cy=\"100\" r=\"2.5\" fill=\"var(--text)\"/>\n        <text x=\"100\" y=\"103\" text-anchor=\"middle\" font-size=\"9\" font-weight=\"700\" fill=\"var(--text)\">内芯</text>\n        <text x=\"100\" y=\"176\" text-anchor=\"middle\" font-size=\"10\" fill=\"var(--muted)\">R<tspan dy=\"2\" font-size=\"8\">1</tspan><tspan dy=\"-2\"> 边界处 B 与 w</tspan><tspan dy=\"2\" font-size=\"8\">m</tspan><tspan dy=\"-2\"> 均达峰值</tspan></text>\n      </svg>\n    </div>\n    <div class=\"wm-box\">\n      <svg viewBox=\"0 0 250 190\" width=\"100%\" style=\"display:block\" role=\"img\" aria-label=\"磁能密度与磁感应强度随半径变化曲线\">\n        <text x=\"128\" y=\"18\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"var(--text)\">B(r)（虚线）与 w<tspan dy=\"2\" font-size=\"8\">m</tspan><tspan dy=\"-2\">(r) ∝ B²（实线）</tspan></text>\n        <line x1=\"34\" y1=\"152\" x2=\"230\" y2=\"152\" stroke=\"var(--muted)\" stroke-width=\"1.2\"/>\n        <line x1=\"34\" y1=\"30\" x2=\"34\" y2=\"152\" stroke=\"var(--muted)\" stroke-width=\"1.2\"/>\n        <text x=\"232\" y=\"156\" text-anchor=\"start\" font-size=\"10\" fill=\"var(--muted)\">r</text>\n        <line x1=\"94\" y1=\"36\" x2=\"94\" y2=\"152\" stroke=\"var(--accent)\" stroke-width=\"1\" stroke-dasharray=\"3 3\"/>\n        <line x1=\"184\" y1=\"36\" x2=\"184\" y2=\"152\" stroke=\"var(--muted)\" stroke-width=\"1\" stroke-dasharray=\"3 3\"/>\n        <text x=\"94\" y=\"167\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"700\" fill=\"var(--accent)\">R<tspan dy=\"2\" font-size=\"8\">1</tspan></text>\n        <text x=\"184\" y=\"167\" text-anchor=\"middle\" font-size=\"10\" fill=\"var(--muted)\">R<tspan dy=\"2\" font-size=\"8\">2</tspan></text>\n        <path id=\"wm-curve-b\" d=\"\" fill=\"none\" stroke=\"var(--muted)\" stroke-width=\"1.6\" stroke-dasharray=\"5 3\"/>\n        <path id=\"wm-curve-w\" d=\"\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"2.4\"/>\n        <line id=\"wm-vref\" x1=\"94\" y1=\"42\" x2=\"94\" y2=\"152\" stroke=\"var(--warn)\" stroke-width=\"1.2\" stroke-dasharray=\"2 2\"/>\n        <circle id=\"wm-pt-b\" cx=\"94\" cy=\"42\" r=\"3.5\" fill=\"var(--muted)\"/>\n        <circle id=\"wm-pt-w\" cx=\"94\" cy=\"42\" r=\"4.5\" fill=\"var(--warn)\"/>\n        <text x=\"64\" y=\"138\" text-anchor=\"middle\" font-size=\"9\" fill=\"var(--accent)\">∝ r²</text>\n        <text x=\"138\" y=\"114\" text-anchor=\"middle\" font-size=\"9\" fill=\"var(--accent)\">∝ 1/r²</text>\n        <text x=\"208\" y=\"138\" text-anchor=\"middle\" font-size=\"9\" fill=\"var(--muted)\">w<tspan dy=\"2\" font-size=\"7\">m</tspan><tspan dy=\"-2\">=0</tspan></text>\n      </svg>\n    </div>\n  </div>\n  <div class=\"wm-ctrl\">\n    <label for=\"wm-r\">探针半径 r / R<sub>1</sub></label>\n    <input id=\"wm-r\" type=\"range\" min=\"0.1\" max=\"3.0\" step=\"0.05\" value=\"1.0\"/>\n  </div>\n  <div class=\"wm-read\" id=\"wm-readout\">位置：<b>r = 1.00 R<sub>1</sub>（内导体表面峰值）</b> ｜ B/B<sub>max</sub> = <b>1.00</b> ｜ w<sub>m</sub>/w<sub>max</sub> = <b>1.00</b></div>\n  <script>(function(){\n    var root=document.getElementById('w-mag-energy-lab');\n    if(!root)return;\n    var pRing=root.querySelector('#wm-probe-ring'), cB=root.querySelector('#wm-curve-b'), cW=root.querySelector('#wm-curve-w');\n    var vref=root.querySelector('#wm-vref'), ptB=root.querySelector('#wm-pt-b'), ptW=root.querySelector('#wm-pt-w');\n    var slR=root.querySelector('#wm-r'), readout=root.querySelector('#wm-readout'), btnPlay=root.querySelector('[data-act=\"play\"]');\n    var curR=1.0, playing=false, rafId=0, lastTs=0;\n    function bNorm(rr){ if(rr<=1) return rr; if(rr<=2.5) return 1/rr; return 0; }\n    var dB='', dW='';\n    for(var i=0;i<=60;i++){\n      var rr=(i/60)*3.0;\n      var bn=bNorm(rr), wn=bn*bn;\n      var px=34 + rr*60;\n      var pyB=152 - bn*110, pyW=152 - wn*110;\n      dB += (i===0?'M ':' L ') + px.toFixed(1) + ' ' + pyB.toFixed(1);\n      dW += (i===0?'M ':' L ') + px.toFixed(1) + ' ' + pyW.toFixed(1);\n    }\n    cB.setAttribute('d', dB); cW.setAttribute('d', dW);\n    function render(){\n      var rr=curR, bn=bNorm(rr), wn=bn*bn;\n      pRing.setAttribute('r', Math.min(82, rr*27.2).toFixed(1));\n      var px=34 + rr*60, pyB=152 - bn*110, pyW=152 - wn*110;\n      vref.setAttribute('x1', px.toFixed(1)); vref.setAttribute('x2', px.toFixed(1)); vref.setAttribute('y1', Math.min(pyB, pyW).toFixed(1));\n      ptB.setAttribute('cx', px.toFixed(1)); ptB.setAttribute('cy', pyB.toFixed(1));\n      ptW.setAttribute('cx', px.toFixed(1)); ptW.setAttribute('cy', pyW.toFixed(1));\n      var zone = rr<0.98 ? '实心内导体内部（wₘ ∝ r²，能量恒为 μ₀I²/(16π)）' : (rr<=1.03 ? '内导体表面 r = R₁（磁场与磁能密度峰值）' : (rr<=2.5 ? '内外导体间隙（wₘ ∝ 1/r²，主要储能区）' : '外管外部 r > R₂（合电流为 0，wₘ = 0）'));\n      readout.innerHTML = '位置：<b>r = '+rr.toFixed(2)+' R<sub>1</sub> · '+zone+'</b> ｜ B/B<sub>max</sub> = <b>'+bn.toFixed(2)+'</b> ｜ w<sub>m</sub>/w<sub>max</sub> = <b>'+wn.toFixed(2)+'</b>';\n    }\n    function isCardActive(){\n      if(document.body.classList.contains('overview-mode')) return false;\n      var card=root.closest('.swipe-card,.card');\n      return !card || card.classList.contains('is-active');\n    }\n    function tick(ts){\n      if(!playing){rafId=0;return;}\n      if(!lastTs) lastTs=ts;\n      var dt=Math.min(0.1, Math.max(0, (ts-lastTs)/1000));\n      lastTs=ts;\n      if(isCardActive()){\n        curR += dt*0.65;\n        if(curR>3.0) curR=0.1;\n        slR.value=curR.toFixed(2);\n        render();\n      }\n      rafId=requestAnimationFrame(tick);\n    }\n    root.addEventListener('click', function(e){\n      var b=e.target.closest('button'); if(!b) return;\n      if(b.dataset.act==='play'){\n        if(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches && !playing){render();return;}\n        playing=!playing; lastTs=0;\n        btnPlay.textContent=playing?'⏸ 暂停':'▶ 扫描半径';\n        btnPlay.classList.toggle('active', playing);\n        if(playing && !rafId) rafId=requestAnimationFrame(tick);\n      }else if(b.dataset.act==='reset'){\n        playing=false; curR=1.0; slR.value='1.0';\n        btnPlay.textContent='▶ 扫描半径'; btnPlay.classList.remove('active');\n        render();\n      }\n    });\n    slR.addEventListener('input', function(){ curR=parseFloat(slR.value); render(); });\n    render();\n  })();</script>\n</div>",
+          "dialogue": [
+            {
+              "role": "teacher",
+              "emoji": "🔬",
+              "text": "点一下「▶ 扫描半径」观察右侧两条曲线：虚线是 $B(r)$，实线是磁能密度 $w_m(r) \\propto B^2$。因为平方放大效应，磁能高度集中在**内导体表面 $r = R_1$ 附近**！",
+              "cta": "内芯里那段抛物线积分结果是什么？"
+            },
+            {
+              "role": "teacher",
+              "emoji": "✨",
+              "text": "最神奇的结论来了：内导体内部虽然 $B \\propto r$、体积元 $2\\pi r\\,dr$，积分后 $R_1$ 竟然会完全约掉！下面例题 2 我们亲手把它算出来。"
+            }
+          ],
+          "plain": "$w_m$ 正比于 $B^2$，所以 $B$ 最大的地方（$r = R_1$）储能密度最尖锐；外管外 $B = 0$，没有任何磁场储能。"
+        },
+        {
+          "type": "quick_check",
+          "id": "QC7",
+          "title": "3 秒快检 7：磁能密度公式里的磁导率在分子还是分母？",
+          "emoji": "⚡",
+          "lead": "已知某均匀磁介质（磁导率 $\\mu = \\mu_0\\mu_r$）中的磁感应强度为 $B$、磁场强度为 $H$。下面哪组磁能密度表达式**全部正确**？",
+          "prompt": "磁导率为 $\\mu$ 的线性均匀磁介质中，磁场能量密度 $w_m$ 等于：",
+          "options": [
+            "$\\frac{1}{2}BH = \\frac{B^2}{2\\mu} = \\frac{1}{2}\\mu H^2$",
+            "$\\frac{1}{2}BH = \\frac{1}{2}\\mu B^2 = \\frac{H^2}{2\\mu}$",
+            "$BH = \\frac{B^2}{\\mu} = \\mu H^2$",
+            "$\\frac{1}{2}BH = \\frac{B^2}{2\\mu_0} = \\frac{1}{2}\\mu_0 H^2$"
+          ],
+          "answer": 0,
+          "explanation": "由 $w_m = \\frac{1}{2}\\vec{B}\\cdot\\vec{H}$ 与 $B = \\mu H$（$H = B/\\mu$），代入即得 $w_m = \\frac{B^2}{2\\mu} = \\frac{1}{2}\\mu H^2$。注意介质中用的是 $\\mu = \\mu_0\\mu_r$ 而非 $\\mu_0$，且系数 $\\frac{1}{2}$ 不能丢！",
+          "plain": "背牢母式 $w_m = \\frac{1}{2}BH$ 和 $B = \\mu H$，现场 1 秒推导出 $\\frac{B^2}{2\\mu}$ 与 $\\frac{1}{2}\\mu H^2$，永不记反。"
+        },
+        {
+          "type": "quick_check",
+          "id": "QC8",
+          "title": "3 秒快检 8：体积元 dV 的选取（柱对称 vs 螺绕环）",
+          "emoji": "🧊",
+          "lead": "用磁能密度 $w_m(r)$ 对长度为 $l$ 的同轴电缆空间积分求总磁能 $W_m$ 时，圆筒薄壳体积元 $dV$ 应该写成？",
+          "prompt": "柱对称磁场 $B(r)$ 在长度为 $l$ 的圆柱空间内做体积分，体积元 $dV$ 为：",
+          "options": [
+            "$dV = \\pi r^2\\,dr$",
+            "$dV = 2\\pi r l\\,dr$",
+            "$dV = 4\\pi r^2\\,dr$",
+            "$dV = l\\,dr$"
+          ],
+          "answer": 1,
+          "explanation": "半径 $r$、厚度 $dr$、长 $l$ 的薄圆筒壳，展开就是一块长 $2\\pi r$、宽 $l$、厚 $dr$ 的薄片，故 $dV = 2\\pi r l\\,dr$。选项 C 是球壳体积元，选项 D 漏了周长 $2\\pi r$。",
+          "plain": "柱对称薄壳 $dV = 2\\pi r l\\,dr$；矩形螺绕环薄环 $dV = 2\\pi r h\\,dr$（把 $l$ 换成环高 $h$ 即可）。"
+        },
+        {
+          "type": "pitfall",
+          "title": "避坑：磁能密度别写反磁导率位置，体积分也别漏乘周长",
+          "trap": "受静电场 $w_e = \\frac{1}{2}\\varepsilon E^2$ 肌肉记忆影响，把磁场能量密度错写成 $\\frac{1}{2}\\mu B^2$；或者在同轴电缆积分时把磁通面积元 $l\\,dr$ 直接当成体积元 $dV$！",
+          "fix": "对偶关系是 ==$E \\leftrightarrow H$==、==$D \\leftrightarrow B$==！所以 $\\frac{1}{2}\\varepsilon E^2$ 对偶的是 ==$\\frac{1}{2}\\mu H^2$==，而 $\\frac{D^2}{2\\varepsilon}$ 对偶的才是 ==$\\frac{B^2}{2\\mu}$==。算能量体积分时永远默念：**周长 $2\\pi r$ × 高度 $l$ × 厚度 $dr$**。",
+          "dialogue": [
+            {
+              "role": "teacher",
+              "emoji": "⚠️",
+              "text": "这绝对是磁能计算排名第一的笔误：因为平时写 $E$ 太多，一顺手就把 $B$ 当成 $E$ 的对偶，写出 $\\frac{1}{2}\\mu B^2$！",
+              "cta": "怎么彻底避免写错？"
+            },
+            {
+              "role": "teacher",
+              "emoji": "🔑",
+              "text": "只要记住 **$\\frac{1}{2}BH$** 是对称的，而 $B = \\mu H$ 里 $\\mu$ 跟 $H$ 站在一边——消去 $H$ 就得除以 $\\mu$（$\\frac{B^2}{2\\mu}$），消去 $B$ 就得乘以 $\\mu$（$\\frac{1}{2}\\mu H^2$），一秒核对零失误！"
+            }
+          ],
+          "plain": "用 $w_m = \\frac{1}{2}BH$ 与 $B = \\mu H$ 现场代换，绝不靠死记硬背猜 $\\mu$ 在哪边。"
+        },
+        {
+          "type": "example",
+          "title": "例题 2：能量法求含实心内导体的同轴电缆单位长度总自感（压轴模板）",
+          "source": "来自第 19 章经典例题改写（19-4 磁场能量）",
+          "prompt": "长同轴电缆由半径为 $R_1$ 的**实心非铁磁圆柱内导体**（$\\mu_r = 1$）与半径为 $R_2$ 的薄圆筒外导体组成，通有大小相等、方向相反的稳恒均匀电流 $I$，间隙充满相对磁导率为 $\\mu_r$ 的均匀绝缘磁介质。**计入内导体内部的磁场能量**，用能量法求单位长度的总磁能 $W_{m0}$ 与总自感系数 $L_0$。",
+          "diagram": {
+            "title": "例题 2 配图：同轴电缆三区磁场与薄圆筒壳体积元",
+            "caption": "分别对内导体内部（$0 \\to R_1$）与间隙（$R_1 \\to R_2$）积分磁能密度 $w_m$，再由 $L_0 = 2W_{m0}/I^2$ 反推总自感。",
+            "svg": "<svg viewBox=\"0 0 420 220\" width=\"100%\" style=\"max-width:420px;display:block;margin:0 auto\" role=\"img\" aria-label=\"同轴电缆含实心内导体双区磁能密度积分示意图\">\n  <circle cx=\"116\" cy=\"112\" r=\"76\" fill=\"var(--accent)\" fill-opacity=\"0.09\" stroke=\"var(--text)\" stroke-width=\"2.4\"/>\n  <circle cx=\"116\" cy=\"112\" r=\"34\" fill=\"var(--muted)\" fill-opacity=\"0.24\" stroke=\"var(--accent)\" stroke-width=\"1.8\"/>\n  <circle cx=\"116\" cy=\"112\" r=\"54\" fill=\"none\" stroke=\"var(--warn)\" stroke-width=\"2.2\" stroke-dasharray=\"5 3\"/>\n  <circle cx=\"116\" cy=\"112\" r=\"2.5\" fill=\"var(--text)\"/>\n  <text x=\"116\" y=\"116\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"700\" fill=\"var(--text)\">区① r&lt;R<tspan dy=\"2\" font-size=\"8\">1</tspan></text>\n  <text x=\"116\" y=\"64\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"700\" fill=\"var(--warn)\">圆筒壳 dV = 2πr·l·dr</text>\n  <text x=\"116\" y=\"204\" text-anchor=\"middle\" font-size=\"11\" fill=\"var(--muted)\">区② R<tspan dy=\"2\" font-size=\"8\">1</tspan><tspan dy=\"-2\">&lt;r&lt;R</tspan><tspan dy=\"2\" font-size=\"8\">2</tspan><tspan dy=\"-2\"> ｜ 区③ r&gt;R</tspan><tspan dy=\"2\" font-size=\"8\">2</tspan><tspan dy=\"-2\"> (B=0)</tspan></text>\n  <rect x=\"220\" y=\"34\" width=\"182\" height=\"154\" rx=\"10\" fill=\"var(--surface)\" stroke=\"var(--border)\" stroke-width=\"1.2\"/>\n  <text x=\"311\" y=\"58\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"var(--text)\">能量法分区清单</text>\n  <text x=\"234\" y=\"84\" text-anchor=\"start\" font-size=\"11\" fill=\"var(--text)\">① 内芯 (0→R<tspan dy=\"2\" font-size=\"8\">1</tspan><tspan dy=\"-2\">): B ∝ r</tspan></text>\n  <text x=\"246\" y=\"102\" text-anchor=\"start\" font-size=\"11\" font-weight=\"700\" fill=\"var(--accent)\">L<tspan dy=\"2\" font-size=\"8\">内0</tspan><tspan dy=\"-2\"> = μ</tspan><tspan dy=\"2\" font-size=\"8\">0</tspan><tspan dy=\"-2\">/(8π)（常数！）</tspan></text>\n  <text x=\"234\" y=\"130\" text-anchor=\"start\" font-size=\"11\" fill=\"var(--text)\">② 间隙 (R<tspan dy=\"2\" font-size=\"8\">1</tspan><tspan dy=\"-2\">→R</tspan><tspan dy=\"2\" font-size=\"8\">2</tspan><tspan dy=\"-2\">): B ∝ 1/r</tspan></text>\n  <text x=\"246\" y=\"148\" text-anchor=\"start\" font-size=\"11\" font-weight=\"700\" fill=\"var(--warn)\">L<tspan dy=\"2\" font-size=\"8\">外0</tspan><tspan dy=\"-2\"> = μ/(2π)·ln(R</tspan><tspan dy=\"2\" font-size=\"8\">2</tspan><tspan dy=\"-2\">/R</tspan><tspan dy=\"2\" font-size=\"8\">1</tspan><tspan dy=\"-2\">)</tspan></text>\n  <text x=\"234\" y=\"174\" text-anchor=\"start\" font-size=\"11\" fill=\"var(--muted)\">③ 管外: 合电流=0 → W=0</text>\n</svg>",
+            "default_open": true
+          },
+          "opening": "如果题目没说“忽略内导体磁场”，用能量法反而比定义法更简单！我们分三区把磁场和能量密度清清楚楚算一遍。",
+          "opening_emoji": "🔥",
+          "steps": [
+            {
+              "emoji": "1️⃣",
+              "board": "**第 1 步：安培环路定理分区求 $B(r)$**\n- 内导体内部（$0 < r < R_1$，均匀电流 $I_{\\text{内}} = I\\frac{r^2}{R_1^2}$）：\n$$B_1(r) = \\frac{\\mu_0 I r}{2\\pi R_1^2}$$\n- 两导体间隙（$R_1 < r < R_2$，$I_{\\text{内}} = I$）：\n$$B_2(r) = \\frac{\\mu_0\\mu_r I}{2\\pi r}$$\n- 外管外部（$r > R_2$，$I_{\\text{内}} = I - I = 0$）：$B_3(r) = 0$。",
+              "talk": "先花 15 秒把三区 $B(r)$ 写准，顺手扫一眼：内导体 $\\mu_r=1$ 带 $\\mu_0$，间隙带 $\\mu_0\\mu_r$，外管外为 $0$。"
+            },
+            {
+              "emoji": "2️⃣",
+              "board": "**第 2 步：积分求内导体单位长度磁能 $W_{m10}$**（取 $l=1$，$dV = 2\\pi r\\,dr$）\n$$\\begin{aligned} W_{m10} &= \\int_0^{R_1} \\frac{B_1^2}{2\\mu_0} \\cdot 2\\pi r\\,dr = \\int_0^{R_1} \\frac{1}{2\\mu_0}\\left(\\frac{\\mu_0 I r}{2\\pi R_1^2}\\right)^2 2\\pi r\\,dr \\\\ &= \\frac{\\mu_0 I^2}{4\\pi R_1^4} \\int_0^{R_1} r^3\\,dr = \\frac{\\mu_0 I^2}{4\\pi R_1^4} \\cdot \\frac{R_1^4}{4} = \\frac{\\mu_0 I^2}{16\\pi} \\end{aligned}$$",
+              "talk": "你看！$r^3$ 积分出来的 $R_1^4$ 跟分母的 $R_1^4$ 完美约掉了！任何均匀载流实心圆导线的**内自感能量**永远是 $\\frac{\\mu_0 I^2}{16\\pi}$，跟导线粗细 $R_1$ 无关！"
+            },
+            {
+              "emoji": "3️⃣",
+              "board": "**第 3 步：积分求间隙单位长度磁能 $W_{m20}$**\n$$\\begin{aligned} W_{m20} &= \\int_{R_1}^{R_2} \\frac{B_2^2}{2\\mu_0\\mu_r} \\cdot 2\\pi r\\,dr = \\int_{R_1}^{R_2} \\frac{1}{2\\mu_0\\mu_r}\\left(\\frac{\\mu_0\\mu_r I}{2\\pi r}\\right)^2 2\\pi r\\,dr \\\\ &= \\frac{\\mu_0\\mu_r I^2}{4\\pi} \\int_{R_1}^{R_2} \\frac{dr}{r} = \\frac{\\mu_0\\mu_r I^2}{4\\pi}\\ln\\frac{R_2}{R_1} \\end{aligned}$$",
+              "talk": "间隙里注意分母是 $2\\mu_0\\mu_r$，分子里 $B_2^2$ 有 $(\\mu_0\\mu_r)^2$，约掉一个后分子恰好留一个 $\\mu_0\\mu_r$。"
+            },
+            {
+              "emoji": "4️⃣",
+              "board": "**第 4 步：相加得总磁能并反推单位长度总自感 $L_0$**\n$$W_{m0} = W_{m10} + W_{m20} = \\frac{\\mu_0 I^2}{16\\pi} + \\frac{\\mu_0\\mu_r I^2}{4\\pi}\\ln\\frac{R_2}{R_1}$$\n由 $W_{m0} = \\frac{1}{2}L_0 I^2$ 得：\n$$L_0 = \\frac{2W_{m0}}{I^2} = \\underbrace{\\frac{\\mu_0}{8\\pi}}_{L_{\\text{内}0}} + \\underbrace{\\frac{\\mu_0\\mu_r}{2\\pi}\\ln\\frac{R_2}{R_1}}_{L_{\\text{外}0}}$$",
+              "talk": "两项一加、乘 $2$ 除 $I^2$，外自感部分跟刚才 E1 四步法算出来的一模一样，还白赚了内自感常数 $\\frac{\\mu_0}{8\\pi}$！"
+            }
+          ]
+        },
+        {
+          "type": "exercise",
+          "id": "E2",
+          "title": "实战练习 E2：长直螺线管插入磁介质前后（恒电流 vs 恒磁链）磁能变化（K15）",
+          "source": "来自《习题 05》概念计算改写",
+          "prompt": "一空气芯长直螺线管，长 $l$，截面积 $S$，单位长度匝数 $n$，通有稳恒电流 $I_0$。\n\n（1）写出空气芯时的自感系数 $L_0$、管内磁能密度 $w_{m0}$ 与总磁场能量 $W_{m0}$；\n（2）现将相对磁导率为 $\\mu_r$ 的均匀磁介质完全充满管内，分别求以下两种情况下的新自感 $L'$ 与新总磁能 $W_m'$（用 $L_0, W_{m0}, \\mu_r$ 表示）：\n  - 情况 A：调节电源保持电流 $I = I_0$ 不变；\n  - 情况 B：保持总磁链 $\\Psi = \\Psi_0$ 不变（如理想超导闭合线圈）。",
+          "hints": [
+            "提示 1：无论电流怎么变，自感系数 $L$ 只取决于几何和介质，故两种情况下均有 $L' = \\mu_r L_0$。",
+            "提示 2：情况 A 用 $W_m = \\frac{1}{2}LI^2$（$I$ 不变）；情况 B 用 $W_m = \\frac{\\Psi^2}{2L}$（$\\Psi$ 不变），类比电容器插介质的“接电源 vs 断电源”！"
+          ],
+          "solution_diagram": {
+            "title": "E2 解答配图：恒电流与恒磁链两种边界对比",
+            "svg": "<svg viewBox=\"0 0 420 190\" width=\"100%\" style=\"max-width:420px;display:block;margin:0 auto\" role=\"img\" aria-label=\"螺线管插磁介质恒电流与恒磁链对比示意图\">\n  <rect x=\"24\" y=\"30\" width=\"174\" height=\"134\" rx=\"10\" fill=\"var(--accent)\" fill-opacity=\"0.08\" stroke=\"var(--accent)\" stroke-width=\"1.5\"/>\n  <text x=\"111\" y=\"54\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"var(--accent)\">情况 A：恒电流 I 不变</text>\n  <text x=\"111\" y=\"82\" text-anchor=\"middle\" font-size=\"11\" fill=\"var(--text)\">L' = μ<tspan dy=\"2\" font-size=\"8\">r</tspan><tspan dy=\"-2\">L（增大 μ</tspan><tspan dy=\"2\" font-size=\"8\">r</tspan><tspan dy=\"-2\"> 倍）</tspan></text>\n  <text x=\"111\" y=\"108\" text-anchor=\"middle\" font-size=\"11\" fill=\"var(--text)\">W<tspan dy=\"2\" font-size=\"8\">m</tspan><tspan dy=\"-2\">' = ½ L' I² = μ</tspan><tspan dy=\"2\" font-size=\"8\">r</tspan><tspan dy=\"-2\"> W</tspan><tspan dy=\"2\" font-size=\"8\">m</tspan></text>\n  <text x=\"111\" y=\"138\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"var(--accent)\">储能增大 μ<tspan dy=\"2\" font-size=\"8\">r</tspan><tspan dy=\"-2\"> 倍（电源做功）</tspan></text>\n  <rect x=\"222\" y=\"30\" width=\"174\" height=\"134\" rx=\"10\" fill=\"var(--warn)\" fill-opacity=\"0.08\" stroke=\"var(--warn)\" stroke-width=\"1.5\"/>\n  <text x=\"309\" y=\"54\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"var(--warn)\">情况 B：恒磁链 Ψ 不变</text>\n  <text x=\"309\" y=\"82\" text-anchor=\"middle\" font-size=\"11\" fill=\"var(--text)\">L' = μ<tspan dy=\"2\" font-size=\"8\">r</tspan><tspan dy=\"-2\">L（几何性质不变）</tspan></text>\n  <text x=\"309\" y=\"108\" text-anchor=\"middle\" font-size=\"11\" fill=\"var(--text)\">W<tspan dy=\"2\" font-size=\"8\">m</tspan><tspan dy=\"-2\">' = Ψ²/(2L') = W</tspan><tspan dy=\"2\" font-size=\"8\">m</tspan><tspan dy=\"-2\">/μ</tspan><tspan dy=\"2\" font-size=\"8\">r</tspan></text>\n  <text x=\"309\" y=\"138\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"var(--warn)\">储能变为 1/μ<tspan dy=\"2\" font-size=\"8\">r</tspan><tspan dy=\"-2\">（磁力吸进介质）</tspan></text>\n</svg>",
+            "default_open": true
+          },
+          "solution": [
+            "1. **空气芯状态**：$B_0 = \\mu_0 n I_0$，体积 $V = Sl$，\n$$L_0 = \\mu_0 n^2 S l, \\qquad w_{m0} = \\frac{B_0^2}{2\\mu_0} = \\frac{1}{2}\\mu_0 n^2 I_0^2, \\qquad W_{m0} = w_{m0} V = \\frac{1}{2}\\mu_0 n^2 S l I_0^2 = \\frac{1}{2}L_0 I_0^2$$",
+            "2. **插入磁介质后的自感**：两情况均有 $L' = \\mu_0\\mu_r n^2 S l = \\mu_r L_0$。",
+            "3. **总磁场能量对比**：\n- **情况 A（$I = I_0$ 不变）**：$W_m' = \\frac{1}{2}L' I_0^2 = \\mu_r W_{m0}$（储能增大为 $\\mu_r$ 倍，多出的能量由电源克服自感电动势做功供给）；\n- **情况 B（$\\Psi = \\Psi_0$ 不变）**：$W_m' = \\frac{\\Psi_0^2}{2L'} = \\frac{W_{m0}}{\\mu_r}$（储能减小为原来的 $\\frac{1}{\\mu_r}$，减少的磁能转化为把介质吸入管内的机械功）。"
+          ]
+        },
+        {
+          "type": "exercise",
+          "id": "E3",
+          "title": "实战练习 E3：用磁能密度积分验证矩形截面螺绕环的总磁能与自感（K15）",
+          "source": "新编题（能量法与定义法双法交叉检验）",
+          "prompt": "接例题 1 的矩形截面螺绕环（总匝数 $N$，内径 $R_1$，外径 $R_2$，高 $h$，环内磁导率 $\\mu = \\mu_0\\mu_r$，通稳恒电流 $I$）。不套用 $L$ 的现成结论，直接从磁能密度 $w_m(r) = \\frac{B^2(r)}{2\\mu}$ 出发，写出薄环体积元 $dV$ 并积分求环内总磁场能量 $W_m$，再反推自感系数 $L$，验证与例题 1 结果一致。",
+          "hints": [
+            "提示 1：环内 $B(r) = \\frac{\\mu NI}{2\\pi r}$，半径 $r$ 处宽 $dr$、高 $h$ 的圆环体积元为 $dV = 2\\pi r h\\,dr$。",
+            "提示 2：把 $w_m(r)\\,dV$ 化简后被积函数正好是 $\\frac{1}{r}$，积分区间 $[R_1, R_2]$ 得 $\\ln\\frac{R_2}{R_1}$。"
+          ],
+          "solution_diagram": {
+            "title": "E3 解答配图：矩形螺绕环薄环体积元示意",
+            "svg": "<svg viewBox=\"0 0 420 220\" width=\"100%\" style=\"max-width:420px;display:block;margin:0 auto\" role=\"img\" aria-label=\"矩形截面螺绕环自感系数四步法示意图\">\n  <defs>\n    <marker id=\"ex1-arr\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\">\n      <path d=\"M 0 1.5 L 9 5 L 0 8.5 z\" fill=\"var(--accent)\"/>\n    </marker>\n    <marker id=\"ex1-arr-m\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\">\n      <path d=\"M 0 1.5 L 9 5 L 0 8.5 z\" fill=\"var(--muted)\"/>\n    </marker>\n  </defs>\n  <line x1=\"68\" y1=\"24\" x2=\"68\" y2=\"196\" stroke=\"var(--muted)\" stroke-width=\"1.4\" stroke-dasharray=\"5 3\"/>\n  <text x=\"68\" y=\"208\" text-anchor=\"middle\" font-size=\"11\" fill=\"var(--muted)\">对称轴 OO'</text>\n  <rect x=\"148\" y=\"54\" width=\"144\" height=\"104\" fill=\"var(--accent)\" fill-opacity=\"0.10\" stroke=\"var(--text)\" stroke-width=\"2.2\"/>\n  <rect x=\"206\" y=\"54\" width=\"18\" height=\"104\" fill=\"var(--warn)\" fill-opacity=\"0.34\" stroke=\"var(--warn)\" stroke-width=\"1.5\"/>\n  <text x=\"215\" y=\"44\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"var(--warn)\">dr</text>\n  <text x=\"308\" y=\"110\" text-anchor=\"start\" font-size=\"13\" font-weight=\"600\" fill=\"var(--text)\">h</text>\n  <line x1=\"68\" y1=\"176\" x2=\"148\" y2=\"176\" stroke=\"var(--muted)\" stroke-width=\"1.2\" marker-start=\"url(#ex1-arr-m)\" marker-end=\"url(#ex1-arr-m)\"/>\n  <text x=\"108\" y=\"192\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--text)\">R<tspan dy=\"2\" font-size=\"9\">1</tspan></text>\n  <line x1=\"68\" y1=\"138\" x2=\"215\" y2=\"138\" stroke=\"var(--warn)\" stroke-width=\"1.2\" stroke-dasharray=\"3 2\" marker-end=\"url(#ex1-arr)\"/>\n  <text x=\"112\" y=\"132\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"600\" fill=\"var(--warn)\">r</text>\n  <line x1=\"68\" y1=\"34\" x2=\"292\" y2=\"34\" stroke=\"var(--muted)\" stroke-width=\"1.2\" marker-start=\"url(#ex1-arr-m)\" marker-end=\"url(#ex1-arr-m)\"/>\n  <text x=\"180\" y=\"28\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--text)\">R<tspan dy=\"2\" font-size=\"9\">2</tspan></text>\n  <circle cx=\"258\" cy=\"96\" r=\"9\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"1.5\"/>\n  <line x1=\"252\" y1=\"90\" x2=\"264\" y2=\"102\" stroke=\"var(--accent)\" stroke-width=\"1.5\"/>\n  <line x1=\"264\" y1=\"90\" x2=\"252\" y2=\"102\" stroke=\"var(--accent)\" stroke-width=\"1.5\"/>\n  <text x=\"258\" y=\"122\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"600\" fill=\"var(--accent)\">B(r) 垂直截面</text>\n</svg>",
+            "default_open": true
+          },
+          "solution": [
+            "1. **磁场与磁能密度**：环内 $B(r) = \\frac{\\mu NI}{2\\pi r}$，故\n$$w_m(r) = \\frac{B^2(r)}{2\\mu} = \\frac{\\mu N^2 I^2}{8\\pi^2 r^2}$$",
+            "2. **体积分求总磁能 $W_m$**：取薄环体积元 $dV = 2\\pi r h\\,dr$，\n$$W_m = \\int_{R_1}^{R_2} \\frac{\\mu N^2 I^2}{8\\pi^2 r^2} \\cdot 2\\pi r h\\,dr = \\frac{\\mu N^2 I^2 h}{4\\pi} \\int_{R_1}^{R_2} \\frac{dr}{r} = \\frac{\\mu N^2 I^2 h}{4\\pi}\\ln\\frac{R_2}{R_1}$$",
+            "3. **反推自感系数**：由 $W_m = \\frac{1}{2}LI^2$ 得\n$$L = \\frac{2W_m}{I^2} = \\frac{\\mu N^2 h}{2\\pi}\\ln\\frac{R_2}{R_1}$$\n与例题 1 四步法结果完全一致！"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "U4",
+      "title": "单元 4：电磁学三大 10 分大题阶段验收（限时 45 分钟串练）",
+      "knowledge_ids": [
+        "K01",
+        "K08",
+        "K13",
+        "K14",
+        "K15"
+      ],
+      "cards": [
+        {
+          "type": "concept",
+          "title": "电磁学收官总览：三大 10 分计算题模板 + 启动 45 分钟倒计时",
+          "board": [
+            {
+              "label": "三大 10 分计算题终极核对表",
+              "content": "1. **静电学大题（M1 · K01）**：设坐标系 $\\to$ 写 $dq$ $\\to$ **先判对称性抵消分量** $\\to$ 投影积分（别漏正负号与平方）；\n2. **稳恒磁 + 介质大题（M2 · K08/K11/K15）**：非均匀电流写 $I_{\\text{内}} = \\int_0^r j(r')2\\pi r'\\,dr'$ $\\to$ 分段写 $H(r)$ 与 $B(r)$ $\\to$ **2 秒扫 $\\mu_0$、边界连续性与量纲**；\n3. **电磁感应大题（M3 · K14 验收）**：异形线框切窄条 $y(x)\\,dx$ 先积 $\\Phi_m(t)$ 再求导 + 圆柱涡旋场写全 $E_i\\cdot 2\\pi r = S_{\\text{有效}}\\left|\\frac{dB}{dt}\\right|$ 并画圆定切向电势高低。",
+              "step": 1
+            },
+            {
+              "label": "限时验收启动器（45 分钟 = 15 分钟 × 3 题）",
+              "content": "接下来 3 张综合题卡（**M1、M2、M3**）按考场节奏限时 **45 分钟** 独立闭卷完成（不提前点开提示与解析）。点击顶栏 `⏱` 选择 **45 分钟倒计时**，准备好了直接向右滑入 M1！",
+              "step": 2
+            }
+          ],
+          "dialogue": [
+            {
+              "role": "teacher",
+              "emoji": "🏆",
+              "text": "K15 的自感与磁能已经全部学完，现在进入整个电磁学（第 14–19 章）的**收官验收**！后面 M1、M2、M3 分别对应期末卷面上的三道 10 分电磁学大题，而且精准埋入了你前期易错点（非均匀积分、$\\mu_0$ 核对、涡旋场切向与楞次绕向）。",
+              "board_step": 1,
+              "cta": "怎么把握时间？"
+            },
+            {
+              "role": "teacher",
+              "emoji": "⏱️",
+              "text": "点一下顶栏的 `⏱` 设个 **45 分钟倒计时**（平均每题 15 分钟），像考场一样独立写完这三道题。做完把 E1–E3 和 M1–M3 一起拍照或复制反馈发给我，验收通过就直接把 `K08`、`K14`、`K15` 全部转绿，明天进军近代物理！",
+              "board_step": 2
+            }
+          ],
+          "plain": "三道大题各 15 分钟：静电盯对称性投影、稳恒磁盯非均匀积分与 $\\mu_0$、感应盯窄条方程与涡旋场切向。",
+          "takeaway": "考场 10 分大题的最高铁律：每写完一个解析式，花 3 秒做一次边界/极限/量纲自检。"
+        }
+      ]
+    }
+  ],
+  "mixed_exercises": [
+    {
+      "id": "M1",
+      "title": "验收大题 M1（静电学 · 15 分钟）：非均匀带电半圆环圆心场强与电势（K01 + K03）",
+      "source": "新编题（对标 2022 级 A 卷静电学 10 分计算题）",
+      "prompt": "半径为 $R$ 的细绝缘半圆环位于 $xy$ 平面上半部（$y \\ge 0$，圆心在原点 $O$，极角 $\\theta \\in [0, \\pi]$ 从 $+x$ 轴逆时针量起），其电荷线密度按 $\\lambda(\\theta) = \\lambda_0 \\cos\\theta$（$\\lambda_0 > 0$）分布。\n\n（1）求圆心 $O$ 处的电势 $U_O$（取无穷远处为零电势点）；\n（2）求圆心 $O$ 处电场强度 $\\vec{E}_O$ 的大小和方向。",
+      "hints": [
+        "提示 1：半圆环上任意电荷元 $dq = \\lambda_0\\cos\\theta \\cdot R\\,d\\theta$ 到圆心距离均为 $R$，直接对 $\\theta \\in [0, \\pi]$ 积分算电势（注意对称性，结果出乎意料地简洁！）。",
+        "提示 2：右半环（$0 < \\theta < \\pi/2$）带正电，在 $O$ 点产生沿 $(-\\cos\\theta, -\\sin\\theta)$ 方向的 $d\\vec{E}$；左半环（$\\pi/2 < \\theta < \\pi$）带负电，注意检验 $E_x$ 与 $E_y$ 哪一个抵消、哪一个叠加！"
+      ],
+      "solution_diagram": {
+        "title": "M1 解答配图：非均匀半圆环对称性与场强方向",
+        "svg": "<svg viewBox=\"0 0 420 210\" width=\"100%\" style=\"max-width:420px;display:block;margin:0 auto\" role=\"img\" aria-label=\"非均匀带电半圆环圆心场强对称性投影示意图\">\n  <defs>\n    <marker id=\"m1-arr\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\">\n      <path d=\"M 0 1.5 L 9 5 L 0 8.5 z\" fill=\"var(--accent)\"/>\n    </marker>\n    <marker id=\"m1-arr-w\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\">\n      <path d=\"M 0 1.5 L 9 5 L 0 8.5 z\" fill=\"var(--warn)\"/>\n    </marker>\n  </defs>\n  <line x1=\"60\" y1=\"158\" x2=\"356\" y2=\"158\" stroke=\"var(--muted)\" stroke-width=\"1.2\" marker-end=\"url(#m1-arr)\"/>\n  <line x1=\"208\" y1=\"186\" x2=\"208\" y2=\"24\" stroke=\"var(--muted)\" stroke-width=\"1.2\" marker-end=\"url(#m1-arr)\"/>\n  <text x=\"364\" y=\"162\" text-anchor=\"start\" font-size=\"12\" fill=\"var(--muted)\">x</text>\n  <text x=\"218\" y=\"30\" text-anchor=\"start\" font-size=\"12\" fill=\"var(--muted)\">y</text>\n  <path d=\"M 108 158 A 100 100 0 0 1 308 158\" fill=\"none\" stroke=\"var(--text)\" stroke-width=\"3\"/>\n  <path d=\"M 278 88 A 100 100 0 0 1 290 102\" fill=\"none\" stroke=\"var(--warn)\" stroke-width=\"5.5\"/>\n  <line x1=\"208\" y1=\"158\" x2=\"284\" y2=\"94\" stroke=\"var(--warn)\" stroke-width=\"1.4\" stroke-dasharray=\"4 3\"/>\n  <line x1=\"208\" y1=\"158\" x2=\"162\" y2=\"158\" stroke=\"var(--accent)\" stroke-width=\"3\" marker-end=\"url(#m1-arr)\"/>\n  <text x=\"150\" y=\"148\" text-anchor=\"end\" font-size=\"12\" font-weight=\"700\" fill=\"var(--accent)\">E 沿 −x 方向</text>\n  <text x=\"402\" y=\"64\" text-anchor=\"end\" font-size=\"10.5\" font-weight=\"700\" fill=\"var(--warn)\">dq = λ<tspan dy=\"2\" font-size=\"8\">0</tspan><tspan dy=\"-2\">cosθ·R dθ (&gt;0)</tspan></text>\n  <text x=\"116\" y=\"72\" text-anchor=\"middle\" font-size=\"11\" fill=\"var(--muted)\">左半环 λ &lt; 0（负电）</text>\n  <text x=\"402\" y=\"128\" text-anchor=\"end\" font-size=\"11\" fill=\"var(--muted)\">右半环 λ &gt; 0（正电）</text>\n  <text x=\"238\" y=\"148\" text-anchor=\"middle\" font-size=\"11\" fill=\"var(--warn)\">θ</text>\n</svg>",
+        "default_open": true
+      },
+      "solution": [
+        "1. **圆心电势 $U_O$**：取电荷元 $dq = \\lambda_0\\cos\\theta \\cdot R\\,d\\theta$，各电荷元到圆心距离均为 $R$：\n$$U_O = \\int_0^{\\pi} \\frac{dq}{4\\pi\\varepsilon_0 R} = \\frac{\\lambda_0}{4\\pi\\varepsilon_0} \\int_0^{\\pi} \\cos\\theta\\,d\\theta = \\frac{\\lambda_0}{4\\pi\\varepsilon_0} [\\sin\\theta]_0^{\\pi} = 0$$\n（物理直观：左右两半环电荷量等大异号、到圆心等距，电势标量叠加正好抵消！）",
+        "2. **圆心场强 $\\vec{E}_O$**：电荷元 $dq$ 在原点产生的场强分量为\n$$dE_x = -\\frac{dq}{4\\pi\\varepsilon_0 R^2}\\cos\\theta = -\\frac{\\lambda_0}{4\\pi\\varepsilon_0 R}\\cos^2\\theta\\,d\\theta$$\n$$dE_y = -\\frac{dq}{4\\pi\\varepsilon_0 R^2}\\sin\\theta = -\\frac{\\lambda_0}{4\\pi\\varepsilon_0 R}\\cos\\theta\\sin\\theta\\,d\\theta$$",
+        "3. **分量积分**：\n$$E_y = -\\frac{\\lambda_0}{4\\pi\\varepsilon_0 R}\\int_0^{\\pi}\\frac{1}{2}\\sin 2\\theta\\,d\\theta = 0$$\n$$E_x = -\\frac{\\lambda_0}{4\\pi\\varepsilon_0 R}\\int_0^{\\pi}\\cos^2\\theta\\,d\\theta = -\\frac{\\lambda_0}{4\\pi\\varepsilon_0 R}\\cdot\\frac{\\pi}{2} = -\\frac{\\lambda_0}{8\\varepsilon_0 R}$$\n故 $\\vec{E}_O$ 大小为 $\\frac{\\lambda_0}{8\\varepsilon_0 R}$，方向沿 **$-x$ 轴方向**（从正电右半环指向负电左半环，物理直觉完全自洽！）。"
+      ]
+    },
+    {
+      "id": "M2",
+      "title": "验收大题 M2（稳恒磁 + 磁能 · 15 分钟）：非均匀载流同轴电缆分段求场与间隙磁能（K08 + K11 + K15）",
+      "source": "新编题（串联 ERR-17/18 间隔复查 + K15 磁能积分）",
+      "prompt": "无限长同轴电缆，内导体为半径 $R_1$ 的实心圆柱（$\\mu_r = 1$），通有沿 $+z$ 方向的总电流 $I$，其电流密度分布为 $j(r) = k r$（$k$ 为待定正常数）；外导体为半径 $R_2$ 的极薄圆管，通有沿 $-z$ 方向的等大回流 $-I$。内外导体间隙 $R_1 < r < R_2$ 充满相对磁导率为 $\\mu_r$ 的均匀磁介质。\n\n（1）用 $I$ 和 $R_1$ 表示常数 $k$；\n（2）分段求全空间（$r < R_1$、$R_1 < r < R_2$、$r > R_2$）的磁场强度 $H(r)$ 与磁感应强度 $B(r)$；\n（3）用磁能密度积分求间隙 $R_1 < r < R_2$ 内**单位长度**储存的磁场能量 $W_{m,\\text{隙}}$。",
+      "hints": [
+        "提示 1：总电流 $I = \\int_0^{R_1} j(r)\\cdot 2\\pi r\\,dr = 2\\pi k \\int_0^{R_1} r^2\\,dr$，由此解出 $k$ 后，柱内半径 $r$ 围住的电流 $I_{\\text{内}}(r) = I\\frac{r^3}{R_1^3}$。",
+        "提示 2：写完 $H(r)$ 和 $B(r)$ 立刻检查 $r = R_1$ 处 $H$ 是否连续，以及 $B(r)$ 分子上是否都带着 $\\mu_0$！"
+      ],
+      "solution_diagram": {
+        "title": "M2 解答配图：非均匀载流同轴电缆三区分布与边界自检",
+        "svg": "<svg viewBox=\"0 0 420 210\" width=\"100%\" style=\"max-width:420px;display:block;margin:0 auto\" role=\"img\" aria-label=\"非均匀载流同轴电缆三区安培环路与磁能示意图\">\n  <circle cx=\"118\" cy=\"108\" r=\"76\" fill=\"var(--accent)\" fill-opacity=\"0.09\" stroke=\"var(--text)\" stroke-width=\"2.6\"/>\n  <circle cx=\"118\" cy=\"108\" r=\"38\" fill=\"var(--warn)\" fill-opacity=\"0.16\" stroke=\"var(--warn)\" stroke-width=\"1.8\"/>\n  <circle cx=\"118\" cy=\"108\" r=\"2.5\" fill=\"var(--text)\"/>\n  <text x=\"118\" y=\"102\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"700\" fill=\"var(--warn)\">j(r)=kr</text>\n  <text x=\"118\" y=\"118\" text-anchor=\"middle\" font-size=\"9\" fill=\"var(--text)\">总电流 I</text>\n  <text x=\"118\" y=\"54\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"700\" fill=\"var(--accent)\">磁介质 μ<tspan dy=\"2\" font-size=\"8\">r</tspan></text>\n  <text x=\"118\" y=\"198\" text-anchor=\"middle\" font-size=\"11\" fill=\"var(--muted)\">外薄管 r=R<tspan dy=\"2\" font-size=\"8\">2</tspan><tspan dy=\"-2\"> 回流 −I</tspan></text>\n  <rect x=\"220\" y=\"34\" width=\"182\" height=\"148\" rx=\"10\" fill=\"var(--surface)\" stroke=\"var(--border)\" stroke-width=\"1.2\"/>\n  <text x=\"311\" y=\"56\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"var(--text)\">三区 H(r) 与 B(r) 速检</text>\n  <text x=\"234\" y=\"84\" text-anchor=\"start\" font-size=\"11\" fill=\"var(--text)\">① r&lt;R<tspan dy=\"2\" font-size=\"8\">1</tspan><tspan dy=\"-2\">: I</tspan><tspan dy=\"2\" font-size=\"8\">内</tspan><tspan dy=\"-2\">∝r³ → B∝r²</tspan></text>\n  <text x=\"234\" y=\"112\" text-anchor=\"start\" font-size=\"11\" fill=\"var(--accent)\">② R<tspan dy=\"2\" font-size=\"8\">1</tspan><tspan dy=\"-2\">&lt;r&lt;R</tspan><tspan dy=\"2\" font-size=\"8\">2</tspan><tspan dy=\"-2\">: B=μI/(2πr)</tspan></text>\n  <text x=\"234\" y=\"140\" text-anchor=\"start\" font-size=\"11\" fill=\"var(--muted)\">③ r&gt;R<tspan dy=\"2\" font-size=\"8\">2</tspan><tspan dy=\"-2\">: I</tspan><tspan dy=\"2\" font-size=\"8\">内</tspan><tspan dy=\"-2\"> = 0 → H=B=0</tspan></text>\n  <text x=\"234\" y=\"166\" text-anchor=\"start\" font-size=\"10\" font-weight=\"600\" fill=\"var(--warn)\">验边界：r=R<tspan dy=\"2\" font-size=\"8\">1</tspan><tspan dy=\"-2\"> 处 H 连续！</tspan></text>\n</svg>",
+        "default_open": true
+      },
+      "solution": [
+        "1. **确定常数 $k$**：\n$$I = \\int_0^{R_1} (kr) \\cdot 2\\pi r\\,dr = \\frac{2\\pi k R_1^3}{3} \\implies k = \\frac{3I}{2\\pi R_1^3}$$",
+        "2. **分段求 $H(r)$ 与 $B(r)$**：\n- **区① $0 < r < R_1$**：$I_{\\text{内}}(r) = \\int_0^r k r' \\cdot 2\\pi r'\\,dr' = I\\frac{r^3}{R_1^3}$，由 $H\\cdot 2\\pi r = I_{\\text{内}}$ 得\n$$H_1(r) = \\frac{I r^2}{2\\pi R_1^3}, \\qquad B_1(r) = \\mu_0 H_1(r) = \\frac{\\mu_0 I r^2}{2\\pi R_1^3}$$\n- **区② $R_1 < r < R_2$**：$I_{\\text{内}} = I$，\n$$H_2(r) = \\frac{I}{2\\pi r}, \\qquad B_2(r) = \\mu_0\\mu_r H_2(r) = \\frac{\\mu_0\\mu_r I}{2\\pi r}$$\n（自检：$r = R_1$ 处 $H_1(R_1) = H_2(R_1) = \\frac{I}{2\\pi R_1}$，切向 $H$ 连续，正确！）\n- **区③ $r > R_2$**：$I_{\\text{内}} = I - I = 0$，故 $H_3(r) = 0$，$B_3(r) = 0$。",
+        "3. **间隙单位长度磁能 $W_{m,\\text{隙}}$**：\n$$W_{m,\\text{隙}} = \\int_{R_1}^{R_2} \\frac{B_2^2}{2\\mu_0\\mu_r} \\cdot 2\\pi r\\,dr = \\frac{\\mu_0\\mu_r I^2}{4\\pi}\\int_{R_1}^{R_2} \\frac{dr}{r} = \\frac{\\mu_0\\mu_r I^2}{4\\pi}\\ln\\frac{R_2}{R_1}$$"
+      ]
+    },
+    {
+      "id": "M3",
+      "title": "验收大题 M3（电磁感应 · 15 分钟）：感生电动势与圆柱涡旋场双问验收（K14 转绿验收）",
+      "source": "新编题（定向验收 ERR-22 与 ERR-23 清零）",
+      "prompt": "本大题包含两个独立小题，限时 15 分钟完成以正式验收 `K14`：\n\n（1）无限长直导线通有向上线性**减小**的电流 $I(t) = I_0 - kt$（$I_0 > 0, k > 0$，$t < I_0/k$）。导线右侧共面静止放一直角三角形线框：竖直直角边在 $x = d$ 处（高 $h$），水平底边在 $x \\in [d, d+a]$ 上（锐角顶点在 $x = d+a$）。求 $t$ 时刻线框中的感生电动势大小（用 $d \\gg a$ 极限真展开自检）及感应电流方向。\n\n（2）半径 $R = 0.20\\,\\text{m}$ 的圆柱区域内存在垂直纸面向里均匀增大的磁场，$\\frac{dB}{dt} = 2.0\\,\\text{T/s}$。在圆柱内部圆心 $O$ 正上方距圆心 $h = 0.10\\,\\text{m}$ 处水平静止放置一根长导体弦棒 $AB$（$A$ 在左，$B$ 在右，两端点均落在磁场边界圆周上）。求导体棒 $AB$ 上的感生电动势大小，并指出哪一端电势更高。",
+      "hints": [
+        "提示 1：第（1）问斜边过 $(d, h)$ 和 $(d+a, 0)$，窄条高度 $y(x) = \\frac{h}{a}(d+a-x)$；特别注意 $I(t)$ 随时间**减小**，用楞次口诀定绕向！",
+        "提示 2：第（2）问连接辅助径向线 $OA, OB$，由勾股定理求半弦长 $\\sqrt{R^2 - h^2}$ 得 $\\triangle OAB$ 面积，再画圆标出逆时针涡旋场在**顶部**的切线方向（朝左还是朝右？）。"
+      ],
+      "solution_diagram": {
+        "title": "M3 解答配图：衰减电流旁直角三角形与顶部水平弦棒",
+        "svg": "<svg viewBox=\"0 0 420 215\" width=\"100%\" style=\"max-width:420px;display:block;margin:0 auto\" role=\"img\" aria-label=\"电磁感应综合验收双图：衰减电流旁直角三角形与圆柱涡旋场弦棒\">\n  <defs>\n    <marker id=\"m3-arr\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\">\n      <path d=\"M 0 1.5 L 9 5 L 0 8.5 z\" fill=\"var(--accent)\"/>\n    </marker>\n    <marker id=\"m3-arr-w\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\">\n      <path d=\"M 0 1.5 L 9 5 L 0 8.5 z\" fill=\"var(--warn)\"/>\n    </marker>\n  </defs>\n  <rect x=\"16\" y=\"18\" width=\"186\" height=\"178\" rx=\"8\" fill=\"var(--surface)\" stroke=\"var(--border)\" stroke-width=\"1.1\"/>\n  <text x=\"109\" y=\"36\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"var(--text)\">（1）衰减电流旁三角形</text>\n  <line x1=\"40\" y1=\"172\" x2=\"40\" y2=\"52\" stroke=\"var(--accent)\" stroke-width=\"2.6\" marker-end=\"url(#m3-arr)\"/>\n  <text x=\"48\" y=\"64\" text-anchor=\"start\" font-size=\"10\" font-weight=\"700\" fill=\"var(--accent)\">I(t)↓</text>\n  <polygon points=\"82,74 82,162 178,162\" fill=\"var(--accent)\" fill-opacity=\"0.10\" stroke=\"var(--text)\" stroke-width=\"2\"/>\n  <polygon points=\"118,108 130,119 130,162 118,162\" fill=\"var(--warn)\" fill-opacity=\"0.34\" stroke=\"var(--warn)\" stroke-width=\"1.3\"/>\n  <text x=\"132\" y=\"182\" text-anchor=\"middle\" font-size=\"10\" fill=\"var(--muted)\">向里磁通减 → 顺时针</text>\n  <rect x=\"218\" y=\"18\" width=\"186\" height=\"178\" rx=\"8\" fill=\"var(--surface)\" stroke=\"var(--border)\" stroke-width=\"1.1\"/>\n  <text x=\"311\" y=\"36\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"var(--text)\">（2）圆柱涡旋场顶部水平弦</text>\n  <circle cx=\"311\" cy=\"112\" r=\"52\" fill=\"var(--accent)\" fill-opacity=\"0.10\" stroke=\"var(--accent)\" stroke-width=\"1.6\" stroke-dasharray=\"4 3\"/>\n  <circle cx=\"311\" cy=\"112\" r=\"2.2\" fill=\"var(--text)\"/>\n  <line x1=\"266\" y1=\"86\" x2=\"356\" y2=\"86\" stroke=\"var(--warn)\" stroke-width=\"3.2\" stroke-linecap=\"round\"/>\n  <line x1=\"311\" y1=\"112\" x2=\"266\" y2=\"86\" stroke=\"var(--muted)\" stroke-width=\"1.2\" stroke-dasharray=\"3 2\"/>\n  <line x1=\"311\" y1=\"112\" x2=\"356\" y2=\"86\" stroke=\"var(--muted)\" stroke-width=\"1.2\" stroke-dasharray=\"3 2\"/>\n  <line x1=\"330\" y1=\"74\" x2=\"292\" y2=\"74\" stroke=\"var(--accent)\" stroke-width=\"2\" marker-end=\"url(#m3-arr)\"/>\n  <text x=\"260\" y=\"84\" text-anchor=\"end\" font-size=\"11\" font-weight=\"700\" fill=\"var(--text)\">A</text>\n  <text x=\"362\" y=\"84\" text-anchor=\"start\" font-size=\"11\" font-weight=\"700\" fill=\"var(--text)\">B</text>\n  <text x=\"311\" y=\"182\" text-anchor=\"middle\" font-size=\"10\" fill=\"var(--accent)\">顶部逆时针向左 → A 端高</text>\n</svg>",
+        "default_open": true
+      },
+      "solution": [
+        "1. **第（1）问（异形线框感生电动势）**：\n窄条高度 $y(x) = \\frac{h}{a}(d+a-x)$（代入 $x=d \\Rightarrow h$，$x=d+a \\Rightarrow 0$，正确）。\n瞬时磁通量（向里为正）：\n$$\\begin{aligned} \\Phi_m(t) &= \\int_d^{d+a} \\frac{\\mu_0 I(t)}{2\\pi x} \\cdot \\frac{h}{a}(d+a-x)\\,dx \\\\ &= \\frac{\\mu_0 (I_0 - kt) h}{2\\pi a}\\left[(d+a)\\ln\\frac{d+a}{d} - a\\right] \\end{aligned}$$\n远场 $d \\gg a$ 真展开自检：$(d+a)\\left(\\frac{a}{d}-\\frac{a^2}{2d^2}\\right) - a \\approx a + \\frac{a^2}{d} - \\frac{a^2}{2d} - a = \\frac{a^2}{2d}$，乘前置因子恰为 $B(d)\\cdot \\frac{1}{2}ah$，无误！\n对 $t$ 求导得感生电动势大小：\n$$|\\mathcal{E}_i| = \\frac{\\mu_0 k h}{2\\pi a}\\left[(d+a)\\ln\\frac{d+a}{d} - a\\right]$$\n因向上电流减小导致向里磁通**减小**，感应电流为**顺时针方向**。",
+        "2. **第（2）问（圆柱涡旋场弦棒）**：\n连接径向辅助线 $OA, OB$（径向与涡旋场垂直，电动势为 $0$）。\n半弦长 $\\frac{AB}{2} = \\sqrt{R^2 - h^2} = \\sqrt{0.20^2 - 0.10^2} = 0.10\\sqrt{3}\\,\\text{m}$，故 $\\triangle OAB$ 面积\n$$S_{\\triangle OAB} = \\frac{1}{2} \\cdot AB \\cdot h = 0.10\\sqrt{3} \\times 0.10 = 0.01\\sqrt{3}\\,\\text{m}^2$$\n棒上感生电动势大小：\n$$|\\mathcal{E}_{AB}| = S_{\\triangle OAB}\\frac{dB}{dt} = 0.02\\sqrt{3}\\,\\text{V} \\approx 0.0346\\,\\text{V}$$\n**电势高低判断**：向里磁场增大 $\\implies$ 涡旋电场**逆时针**旋转；在圆心**正上方（12 点钟位置）**，逆时针切线方向指向**左方（$B \\to A$）**，故非静电力由 $B$ 指向 $A$，**$A$ 端电势更高（$U_A > U_B$）**。"
+      ]
+    }
+  ],
+  "review_points": [
+    "【自感四步法（K15，跳过互感）】设 $I$ $\\to$ 求 $B$ $\\to$ 积全磁通 $\\Psi = N\\Phi_m$ $\\to$ $L = \\Psi/I$；多匝线圈必含 $N^2$（或 $n^2$），线性自感绝不含 $I$。",
+    "【三大必背自感模型】长直螺线管 $L = \\mu n^2 V$；矩形螺绕环 $L = \\frac{\\mu N^2 h}{2\\pi}\\ln\\frac{R_2}{R_1}$；同轴电缆单位长度外自感 $L_0 = \\frac{\\mu}{2\\pi}\\ln\\frac{R_2}{R_1}$（计实心内导体则另加常数 $\\frac{\\mu_0}{8\\pi}$）。",
+    "【磁场能量与能量法】$W_m = \\frac{1}{2}LI^2 = \\frac{\\Psi^2}{2L}$；$w_m = \\frac{1}{2}\\vec{B}\\cdot\\vec{H} = \\frac{B^2}{2\\mu} = \\frac{1}{2}\\mu H^2$；遇到实心导体内部磁通，直接分区积分 $W_m$ 后由 $L = \\frac{2W_m}{I^2}$ 反推。",
+    "【电磁学三大 10 分大题收官自检】静电盯对称性投影与正负号；稳恒磁盯非均匀积分、$\\mu_0$ 与 $H$ 连续性；电磁感应盯窄条方程两端点、远场真展开、$E_i$ 除 $2\\pi r$ 与有效半径 $\\min(r,R)$。"
+  ]
+}
