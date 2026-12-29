@@ -420,7 +420,7 @@
       "module": "定积分及其应用",
       "title": "定积分定义（和式极限）、性质、估值与积分中值定理",
       "priority": "高",
-      "status": "掌握待测",
+      "status": "已掌握",
       "prerequisites": [
         "K03",
         "K16"
@@ -439,7 +439,7 @@
       "module": "定积分及其应用",
       "title": "积分上限函数（含参/复合变限积分）求导与微积分基本定理",
       "priority": "高",
-      "status": "掌握待测",
+      "status": "学习中",
       "prerequisites": [
         "K07",
         "K19"
