@@ -653,7 +653,7 @@
         "1. QC6：$\\vec{v}$ 向上、$\\vec{B}$ 向里，右手定则得 $\\vec{v}\\times\\vec{B}$ 水平向左指向 $a$ 端，故 $U_a > U_b$（选 A）。",
         "2. E3：$|U| = \\frac{1}{2}B\\omega(2R)^2 = \\frac{1}{2}\\times 0.50\\times 10\\times (0.40)^2 = 2.5\\times 0.16 = 0.40\\,\\text{V}$，又 $U_B > U_A$，故 $U_A - U_B = -0.40\\,\\text{V}$。"
       ],
-      "mastery": "未掌握",
+      "mastery": "巩固中",
       "redo_dates": [
         "2026-12-29",
         "2026-12-31"
@@ -687,7 +687,7 @@
         "2. M2：$d\\gg L$ 时 $\\ln\\left(1+\\frac{L}{d}\\right)\\approx \\frac{L}{d}-\\frac{L^2}{2d^2}$，故 $L - d\\ln\\left(1+\\frac{L}{d}\\right)\\approx \\frac{L^2}{2d}$，$U_O - U_A \\approx \\frac{\\mu_0 I \\omega L^2}{4\\pi d} = \\frac{1}{2}B(d)\\omega L^2$。",
         "3. E1：$U_M - U_N = -\\frac{\\mu_0 I v}{2\\pi}\\ln\\frac{2a+L}{2a-L}$（分母不含 $r$）。"
       ],
-      "mastery": "未掌握",
+      "mastery": "巩固中",
       "redo_dates": [
         "2026-12-30",
         "2027-01-06"
@@ -701,6 +701,75 @@
         "solution": [
           "1. 电动势实际方向为 $B\\to A$，$A$ 端电势高，故 $U_A - U_B = +\\frac{\\mu_0 I v}{2\\pi}\\ln\\frac{d+L}{d} > 0$。",
           "2. $f(d) \\approx L - d\\left(\\frac{L}{d} - \\frac{L^2}{2d^2}\\right) = \\frac{L^2}{2d}$。"
+        ]
+      }
+    },
+    {
+      "id": "ERR-22",
+      "title": "错题 22：圆柱涡旋场强 E_i 漏除 2πr、柱外误用 πr²、切线棒方向反号及非保守场概念混淆（D016 E2 / QC6）",
+      "simulated": false,
+      "source": "D016 练习 E2 & 3 秒快检 QC6（2026-12-29）",
+      "topic": "K14 感生电动势与涡旋电场",
+      "error_type": "物理量混淆（电动势 vs 场强）+ 有效磁通面积越界 + 切向方向判反 + 概念辨析错误",
+      "prompt": "半径 $R=0.10\\,\\text{m}$ 的圆柱形区域内有垂直纸面向里的匀强磁场，$\\frac{dB}{dt}=2.0\\,\\text{T/s}$。（1）求 $r_1=0.05\\,\\text{m}$ 与 $r_2=0.20\\,\\text{m}$ 处的涡旋电场强度 $E_i$；（2）在磁场外下边界相切处水平放置长为 $2R$ 的金属棒 $AB$（$A$ 左 $B$ 右），求感生电动势方向及高电势端；（3）判断涡旋电场能否定义与路径无关的感生电势差。",
+      "user_attempt": "（1）写出 $\\mathcal{E}_{r_1}=-\\frac{dB}{dt}\\pi r_1^2=0.005\\pi\\,\\text{V}$，$\\mathcal{E}_{r_2}=-\\frac{dB}{dt}\\pi r_2^2=0.08\\pi\\,\\text{V}$；（2）方向写为从右到左、$A$ 端电势高；（3）QC6 选“正确”。",
+      "wrong_step": "① 算完环路电动势 $\\mathcal{E}=E_i\\cdot 2\\pi r$ 后漏除以 $2\\pi r$，把电动势当成了场强 $E_i$；② 柱外 $r_2 > R$ 处磁场为零，有效磁通面积封顶为 $\\pi R^2$ 而非 $\\pi r_2^2$；③ 逆时针圆周在圆心下方最底部切线指向**右方（$A\\to B$）**，不是左方；④ 涡旋电场是非保守场（$\\oint \\vec{E}_i\\cdot d\\vec{l}\\neq 0$），线积分与路径有关，不能定义电势。",
+      "cause": "把法拉第定律右边直接当成 $E_i$ 而忽略左边线积分 $2\\pi r$；未检查积分半径是否超过磁场边界 $R$；想象逆时针切向时把底部和顶部搞反。",
+      "first_step": "① 求 $E_i$ 永远完整写出 $E_i\\cdot 2\\pi r = S_{\\text{有效}}\\left|\\frac{dB}{dt}\\right|$，先看 $r$ 与 $R$ 谁小取谁的平方；② 画圆标出逆时针箭头，直接看棒所在象限/底部箭头朝左还是朝右。",
+      "correction": [
+        "1. $r_1 < R$：$E_i(r_1)=\\frac{r_1}{2}\\frac{dB}{dt}=\\frac{0.05}{2}\\times 2.0=0.05\\,\\text{V/m}$（逆时针相切）；$r_2 > R$：$E_i(r_2)=\\frac{R^2}{2r_2}\\frac{dB}{dt}=\\frac{0.10^2}{2\\times 0.20}\\times 2.0=0.05\\,\\text{V/m}$（逆时针相切）。",
+        "2. 在圆心下方，逆时针切向指向右方，故感生电动势方向为 $A\\to B$，开路时 $B$ 端电势高（$U_B > U_A$）。",
+        "3. QC6 选“错误”：涡旋电场是非保守场，不能定义感生电势；金属棒两端电势差由棒内重新分布的静电荷产生。"
+      ],
+      "mastery": "未掌握",
+      "redo_dates": [
+        "2026-12-30",
+        "2027-01-03"
+      ],
+      "redo": {
+        "prompt": "半径 $R=0.20\\,\\text{m}$ 的圆柱形磁场垂直纸面**向外**且均匀减弱（$\\left|\\frac{dB}{dt}\\right|=3.0\\,\\text{T/s}$）。（1）求 $r_1=0.10\\,\\text{m}$ 和 $r_2=0.40\\,\\text{m}$ 处的涡旋电场强度大小与方向；（2）若水平金属棒 $MN$（$M$ 左 $N$ 右）与磁场**上边界**相切，判断棒中感生电动势方向及哪端电势高。",
+        "hints": [
+          "提示 1：先由向外磁场减弱用楞次定律判涡旋电场绕向（顺时针还是逆时针？）；柱外面积封顶 $\\pi R^2$，别忘除 $2\\pi r$。",
+          "提示 2：画出圆周和绕向箭头，看圆周**最顶部**的切线指向左还是右。"
+        ],
+        "solution": [
+          "1. 向外磁通减弱 $\\Rightarrow$ 感生磁场应向外补充 $\\Rightarrow$ $\\vec{E}_i$ 为**逆时针**。",
+          "2. $E_i(r_1)=\\frac{r_1}{2}\\left|\\frac{dB}{dt}\\right|=\\frac{0.10}{2}\\times 3.0=0.15\\,\\text{V/m}$；$E_i(r_2)=\\frac{R^2}{2r_2}\\left|\\frac{dB}{dt}\\right|=\\frac{0.04}{0.80}\\times 3.0=0.15\\,\\text{V/m}$（均为逆时针相切）。",
+          "3. 圆周最顶部逆时针切线指向**左方**，故电动势方向 $N\\to M$，$M$ 端电势高。"
+        ]
+      }
+    },
+    {
+      "id": "ERR-23",
+      "title": "错题 23：对数积分上下限反号、楞次定律绕向判反及动生+感生全导数拆项混淆（D016 M1 / M2 / M3 / QC4）",
+      "simulated": false,
+      "source": "D016 综合题 M1 / M2 / M3 & QC4（2026-12-29）",
+      "topic": "K14 感生电动势与涡旋电场 / K13 动生与感生共存",
+      "error_type": "定积分上下限反号 + 楞次定律方向判反 + 概念符号混标",
+      "prompt": "（1）M1：计算 $\\int_d^{d+a}\\left(1-\\frac{d-a}{x}\\right)dx$ 并判指数衰减向上电流 $I_0 e^{-\\alpha t}$ 右侧线框的感应电流方向；（2）M2：区分 $\\mathcal{E}_{\\text{总}}=-\\frac{d\\Phi}{dt}$ 与单一感生项 $\\mathcal{E}_i$，并判向里磁场增大 + 面积增大时的绕向；（3）M3：对 $\\Phi_m(t)=\\frac{\\mu_0(I_0+kt)h}{2\\pi}\\ln\\left(1+\\frac{b}{d_0+vt}\\right)$ 求全导数并拆出感生与动生两项。",
+      "user_attempt": "（1）M1 将 $\\int_d^{d+a}\\frac{1}{x}\\,dx$ 错写为 $\\ln\\frac{d}{d+a}$ 且未对自算式做远场二阶展开，方向误判为逆时针；（2）M2 把 $-\\frac{d\\Phi}{dt}$ 标成 $\\mathcal{E}_i$，且把两个逆时针电动势均判为顺时针；（3）M3 第（2）问未算出全导数。",
+      "wrong_step": "① 牛顿-莱布尼茨公式上限减下限 $\\ln(d+a)-\\ln d=\\ln\\frac{d+a}{d}$，写成 $\\ln\\frac{d}{d+a}$ 反了号；② 楞次定律“增反减同”：向里磁通增大 $\\Rightarrow$ 感生磁场向外 $\\Rightarrow$ **逆时针**；向里磁通减小 $\\Rightarrow$ 感生磁场向里 $\\Rightarrow$ **顺时针**；③ 对 $\\Phi(t)=B(t)S(t)$ 求全导数得到的是**总电动势** $\\mathcal{E}_{\\text{总}}=\\mathcal{E}_i+\\mathcal{E}_m$，只有对 $B(t)$ 求偏导那项才是 $\\mathcal{E}_i$。",
+      "cause": "远场检验直接套用期望答案而未展开自己的表达式，错失纠错机会；用右手定则把“向里/向外”对应的顺逆时针搞混；对全导数与分项符号命名不严。",
+      "first_step": "① 写完含 $\\ln$ 积分后先看上限 $>$ 下限 $\\implies \\ln\\frac{\\text{上}}{\\text{下}}>0$，再拿自己的结果真做二阶泰勒展开；② 判绕向统一用“向里增 $\\to$ 逆时针，向里减 $\\to$ 顺时针”；③ 全导数按乘法法则拆成“只对 $B/I$ 求导（感生）+ 只对几何位置求导（动生）”。",
+      "correction": [
+        "1. M1：$\\int_d^{d+a}\\left(1-\\frac{d-a}{x}\\right)dx = a-(d-a)\\ln\\frac{d+a}{d} = a+(a-d)\\ln\\frac{d+a}{d}$；向里磁通随 $e^{-\\alpha t}$ 减小 $\\Rightarrow$ 感应电流**顺时针**。",
+        "2. M2：$\\mathcal{E}_i=kl(x_0+vt)$（逆时针），$\\mathcal{E}_m=(B_0+kt)lv$（逆时针），总电动势 $\\mathcal{E}_{\\text{总}}=\\mathcal{E}_i+\\mathcal{E}_m=\\frac{d\\Phi}{dt}=kl(x_0+vt)+(B_0+kt)lv$（逆时针）。",
+        "3. M3：令 $d(t)=d_0+vt$，按乘法法则求导得 $\\mathcal{E}_{\\text{CCW}}(t)=\\underbrace{\\frac{\\mu_0 hk}{2\\pi}\\ln\\frac{d+b}{d}}_{\\mathcal{E}_i>0\\text{（逆时针）}} \\underbrace{-\\frac{\\mu_0 h(I_0+kt)vb}{2\\pi d(d+b)}}_{\\mathcal{E}_m<0\\text{（顺时针）}}$，两项反向对抗。"
+      ],
+      "mastery": "未掌握",
+      "redo_dates": [
+        "2026-12-30",
+        "2027-01-03"
+      ],
+      "redo": {
+        "prompt": "长直导线通有向上**衰减**电流 $I(t)=I_0-kt$（$k>0$），右侧共面矩形线框宽 $b$、高 $h$，正以恒速 $v$ 向**左**靠近导线（$d(t)=d_0-vt$）。写出 $\\Phi_m(t)$ 并直接求全导数，拆出感生项与动生项，分别指出绕向（顺/逆时针）。",
+        "hints": [
+          "提示 1：$\\Phi_m(t)=\\frac{\\mu_0 h}{2\\pi}(I_0-kt)\\ln\\frac{d(t)+b}{d(t)}$，注意 $\\frac{dd}{dt}=-v$。",
+          "提示 2：先用乘法法则求全导数，再用“向里磁通增→逆时针、减→顺时针”验证两项方向（衰减→顺时针，靠近→逆时针）。"
+        ],
+        "solution": [
+          "1. $\\frac{d\\Phi_m}{dt}=\\frac{\\mu_0 h}{2\\pi}\\left[-k\\ln\\frac{d+b}{d}+(I_0-kt)\\frac{vb}{d(d+b)}\\right]$（因为 $\\frac{d}{dt}\\ln\\frac{d+b}{d}=\\left(\\frac{1}{d+b}-\\frac{1}{d}\\right)(-v)=+\\frac{vb}{d(d+b)}$）。",
+          "2. 规定逆时针为正：感生项 $\\mathcal{E}_i=-\\frac{\\mu_0 hk}{2\\pi}\\ln\\frac{d+b}{d}<0$（顺时针）；动生项 $\\mathcal{E}_m=+\\frac{\\mu_0 h(I_0-kt)vb}{2\\pi d(d+b)}>0$（逆时针），两者反向对抗。"
         ]
       }
     }
