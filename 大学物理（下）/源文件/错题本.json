@@ -520,7 +520,7 @@
         "2. (2) $H_1\\frac{l}{2} + H_2\\frac{l}{2} = NI \\implies \\frac{Bl}{2\\mu_0}(\\frac{1}{\\mu_{r1}}+\\frac{1}{\\mu_{r2}}) = NI \\implies B = \\frac{2\\mu_0\\mu_{r1}\\mu_{r2}NI}{(\\mu_{r1}+\\mu_{r2})l}$，$H_1 = \\frac{2\\mu_{r2}NI}{(\\mu_{r1}+\\mu_{r2})l}$，$H_2 = \\frac{2\\mu_{r1}NI}{(\\mu_{r1}+\\mu_{r2})l}$。",
         "3. (3) $\\mu_{r2}=1,\\ \\mu_{r1}\\gg 1$ 时：$B\\to\\frac{2\\mu_0 NI}{l}$，$H_1\\to\\frac{2NI}{\\mu_{r1}l}\\to 0$，$H_2\\to\\frac{2NI}{l}$；总磁压降 $NI$ 几乎全落在真空半环上。"
       ],
-      "mastery": "未掌握",
+      "mastery": "巩固中",
       "redo_dates": [
         "2026-12-28",
         "2026-12-30"
@@ -724,7 +724,8 @@
       "mastery": "未掌握",
       "redo_dates": [
         "2026-12-30",
-        "2027-01-03"
+        "2027-01-03",
+        "2026-12-31"
       ],
       "redo": {
         "prompt": "半径 $R=0.20\\,\\text{m}$ 的圆柱形磁场垂直纸面**向外**且均匀减弱（$\\left|\\frac{dB}{dt}\\right|=3.0\\,\\text{T/s}$）。（1）求 $r_1=0.10\\,\\text{m}$ 和 $r_2=0.40\\,\\text{m}$ 处的涡旋电场强度大小与方向；（2）若水平金属棒 $MN$（$M$ 左 $N$ 右）与磁场**上边界**相切，判断棒中感生电动势方向及哪端电势高。",
@@ -756,7 +757,7 @@
         "2. M2：$\\mathcal{E}_i=kl(x_0+vt)$（逆时针），$\\mathcal{E}_m=(B_0+kt)lv$（逆时针），总电动势 $\\mathcal{E}_{\\text{总}}=\\mathcal{E}_i+\\mathcal{E}_m=\\frac{d\\Phi}{dt}=kl(x_0+vt)+(B_0+kt)lv$（逆时针）。",
         "3. M3：令 $d(t)=d_0+vt$，按乘法法则求导得 $\\mathcal{E}_{\\text{CCW}}(t)=\\underbrace{\\frac{\\mu_0 hk}{2\\pi}\\ln\\frac{d+b}{d}}_{\\mathcal{E}_i>0\\text{（逆时针）}} \\underbrace{-\\frac{\\mu_0 h(I_0+kt)vb}{2\\pi d(d+b)}}_{\\mathcal{E}_m<0\\text{（顺时针）}}$，两项反向对抗。"
       ],
-      "mastery": "未掌握",
+      "mastery": "巩固中",
       "redo_dates": [
         "2026-12-30",
         "2027-01-03"
@@ -770,6 +771,75 @@
         "solution": [
           "1. $\\frac{d\\Phi_m}{dt}=\\frac{\\mu_0 h}{2\\pi}\\left[-k\\ln\\frac{d+b}{d}+(I_0-kt)\\frac{vb}{d(d+b)}\\right]$（因为 $\\frac{d}{dt}\\ln\\frac{d+b}{d}=\\left(\\frac{1}{d+b}-\\frac{1}{d}\\right)(-v)=+\\frac{vb}{d(d+b)}$）。",
           "2. 规定逆时针为正：感生项 $\\mathcal{E}_i=-\\frac{\\mu_0 hk}{2\\pi}\\ln\\frac{d+b}{d}<0$（顺时针）；动生项 $\\mathcal{E}_m=+\\frac{\\mu_0 h(I_0-kt)vb}{2\\pi d(d+b)}>0$（逆时针），两者反向对抗。"
+        ]
+      }
+    },
+    {
+      "id": "ERR-24",
+      "title": "错题 24：磁通面积元 dS 与磁能体积元 dV 混用/漏乘、同轴间隙误当厚外管及 L∝n² 遗漏（D017 E1 / E3 / M2(3) / QC5）",
+      "simulated": false,
+      "source": "D017 练习 E1 / E3 / M2(3) & QC5（2026-12-30）",
+      "topic": "K15 自感系数 L 与磁场能量",
+      "error_type": "面积元/体积元混用与漏乘 + 几何模型审题失误 + 平方比例遗漏",
+      "prompt": "（1）E1：薄圆筒外导体同轴电缆（内径 $R_1$、外径 $R_2$，间隙充 $\\mu_r$ 绝缘介质），求单位长度外自感 $L_0$；（2）E3 & M2(3)：用磁能密度 $w_m(r)=\\frac{B^2}{2\\mu}$ 积分求矩形螺绕环总磁能 $W_m$ 与同轴电缆间隙单位长度磁能 $W_{m,\\text{隙}}$；（3）QC5：螺线管 $I\\to 2I, n\\to 2n$ 时 $L$ 变几倍？",
+      "user_attempt": "（1）E1 误把绝缘间隙当成厚外导体写出 $H(r)=\\frac{1}{2\\pi r}[I-\\frac{r^2-R_1^2}{R_2^2-R_1^2}I]$，且磁通面积元误写为 $d\\Phi=B(r)\\cdot 2\\pi r\\,dr$；（2）E3 与 M2(3) 算对 $w_m(r)$（E3 还先写对了 $dV=2\\pi r h\\,dr$），但列积分式时均漏乘 $2\\pi r h$（或 $2\\pi r$），直接对 $\\frac{1}{r^2}\\,dr$ 积分得到 $\\frac{1}{R_1}-\\frac{1}{R_2}$；（3）QC5 选 2 倍。",
+      "wrong_step": "① 同轴电缆间隙是绝缘介质无电流，故 $H(r)=\\frac{I}{2\\pi r}$；② 磁通量穿过的是**纵剖面矩形**（面积元 $dS=l\\,dr$，不乘 $2\\pi r$），而磁能密度积分是对**同心薄圆筒壳空间**积分（体积元 $dV=2\\pi r l\\,dr$ 或 $2\\pi r h\\,dr$，必须乘 $2\\pi r$）；③ $L=\\mu_0 n^2 S l$ 与 $I$ 无关、正比于 $n^2$。",
+      "cause": "混淆磁通纵剖面 $dS$ 与能量三维薄壳 $dV$ 的几何意义；列积分式时直接把 $w_m$ 后接 $dr$ 丢掉已写出的 $dV$ 因子，且算完未做量纲核对（漏乘 $2\\pi r h$ 会导致 $W_m$ 缺少面积量纲、$L$ 缺少长度量纲）。",
+      "first_step": "① 写积分前大声区分：**算磁通切纵面窄条 $dS=l\\,dr$（无 $2\\pi r$），算磁能切薄圆筒壳 $dV=2\\pi r l\\,dr$（必有 $2\\pi r$）**；② 看到 $B\\propto 1/r$ 时，磁通与磁能积分结果**永远长成 $\\ln\\frac{R_2}{R_1}$**，只要算出 $\\frac{1}{R_1}-\\frac{1}{R_2}$ 立刻警报拉响：漏乘 $r$ 了！",
+      "correction": [
+        "1. E1：间隙 $R_1<r<R_2$ 内 $B(r)=\\frac{\\mu_0\\mu_r I}{2\\pi r}$，取纵剖面窄条 $dS=l\\,dr$，得 $\\Phi_m=\\int_{R_1}^{R_2}\\frac{\\mu_0\\mu_r I}{2\\pi r}l\\,dr=\\frac{\\mu_0\\mu_r I l}{2\\pi}\\ln\\frac{R_2}{R_1}$，故 $L_0=\\frac{\\Phi_m}{Il}=\\frac{\\mu_0\\mu_r}{2\\pi}\\ln\\frac{R_2}{R_1}$。",
+        "2. E3：$W_m=\\int_{R_1}^{R_2} w_m(r)\\cdot 2\\pi r h\\,dr=\\int_{R_1}^{R_2}\\frac{\\mu_0\\mu_r N^2 I^2}{8\\pi^2 r^2}\\cdot 2\\pi r h\\,dr=\\frac{\\mu_0\\mu_r N^2 I^2 h}{4\\pi}\\ln\\frac{R_2}{R_1}$，反推 $L=\\frac{2W_m}{I^2}=\\frac{\\mu_0\\mu_r N^2 h}{2\\pi}\\ln\\frac{R_2}{R_1}$。",
+        "3. M2(3)：取 $l=1$，体积元 $dV=2\\pi r\\,dr$，$W_{m,\\text{隙}}=\\int_{R_1}^{R_2}\\frac{\\mu_0\\mu_r I^2}{8\\pi^2 r^2}\\cdot 2\\pi r\\,dr=\\frac{\\mu_0\\mu_r I^2}{4\\pi}\\ln\\frac{R_2}{R_1}$。",
+        "4. QC5：$L=\\mu_0 n^2 S l$，$n$ 翻倍 $\\implies L$ 变为 $4$ 倍（与 $I$ 无关）。"
+      ],
+      "mastery": "未掌握",
+      "redo_dates": [
+        "2026-12-31",
+        "2027-01-03"
+      ],
+      "redo": {
+        "prompt": "矩形截面螺绕环总匝数 $N$、内径 $R_1$、外径 $R_2$、高 $h$，环内充满磁导率 $\\mu$ 的介质，通电流 $I$。（1）写出单匝磁通面积元 $dS$ 并求自感 $L$；（2）写出薄圆环体积元 $dV$ 并用磁能密度 $w_m(r)$ 积分求总磁能 $W_m$，核对 $L=2W_m/I^2$。",
+        "hints": [
+          "提示 1：磁通面积元 $dS = h\\,dr$（没有 $2\\pi r$）；磁能体积元 $dV = 2\\pi r h\\,dr$（有 $2\\pi r$）。",
+          "提示 2：两问积分中 $r$ 的幂次化简后都必须是 $\\int_{R_1}^{R_2}\\frac{dr}{r}=\\ln\\frac{R_2}{R_1}$。"
+        ],
+        "solution": [
+          "1. $B(r)=\\frac{\\mu NI}{2\\pi r}$，$\\Phi_m=\\int_{R_1}^{R_2}B(r)h\\,dr=\\frac{\\mu NIh}{2\\pi}\\ln\\frac{R_2}{R_1}$，$\\Psi=N\\Phi_m$，$L=\\frac{\\Psi}{I}=\\frac{\\mu N^2 h}{2\\pi}\\ln\\frac{R_2}{R_1}$。",
+          "2. $W_m=\\int_{R_1}^{R_2}\\frac{B^2}{2\\mu}\\cdot 2\\pi r h\\,dr=\\frac{\\mu N^2 I^2 h}{4\\pi}\\ln\\frac{R_2}{R_1}$，反推 $L=\\frac{2W_m}{I^2}=\\frac{\\mu N^2 h}{2\\pi}\\ln\\frac{R_2}{R_1}$，完全一致。"
+        ]
+      }
+    },
+    {
+      "id": "ERR-25",
+      "title": "错题 25：电/磁学常数串台（库仑公式写 μ₀、长直导线写 4πr）及 cos²θ 积分漏 1/2（D017 M1 / M3(1)）",
+      "simulated": false,
+      "source": "D017 验收大题 M1 & M3(1)（2026-12-30）",
+      "topic": "K01 静电积分 / K14 感生电动势",
+      "error_type": "基本物理常数串台 + 常用定积分系数笔误",
+      "prompt": "（1）M1：半圆环 $\\theta\\in[0,\\pi]$ 带电 $\\lambda(\\theta)=\\lambda_0\\cos\\theta$，求圆心场强 $\\vec{E}_O$；（2）M3(1)：无限长直导线通电流 $I(t)=I_0-kt$，写出距导线 $r$ 处磁感应强度 $B(r,t)$，并对直角三角形线框磁通做 $d\\gg a$ 远场二阶展开自检。",
+      "user_attempt": "（1）M1 把库仑定律系数 $\\frac{1}{4\\pi\\varepsilon_0}$ 错写成 $\\frac{\\mu_0}{4\\pi}$，且算 $\\int_0^\\pi\\cos^2\\theta\\,d\\theta$ 漏因子 $\\frac{1}{2}$ 得 $-\\frac{\\mu_0\\lambda_0}{4R}\\hat{i}$；（2）M3(1) 把长直导线磁场误写为 $B=\\frac{\\mu_0 I}{4\\pi r}$，且远场展开算出 $2S$ 未回头纠错。",
+      "wrong_step": "① 静电场库仑系数永远是分母带 $\\varepsilon_0$ 的 $\\frac{1}{4\\pi\\varepsilon_0}$，绝对不会出现 $\\mu_0$；② $\\int_0^\\pi\\cos^2\\theta\\,d\\theta=\\int_0^\\pi\\frac{1+\\cos 2\\theta}{2}\\,d\\theta=\\frac{\\pi}{2}$（平均值为 $\\frac{1}{2}$）；③ 无限长直导线磁场是 $B=\\frac{\\mu_0 I}{2\\pi r}$（不是 $4\\pi r$，由 $B\\cdot 2\\pi r=\\mu_0 I$ 一秒验证）；④ 远场极限算出 $2S$ 时说明系数差 2 倍，必须立刻回头查公式。",
+      "cause": "静电与磁学跨章综合验收时产生常数肌肉记忆串台；做远场自检时算出了反常的 $2S$ 却没有触发排查。",
+      "first_step": "① 跨章切换立刻默念：**静电 $\\frac{1}{4\\pi\\varepsilon_0}$（$\\varepsilon_0$ 在分母），直导线磁场 $B\\cdot 2\\pi r=\\mu_0 I \\Rightarrow \\frac{\\mu_0 I}{2\\pi r}$**；② $\\sin^2\\theta$ 与 $\\cos^2\\theta$ 在 $[0,\\pi]$ 上积分均等于区间长度的一半 $\\frac{\\pi}{2}$；③ 远场极限一旦出现多余因子 2，立刻回查前面每一步的系数。",
+      "correction": [
+        "1. M1：$E_x=-\\frac{\\lambda_0}{4\\pi\\varepsilon_0 R}\\int_0^\\pi\\cos^2\\theta\\,d\\theta=-\\frac{\\lambda_0}{4\\pi\\varepsilon_0 R}\\cdot\\frac{\\pi}{2}=-\\frac{\\lambda_0}{8\\varepsilon_0 R}$，故 $\\vec{E}_O=-\\frac{\\lambda_0}{8\\varepsilon_0 R}\\hat{i}$。",
+        "2. M3(1)：$B(r,t)=\\frac{\\mu_0 I(t)}{2\\pi r}$，感生电动势大小 $|\\mathcal{E}_i|=\\frac{\\mu_0 k h}{2\\pi a}\\left[(d+a)\\ln\\frac{d+a}{d}-a\\right]$；远场 $d\\gg a$ 时中括号二阶展开为 $\\frac{a^2}{2d}$，代回恰好为 $\\frac{\\mu_0 k}{2\\pi d}\\cdot\\frac{1}{2}ah=\\left|\\frac{dB(d,t)}{dt}\\right|\\cdot S$。"
+      ],
+      "mastery": "未掌握",
+      "redo_dates": [
+        "2026-12-31",
+        "2027-01-03"
+      ],
+      "redo": {
+        "prompt": "快速默写并核对三项：（1）点电荷 $q$ 距 $r$ 处场强 $E$ 与电势 $U$；（2）无限长直导线通电流 $I$ 距 $r$ 处磁感应强度 $B$；（3）计算定积分 $\\int_0^\\pi \\sin^2\\theta\\,d\\theta$ 与 $\\int_0^\\pi \\cos^2\\theta\\,d\\theta$。",
+        "hints": [
+          "提示 1：静电看 $\\varepsilon_0$ 在分母，磁学看 $\\mu_0$ 在分子；直导线用安培环路 $2\\pi r$ 现场心算。",
+          "提示 2：降幂公式 $\\sin^2\\theta=\\frac{1-\\cos 2\\theta}{2}$，$\\cos^2\\theta=\\frac{1+\\cos 2\\theta}{2}$。"
+        ],
+        "solution": [
+          "1. $E=\\frac{q}{4\\pi\\varepsilon_0 r^2}$，$U=\\frac{q}{4\\pi\\varepsilon_0 r}$。",
+          "2. $B=\\frac{\\mu_0 I}{2\\pi r}$。",
+          "3. $\\int_0^\\pi\\sin^2\\theta\\,d\\theta=\\int_0^\\pi\\cos^2\\theta\\,d\\theta=\\frac{\\pi}{2}$。"
         ]
       }
     }
