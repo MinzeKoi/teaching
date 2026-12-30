@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="generator" content="Swipe-Review/1.2.0">
+  <meta name="generator" content="Swipe-Review/1.3.0">
   <title>D014：【补笔记缺口】反常积分计算与敛散性判别</title>
   <script>
     (() => {
       try {
-        const pageDefaults = {"theme": "light", "palette": "parchment", "sound": true, "sound_volume": 100, "idle_remind_min": 3, "idle_remind_sec": 180, "idle_remind_continuous": true, "sound_presets": {"nav": "default", "success": "default", "tap": "default", "idle": "radar"}, "math_input_mode": "typst", "show_timer": true, "cloze_default": "hidden"};
+        const pageDefaults = {"theme": "light", "palette": "parchment", "sound": true, "sound_volume": 100, "idle_remind_min": 3, "idle_remind_sec": 180, "idle_remind_continuous": true, "idle_remind_exercise_mode": "same", "sound_presets": {"nav": "default", "success": "default", "tap": "default", "idle": "radar"}, "math_input_mode": "typst", "show_timer": true, "cloze_default": "hidden"};
         const saved = localStorage.getItem('swipe-review:theme');
         const defTheme = pageDefaults && (pageDefaults.theme === 'dark' || pageDefaults.theme === 'light') ? pageDefaults.theme : null;
         const sysTheme = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
@@ -534,6 +534,12 @@ a:hover { border-bottom-color: var(--accent); }
 .eval-btn[data-eval="做错"].active, .redo-opt[data-res="未做对"].active {
   background: var(--warn); border-color: var(--warn); color: var(--on-warn);
 }
+.eval-btn[data-eval="与答案解法不一样/不确定对错"].active {
+  background: #3B6E9C; border-color: #3B6E9C; color: #FFFFFF;
+}
+:root[data-theme="dark"] .eval-btn[data-eval="与答案解法不一样/不确定对错"].active {
+  background: #7CB3E0; border-color: #7CB3E0; color: #0F1A24;
+}
 .btn-primary {
   background: var(--accent); color: var(--on-accent); border-color: var(--accent); font-weight: 600;
 }
@@ -722,6 +728,29 @@ a:hover { border-bottom-color: var(--accent); }
 }
 .cloze-chip[data-revealed="true"] .cloze-inner {
   filter: none; opacity: 1;
+}
+.katex {
+  max-width: 100%;
+}
+:not(.katex-display) > .katex {
+  white-space: normal;
+  overflow-wrap: break-word;
+}
+.katex .base {
+  white-space: nowrap;
+}
+.katex-display {
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  padding: 2px 0;
+}
+.katex-display > .katex {
+  white-space: nowrap;
+}
+.katex-display.is-math-overflow {
+  text-align: left;
 }
 .katex-html {
   isolation: isolate;
@@ -2208,6 +2237,49 @@ body.swipe-deck-mode.overview-mode {
   color: var(--text);
   white-space: nowrap;
   user-select: none;
+}
+.idle-exercise-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 2px;
+}
+.idle-exercise-label {
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--text);
+  white-space: nowrap;
+  user-select: none;
+}
+.idle-exercise-group {
+  display: inline-flex;
+  align-items: center;
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 2px;
+  gap: 2px;
+}
+.idle-exercise-btn {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  border-radius: 999px;
+  padding: 1px 7px;
+  font-size: 0.68rem;
+  font-weight: 600;
+  font-family: inherit;
+  line-height: 1.4;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+.idle-exercise-btn:hover { color: var(--accent); }
+.idle-exercise-btn.active {
+  background: var(--accent);
+  color: var(--on-accent);
 }
 .sound-style-details {
   border-top: 1px solid var(--border);
@@ -4012,6 +4084,18 @@ body.overview-mode .mobile-pane-bar {
   background: color-mix(in srgb, var(--warn) 12%, var(--surface));
   color: var(--warn);
 }
+.eval-chip.is-alt {
+  border-color: #3B6E9C;
+  border-color: color-mix(in srgb, #3B6E9C 48%, transparent);
+  background: color-mix(in srgb, #3B6E9C 12%, var(--surface));
+  color: #3B6E9C;
+}
+:root[data-theme="dark"] .eval-chip.is-alt {
+  border-color: #7CB3E0;
+  border-color: color-mix(in srgb, #7CB3E0 48%, transparent);
+  background: color-mix(in srgb, #7CB3E0 14%, var(--surface));
+  color: #7CB3E0;
+}
 .review-time-box {
   margin-top: 10px;
   padding: 11px 14px;
@@ -4074,6 +4158,12 @@ body.overview-mode .mobile-pane-bar {
 }
 .ex-eval-badge[data-state="做错"] {
   background: var(--warn); border-color: var(--warn); color: var(--on-warn);
+}
+.ex-eval-badge[data-state="与答案解法不一样/不确定对错"] {
+  background: #3B6E9C; border-color: #3B6E9C; color: #FFFFFF;
+}
+:root[data-theme="dark"] .ex-eval-badge[data-state="与答案解法不一样/不确定对错"] {
+  background: #7CB3E0; border-color: #7CB3E0; color: #0F1A24;
 }
 body.overview-mode .ex-eval-badge[data-state] {
   display: inline-flex !important;
@@ -4607,7 +4697,7 @@ html.swipe-focus-mode body:not(.overview-mode) .focus-exit-pill {
   .idle-unit-btn { padding: 1px 6px; font-size: 0.68rem; }
   .idle-duration-value,
   .idle-duration-input,
-  .idle-continuous-label { font-size: 0.7rem; }
+  .idle-continuous-label, .idle-exercise-label { font-size: 0.7rem; }
   .sound-style-details { padding-top: 5px; }
   .sound-style-summary { font-size: 0.72rem; }
   .sound-style-list { gap: 5px; padding-top: 5px; }
@@ -4814,7 +4904,7 @@ html.swipe-focus-mode body:not(.overview-mode) .focus-exit-pill {
   .deck-track, .swipe-card, .deck-seg, .cloze-chip .cloze-inner, .sound-mute-btn,
   .settings-toggle-btn, .settings-close-btn, .settings-seg-btn, .settings-palette-btn,
   .settings-switch, .settings-switch-thumb, .about-topbar-btn, .fullscreen-toggle-btn,
-  .idle-custom-controls, .idle-unit-btn, .sfx-preset-btn, .sound-style-summary, .sound-style-summary::after,
+  .idle-custom-controls, .idle-unit-btn, .idle-exercise-btn, .sfx-preset-btn, .sound-style-summary, .sound-style-summary::after,
   .sound-style-reset-btn, .idle-toast-btn,
   .timer-mode-btn, .timer-preset-btn, .timer-action-btn, .timer-inline-btn,
   .mobile-pane-btn, .mobile-pane-next-btn, .sp-tool-btn, .sc-mini-btn-danger {
@@ -4945,6 +5035,14 @@ html.swipe-focus-mode body:not(.overview-mode) .focus-exit-pill {
                 <span class="settings-switch-thumb" aria-hidden="true"></span>
               </button>
             </div>
+            <div class="idle-exercise-row" id="idle-exercise-row">
+              <span class="idle-exercise-label">做题时提醒</span>
+              <div class="idle-exercise-group" id="idle-exercise-group" role="group" aria-label="做题时走神提醒策略">
+                <button type="button" class="idle-exercise-btn active" data-idle-exercise="same" aria-pressed="true">同平时</button>
+                <button type="button" class="idle-exercise-btn" data-idle-exercise="extend" aria-pressed="false">延长 2 倍</button>
+                <button type="button" class="idle-exercise-btn" data-idle-exercise="pause" aria-pressed="false">暂停</button>
+              </div>
+            </div>
           </div>
           <details class="sound-style-details" id="sound-style-details">
             <summary class="sound-style-summary">🎵 自定义音效</summary>
@@ -5036,7 +5134,7 @@ html.swipe-focus-mode body:not(.overview-mode) .focus-exit-pill {
         </section>
       </div>
     </div>
-    <button type="button" class="topbar-btn about-topbar-btn" id="topbar-about-btn" data-about-open data-about-managed="true" title="关于 Swipe-Review（v1.2.0）" aria-label="关于 Swipe-Review" aria-haspopup="dialog" aria-controls="about-modal">
+    <button type="button" class="topbar-btn about-topbar-btn" id="topbar-about-btn" data-about-open data-about-managed="true" title="关于 Swipe-Review（v1.3.0）" aria-label="关于 Swipe-Review" aria-haspopup="dialog" aria-controls="about-modal">
       <svg class="sr-brand-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="1.5" y="5.5" width="4" height="13" rx="1.5" fill="var(--surface-soft)" stroke="var(--border)" stroke-width="1.3"/><rect x="18.5" y="5.5" width="4" height="13" rx="1.5" fill="var(--surface-soft)" stroke="var(--border)" stroke-width="1.3"/><rect x="4.5" y="3" width="15" height="18" rx="3.4" fill="var(--surface-elevated)" stroke="var(--accent)" stroke-width="1.8"/><line x1="11.6" y1="6.8" x2="11.6" y2="17.2" stroke="var(--border)" stroke-width="1.1"/><line x1="7.4" y1="8.8" x2="9.9" y2="8.8" stroke="var(--accent)" stroke-width="1.6" stroke-linecap="round"/><rect x="7.2" y="11.6" width="3" height="3.2" rx="1" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="0.9" stroke-dasharray="1.3 1"/><rect x="13.4" y="7.5" width="3.8" height="3.2" rx="1.1" fill="var(--accent-soft)"/><rect x="13.4" y="12.2" width="3.8" height="3.2" rx="1.1" fill="var(--warn-soft)"/></svg><span class="about-btn-label">关于</span>
     </button>
   </div>
@@ -5140,7 +5238,7 @@ html.swipe-focus-mode body:not(.overview-mode) .focus-exit-pill {
   </div>
   <div class="chat-pane exercise-work-pane">
     <div class="pane-bar"><span class="pane-label pane-label-chat">你的作答与自评</span></div>
-    <div class="eval-group" role="group" aria-label="作答自评"><button type="button" class="eval-btn" data-eval="独立做对" aria-pressed="false">独立做对</button><button type="button" class="eval-btn" data-eval="看提示做对" aria-pressed="false">看提示做对</button><button type="button" class="eval-btn" data-eval="提示后无思路" aria-pressed="false">提示后无思路</button><button type="button" class="eval-btn" data-eval="做错" aria-pressed="false">做错</button></div>
+    <div class="eval-group" role="group" aria-label="作答自评"><button type="button" class="eval-btn" data-eval="独立做对" aria-pressed="false">独立做对</button><button type="button" class="eval-btn" data-eval="看提示做对" aria-pressed="false">看提示做对</button><button type="button" class="eval-btn" data-eval="提示后无思路" aria-pressed="false">提示后无思路</button><button type="button" class="eval-btn" data-eval="做错" aria-pressed="false">做错</button><button type="button" class="eval-btn" data-eval="与答案解法不一样/不确定对错" aria-pressed="false">与答案解法不一样/不确定对错</button></div>
     <div class="scratch-wrap">
       <div class="answer-mode-bar" role="group" aria-label="作答方式">
         <span class="answer-mode-label">作答方式：</span>
@@ -5157,7 +5255,7 @@ html.swipe-focus-mode body:not(.overview-mode) .focus-exit-pill {
       </div>
       <div class="image-answer-placeholder" hidden>
         <div class="image-placeholder-badge">答案在图片上 · Q1</div>
-        <div class="image-placeholder-hint">本题已留空占位，完成后可贴入本地手写图片（仅存本页内存，不上传），随「展开全部」截图一并发送。</div>
+        <div class="image-placeholder-hint">本题已留空占位。可在下方贴入本题手写图片（仅存本页内存，不上传），也可以先在纸上标好题号，待全部练习完成后统一拍一张总的照片一并发送。</div>
         <div class="image-upload-actions">
           <button type="button" class="sc-mini-btn img-upload-btn" data-ex-id="Q1">📷 选择本地图片</button>
           <input type="file" class="img-upload-input" accept="image/*" multiple hidden>
@@ -5208,7 +5306,7 @@ html.swipe-focus-mode body:not(.overview-mode) .focus-exit-pill {
   </div>
   <div class="chat-pane exercise-work-pane">
     <div class="pane-bar"><span class="pane-label pane-label-chat">你的作答与自评</span></div>
-    <div class="eval-group" role="group" aria-label="作答自评"><button type="button" class="eval-btn" data-eval="独立做对" aria-pressed="false">独立做对</button><button type="button" class="eval-btn" data-eval="看提示做对" aria-pressed="false">看提示做对</button><button type="button" class="eval-btn" data-eval="提示后无思路" aria-pressed="false">提示后无思路</button><button type="button" class="eval-btn" data-eval="做错" aria-pressed="false">做错</button></div>
+    <div class="eval-group" role="group" aria-label="作答自评"><button type="button" class="eval-btn" data-eval="独立做对" aria-pressed="false">独立做对</button><button type="button" class="eval-btn" data-eval="看提示做对" aria-pressed="false">看提示做对</button><button type="button" class="eval-btn" data-eval="提示后无思路" aria-pressed="false">提示后无思路</button><button type="button" class="eval-btn" data-eval="做错" aria-pressed="false">做错</button><button type="button" class="eval-btn" data-eval="与答案解法不一样/不确定对错" aria-pressed="false">与答案解法不一样/不确定对错</button></div>
     <div class="scratch-wrap">
       <div class="answer-mode-bar" role="group" aria-label="作答方式">
         <span class="answer-mode-label">作答方式：</span>
@@ -5225,7 +5323,7 @@ html.swipe-focus-mode body:not(.overview-mode) .focus-exit-pill {
       </div>
       <div class="image-answer-placeholder" hidden>
         <div class="image-placeholder-badge">答案在图片上 · Q2</div>
-        <div class="image-placeholder-hint">本题已留空占位，完成后可贴入本地手写图片（仅存本页内存，不上传），随「展开全部」截图一并发送。</div>
+        <div class="image-placeholder-hint">本题已留空占位。可在下方贴入本题手写图片（仅存本页内存，不上传），也可以先在纸上标好题号，待全部练习完成后统一拍一张总的照片一并发送。</div>
         <div class="image-upload-actions">
           <button type="button" class="sc-mini-btn img-upload-btn" data-ex-id="Q2">📷 选择本地图片</button>
           <input type="file" class="img-upload-input" accept="image/*" multiple hidden>
@@ -5509,7 +5607,7 @@ html.swipe-focus-mode body:not(.overview-mode) .focus-exit-pill {
   </div>
   <div class="chat-pane exercise-work-pane">
     <div class="pane-bar"><span class="pane-label pane-label-chat">你的作答与自评</span></div>
-    <div class="eval-group" role="group" aria-label="作答自评"><button type="button" class="eval-btn" data-eval="独立做对" aria-pressed="false">独立做对</button><button type="button" class="eval-btn" data-eval="看提示做对" aria-pressed="false">看提示做对</button><button type="button" class="eval-btn" data-eval="提示后无思路" aria-pressed="false">提示后无思路</button><button type="button" class="eval-btn" data-eval="做错" aria-pressed="false">做错</button></div>
+    <div class="eval-group" role="group" aria-label="作答自评"><button type="button" class="eval-btn" data-eval="独立做对" aria-pressed="false">独立做对</button><button type="button" class="eval-btn" data-eval="看提示做对" aria-pressed="false">看提示做对</button><button type="button" class="eval-btn" data-eval="提示后无思路" aria-pressed="false">提示后无思路</button><button type="button" class="eval-btn" data-eval="做错" aria-pressed="false">做错</button><button type="button" class="eval-btn" data-eval="与答案解法不一样/不确定对错" aria-pressed="false">与答案解法不一样/不确定对错</button></div>
     <div class="scratch-wrap">
       <div class="answer-mode-bar" role="group" aria-label="作答方式">
         <span class="answer-mode-label">作答方式：</span>
@@ -5526,7 +5624,7 @@ html.swipe-focus-mode body:not(.overview-mode) .focus-exit-pill {
       </div>
       <div class="image-answer-placeholder" hidden>
         <div class="image-placeholder-badge">答案在图片上 · Q3</div>
-        <div class="image-placeholder-hint">本题已留空占位，完成后可贴入本地手写图片（仅存本页内存，不上传），随「展开全部」截图一并发送。</div>
+        <div class="image-placeholder-hint">本题已留空占位。可在下方贴入本题手写图片（仅存本页内存，不上传），也可以先在纸上标好题号，待全部练习完成后统一拍一张总的照片一并发送。</div>
         <div class="image-upload-actions">
           <button type="button" class="sc-mini-btn img-upload-btn" data-ex-id="Q3">📷 选择本地图片</button>
           <input type="file" class="img-upload-input" accept="image/*" multiple hidden>
@@ -5577,7 +5675,7 @@ html.swipe-focus-mode body:not(.overview-mode) .focus-exit-pill {
   </div>
   <div class="chat-pane exercise-work-pane">
     <div class="pane-bar"><span class="pane-label pane-label-chat">你的作答与自评</span></div>
-    <div class="eval-group" role="group" aria-label="作答自评"><button type="button" class="eval-btn" data-eval="独立做对" aria-pressed="false">独立做对</button><button type="button" class="eval-btn" data-eval="看提示做对" aria-pressed="false">看提示做对</button><button type="button" class="eval-btn" data-eval="提示后无思路" aria-pressed="false">提示后无思路</button><button type="button" class="eval-btn" data-eval="做错" aria-pressed="false">做错</button></div>
+    <div class="eval-group" role="group" aria-label="作答自评"><button type="button" class="eval-btn" data-eval="独立做对" aria-pressed="false">独立做对</button><button type="button" class="eval-btn" data-eval="看提示做对" aria-pressed="false">看提示做对</button><button type="button" class="eval-btn" data-eval="提示后无思路" aria-pressed="false">提示后无思路</button><button type="button" class="eval-btn" data-eval="做错" aria-pressed="false">做错</button><button type="button" class="eval-btn" data-eval="与答案解法不一样/不确定对错" aria-pressed="false">与答案解法不一样/不确定对错</button></div>
     <div class="scratch-wrap">
       <div class="answer-mode-bar" role="group" aria-label="作答方式">
         <span class="answer-mode-label">作答方式：</span>
@@ -5594,7 +5692,7 @@ html.swipe-focus-mode body:not(.overview-mode) .focus-exit-pill {
       </div>
       <div class="image-answer-placeholder" hidden>
         <div class="image-placeholder-badge">答案在图片上 · M1</div>
-        <div class="image-placeholder-hint">本题已留空占位，完成后可贴入本地手写图片（仅存本页内存，不上传），随「展开全部」截图一并发送。</div>
+        <div class="image-placeholder-hint">本题已留空占位。可在下方贴入本题手写图片（仅存本页内存，不上传），也可以先在纸上标好题号，待全部练习完成后统一拍一张总的照片一并发送。</div>
         <div class="image-upload-actions">
           <button type="button" class="sc-mini-btn img-upload-btn" data-ex-id="M1">📷 选择本地图片</button>
           <input type="file" class="img-upload-input" accept="image/*" multiple hidden>
@@ -5652,7 +5750,7 @@ html.swipe-focus-mode body:not(.overview-mode) .focus-exit-pill {
   </div>
   <div class="chat-pane exercise-work-pane">
     <div class="pane-bar"><span class="pane-label pane-label-chat">你的作答与自评</span></div>
-    <div class="eval-group" role="group" aria-label="作答自评"><button type="button" class="eval-btn" data-eval="独立做对" aria-pressed="false">独立做对</button><button type="button" class="eval-btn" data-eval="看提示做对" aria-pressed="false">看提示做对</button><button type="button" class="eval-btn" data-eval="提示后无思路" aria-pressed="false">提示后无思路</button><button type="button" class="eval-btn" data-eval="做错" aria-pressed="false">做错</button></div>
+    <div class="eval-group" role="group" aria-label="作答自评"><button type="button" class="eval-btn" data-eval="独立做对" aria-pressed="false">独立做对</button><button type="button" class="eval-btn" data-eval="看提示做对" aria-pressed="false">看提示做对</button><button type="button" class="eval-btn" data-eval="提示后无思路" aria-pressed="false">提示后无思路</button><button type="button" class="eval-btn" data-eval="做错" aria-pressed="false">做错</button><button type="button" class="eval-btn" data-eval="与答案解法不一样/不确定对错" aria-pressed="false">与答案解法不一样/不确定对错</button></div>
     <div class="scratch-wrap">
       <div class="answer-mode-bar" role="group" aria-label="作答方式">
         <span class="answer-mode-label">作答方式：</span>
@@ -5669,7 +5767,7 @@ html.swipe-focus-mode body:not(.overview-mode) .focus-exit-pill {
       </div>
       <div class="image-answer-placeholder" hidden>
         <div class="image-placeholder-badge">答案在图片上 · M2</div>
-        <div class="image-placeholder-hint">本题已留空占位，完成后可贴入本地手写图片（仅存本页内存，不上传），随「展开全部」截图一并发送。</div>
+        <div class="image-placeholder-hint">本题已留空占位。可在下方贴入本题手写图片（仅存本页内存，不上传），也可以先在纸上标好题号，待全部练习完成后统一拍一张总的照片一并发送。</div>
         <div class="image-upload-actions">
           <button type="button" class="sc-mini-btn img-upload-btn" data-ex-id="M2">📷 选择本地图片</button>
           <input type="file" class="img-upload-input" accept="image/*" multiple hidden>
@@ -5694,7 +5792,7 @@ html.swipe-focus-mode body:not(.overview-mode) .focus-exit-pill {
     <p class="muted" style="margin:6px 0 0;font-size:0.82rem;">先在草稿纸或右边写完，实在卡住了再去左边黑板点开「提示」逐条看；写完记得点上面的自评标签。</p>
   </div>
 </article>
-</div></article><article class="swipe-card" data-card-idx="24" data-card-id="card-review" data-card-kind="review" id="card-review"><div class="swipe-card-shell"><div class="sc-head"><div class="sc-meta"><span class="sc-index">25 / 25</span><span class="sc-kind sc-kind-review">收尾复盘</span><span class="pill pill-subtle">复盘</span><span class="sc-stuck-tag" data-stuck-badge="card-review" hidden>待追问</span></div></div><div class="card-split"><div class="mobile-pane-bar" role="toolbar" aria-label="黑板与讲解快速切换"><div class="mobile-pane-tabs"><button type="button" class="mobile-pane-btn active" data-pane-jump="board" aria-pressed="true">黑板</button><button type="button" class="mobile-pane-btn" data-pane-jump="chat" aria-pressed="false">收尾与反馈</button></div></div><div class="board-pane"><div class="pane-bar"><span class="pane-label">黑板 · 今日小结</span></div><h2 class="sc-title">今日复盘看板</h2><div class="review-stats-grid"><div class="stat-tile"><div class="stat-num" id="stat-visited">0</div><div class="stat-label">已刷卡片</div></div><div class="stat-tile"><div class="stat-num" id="stat-qc">-</div><div class="stat-label">快检答对</div></div><div class="stat-tile"><div class="stat-num" id="stat-ex">0</div><div class="stat-label">已自评练习</div></div><div class="stat-tile is-amber"><div class="stat-num" id="stat-stuck">0</div><div class="stat-label">没听懂 / 待追问</div></div></div><div class="review-eval-breakdown" id="review-eval-breakdown" aria-label="练习自评分布"><span class="eval-chip is-ok">独立做对 <strong id="eval-count-ok">0</strong></span><span class="eval-chip is-hint">看提示做对 <strong id="eval-count-hint">0</strong></span><span class="eval-chip is-stuck">提示后无思路 <strong id="eval-count-stuck">0</strong></span><span class="eval-chip is-wrong">做错 <strong id="eval-count-wrong">0</strong></span></div><div class="review-time-box" id="review-time-box" hidden><div class="review-time-head"><strong>⏱ 有效总用时：<span id="review-time-total">0 秒</span></strong><span class="muted" style="font-size:0.78rem;">最耗时卡片 Top 3</span></div><div class="review-time-list" id="review-time-list"></div></div><div style="margin-top:12px;"><h3 style="margin:0 0 8px;font-size:0.96rem;">临走前再瞟一眼</h3><div class="board-stack"><div class="board-block" style="padding:11px 14px;"><strong>01</strong> · 【两把 p-标尺口诀】无穷限 <span class="math-tex">$\int_a^{+\infty}\frac{dx}{x^p}$</span> 要 <span class="math-tex">$p &gt; 1$</span> 才收敛；瑕积分 <span class="math-tex">$\int_a^b\frac{dx}{(x-a)^p}$</span> 要 <span class="math-tex">$p &lt; 1$</span> 才收敛；临界点 <span class="math-tex">$p=1$</span> 两头都发散！</div><div class="board-block" style="padding:11px 14px;"><strong>02</strong> · 【拆分铁律】双无穷 <span class="math-tex">$(-\infty,+\infty)$</span> 与内部瑕点 <span class="math-tex">$c\in(a,b)$</span> 必须劈成两段，<strong>两段各自独立收敛</strong>原积分才收敛——严禁奇函数正负无穷硬抵消，严禁漏看内部瑕点盲套 N-L 公式。</div><div class="board-block" style="padding:11px 14px;"><strong>03</strong> · 【双奇点含参三步】从 <span class="math-tex">$x=1$</span> 劈开 → <span class="math-tex">$x\to 0^+$</span> 等价抓小头列幂次 <span class="math-tex">$&lt;1$</span> → <span class="math-tex">$x\to+\infty$</span> 等价抓大头列幂次 <span class="math-tex">$&gt;1$</span> → 取交集。</div><div class="board-block" style="padding:11px 14px;"><strong>04</strong> · 【规范步骤分】无穷限换元必换限（注意 <span class="math-tex">$e^0=1$</span> 别写 0）；分部积分后显式交代 <span class="math-tex">$\lim_{b\to+\infty}\frac{b}{e^{2b}}=0$</span>、<span class="math-tex">$\lim_{b\to+\infty}\frac{\ln b}{b}=0$</span>。</div><div class="board-block" style="padding:11px 14px;"><strong>05</strong> · 【D013 错题钉死】<span class="math-tex">$[0,\frac{\pi}{4}]$</span> 看到 <span class="math-tex">$\ln(1+\tan t)$</span> 直接 <span class="math-tex">$u=\frac{\pi}{4}-t$</span>；对称相加得 <span class="math-tex">$2I=b-a$</span> 别忘除 2！</div></div></div></div><div class="chat-pane"><div class="pane-bar"><span class="pane-label pane-label-chat">收尾与反馈</span></div><div class="chat-stream"><div class="chat-msg is-teacher"><div class="chat-avatar" aria-hidden="true">🎉</div><div class="chat-bubble-wrap"><div class="chat-bubble">辛苦啦，今天就到这儿！点下面的按钮可以把全部练习、快检错题和「没听懂」清单打包复制，发给我就能马上帮你批改和答疑。</div></div></div></div><div class="review-stuck-box" id="review-stuck-box" hidden><strong>🤔 本节标记「没听懂 / 待追问」的卡片</strong><div class="review-stuck-list" id="review-stuck-list"></div></div><div class="review-actions"><button type="button" class="btn-primary day-copy-trigger">复制今日完整学习反馈</button><button type="button" class="btn-ghost" id="review-overview-btn">展开全部（便于截图）</button><button type="button" class="btn-ghost" id="review-copy-errors-btn" hidden>复制错题本草案 JSON</button></div><p class="muted" style="margin:4px 0 0;font-size:0.84rem;">复制内容保留全部 Typst 公式与图片作答占位标注；如果手写拍照，搭配「展开全部」截图一起发最省心。</p></div></div></div></article>
+</div></article><article class="swipe-card" data-card-idx="24" data-card-id="card-review" data-card-kind="review" id="card-review"><div class="swipe-card-shell"><div class="sc-head"><div class="sc-meta"><span class="sc-index">25 / 25</span><span class="sc-kind sc-kind-review">收尾复盘</span><span class="pill pill-subtle">复盘</span><span class="sc-stuck-tag" data-stuck-badge="card-review" hidden>待追问</span></div></div><div class="card-split"><div class="mobile-pane-bar" role="toolbar" aria-label="黑板与讲解快速切换"><div class="mobile-pane-tabs"><button type="button" class="mobile-pane-btn active" data-pane-jump="board" aria-pressed="true">黑板</button><button type="button" class="mobile-pane-btn" data-pane-jump="chat" aria-pressed="false">收尾与反馈</button></div></div><div class="board-pane"><div class="pane-bar"><span class="pane-label">黑板 · 今日小结</span></div><h2 class="sc-title">今日复盘看板</h2><div class="review-stats-grid"><div class="stat-tile"><div class="stat-num" id="stat-visited">0</div><div class="stat-label">已刷卡片</div></div><div class="stat-tile"><div class="stat-num" id="stat-qc">-</div><div class="stat-label">快检答对</div></div><div class="stat-tile"><div class="stat-num" id="stat-ex">0</div><div class="stat-label">已自评练习</div></div><div class="stat-tile is-amber"><div class="stat-num" id="stat-stuck">0</div><div class="stat-label">没听懂 / 待追问</div></div></div><div class="review-eval-breakdown" id="review-eval-breakdown" aria-label="练习自评分布"><span class="eval-chip is-ok">独立做对 <strong id="eval-count-ok">0</strong></span><span class="eval-chip is-hint">看提示做对 <strong id="eval-count-hint">0</strong></span><span class="eval-chip is-stuck">提示后无思路 <strong id="eval-count-stuck">0</strong></span><span class="eval-chip is-wrong">做错 <strong id="eval-count-wrong">0</strong></span><span class="eval-chip is-alt">另解待核对 <strong id="eval-count-alt">0</strong></span></div><div class="review-time-box" id="review-time-box" hidden><div class="review-time-head"><strong>⏱ 有效总用时：<span id="review-time-total">0 秒</span></strong><span class="muted" style="font-size:0.78rem;">最耗时卡片 Top 3</span></div><div class="review-time-list" id="review-time-list"></div></div><div style="margin-top:12px;"><h3 style="margin:0 0 8px;font-size:0.96rem;">临走前再瞟一眼</h3><div class="board-stack"><div class="board-block" style="padding:11px 14px;"><strong>01</strong> · 【两把 p-标尺口诀】无穷限 <span class="math-tex">$\int_a^{+\infty}\frac{dx}{x^p}$</span> 要 <span class="math-tex">$p &gt; 1$</span> 才收敛；瑕积分 <span class="math-tex">$\int_a^b\frac{dx}{(x-a)^p}$</span> 要 <span class="math-tex">$p &lt; 1$</span> 才收敛；临界点 <span class="math-tex">$p=1$</span> 两头都发散！</div><div class="board-block" style="padding:11px 14px;"><strong>02</strong> · 【拆分铁律】双无穷 <span class="math-tex">$(-\infty,+\infty)$</span> 与内部瑕点 <span class="math-tex">$c\in(a,b)$</span> 必须劈成两段，<strong>两段各自独立收敛</strong>原积分才收敛——严禁奇函数正负无穷硬抵消，严禁漏看内部瑕点盲套 N-L 公式。</div><div class="board-block" style="padding:11px 14px;"><strong>03</strong> · 【双奇点含参三步】从 <span class="math-tex">$x=1$</span> 劈开 → <span class="math-tex">$x\to 0^+$</span> 等价抓小头列幂次 <span class="math-tex">$&lt;1$</span> → <span class="math-tex">$x\to+\infty$</span> 等价抓大头列幂次 <span class="math-tex">$&gt;1$</span> → 取交集。</div><div class="board-block" style="padding:11px 14px;"><strong>04</strong> · 【规范步骤分】无穷限换元必换限（注意 <span class="math-tex">$e^0=1$</span> 别写 0）；分部积分后显式交代 <span class="math-tex">$\lim_{b\to+\infty}\frac{b}{e^{2b}}=0$</span>、<span class="math-tex">$\lim_{b\to+\infty}\frac{\ln b}{b}=0$</span>。</div><div class="board-block" style="padding:11px 14px;"><strong>05</strong> · 【D013 错题钉死】<span class="math-tex">$[0,\frac{\pi}{4}]$</span> 看到 <span class="math-tex">$\ln(1+\tan t)$</span> 直接 <span class="math-tex">$u=\frac{\pi}{4}-t$</span>；对称相加得 <span class="math-tex">$2I=b-a$</span> 别忘除 2！</div></div></div></div><div class="chat-pane"><div class="pane-bar"><span class="pane-label pane-label-chat">收尾与反馈</span></div><div class="chat-stream"><div class="chat-msg is-teacher"><div class="chat-avatar" aria-hidden="true">🎉</div><div class="chat-bubble-wrap"><div class="chat-bubble">辛苦啦，今天就到这儿！点下面的按钮可以把全部练习、快检错题和「没听懂」清单打包复制，发给我就能马上帮你批改和答疑。</div></div></div></div><div class="review-stuck-box" id="review-stuck-box" hidden><strong>🤔 本节标记「没听懂 / 待追问」的卡片</strong><div class="review-stuck-list" id="review-stuck-list"></div></div><div class="review-actions"><button type="button" class="btn-primary day-copy-trigger">复制今日完整学习反馈</button><button type="button" class="btn-ghost" id="review-overview-btn">展开全部（便于截图）</button><button type="button" class="btn-ghost" id="review-copy-errors-btn" hidden>复制错题本草案 JSON</button></div><p class="muted" style="margin:4px 0 0;font-size:0.84rem;">复制内容保留全部 Typst 公式与图片作答占位标注；如果手写拍照，搭配「展开全部」截图一起发最省心。</p></div></div></div></article>
   </div>
 </main>
 
@@ -5807,11 +5905,11 @@ html.swipe-focus-mode body:not(.overview-mode) .focus-exit-pill {
 
 <script type="application/json" id="deck-context-data">{"card-intro": {"id": "card-intro", "lessonTitle": "D014：【补笔记缺口】反常积分计算与敛散性判别", "kind": "intro", "kindLabel": "今日导览", "unitTitle": "课程导览", "title": "D014：【补笔记缺口】反常积分计算与敛散性判别", "rawText": "2 分钟复测封死 D013 的两道 K21 区间再现错题坑（ERR-31 与 ERR-32）\n完整补齐 5.6 笔记缺口：掌握无穷限与无界瑕点两类反常积分的严格极限定义与拆分铁律\n熟记两类 $p$-积分判别基准与比较判别法极限形式，能秒杀含参反常积分敛散性范围题\n独立完成 5 道阶梯计算与含参判别题，推进 K21 整体晋级验收", "plain": "", "analogy": "", "prevTitle": "", "prevSummary": "", "bubbles": [{"num": 1, "role": "teacher", "text": "欢迎进入**阶段四（反常积分与应用收网）**！今天是整份计划里最关键的一次「补笔记缺口」——你的个人笔记里缺了 **5.6 反常积分**，但华工期末卷几乎年年在选填或计算题里考它。", "plain": "", "boardStep": null}, {"num": 2, "role": "teacher", "text": "别担心，咱们今天把 5.6 当成迷你精讲课来上：先花 2 分钟把昨天 D013 的两道区间再现细节坑（`ERR-31`、`ERR-32`）彻底焊死，再一口气打通**无穷限积分、无界瑕积分、双视图 $p$-标尺与比较判别法**，把 `K21` 稳稳收入囊中！", "plain": "", "boardStep": null}]}, "card-U0-concept-1": {"id": "card-U0-concept-1", "lessonTitle": "D014：【补笔记缺口】反常积分计算与敛散性判别", "kind": "concept", "kindLabel": "核心概念", "unitTitle": "单元 0：错题热身——2 分钟封死 D013 两道区间再现坑（ERR-31～32）", "title": "开课前先排雷：昨天两处失分点一句话钉死", "rawText": "遇 $\\displaystyle\\int_0^{\\frac{\\pi}{4}} \\ln(1+\\tan t)\\,dt$，直接令 ==$u = \\frac{\\pi}{4} - t$==，套恒等式：\n$$1 + \\tan\\left(\\frac{\\pi}{4}-u\\right) = ==\\frac{2}{1+\\tan u}==$$\n切忌绕路分部，也别把 $\\sec^2 x = \\frac{1}{\\cos^2 x}$ 误当 $\\cos^2 x$！\n对 $\\displaystyle\\int_a^b \\frac{f(x)}{f(x)+f(a+b-x)}\\,dx$，原式 + 换元式得到的是 ==$2I = b - a$==，因此结果是区间长度的一半 ==$I = \\frac{b-a}{2}$==。\n一句话记住：u = a + b - t；2I = b - a ⇒ I = (b - a)/2。", "plain": "区间再现看区间端点之和 a+b，相加得到 2I 记得除 2。", "analogy": "", "prevTitle": "D014：【补笔记缺口】反常积分计算与敛散性判别", "prevSummary": "2 分钟复测封死 D013 的两道 K21 区间再现错题坑（ERR-31 与 ERR-32） 完整补齐 5.6 笔记缺口：掌握无穷限与无界瑕点两类反常积分的严格极限定义与拆分铁律 熟记两类 $p$-积分判别基准与比较判别法极限形式，能秒杀含参反常积分敛散性范围题 独立完成 5 道…", "plainHtml": "<p>区间再现看区间端点之和 a+b，相加得到 2I 记得除 2。<\/p>", "bubbles": [{"num": 1, "role": "teacher", "text": "昨天阶段三你 5 题独立做对 4 题，手感非常稳！唯一丢分的两处都出在**区间再现的肌肉记忆**上。", "plain": "", "boardStep": 1}, {"num": 2, "role": "teacher", "text": "看到 $[0,\\frac{\\pi}{4}]$ 里的 $\\ln(1+\\tan t)$，别惯性套 $\\frac{\\pi}{2}-t$，也别硬分部——区间和是 $\\frac{\\pi}{4}$，就令 $u=\\frac{\\pi}{4}-t$，三行出 $\\frac{\\pi}{8}\\ln 2$。", "plain": "", "boardStep": 1}, {"num": 3, "role": "teacher", "text": "第二处更冤：对称相加算出 $b-a$ 后，左手一定要写 **$2I =$**，最后除 2！下面两道 3 秒快检直接验货。", "plain": "", "boardStep": 2}]}, "card-QC0-1": {"id": "card-QC0-1", "lessonTitle": "D014：【补笔记缺口】反常积分计算与敛散性判别", "kind": "quick_check", "kindLabel": "3 秒快检", "unitTitle": "单元 0：错题热身——2 分钟封死 D013 两道区间再现坑（ERR-31～32）", "title": "3 秒复测 ERR-31：对 [0, π/4] 做区间再现", "rawText": "题目：计算 $I = \\displaystyle\\int_0^{\\frac{\\pi}{4}} \\ln(1+\\tan t)\\,dt$ 时，最直接的区间再现换元为：\n选项：\nA. 令 $u = \\frac{\\pi}{2}-t$，得 $1+\\tan(\\frac{\\pi}{2}-u) = 1+\\cot u$\nB. 令 $u = \\frac{\\pi}{4}-t$，得 $1+\\tan(\\frac{\\pi}{4}-u) = \\frac{2}{1+\\tan u}$\nC. 分部积分凑 $d(\\ln(1+\\tan t)) = \\frac{\\cos t}{\\sin t+\\cos t}\\,dt$\nD. 令 $u = \\tan t$，直接消去对数\n解析：区间 $[0,\\frac{\\pi}{4}]$ 的端点和为 $\\frac{\\pi}{4}$，故令 $u=\\frac{\\pi}{4}-t$，利用正切差角公式得 $1+\\frac{1-\\tan u}{1+\\tan u}=\\frac{2}{1+\\tan u}$，拆对数立刻得 $2I=\\frac{\\pi}{4}\\ln 2$。", "plain": "区间是 [0, π/4] 就用 π/4 - t，别绕分部！", "analogy": "", "prevTitle": "开课前先排雷：昨天两处失分点一句话钉死", "prevSummary": "遇 $\\displaystyle\\int_0^{\\frac{\\pi}{4}} \\ln(1+\\tan t)\\,dt$，直接令 ==$u = \\frac{\\pi}{4} - t$==，套恒等式：…", "plainHtml": "<p>区间是 [0, π/4] 就用 π/4 - t，别绕分部！<\/p>", "quizMode": "single", "quizTitle": "3 秒复测 ERR-31：对 [0, π/4] 做区间再现", "quizAnswer": 1, "quizOptions": ["令 $u = \\frac{\\pi}{2}-t$，得 $1+\\tan(\\frac{\\pi}{2}-u) = 1+\\cot u$", "令 $u = \\frac{\\pi}{4}-t$，得 $1+\\tan(\\frac{\\pi}{4}-u) = \\frac{2}{1+\\tan u}$", "分部积分凑 $d(\\ln(1+\\tan t)) = \\frac{\\cos t}{\\sin t+\\cos t}\\,dt$", "令 $u = \\tan t$，直接消去对数"]}, "card-QC0-2": {"id": "card-QC0-2", "lessonTitle": "D014：【补笔记缺口】反常积分计算与敛散性判别", "kind": "quick_check", "kindLabel": "3 秒快检", "unitTitle": "单元 0：错题热身——2 分钟封死 D013 两道区间再现坑（ERR-31～32）", "title": "3 秒复测 ERR-32：轮换对称别忘除 2", "rawText": "题目：$\\displaystyle\\int_1^5 \\frac{\\sqrt{x}}{\\sqrt{x} + \\sqrt{6 - x}}\\,dx =$\n选项：\nA. $4$\nB. $2$\nC. $3$\nD. $6$\n解析：令 $t = 1 + 5 - x = 6 - x$，原式与换元式相加得 $2I = \\int_1^5 1\\,dx = 4$，两边同除以 2 得 $I = 2$。", "plain": "区间长度是 5 - 1 = 4，结果是它的一半 2。", "analogy": "", "prevTitle": "3 秒复测 ERR-31：对 [0, π/4] 做区间再现", "prevSummary": "题目：计算 $I = \\displaystyle\\int_0^{\\frac{\\pi}{4}} \\ln(1+\\tan t)\\,dt$ 时，最直接的区间再现换元为： 选项： A. 令 $u = \\frac{\\pi}{2}-t$，得…", "plainHtml": "<p>区间长度是 5 - 1 = 4，结果是它的一半 2。<\/p>", "quizMode": "single", "quizTitle": "3 秒复测 ERR-32：轮换对称别忘除 2", "quizAnswer": 1, "quizOptions": ["$4$", "$2$", "$3$", "$6$"]}, "card-U1-concept-1": {"id": "card-U1-concept-1", "lessonTitle": "D014：【补笔记缺口】反常积分计算与敛散性判别", "kind": "concept", "kindLabel": "核心概念", "unitTitle": "单元 1：【补笔记缺口】无穷限反常积分（第一类）与 p>1 标尺（K21）", "title": "1.1 无穷限反常积分的严格定义：先截断，再取极限", "rawText": "$$\\int_a^{+\\infty} f(x)\\,dx = ==\\lim_{b\\to +\\infty} \\int_a^b f(x)\\,dx==$$\n$$\\int_{-\\infty}^{b} f(x)\\,dx = \\lim_{a\\to -\\infty} \\int_a^b f(x)\\,dx$$\n极限存在（为有限数）则称**收敛**；否则称**发散**。\n$$\\int_{-\\infty}^{+\\infty} f(x)\\,dx = ==\\int_{-\\infty}^{c} f(x)\\,dx + \\int_{c}^{+\\infty} f(x)\\,dx==$$\n其中 $c$ 为任意实常数（通常取 $c=0$），**两段各自独立收敛**，原积分才收敛！\n若 $F'(x)=f(x)$，记 $\\left.F(x)\\right|_a^{+\\infty} = \\lim_{x\\to+\\infty}F(x) - F(a)$（书写计算题时建议显式写出 $\\lim_{b\\to+\\infty}$ 以稳拿规范分）。\n一句话记住：单无穷截断取极限；双无穷拆两段、两段全收敛才算收敛。", "plain": "无穷限积分本质上就是“先做普通定积分，再对积分上限求极限”；双无穷必须劈成两半各自收敛。", "analogy": "就像倒一杯无限细的沙漏，只要流沙衰减得足够快，倒一辈子总量也不会溢出杯子。", "prevTitle": "3 秒复测 ERR-32：轮换对称别忘除 2", "prevSummary": "题目：$\\displaystyle\\int_1^5 \\frac{\\sqrt{x}}{\\sqrt{x} + \\sqrt{6 - x}}\\,dx =$ 选项： A. $4$ B. $2$ C. $3$ D. $6$ 解析：令 $t = 1 + 5 - x = 6 - x$，原式与换元…", "plainHtml": "<p>无穷限积分本质上就是“先做普通定积分，再对积分上限求极限”；双无穷必须劈成两半各自收敛。<\/p>", "analogyHtml": "就像倒一杯无限细的沙漏，只要流沙衰减得足够快，倒一辈子总量也不会溢出杯子。", "bubbles": [{"num": 1, "role": "teacher", "text": "咱们平时学的定积分，左右边界都是有限数字。可如果积分上限冲到 $+\\infty$，拖着一条无限长的尾巴，面积还能算出来吗？", "plain": "", "boardStep": 1}, {"num": 2, "role": "teacher", "text": "思路超级朴素：**先拿一把剪刀在有限位置 $b$ 截断**，用普通定积分算出 $[a,b]$ 上的面积，再让 $b\\to+\\infty$ 取极限！看左图，虽然 $y=\\frac{1}{x^2}$ 尾巴无限长，但它贴着 $x$ 轴掉得够快，总面积居然稳稳收敛到 $1$。", "plain": "", "boardStep": 1}, {"num": 3, "role": "teacher", "text": "两头都是无穷 $(-\\infty,+\\infty)$ 时，必须**在中间任找一个常数 $c$（比如 $0$）劈成两半**，要求左边和右边**各自独立收敛**！绝不能两头一起发散却想靠正负抵消蒙混过关。", "plain": "", "boardStep": 2}, {"num": 4, "role": "teacher", "text": "计算时可以用广义 N-L 记号，但在期末大题里，把 $\\lim_{b\\to+\\infty}$ 亮出来、交代清楚边界极限（比如 $\\arctan(+\\infty)=\\frac{\\pi}{2}$），阅卷老师看着最舒服。", "plain": "", "boardStep": 3}]}, "card-U1-concept-2": {"id": "card-U1-concept-2", "lessonTitle": "D014：【补笔记缺口】反常积分计算与敛散性判别", "kind": "concept", "kindLabel": "核心概念", "unitTitle": "单元 1：【补笔记缺口】无穷限反常积分（第一类）与 p>1 标尺（K21）", "title": "1.2 无穷限 p-积分标尺：一眼判敛散的万能尺子", "rawText": "设 $a > 0$，则\n$$\\int_a^{+\\infty} \\frac{dx}{x^p}\\quad \\begin{cases} \\text{收敛}, & ==p > 1== \\\\ \\text{发散}, & ==p \\le 1== \\end{cases}$$\n- $p = 1$：$\\left.\\ln x\\right|_a^{+\\infty} = +\\infty$（**发散**）\n- $p \\ne 1$：$\\left.\\frac{x^{1-p}}{1-p}\\right|_a^{+\\infty}$，仅当 $1-p < 0$ 即 $p > 1$ 时 $x^{1-p}\\to 0$，收敛到 $\\frac{a^{1-p}}{p-1}$。\n$$\\int_0^{+\\infty} e^{-kx}\\,dx\\ \\text{收敛} \\iff ==k > 0==\\quad\\left(\\text{且值} = \\frac{1}{k}\\right)$$\n一句话记住：无穷限 p-积分：p > 1 收敛，p ≤ 1 发散（记住 p=1 发散！）。", "plain": "无穷远处，尾巴要比 1/x 掉得更快（p > 1）才能兜住有限面积。", "analogy": "", "prevTitle": "1.1 无穷限反常积分的严格定义：先截断，再取极限", "prevSummary": "$$\\int_a^{+\\infty} f(x)\\,dx = ==\\lim_{b\\to +\\infty} \\int_a^b f(x)\\,dx==$$…", "plainHtml": "<p>无穷远处，尾巴要比 1/x 掉得更快（p &gt; 1）才能兜住有限面积。<\/p>", "bubbles": [{"num": 1, "role": "teacher", "text": "后面做敛散性判别题，很多被积函数根本求不出原函数。怎么判断它收不收敛？全靠手里这把**无穷限 $p$-积分标尺**！", "plain": "", "boardStep": 1}, {"num": 2, "role": "teacher", "text": "你看推导就懂了：$p=1$ 时原函数是 $\\ln x$，跑到 $+\\infty$ 照样慢吞吞爬向 $+\\infty$，所以 **$p=1$ 是发散的**！只有 $p>1$（比如 $x^{-2}$、$x^{-3/2}$），尾巴压得比 $\\frac{1}{x}$ 更狠，才能收敛。", "plain": "", "boardStep": 2}, {"num": 3, "role": "teacher", "text": "另外，指数衰减 $e^{-kx}\\ (k>0)$ 比任何 $x^{-p}$ 都压得快，所以 $\\int_0^{+\\infty} e^{-kx}\\,dx = \\frac{1}{k}$ 顺手背下来，填空题直接秒。", "plain": "", "boardStep": 3}]}, "card-U1-pitfall-1": {"id": "card-U1-pitfall-1", "lessonTitle": "D014：【补笔记缺口】反常积分计算与敛散性判别", "kind": "pitfall", "kindLabel": "易错避坑", "unitTitle": "单元 1：【补笔记缺口】无穷限反常积分（第一类）与 p>1 标尺（K21）", "title": "避坑 1.1：双无穷奇函数不能直接写“对称抵消等于 0”！", "rawText": "常见误区：算 $\\displaystyle\\int_{-\\infty}^{+\\infty} \\frac{x}{1+x^2}\\,dx$ 时，看到奇函数、区间对称，直接写 $= 0$（或写 $\\lim_{R\\to+\\infty}\\int_{-R}^R = 0$）。\n正确铁律：双无穷积分必须拆成 $\\int_{-\\infty}^0 + \\int_0^{+\\infty}$ **各自独立收敛**！此处 $\\int_0^{+\\infty}\\frac{x}{1+x^2}\\,dx = \\left.\\frac{1}{2}\\ln(1+x^2)\\right|_0^{+\\infty} = +\\infty$ 发散，故原积分**发散**（绝不等于 $0$）！", "plain": "对称区间奇函数积分为 0 的前提是“积分收敛”；双无穷必须先验半边收敛！", "analogy": "", "prevTitle": "1.2 无穷限 p-积分标尺：一眼判敛散的万能尺子", "prevSummary": "设 $a > 0$，则 $$\\int_a^{+\\infty} \\frac{dx}{x^p}\\quad \\begin{cases} \\text{收敛}, & ==p > 1== \\\\ \\text{发散}, & ==p \\le 1== \\end{cases}$$ - $p = 1$：…", "plainHtml": "<p>对称区间奇函数积分为 0 的前提是“积分收敛”；双无穷必须先验半边收敛！<\/p>", "bubbles": [{"num": 1, "role": "warn", "text": "这是华工选择题里最爱挖的“直觉杀”坑！在有限区间 $[-a,a]$ 上，奇函数积分确实秒等于 $0$；可一旦区间变成 $(-\\infty,+\\infty)$，这招**必须先验证半边收敛才能用**！", "plain": "", "boardStep": null}, {"num": 2, "role": "teacher", "text": "因为左边是 $-\\infty$，右边是 $+\\infty$，而 $\\infty - \\infty$ 是未定式——你让右边界跑得比左边界快一点，结果就能变成任意数！所以数学定义铁板钉钉：**只要有一半发散，整体就发散**。", "plain": "", "boardStep": null}]}, "card-QC1-1": {"id": "card-QC1-1", "lessonTitle": "D014：【补笔记缺口】反常积分计算与敛散性判别", "kind": "quick_check", "kindLabel": "3 秒快检", "unitTitle": "单元 1：【补笔记缺口】无穷限反常积分（第一类）与 p>1 标尺（K21）", "title": "3 秒快检：双无穷奇函数陷阱", "rawText": "题目：因为 $f(x)=\\dfrac{x}{1+x^2}$ 是奇函数且区间 $(-\\infty,+\\infty)$ 关于原点对称，所以 $\\displaystyle\\int_{-\\infty}^{+\\infty}\\frac{x}{1+x^2}\\,dx = 0$。\n选项：\nA. 正确\nB. 错误\n解析：错误！必须拆成 $\\int_{-\\infty}^0 + \\int_0^{+\\infty}$ 分别判敛散。因 $\\int_0^{+\\infty}\\frac{x}{1+x^2}dx = \\frac{1}{2}\\ln(1+x^2)\\big|_0^{+\\infty} = +\\infty$ 发散，故原反常积分发散，不等于 $0$。", "plain": "半边发散，整体直接判发散，不能拿 +∞ 和 -∞ 硬抵消。", "analogy": "", "prevTitle": "避坑 1.1：双无穷奇函数不能直接写“对称抵消等于 0”！", "prevSummary": "常见误区：算 $\\displaystyle\\int_{-\\infty}^{+\\infty} \\frac{x}{1+x^2}\\,dx$ 时，看到奇函数、区间对称，直接写 $= 0$（或写 $\\lim_{R\\to+\\infty}\\int_{-R}^R = 0$）。 正确铁律：双无穷积…", "plainHtml": "<p>半边发散，整体直接判发散，不能拿 +∞ 和 -∞ 硬抵消。<\/p>", "quizMode": "boolean", "quizTitle": "3 秒快检：双无穷奇函数陷阱", "quizAnswer": 1, "quizOptions": ["正确", "错误"]}, "card-QC1-2": {"id": "card-QC1-2", "lessonTitle": "D014：【补笔记缺口】反常积分计算与敛散性判别", "kind": "quick_check", "kindLabel": "3 秒快检", "unitTitle": "单元 1：【补笔记缺口】无穷限反常积分（第一类）与 p>1 标尺（K21）", "title": "3 秒快检：无穷限 p-积分秒辨", "rawText": "题目：下列无穷限反常积分中，**收敛**的是：\n选项：\nA. $\\displaystyle\\int_2^{+\\infty} \\frac{dx}{x}$\nB. $\\displaystyle\\int_2^{+\\infty} \\frac{dx}{\\sqrt{x}}$\nC. $\\displaystyle\\int_2^{+\\infty} \\frac{dx}{x\\sqrt{x}}$\nD. $\\displaystyle\\int_2^{+\\infty} \\frac{dx}{\\sqrt[3]{x^2}}$\n解析：四个选项的指数 $p$ 依次为 $1$、$\\frac{1}{2}$、$\\frac{3}{2}$、$\\frac{2}{3}$。只有 C 满足 $p = \\frac{3}{2} > 1$，因此收敛。", "plain": "无穷限看指数 p：只有 x√x = x^(3/2) 的 p > 1。", "analogy": "", "prevTitle": "3 秒快检：双无穷奇函数陷阱", "prevSummary": "题目：因为 $f(x)=\\dfrac{x}{1+x^2}$ 是奇函数且区间 $(-\\infty,+\\infty)$ 关于原点对称，所以 $\\displaystyle\\int_{-\\infty}^{+\\infty}\\frac{x}{1+x^2}\\,dx = 0$。 选项： A. 正…", "plainHtml": "<p>无穷限看指数 p：只有 x√x = x^(3/2) 的 p &gt; 1。<\/p>", "quizMode": "single", "quizTitle": "3 秒快检：无穷限 p-积分秒辨", "quizAnswer": 2, "quizOptions": ["$\\displaystyle\\int_2^{+\\infty} \\frac{dx}{x}$", "$\\displaystyle\\int_2^{+\\infty} \\frac{dx}{\\sqrt{x}}$", "$\\displaystyle\\int_2^{+\\infty} \\frac{dx}{x\\sqrt{x}}$", "$\\displaystyle\\int_2^{+\\infty} \\frac{dx}{\\sqrt[3]{x^2}}$"]}, "card-E1": {"id": "card-E1", "lessonTitle": "D014：【补笔记缺口】反常积分计算与敛散性判别", "kind": "example", "kindLabel": "分步例题", "unitTitle": "单元 1：【补笔记缺口】无穷限反常积分（第一类）与 p>1 标尺（K21）", "title": "例题 1（来自用户材料的改写）：无穷限换元换限经典题", "rawText": "计算反常积分：$\\displaystyle\\int_0^{+\\infty} \\frac{dx}{e^x + e^{-x}}$。", "plain": "", "analogy": "", "prevTitle": "3 秒快检：无穷限 p-积分秒辨", "prevSummary": "题目：下列无穷限反常积分中，**收敛**的是： 选项： A. $\\displaystyle\\int_2^{+\\infty} \\frac{dx}{x}$ B. $\\displaystyle\\int_2^{+\\infty} \\frac{dx}{\\sqrt{x}}$ C.…", "steps": [{"num": 1, "action": "", "board": "分子分母同乘 $e^x$：\n$$I = \\int_0^{+\\infty} \\frac{e^x}{e^{2x} + 1}\\,dx = \\int_0^{+\\infty} \\frac{d(e^x)}{(e^x)^2 + 1}$$", "talk": "看到 $e^x + e^{-x}$ 立刻上下同乘 $e^x$，把负指数消灭掉，分子 $e^x\\,dx$ 恰好凑出 $d(e^x)$！", "reason": "", "plain": ""}, {"num": 2, "action": "", "board": "令 $u = e^x$，同步换限：\n- $x = 0 \\implies u = e^0 = 1$\n- $x \\to +\\infty \\implies u \\to +\\infty$\n$$I = \\int_1^{+\\infty} \\frac{du}{u^2 + 1}$$", "talk": "换元必换限！特别注意下限：$x=0$ 时 $e^0 = 1$（**不是 0**），上限 $x\\to+\\infty$ 对应 $u\\to+\\infty$。", "reason": "", "plain": ""}, {"num": 3, "action": "", "board": "$$I = \\lim_{b\\to+\\infty}\\left[\\arctan u\\right]_1^b = \\lim_{b\\to+\\infty}\\arctan b - \\arctan 1 = \\frac{\\pi}{2} - \\frac{\\pi}{4} = \\frac{\\pi}{4}$$", "talk": "代入上下限，$\\arctan(+\\infty) = \\frac{\\pi}{2}$，$\\arctan 1 = \\frac{\\pi}{4}$，一减就是 $\\frac{\\pi}{4}$，稳稳拿下！", "reason": "", "plain": ""}]}, "card-E2": {"id": "card-E2", "lessonTitle": "D014：【补笔记缺口】反常积分计算与敛散性判别", "kind": "example", "kindLabel": "分步例题", "unitTitle": "单元 1：【补笔记缺口】无穷限反常积分（第一类）与 p>1 标尺（K21）", "title": "例题 2（新编题）：无穷限分部积分 + 边界极限规范书写", "rawText": "计算反常积分：$\\displaystyle\\int_0^{+\\infty} x e^{-2x}\\,dx$。", "plain": "", "analogy": "", "prevTitle": "例题 1（来自用户材料的改写）：无穷限换元换限经典题", "prevSummary": "计算反常积分：$\\displaystyle\\int_0^{+\\infty} \\frac{dx}{e^x + e^{-x}}$。", "steps": [{"num": 1, "action": "", "board": "按定义先截断到有限区间 $[0, b]$，凑 $d(e^{-2x})$ 分部：\n$$\\int_0^b x e^{-2x}\\,dx = -\\frac{1}{2}\\int_0^b x\\,d(e^{-2x}) = \\left[-\\frac{x}{2}e^{-2x}\\right]_0^b + \\frac{1}{2}\\int_0^b e^{-2x}\\,dx$$", "talk": "“反对幂三指”，把 $e^{-2x}$ 塞进微分号变成 $-\\frac{1}{2}d(e^{-2x})$，分部一次就能把讨厌的 $x$ 求导干掉。", "reason": "", "plain": ""}, {"num": 2, "action": "", "board": "算出两项在 $[0, b]$ 上的表达式：\n$$\\int_0^b x e^{-2x}\\,dx = -\\frac{b}{2e^{2b}} + \\left[-\\frac{1}{4}e^{-2x}\\right]_0^b = -\\frac{b}{2e^{2b}} - \\frac{1}{4e^{2b}} + \\frac{1}{4}$$", "talk": "把 $0$ 和 $b$ 老老实实代进去，注意下限 $0$ 代入 $-\\frac{1}{4}e^{-2x}$ 会出一个 $+\\frac{1}{4}$。", "reason": "", "plain": ""}, {"num": 3, "action": "", "board": "令 $b \\to +\\infty$，由洛必达法则 $\\lim_{b\\to+\\infty}\\frac{b}{e^{2b}} = \\lim_{b\\to+\\infty}\\frac{1}{2e^{2b}} = 0$，且 $\\lim_{b\\to+\\infty}e^{-2b} = 0$，故：\n$$\\int_0^{+\\infty} x e^{-2x}\\,dx = 0 - 0 + \\frac{1}{4} = \\frac{1}{4}$$", "talk": "最后一步交代清楚 $\\frac{b}{e^{2b}}\\to 0$（指数增长碾压多项式），结果稳稳等于 $\\frac{1}{4}$。", "reason": "", "plain": ""}]}, "card-Q1": {"id": "card-Q1", "lessonTitle": "D014：【补笔记缺口】反常积分计算与敛散性判别", "kind": "exercise", "kindLabel": "实战练习", "unitTitle": "单元 1：【补笔记缺口】无穷限反常积分（第一类）与 p>1 标尺（K21）", "title": "Q1｜同构填步题（新编题）", "rawText": "计算反常积分：$\\displaystyle\\int_1^{+\\infty} \\frac{dx}{x(1 + \\ln^2 x)}$。", "plain": "", "analogy": "", "prevTitle": "例题 2（新编题）：无穷限分部积分 + 边界极限规范书写", "prevSummary": "计算反常积分：$\\displaystyle\\int_0^{+\\infty} x e^{-2x}\\,dx$。", "exId": "Q1", "exSolution": "1. 令 $u = \\ln x$，则 $du = \\frac{dx}{x}$；当 $x=1$ 时 $u=0$，当 $x\\to+\\infty$ 时 $u\\to+\\infty$。\n2. 原式 $= \\displaystyle\\int_0^{+\\infty} \\frac{du}{1+u^2} = \\lim_{b\\to+\\infty}\\left[\\arctan u\\right]_0^b = \\frac{\\pi}{2} - 0 = \\frac{\\pi}{2}$。"}, "card-Q2": {"id": "card-Q2", "lessonTitle": "D014：【补笔记缺口】反常积分计算与敛散性判别", "kind": "exercise", "kindLabel": "实战练习", "unitTitle": "单元 1：【补笔记缺口】无穷限反常积分（第一类）与 p>1 标尺（K21）", "title": "Q2｜独立变式题（来自用户材料的改写）", "rawText": "计算反常积分：$\\displaystyle\\int_{-\\infty}^{+\\infty} \\frac{dx}{x^2 + 2x + 5}$。", "plain": "", "analogy": "", "prevTitle": "Q1｜同构填步题（新编题）", "prevSummary": "计算反常积分：$\\displaystyle\\int_1^{+\\infty} \\frac{dx}{x(1 + \\ln^2 x)}$。", "exId": "Q2", "exSolution": "1. 分母配方：$x^2+2x+5 = (x+1)^2 + 4$，在 $c = -1$ 处拆成两段：$I = \\int_{-\\infty}^{-1}\\frac{dx}{(x+1)^2+4} + \\int_{-1}^{+\\infty}\\frac{dx}{(x+1)^2+4}$。\n2. 令 $x+1 = 2u$，$dx = 2\\,du$，则 $\\int_{-1}^{+\\infty}\\frac{dx}{(x+1)^2+4} = \\frac{1}{2}\\int_0^{+\\infty}\\frac{du}{u^2+1} = \\frac{1}{2}\\left(\\frac{\\pi}{2} - 0\\right) = \\frac{\\pi}{4}$（收敛）。\n3. 同理 $\\int_{-\\infty}^{-1}\\frac{dx}{(x+1)^2+4} = \\frac{1}{2}\\int_{-\\infty}^0\\frac{du}{u^2+1} = \\frac{1}{2}\\left(0 - (-\\frac{\\pi}{2})\\right) = \\frac{\\pi}{4}$（收敛）。\n4. 两段各自收敛，故原积分收敛且 $I = \\frac{\\pi}{4} + \\frac{\\pi}{4} = \\frac{\\pi}{2}$。"}, "card-U2-concept-1": {"id": "card-U2-concept-1", "lessonTitle": "D014：【补笔记缺口】反常积分计算与敛散性判别", "kind": "concept", "kindLabel": "核心概念", "unitTitle": "单元 2：【补笔记缺口】无界瑕积分、p<1 标尺与比较判别法（K21）", "title": "2.1 无界函数反常积分（瑕积分）与内部瑕点拆分铁律", "rawText": "若 $f(x)$ 在 $x=a$ 的右邻域无界（$a$ 为**瑕点**），定义：\n$$\\int_a^b f(x)\\,dx = ==\\lim_{\\varepsilon\\to 0^+}\\int_{a+\\varepsilon}^b f(x)\\,dx==$$\n若 $c \\in (a, b)$ 为内部瑕点，**严禁直接套 N-L 公式**，必须劈开：\n$$\\int_a^b f(x)\\,dx = ==\\int_a^c f(x)\\,dx + \\int_c^b f(x)\\,dx==$$\n两段**各自独立收敛**，原积分才收敛！\n$$\\int_a^b \\frac{dx}{(x-a)^p}\\quad \\begin{cases} \\text{收敛}, & ==p < 1== \\\\ \\text{发散}, & ==p \\ge 1== \\end{cases}$$\n一句话记住：内部瑕点必拆两段；瑕积分 p < 1 收敛，p ≥ 1 发散。", "plain": "做定积分前先扫一眼分母和 ln 有没有让函数爆炸的点；瑕点处 p < 1 才收敛。", "analogy": "", "prevTitle": "Q2｜独立变式题（来自用户材料的改写）", "prevSummary": "计算反常积分：$\\displaystyle\\int_{-\\infty}^{+\\infty} \\frac{dx}{x^2 + 2x + 5}$。", "plainHtml": "<p>做定积分前先扫一眼分母和 ln 有没有让函数爆炸的点；瑕点处 p &lt; 1 才收敛。<\/p>", "bubbles": [{"num": 1, "role": "teacher", "text": "刚才看的是“横着无限长”的反常积分，现在看第二种——**“竖着无限高”**！积分区间明明有限，可函数在某个点突然冲向无穷，这个点叫**瑕点**。", "plain": "", "boardStep": 1}, {"num": 2, "role": "teacher", "text": "看右图！最阴险的考题就是把瑕点藏在区间**正中间**（比如 $[-1,1]$ 里的 $x=0$）。你肉眼一扫觉得两端都很正常，顺手套牛顿-莱布尼茨公式就直接掉坑！铁律只有一个：**找到内部瑕点，立刻从这里一刀劈开，两段各自取极限**。", "plain": "", "boardStep": 2}, {"num": 3, "role": "teacher", "text": "一句话记死两把尺子：**无穷远要 $p>1$（压低长尾巴），瑕点处要 $p<1$（压低尖峰），临界点 $p=1$ 两头都发散！**等会儿在交互实验里亲手拖滑块看一眼，一辈子忘不掉。", "plain": "", "boardStep": 3}]}, "card-U2-concept-2": {"id": "card-U2-concept-2", "lessonTitle": "D014：【补笔记缺口】反常积分计算与敛散性判别", "kind": "concept", "kindLabel": "核心概念", "unitTitle": "单元 2：【补笔记缺口】无界瑕积分、p<1 标尺与比较判别法（K21）", "title": "2.2 正项反常积分的比较判别法（等价替换秒杀含参范围）", "rawText": "设 $f(x)>0, g(x)>0$，在奇点（$+\\infty$ 或瑕点 $a$）附近满足\n$$\\lim \\frac{f(x)}{g(x)} = c \\in ==(0, +\\infty)==$$\n则 $\\int f(x)\\,dx$ 与 $\\int g(x)\\,dx$ **同敛散**！（等价无穷小/抓大头直接换！）\n遇 $\\displaystyle\\int_0^{+\\infty} f(x;p)\\,dx$（$0$ 是瑕点，$+\\infty$ 是无穷限）：\n1. **在 $x=1$ 处劈开**：$\\int_0^1 + \\int_1^{+\\infty}$；\n2. **$x\\to 0^+$ 等价抓小头**，化为 $\\frac{C}{x^{q_1}}$，列 ==$q_1 < 1$==；\n3. **$x\\to +\\infty$ 等价抓大头**，化为 $\\frac{C}{x^{q_2}}$，列 ==$q_2 > 1$==；\n4. 两端范围**取交集**！\n一句话记住：正项同阶 ⇒ 同敛散；双奇点必拆 [0,1] + [1,+∞) 取交集。", "plain": "双奇点题：从 x=1 劈开，0 附近抓小头要指数 <1，+∞ 附近抓大头要指数 >1，取交集。", "analogy": "", "prevTitle": "2.1 无界函数反常积分（瑕积分）与内部瑕点拆分铁律", "prevSummary": "若 $f(x)$ 在 $x=a$ 的右邻域无界（$a$ 为**瑕点**），定义： $$\\int_a^b f(x)\\,dx = ==\\lim_{\\varepsilon\\to 0^+}\\int_{a+\\varepsilon}^b f(x)\\,dx==$$ 若…", "plainHtml": "<p>双奇点题：从 x=1 劈开，0 附近抓小头要指数 &lt;1，+∞ 附近抓大头要指数 &gt;1，取交集。<\/p>", "bubbles": [{"num": 1, "role": "teacher", "text": "华工期末卷很喜欢出一类选填或大题：“求参数 $p$ 的范围，使 $\\int_0^{+\\infty} \\dots dx$ 收敛”。被积函数长得根本积不出来，怎么办？", "plain": "", "boardStep": 1}, {"num": 2, "role": "teacher", "text": "因为正项积分的**极限形式比较判别法**说了：只要两个正函数在奇点处同阶（比值极限是有限正数），它们就**同敛散**！所以你可以放心地在 $x\\to 0^+$ 时用等价无穷小，在 $x\\to+\\infty$ 时抓最高次幂，直接替换成标准的 $p$-积分！", "plain": "", "boardStep": 1}, {"num": 3, "role": "teacher", "text": "那就在 $x=1$ 处一刀劈开！左边看 $x\\to 0^+$ 要求幂次 $<1$，右边看 $x\\to+\\infty$ 要求幂次 $>1$，最后**取交集**。熟练了 30 秒必拿满分！", "plain": "", "boardStep": 2}]}, "card-U2-pitfall-1": {"id": "card-U2-pitfall-1", "lessonTitle": "D014：【补笔记缺口】反常积分计算与敛散性判别", "kind": "pitfall", "kindLabel": "易错避坑", "unitTitle": "单元 2：【补笔记缺口】无界瑕积分、p<1 标尺与比较判别法（K21）", "title": "避坑 2.1：漏看内部瑕点直接套 N-L 公式——正函数竟算出负面积！", "rawText": "常见误区：算 $\\displaystyle\\int_{-1}^1 \\frac{dx}{x^2}$ 时直接套牛顿-莱布尼茨公式：$\\left[-\\frac{1}{x}\\right]_{-1}^1 = -1 - 1 = -2$。\n正确铁律：$\\frac{1}{x^2} > 0$，面积怎么可能是负数？！根源在于 **$x=0 \\in (-1,1)$ 是内部瑕点**！必须拆成 $\\int_{-1}^0 + \\int_0^1$，而 $\\int_0^1\\frac{dx}{x^2}$ 为 $p=2\\ge 1$ 发散，故原积分**发散**！", "plain": "算定积分前先扫一眼内部有没有让分母为 0 的瑕点，别盲套牛顿-莱布尼茨。", "analogy": "", "prevTitle": "2.2 正项反常积分的比较判别法（等价替换秒杀含参范围）", "prevSummary": "设 $f(x)>0, g(x)>0$，在奇点（$+\\infty$ 或瑕点 $a$）附近满足 $$\\lim \\frac{f(x)}{g(x)} = c \\in ==(0, +\\infty)==$$ 则 $\\int f(x)\\,dx$ 与 $\\int g(x)\\,dx$ **同敛散*…", "plainHtml": "<p>算定积分前先扫一眼内部有没有让分母为 0 的瑕点，别盲套牛顿-莱布尼茨。<\/p>", "bubbles": [{"num": 1, "role": "warn", "text": "这道题堪称微积分史上的“第一大照妖镜”：被积函数 $\\frac{1}{x^2}$ 处处大于零，可你要是闭着眼睛套牛顿-莱布尼茨公式，居然能算出 **$-2$**！", "plain": "", "boardStep": null}, {"num": 2, "role": "teacher", "text": "养成一个 2 秒条件反射：**考场上动笔算任何定积分前，先用眼睛扫一眼分母有没有可能在区间内部等于 0**（还有 $\\ln$ 里面有没有 0、$\\tan$ 有没有 $\\frac{\\pi}{2}$）。只要扫到一个内部瑕点，立刻停手拆分！", "plain": "", "boardStep": null}]}, "card-QC2-1": {"id": "card-QC2-1", "lessonTitle": "D014：【补笔记缺口】反常积分计算与敛散性判别", "kind": "quick_check", "kindLabel": "3 秒快检", "unitTitle": "单元 2：【补笔记缺口】无界瑕积分、p<1 标尺与比较判别法（K21）", "title": "3 秒快检：内部瑕点照妖镜", "rawText": "题目：反常积分 $\\displaystyle\\int_{-1}^1 \\frac{dx}{x^2}$ 的值为：\n选项：\nA. $-2$\nB. $0$\nC. $2$\nD. 发散\n解析：$x=0 \\in (-1,1)$ 是内部瑕点，必须拆成 $\\int_{-1}^0 + \\int_0^1$；因 $\\int_0^1\\frac{dx}{x^2}$ 对应 $p=2\\ge 1$ 发散，故原积分发散。", "plain": "别上当算成 -2！中间 x=0 捅破天了，直接发散。", "analogy": "", "prevTitle": "避坑 2.1：漏看内部瑕点直接套 N-L 公式——正函数竟算出负面积！", "prevSummary": "常见误区：算 $\\displaystyle\\int_{-1}^1 \\frac{dx}{x^2}$ 时直接套牛顿-莱布尼茨公式：$\\left[-\\frac{1}{x}\\right]_{-1}^1 = -1 - 1 = -2$。 正确铁律：$\\frac{1}{x^2} > 0$，面积…", "plainHtml": "<p>别上当算成 -2！中间 x=0 捅破天了，直接发散。<\/p>", "quizMode": "single", "quizTitle": "3 秒快检：内部瑕点照妖镜", "quizAnswer": 3, "quizOptions": ["$-2$", "$0$", "$2$", "发散"]}, "card-QC2-2": {"id": "card-QC2-2", "lessonTitle": "D014：【补笔记缺口】反常积分计算与敛散性判别", "kind": "quick_check", "kindLabel": "3 秒快检", "unitTitle": "单元 2：【补笔记缺口】无界瑕积分、p<1 标尺与比较判别法（K21）", "title": "3 秒快检：双奇点含参反常积分秒杀", "rawText": "题目：反常积分 $\\displaystyle\\int_0^{+\\infty} \\frac{dx}{x^p(1+x)}$ 收敛的充要条件是：\n选项：\nA. $p > 1$\nB. $p < 1$\nC. $0 < p < 1$\nD. $p > 0$\n解析：拆成 $\\int_0^1 + \\int_1^{+\\infty}$：$x\\to 0^+$ 时被积函数 $\\sim \\frac{1}{x^p}$，收敛 $\\iff p<1$；$x\\to+\\infty$ 时被积函数 $\\sim \\frac{1}{x^{p+1}}$，收敛 $\\iff p+1>1\\iff p>0$。取交集得 $0<p<1$。", "plain": "0 处要 p<1，无穷远要 p+1>1 即 p>0，合起来 0 < p < 1。", "analogy": "", "prevTitle": "3 秒快检：内部瑕点照妖镜", "prevSummary": "题目：反常积分 $\\displaystyle\\int_{-1}^1 \\frac{dx}{x^2}$ 的值为： 选项： A. $-2$ B. $0$ C. $2$ D. 发散 解析：$x=0 \\in (-1,1)$ 是内部瑕点，必须拆成…", "plainHtml": "<p>0 处要 p&lt;1，无穷远要 p+1&gt;1 即 p&gt;0，合起来 0 &lt; p &lt; 1。<\/p>", "quizMode": "single", "quizTitle": "3 秒快检：双奇点含参反常积分秒杀", "quizAnswer": 2, "quizOptions": ["$p > 1$", "$p < 1$", "$0 < p < 1$", "$p > 0$"]}, "card-U2-widget-1": {"id": "card-U2-widget-1", "lessonTitle": "D014：【补笔记缺口】反常积分计算与敛散性判别", "kind": "widget", "kindLabel": "交互实验", "unitTitle": "单元 2：【补笔记缺口】无界瑕积分、p<1 标尺与比较判别法（K21）", "title": "双视图交互实验：两类 p-积分敛散性实时对比器", "rawText": "双视图交互实验：两类 p-积分敛散性实时对比器\n左图看曲线 y=1/xᵖ 的尖峰与尾巴形状，右图看积分值 I₀(p) 与 I∞(p) 随 p 的联动趋势", "plain": "p < 1 管瑕点，p > 1 管无穷远，p = 1 两头全发散。", "analogy": "", "prevTitle": "3 秒快检：双奇点含参反常积分秒杀", "prevSummary": "题目：反常积分 $\\displaystyle\\int_0^{+\\infty} \\frac{dx}{x^p(1+x)}$ 收敛的充要条件是： 选项： A. $p > 1$ B. $p < 1$ C. $0 < p < 1$ D. $p > 0$ 解析：拆成…", "plainHtml": "<p>p &lt; 1 管瑕点，p &gt; 1 管无穷远，p = 1 两头全发散。<\/p>", "bubbles": [{"num": 1, "role": "teacher", "text": "来亲手拖一下左边的滑块！先把 $p$ 拖到 **$0.50$**，再拖到 **$2.00$**，最后点一下 **临界 $p=1$**，盯着右边的联动趋势图看。", "plain": "", "boardStep": null}, {"num": 2, "role": "teacher", "text": "看到了吧！$p=1$ 就像一道不可逾越的火墙：左边（$p<1$）只有瑕积分收敛，右边（$p>1$）只有无穷限收敛，而在 $p=1$ 处**两条曲线一起冲上天花板**——这就是为什么 $\\int_0^{+\\infty}\\frac{dx}{x^p}$ 对任何常数 $p$ 都永远发散！", "plain": "", "boardStep": null}]}, "card-E3": {"id": "card-E3", "lessonTitle": "D014：【补笔记缺口】反常积分计算与敛散性判别", "kind": "example", "kindLabel": "分步例题", "unitTitle": "单元 2：【补笔记缺口】无界瑕积分、p<1 标尺与比较判别法（K21）", "title": "例题 3（新编题）：含内部瑕点的收敛瑕积分规范计算", "rawText": "计算反常积分：$\\displaystyle\\int_{-1}^{8} \\frac{dx}{\\sqrt[3]{x}}$。", "plain": "", "analogy": "", "prevTitle": "双视图交互实验：两类 p-积分敛散性实时对比器", "prevSummary": "双视图交互实验：两类 p-积分敛散性实时对比器 左图看曲线 y=1/xᵖ 的尖峰与尾巴形状，右图看积分值 I₀(p) 与 I∞(p) 随 p 的联动趋势", "steps": [{"num": 1, "action": "", "board": "识别内部瑕点 $x = 0 \\in (-1, 8)$，拆成两段：\n$$\\int_{-1}^8 x^{-\\frac{1}{3}}\\,dx = \\int_{-1}^0 x^{-\\frac{1}{3}}\\,dx + \\int_0^8 x^{-\\frac{1}{3}}\\,dx$$", "talk": "先亮出态度：明确写出“$x=0$ 为内部瑕点”，把积分从 $0$ 劈成左右两段。", "reason": "", "plain": ""}, {"num": 2, "action": "", "board": "分别按定义取单侧极限计算两段：\n$$\\int_{-1}^0 x^{-\\frac{1}{3}}\\,dx = \\lim_{\\varepsilon\\to 0^+}\\left[\\frac{3}{2}x^{\\frac{2}{3}}\\right]_{-1}^{-\\varepsilon} = 0 - \\frac{3}{2} = -\\frac{3}{2}$$\n$$\\int_0^8 x^{-\\frac{1}{3}}\\,dx = \\lim_{\\delta\\to 0^+}\\left[\\frac{3}{2}x^{\\frac{2}{3}}\\right]_{\\delta}^{8} = \\frac{3}{2}\\cdot 4 - 0 = 6$$", "talk": "看左图：左段在 $x$ 轴下方，收敛到 $-\\frac{3}{2}$；右段在 $x$ 轴上方，收敛到 $6$。注意两个极限变量用不同字母 $\\varepsilon,\\delta$（独立趋于 $0^+$），极其规范！", "reason": "", "plain": ""}, {"num": 3, "action": "", "board": "因两段各自收敛，故原反常积分收敛，且：\n$$\\int_{-1}^8 \\frac{dx}{\\sqrt[3]{x}} = -\\frac{3}{2} + 6 = \\frac{9}{2}$$", "talk": "确认“两段各自收敛”后再相加，结果 $\\frac{9}{2}$，一分步骤分都不会丢！", "reason": "", "plain": ""}]}, "card-E4": {"id": "card-E4", "lessonTitle": "D014：【补笔记缺口】反常积分计算与敛散性判别", "kind": "example", "kindLabel": "分步例题", "unitTitle": "单元 2：【补笔记缺口】无界瑕积分、p<1 标尺与比较判别法（K21）", "title": "例题 4（来自用户材料的改写）：双奇点含参反常积分收敛范围", "rawText": "确定常数 $p$ 的取值范围，使反常积分 $\\displaystyle\\int_0^{+\\infty} \\frac{\\arctan x}{x^p(1 + x)}\\,dx$ 收敛。", "plain": "", "analogy": "", "prevTitle": "例题 3（新编题）：含内部瑕点的收敛瑕积分规范计算", "prevSummary": "计算反常积分：$\\displaystyle\\int_{-1}^{8} \\frac{dx}{\\sqrt[3]{x}}$。", "steps": [{"num": 1, "action": "", "board": "被积函数在 $(0,+\\infty)$ 上恒正，在 $x=1$ 处拆分为两段：\n$$I = \\int_0^1 \\frac{\\arctan x}{x^p(1+x)}\\,dx + \\int_1^{+\\infty} \\frac{\\arctan x}{x^p(1+x)}\\,dx = I_1 + I_2$$", "talk": "第一步交代“被积函数恒正”并从 $x=1$ 劈开，$I$ 收敛当且仅当 $I_1$ 和 $I_2$ 同时收敛。", "reason": "", "plain": ""}, {"num": 2, "action": "", "board": "判别 $I_1$（$x \\to 0^+$）：因 $\\arctan x \\sim x$ 且 $1+x \\to 1$，有\n$$\\frac{\\arctan x}{x^p(1+x)} \\sim \\frac{x}{x^p} = \\frac{1}{x^{p-1}}$$\n由极限形式比较判别法，$I_1$ 收敛 $\\iff p - 1 < 1 \\iff p < 2$。", "talk": "在 $0^+$ 附近抓小头：$\\arctan x$ 换 $x$，$1+x$ 换 $1$，指数变成 $p-1$，瑕积分要求它 $<1$，秒得 $p<2$！", "reason": "", "plain": ""}, {"num": 3, "action": "", "board": "判别 $I_2$（$x \\to +\\infty$）：因 $\\arctan x \\to \\frac{\\pi}{2}$ 且 $1+x \\sim x$，有\n$$\\frac{\\arctan x}{x^p(1+x)} \\sim \\frac{\\pi/2}{x^{p+1}}$$\n由极限形式比较判别法，$I_2$ 收敛 $\\iff p + 1 > 1 \\iff p > 0$。\n综上，取交集得收敛充要条件为：$0 < p < 2$。", "talk": "在 $+\\infty$ 附近抓大头：$\\arctan x$ 稳稳趋于常数 $\\frac{\\pi}{2}$，分母最高次是 $x^{p+1}$，无穷限要求 $p+1>1$ 即 $p>0$。两头取交集，$0 < p < 2$ 收工！", "reason": "", "plain": ""}]}, "card-Q3": {"id": "card-Q3", "lessonTitle": "D014：【补笔记缺口】反常积分计算与敛散性判别", "kind": "exercise", "kindLabel": "实战练习", "unitTitle": "单元 2：【补笔记缺口】无界瑕积分、p<1 标尺与比较判别法（K21）", "title": "Q3｜独立变式题（新编题）", "rawText": "计算反常积分：$\\displaystyle\\int_0^2 \\frac{dx}{\\sqrt{|x - 1|}}$。", "plain": "", "analogy": "", "prevTitle": "例题 4（来自用户材料的改写）：双奇点含参反常积分收敛范围", "prevSummary": "确定常数 $p$ 的取值范围，使反常积分 $\\displaystyle\\int_0^{+\\infty} \\frac{\\arctan x}{x^p(1 + x)}\\,dx$ 收敛。", "exId": "Q3", "exSolution": "1. 识别内部瑕点 $x=1 \\in (0,2)$，拆分并去绝对值：$I = \\int_0^1 \\frac{dx}{\\sqrt{1-x}} + \\int_1^2 \\frac{dx}{\\sqrt{x-1}}$。\n2. 左段：$\\lim_{\\varepsilon\\to 0^+}\\left[-2\\sqrt{1-x}\\right]_0^{1-\\varepsilon} = 0 - (-2) = 2$（收敛）。\n3. 右段：$\\lim_{\\delta\\to 0^+}\\left[2\\sqrt{x-1}\\right]_{1+\\delta}^{2} = 2 - 0 = 2$（收敛）。\n4. 两段各自收敛，故原积分收敛且 $I = 2 + 2 = 4$。"}, "card-M1": {"id": "card-M1", "lessonTitle": "D014：【补笔记缺口】反常积分计算与敛散性判别", "kind": "exercise", "kindLabel": "跨单元综合", "unitTitle": "跨单元综合", "title": "M1｜综合变式题（来自用户材料的改写）", "rawText": "确定常数 $k$ 的取值范围，使反常积分 $\\displaystyle\\int_0^{+\\infty} \\frac{e^x - 1}{x^k(e^x + 1)}\\,dx$ 收敛。", "plain": "", "analogy": "", "prevTitle": "Q3｜独立变式题（新编题）", "prevSummary": "计算反常积分：$\\displaystyle\\int_0^2 \\frac{dx}{\\sqrt{|x - 1|}}$。", "exId": "M1", "exSolution": "1. 被积函数在 $(0,+\\infty)$ 恒正，拆为 $I_1 = \\int_0^1 \\frac{e^x-1}{x^k(e^x+1)}\\,dx$ 与 $I_2 = \\int_1^{+\\infty} \\frac{e^x-1}{x^k(e^x+1)}\\,dx$。\n2. 对 $I_1$（$x\\to 0^+$）：$\\frac{e^x-1}{x^k(e^x+1)} \\sim \\frac{x}{2x^k} = \\frac{1}{2x^{k-1}}$，由比较判别法，$I_1$ 收敛 $\\iff k-1 < 1 \\iff k < 2$。\n3. 对 $I_2$（$x\\to +\\infty$）：$\\lim_{x\\to+\\infty}\\frac{e^x-1}{e^x+1} = 1$，故被积函数 $\\sim \\frac{1}{x^k}$，$I_2$ 收敛 $\\iff k > 1$。\n4. 两段同时收敛的充要条件为：$1 < k < 2$。"}, "card-M2": {"id": "card-M2", "lessonTitle": "D014：【补笔记缺口】反常积分计算与敛散性判别", "kind": "exercise", "kindLabel": "跨单元综合", "unitTitle": "跨单元综合", "title": "M2｜K21 全模块验收压轴题（新编题）", "rawText": "完成以下两小问：\n\n(1) 计算反常积分 $\\displaystyle\\int_1^{+\\infty} \\frac{\\ln x}{x^2}\\,dx$；\n\n(2) 证明反常积分 $\\displaystyle\\int_0^{+\\infty} \\frac{\\ln x}{1 + x^2}\\,dx$ 收敛并求其值。", "plain": "", "analogy": "", "prevTitle": "M1｜综合变式题（来自用户材料的改写）", "prevSummary": "确定常数 $k$ 的取值范围，使反常积分 $\\displaystyle\\int_0^{+\\infty} \\frac{e^x - 1}{x^k(e^x + 1)}\\,dx$ 收敛。", "exId": "M2", "exSolution": "1. **(1)** 凑 $d(-\\frac{1}{x})$ 分部：$\\int_1^b \\frac{\\ln x}{x^2}\\,dx = \\left[-\\frac{\\ln x}{x}\\right]_1^b + \\int_1^b \\frac{dx}{x^2} = -\\frac{\\ln b}{b} + \\left(1 - \\frac{1}{b}\\right)$。令 $b\\to+\\infty$，由洛必达 $\\lim_{b\\to+\\infty}\\frac{\\ln b}{b} = \\lim_{b\\to+\\infty}\\frac{1}{b} = 0$，得原式 $= 1$。\n2. **(2)** 拆成 $I = \\int_0^1 \\frac{\\ln x}{1+x^2}\\,dx + \\int_1^{+\\infty} \\frac{\\ln x}{1+x^2}\\,dx = I_1 + I_2$。\n3. 先证 $I_2$ 收敛：当 $x \\ge 1$ 时，$0 \\le \\frac{\\ln x}{1+x^2} < \\frac{\\ln x}{x^2}$；由 (1) 知 $\\int_1^{+\\infty}\\frac{\\ln x}{x^2}\\,dx = 1$ 收敛，故由比较判别法知 $I_2$ 收敛。\n4. 对 $I_1$ 作倒代换 $x = \\frac{1}{t}$（$dx = -\\frac{dt}{t^2}$，$x:0^+\\to 1$ 对应 $t:+\\infty\\to 1$）：\n$$I_1 = \\int_{+\\infty}^{1} \\frac{-\\ln t}{1 + 1/t^2}\\left(-\\frac{dt}{t^2}\\right) = -\\int_1^{+\\infty} \\frac{\\ln t}{1+t^2}\\,dt = -I_2$$\n故 $I_1$ 也收敛且 $I_1 = -I_2$。\n5. 因 $I_1, I_2$ 各自收敛，所以原积分收敛且 $I = I_1 + I_2 = -I_2 + I_2 = 0$。"}, "card-review": {"id": "card-review", "lessonTitle": "D014：【补笔记缺口】反常积分计算与敛散性判别", "kind": "review", "kindLabel": "收尾复盘", "unitTitle": "收尾复盘", "title": "今日复盘与反馈提交", "rawText": "【两把 p-标尺口诀】无穷限 $\\int_a^{+\\infty}\\frac{dx}{x^p}$ 要 $p > 1$ 才收敛；瑕积分 $\\int_a^b\\frac{dx}{(x-a)^p}$ 要 $p < 1$ 才收敛；临界点 $p=1$ 两头都发散！\n【拆分铁律】双无穷 $(-\\infty,+\\infty)$ 与内部瑕点 $c\\in(a,b)$ 必须劈成两段，**两段各自独立收敛**原积分才收敛——严禁奇函数正负无穷硬抵消，严禁漏看内部瑕点盲套 N-L 公式。\n【双奇点含参三步】从 $x=1$ 劈开 → $x\\to 0^+$ 等价抓小头列幂次 $<1$ → $x\\to+\\infty$ 等价抓大头列幂次 $>1$ → 取交集。\n【规范步骤分】无穷限换元必换限（注意 $e^0=1$ 别写 0）；分部积分后显式交代 $\\lim_{b\\to+\\infty}\\frac{b}{e^{2b}}=0$、$\\lim_{b\\to+\\infty}\\frac{\\ln b}{b}=0$。\n【D013 错题钉死】$[0,\\frac{\\pi}{4}]$ 看到 $\\ln(1+\\tan t)$ 直接 $u=\\frac{\\pi}{4}-t$；对称相加得 $2I=b-a$ 别忘除 2！", "plain": "", "analogy": "", "prevTitle": "M2｜K21 全模块验收压轴题（新编题）", "prevSummary": "完成以下两小问： (1) 计算反常积分 $\\displaystyle\\int_1^{+\\infty} \\frac{\\ln x}{x^2}\\,dx$； (2) 证明反常积分…"}}</script>
 
-  <div class="about-modal-backdrop" id="about-modal-backdrop" hidden></div><section class="about-modal" id="about-modal" role="dialog" aria-modal="true" aria-labelledby="about-modal-title" data-skill-version="1.2.0" data-doc-kind="day-swipe" data-repo-url="https://github.com/MinzeKoi/Swipe-Review" data-issues-url="https://github.com/MinzeKoi/Swipe-Review/issues/new" hidden><div class="about-modal-head"><div class="about-modal-brand"><svg class="sr-brand-icon sr-brand-icon-badge" width="46" height="46" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="4" y="13" width="12" height="38" rx="6" fill="var(--surface-soft)" stroke="var(--border)" stroke-width="2"/><line x1="7" y1="24" x2="11" y2="24" stroke="var(--border)" stroke-width="2" stroke-linecap="round"/><line x1="7" y1="30" x2="11" y2="30" stroke="var(--border)" stroke-width="2" stroke-linecap="round"/><rect x="48" y="13" width="12" height="38" rx="6" fill="var(--surface-soft)" stroke="var(--border)" stroke-width="2"/><line x1="53" y1="24" x2="57" y2="24" stroke="var(--border)" stroke-width="2" stroke-linecap="round"/><line x1="53" y1="30" x2="57" y2="30" stroke="var(--border)" stroke-width="2" stroke-linecap="round"/><rect x="11" y="7" width="42" height="50" rx="10" fill="var(--surface-elevated)" stroke="var(--accent)" stroke-width="2.6"/><line x1="18" y1="14" x2="25" y2="14" stroke="var(--accent)" stroke-width="2.4" stroke-linecap="round"/><line x1="28.5" y1="14" x2="35.5" y2="14" stroke="var(--accent-soft)" stroke-width="2.4" stroke-linecap="round"/><line x1="39" y1="14" x2="46" y2="14" stroke="var(--accent-soft)" stroke-width="2.4" stroke-linecap="round"/><rect x="16" y="20" width="15" height="31" rx="4" fill="var(--board-bg)"/><circle cx="19.5" cy="24" r="0.9" fill="var(--border)"/><circle cx="23.5" cy="24" r="0.9" fill="var(--border)"/><circle cx="27.5" cy="24" r="0.9" fill="var(--border)"/><line x1="19" y1="30" x2="28" y2="30" stroke="var(--accent)" stroke-width="2.4" stroke-linecap="round"/><line x1="19" y1="35" x2="26" y2="35" stroke="var(--muted)" stroke-width="1.8" stroke-linecap="round" opacity="0.65"/><rect x="19" y="39" width="9" height="6" rx="2.5" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.3" stroke-dasharray="2 1.6"/><line x1="33.5" y1="20" x2="33.5" y2="51" stroke="var(--border)" stroke-width="1.3"/><circle cx="38" cy="26" r="2.2" fill="var(--amber-soft)" stroke="var(--amber)" stroke-width="1.1"/><rect x="41.5" y="23" width="7.5" height="7" rx="2.5" fill="var(--accent-soft)"/><line x1="43.5" y1="26.5" x2="47" y2="26.5" stroke="var(--accent)" stroke-width="1.5" stroke-linecap="round"/><circle cx="38" cy="37.5" r="2.2" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.1"/><rect x="41.5" y="34.5" width="7.5" height="7.5" rx="2.5" fill="var(--warn-soft)"/><line x1="43.5" y1="38.2" x2="47" y2="38.2" stroke="var(--warn)" stroke-width="1.5" stroke-linecap="round"/><rect x="41.5" y="45.5" width="7.5" height="3.2" rx="1.6" fill="var(--accent)"/></svg><div class="about-modal-title-wrap"><h3 class="about-modal-title" id="about-modal-title">关于 Swipe-Review</h3><div class="about-modal-subtitle">交互式卡片流课程 Skill · 单文件自包含 HTML</div></div></div><button type="button" class="about-modal-close" data-about-close aria-label="关闭关于面板">关闭 Esc</button></div><p class="about-modal-desc">把教材、考纲、真题或长讲义拆解为左右露边的双栏卡片流课程，支持公式内挖空、3 秒快检、分步板书、练习实时预览与双层「没听懂」救援。</p><dl class="about-meta-list"><div class="about-meta-row"><dt>Skill 版本</dt><dd><span class="about-version-badge">v1.2.0</span></dd></div><div class="about-meta-row"><dt>当前页面</dt><dd>每日卡片流课程</dd></div><div class="about-meta-row"><dt>GitHub 仓库</dt><dd><a class="about-meta-link" href="https://github.com/MinzeKoi/Swipe-Review" target="_blank" rel="noopener noreferrer">MinzeKoi/Swipe-Review</a></dd></div><div class="about-meta-row"><dt>作者维护</dt><dd><a class="about-meta-link" href="https://github.com/MinzeKoi" target="_blank" rel="noopener noreferrer">MinzeKoi</a></dd></div><div class="about-meta-row"><dt>演进来源</dt><dd><a class="about-meta-link" href="https://github.com/yoli-mi/good-learning" target="_blank" rel="noopener noreferrer">yoli-mi/good-learning</a></dd></div><div class="about-meta-row"><dt>开源协议</dt><dd>MIT License</dd></div></dl><p class="about-privacy-note">复制的排查信息与提 Issue 提示词仅包含版本号、页面类型、当前卡片标题、主题配色与窗口/浏览器摘要，不含任何本地文件路径或私密学习内容。</p><div class="about-modal-actions"><button type="button" class="about-action-btn" id="about-copy-env-btn">复制版本与环境信息</button><a class="about-action-btn" href="https://github.com/MinzeKoi/Swipe-Review" target="_blank" rel="noopener noreferrer">前往仓库</a><button type="button" class="about-action-btn about-action-primary" id="about-copy-issue-prompt-btn">复制报告 Bug 或功能建议的提示词</button></div><div class="about-issue-preview" id="about-issue-preview" hidden><div class="about-issue-preview-head"><span class="about-issue-preview-title">Agent 提 Issue 提示词预览（可确认或手动修改）</span><button type="button" class="about-issue-recopy-btn" id="about-recopy-issue-prompt-btn">重新复制</button></div><textarea class="about-issue-textarea" id="about-issue-prompt-textarea" rows="9" aria-label="报告 Bug 或功能建议的 Agent 提示词预览"></textarea></div></section>
+  <div class="about-modal-backdrop" id="about-modal-backdrop" hidden></div><section class="about-modal" id="about-modal" role="dialog" aria-modal="true" aria-labelledby="about-modal-title" data-skill-version="1.3.0" data-doc-kind="day-swipe" data-repo-url="https://github.com/MinzeKoi/Swipe-Review" data-issues-url="https://github.com/MinzeKoi/Swipe-Review/issues/new" hidden><div class="about-modal-head"><div class="about-modal-brand"><svg class="sr-brand-icon sr-brand-icon-badge" width="46" height="46" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="4" y="13" width="12" height="38" rx="6" fill="var(--surface-soft)" stroke="var(--border)" stroke-width="2"/><line x1="7" y1="24" x2="11" y2="24" stroke="var(--border)" stroke-width="2" stroke-linecap="round"/><line x1="7" y1="30" x2="11" y2="30" stroke="var(--border)" stroke-width="2" stroke-linecap="round"/><rect x="48" y="13" width="12" height="38" rx="6" fill="var(--surface-soft)" stroke="var(--border)" stroke-width="2"/><line x1="53" y1="24" x2="57" y2="24" stroke="var(--border)" stroke-width="2" stroke-linecap="round"/><line x1="53" y1="30" x2="57" y2="30" stroke="var(--border)" stroke-width="2" stroke-linecap="round"/><rect x="11" y="7" width="42" height="50" rx="10" fill="var(--surface-elevated)" stroke="var(--accent)" stroke-width="2.6"/><line x1="18" y1="14" x2="25" y2="14" stroke="var(--accent)" stroke-width="2.4" stroke-linecap="round"/><line x1="28.5" y1="14" x2="35.5" y2="14" stroke="var(--accent-soft)" stroke-width="2.4" stroke-linecap="round"/><line x1="39" y1="14" x2="46" y2="14" stroke="var(--accent-soft)" stroke-width="2.4" stroke-linecap="round"/><rect x="16" y="20" width="15" height="31" rx="4" fill="var(--board-bg)"/><circle cx="19.5" cy="24" r="0.9" fill="var(--border)"/><circle cx="23.5" cy="24" r="0.9" fill="var(--border)"/><circle cx="27.5" cy="24" r="0.9" fill="var(--border)"/><line x1="19" y1="30" x2="28" y2="30" stroke="var(--accent)" stroke-width="2.4" stroke-linecap="round"/><line x1="19" y1="35" x2="26" y2="35" stroke="var(--muted)" stroke-width="1.8" stroke-linecap="round" opacity="0.65"/><rect x="19" y="39" width="9" height="6" rx="2.5" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.3" stroke-dasharray="2 1.6"/><line x1="33.5" y1="20" x2="33.5" y2="51" stroke="var(--border)" stroke-width="1.3"/><circle cx="38" cy="26" r="2.2" fill="var(--amber-soft)" stroke="var(--amber)" stroke-width="1.1"/><rect x="41.5" y="23" width="7.5" height="7" rx="2.5" fill="var(--accent-soft)"/><line x1="43.5" y1="26.5" x2="47" y2="26.5" stroke="var(--accent)" stroke-width="1.5" stroke-linecap="round"/><circle cx="38" cy="37.5" r="2.2" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.1"/><rect x="41.5" y="34.5" width="7.5" height="7.5" rx="2.5" fill="var(--warn-soft)"/><line x1="43.5" y1="38.2" x2="47" y2="38.2" stroke="var(--warn)" stroke-width="1.5" stroke-linecap="round"/><rect x="41.5" y="45.5" width="7.5" height="3.2" rx="1.6" fill="var(--accent)"/></svg><div class="about-modal-title-wrap"><h3 class="about-modal-title" id="about-modal-title">关于 Swipe-Review</h3><div class="about-modal-subtitle">交互式卡片流课程 Skill · 单文件自包含 HTML</div></div></div><button type="button" class="about-modal-close" data-about-close aria-label="关闭关于面板">关闭 Esc</button></div><p class="about-modal-desc">把教材、考纲、真题或长讲义拆解为左右露边的双栏卡片流课程，支持公式内挖空、3 秒快检、分步板书、练习实时预览与双层「没听懂」救援。</p><dl class="about-meta-list"><div class="about-meta-row"><dt>Skill 版本</dt><dd><span class="about-version-badge">v1.3.0</span></dd></div><div class="about-meta-row"><dt>当前页面</dt><dd>每日卡片流课程</dd></div><div class="about-meta-row"><dt>GitHub 仓库</dt><dd><a class="about-meta-link" href="https://github.com/MinzeKoi/Swipe-Review" target="_blank" rel="noopener noreferrer">MinzeKoi/Swipe-Review</a></dd></div><div class="about-meta-row"><dt>作者维护</dt><dd><a class="about-meta-link" href="https://github.com/MinzeKoi" target="_blank" rel="noopener noreferrer">MinzeKoi</a></dd></div><div class="about-meta-row"><dt>演进来源</dt><dd><a class="about-meta-link" href="https://github.com/yoli-mi/good-learning" target="_blank" rel="noopener noreferrer">yoli-mi/good-learning</a></dd></div><div class="about-meta-row"><dt>开源协议</dt><dd>MIT License</dd></div></dl><p class="about-privacy-note">复制的排查信息与提 Issue 提示词仅包含版本号、页面类型、当前卡片标题、主题配色与窗口/浏览器摘要，不含任何本地文件路径或私密学习内容。</p><div class="about-modal-actions"><button type="button" class="about-action-btn" id="about-copy-env-btn">复制版本与环境信息</button><a class="about-action-btn" href="https://github.com/MinzeKoi/Swipe-Review" target="_blank" rel="noopener noreferrer">前往仓库</a><button type="button" class="about-action-btn about-action-primary" id="about-copy-issue-prompt-btn">复制报告 Bug 或功能建议的提示词</button></div><div class="about-issue-preview" id="about-issue-preview" hidden><div class="about-issue-preview-head"><span class="about-issue-preview-title">Agent 提 Issue 提示词预览（可确认或手动修改）</span><button type="button" class="about-issue-recopy-btn" id="about-recopy-issue-prompt-btn">重新复制</button></div><textarea class="about-issue-textarea" id="about-issue-prompt-textarea" rows="9" aria-label="报告 Bug 或功能建议的 Agent 提示词预览"></textarea></div></section>
   <script>
     const STORAGE_KEY = "swipe-review:day:6e9f649849";
-    window.SWIPE_META = {"version": "1.2.0", "docKind": "day-swipe", "docKindLabel": "每日卡片流课程", "repoUrl": "https://github.com/MinzeKoi/Swipe-Review", "issuesUrl": "https://github.com/MinzeKoi/Swipe-Review/issues/new", "author": "MinzeKoi", "license": "MIT"};
-    window.SWIPE_PAGE_DEFAULTS = {"theme": "light", "palette": "parchment", "sound": true, "sound_volume": 100, "idle_remind_min": 3, "idle_remind_sec": 180, "idle_remind_continuous": true, "sound_presets": {"nav": "default", "success": "default", "tap": "default", "idle": "radar"}, "math_input_mode": "typst", "show_timer": true, "cloze_default": "hidden"};
+    window.SWIPE_META = {"version": "1.3.0", "docKind": "day-swipe", "docKindLabel": "每日卡片流课程", "repoUrl": "https://github.com/MinzeKoi/Swipe-Review", "issuesUrl": "https://github.com/MinzeKoi/Swipe-Review/issues/new", "author": "MinzeKoi", "license": "MIT"};
+    window.SWIPE_PAGE_DEFAULTS = {"theme": "light", "palette": "parchment", "sound": true, "sound_volume": 100, "idle_remind_min": 3, "idle_remind_sec": 180, "idle_remind_continuous": true, "idle_remind_exercise_mode": "same", "sound_presets": {"nav": "default", "success": "default", "tap": "default", "idle": "radar"}, "math_input_mode": "typst", "show_timer": true, "cloze_default": "hidden"};
     function applySwipeTheme(theme) {
       const next = theme === 'dark' ? 'dark' : 'light';
       document.documentElement.dataset.theme = next;
@@ -6398,6 +6496,15 @@ html.swipe-focus-mode body:not(.overview-mode) .focus-exit-pill {
         }
       }
 
+      if (hasKey('idle_remind_exercise_mode') && (cur.idle_remind_exercise_mode === 'same' || cur.idle_remind_exercise_mode === 'extend' || cur.idle_remind_exercise_mode === 'pause')) {
+        const baseExMode = (base.idle_remind_exercise_mode === 'extend' || base.idle_remind_exercise_mode === 'pause') ? base.idle_remind_exercise_mode : 'same';
+        if (cur.idle_remind_exercise_mode !== baseExMode) {
+          const exModeLabels = { same: '同平时', extend: '延长 2 倍', pause: '暂停' };
+          lines.push(`- 做题时走神提醒：${exModeLabels[cur.idle_remind_exercise_mode]}（idle_remind_exercise_mode: "${cur.idle_remind_exercise_mode}"）`);
+          patch.idle_remind_exercise_mode = cur.idle_remind_exercise_mode;
+        }
+      }
+
       if (hasKey('sound_presets') && cur.sound_presets && typeof cur.sound_presets === 'object') {
         const basePresets = base.sound_presets && typeof base.sound_presets === 'object' ? base.sound_presets : {};
         const changedPresets = {};
@@ -6710,17 +6817,26 @@ html.swipe-focus-mode body:not(.overview-mode) .focus-exit-pill {
     function refreshAllTypstPreviews() {
       document.querySelectorAll('.scratch-input').forEach(ta => renderFormulaPreview(ta));
     }
+  const EVAL_ALT_VALUE = '与答案解法不一样/不确定对错';
+  const EVAL_ALT_FEEDBACK_LABEL = '与答案解法不一样 / 不确定对错（待核对）';
   function isEvalWrong(val) {
     return val === '提示后无思路' || val === '做错' || val === '卡壳/做错';
   }
+  function isEvalAlt(val) {
+    return val === EVAL_ALT_VALUE;
+  }
+  function formatEvalFeedbackLabel(val) {
+    return val === EVAL_ALT_VALUE ? EVAL_ALT_FEEDBACK_LABEL : val;
+  }
   function countEvalStates(cardsList, evalsMap) {
-    const counts = { ok: 0, hint: 0, stuck: 0, wrong: 0, pending: 0 };
+    const counts = { ok: 0, hint: 0, stuck: 0, wrong: 0, alt: 0, pending: 0 };
     cardsList.forEach(c => {
       const v = evalsMap[c.dataset.exId] || '';
       if (v === '独立做对') counts.ok += 1;
       else if (v === '看提示做对') counts.hint += 1;
       else if (v === '提示后无思路') counts.stuck += 1;
       else if (v === '做错') counts.wrong += 1;
+      else if (v === EVAL_ALT_VALUE) counts.alt += 1;
       else counts.pending += 1;
     });
     return counts;
@@ -6888,10 +7004,11 @@ html.swipe-focus-mode body:not(.overview-mode) .focus-exit-pill {
     const syntaxNote = getExerciseFeedbackSyntaxNote(usedModes);
     const lines = [`【${document.title}】今日练习反馈${syntaxNote}：`];
     const evalCounts = countEvalStates(cardsList, state.evals);
-    lines.push(`自评统计：独立做对 ${evalCounts.ok}｜看提示做对 ${evalCounts.hint}｜提示后无思路 ${evalCounts.stuck}｜做错 ${evalCounts.wrong}｜待完成 ${evalCounts.pending}`);
+    lines.push(`自评统计：独立做对 ${evalCounts.ok}｜看提示做对 ${evalCounts.hint}｜提示后无思路 ${evalCounts.stuck}｜做错 ${evalCounts.wrong}｜与答案解法不一样/不确定对错 ${evalCounts.alt}｜待完成 ${evalCounts.pending}`);
     cardsList.forEach(card => {
       const id = card.dataset.exId;
-      const ev = state.evals[id] || '待完成';
+      const rawEv = state.evals[id] || '待完成';
+      const ev = formatEvalFeedbackLabel(rawEv);
       const mode = normalizeAnswerMode(state.modes[id], preferredMath);
       const draft = (state.drafts[id] || '').replace(/\r\n/g, '\n').trim();
       const syntaxTag = hasMixedModes ? `（${mode === 'latex' ? 'LaTeX' : 'Typst'}）` : '';
@@ -6906,6 +7023,9 @@ html.swipe-focus-mode body:not(.overview-mode) .focus-exit-pill {
         lines.push(`- ${id}：${ev} | 作答${syntaxTag}：${draft}`);
       }
     });
+    if (evalCounts.alt > 0) {
+      lines.push('（注：标注「与答案解法不一样 / 不确定对错（待核对）」的题目请重点核对另解推理是否严谨及结果是否等价，确认后再决定标记为掌握或记入错题本。）');
+    }
     return lines;
   }
     const SWIPE_KATEX_OPTIONS = {
@@ -7037,6 +7157,52 @@ html.swipe-focus-mode body:not(.overview-mode) .focus-exit-pill {
         syncClozeChipAria(chip);
       });
     }
+    const MIN_DISPLAY_MATH_SCALE = 0.68;
+    window.fitDisplayFormulas = function(root) {
+      const scope = root && root.querySelectorAll ? root : document;
+      if (!scope || !scope.querySelectorAll) return;
+      const displays = scope.querySelectorAll('.katex-display');
+      displays.forEach(displayEl => {
+        const katexEl = displayEl.querySelector(':scope > .katex') || displayEl.querySelector('.katex');
+        if (!katexEl) return;
+        const availWidth = displayEl.clientWidth - 4;
+        if (availWidth <= 40) return;
+        katexEl.style.fontSize = '';
+        displayEl.classList.remove('is-math-overflow');
+        delete displayEl.dataset.mathScale;
+        const naturalWidth = katexEl.scrollWidth;
+        if (naturalWidth > availWidth + 1) {
+          const rawRatio = availWidth / naturalWidth;
+          if (rawRatio >= MIN_DISPLAY_MATH_SCALE) {
+            const scale = Math.max(MIN_DISPLAY_MATH_SCALE, Math.min(1, rawRatio * 0.985));
+            katexEl.style.fontSize = `${(scale * 100).toFixed(1)}%`;
+            displayEl.dataset.mathScale = scale.toFixed(2);
+          } else {
+            katexEl.style.fontSize = `${(MIN_DISPLAY_MATH_SCALE * 100).toFixed(1)}%`;
+            displayEl.dataset.mathScale = MIN_DISPLAY_MATH_SCALE.toFixed(2);
+            displayEl.classList.add('is-math-overflow');
+          }
+        }
+      });
+    };
+    let _mathResizeTimer = null;
+    if (typeof window !== 'undefined' && typeof window.addEventListener === 'function') {
+      window.addEventListener('resize', () => {
+        if (_mathResizeTimer !== null) clearTimeout(_mathResizeTimer);
+        _mathResizeTimer = setTimeout(() => {
+          _mathResizeTimer = null;
+          window.fitDisplayFormulas(document);
+        }, 120);
+      });
+    }
+    if (typeof document !== 'undefined' && typeof document.addEventListener === 'function') {
+      document.addEventListener('toggle', ev => {
+        const det = ev && ev.target;
+        if (det && det.tagName === 'DETAILS' && det.open) {
+          window.fitDisplayFormulas(det);
+        }
+      }, true);
+    }
     window.renderSwipeMath = function(el) {
       const target = el || document.body;
       if (typeof renderMathInElement === 'function') {
@@ -7047,6 +7213,10 @@ html.swipe-focus-mode body:not(.overview-mode) .focus-exit-pill {
         hydrateOfflineSwipeClozes(target);
       }
       hydrateMathClozes(target);
+      window.fitDisplayFormulas(target);
+      if (typeof requestAnimationFrame === 'function') {
+        requestAnimationFrame(() => window.fitDisplayFormulas(target));
+      }
       try {
         if (typeof CustomEvent === 'function' && typeof document.dispatchEvent === 'function') {
           document.dispatchEvent(new CustomEvent('swipe:mathhydrated', { detail: { target } }));
@@ -7643,6 +7813,7 @@ html.swipe-focus-mode body:not(.overview-mode) .focus-exit-pill {
   const idleDurationInput = document.getElementById('idle-duration-input');
   const idleDurationValue = document.getElementById('idle-duration-value');
   const idleContinuousSwitch = document.getElementById('idle-continuous-switch');
+  const idleExerciseBtns = settingsPopover ? [...settingsPopover.querySelectorAll('[data-idle-exercise]')] : [];
   const idleReminderToast = document.getElementById('idle-reminder-toast');
   const idleReminderMsg = document.getElementById('idle-reminder-msg');
   const idleResumeBtn = document.getElementById('idle-resume-btn');
@@ -7692,6 +7863,7 @@ html.swipe-focus-mode body:not(.overview-mode) .focus-exit-pill {
   const IDLE_REMIND_SEC_KEY = 'swipe-review:idle-remind-sec';
   const IDLE_REMIND_LAST_SEC_KEY = 'swipe-review:idle-remind-last-sec';
   const IDLE_REMIND_CONTINUOUS_KEY = 'swipe-review:idle-remind-continuous';
+  const IDLE_REMIND_EXERCISE_MODE_KEY = 'swipe-review:idle-remind-exercise-mode';
   const IDLE_MIN_SEC = 10;
   const IDLE_MAX_SEC = 3600;
   const IDLE_DEFAULT_ACTIVE_SEC = 180;
@@ -7714,6 +7886,21 @@ html.swipe-focus-mode body:not(.overview-mode) .focus-exit-pill {
     if (sec < 60) return `${sec} 秒`;
     return `${Math.floor(sec / 60)} 分 ${sec % 60} 秒`;
   }
+  function normalizeIdleExerciseMode(raw) {
+    return (raw === 'extend' || raw === 'pause') ? raw : 'same';
+  }
+  function getEffectiveIdleSeconds(ctx) {
+    if (!ctx) return 0;
+    const rawSec = (typeof ctx.idleSeconds === 'number' && Number.isFinite(ctx.idleSeconds))
+      ? ctx.idleSeconds
+      : ((Number(ctx.idleMinutes) || 0) * 60);
+    const baseSec = normalizeIdleSeconds(rawSec);
+    if (baseSec <= 0) return 0;
+    if (!ctx.isOverview && ctx.cardKind === 'exercise' && normalizeIdleExerciseMode(ctx.exerciseMode) === 'extend') {
+      return Math.min(IDLE_MAX_SEC, baseSec * 2);
+    }
+    return baseSec;
+  }
   function shouldPauseIdleReminder(ctx) {
     if (!ctx || ctx.hidden || ctx.timerRunning) return true;
     const sec = (typeof ctx.idleSeconds === 'number' && Number.isFinite(ctx.idleSeconds))
@@ -7721,7 +7908,8 @@ html.swipe-focus-mode body:not(.overview-mode) .focus-exit-pill {
       : ((Number(ctx.idleMinutes) || 0) * 60);
     if (sec <= 0) return true;
     if (ctx.isOverview) return false;
-    if (ctx.cardKind === 'review' || ctx.cardKind === 'exercise') return true;
+    if (ctx.cardKind === 'review') return true;
+    if (ctx.cardKind === 'exercise' && normalizeIdleExerciseMode(ctx.exerciseMode) === 'pause') return true;
     if (ctx.cardKind === 'quick_check' && !ctx.quizAnswered) return true;
     return false;
   }
@@ -9080,6 +9268,7 @@ html.swipe-focus-mode body:not(.overview-mode) .focus-exit-pill {
     }
     let lastActiveSeconds = idleSeconds > 0 ? idleSeconds : IDLE_DEFAULT_ACTIVE_SEC;
     let continuousRing = Boolean(idleDefaults.idle_remind_continuous);
+    let exerciseMode = normalizeIdleExerciseMode(idleDefaults.idle_remind_exercise_mode);
     try {
       const savedSec = localStorage.getItem(IDLE_REMIND_SEC_KEY);
       if (savedSec !== null && savedSec !== '') {
@@ -9098,6 +9287,8 @@ html.swipe-focus-mode body:not(.overview-mode) .focus-exit-pill {
       const savedCont = localStorage.getItem(IDLE_REMIND_CONTINUOUS_KEY);
       if (savedCont === 'true' || savedCont === '1') continuousRing = true;
       else if (savedCont === 'false' || savedCont === '0') continuousRing = false;
+      const savedExMode = localStorage.getItem(IDLE_REMIND_EXERCISE_MODE_KEY);
+      if (savedExMode === 'same' || savedExMode === 'extend' || savedExMode === 'pause') exerciseMode = savedExMode;
     } catch (_e) {}
     let durationUnit = (lastActiveSeconds > 0 && lastActiveSeconds < 60) || (lastActiveSeconds > 0 && lastActiveSeconds % 60 !== 0) ? 'sec' : 'min';
     let timerId = null;
@@ -9119,6 +9310,7 @@ html.swipe-focus-mode body:not(.overview-mode) .focus-exit-pill {
         timerRunning: Boolean(timerState && timerState.status === 'running'),
         isOverview: Boolean(isOverview),
         cardKind,
+        exerciseMode,
         quizAnswered: Boolean(cardId && (cardId in state.quizAnswers)),
       };
     }
@@ -9155,7 +9347,8 @@ html.swipe-focus-mode body:not(.overview-mode) .focus-exit-pill {
 
     function showToast(ringing = false) {
       if (!idleReminderToast) return;
-      const label = formatIdleDuration(idleSeconds);
+      const effectiveSec = getEffectiveIdleSeconds(getCurrentContext()) || idleSeconds;
+      const label = formatIdleDuration(effectiveSec);
       if (idleReminderMsg) {
         const muteNote = SwipeAudio.isEnabled() ? '' : '（当前已静音）';
         idleReminderMsg.textContent = ringing
@@ -9224,6 +9417,13 @@ html.swipe-focus-mode body:not(.overview-mode) .focus-exit-pill {
         idleContinuousSwitch.setAttribute('aria-checked', continuousRing ? 'true' : 'false');
         if (idleContinuousSwitch.classList) idleContinuousSwitch.classList.toggle('active', continuousRing);
       }
+      if (idleExerciseBtns && idleExerciseBtns.length) {
+        idleExerciseBtns.forEach(btn => {
+          const active = btn.dataset.idleExercise === exerciseMode;
+          if (btn.classList) btn.classList.toggle('active', active);
+          btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+        });
+      }
       syncUnitControls();
       if (statusBtn) {
         const modeNote = continuousRing ? ' · 持续响铃' : '';
@@ -9242,7 +9442,9 @@ html.swipe-focus-mode body:not(.overview-mode) .focus-exit-pill {
     function scheduleTimer() {
       clearTimer();
       if (isPaused()) return;
-      timerId = setTimeout(triggerReminder, idleSeconds * 1000);
+      const waitSec = getEffectiveIdleSeconds(getCurrentContext());
+      if (waitSec <= 0) return;
+      timerId = setTimeout(triggerReminder, waitSec * 1000);
     }
 
     function ringLoopTick() {
@@ -9269,7 +9471,8 @@ html.swipe-focus-mode body:not(.overview-mode) .focus-exit-pill {
       }
       showToast(false);
       if (beepCount < MAX_IDLE_BEEPS) {
-        timerId = setTimeout(triggerReminder, idleSeconds * 1000);
+        const waitSec = getEffectiveIdleSeconds(getCurrentContext());
+        if (waitSec > 0) timerId = setTimeout(triggerReminder, waitSec * 1000);
       }
     }
 
@@ -9341,6 +9544,19 @@ html.swipe-focus-mode body:not(.overview-mode) .focus-exit-pill {
       if (announce) SwipeAudio.play('tap');
     }
 
+    function setExerciseMode(nextVal, announce = false) {
+      exerciseMode = normalizeIdleExerciseMode(nextVal);
+      try {
+        localStorage.setItem(IDLE_REMIND_EXERCISE_MODE_KEY, exerciseMode);
+      } catch (_e) {}
+      clearTimer();
+      hideToast();
+      beepCount = 0;
+      syncUi();
+      syncCardContext();
+      if (announce) SwipeAudio.play('tap');
+    }
+
     function setUnit(nextUnit) {
       durationUnit = nextUnit === 'sec' ? 'sec' : 'min';
       syncUnitControls();
@@ -9402,6 +9618,7 @@ html.swipe-focus-mode body:not(.overview-mode) .focus-exit-pill {
       setMinutes,
       setEnabled,
       setContinuous,
+      setExerciseMode,
       setUnit,
       applyUnitValue,
       dismiss,
@@ -9411,6 +9628,7 @@ html.swipe-focus-mode body:not(.overview-mode) .focus-exit-pill {
       getSeconds: () => idleSeconds,
       getMinutes: () => (idleSeconds % 60 === 0 ? idleSeconds / 60 : Math.round((idleSeconds / 60) * 10000) / 10000),
       isContinuous: () => continuousRing,
+      getExerciseMode: () => exerciseMode,
       isRinging: () => isRinging,
       getUnit: () => durationUnit,
     };
@@ -9461,6 +9679,13 @@ html.swipe-focus-mode body:not(.overview-mode) .focus-exit-pill {
       IdleFocusReminder.setContinuous(!IdleFocusReminder.isContinuous(), true);
     });
   }
+  idleExerciseBtns.forEach(btn => {
+    btn.addEventListener('click', ev => {
+      ev.stopPropagation();
+      lastSfxEvent = ev;
+      IdleFocusReminder.setExerciseMode(btn.dataset.idleExercise, true);
+    });
+  });
   if (idleResumeBtn) {
     idleResumeBtn.addEventListener('click', ev => {
       ev.stopPropagation();
@@ -9761,10 +9986,12 @@ html.swipe-focus-mode body:not(.overview-mode) .focus-exit-pill {
     const cHintEl = document.getElementById('eval-count-hint');
     const cStuckEl = document.getElementById('eval-count-stuck');
     const cWrongEl = document.getElementById('eval-count-wrong');
+    const cAltEl = document.getElementById('eval-count-alt');
     if (cOkEl) cOkEl.textContent = String(evalCounts.ok);
     if (cHintEl) cHintEl.textContent = String(evalCounts.hint);
     if (cStuckEl) cStuckEl.textContent = String(evalCounts.stuck);
     if (cWrongEl) cWrongEl.textContent = String(evalCounts.wrong);
+    if (cAltEl) cAltEl.textContent = String(evalCounts.alt);
 
     cardMeta.forEach(meta => {
       if (!meta.exId || !meta.evalBadge) return;
@@ -9888,6 +10115,9 @@ html.swipe-focus-mode body:not(.overview-mode) .focus-exit-pill {
     } else {
       centerCard(currentIdx, animate);
     }
+    if (typeof window !== 'undefined' && typeof window.fitDisplayFormulas === 'function' && cards[currentIdx]) {
+      window.fitDisplayFormulas(cards[currentIdx]);
+    }
     if (nextIdx !== prevIdx && typeof onIdleUserAction === 'function') onIdleUserAction();
     if (typeof onIdleContextChange === 'function') onIdleContextChange();
   }
@@ -9915,7 +10145,8 @@ html.swipe-focus-mode body:not(.overview-mode) .focus-exit-pill {
       }
     });
     dialogueControllers.forEach(ctrl => { if (ctrl.syncView) ctrl.syncView(); });
-    if (!isOverview) requestAnimationFrame(() => centerCard(currentIdx, false));
+    if (!isOverview) requestAnimationFrame(() => { centerCard(currentIdx, false); if (typeof window !== 'undefined' && typeof window.fitDisplayFormulas === 'function' && cards[currentIdx]) window.fitDisplayFormulas(cards[currentIdx]); });
+    else if (typeof window !== 'undefined' && typeof window.fitDisplayFormulas === 'function') requestAnimationFrame(() => window.fitDisplayFormulas(document));
     if (typeof IdleFocusReminder !== 'undefined' && IdleFocusReminder.syncCardContext) {
       IdleFocusReminder.syncCardContext();
     }
@@ -10900,7 +11131,7 @@ html.swipe-focus-mode body:not(.overview-mode) .focus-exit-pill {
   initSwipeExerciseCards(exCards, state, {
     onEvalChange: (next, ev) => {
       if (next === '独立做对') playSfx('success', ev);
-      else if (next === '看提示做对') playSfx('mid', ev);
+      else if (next === '看提示做对' || next === '与答案解法不一样/不确定对错') playSfx('mid', ev);
       else if (next === '提示后无思路' || next === '做错') playSfx('warn', ev);
       else playSfx('tap', ev);
       refreshIndicators();
@@ -11258,6 +11489,7 @@ html.swipe-focus-mode body:not(.overview-mode) .focus-exit-pill {
         idle_remind_sec: IdleFocusReminder.getSeconds(),
         idle_remind_min: IdleFocusReminder.getMinutes(),
         idle_remind_continuous: IdleFocusReminder.isContinuous(),
+        idle_remind_exercise_mode: IdleFocusReminder.getExerciseMode(),
         sound_presets: audioState.presets,
         math_input_mode: preferredMath,
         show_timer: showTimerPref,
