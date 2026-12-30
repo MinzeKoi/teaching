@@ -2,3 +2,6 @@
 /人工智能/资料
 /大学物理（下）/课件与作业
 /大学物理（下）/obsidian
+__pycache__/
+*.py[cod]
+.codex-attachments/
