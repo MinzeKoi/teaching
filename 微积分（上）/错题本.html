@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="generator" content="Swipe-Review/1.2.0">
+  <meta name="generator" content="Swipe-Review/1.3.0">
   <title>微积分（上）错题本</title>
   <script>
     (() => {
       try {
-        const pageDefaults = {"theme": null, "palette": "forest", "sound": true, "sound_volume": 100, "idle_remind_min": 0, "idle_remind_sec": 0, "idle_remind_continuous": false, "sound_presets": {"nav": "default", "success": "default", "tap": "default", "idle": "default"}, "math_input_mode": "typst", "show_timer": true, "cloze_default": "hidden"};
+        const pageDefaults = {"theme": null, "palette": "forest", "sound": true, "sound_volume": 100, "idle_remind_min": 0, "idle_remind_sec": 0, "idle_remind_continuous": false, "idle_remind_exercise_mode": "same", "sound_presets": {"nav": "default", "success": "default", "tap": "default", "idle": "default"}, "math_input_mode": "typst", "show_timer": true, "cloze_default": "hidden"};
         const saved = localStorage.getItem('swipe-review:theme');
         const defTheme = pageDefaults && (pageDefaults.theme === 'dark' || pageDefaults.theme === 'light') ? pageDefaults.theme : null;
         const sysTheme = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
@@ -534,6 +534,12 @@ a:hover { border-bottom-color: var(--accent); }
 .eval-btn[data-eval="做错"].active, .redo-opt[data-res="未做对"].active {
   background: var(--warn); border-color: var(--warn); color: var(--on-warn);
 }
+.eval-btn[data-eval="与答案解法不一样/不确定对错"].active {
+  background: #3B6E9C; border-color: #3B6E9C; color: #FFFFFF;
+}
+:root[data-theme="dark"] .eval-btn[data-eval="与答案解法不一样/不确定对错"].active {
+  background: #7CB3E0; border-color: #7CB3E0; color: #0F1A24;
+}
 .btn-primary {
   background: var(--accent); color: var(--on-accent); border-color: var(--accent); font-weight: 600;
 }
@@ -722,6 +728,29 @@ a:hover { border-bottom-color: var(--accent); }
 }
 .cloze-chip[data-revealed="true"] .cloze-inner {
   filter: none; opacity: 1;
+}
+.katex {
+  max-width: 100%;
+}
+:not(.katex-display) > .katex {
+  white-space: normal;
+  overflow-wrap: break-word;
+}
+.katex .base {
+  white-space: nowrap;
+}
+.katex-display {
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  padding: 2px 0;
+}
+.katex-display > .katex {
+  white-space: nowrap;
+}
+.katex-display.is-math-overflow {
+  text-align: left;
 }
 .katex-html {
   isolation: isolate;
@@ -1766,7 +1795,7 @@ th { background: var(--surface-soft); font-weight: 600; }
 
 <section class="toolbar card compact-bar">
   <input id="err-search" class="search-input" type="search" placeholder="筛选错题、考点、错因…" aria-label="筛选错题">
-  <select id="err-type-filter" class="select-input" aria-label="按错因筛选"><option value="ALL">全部错因</option><option value="概念/适用条件">概念/适用条件</option><option value="计算/运算法则">计算/运算法则</option><option value="方法/适用条件">方法/适用条件</option><option value="计算/有理化漏项">计算/有理化漏项</option><option value="概念/漏点与单侧极限误判">概念/漏点与单侧极限误判</option><option value="计算/代数变形错误">计算/代数变形错误</option><option value="方法/逻辑跳跃与方向写反">方法/逻辑跳跃与方向写反</option><option value="定义式符号遗漏">定义式符号遗漏</option><option value="方法/条件越界">方法/条件越界</option><option value="公式记忆/计算失误">公式记忆/计算失误</option><option value="公式套用/符号计算失误">公式套用/符号计算失误</option><option value="符号处理失误">符号处理失误</option><option value="极限运算边界越界">极限运算边界越界</option><option value="计算/策略失误">计算/策略失误</option><option value="公式记忆失误">公式记忆失误</option><option value="公式记串台">公式记串台</option><option value="符号处理/概念漏侧">符号处理/概念漏侧</option><option value="求导漏平方/连锁失误">求导漏平方/连锁失误</option><option value="方法绕远/换元漏因子">方法绕远/换元漏因子</option><option value="公式混淆/未求导验算">公式混淆/未求导验算</option><option value="计算粗心/未代回终检">计算粗心/未代回终检</option><option value="公式记忆失误/未求导验算">公式记忆失误/未求导验算</option><option value="凑微分系数倒置/展开漏系数">凑微分系数倒置/展开漏系数</option><option value="抄写符号丢失/未求导验算">抄写符号丢失/未求导验算</option><option value="换元选型绕路/定义域符号分支丢失">换元选型绕路/定义域符号分支丢失</option><option value="首步方法选型偏慢/惯性套三角代换">首步方法选型偏慢/惯性套三角代换</option><option value="常数限求导漏乘导数 0">常数限求导漏乘导数 0</option><option value="换元改限未翻转上下限/符号遗漏">换元改限未翻转上下限/符号遗漏</option><option value="超条件使用洛必达法则（未给 f&#x27; 连续）">超条件使用洛必达法则（未给 f&#x27; 连续）</option><option value="区间再现选法未触发 + 三角导数化简失误">区间再现选法未触发 + 三角导数化简失误</option><option value="2I 相加后漏除以 2">2I 相加后漏除以 2</option></select>
+  <select id="err-type-filter" class="select-input" aria-label="按错因筛选"><option value="ALL">全部错因</option><option value="概念/适用条件">概念/适用条件</option><option value="计算/运算法则">计算/运算法则</option><option value="方法/适用条件">方法/适用条件</option><option value="计算/有理化漏项">计算/有理化漏项</option><option value="概念/漏点与单侧极限误判">概念/漏点与单侧极限误判</option><option value="计算/代数变形错误">计算/代数变形错误</option><option value="方法/逻辑跳跃与方向写反">方法/逻辑跳跃与方向写反</option><option value="定义式符号遗漏">定义式符号遗漏</option><option value="方法/条件越界">方法/条件越界</option><option value="公式记忆/计算失误">公式记忆/计算失误</option><option value="公式套用/符号计算失误">公式套用/符号计算失误</option><option value="符号处理失误">符号处理失误</option><option value="极限运算边界越界">极限运算边界越界</option><option value="计算/策略失误">计算/策略失误</option><option value="公式记忆失误">公式记忆失误</option><option value="公式记串台">公式记串台</option><option value="符号处理/概念漏侧">符号处理/概念漏侧</option><option value="求导漏平方/连锁失误">求导漏平方/连锁失误</option><option value="方法绕远/换元漏因子">方法绕远/换元漏因子</option><option value="公式混淆/未求导验算">公式混淆/未求导验算</option><option value="计算粗心/未代回终检">计算粗心/未代回终检</option><option value="公式记忆失误/未求导验算">公式记忆失误/未求导验算</option><option value="凑微分系数倒置/展开漏系数">凑微分系数倒置/展开漏系数</option><option value="抄写符号丢失/未求导验算">抄写符号丢失/未求导验算</option><option value="换元选型绕路/定义域符号分支丢失">换元选型绕路/定义域符号分支丢失</option><option value="首步方法选型偏慢/惯性套三角代换">首步方法选型偏慢/惯性套三角代换</option><option value="常数限求导漏乘导数 0">常数限求导漏乘导数 0</option><option value="换元改限未翻转上下限/符号遗漏">换元改限未翻转上下限/符号遗漏</option><option value="超条件使用洛必达法则（未给 f&#x27; 连续）">超条件使用洛必达法则（未给 f&#x27; 连续）</option><option value="区间再现选法未触发 + 三角导数化简失误">区间再现选法未触发 + 三角导数化简失误</option><option value="2I 相加后漏除以 2">2I 相加后漏除以 2</option><option value="两类 p-积分收敛条件混淆">两类 p-积分收敛条件混淆</option><option value="审题未切入比较判别法（试图直接积分）">审题未切入比较判别法（试图直接积分）</option><option value="未利用题干铺垫先证收敛 + 绕路分部失灵">未利用题干铺垫先证收敛 + 绕路分部失灵</option></select>
   <select id="err-mastery-filter" class="select-input" aria-label="按掌握状态筛选">
     <option value="ALL">全部掌握状态</option>
     <option value="未掌握">未掌握</option>
@@ -1781,7 +1810,7 @@ th { background: var(--surface-soft); font-weight: 600; }
     <button type="button" class="btn-ghost theme-toggle-btn about-toggle-btn" data-about-open aria-haspopup="dialog" aria-controls="about-modal" aria-label="关于 Swipe-Review" title="关于 Swipe-Review"><svg class="sr-brand-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="1.5" y="5.5" width="4" height="13" rx="1.5" fill="var(--surface-soft)" stroke="var(--border)" stroke-width="1.3"/><rect x="18.5" y="5.5" width="4" height="13" rx="1.5" fill="var(--surface-soft)" stroke="var(--border)" stroke-width="1.3"/><rect x="4.5" y="3" width="15" height="18" rx="3.4" fill="var(--surface-elevated)" stroke="var(--accent)" stroke-width="1.8"/><line x1="11.6" y1="6.8" x2="11.6" y2="17.2" stroke="var(--border)" stroke-width="1.1"/><line x1="7.4" y1="8.8" x2="9.9" y2="8.8" stroke="var(--accent)" stroke-width="1.6" stroke-linecap="round"/><rect x="7.2" y="11.6" width="3" height="3.2" rx="1" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="0.9" stroke-dasharray="1.3 1"/><rect x="13.4" y="7.5" width="3.8" height="3.2" rx="1.1" fill="var(--accent-soft)"/><rect x="13.4" y="12.2" width="3.8" height="3.2" rx="1.1" fill="var(--warn-soft)"/></svg></button>
     <button type="button" class="btn-ghost theme-toggle-btn" data-theme-toggle title="切换浅色/深色主题">🌓</button>
   </div>
-  <div class="filter-status-bar"><span class="filter-count" id="err-match-count">显示 32 / 32 条</span></div>
+  <div class="filter-status-bar"><span class="filter-count" id="err-match-count">显示 35 / 35 条</span></div>
 </section>
 <main class="stack" id="err-list"><article class="card err-card" data-err-id="ERR-01" data-type="概念/适用条件" data-sim="false" data-default-mastery="未掌握" data-search="err-01 错题 1：x→0 无穷小阶数比较——误套 (1+u)^α 等价公式且抓错主导阶数 概念/适用条件 k02 无穷小比较与等价替换条件 d001 跨单元混合题 m1(1)（改写自 2024–2025-1 微积分 a 卷第 2 题） 当 $x \to 0$ 时，若 $\sqrt[3]{4\sin^2 x + 5x^4}$ 与 $x^n$ 是同阶无穷小，求 $n$ 的值，并求极限 $\lim_{x \to 0} \frac{\sqrt[3]{4\sin^2 x + 5x^4}}{x^n}$。 将 $\sqrt[3]{4\sin^2 x + 5x^4}$ 改写为 $\frac{4}{3}\sin^2 x + \frac{5}{3}x^4 - \frac{1}{3} + 1$，再在 $4x^2 + 5x^4$ 中取高次得 $n = 4, a = \frac{5}{3}$。 两处错误：① 对 $(4\sin^2 x + 5x^4)^{1/3}$ 强套 $(1+u)^{1/3} \approx 1 + \frac{1}{3}u$，但此时 $u = 4\sin^2 x + 5x^4 - 1 \to -1 \neq 0$，不满足 $u \to 0$ 前提；② $x \to 0$ 时误按 $x \to \infty$ 习惯抓最高次 $x^4$，漏看了低阶项 $x^2$ 才是主导项。 未核查 $(1+u)^\alpha - 1 \sim \alpha u$ 要求 $u \to 0$ 的适用边界，且将 $x \to 0$（抓最低阶）与 $x \to \infty$（抓最高次）的主导方向混淆。 判断极限过程是 $x \to 0$，先找出根号内部最低阶项 $4\sin^2 x \sim 4x^2$，直接把公因子 $x^2$ 从三次根号中提出。 1. 提取最低阶公因子 $x^2$ 出三次根号： $$\sqrt[3]{4\sin^2 x + 5x^4} = x^{\frac{2}{3}} \sqrt[3]{4\left(\frac{\sin x}{x}\right)^2 + 5x^2}$$ 2. 当 $x \to 0$ 时，根号内趋于 $4 \cdot 1^2 + 0 = 4 \neq 0$。 3. 因此该无穷小与 $x^{\frac{2}{3}}$ 同阶，得 $n = \frac{2}{3}$，且 $\lim_{x \to 0} \frac{\sqrt[3]{4\sin^2 x + 5x^4}}{x^{2/3}} = \sqrt[3]{4}$。"><div class="kp-top"><div class="kp-title-wrap"><span class="badge-id">ERR-01</span><span class="pill">概念/适用条件</span><span class="pill pill-subtle">K02 无穷小比较与等价替换条件</span><h2>错题 1：x→0 无穷小阶数比较——误套 (1+u)^α 等价公式且抓错主导阶数</h2></div><div class="state-group" role="group" aria-label="掌握状态"><button type="button" class="state-btn" data-mastery="未掌握" aria-pressed="false">未掌握</button><button type="button" class="state-btn" data-mastery="巩固中" aria-pressed="false">巩固中</button><button type="button" class="state-btn" data-mastery="已掌握" aria-pressed="false">已掌握</button></div></div><div class="kp-body"><div class="kv"><span class="k">原题出处</span><div class="v muted">D001 跨单元混合题 M1(1)（改写自 2024–2025-1 微积分 A 卷第 2 题）</div></div><div class="kv"><span class="k">原题</span><div class="v"><p>当 <span class="math-tex">$x \to 0$</span> 时，若 <span class="math-tex">$\sqrt[3]{4\sin^2 x + 5x^4}$</span> 与 <span class="math-tex">$x^n$</span> 是同阶无穷小，求 <span class="math-tex">$n$</span> 的值，并求极限 <span class="math-tex">$\lim_{x \to 0} \frac{\sqrt[3]{4\sin^2 x + 5x^4}}{x^n}$</span>。</p></div></div><div class="kv"><span class="k">作答原貌</span><div class="v"><p>将 <span class="math-tex">$\sqrt[3]{4\sin^2 x + 5x^4}$</span> 改写为 <span class="math-tex">$\frac{4}{3}\sin^2 x + \frac{5}{3}x^4 - \frac{1}{3} + 1$</span>，再在 <span class="math-tex">$4x^2 + 5x^4$</span> 中取高次得 <span class="math-tex">$n = 4, a = \frac{5}{3}$</span>。</p></div></div><div class="kv"><span class="k">具体错步</span><div class="v warn-text"><p>两处错误：① 对 <span class="math-tex">$(4\sin^2 x + 5x^4)^{1/3}$</span> 强套 <span class="math-tex">$(1+u)^{1/3} \approx 1 + \frac{1}{3}u$</span>，但此时 <span class="math-tex">$u = 4\sin^2 x + 5x^4 - 1 \to -1 \neq 0$</span>，不满足 <span class="math-tex">$u \to 0$</span> 前提；② <span class="math-tex">$x \to 0$</span> 时误按 <span class="math-tex">$x \to \infty$</span> 习惯抓最高次 <span class="math-tex">$x^4$</span>，漏看了低阶项 <span class="math-tex">$x^2$</span> 才是主导项。</p></div></div><div class="kv"><span class="k">错因分析</span><div class="v"><p>未核查 <span class="math-tex">$(1+u)^\alpha - 1 \sim \alpha u$</span> 要求 <span class="math-tex">$u \to 0$</span> 的适用边界，且将 <span class="math-tex">$x \to 0$</span>（抓最低阶）与 <span class="math-tex">$x \to \infty$</span>（抓最高次）的主导方向混淆。</p></div></div><div class="kv"><span class="k">正确第一步</span><div class="v"><p>判断极限过程是 <span class="math-tex">$x \to 0$</span>，先找出根号内部最低阶项 <span class="math-tex">$4\sin^2 x \sim 4x^2$</span>，直接把公因子 <span class="math-tex">$x^2$</span> 从三次根号中提出。</p></div></div><div class="kv"><span class="k">完整订正</span><div class="v"><ol>
 <li>提取最低阶公因子 <span class="math-tex">$x^2$</span> 出三次根号：</li>
@@ -1799,7 +1828,7 @@ th { background: var(--surface-soft); font-weight: 600; }
       <span class="pill pill-subtle">变式复做</span>
       
     </div>
-    <div class="eval-group" role="group" aria-label="作答自评"><button type="button" class="eval-btn" data-eval="独立做对" aria-pressed="false">独立做对</button><button type="button" class="eval-btn" data-eval="看提示做对" aria-pressed="false">看提示做对</button><button type="button" class="eval-btn" data-eval="提示后无思路" aria-pressed="false">提示后无思路</button><button type="button" class="eval-btn" data-eval="做错" aria-pressed="false">做错</button></div>
+    <div class="eval-group" role="group" aria-label="作答自评"><button type="button" class="eval-btn" data-eval="独立做对" aria-pressed="false">独立做对</button><button type="button" class="eval-btn" data-eval="看提示做对" aria-pressed="false">看提示做对</button><button type="button" class="eval-btn" data-eval="提示后无思路" aria-pressed="false">提示后无思路</button><button type="button" class="eval-btn" data-eval="做错" aria-pressed="false">做错</button><button type="button" class="eval-btn" data-eval="与答案解法不一样/不确定对错" aria-pressed="false">与答案解法不一样/不确定对错</button></div>
   </div>
   <div class="ex-prompt"><p>当 <span class="math-tex">$x \to 0$</span> 时，若 <span class="math-tex">$\sqrt[4]{8\tan^2 x + 3x^5}$</span> 与 <span class="math-tex">$x^n$</span> 是同阶无穷小，求 <span class="math-tex">$n$</span> 的值，并求极限 <span class="math-tex">$\lim_{x \to 0} \frac{\sqrt[4]{8\tan^2 x + 3x^5}}{x^n}$</span>。</p></div>
   
@@ -1824,7 +1853,7 @@ th { background: var(--surface-soft); font-weight: 600; }
     </div>
     <div class="image-answer-placeholder" hidden>
       <div class="image-placeholder-badge">答案在图片上 · ERR-01-再做一题</div>
-      <div class="image-placeholder-hint">本题已留空占位，完成后请随 HTML 截图一并发送本题的手写 / 图片答案。</div>
+      <div class="image-placeholder-hint">本题已留空占位，完成后请随 HTML 截图一并发送本题的手写 / 图片答案；也可以先在纸上标好题号，待全部练习完成后统一拍一张总的照片一并发送。</div>
     </div>
   </div>
   <div class="ex-folds">
@@ -1852,7 +1881,7 @@ th { background: var(--surface-soft); font-weight: 600; }
       <span class="pill pill-subtle">变式复做</span>
       
     </div>
-    <div class="eval-group" role="group" aria-label="作答自评"><button type="button" class="eval-btn" data-eval="独立做对" aria-pressed="false">独立做对</button><button type="button" class="eval-btn" data-eval="看提示做对" aria-pressed="false">看提示做对</button><button type="button" class="eval-btn" data-eval="提示后无思路" aria-pressed="false">提示后无思路</button><button type="button" class="eval-btn" data-eval="做错" aria-pressed="false">做错</button></div>
+    <div class="eval-group" role="group" aria-label="作答自评"><button type="button" class="eval-btn" data-eval="独立做对" aria-pressed="false">独立做对</button><button type="button" class="eval-btn" data-eval="看提示做对" aria-pressed="false">看提示做对</button><button type="button" class="eval-btn" data-eval="提示后无思路" aria-pressed="false">提示后无思路</button><button type="button" class="eval-btn" data-eval="做错" aria-pressed="false">做错</button><button type="button" class="eval-btn" data-eval="与答案解法不一样/不确定对错" aria-pressed="false">与答案解法不一样/不确定对错</button></div>
   </div>
   <div class="ex-prompt"><p>计算极限（全程仅用第一章对数拆项方法，不套洛必达）：<span class="math-tex">$$\lim_{x \to +\infty} \left(\frac{2}{x^3 + 5}\right)^{\frac{1}{\ln x}}$$</span></p></div>
   
@@ -1877,7 +1906,7 @@ th { background: var(--surface-soft); font-weight: 600; }
     </div>
     <div class="image-answer-placeholder" hidden>
       <div class="image-placeholder-badge">答案在图片上 · ERR-02-再做一题</div>
-      <div class="image-placeholder-hint">本题已留空占位，完成后请随 HTML 截图一并发送本题的手写 / 图片答案。</div>
+      <div class="image-placeholder-hint">本题已留空占位，完成后请随 HTML 截图一并发送本题的手写 / 图片答案；也可以先在纸上标好题号，待全部练习完成后统一拍一张总的照片一并发送。</div>
     </div>
   </div>
   <div class="ex-folds">
@@ -1903,7 +1932,7 @@ th { background: var(--surface-soft); font-weight: 600; }
       <span class="pill pill-subtle">变式复做</span>
       
     </div>
-    <div class="eval-group" role="group" aria-label="作答自评"><button type="button" class="eval-btn" data-eval="独立做对" aria-pressed="false">独立做对</button><button type="button" class="eval-btn" data-eval="看提示做对" aria-pressed="false">看提示做对</button><button type="button" class="eval-btn" data-eval="提示后无思路" aria-pressed="false">提示后无思路</button><button type="button" class="eval-btn" data-eval="做错" aria-pressed="false">做错</button></div>
+    <div class="eval-group" role="group" aria-label="作答自评"><button type="button" class="eval-btn" data-eval="独立做对" aria-pressed="false">独立做对</button><button type="button" class="eval-btn" data-eval="看提示做对" aria-pressed="false">看提示做对</button><button type="button" class="eval-btn" data-eval="提示后无思路" aria-pressed="false">提示后无思路</button><button type="button" class="eval-btn" data-eval="做错" aria-pressed="false">做错</button><button type="button" class="eval-btn" data-eval="与答案解法不一样/不确定对错" aria-pressed="false">与答案解法不一样/不确定对错</button></div>
   </div>
   <div class="ex-prompt"><p>计算极限（体会为何本题直接用 <span class="math-tex">$\sqrt{1+u} \approx 1 + \frac{1}{2}u$</span> 会错得 <span class="math-tex">$0$</span>，请用配凑 + 分子有理化求解）：<span class="math-tex">$$\lim_{x \to 0} \frac{\sqrt{1 + 2x} - \sqrt{1 + x} - \frac{1}{2}x}{x^2}$$</span></p></div>
   
@@ -1928,7 +1957,7 @@ th { background: var(--surface-soft); font-weight: 600; }
     </div>
     <div class="image-answer-placeholder" hidden>
       <div class="image-placeholder-badge">答案在图片上 · ERR-03-再做一题</div>
-      <div class="image-placeholder-hint">本题已留空占位，完成后请随 HTML 截图一并发送本题的手写 / 图片答案。</div>
+      <div class="image-placeholder-hint">本题已留空占位，完成后请随 HTML 截图一并发送本题的手写 / 图片答案；也可以先在纸上标好题号，待全部练习完成后统一拍一张总的照片一并发送。</div>
     </div>
   </div>
   <div class="ex-folds">
@@ -1960,7 +1989,7 @@ th { background: var(--surface-soft); font-weight: 600; }
       <span class="pill pill-subtle">变式复做</span>
       
     </div>
-    <div class="eval-group" role="group" aria-label="作答自评"><button type="button" class="eval-btn" data-eval="独立做对" aria-pressed="false">独立做对</button><button type="button" class="eval-btn" data-eval="看提示做对" aria-pressed="false">看提示做对</button><button type="button" class="eval-btn" data-eval="提示后无思路" aria-pressed="false">提示后无思路</button><button type="button" class="eval-btn" data-eval="做错" aria-pressed="false">做错</button></div>
+    <div class="eval-group" role="group" aria-label="作答自评"><button type="button" class="eval-btn" data-eval="独立做对" aria-pressed="false">独立做对</button><button type="button" class="eval-btn" data-eval="看提示做对" aria-pressed="false">看提示做对</button><button type="button" class="eval-btn" data-eval="提示后无思路" aria-pressed="false">提示后无思路</button><button type="button" class="eval-btn" data-eval="做错" aria-pressed="false">做错</button><button type="button" class="eval-btn" data-eval="与答案解法不一样/不确定对错" aria-pressed="false">与答案解法不一样/不确定对错</button></div>
   </div>
   <div class="ex-prompt"><p>设 <span class="math-tex">$f(x) = \begin{cases} \frac{e^{ax}-1}{x}, &amp; x &lt; 0 \\ b, &amp; x = 0 \\ \frac{\sqrt{4+3x}-2}{\tan x}, &amp; x &gt; 0 \end{cases}$</span> 在 <span class="math-tex">$x = 0$</span> 处连续，求 <span class="math-tex">$a, b$</span> 的值。</p></div>
   
@@ -1985,7 +2014,7 @@ th { background: var(--surface-soft); font-weight: 600; }
     </div>
     <div class="image-answer-placeholder" hidden>
       <div class="image-placeholder-badge">答案在图片上 · ERR-04-再做一题</div>
-      <div class="image-placeholder-hint">本题已留空占位，完成后请随 HTML 截图一并发送本题的手写 / 图片答案。</div>
+      <div class="image-placeholder-hint">本题已留空占位，完成后请随 HTML 截图一并发送本题的手写 / 图片答案；也可以先在纸上标好题号，待全部练习完成后统一拍一张总的照片一并发送。</div>
     </div>
   </div>
   <div class="ex-folds">
@@ -2011,7 +2040,7 @@ th { background: var(--surface-soft); font-weight: 600; }
       <span class="pill pill-subtle">变式复做</span>
       
     </div>
-    <div class="eval-group" role="group" aria-label="作答自评"><button type="button" class="eval-btn" data-eval="独立做对" aria-pressed="false">独立做对</button><button type="button" class="eval-btn" data-eval="看提示做对" aria-pressed="false">看提示做对</button><button type="button" class="eval-btn" data-eval="提示后无思路" aria-pressed="false">提示后无思路</button><button type="button" class="eval-btn" data-eval="做错" aria-pressed="false">做错</button></div>
+    <div class="eval-group" role="group" aria-label="作答自评"><button type="button" class="eval-btn" data-eval="独立做对" aria-pressed="false">独立做对</button><button type="button" class="eval-btn" data-eval="看提示做对" aria-pressed="false">看提示做对</button><button type="button" class="eval-btn" data-eval="提示后无思路" aria-pressed="false">提示后无思路</button><button type="button" class="eval-btn" data-eval="做错" aria-pressed="false">做错</button><button type="button" class="eval-btn" data-eval="与答案解法不一样/不确定对错" aria-pressed="false">与答案解法不一样/不确定对错</button></div>
   </div>
   <div class="ex-prompt"><p>求函数 <span class="math-tex">$h(x) = \frac{x + 1}{(x^2 - 1)\left(2 + e^{\frac{1}{x}}\right)}$</span> 的全部间断点，并准确分类（写明第一类/第二类及子类）。</p></div>
   
@@ -2036,7 +2065,7 @@ th { background: var(--surface-soft); font-weight: 600; }
     </div>
     <div class="image-answer-placeholder" hidden>
       <div class="image-placeholder-badge">答案在图片上 · ERR-05-再做一题</div>
-      <div class="image-placeholder-hint">本题已留空占位，完成后请随 HTML 截图一并发送本题的手写 / 图片答案。</div>
+      <div class="image-placeholder-hint">本题已留空占位，完成后请随 HTML 截图一并发送本题的手写 / 图片答案；也可以先在纸上标好题号，待全部练习完成后统一拍一张总的照片一并发送。</div>
     </div>
   </div>
   <div class="ex-folds">
@@ -2063,7 +2092,7 @@ th { background: var(--surface-soft); font-weight: 600; }
       <span class="pill pill-subtle">变式复做</span>
       
     </div>
-    <div class="eval-group" role="group" aria-label="作答自评"><button type="button" class="eval-btn" data-eval="独立做对" aria-pressed="false">独立做对</button><button type="button" class="eval-btn" data-eval="看提示做对" aria-pressed="false">看提示做对</button><button type="button" class="eval-btn" data-eval="提示后无思路" aria-pressed="false">提示后无思路</button><button type="button" class="eval-btn" data-eval="做错" aria-pressed="false">做错</button></div>
+    <div class="eval-group" role="group" aria-label="作答自评"><button type="button" class="eval-btn" data-eval="独立做对" aria-pressed="false">独立做对</button><button type="button" class="eval-btn" data-eval="看提示做对" aria-pressed="false">看提示做对</button><button type="button" class="eval-btn" data-eval="提示后无思路" aria-pressed="false">提示后无思路</button><button type="button" class="eval-btn" data-eval="做错" aria-pressed="false">做错</button><button type="button" class="eval-btn" data-eval="与答案解法不一样/不确定对错" aria-pressed="false">与答案解法不一样/不确定对错</button></div>
   </div>
   <div class="ex-prompt"><p>设 <span class="math-tex">$f(x)$</span> 在 <span class="math-tex">$[a, b]$</span> 上连续，<span class="math-tex">$x_1, x_2, x_3 \in [a, b]$</span>，证明存在 <span class="math-tex">$\xi \in [a, b]$</span>，使得 <span class="math-tex">$f(\xi) = \frac{f(x_1) + 2f(x_2) + 3f(x_3)}{6}$</span>。</p></div>
   
@@ -2088,7 +2117,7 @@ th { background: var(--surface-soft); font-weight: 600; }
     </div>
     <div class="image-answer-placeholder" hidden>
       <div class="image-placeholder-badge">答案在图片上 · ERR-06-再做一题</div>
-      <div class="image-placeholder-hint">本题已留空占位，完成后请随 HTML 截图一并发送本题的手写 / 图片答案。</div>
+      <div class="image-placeholder-hint">本题已留空占位，完成后请随 HTML 截图一并发送本题的手写 / 图片答案；也可以先在纸上标好题号，待全部练习完成后统一拍一张总的照片一并发送。</div>
     </div>
   </div>
   <div class="ex-folds">
@@ -2113,7 +2142,7 @@ th { background: var(--surface-soft); font-weight: 600; }
       <span class="pill pill-subtle">变式复做</span>
       
     </div>
-    <div class="eval-group" role="group" aria-label="作答自评"><button type="button" class="eval-btn" data-eval="独立做对" aria-pressed="false">独立做对</button><button type="button" class="eval-btn" data-eval="看提示做对" aria-pressed="false">看提示做对</button><button type="button" class="eval-btn" data-eval="提示后无思路" aria-pressed="false">提示后无思路</button><button type="button" class="eval-btn" data-eval="做错" aria-pressed="false">做错</button></div>
+    <div class="eval-group" role="group" aria-label="作答自评"><button type="button" class="eval-btn" data-eval="独立做对" aria-pressed="false">独立做对</button><button type="button" class="eval-btn" data-eval="看提示做对" aria-pressed="false">看提示做对</button><button type="button" class="eval-btn" data-eval="提示后无思路" aria-pressed="false">提示后无思路</button><button type="button" class="eval-btn" data-eval="做错" aria-pressed="false">做错</button><button type="button" class="eval-btn" data-eval="与答案解法不一样/不确定对错" aria-pressed="false">与答案解法不一样/不确定对错</button></div>
   </div>
   <div class="ex-prompt"><p>设 <span class="math-tex">$a_1 = 2,\; a_{n+1} = \sqrt{6 + a_n}\;(n = 1, 2, \cdots)$</span>，证明数列 <span class="math-tex">$\{a_n\}$</span> 收敛并求极限（先算 <span class="math-tex">$a_1, a_2$</span> 确认方向，完整写出有界、单调、舍根三步）。</p></div>
   
@@ -2138,7 +2167,7 @@ th { background: var(--surface-soft); font-weight: 600; }
     </div>
     <div class="image-answer-placeholder" hidden>
       <div class="image-placeholder-badge">答案在图片上 · ERR-07-再做一题</div>
-      <div class="image-placeholder-hint">本题已留空占位，完成后请随 HTML 截图一并发送本题的手写 / 图片答案。</div>
+      <div class="image-placeholder-hint">本题已留空占位，完成后请随 HTML 截图一并发送本题的手写 / 图片答案；也可以先在纸上标好题号，待全部练习完成后统一拍一张总的照片一并发送。</div>
     </div>
   </div>
   <div class="ex-folds">
@@ -2164,7 +2193,7 @@ th { background: var(--surface-soft); font-weight: 600; }
       <span class="pill pill-subtle">变式复做</span>
       
     </div>
-    <div class="eval-group" role="group" aria-label="作答自评"><button type="button" class="eval-btn" data-eval="独立做对" aria-pressed="false">独立做对</button><button type="button" class="eval-btn" data-eval="看提示做对" aria-pressed="false">看提示做对</button><button type="button" class="eval-btn" data-eval="提示后无思路" aria-pressed="false">提示后无思路</button><button type="button" class="eval-btn" data-eval="做错" aria-pressed="false">做错</button></div>
+    <div class="eval-group" role="group" aria-label="作答自评"><button type="button" class="eval-btn" data-eval="独立做对" aria-pressed="false">独立做对</button><button type="button" class="eval-btn" data-eval="看提示做对" aria-pressed="false">看提示做对</button><button type="button" class="eval-btn" data-eval="提示后无思路" aria-pressed="false">提示后无思路</button><button type="button" class="eval-btn" data-eval="做错" aria-pressed="false">做错</button><button type="button" class="eval-btn" data-eval="与答案解法不一样/不确定对错" aria-pressed="false">与答案解法不一样/不确定对错</button></div>
   </div>
   <div class="ex-prompt"><p>设 <span class="math-tex">$f(x) = \begin{cases} \ln(1 + 3x) + ax, &amp; x &lt; 0 \\ b + \sin 2x, &amp; x \ge 0 \end{cases}$</span> 在 <span class="math-tex">$x = 0$</span> 处可导，求常数 <span class="math-tex">$a, b$</span>。</p></div>
   
@@ -2189,7 +2218,7 @@ th { background: var(--surface-soft); font-weight: 600; }
     </div>
     <div class="image-answer-placeholder" hidden>
       <div class="image-placeholder-badge">答案在图片上 · ERR-08-再做一题</div>
-      <div class="image-placeholder-hint">本题已留空占位，完成后请随 HTML 截图一并发送本题的手写 / 图片答案。</div>
+      <div class="image-placeholder-hint">本题已留空占位，完成后请随 HTML 截图一并发送本题的手写 / 图片答案；也可以先在纸上标好题号，待全部练习完成后统一拍一张总的照片一并发送。</div>
     </div>
   </div>
   <div class="ex-folds">
@@ -2218,7 +2247,7 @@ th { background: var(--surface-soft); font-weight: 600; }
       <span class="pill pill-subtle">变式复做</span>
       
     </div>
-    <div class="eval-group" role="group" aria-label="作答自评"><button type="button" class="eval-btn" data-eval="独立做对" aria-pressed="false">独立做对</button><button type="button" class="eval-btn" data-eval="看提示做对" aria-pressed="false">看提示做对</button><button type="button" class="eval-btn" data-eval="提示后无思路" aria-pressed="false">提示后无思路</button><button type="button" class="eval-btn" data-eval="做错" aria-pressed="false">做错</button></div>
+    <div class="eval-group" role="group" aria-label="作答自评"><button type="button" class="eval-btn" data-eval="独立做对" aria-pressed="false">独立做对</button><button type="button" class="eval-btn" data-eval="看提示做对" aria-pressed="false">看提示做对</button><button type="button" class="eval-btn" data-eval="提示后无思路" aria-pressed="false">提示后无思路</button><button type="button" class="eval-btn" data-eval="做错" aria-pressed="false">做错</button><button type="button" class="eval-btn" data-eval="与答案解法不一样/不确定对错" aria-pressed="false">与答案解法不一样/不确定对错</button></div>
   </div>
   <div class="ex-prompt"><p>已知 <span class="math-tex">$f(x)$</span> 在 <span class="math-tex">$x = 0$</span> 处可导，且 <span class="math-tex">$f(0) = 0, f'(0) = -4$</span>，求 <span class="math-tex">$\lim_{x \to 0} \frac{f(1 - \cos 2x)}{x^2}$</span>。</p></div>
   
@@ -2243,7 +2272,7 @@ th { background: var(--surface-soft); font-weight: 600; }
     </div>
     <div class="image-answer-placeholder" hidden>
       <div class="image-placeholder-badge">答案在图片上 · ERR-09-再做一题</div>
-      <div class="image-placeholder-hint">本题已留空占位，完成后请随 HTML 截图一并发送本题的手写 / 图片答案。</div>
+      <div class="image-placeholder-hint">本题已留空占位，完成后请随 HTML 截图一并发送本题的手写 / 图片答案；也可以先在纸上标好题号，待全部练习完成后统一拍一张总的照片一并发送。</div>
     </div>
   </div>
   <div class="ex-folds">
@@ -2268,7 +2297,7 @@ th { background: var(--surface-soft); font-weight: 600; }
       <span class="pill pill-subtle">变式复做</span>
       
     </div>
-    <div class="eval-group" role="group" aria-label="作答自评"><button type="button" class="eval-btn" data-eval="独立做对" aria-pressed="false">独立做对</button><button type="button" class="eval-btn" data-eval="看提示做对" aria-pressed="false">看提示做对</button><button type="button" class="eval-btn" data-eval="提示后无思路" aria-pressed="false">提示后无思路</button><button type="button" class="eval-btn" data-eval="做错" aria-pressed="false">做错</button></div>
+    <div class="eval-group" role="group" aria-label="作答自评"><button type="button" class="eval-btn" data-eval="独立做对" aria-pressed="false">独立做对</button><button type="button" class="eval-btn" data-eval="看提示做对" aria-pressed="false">看提示做对</button><button type="button" class="eval-btn" data-eval="提示后无思路" aria-pressed="false">提示后无思路</button><button type="button" class="eval-btn" data-eval="做错" aria-pressed="false">做错</button><button type="button" class="eval-btn" data-eval="与答案解法不一样/不确定对错" aria-pressed="false">与答案解法不一样/不确定对错</button></div>
   </div>
   <div class="ex-prompt"><p>设摆线 <span class="math-tex">$\begin{cases} x = a(t - \sin t) \\ y = a(1 - \cos t) \end{cases}$</span>（<span class="math-tex">$a&gt;0$</span>），求 <span class="math-tex">$\left.\frac{d^2y}{dx^2}\right|_{t=\frac{\pi}{2}}$</span>。</p></div>
   
@@ -2293,7 +2322,7 @@ th { background: var(--surface-soft); font-weight: 600; }
     </div>
     <div class="image-answer-placeholder" hidden>
       <div class="image-placeholder-badge">答案在图片上 · ERR-10-再做一题</div>
-      <div class="image-placeholder-hint">本题已留空占位，完成后请随 HTML 截图一并发送本题的手写 / 图片答案。</div>
+      <div class="image-placeholder-hint">本题已留空占位，完成后请随 HTML 截图一并发送本题的手写 / 图片答案；也可以先在纸上标好题号，待全部练习完成后统一拍一张总的照片一并发送。</div>
     </div>
   </div>
   <div class="ex-folds">
@@ -2314,7 +2343,7 @@ th { background: var(--surface-soft); font-weight: 600; }
       <span class="pill pill-subtle">变式复做</span>
       
     </div>
-    <div class="eval-group" role="group" aria-label="作答自评"><button type="button" class="eval-btn" data-eval="独立做对" aria-pressed="false">独立做对</button><button type="button" class="eval-btn" data-eval="看提示做对" aria-pressed="false">看提示做对</button><button type="button" class="eval-btn" data-eval="提示后无思路" aria-pressed="false">提示后无思路</button><button type="button" class="eval-btn" data-eval="做错" aria-pressed="false">做错</button></div>
+    <div class="eval-group" role="group" aria-label="作答自评"><button type="button" class="eval-btn" data-eval="独立做对" aria-pressed="false">独立做对</button><button type="button" class="eval-btn" data-eval="看提示做对" aria-pressed="false">看提示做对</button><button type="button" class="eval-btn" data-eval="提示后无思路" aria-pressed="false">提示后无思路</button><button type="button" class="eval-btn" data-eval="做错" aria-pressed="false">做错</button><button type="button" class="eval-btn" data-eval="与答案解法不一样/不确定对错" aria-pressed="false">与答案解法不一样/不确定对错</button></div>
   </div>
   <div class="ex-prompt"><p>求心形线 <span class="math-tex">$r = 1 + \cos\theta$</span> 上对应于 <span class="math-tex">$\theta = \frac{\pi}{2}$</span> 处的直角坐标切线方程。</p></div>
   
@@ -2339,7 +2368,7 @@ th { background: var(--surface-soft); font-weight: 600; }
     </div>
     <div class="image-answer-placeholder" hidden>
       <div class="image-placeholder-badge">答案在图片上 · ERR-11-再做一题</div>
-      <div class="image-placeholder-hint">本题已留空占位，完成后请随 HTML 截图一并发送本题的手写 / 图片答案。</div>
+      <div class="image-placeholder-hint">本题已留空占位，完成后请随 HTML 截图一并发送本题的手写 / 图片答案；也可以先在纸上标好题号，待全部练习完成后统一拍一张总的照片一并发送。</div>
     </div>
   </div>
   <div class="ex-folds">
@@ -2360,7 +2389,7 @@ th { background: var(--surface-soft); font-weight: 600; }
       <span class="pill pill-subtle">变式复做</span>
       
     </div>
-    <div class="eval-group" role="group" aria-label="作答自评"><button type="button" class="eval-btn" data-eval="独立做对" aria-pressed="false">独立做对</button><button type="button" class="eval-btn" data-eval="看提示做对" aria-pressed="false">看提示做对</button><button type="button" class="eval-btn" data-eval="提示后无思路" aria-pressed="false">提示后无思路</button><button type="button" class="eval-btn" data-eval="做错" aria-pressed="false">做错</button></div>
+    <div class="eval-group" role="group" aria-label="作答自评"><button type="button" class="eval-btn" data-eval="独立做对" aria-pressed="false">独立做对</button><button type="button" class="eval-btn" data-eval="看提示做对" aria-pressed="false">看提示做对</button><button type="button" class="eval-btn" data-eval="提示后无思路" aria-pressed="false">提示后无思路</button><button type="button" class="eval-btn" data-eval="做错" aria-pressed="false">做错</button><button type="button" class="eval-btn" data-eval="与答案解法不一样/不确定对错" aria-pressed="false">与答案解法不一样/不确定对错</button></div>
   </div>
   <div class="ex-prompt"><p>设 <span class="math-tex">$g(x) = \frac{1}{x^2 - 1}$</span>，求 <span class="math-tex">$g^{(n)}(x)$</span> 并代入 <span class="math-tex">$n=1, 2$</span> 核对符号。</p></div>
   
@@ -2385,7 +2414,7 @@ th { background: var(--surface-soft); font-weight: 600; }
     </div>
     <div class="image-answer-placeholder" hidden>
       <div class="image-placeholder-badge">答案在图片上 · ERR-12-再做一题</div>
-      <div class="image-placeholder-hint">本题已留空占位，完成后请随 HTML 截图一并发送本题的手写 / 图片答案。</div>
+      <div class="image-placeholder-hint">本题已留空占位，完成后请随 HTML 截图一并发送本题的手写 / 图片答案；也可以先在纸上标好题号，待全部练习完成后统一拍一张总的照片一并发送。</div>
     </div>
   </div>
   <div class="ex-folds">
@@ -2409,7 +2438,7 @@ th { background: var(--surface-soft); font-weight: 600; }
       <span class="pill pill-subtle">变式复做</span>
       
     </div>
-    <div class="eval-group" role="group" aria-label="作答自评"><button type="button" class="eval-btn" data-eval="独立做对" aria-pressed="false">独立做对</button><button type="button" class="eval-btn" data-eval="看提示做对" aria-pressed="false">看提示做对</button><button type="button" class="eval-btn" data-eval="提示后无思路" aria-pressed="false">提示后无思路</button><button type="button" class="eval-btn" data-eval="做错" aria-pressed="false">做错</button></div>
+    <div class="eval-group" role="group" aria-label="作答自评"><button type="button" class="eval-btn" data-eval="独立做对" aria-pressed="false">独立做对</button><button type="button" class="eval-btn" data-eval="看提示做对" aria-pressed="false">看提示做对</button><button type="button" class="eval-btn" data-eval="提示后无思路" aria-pressed="false">提示后无思路</button><button type="button" class="eval-btn" data-eval="做错" aria-pressed="false">做错</button><button type="button" class="eval-btn" data-eval="与答案解法不一样/不确定对错" aria-pressed="false">与答案解法不一样/不确定对错</button></div>
   </div>
   <div class="ex-prompt"><p>设 <span class="math-tex">$g(x)$</span> 在 <span class="math-tex">$x=0$</span> 处可导，且 <span class="math-tex">$\lim_{x\to 0}\frac{e^{2x} - 1 + g(x)}{x^2} = 1$</span>，求 <span class="math-tex">$g(0)$</span> 与 <span class="math-tex">$g'(0)$</span>。</p></div>
   
@@ -2434,7 +2463,7 @@ th { background: var(--surface-soft); font-weight: 600; }
     </div>
     <div class="image-answer-placeholder" hidden>
       <div class="image-placeholder-badge">答案在图片上 · ERR-13-再做一题</div>
-      <div class="image-placeholder-hint">本题已留空占位，完成后请随 HTML 截图一并发送本题的手写 / 图片答案。</div>
+      <div class="image-placeholder-hint">本题已留空占位，完成后请随 HTML 截图一并发送本题的手写 / 图片答案；也可以先在纸上标好题号，待全部练习完成后统一拍一张总的照片一并发送。</div>
     </div>
   </div>
   <div class="ex-folds">
@@ -2457,7 +2486,7 @@ th { background: var(--surface-soft); font-weight: 600; }
       <span class="pill pill-subtle">变式复做</span>
       
     </div>
-    <div class="eval-group" role="group" aria-label="作答自评"><button type="button" class="eval-btn" data-eval="独立做对" aria-pressed="false">独立做对</button><button type="button" class="eval-btn" data-eval="看提示做对" aria-pressed="false">看提示做对</button><button type="button" class="eval-btn" data-eval="提示后无思路" aria-pressed="false">提示后无思路</button><button type="button" class="eval-btn" data-eval="做错" aria-pressed="false">做错</button></div>
+    <div class="eval-group" role="group" aria-label="作答自评"><button type="button" class="eval-btn" data-eval="独立做对" aria-pressed="false">独立做对</button><button type="button" class="eval-btn" data-eval="看提示做对" aria-pressed="false">看提示做对</button><button type="button" class="eval-btn" data-eval="提示后无思路" aria-pressed="false">提示后无思路</button><button type="button" class="eval-btn" data-eval="做错" aria-pressed="false">做错</button><button type="button" class="eval-btn" data-eval="与答案解法不一样/不确定对错" aria-pressed="false">与答案解法不一样/不确定对错</button></div>
   </div>
   <div class="ex-prompt"><p>计算极限（先化简分母再用一次洛必达）：<span class="math-tex">$$\lim_{x \to 0} \frac{\int_0^{\sin x} \arctan(t^2)\,dt}{x^2 \ln(1+x)}$$</span></p></div>
   
@@ -2482,7 +2511,7 @@ th { background: var(--surface-soft); font-weight: 600; }
     </div>
     <div class="image-answer-placeholder" hidden>
       <div class="image-placeholder-badge">答案在图片上 · ERR-14-再做一题</div>
-      <div class="image-placeholder-hint">本题已留空占位，完成后请随 HTML 截图一并发送本题的手写 / 图片答案。</div>
+      <div class="image-placeholder-hint">本题已留空占位，完成后请随 HTML 截图一并发送本题的手写 / 图片答案；也可以先在纸上标好题号，待全部练习完成后统一拍一张总的照片一并发送。</div>
     </div>
   </div>
   <div class="ex-folds">
@@ -2506,7 +2535,7 @@ th { background: var(--surface-soft); font-weight: 600; }
       <span class="pill pill-subtle">变式复做</span>
       
     </div>
-    <div class="eval-group" role="group" aria-label="作答自评"><button type="button" class="eval-btn" data-eval="独立做对" aria-pressed="false">独立做对</button><button type="button" class="eval-btn" data-eval="看提示做对" aria-pressed="false">看提示做对</button><button type="button" class="eval-btn" data-eval="提示后无思路" aria-pressed="false">提示后无思路</button><button type="button" class="eval-btn" data-eval="做错" aria-pressed="false">做错</button></div>
+    <div class="eval-group" role="group" aria-label="作答自评"><button type="button" class="eval-btn" data-eval="独立做对" aria-pressed="false">独立做对</button><button type="button" class="eval-btn" data-eval="看提示做对" aria-pressed="false">看提示做对</button><button type="button" class="eval-btn" data-eval="提示后无思路" aria-pressed="false">提示后无思路</button><button type="button" class="eval-btn" data-eval="做错" aria-pressed="false">做错</button><button type="button" class="eval-btn" data-eval="与答案解法不一样/不确定对错" aria-pressed="false">与答案解法不一样/不确定对错</button></div>
   </div>
   <div class="ex-prompt"><p>计算极限：<span class="math-tex">$$\lim_{x \to 0} \frac{\sqrt[3]{1+3x} - \sqrt{1+2x}}{x^2}$$</span></p></div>
   
@@ -2531,7 +2560,7 @@ th { background: var(--surface-soft); font-weight: 600; }
     </div>
     <div class="image-answer-placeholder" hidden>
       <div class="image-placeholder-badge">答案在图片上 · ERR-15-再做一题</div>
-      <div class="image-placeholder-hint">本题已留空占位，完成后请随 HTML 截图一并发送本题的手写 / 图片答案。</div>
+      <div class="image-placeholder-hint">本题已留空占位，完成后请随 HTML 截图一并发送本题的手写 / 图片答案；也可以先在纸上标好题号，待全部练习完成后统一拍一张总的照片一并发送。</div>
     </div>
   </div>
   <div class="ex-folds">
@@ -2557,7 +2586,7 @@ th { background: var(--surface-soft); font-weight: 600; }
       <span class="pill pill-subtle">变式复做</span>
       
     </div>
-    <div class="eval-group" role="group" aria-label="作答自评"><button type="button" class="eval-btn" data-eval="独立做对" aria-pressed="false">独立做对</button><button type="button" class="eval-btn" data-eval="看提示做对" aria-pressed="false">看提示做对</button><button type="button" class="eval-btn" data-eval="提示后无思路" aria-pressed="false">提示后无思路</button><button type="button" class="eval-btn" data-eval="做错" aria-pressed="false">做错</button></div>
+    <div class="eval-group" role="group" aria-label="作答自评"><button type="button" class="eval-btn" data-eval="独立做对" aria-pressed="false">独立做对</button><button type="button" class="eval-btn" data-eval="看提示做对" aria-pressed="false">看提示做对</button><button type="button" class="eval-btn" data-eval="提示后无思路" aria-pressed="false">提示后无思路</button><button type="button" class="eval-btn" data-eval="做错" aria-pressed="false">做错</button><button type="button" class="eval-btn" data-eval="与答案解法不一样/不确定对错" aria-pressed="false">与答案解法不一样/不确定对错</button></div>
   </div>
   <div class="ex-prompt"><p>已知 <span class="math-tex">$\lim_{x \to 0} \frac{\ln(1+ax) - bx + \frac{1}{2}x^2}{x - \sin x} = c$</span>（<span class="math-tex">$c$</span> 为有限常数），求 <span class="math-tex">$a, b, c$</span> 的值。</p></div>
   
@@ -2582,7 +2611,7 @@ th { background: var(--surface-soft); font-weight: 600; }
     </div>
     <div class="image-answer-placeholder" hidden>
       <div class="image-placeholder-badge">答案在图片上 · ERR-16-再做一题</div>
-      <div class="image-placeholder-hint">本题已留空占位，完成后请随 HTML 截图一并发送本题的手写 / 图片答案。</div>
+      <div class="image-placeholder-hint">本题已留空占位，完成后请随 HTML 截图一并发送本题的手写 / 图片答案；也可以先在纸上标好题号，待全部练习完成后统一拍一张总的照片一并发送。</div>
     </div>
   </div>
   <div class="ex-folds">
@@ -2607,7 +2636,7 @@ th { background: var(--surface-soft); font-weight: 600; }
       <span class="pill pill-subtle">变式复做</span>
       
     </div>
-    <div class="eval-group" role="group" aria-label="作答自评"><button type="button" class="eval-btn" data-eval="独立做对" aria-pressed="false">独立做对</button><button type="button" class="eval-btn" data-eval="看提示做对" aria-pressed="false">看提示做对</button><button type="button" class="eval-btn" data-eval="提示后无思路" aria-pressed="false">提示后无思路</button><button type="button" class="eval-btn" data-eval="做错" aria-pressed="false">做错</button></div>
+    <div class="eval-group" role="group" aria-label="作答自评"><button type="button" class="eval-btn" data-eval="独立做对" aria-pressed="false">独立做对</button><button type="button" class="eval-btn" data-eval="看提示做对" aria-pressed="false">看提示做对</button><button type="button" class="eval-btn" data-eval="提示后无思路" aria-pressed="false">提示后无思路</button><button type="button" class="eval-btn" data-eval="做错" aria-pressed="false">做错</button><button type="button" class="eval-btn" data-eval="与答案解法不一样/不确定对错" aria-pressed="false">与答案解法不一样/不确定对错</button></div>
   </div>
   <div class="ex-prompt"><p>求函数 <span class="math-tex">$g(x) = \sqrt{4x^2 - 4x + 5} + 2x$</span> 在 <span class="math-tex">$x \to +\infty$</span> 与 <span class="math-tex">$x \to -\infty$</span> 两侧的全部渐近线。</p></div>
   
@@ -2632,7 +2661,7 @@ th { background: var(--surface-soft); font-weight: 600; }
     </div>
     <div class="image-answer-placeholder" hidden>
       <div class="image-placeholder-badge">答案在图片上 · ERR-17-再做一题</div>
-      <div class="image-placeholder-hint">本题已留空占位，完成后请随 HTML 截图一并发送本题的手写 / 图片答案。</div>
+      <div class="image-placeholder-hint">本题已留空占位，完成后请随 HTML 截图一并发送本题的手写 / 图片答案；也可以先在纸上标好题号，待全部练习完成后统一拍一张总的照片一并发送。</div>
     </div>
   </div>
   <div class="ex-folds">
@@ -2656,7 +2685,7 @@ th { background: var(--surface-soft); font-weight: 600; }
       <span class="pill pill-subtle">变式复做</span>
       
     </div>
-    <div class="eval-group" role="group" aria-label="作答自评"><button type="button" class="eval-btn" data-eval="独立做对" aria-pressed="false">独立做对</button><button type="button" class="eval-btn" data-eval="看提示做对" aria-pressed="false">看提示做对</button><button type="button" class="eval-btn" data-eval="提示后无思路" aria-pressed="false">提示后无思路</button><button type="button" class="eval-btn" data-eval="做错" aria-pressed="false">做错</button></div>
+    <div class="eval-group" role="group" aria-label="作答自评"><button type="button" class="eval-btn" data-eval="独立做对" aria-pressed="false">独立做对</button><button type="button" class="eval-btn" data-eval="看提示做对" aria-pressed="false">看提示做对</button><button type="button" class="eval-btn" data-eval="提示后无思路" aria-pressed="false">提示后无思路</button><button type="button" class="eval-btn" data-eval="做错" aria-pressed="false">做错</button><button type="button" class="eval-btn" data-eval="与答案解法不一样/不确定对错" aria-pressed="false">与答案解法不一样/不确定对错</button></div>
   </div>
   <div class="ex-prompt"><p>求曲线 <span class="math-tex">$y = e^x$</span> 上曲率最大的点坐标及最大曲率 <span class="math-tex">$K_{\max}$</span>。</p></div>
   
@@ -2681,7 +2710,7 @@ th { background: var(--surface-soft); font-weight: 600; }
     </div>
     <div class="image-answer-placeholder" hidden>
       <div class="image-placeholder-badge">答案在图片上 · ERR-18-再做一题</div>
-      <div class="image-placeholder-hint">本题已留空占位，完成后请随 HTML 截图一并发送本题的手写 / 图片答案。</div>
+      <div class="image-placeholder-hint">本题已留空占位，完成后请随 HTML 截图一并发送本题的手写 / 图片答案；也可以先在纸上标好题号，待全部练习完成后统一拍一张总的照片一并发送。</div>
     </div>
   </div>
   <div class="ex-folds">
@@ -2706,7 +2735,7 @@ th { background: var(--surface-soft); font-weight: 600; }
       <span class="pill pill-subtle">变式复做</span>
       
     </div>
-    <div class="eval-group" role="group" aria-label="作答自评"><button type="button" class="eval-btn" data-eval="独立做对" aria-pressed="false">独立做对</button><button type="button" class="eval-btn" data-eval="看提示做对" aria-pressed="false">看提示做对</button><button type="button" class="eval-btn" data-eval="提示后无思路" aria-pressed="false">提示后无思路</button><button type="button" class="eval-btn" data-eval="做错" aria-pressed="false">做错</button></div>
+    <div class="eval-group" role="group" aria-label="作答自评"><button type="button" class="eval-btn" data-eval="独立做对" aria-pressed="false">独立做对</button><button type="button" class="eval-btn" data-eval="看提示做对" aria-pressed="false">看提示做对</button><button type="button" class="eval-btn" data-eval="提示后无思路" aria-pressed="false">提示后无思路</button><button type="button" class="eval-btn" data-eval="做错" aria-pressed="false">做错</button><button type="button" class="eval-btn" data-eval="与答案解法不一样/不确定对错" aria-pressed="false">与答案解法不一样/不确定对错</button></div>
   </div>
   <div class="ex-prompt"><p>设 <span class="math-tex">$f(x) = \frac{x^2 + 1}{x} = x + \frac{1}{x}$</span>，求其全部渐近线、单调区间与极值，以及极小值点处的曲率圆方程。</p></div>
   
@@ -2731,7 +2760,7 @@ th { background: var(--surface-soft); font-weight: 600; }
     </div>
     <div class="image-answer-placeholder" hidden>
       <div class="image-placeholder-badge">答案在图片上 · ERR-19-再做一题</div>
-      <div class="image-placeholder-hint">本题已留空占位，完成后请随 HTML 截图一并发送本题的手写 / 图片答案。</div>
+      <div class="image-placeholder-hint">本题已留空占位，完成后请随 HTML 截图一并发送本题的手写 / 图片答案；也可以先在纸上标好题号，待全部练习完成后统一拍一张总的照片一并发送。</div>
     </div>
   </div>
   <div class="ex-folds">
@@ -2759,7 +2788,7 @@ th { background: var(--surface-soft); font-weight: 600; }
       <span class="pill pill-subtle">变式复做</span>
       
     </div>
-    <div class="eval-group" role="group" aria-label="作答自评"><button type="button" class="eval-btn" data-eval="独立做对" aria-pressed="false">独立做对</button><button type="button" class="eval-btn" data-eval="看提示做对" aria-pressed="false">看提示做对</button><button type="button" class="eval-btn" data-eval="提示后无思路" aria-pressed="false">提示后无思路</button><button type="button" class="eval-btn" data-eval="做错" aria-pressed="false">做错</button></div>
+    <div class="eval-group" role="group" aria-label="作答自评"><button type="button" class="eval-btn" data-eval="独立做对" aria-pressed="false">独立做对</button><button type="button" class="eval-btn" data-eval="看提示做对" aria-pressed="false">看提示做对</button><button type="button" class="eval-btn" data-eval="提示后无思路" aria-pressed="false">提示后无思路</button><button type="button" class="eval-btn" data-eval="做错" aria-pressed="false">做错</button><button type="button" class="eval-btn" data-eval="与答案解法不一样/不确定对错" aria-pressed="false">与答案解法不一样/不确定对错</button></div>
   </div>
   <div class="ex-prompt"><p>计算不定积分：<span class="math-tex">$\displaystyle\int \left(\frac{3x^2 + 5}{x^2 + 9} + \tan^2 x\right)dx$</span>。</p></div>
   
@@ -2784,7 +2813,7 @@ th { background: var(--surface-soft); font-weight: 600; }
     </div>
     <div class="image-answer-placeholder" hidden>
       <div class="image-placeholder-badge">答案在图片上 · ERR-20-再做一题</div>
-      <div class="image-placeholder-hint">本题已留空占位，完成后请随 HTML 截图一并发送本题的手写 / 图片答案。</div>
+      <div class="image-placeholder-hint">本题已留空占位，完成后请随 HTML 截图一并发送本题的手写 / 图片答案；也可以先在纸上标好题号，待全部练习完成后统一拍一张总的照片一并发送。</div>
     </div>
   </div>
   <div class="ex-folds">
@@ -2814,7 +2843,7 @@ th { background: var(--surface-soft); font-weight: 600; }
       <span class="pill pill-subtle">变式复做</span>
       
     </div>
-    <div class="eval-group" role="group" aria-label="作答自评"><button type="button" class="eval-btn" data-eval="独立做对" aria-pressed="false">独立做对</button><button type="button" class="eval-btn" data-eval="看提示做对" aria-pressed="false">看提示做对</button><button type="button" class="eval-btn" data-eval="提示后无思路" aria-pressed="false">提示后无思路</button><button type="button" class="eval-btn" data-eval="做错" aria-pressed="false">做错</button></div>
+    <div class="eval-group" role="group" aria-label="作答自评"><button type="button" class="eval-btn" data-eval="独立做对" aria-pressed="false">独立做对</button><button type="button" class="eval-btn" data-eval="看提示做对" aria-pressed="false">看提示做对</button><button type="button" class="eval-btn" data-eval="提示后无思路" aria-pressed="false">提示后无思路</button><button type="button" class="eval-btn" data-eval="做错" aria-pressed="false">做错</button><button type="button" class="eval-btn" data-eval="与答案解法不一样/不确定对错" aria-pressed="false">与答案解法不一样/不确定对错</button></div>
   </div>
   <div class="ex-prompt"><p>对照辨析计算两道积分：(1) <span class="math-tex">$\displaystyle\int \frac{3x^2}{1 + x^3}\,dx$</span>；(2) <span class="math-tex">$\displaystyle\int \frac{3x^2}{1 + x^6}\,dx$</span>。</p></div>
   
@@ -2839,7 +2868,7 @@ th { background: var(--surface-soft); font-weight: 600; }
     </div>
     <div class="image-answer-placeholder" hidden>
       <div class="image-placeholder-badge">答案在图片上 · ERR-21-再做一题</div>
-      <div class="image-placeholder-hint">本题已留空占位，完成后请随 HTML 截图一并发送本题的手写 / 图片答案。</div>
+      <div class="image-placeholder-hint">本题已留空占位，完成后请随 HTML 截图一并发送本题的手写 / 图片答案；也可以先在纸上标好题号，待全部练习完成后统一拍一张总的照片一并发送。</div>
     </div>
   </div>
   <div class="ex-folds">
@@ -2863,7 +2892,7 @@ th { background: var(--surface-soft); font-weight: 600; }
       <span class="pill pill-subtle">变式复做</span>
       
     </div>
-    <div class="eval-group" role="group" aria-label="作答自评"><button type="button" class="eval-btn" data-eval="独立做对" aria-pressed="false">独立做对</button><button type="button" class="eval-btn" data-eval="看提示做对" aria-pressed="false">看提示做对</button><button type="button" class="eval-btn" data-eval="提示后无思路" aria-pressed="false">提示后无思路</button><button type="button" class="eval-btn" data-eval="做错" aria-pressed="false">做错</button></div>
+    <div class="eval-group" role="group" aria-label="作答自评"><button type="button" class="eval-btn" data-eval="独立做对" aria-pressed="false">独立做对</button><button type="button" class="eval-btn" data-eval="看提示做对" aria-pressed="false">看提示做对</button><button type="button" class="eval-btn" data-eval="提示后无思路" aria-pressed="false">提示后无思路</button><button type="button" class="eval-btn" data-eval="做错" aria-pressed="false">做错</button><button type="button" class="eval-btn" data-eval="与答案解法不一样/不确定对错" aria-pressed="false">与答案解法不一样/不确定对错</button></div>
   </div>
   <div class="ex-prompt"><p>已知 <span class="math-tex">$g(x)$</span> 在 <span class="math-tex">$(-\infty,+\infty)$</span> 上可导，<span class="math-tex">$g(0)=3$</span>，且 <span class="math-tex">$g'(x) = \begin{cases} \dfrac{2e^x}{1+e^x}, &amp; x \le 0 \\[4pt] \dfrac{1}{1+x^2}, &amp; x &gt; 0 \end{cases}$</span>，求 <span class="math-tex">$g(x)$</span> 及 <span class="math-tex">$g(1)$</span>。</p></div>
   
@@ -2888,7 +2917,7 @@ th { background: var(--surface-soft); font-weight: 600; }
     </div>
     <div class="image-answer-placeholder" hidden>
       <div class="image-placeholder-badge">答案在图片上 · ERR-22-再做一题</div>
-      <div class="image-placeholder-hint">本题已留空占位，完成后请随 HTML 截图一并发送本题的手写 / 图片答案。</div>
+      <div class="image-placeholder-hint">本题已留空占位，完成后请随 HTML 截图一并发送本题的手写 / 图片答案；也可以先在纸上标好题号，待全部练习完成后统一拍一张总的照片一并发送。</div>
     </div>
   </div>
   <div class="ex-folds">
@@ -2914,7 +2943,7 @@ th { background: var(--surface-soft); font-weight: 600; }
       <span class="pill pill-subtle">变式复做</span>
       
     </div>
-    <div class="eval-group" role="group" aria-label="作答自评"><button type="button" class="eval-btn" data-eval="独立做对" aria-pressed="false">独立做对</button><button type="button" class="eval-btn" data-eval="看提示做对" aria-pressed="false">看提示做对</button><button type="button" class="eval-btn" data-eval="提示后无思路" aria-pressed="false">提示后无思路</button><button type="button" class="eval-btn" data-eval="做错" aria-pressed="false">做错</button></div>
+    <div class="eval-group" role="group" aria-label="作答自评"><button type="button" class="eval-btn" data-eval="独立做对" aria-pressed="false">独立做对</button><button type="button" class="eval-btn" data-eval="看提示做对" aria-pressed="false">看提示做对</button><button type="button" class="eval-btn" data-eval="提示后无思路" aria-pressed="false">提示后无思路</button><button type="button" class="eval-btn" data-eval="做错" aria-pressed="false">做错</button><button type="button" class="eval-btn" data-eval="与答案解法不一样/不确定对错" aria-pressed="false">与答案解法不一样/不确定对错</button></div>
   </div>
   <div class="ex-prompt"><p>求不定积分 <span class="math-tex">$\displaystyle\int \frac{dx}{(x^2+1)^2}$</span>。</p></div>
   
@@ -2939,7 +2968,7 @@ th { background: var(--surface-soft); font-weight: 600; }
     </div>
     <div class="image-answer-placeholder" hidden>
       <div class="image-placeholder-badge">答案在图片上 · ERR-23-再做一题</div>
-      <div class="image-placeholder-hint">本题已留空占位，完成后请随 HTML 截图一并发送本题的手写 / 图片答案。</div>
+      <div class="image-placeholder-hint">本题已留空占位，完成后请随 HTML 截图一并发送本题的手写 / 图片答案；也可以先在纸上标好题号，待全部练习完成后统一拍一张总的照片一并发送。</div>
     </div>
   </div>
   <div class="ex-folds">
@@ -2967,7 +2996,7 @@ th { background: var(--surface-soft); font-weight: 600; }
       <span class="pill pill-subtle">变式复做</span>
       
     </div>
-    <div class="eval-group" role="group" aria-label="作答自评"><button type="button" class="eval-btn" data-eval="独立做对" aria-pressed="false">独立做对</button><button type="button" class="eval-btn" data-eval="看提示做对" aria-pressed="false">看提示做对</button><button type="button" class="eval-btn" data-eval="提示后无思路" aria-pressed="false">提示后无思路</button><button type="button" class="eval-btn" data-eval="做错" aria-pressed="false">做错</button></div>
+    <div class="eval-group" role="group" aria-label="作答自评"><button type="button" class="eval-btn" data-eval="独立做对" aria-pressed="false">独立做对</button><button type="button" class="eval-btn" data-eval="看提示做对" aria-pressed="false">看提示做对</button><button type="button" class="eval-btn" data-eval="提示后无思路" aria-pressed="false">提示后无思路</button><button type="button" class="eval-btn" data-eval="做错" aria-pressed="false">做错</button><button type="button" class="eval-btn" data-eval="与答案解法不一样/不确定对错" aria-pressed="false">与答案解法不一样/不确定对错</button></div>
   </div>
   <div class="ex-prompt"><p>求不定积分 <span class="math-tex">$\displaystyle\int \frac{\arccos\sqrt{x}}{\sqrt{1-x}}\,dx$</span>。</p></div>
   
@@ -2992,7 +3021,7 @@ th { background: var(--surface-soft); font-weight: 600; }
     </div>
     <div class="image-answer-placeholder" hidden>
       <div class="image-placeholder-badge">答案在图片上 · ERR-24-再做一题</div>
-      <div class="image-placeholder-hint">本题已留空占位，完成后请随 HTML 截图一并发送本题的手写 / 图片答案。</div>
+      <div class="image-placeholder-hint">本题已留空占位，完成后请随 HTML 截图一并发送本题的手写 / 图片答案；也可以先在纸上标好题号，待全部练习完成后统一拍一张总的照片一并发送。</div>
     </div>
   </div>
   <div class="ex-folds">
@@ -3021,7 +3050,7 @@ th { background: var(--surface-soft); font-weight: 600; }
       <span class="pill pill-subtle">变式复做</span>
       
     </div>
-    <div class="eval-group" role="group" aria-label="作答自评"><button type="button" class="eval-btn" data-eval="独立做对" aria-pressed="false">独立做对</button><button type="button" class="eval-btn" data-eval="看提示做对" aria-pressed="false">看提示做对</button><button type="button" class="eval-btn" data-eval="提示后无思路" aria-pressed="false">提示后无思路</button><button type="button" class="eval-btn" data-eval="做错" aria-pressed="false">做错</button></div>
+    <div class="eval-group" role="group" aria-label="作答自评"><button type="button" class="eval-btn" data-eval="独立做对" aria-pressed="false">独立做对</button><button type="button" class="eval-btn" data-eval="看提示做对" aria-pressed="false">看提示做对</button><button type="button" class="eval-btn" data-eval="提示后无思路" aria-pressed="false">提示后无思路</button><button type="button" class="eval-btn" data-eval="做错" aria-pressed="false">做错</button><button type="button" class="eval-btn" data-eval="与答案解法不一样/不确定对错" aria-pressed="false">与答案解法不一样/不确定对错</button></div>
   </div>
   <div class="ex-prompt"><p>设 <span class="math-tex">$g(\ln x) = \dfrac{\ln(1+2x)}{x}$</span>，求 <span class="math-tex">$\displaystyle\int g(x)\,dx$</span>。</p></div>
   
@@ -3046,7 +3075,7 @@ th { background: var(--surface-soft); font-weight: 600; }
     </div>
     <div class="image-answer-placeholder" hidden>
       <div class="image-placeholder-badge">答案在图片上 · ERR-25-再做一题</div>
-      <div class="image-placeholder-hint">本题已留空占位，完成后请随 HTML 截图一并发送本题的手写 / 图片答案。</div>
+      <div class="image-placeholder-hint">本题已留空占位，完成后请随 HTML 截图一并发送本题的手写 / 图片答案；也可以先在纸上标好题号，待全部练习完成后统一拍一张总的照片一并发送。</div>
     </div>
   </div>
   <div class="ex-folds">
@@ -3078,7 +3107,7 @@ th { background: var(--surface-soft); font-weight: 600; }
       <span class="pill pill-subtle">变式复做</span>
       
     </div>
-    <div class="eval-group" role="group" aria-label="作答自评"><button type="button" class="eval-btn" data-eval="独立做对" aria-pressed="false">独立做对</button><button type="button" class="eval-btn" data-eval="看提示做对" aria-pressed="false">看提示做对</button><button type="button" class="eval-btn" data-eval="提示后无思路" aria-pressed="false">提示后无思路</button><button type="button" class="eval-btn" data-eval="做错" aria-pressed="false">做错</button></div>
+    <div class="eval-group" role="group" aria-label="作答自评"><button type="button" class="eval-btn" data-eval="独立做对" aria-pressed="false">独立做对</button><button type="button" class="eval-btn" data-eval="看提示做对" aria-pressed="false">看提示做对</button><button type="button" class="eval-btn" data-eval="提示后无思路" aria-pressed="false">提示后无思路</button><button type="button" class="eval-btn" data-eval="做错" aria-pressed="false">做错</button><button type="button" class="eval-btn" data-eval="与答案解法不一样/不确定对错" aria-pressed="false">与答案解法不一样/不确定对错</button></div>
   </div>
   <div class="ex-prompt"><p>求不定积分 <span class="math-tex">$\displaystyle\int \frac{dx}{\sqrt{4-x^2} - x}$</span>。</p></div>
   
@@ -3103,7 +3132,7 @@ th { background: var(--surface-soft); font-weight: 600; }
     </div>
     <div class="image-answer-placeholder" hidden>
       <div class="image-placeholder-badge">答案在图片上 · ERR-26-再做一题</div>
-      <div class="image-placeholder-hint">本题已留空占位，完成后请随 HTML 截图一并发送本题的手写 / 图片答案。</div>
+      <div class="image-placeholder-hint">本题已留空占位，完成后请随 HTML 截图一并发送本题的手写 / 图片答案；也可以先在纸上标好题号，待全部练习完成后统一拍一张总的照片一并发送。</div>
     </div>
   </div>
   <div class="ex-folds">
@@ -3139,7 +3168,7 @@ th { background: var(--surface-soft); font-weight: 600; }
       <span class="pill pill-subtle">变式复做</span>
       
     </div>
-    <div class="eval-group" role="group" aria-label="作答自评"><button type="button" class="eval-btn" data-eval="独立做对" aria-pressed="false">独立做对</button><button type="button" class="eval-btn" data-eval="看提示做对" aria-pressed="false">看提示做对</button><button type="button" class="eval-btn" data-eval="提示后无思路" aria-pressed="false">提示后无思路</button><button type="button" class="eval-btn" data-eval="做错" aria-pressed="false">做错</button></div>
+    <div class="eval-group" role="group" aria-label="作答自评"><button type="button" class="eval-btn" data-eval="独立做对" aria-pressed="false">独立做对</button><button type="button" class="eval-btn" data-eval="看提示做对" aria-pressed="false">看提示做对</button><button type="button" class="eval-btn" data-eval="提示后无思路" aria-pressed="false">提示后无思路</button><button type="button" class="eval-btn" data-eval="做错" aria-pressed="false">做错</button><button type="button" class="eval-btn" data-eval="与答案解法不一样/不确定对错" aria-pressed="false">与答案解法不一样/不确定对错</button></div>
   </div>
   <div class="ex-prompt"><p>不做三角代换，直接拆项计算 <span class="math-tex">$\displaystyle\int \frac{2+3x}{\sqrt{4-9x^2}}\,dx$</span>。</p></div>
   
@@ -3164,7 +3193,7 @@ th { background: var(--surface-soft); font-weight: 600; }
     </div>
     <div class="image-answer-placeholder" hidden>
       <div class="image-placeholder-badge">答案在图片上 · ERR-27-再做一题</div>
-      <div class="image-placeholder-hint">本题已留空占位，完成后请随 HTML 截图一并发送本题的手写 / 图片答案。</div>
+      <div class="image-placeholder-hint">本题已留空占位，完成后请随 HTML 截图一并发送本题的手写 / 图片答案；也可以先在纸上标好题号，待全部练习完成后统一拍一张总的照片一并发送。</div>
     </div>
   </div>
   <div class="ex-folds">
@@ -3197,7 +3226,7 @@ th { background: var(--surface-soft); font-weight: 600; }
       <span class="pill pill-subtle">变式复做</span>
       
     </div>
-    <div class="eval-group" role="group" aria-label="作答自评"><button type="button" class="eval-btn" data-eval="独立做对" aria-pressed="false">独立做对</button><button type="button" class="eval-btn" data-eval="看提示做对" aria-pressed="false">看提示做对</button><button type="button" class="eval-btn" data-eval="提示后无思路" aria-pressed="false">提示后无思路</button><button type="button" class="eval-btn" data-eval="做错" aria-pressed="false">做错</button></div>
+    <div class="eval-group" role="group" aria-label="作答自评"><button type="button" class="eval-btn" data-eval="独立做对" aria-pressed="false">独立做对</button><button type="button" class="eval-btn" data-eval="看提示做对" aria-pressed="false">看提示做对</button><button type="button" class="eval-btn" data-eval="提示后无思路" aria-pressed="false">提示后无思路</button><button type="button" class="eval-btn" data-eval="做错" aria-pressed="false">做错</button><button type="button" class="eval-btn" data-eval="与答案解法不一样/不确定对错" aria-pressed="false">与答案解法不一样/不确定对错</button></div>
   </div>
   <div class="ex-prompt"><p>求函数 <span class="math-tex">$h(x) = \displaystyle\int_1^x \frac{2t-4}{t^2-4t+5}\,dt$</span> 在闭区间 <span class="math-tex">$[1, 3]$</span> 上的最大值和最小值。</p></div>
   
@@ -3222,7 +3251,7 @@ th { background: var(--surface-soft); font-weight: 600; }
     </div>
     <div class="image-answer-placeholder" hidden>
       <div class="image-placeholder-badge">答案在图片上 · ERR-28-再做一题</div>
-      <div class="image-placeholder-hint">本题已留空占位，完成后请随 HTML 截图一并发送本题的手写 / 图片答案。</div>
+      <div class="image-placeholder-hint">本题已留空占位，完成后请随 HTML 截图一并发送本题的手写 / 图片答案；也可以先在纸上标好题号，待全部练习完成后统一拍一张总的照片一并发送。</div>
     </div>
   </div>
   <div class="ex-folds">
@@ -3248,7 +3277,7 @@ th { background: var(--surface-soft); font-weight: 600; }
       <span class="pill pill-subtle">变式复做</span>
       
     </div>
-    <div class="eval-group" role="group" aria-label="作答自评"><button type="button" class="eval-btn" data-eval="独立做对" aria-pressed="false">独立做对</button><button type="button" class="eval-btn" data-eval="看提示做对" aria-pressed="false">看提示做对</button><button type="button" class="eval-btn" data-eval="提示后无思路" aria-pressed="false">提示后无思路</button><button type="button" class="eval-btn" data-eval="做错" aria-pressed="false">做错</button></div>
+    <div class="eval-group" role="group" aria-label="作答自评"><button type="button" class="eval-btn" data-eval="独立做对" aria-pressed="false">独立做对</button><button type="button" class="eval-btn" data-eval="看提示做对" aria-pressed="false">看提示做对</button><button type="button" class="eval-btn" data-eval="提示后无思路" aria-pressed="false">提示后无思路</button><button type="button" class="eval-btn" data-eval="做错" aria-pressed="false">做错</button><button type="button" class="eval-btn" data-eval="与答案解法不一样/不确定对错" aria-pressed="false">与答案解法不一样/不确定对错</button></div>
   </div>
   <div class="ex-prompt"><p>将 <span class="math-tex">$G(x) = \displaystyle\int_0^x f(x-t)\,dt$</span> 换元化为不含内层 <span class="math-tex">$x$</span> 的标准变限积分，并求 <span class="math-tex">$G'(x)$</span>。</p></div>
   
@@ -3273,7 +3302,7 @@ th { background: var(--surface-soft); font-weight: 600; }
     </div>
     <div class="image-answer-placeholder" hidden>
       <div class="image-placeholder-badge">答案在图片上 · ERR-29-再做一题</div>
-      <div class="image-placeholder-hint">本题已留空占位，完成后请随 HTML 截图一并发送本题的手写 / 图片答案。</div>
+      <div class="image-placeholder-hint">本题已留空占位，完成后请随 HTML 截图一并发送本题的手写 / 图片答案；也可以先在纸上标好题号，待全部练习完成后统一拍一张总的照片一并发送。</div>
     </div>
   </div>
   <div class="ex-folds">
@@ -3301,7 +3330,7 @@ th { background: var(--surface-soft); font-weight: 600; }
       <span class="pill pill-subtle">变式复做</span>
       
     </div>
-    <div class="eval-group" role="group" aria-label="作答自评"><button type="button" class="eval-btn" data-eval="独立做对" aria-pressed="false">独立做对</button><button type="button" class="eval-btn" data-eval="看提示做对" aria-pressed="false">看提示做对</button><button type="button" class="eval-btn" data-eval="提示后无思路" aria-pressed="false">提示后无思路</button><button type="button" class="eval-btn" data-eval="做错" aria-pressed="false">做错</button></div>
+    <div class="eval-group" role="group" aria-label="作答自评"><button type="button" class="eval-btn" data-eval="独立做对" aria-pressed="false">独立做对</button><button type="button" class="eval-btn" data-eval="看提示做对" aria-pressed="false">看提示做对</button><button type="button" class="eval-btn" data-eval="提示后无思路" aria-pressed="false">提示后无思路</button><button type="button" class="eval-btn" data-eval="做错" aria-pressed="false">做错</button><button type="button" class="eval-btn" data-eval="与答案解法不一样/不确定对错" aria-pressed="false">与答案解法不一样/不确定对错</button></div>
   </div>
   <div class="ex-prompt"><p>设 <span class="math-tex">$f(x)$</span> 在 <span class="math-tex">$x=0$</span> 的某邻域内可导，<span class="math-tex">$f(0)=0,\; f'(0)=3$</span>，不用第二次洛必达，求 <span class="math-tex">$\displaystyle\lim_{x\to 0}\frac{\int_0^{x^2} f(t)\,dt}{x^4}$</span>。</p></div>
   
@@ -3326,7 +3355,7 @@ th { background: var(--surface-soft); font-weight: 600; }
     </div>
     <div class="image-answer-placeholder" hidden>
       <div class="image-placeholder-badge">答案在图片上 · ERR-30-再做一题</div>
-      <div class="image-placeholder-hint">本题已留空占位，完成后请随 HTML 截图一并发送本题的手写 / 图片答案。</div>
+      <div class="image-placeholder-hint">本题已留空占位，完成后请随 HTML 截图一并发送本题的手写 / 图片答案；也可以先在纸上标好题号，待全部练习完成后统一拍一张总的照片一并发送。</div>
     </div>
   </div>
   <div class="ex-folds">
@@ -3337,7 +3366,7 @@ th { background: var(--surface-soft); font-weight: 600; }
 </ol></div></details>
   </div>
 </article>
-</article><article class="card err-card" data-err-id="ERR-31" data-type="区间再现选法未触发 + 三角导数化简失误" data-sim="false" data-default-mastery="未掌握" data-search="err-31 错题 31：正切换元后未对 [0, π/4] 直接区间再现——绕路分部且把 sec²x 误当 cos²x 区间再现选法未触发 + 三角导数化简失误 k21 定积分正切换元与区间再现双连击 d013 综合 m1（2026-12-29，华工期末与竞赛经典同源题） 计算定积分：$\displaystyle\int_0^1 \frac{\ln(1 + x)}{1 + x^2}\,dx$。 第一步令 $x=\tan t$ 正确化出 $\int_0^{\pi/4}\ln(1+\tan t)\,dt$；但第二步没有对区间 $[0,\frac{\pi}{4}]$ 直接做区间再现 $u=\frac{\pi}{4}-t$，而是绕路分部积分，且求 $(\ln(1+\tan x))&#x27;$ 时把 $\frac{\sec^2 x}{1+\tan x}$ 错算成 $\frac{\cos x}{\sin x+\cos x}$（把 $\sec^2 x = \frac{1}{\cos^2 x}$ 误当 $\cos^2 x$），随后又套用 $t=\frac{\pi}{2}-x$ 导致积分区间偏离到 $[\frac{\pi}{4},\frac{\pi}{2}]$ 无法合并。 对 $\int_0^{\pi/4}\ln(1+\tan t)\,dt$ 未直接用 $u=\frac{\pi}{4}-t$，转而分部并写错 $(\ln(1+\tan x))&#x27;=\frac{\cos x}{\sin x+\cos x}$，后续换元又错用 $\frac{\pi}{2}-x$ 而非 $a+b-x=\frac{\pi}{4}-x$。 只熟悉 $[0,\pi]$ 和 $[0,\frac{\pi}{2}]$ 上的区间再现，对 $[0,\frac{\pi}{4}]$ 配合 $\tan(\frac{\pi}{4}-u)=\frac{1-\tan u}{1+\tan u}$ 这一压轴套路缺乏条件反射；同时快速化简 $\sec^2 x$ 时出现倒数混淆。 一见到 $\int_0^{\pi/4}\ln(1+\tan t)\,dt$ 立刻停手别分部：区间再现永远取 $u = a + b - t = \frac{\pi}{4} - t$ ，套恒等式 $1 + \tan(\frac{\pi}{4}-u) = \frac{2}{1+\tan u}$ 拆对数即得 $2i = \frac{\pi}{4}\ln 2$。 1. 正切代换 + 换限 ：令 $x=\tan t$，$dx=\sec^2 t\,dt$；$x:0\to 1$ 对应 $t:0\to\frac{\pi}{4}$： $$i = \int_0^{\frac{\pi}{4}} \frac{\ln(1+\tan t)}{\sec^2 t}\cdot\sec^2 t\,dt = \int_0^{\frac{\pi}{4}} \ln(1+\tan t)\,dt$$ 2. 对 $[0,\frac{\pi}{4}]$ 做区间再现 ：令 $u = \frac{\pi}{4} - t$，利用 $\tan(\frac{\pi}{4}-u)=\frac{1-\tan u}{1+\tan u}$ 得： $$1 + \tan\left(\frac{\pi}{4}-u\right) = 1 + \frac{1-\tan u}{1+\tan u} = \frac{2}{1+\tan u}$$ 3. 拆对数并移项 ： $$i = \int_0^{\frac{\pi}{4}} \ln\frac{2}{1+\tan u}\,du = \int_0^{\frac{\pi}{4}} \ln 2\,du - i = \frac{\pi}{4}\ln 2 - i$$ 4. 故 $2i = \frac{\pi}{4}\ln 2 \implies i = \dfrac{\pi}{8}\ln 2$。"><div class="kp-top"><div class="kp-title-wrap"><span class="badge-id">ERR-31</span><span class="pill">区间再现选法未触发 + 三角导数化简失误</span><span class="pill pill-subtle">K21 定积分正切换元与区间再现双连击</span><h2>错题 31：正切换元后未对 [0, π/4] 直接区间再现——绕路分部且把 sec²x 误当 cos²x</h2></div><div class="state-group" role="group" aria-label="掌握状态"><button type="button" class="state-btn" data-mastery="未掌握" aria-pressed="false">未掌握</button><button type="button" class="state-btn" data-mastery="巩固中" aria-pressed="false">巩固中</button><button type="button" class="state-btn" data-mastery="已掌握" aria-pressed="false">已掌握</button></div></div><div class="kp-body"><div class="kv"><span class="k">原题出处</span><div class="v muted">D013 综合 M1（2026-12-29，华工期末与竞赛经典同源题）</div></div><div class="kv"><span class="k">原题</span><div class="v"><p>计算定积分：<span class="math-tex">$\displaystyle\int_0^1 \frac{\ln(1 + x)}{1 + x^2}\,dx$</span>。</p></div></div><div class="kv"><span class="k">作答原貌</span><div class="v"><p>第一步令 <span class="math-tex">$x=\tan t$</span> 正确化出 <span class="math-tex">$\int_0^{\pi/4}\ln(1+\tan t)\,dt$</span>；但第二步没有对区间 <span class="math-tex">$[0,\frac{\pi}{4}]$</span> 直接做区间再现 <span class="math-tex">$u=\frac{\pi}{4}-t$</span>，而是绕路分部积分，且求 <span class="math-tex">$(\ln(1+\tan x))'$</span> 时把 <span class="math-tex">$\frac{\sec^2 x}{1+\tan x}$</span> 错算成 <span class="math-tex">$\frac{\cos x}{\sin x+\cos x}$</span>（把 <span class="math-tex">$\sec^2 x = \frac{1}{\cos^2 x}$</span> 误当 <span class="math-tex">$\cos^2 x$</span>），随后又套用 <span class="math-tex">$t=\frac{\pi}{2}-x$</span> 导致积分区间偏离到 <span class="math-tex">$[\frac{\pi}{4},\frac{\pi}{2}]$</span> 无法合并。</p></div></div><div class="kv"><span class="k">具体错步</span><div class="v warn-text"><p>对 <span class="math-tex">$\int_0^{\pi/4}\ln(1+\tan t)\,dt$</span> 未直接用 <span class="math-tex">$u=\frac{\pi}{4}-t$</span>，转而分部并写错 <span class="math-tex">$(\ln(1+\tan x))'=\frac{\cos x}{\sin x+\cos x}$</span>，后续换元又错用 <span class="math-tex">$\frac{\pi}{2}-x$</span> 而非 <span class="math-tex">$a+b-x=\frac{\pi}{4}-x$</span>。</p></div></div><div class="kv"><span class="k">错因分析</span><div class="v"><p>只熟悉 <span class="math-tex">$[0,\pi]$</span> 和 <span class="math-tex">$[0,\frac{\pi}{2}]$</span> 上的区间再现，对 <span class="math-tex">$[0,\frac{\pi}{4}]$</span> 配合 <span class="math-tex">$\tan(\frac{\pi}{4}-u)=\frac{1-\tan u}{1+\tan u}$</span> 这一压轴套路缺乏条件反射；同时快速化简 <span class="math-tex">$\sec^2 x$</span> 时出现倒数混淆。</p></div></div><div class="kv"><span class="k">正确第一步</span><div class="v"><p>一见到 <span class="math-tex">$\int_0^{\pi/4}\ln(1+\tan t)\,dt$</span> 立刻停手别分部：区间再现永远取 <strong><span class="math-tex">$u = a + b - t = \frac{\pi}{4} - t$</span></strong>，套恒等式 <span class="math-tex">$1 + \tan(\frac{\pi}{4}-u) = \frac{2}{1+\tan u}$</span> 拆对数即得 <span class="math-tex">$2I = \frac{\pi}{4}\ln 2$</span>。</p></div></div><div class="kv"><span class="k">完整订正</span><div class="v"><ol>
+</article><article class="card err-card" data-err-id="ERR-31" data-type="区间再现选法未触发 + 三角导数化简失误" data-sim="false" data-default-mastery="巩固中" data-search="err-31 错题 31：正切换元后未对 [0, π/4] 直接区间再现——绕路分部且把 sec²x 误当 cos²x 区间再现选法未触发 + 三角导数化简失误 k21 定积分正切换元与区间再现双连击 d013 综合 m1（2026-12-29，华工期末与竞赛经典同源题） 计算定积分：$\displaystyle\int_0^1 \frac{\ln(1 + x)}{1 + x^2}\,dx$。 第一步令 $x=\tan t$ 正确化出 $\int_0^{\pi/4}\ln(1+\tan t)\,dt$；但第二步没有对区间 $[0,\frac{\pi}{4}]$ 直接做区间再现 $u=\frac{\pi}{4}-t$，而是绕路分部积分，且求 $(\ln(1+\tan x))&#x27;$ 时把 $\frac{\sec^2 x}{1+\tan x}$ 错算成 $\frac{\cos x}{\sin x+\cos x}$（把 $\sec^2 x = \frac{1}{\cos^2 x}$ 误当 $\cos^2 x$），随后又套用 $t=\frac{\pi}{2}-x$ 导致积分区间偏离到 $[\frac{\pi}{4},\frac{\pi}{2}]$ 无法合并。 对 $\int_0^{\pi/4}\ln(1+\tan t)\,dt$ 未直接用 $u=\frac{\pi}{4}-t$，转而分部并写错 $(\ln(1+\tan x))&#x27;=\frac{\cos x}{\sin x+\cos x}$，后续换元又错用 $\frac{\pi}{2}-x$ 而非 $a+b-x=\frac{\pi}{4}-x$。 只熟悉 $[0,\pi]$ 和 $[0,\frac{\pi}{2}]$ 上的区间再现，对 $[0,\frac{\pi}{4}]$ 配合 $\tan(\frac{\pi}{4}-u)=\frac{1-\tan u}{1+\tan u}$ 这一压轴套路缺乏条件反射；同时快速化简 $\sec^2 x$ 时出现倒数混淆。 一见到 $\int_0^{\pi/4}\ln(1+\tan t)\,dt$ 立刻停手别分部：区间再现永远取 $u = a + b - t = \frac{\pi}{4} - t$ ，套恒等式 $1 + \tan(\frac{\pi}{4}-u) = \frac{2}{1+\tan u}$ 拆对数即得 $2i = \frac{\pi}{4}\ln 2$。 1. 正切代换 + 换限 ：令 $x=\tan t$，$dx=\sec^2 t\,dt$；$x:0\to 1$ 对应 $t:0\to\frac{\pi}{4}$： $$i = \int_0^{\frac{\pi}{4}} \frac{\ln(1+\tan t)}{\sec^2 t}\cdot\sec^2 t\,dt = \int_0^{\frac{\pi}{4}} \ln(1+\tan t)\,dt$$ 2. 对 $[0,\frac{\pi}{4}]$ 做区间再现 ：令 $u = \frac{\pi}{4} - t$，利用 $\tan(\frac{\pi}{4}-u)=\frac{1-\tan u}{1+\tan u}$ 得： $$1 + \tan\left(\frac{\pi}{4}-u\right) = 1 + \frac{1-\tan u}{1+\tan u} = \frac{2}{1+\tan u}$$ 3. 拆对数并移项 ： $$i = \int_0^{\frac{\pi}{4}} \ln\frac{2}{1+\tan u}\,du = \int_0^{\frac{\pi}{4}} \ln 2\,du - i = \frac{\pi}{4}\ln 2 - i$$ 4. 故 $2i = \frac{\pi}{4}\ln 2 \implies i = \dfrac{\pi}{8}\ln 2$。"><div class="kp-top"><div class="kp-title-wrap"><span class="badge-id">ERR-31</span><span class="pill">区间再现选法未触发 + 三角导数化简失误</span><span class="pill pill-subtle">K21 定积分正切换元与区间再现双连击</span><h2>错题 31：正切换元后未对 [0, π/4] 直接区间再现——绕路分部且把 sec²x 误当 cos²x</h2></div><div class="state-group" role="group" aria-label="掌握状态"><button type="button" class="state-btn" data-mastery="未掌握" aria-pressed="false">未掌握</button><button type="button" class="state-btn" data-mastery="巩固中" aria-pressed="false">巩固中</button><button type="button" class="state-btn" data-mastery="已掌握" aria-pressed="false">已掌握</button></div></div><div class="kp-body"><div class="kv"><span class="k">原题出处</span><div class="v muted">D013 综合 M1（2026-12-29，华工期末与竞赛经典同源题）</div></div><div class="kv"><span class="k">原题</span><div class="v"><p>计算定积分：<span class="math-tex">$\displaystyle\int_0^1 \frac{\ln(1 + x)}{1 + x^2}\,dx$</span>。</p></div></div><div class="kv"><span class="k">作答原貌</span><div class="v"><p>第一步令 <span class="math-tex">$x=\tan t$</span> 正确化出 <span class="math-tex">$\int_0^{\pi/4}\ln(1+\tan t)\,dt$</span>；但第二步没有对区间 <span class="math-tex">$[0,\frac{\pi}{4}]$</span> 直接做区间再现 <span class="math-tex">$u=\frac{\pi}{4}-t$</span>，而是绕路分部积分，且求 <span class="math-tex">$(\ln(1+\tan x))'$</span> 时把 <span class="math-tex">$\frac{\sec^2 x}{1+\tan x}$</span> 错算成 <span class="math-tex">$\frac{\cos x}{\sin x+\cos x}$</span>（把 <span class="math-tex">$\sec^2 x = \frac{1}{\cos^2 x}$</span> 误当 <span class="math-tex">$\cos^2 x$</span>），随后又套用 <span class="math-tex">$t=\frac{\pi}{2}-x$</span> 导致积分区间偏离到 <span class="math-tex">$[\frac{\pi}{4},\frac{\pi}{2}]$</span> 无法合并。</p></div></div><div class="kv"><span class="k">具体错步</span><div class="v warn-text"><p>对 <span class="math-tex">$\int_0^{\pi/4}\ln(1+\tan t)\,dt$</span> 未直接用 <span class="math-tex">$u=\frac{\pi}{4}-t$</span>，转而分部并写错 <span class="math-tex">$(\ln(1+\tan x))'=\frac{\cos x}{\sin x+\cos x}$</span>，后续换元又错用 <span class="math-tex">$\frac{\pi}{2}-x$</span> 而非 <span class="math-tex">$a+b-x=\frac{\pi}{4}-x$</span>。</p></div></div><div class="kv"><span class="k">错因分析</span><div class="v"><p>只熟悉 <span class="math-tex">$[0,\pi]$</span> 和 <span class="math-tex">$[0,\frac{\pi}{2}]$</span> 上的区间再现，对 <span class="math-tex">$[0,\frac{\pi}{4}]$</span> 配合 <span class="math-tex">$\tan(\frac{\pi}{4}-u)=\frac{1-\tan u}{1+\tan u}$</span> 这一压轴套路缺乏条件反射；同时快速化简 <span class="math-tex">$\sec^2 x$</span> 时出现倒数混淆。</p></div></div><div class="kv"><span class="k">正确第一步</span><div class="v"><p>一见到 <span class="math-tex">$\int_0^{\pi/4}\ln(1+\tan t)\,dt$</span> 立刻停手别分部：区间再现永远取 <strong><span class="math-tex">$u = a + b - t = \frac{\pi}{4} - t$</span></strong>，套恒等式 <span class="math-tex">$1 + \tan(\frac{\pi}{4}-u) = \frac{2}{1+\tan u}$</span> 拆对数即得 <span class="math-tex">$2I = \frac{\pi}{4}\ln 2$</span>。</p></div></div><div class="kv"><span class="k">完整订正</span><div class="v"><ol>
 <li><strong>正切代换 + 换限</strong>：令 <span class="math-tex">$x=\tan t$</span>，<span class="math-tex">$dx=\sec^2 t\,dt$</span>；<span class="math-tex">$x:0\to 1$</span> 对应 <span class="math-tex">$t:0\to\frac{\pi}{4}$</span>：</li>
 </ol>
 <div class="math-block">$$I = \int_0^{\frac{\pi}{4}} \frac{\ln(1+\tan t)}{\sec^2 t}\cdot\sec^2 t\,dt = \int_0^{\frac{\pi}{4}} \ln(1+\tan t)\,dt$$</div>
@@ -3360,7 +3389,7 @@ th { background: var(--surface-soft); font-weight: 600; }
       <span class="pill pill-subtle">变式复做</span>
       
     </div>
-    <div class="eval-group" role="group" aria-label="作答自评"><button type="button" class="eval-btn" data-eval="独立做对" aria-pressed="false">独立做对</button><button type="button" class="eval-btn" data-eval="看提示做对" aria-pressed="false">看提示做对</button><button type="button" class="eval-btn" data-eval="提示后无思路" aria-pressed="false">提示后无思路</button><button type="button" class="eval-btn" data-eval="做错" aria-pressed="false">做错</button></div>
+    <div class="eval-group" role="group" aria-label="作答自评"><button type="button" class="eval-btn" data-eval="独立做对" aria-pressed="false">独立做对</button><button type="button" class="eval-btn" data-eval="看提示做对" aria-pressed="false">看提示做对</button><button type="button" class="eval-btn" data-eval="提示后无思路" aria-pressed="false">提示后无思路</button><button type="button" class="eval-btn" data-eval="做错" aria-pressed="false">做错</button><button type="button" class="eval-btn" data-eval="与答案解法不一样/不确定对错" aria-pressed="false">与答案解法不一样/不确定对错</button></div>
   </div>
   <div class="ex-prompt"><p>计算定积分：<span class="math-tex">$\displaystyle\int_0^{\frac{\pi}{4}} \ln(1 + \tan x)\,dx$</span>（不许使用分部积分，直接用区间再现三步秒杀）。</p></div>
   
@@ -3385,7 +3414,7 @@ th { background: var(--surface-soft); font-weight: 600; }
     </div>
     <div class="image-answer-placeholder" hidden>
       <div class="image-placeholder-badge">答案在图片上 · ERR-31-再做一题</div>
-      <div class="image-placeholder-hint">本题已留空占位，完成后请随 HTML 截图一并发送本题的手写 / 图片答案。</div>
+      <div class="image-placeholder-hint">本题已留空占位，完成后请随 HTML 截图一并发送本题的手写 / 图片答案；也可以先在纸上标好题号，待全部练习完成后统一拍一张总的照片一并发送。</div>
     </div>
   </div>
   <div class="ex-folds">
@@ -3397,7 +3426,7 @@ th { background: var(--surface-soft); font-weight: 600; }
 </ol></div></details>
   </div>
 </article>
-</article><article class="card err-card" data-err-id="ERR-32" data-type="2I 相加后漏除以 2" data-sim="false" data-default-mastery="未掌握" data-search="err-32 错题 32：区间再现对称秒杀公式漏除以 2——把 2i = b-a 直接当成 i 2i 相加后漏除以 2 k21 区间再现轮换对称定积分 d013 u2 快检 qc2-2（2026-12-29，区间再现轮换对称秒杀） 计算 $\displaystyle\int_0^{\frac{\pi}{2}} \frac{\sqrt{\sin x}}{\sqrt{\sin x} + \sqrt{\cos x}}\,dx$。 3 秒快检选了 a（$\frac{\pi}{2}$），把两式相加后的区间长度 $2i = \frac{\pi}{2}$ 直接当成了原积分 $i$，漏掉了最后一步除以 2。 套用对称模型得出 $\int_0^{\pi/2} 1\,dx = \frac{\pi}{2}$ 后直接选答案，忘记左边是 $i + i = 2i$。 追求 3 秒速算时把“区间长度 $b-a$”和“区间长度的一半 $\frac{b-a}{2}$”记混，未在脑中显式补出“$2i = \dots \rightarrow i = \text{一半}$”。 凡用区间再现把原式与换元式相加， 左手先写 $2i =$ ；遇 $\int_a^b \frac{f(x)}{f(x)+f(a+b-x)}dx$ 直接背“ 区间长度的一半 $\frac{b-a}{2}$”。 1. 令 $t = \frac{\pi}{2} - x$，分子变为 $\sqrt{\cos t}$，分母不变： $$i = \int_0^{\frac{\pi}{2}} \frac{\sqrt{\cos t}}{\sqrt{\sin t} + \sqrt{\cos t}}\,dt$$ 2. 两式相加得 $2i$ （不是 $i$）： $$2i = \int_0^{\frac{\pi}{2}} \frac{\sqrt{\sin x} + \sqrt{\cos x}}{\sqrt{\sin x} + \sqrt{\cos x}}\,dx = \int_0^{\frac{\pi}{2}} 1\,dx = \frac{\pi}{2}$$ 3. 两边同除以 2：$i = \dfrac{\pi}{4}$。"><div class="kp-top"><div class="kp-title-wrap"><span class="badge-id">ERR-32</span><span class="pill">2I 相加后漏除以 2</span><span class="pill pill-subtle">K21 区间再现轮换对称定积分</span><h2>错题 32：区间再现对称秒杀公式漏除以 2——把 2I = b-a 直接当成 I</h2></div><div class="state-group" role="group" aria-label="掌握状态"><button type="button" class="state-btn" data-mastery="未掌握" aria-pressed="false">未掌握</button><button type="button" class="state-btn" data-mastery="巩固中" aria-pressed="false">巩固中</button><button type="button" class="state-btn" data-mastery="已掌握" aria-pressed="false">已掌握</button></div></div><div class="kp-body"><div class="kv"><span class="k">原题出处</span><div class="v muted">D013 U2 快检 QC2-2（2026-12-29，区间再现轮换对称秒杀）</div></div><div class="kv"><span class="k">原题</span><div class="v"><p>计算 <span class="math-tex">$\displaystyle\int_0^{\frac{\pi}{2}} \frac{\sqrt{\sin x}}{\sqrt{\sin x} + \sqrt{\cos x}}\,dx$</span>。</p></div></div><div class="kv"><span class="k">作答原貌</span><div class="v"><p>3 秒快检选了 A（<span class="math-tex">$\frac{\pi}{2}$</span>），把两式相加后的区间长度 <span class="math-tex">$2I = \frac{\pi}{2}$</span> 直接当成了原积分 <span class="math-tex">$I$</span>，漏掉了最后一步除以 2。</p></div></div><div class="kv"><span class="k">具体错步</span><div class="v warn-text"><p>套用对称模型得出 <span class="math-tex">$\int_0^{\pi/2} 1\,dx = \frac{\pi}{2}$</span> 后直接选答案，忘记左边是 <span class="math-tex">$I + I = 2I$</span>。</p></div></div><div class="kv"><span class="k">错因分析</span><div class="v"><p>追求 3 秒速算时把“区间长度 <span class="math-tex">$b-a$</span>”和“区间长度的一半 <span class="math-tex">$\frac{b-a}{2}$</span>”记混，未在脑中显式补出“<span class="math-tex">$2I = \dots \Rightarrow I = \text{一半}$</span>”。</p></div></div><div class="kv"><span class="k">正确第一步</span><div class="v"><p>凡用区间再现把原式与换元式相加，<strong>左手先写 <span class="math-tex">$2I =$</span></strong>；遇 <span class="math-tex">$\int_a^b \frac{f(x)}{f(x)+f(a+b-x)}dx$</span> 直接背“<strong>区间长度的一半</strong> <span class="math-tex">$\frac{b-a}{2}$</span>”。</p></div></div><div class="kv"><span class="k">完整订正</span><div class="v"><ol>
+</article><article class="card err-card" data-err-id="ERR-32" data-type="2I 相加后漏除以 2" data-sim="false" data-default-mastery="巩固中" data-search="err-32 错题 32：区间再现对称秒杀公式漏除以 2——把 2i = b-a 直接当成 i 2i 相加后漏除以 2 k21 区间再现轮换对称定积分 d013 u2 快检 qc2-2（2026-12-29，区间再现轮换对称秒杀） 计算 $\displaystyle\int_0^{\frac{\pi}{2}} \frac{\sqrt{\sin x}}{\sqrt{\sin x} + \sqrt{\cos x}}\,dx$。 3 秒快检选了 a（$\frac{\pi}{2}$），把两式相加后的区间长度 $2i = \frac{\pi}{2}$ 直接当成了原积分 $i$，漏掉了最后一步除以 2。 套用对称模型得出 $\int_0^{\pi/2} 1\,dx = \frac{\pi}{2}$ 后直接选答案，忘记左边是 $i + i = 2i$。 追求 3 秒速算时把“区间长度 $b-a$”和“区间长度的一半 $\frac{b-a}{2}$”记混，未在脑中显式补出“$2i = \dots \rightarrow i = \text{一半}$”。 凡用区间再现把原式与换元式相加， 左手先写 $2i =$ ；遇 $\int_a^b \frac{f(x)}{f(x)+f(a+b-x)}dx$ 直接背“ 区间长度的一半 $\frac{b-a}{2}$”。 1. 令 $t = \frac{\pi}{2} - x$，分子变为 $\sqrt{\cos t}$，分母不变： $$i = \int_0^{\frac{\pi}{2}} \frac{\sqrt{\cos t}}{\sqrt{\sin t} + \sqrt{\cos t}}\,dt$$ 2. 两式相加得 $2i$ （不是 $i$）： $$2i = \int_0^{\frac{\pi}{2}} \frac{\sqrt{\sin x} + \sqrt{\cos x}}{\sqrt{\sin x} + \sqrt{\cos x}}\,dx = \int_0^{\frac{\pi}{2}} 1\,dx = \frac{\pi}{2}$$ 3. 两边同除以 2：$i = \dfrac{\pi}{4}$。"><div class="kp-top"><div class="kp-title-wrap"><span class="badge-id">ERR-32</span><span class="pill">2I 相加后漏除以 2</span><span class="pill pill-subtle">K21 区间再现轮换对称定积分</span><h2>错题 32：区间再现对称秒杀公式漏除以 2——把 2I = b-a 直接当成 I</h2></div><div class="state-group" role="group" aria-label="掌握状态"><button type="button" class="state-btn" data-mastery="未掌握" aria-pressed="false">未掌握</button><button type="button" class="state-btn" data-mastery="巩固中" aria-pressed="false">巩固中</button><button type="button" class="state-btn" data-mastery="已掌握" aria-pressed="false">已掌握</button></div></div><div class="kp-body"><div class="kv"><span class="k">原题出处</span><div class="v muted">D013 U2 快检 QC2-2（2026-12-29，区间再现轮换对称秒杀）</div></div><div class="kv"><span class="k">原题</span><div class="v"><p>计算 <span class="math-tex">$\displaystyle\int_0^{\frac{\pi}{2}} \frac{\sqrt{\sin x}}{\sqrt{\sin x} + \sqrt{\cos x}}\,dx$</span>。</p></div></div><div class="kv"><span class="k">作答原貌</span><div class="v"><p>3 秒快检选了 A（<span class="math-tex">$\frac{\pi}{2}$</span>），把两式相加后的区间长度 <span class="math-tex">$2I = \frac{\pi}{2}$</span> 直接当成了原积分 <span class="math-tex">$I$</span>，漏掉了最后一步除以 2。</p></div></div><div class="kv"><span class="k">具体错步</span><div class="v warn-text"><p>套用对称模型得出 <span class="math-tex">$\int_0^{\pi/2} 1\,dx = \frac{\pi}{2}$</span> 后直接选答案，忘记左边是 <span class="math-tex">$I + I = 2I$</span>。</p></div></div><div class="kv"><span class="k">错因分析</span><div class="v"><p>追求 3 秒速算时把“区间长度 <span class="math-tex">$b-a$</span>”和“区间长度的一半 <span class="math-tex">$\frac{b-a}{2}$</span>”记混，未在脑中显式补出“<span class="math-tex">$2I = \dots \Rightarrow I = \text{一半}$</span>”。</p></div></div><div class="kv"><span class="k">正确第一步</span><div class="v"><p>凡用区间再现把原式与换元式相加，<strong>左手先写 <span class="math-tex">$2I =$</span></strong>；遇 <span class="math-tex">$\int_a^b \frac{f(x)}{f(x)+f(a+b-x)}dx$</span> 直接背“<strong>区间长度的一半</strong> <span class="math-tex">$\frac{b-a}{2}$</span>”。</p></div></div><div class="kv"><span class="k">完整订正</span><div class="v"><ol>
 <li>令 <span class="math-tex">$t = \frac{\pi}{2} - x$</span>，分子变为 <span class="math-tex">$\sqrt{\cos t}$</span>，分母不变：</li>
 </ol>
 <div class="math-block">$$I = \int_0^{\frac{\pi}{2}} \frac{\sqrt{\cos t}}{\sqrt{\sin t} + \sqrt{\cos t}}\,dt$$</div>
@@ -3416,7 +3445,7 @@ th { background: var(--surface-soft); font-weight: 600; }
       <span class="pill pill-subtle">变式复做</span>
       
     </div>
-    <div class="eval-group" role="group" aria-label="作答自评"><button type="button" class="eval-btn" data-eval="独立做对" aria-pressed="false">独立做对</button><button type="button" class="eval-btn" data-eval="看提示做对" aria-pressed="false">看提示做对</button><button type="button" class="eval-btn" data-eval="提示后无思路" aria-pressed="false">提示后无思路</button><button type="button" class="eval-btn" data-eval="做错" aria-pressed="false">做错</button></div>
+    <div class="eval-group" role="group" aria-label="作答自评"><button type="button" class="eval-btn" data-eval="独立做对" aria-pressed="false">独立做对</button><button type="button" class="eval-btn" data-eval="看提示做对" aria-pressed="false">看提示做对</button><button type="button" class="eval-btn" data-eval="提示后无思路" aria-pressed="false">提示后无思路</button><button type="button" class="eval-btn" data-eval="做错" aria-pressed="false">做错</button><button type="button" class="eval-btn" data-eval="与答案解法不一样/不确定对错" aria-pressed="false">与答案解法不一样/不确定对错</button></div>
   </div>
   <div class="ex-prompt"><p>3 秒口算：<span class="math-tex">$\displaystyle\int_1^3 \frac{\sqrt{x}}{\sqrt{x} + \sqrt{4 - x}}\,dx = \text{？}$</span></p></div>
   
@@ -3441,7 +3470,7 @@ th { background: var(--surface-soft); font-weight: 600; }
     </div>
     <div class="image-answer-placeholder" hidden>
       <div class="image-placeholder-badge">答案在图片上 · ERR-32-再做一题</div>
-      <div class="image-placeholder-hint">本题已留空占位，完成后请随 HTML 截图一并发送本题的手写 / 图片答案。</div>
+      <div class="image-placeholder-hint">本题已留空占位，完成后请随 HTML 截图一并发送本题的手写 / 图片答案；也可以先在纸上标好题号，待全部练习完成后统一拍一张总的照片一并发送。</div>
     </div>
   </div>
   <div class="ex-folds">
@@ -3452,6 +3481,168 @@ th { background: var(--surface-soft); font-weight: 600; }
 </ol></div></details>
   </div>
 </article>
+</article><article class="card err-card" data-err-id="ERR-33" data-type="两类 p-积分收敛条件混淆" data-sim="false" data-default-mastery="未掌握" data-search="err-33 错题 33：两类 p-积分收敛标尺记反——把瑕积分 p&lt;1 误用到无穷限 两类 p-积分收敛条件混淆 k21 两类反常积分 p-积分判别基准 d014 u1 快检 qc1-2（2026-12-30，无穷限 p-积分秒辨） 下列无穷限反常积分中，收敛的是：a. $\int_2^{+\infty}\frac{dx}{x}$；b. $\int_2^{+\infty}\frac{dx}{\sqrt{x}}$；c. $\int_2^{+\infty}\frac{dx}{x\sqrt{x}}$；d. $\int_2^{+\infty}\frac{dx}{\sqrt[3]{x^2}}$。 3 秒快检选了 b（$\int_2^{+\infty}\frac{dx}{\sqrt{x}}$，对应 $p=\frac{1}{2}&lt;1$），把瑕积分的收敛条件 $p&lt;1$ 错用到了无穷限反常积分上。 误以为 $p=\frac{1}{2}&lt;1$ 就能使无穷限积分 $\int_2^{+\infty}\frac{dx}{x^p}$ 收敛。 刚补学 5.6 反常积分时，无穷限（$p&gt;1$ 收敛）与瑕积分（$p&lt;1$ 收敛）两个相反的不等号尚未形成图像直觉。 先看积分区间是“无穷远”还是“有限瑕点”： 无穷远尾巴要压低，必须 $p&gt;1$ ； 瑕点尖峰要压瘦，必须 $p&lt;1$ ；$p=1$ 两头都发散。 1. 本题四项均为无穷限反常积分 $\int_2^{+\infty}\frac{dx}{x^p}$，收敛充要条件为 $p &gt; 1$ 。 2. 逐项核对指数：a 为 $p=1$（发散）；b 为 $p=\frac{1}{2}&lt;1$（发散）；c 为 $x\sqrt{x}=x^{\frac{3}{2}}$，$p=\frac{3}{2}&gt;1$（ 收敛 ）；d 为 $p=\frac{2}{3}&lt;1$（发散）。 3. 故选 c。"><div class="kp-top"><div class="kp-title-wrap"><span class="badge-id">ERR-33</span><span class="pill">两类 p-积分收敛条件混淆</span><span class="pill pill-subtle">K21 两类反常积分 p-积分判别基准</span><h2>错题 33：两类 p-积分收敛标尺记反——把瑕积分 p&lt;1 误用到无穷限</h2></div><div class="state-group" role="group" aria-label="掌握状态"><button type="button" class="state-btn" data-mastery="未掌握" aria-pressed="false">未掌握</button><button type="button" class="state-btn" data-mastery="巩固中" aria-pressed="false">巩固中</button><button type="button" class="state-btn" data-mastery="已掌握" aria-pressed="false">已掌握</button></div></div><div class="kp-body"><div class="kv"><span class="k">原题出处</span><div class="v muted">D014 U1 快检 QC1-2（2026-12-30，无穷限 p-积分秒辨）</div></div><div class="kv"><span class="k">原题</span><div class="v"><p>下列无穷限反常积分中，收敛的是：A. <span class="math-tex">$\int_2^{+\infty}\frac{dx}{x}$</span>；B. <span class="math-tex">$\int_2^{+\infty}\frac{dx}{\sqrt{x}}$</span>；C. <span class="math-tex">$\int_2^{+\infty}\frac{dx}{x\sqrt{x}}$</span>；D. <span class="math-tex">$\int_2^{+\infty}\frac{dx}{\sqrt[3]{x^2}}$</span>。</p></div></div><div class="kv"><span class="k">作答原貌</span><div class="v"><p>3 秒快检选了 B（<span class="math-tex">$\int_2^{+\infty}\frac{dx}{\sqrt{x}}$</span>，对应 <span class="math-tex">$p=\frac{1}{2}&lt;1$</span>），把瑕积分的收敛条件 <span class="math-tex">$p&lt;1$</span> 错用到了无穷限反常积分上。</p></div></div><div class="kv"><span class="k">具体错步</span><div class="v warn-text"><p>误以为 <span class="math-tex">$p=\frac{1}{2}&lt;1$</span> 就能使无穷限积分 <span class="math-tex">$\int_2^{+\infty}\frac{dx}{x^p}$</span> 收敛。</p></div></div><div class="kv"><span class="k">错因分析</span><div class="v"><p>刚补学 5.6 反常积分时，无穷限（<span class="math-tex">$p&gt;1$</span> 收敛）与瑕积分（<span class="math-tex">$p&lt;1$</span> 收敛）两个相反的不等号尚未形成图像直觉。</p></div></div><div class="kv"><span class="k">正确第一步</span><div class="v"><p>先看积分区间是“无穷远”还是“有限瑕点”：<strong>无穷远尾巴要压低，必须 <span class="math-tex">$p&gt;1$</span></strong>；<strong>瑕点尖峰要压瘦，必须 <span class="math-tex">$p&lt;1$</span></strong>；<span class="math-tex">$p=1$</span> 两头都发散。</p></div></div><div class="kv"><span class="k">完整订正</span><div class="v"><ol>
+<li>本题四项均为无穷限反常积分 <span class="math-tex">$\int_2^{+\infty}\frac{dx}{x^p}$</span>，收敛充要条件为 <strong><span class="math-tex">$p &gt; 1$</span></strong>。</li>
+<li>逐项核对指数：A 为 <span class="math-tex">$p=1$</span>（发散）；B 为 <span class="math-tex">$p=\frac{1}{2}&lt;1$</span>（发散）；C 为 <span class="math-tex">$x\sqrt{x}=x^{\frac{3}{2}}$</span>，<span class="math-tex">$p=\frac{3}{2}&gt;1$</span>（<strong>收敛</strong>）；D 为 <span class="math-tex">$p=\frac{2}{3}&lt;1$</span>（发散）。</li>
+<li>故选 C。</li>
+</ol></div></div><div class="kv"><span class="k">复做记录</span><div class="v redo-grid"><div class="redo-rows-list"><div class="redo-date-row" data-redo-date="2026-12-31"><span class="redo-date-label">2026-12-31</span><div class="redo-opts"><button type="button" class="redo-opt" data-date="2026-12-31" data-res="未复做" aria-pressed="false">未复做</button><button type="button" class="redo-opt" data-date="2026-12-31" data-res="独立做对" aria-pressed="false">独立做对</button><button type="button" class="redo-opt" data-date="2026-12-31" data-res="订正后做对" aria-pressed="false">订正后做对</button><button type="button" class="redo-opt" data-date="2026-12-31" data-res="未做对" aria-pressed="false">未做对</button></div></div><div class="redo-date-row" data-redo-date="2027-01-02"><span class="redo-date-label">2027-01-02</span><div class="redo-opts"><button type="button" class="redo-opt" data-date="2027-01-02" data-res="未复做" aria-pressed="false">未复做</button><button type="button" class="redo-opt" data-date="2027-01-02" data-res="独立做对" aria-pressed="false">独立做对</button><button type="button" class="redo-opt" data-date="2027-01-02" data-res="订正后做对" aria-pressed="false">订正后做对</button><button type="button" class="redo-opt" data-date="2027-01-02" data-res="未做对" aria-pressed="false">未做对</button></div></div></div><div class="redo-add-bar"><button type="button" class="btn-ghost redo-add-today-btn" data-add-redo-today>+ 记录今日复做</button></div></div></div></div><div class="subsection-title"><h3>再做一题</h3></div>
+<article class="exercise-card" data-ex-id="ERR-33-再做一题">
+  <div class="ex-head">
+    <div class="ex-title-wrap">
+      <span class="badge-id">ERR-33-再做一题</span>
+      <span class="pill">再做一题</span>
+      <span class="pill pill-subtle">变式复做</span>
+      
+    </div>
+    <div class="eval-group" role="group" aria-label="作答自评"><button type="button" class="eval-btn" data-eval="独立做对" aria-pressed="false">独立做对</button><button type="button" class="eval-btn" data-eval="看提示做对" aria-pressed="false">看提示做对</button><button type="button" class="eval-btn" data-eval="提示后无思路" aria-pressed="false">提示后无思路</button><button type="button" class="eval-btn" data-eval="做错" aria-pressed="false">做错</button><button type="button" class="eval-btn" data-eval="与答案解法不一样/不确定对错" aria-pressed="false">与答案解法不一样/不确定对错</button></div>
+  </div>
+  <div class="ex-prompt"><p>3 秒口答：<span class="math-tex">$\displaystyle\int_1^{+\infty}\frac{dx}{x^{3/4}}$</span> 与 <span class="math-tex">$\displaystyle\int_0^1\frac{dx}{x^{3/4}}$</span> 分别收敛还是发散？</p></div>
+  
+  
+  <div class="scratch-wrap">
+    <div class="answer-mode-bar" role="group" aria-label="作答方式">
+      <span class="answer-mode-label">作答方式：</span>
+      <button type="button" class="mode-btn active" data-mode="typst" aria-pressed="true">Typst 输入</button>
+      <button type="button" class="mode-btn" data-mode="latex" aria-pressed="false">LaTeX 输入</button>
+      <button type="button" class="mode-btn" data-mode="image" aria-pressed="false">答案在图片上</button>
+    </div>
+    <div class="typst-pane">
+      <div class="math-toolbar-wrap">
+        <button type="button" class="math-toolbar-toggle" aria-expanded="false">∑ 常用符号 ▾</button>
+        <div class="math-symbol-bar" role="toolbar" aria-label="快捷数学符号" hidden></div>
+      </div>
+      <textarea class="scratch-input" rows="3" placeholder="在这里写下作答与步骤（自动本地保存；输入 $$...$$ 或 $...$ 可直接写 Typst 公式并在下方实时预览）…"></textarea>
+      <div class="scratch-preview" hidden>
+        <div class="scratch-preview-label">Typst 公式预览</div>
+        <div class="scratch-preview-body"></div>
+      </div>
+    </div>
+    <div class="image-answer-placeholder" hidden>
+      <div class="image-placeholder-badge">答案在图片上 · ERR-33-再做一题</div>
+      <div class="image-placeholder-hint">本题已留空占位，完成后请随 HTML 截图一并发送本题的手写 / 图片答案；也可以先在纸上标好题号，待全部练习完成后统一拍一张总的照片一并发送。</div>
+    </div>
+  </div>
+  <div class="ex-folds">
+    <details class="fold-sub"><summary>提示 1</summary><div class="fold-body"><p>提示 1：前者是无穷限，要求 <span class="math-tex">$p&gt;1$</span>；后者是 <span class="math-tex">$0$</span> 处瑕积分，要求 <span class="math-tex">$p&lt;1$</span>。</p></div></details><details class="fold-sub"><summary>提示 2</summary><div class="fold-body"><p>提示 2：本题 <span class="math-tex">$p = \frac{3}{4} &lt; 1$</span>。</p></div></details>
+    <details class="fold-sub solution-fold"><summary>展开逐步解析与答案</summary><div class="fold-body"><ol>
+<li><span class="math-tex">$\int_1^{+\infty}\frac{dx}{x^{3/4}}$</span>：无穷限要求 <span class="math-tex">$p&gt;1$</span>，此处 <span class="math-tex">$p=\frac{3}{4}\le 1$</span>，<strong>发散</strong>。</li>
+<li><span class="math-tex">$\int_0^1\frac{dx}{x^{3/4}}$</span>：瑕积分要求 <span class="math-tex">$p&lt;1$</span>，此处 <span class="math-tex">$p=\frac{3}{4}&lt;1$</span>，<strong>收敛</strong>（值为 <span class="math-tex">$4$</span>）。</li>
+</ol></div></details>
+  </div>
+</article>
+</article><article class="card err-card" data-err-id="ERR-34" data-type="审题未切入比较判别法（试图直接积分）" data-sim="false" data-default-mastery="未掌握" data-search="err-34 错题 34：双奇点含参反常积分拆分后卡壳——未转入极限形式比较判别法 审题未切入比较判别法（试图直接积分） k21 极限形式比较判别法与双奇点含参收敛范围 d014 综合 m1（2026-12-30，华工含参反常积分同源变式） 确定常数 $k$ 的取值范围，使反常积分 $\displaystyle\int_0^{+\infty} \frac{e^x - 1}{x^k(e^x + 1)}\,dx$ 收敛。 正确在 $x=1$ 处拆成了 $\int_0^1 \frac{e^x-1}{x^k(e^x+1)}\,dx + \int_1^{+\infty} \frac{e^x-1}{x^k(e^x+1)}\,dx$，但紧接着写了 = 后卡壳无思路。 拆分两段后停留在“想直接求原函数/算积分”的惯性中，没有改用极限形式比较判别法分别在 $x\to 0^+$ 和 $x\to +\infty$ 做等价替换。 对“判别敛散性（不求积分值）”与“计算反常积分”的思维切换不够快：看到含 $e^x$ 和 $x^k$ 的初等不可积函数时，没有立刻触发“抓小头 / 抓大头 → 换成 $\frac{c}{x^q}$ 套 $p$-标尺”。 看到“确定参数范围使反常积分收敛”，拆成 $i_1=\int_0^1$ 与 $i_2=\int_1^{+\infty}$ 后 绝不写 = 硬算 ：立刻分别写 $x\to 0^+$ 等价抓小头（令幂次 $&lt;1$） 与 $x\to +\infty$ 等价抓大头（令幂次 $&gt;1$） ，最后取交集。 1. 拆双奇点 ：被积函数在 $(0,+\infty)$ 恒正，在 $x=1$ 拆为 $i = i_1 + i_2 = \int_0^1 + \int_1^{+\infty}$。 2. 判 $i_1$（$x\to 0^+$ 抓小头） ：$e^x - 1 \sim x$，$e^x + 1 \to 2$，故 $$\frac{e^x - 1}{x^k(e^x + 1)} \sim \frac{x}{2x^k} = \frac{1}{2x^{k-1}}$$ 由极限形式比较判别法与瑕积分 $p$-标尺，$i_1$ 收敛 $\iff k - 1 &lt; 1 \iff k &lt; 2$。 3. 判 $i_2$（$x\to +\infty$ 抓大头） ：$\lim_{x\to+\infty}\frac{e^x-1}{e^x+1} = \lim_{x\to+\infty}\frac{1-e^{-x}}{1+e^{-x}} = 1$，故 $$\frac{e^x - 1}{x^k(e^x + 1)} \sim \frac{1}{x^k}$$ 由极限形式比较判别法与无穷限 $p$-标尺，$i_2$ 收敛 $\iff k &gt; 1$。 4. 取交集 ：原积分收敛的充要条件为 $1 &lt; k &lt; 2$。"><div class="kp-top"><div class="kp-title-wrap"><span class="badge-id">ERR-34</span><span class="pill">审题未切入比较判别法（试图直接积分）</span><span class="pill pill-subtle">K21 极限形式比较判别法与双奇点含参收敛范围</span><h2>错题 34：双奇点含参反常积分拆分后卡壳——未转入极限形式比较判别法</h2></div><div class="state-group" role="group" aria-label="掌握状态"><button type="button" class="state-btn" data-mastery="未掌握" aria-pressed="false">未掌握</button><button type="button" class="state-btn" data-mastery="巩固中" aria-pressed="false">巩固中</button><button type="button" class="state-btn" data-mastery="已掌握" aria-pressed="false">已掌握</button></div></div><div class="kp-body"><div class="kv"><span class="k">原题出处</span><div class="v muted">D014 综合 M1（2026-12-30，华工含参反常积分同源变式）</div></div><div class="kv"><span class="k">原题</span><div class="v"><p>确定常数 <span class="math-tex">$k$</span> 的取值范围，使反常积分 <span class="math-tex">$\displaystyle\int_0^{+\infty} \frac{e^x - 1}{x^k(e^x + 1)}\,dx$</span> 收敛。</p></div></div><div class="kv"><span class="k">作答原貌</span><div class="v"><p>正确在 <span class="math-tex">$x=1$</span> 处拆成了 <span class="math-tex">$\int_0^1 \frac{e^x-1}{x^k(e^x+1)}\,dx + \int_1^{+\infty} \frac{e^x-1}{x^k(e^x+1)}\,dx$</span>，但紧接着写了 <code>=</code> 后卡壳无思路。</p></div></div><div class="kv"><span class="k">具体错步</span><div class="v warn-text"><p>拆分两段后停留在“想直接求原函数/算积分”的惯性中，没有改用极限形式比较判别法分别在 <span class="math-tex">$x\to 0^+$</span> 和 <span class="math-tex">$x\to +\infty$</span> 做等价替换。</p></div></div><div class="kv"><span class="k">错因分析</span><div class="v"><p>对“判别敛散性（不求积分值）”与“计算反常积分”的思维切换不够快：看到含 <span class="math-tex">$e^x$</span> 和 <span class="math-tex">$x^k$</span> 的初等不可积函数时，没有立刻触发“抓小头 / 抓大头 → 换成 <span class="math-tex">$\frac{C}{x^q}$</span> 套 <span class="math-tex">$p$</span>-标尺”。</p></div></div><div class="kv"><span class="k">正确第一步</span><div class="v"><p>看到“确定参数范围使反常积分收敛”，拆成 <span class="math-tex">$I_1=\int_0^1$</span> 与 <span class="math-tex">$I_2=\int_1^{+\infty}$</span> 后<strong>绝不写 <code>=</code> 硬算</strong>：立刻分别写 <strong><span class="math-tex">$x\to 0^+$</span> 等价抓小头（令幂次 <span class="math-tex">$&lt;1$</span>）</strong> 与 <strong><span class="math-tex">$x\to +\infty$</span> 等价抓大头（令幂次 <span class="math-tex">$&gt;1$</span>）</strong>，最后取交集。</p></div></div><div class="kv"><span class="k">完整订正</span><div class="v"><ol>
+<li><strong>拆双奇点</strong>：被积函数在 <span class="math-tex">$(0,+\infty)$</span> 恒正，在 <span class="math-tex">$x=1$</span> 拆为 <span class="math-tex">$I = I_1 + I_2 = \int_0^1 + \int_1^{+\infty}$</span>。</li>
+<li><strong>判 <span class="math-tex">$I_1$</span>（<span class="math-tex">$x\to 0^+$</span> 抓小头）</strong>：<span class="math-tex">$e^x - 1 \sim x$</span>，<span class="math-tex">$e^x + 1 \to 2$</span>，故</li>
+</ol>
+<div class="math-block">$$\frac{e^x - 1}{x^k(e^x + 1)} \sim \frac{x}{2x^k} = \frac{1}{2x^{k-1}}$$</div>
+<p>由极限形式比较判别法与瑕积分 <span class="math-tex">$p$</span>-标尺，<span class="math-tex">$I_1$</span> 收敛 <span class="math-tex">$\iff k - 1 &lt; 1 \iff k &lt; 2$</span>。</p>
+<ol start="3">
+<li><strong>判 <span class="math-tex">$I_2$</span>（<span class="math-tex">$x\to +\infty$</span> 抓大头）</strong>：<span class="math-tex">$\lim_{x\to+\infty}\frac{e^x-1}{e^x+1} = \lim_{x\to+\infty}\frac{1-e^{-x}}{1+e^{-x}} = 1$</span>，故</li>
+</ol>
+<div class="math-block">$$\frac{e^x - 1}{x^k(e^x + 1)} \sim \frac{1}{x^k}$$</div>
+<p>由极限形式比较判别法与无穷限 <span class="math-tex">$p$</span>-标尺，<span class="math-tex">$I_2$</span> 收敛 <span class="math-tex">$\iff k &gt; 1$</span>。</p>
+<ol start="4">
+<li><strong>取交集</strong>：原积分收敛的充要条件为 <span class="math-tex">$1 &lt; k &lt; 2$</span>。</li>
+</ol></div></div><div class="kv"><span class="k">复做记录</span><div class="v redo-grid"><div class="redo-rows-list"><div class="redo-date-row" data-redo-date="2026-12-31"><span class="redo-date-label">2026-12-31</span><div class="redo-opts"><button type="button" class="redo-opt" data-date="2026-12-31" data-res="未复做" aria-pressed="false">未复做</button><button type="button" class="redo-opt" data-date="2026-12-31" data-res="独立做对" aria-pressed="false">独立做对</button><button type="button" class="redo-opt" data-date="2026-12-31" data-res="订正后做对" aria-pressed="false">订正后做对</button><button type="button" class="redo-opt" data-date="2026-12-31" data-res="未做对" aria-pressed="false">未做对</button></div></div><div class="redo-date-row" data-redo-date="2027-01-02"><span class="redo-date-label">2027-01-02</span><div class="redo-opts"><button type="button" class="redo-opt" data-date="2027-01-02" data-res="未复做" aria-pressed="false">未复做</button><button type="button" class="redo-opt" data-date="2027-01-02" data-res="独立做对" aria-pressed="false">独立做对</button><button type="button" class="redo-opt" data-date="2027-01-02" data-res="订正后做对" aria-pressed="false">订正后做对</button><button type="button" class="redo-opt" data-date="2027-01-02" data-res="未做对" aria-pressed="false">未做对</button></div></div></div><div class="redo-add-bar"><button type="button" class="btn-ghost redo-add-today-btn" data-add-redo-today>+ 记录今日复做</button></div></div></div></div><div class="subsection-title"><h3>再做一题</h3></div>
+<article class="exercise-card" data-ex-id="ERR-34-再做一题">
+  <div class="ex-head">
+    <div class="ex-title-wrap">
+      <span class="badge-id">ERR-34-再做一题</span>
+      <span class="pill">再做一题</span>
+      <span class="pill pill-subtle">变式复做</span>
+      
+    </div>
+    <div class="eval-group" role="group" aria-label="作答自评"><button type="button" class="eval-btn" data-eval="独立做对" aria-pressed="false">独立做对</button><button type="button" class="eval-btn" data-eval="看提示做对" aria-pressed="false">看提示做对</button><button type="button" class="eval-btn" data-eval="提示后无思路" aria-pressed="false">提示后无思路</button><button type="button" class="eval-btn" data-eval="做错" aria-pressed="false">做错</button><button type="button" class="eval-btn" data-eval="与答案解法不一样/不确定对错" aria-pressed="false">与答案解法不一样/不确定对错</button></div>
+  </div>
+  <div class="ex-prompt"><p>确定常数 <span class="math-tex">$p$</span> 的取值范围，使反常积分 <span class="math-tex">$\displaystyle\int_0^{+\infty} \frac{\sin x}{x^p(1 + x^2)}\,dx$</span>（当 <span class="math-tex">$x&gt;0$</span> 仅考虑正项同构题：改为 <span class="math-tex">$\displaystyle\int_0^{+\infty} \frac{\ln(1+x)}{x^p(1 + x)}\,dx$</span>）收敛。</p></div>
+  
+  
+  <div class="scratch-wrap">
+    <div class="answer-mode-bar" role="group" aria-label="作答方式">
+      <span class="answer-mode-label">作答方式：</span>
+      <button type="button" class="mode-btn active" data-mode="typst" aria-pressed="true">Typst 输入</button>
+      <button type="button" class="mode-btn" data-mode="latex" aria-pressed="false">LaTeX 输入</button>
+      <button type="button" class="mode-btn" data-mode="image" aria-pressed="false">答案在图片上</button>
+    </div>
+    <div class="typst-pane">
+      <div class="math-toolbar-wrap">
+        <button type="button" class="math-toolbar-toggle" aria-expanded="false">∑ 常用符号 ▾</button>
+        <div class="math-symbol-bar" role="toolbar" aria-label="快捷数学符号" hidden></div>
+      </div>
+      <textarea class="scratch-input" rows="3" placeholder="在这里写下作答与步骤（自动本地保存；输入 $$...$$ 或 $...$ 可直接写 Typst 公式并在下方实时预览）…"></textarea>
+      <div class="scratch-preview" hidden>
+        <div class="scratch-preview-label">Typst 公式预览</div>
+        <div class="scratch-preview-body"></div>
+      </div>
+    </div>
+    <div class="image-answer-placeholder" hidden>
+      <div class="image-placeholder-badge">答案在图片上 · ERR-34-再做一题</div>
+      <div class="image-placeholder-hint">本题已留空占位，完成后请随 HTML 截图一并发送本题的手写 / 图片答案；也可以先在纸上标好题号，待全部练习完成后统一拍一张总的照片一并发送。</div>
+    </div>
+  </div>
+  <div class="ex-folds">
+    <details class="fold-sub"><summary>提示 1</summary><div class="fold-body"><p>提示 1：在 <span class="math-tex">$x=1$</span> 处拆成 <span class="math-tex">$I_1=\int_0^1$</span> 与 <span class="math-tex">$I_2=\int_1^{+\infty}$</span>，不要算积分！</p></div></details><details class="fold-sub"><summary>提示 2</summary><div class="fold-body"><p>提示 2：<span class="math-tex">$x\to 0^+$</span> 时 <span class="math-tex">$\ln(1+x)\sim x$</span>，化为 <span class="math-tex">$\frac{1}{x^{p-1}}$</span> 要 <span class="math-tex">$p-1&lt;1$</span>；<span class="math-tex">$x\to+\infty$</span> 时对数增长慢于任何正幂，思考 <span class="math-tex">$\frac{\ln(1+x)}{x^{p+1}}$</span> 何时收敛（对 <span class="math-tex">$p&gt;0$</span> 可夹逼 <span class="math-tex">$x^{p/2}$</span> 比较）。</p></div></details>
+    <details class="fold-sub solution-fold"><summary>展开逐步解析与答案</summary><div class="fold-body"><ol>
+<li><span class="math-tex">$x\to 0^+$</span>：<span class="math-tex">$\frac{\ln(1+x)}{x^p(1+x)} \sim \frac{x}{x^p} = \frac{1}{x^{p-1}}$</span>，故 <span class="math-tex">$I_1$</span> 收敛 <span class="math-tex">$\iff p - 1 &lt; 1 \iff p &lt; 2$</span>。</li>
+<li><span class="math-tex">$x\to +\infty$</span>：当 <span class="math-tex">$p &gt; 0$</span> 时，取 <span class="math-tex">$\varepsilon = \frac{p}{2} &gt; 0$</span>，有 <span class="math-tex">$\lim_{x\to+\infty}\frac{\ln(1+x)}{x^{\varepsilon}} = 0$</span>，故 <span class="math-tex">$\frac{\ln(1+x)}{x^p(1+x)} = o\left(\frac{1}{x^{1+p/2}}\right)$</span>，由比较判别法 <span class="math-tex">$I_2$</span> 收敛；当 <span class="math-tex">$p \le 0$</span> 时，对 <span class="math-tex">$x\ge e$</span> 有 <span class="math-tex">$\frac{\ln(1+x)}{x^p(1+x)} &gt; \frac{1}{1+x}$</span>，而 <span class="math-tex">$\int_e^{+\infty}\frac{dx}{1+x}$</span> 发散，故 <span class="math-tex">$I_2$</span> 发散。</li>
+<li>综上，取交集得 <span class="math-tex">$0 &lt; p &lt; 2$</span>。</li>
+</ol></div></details>
+  </div>
+</article>
+</article><article class="card err-card" data-err-id="ERR-35" data-type="未利用题干铺垫先证收敛 + 绕路分部失灵" data-sim="false" data-default-mastery="未掌握" data-search="err-35 错题 35：证明含对称结构反常积分收敛并求值——未借用第 (1) 问且绕路分部卡壳 未利用题干铺垫先证收敛 + 绕路分部失灵 k21 反常积分比较判别法 + 倒代换 / 先证收敛再相消 d014 综合 m2(2)（2026-12-30，k21 压轴验收题） 已知 (1) $\displaystyle\int_1^{+\infty}\frac{\ln x}{x^2}\,dx = 1$，证明反常积分 $\displaystyle\int_0^{+\infty}\frac{\ln x}{1 + x^2}\,dx$ 收敛并求其值。 第 (1) 问完全做对（算得 1）；做第 (2) 问时没有利用 (1) 作比较上界，而是令 $x=\tan t$ 化为 $\int_0^{\pi/2}\ln(\tan t)\,dt$ 后对其强行分部积分，得出 $t\ln(\tan t)\big|_0^{\pi/2} - \int_0^{\pi/2}\frac{t}{\sin t\cos t}\,dt$ 无法继续而划掉。 未在 $x=1$ 拆分并用 (1) 证明半边收敛，且化为 $\int_0^{\pi/2}\ln(\tan t)\,dt$ 后绕路分部而非先证收敛再对称相消。 忽略了微积分大题“(1) 为 (2) 铺路”的命题逻辑；且对“证明收敛并求值”类反常积分，尚未固化“拆两段 → 比较判别证一段收敛 → 倒代换 $x=1/t$ 得 $i_1=-i_2$ 从而合法相消”的标准套路。 一见 “(1) 算积分，(2) 证收敛并求值”，立刻拿 (1) 当现成比较上界！在 $x=1$ 拆成 $i_1+i_2$，用 $0\le\frac{\ln x}{1+x^2}&lt;\frac{\ln x}{x^2}$ 证 $i_2$ 收敛，再对 $i_1$ 作倒代换 $x=\frac{1}{t}$ 证 $i_1=-i_2$。 1. 在 $x=1$ 处拆分 ：$i = \int_0^1\frac{\ln x}{1+x^2}\,dx + \int_1^{+\infty}\frac{\ln x}{1+x^2}\,dx = i_1 + i_2$。 2. 借用 (1) 证 $i_2$ 收敛 ：当 $x\ge 1$ 时，$0 \le \frac{\ln x}{1+x^2} &lt; \frac{\ln x}{x^2}$。由 (1) 知 $\int_1^{+\infty}\frac{\ln x}{x^2}\,dx = 1$ 收敛，据比较判别法知 $i_2$ 收敛。 3. 倒代换证 $i_1$ 收敛且 $i_1 = -i_2$ ：在 $i_1$ 中令 $x = \frac{1}{t}$（$dx = -\frac{dt}{t^2}$，$x:0^+\to 1$ 对应 $t:+\infty\to 1$）： $$i_1 = \int_{+\infty}^1 \frac{-\ln t}{1+1/t^2}\left(-\frac{dt}{t^2}\right) = -\int_1^{+\infty}\frac{\ln t}{1+t^2}\,dt = -i_2$$ 4. 合法相消 ：因 $i_1, i_2$ 各自收敛，故原积分收敛且 $i = i_1 + i_2 = -i_2 + i_2 = 0$。 （注：若用 $x=\tan t$ 化为 $\int_0^{\pi/2}\ln(\tan t)\,dt$，同样应先从 $t=\frac{\pi}{4}$ 拆分并证半边收敛，再用区间再现 $u=\frac{\pi}{2}-t$ 得两半互为相反数，切勿分部积分。）"><div class="kp-top"><div class="kp-title-wrap"><span class="badge-id">ERR-35</span><span class="pill">未利用题干铺垫先证收敛 + 绕路分部失灵</span><span class="pill pill-subtle">K21 反常积分比较判别法 + 倒代换 / 先证收敛再相消</span><h2>错题 35：证明含对称结构反常积分收敛并求值——未借用第 (1) 问且绕路分部卡壳</h2></div><div class="state-group" role="group" aria-label="掌握状态"><button type="button" class="state-btn" data-mastery="未掌握" aria-pressed="false">未掌握</button><button type="button" class="state-btn" data-mastery="巩固中" aria-pressed="false">巩固中</button><button type="button" class="state-btn" data-mastery="已掌握" aria-pressed="false">已掌握</button></div></div><div class="kp-body"><div class="kv"><span class="k">原题出处</span><div class="v muted">D014 综合 M2(2)（2026-12-30，K21 压轴验收题）</div></div><div class="kv"><span class="k">原题</span><div class="v"><p>已知 (1) <span class="math-tex">$\displaystyle\int_1^{+\infty}\frac{\ln x}{x^2}\,dx = 1$</span>，证明反常积分 <span class="math-tex">$\displaystyle\int_0^{+\infty}\frac{\ln x}{1 + x^2}\,dx$</span> 收敛并求其值。</p></div></div><div class="kv"><span class="k">作答原貌</span><div class="v"><p>第 (1) 问完全做对（算得 1）；做第 (2) 问时没有利用 (1) 作比较上界，而是令 <span class="math-tex">$x=\tan t$</span> 化为 <span class="math-tex">$\int_0^{\pi/2}\ln(\tan t)\,dt$</span> 后对其强行分部积分，得出 <span class="math-tex">$t\ln(\tan t)\big|_0^{\pi/2} - \int_0^{\pi/2}\frac{t}{\sin t\cos t}\,dt$</span> 无法继续而划掉。</p></div></div><div class="kv"><span class="k">具体错步</span><div class="v warn-text"><p>未在 <span class="math-tex">$x=1$</span> 拆分并用 (1) 证明半边收敛，且化为 <span class="math-tex">$\int_0^{\pi/2}\ln(\tan t)\,dt$</span> 后绕路分部而非先证收敛再对称相消。</p></div></div><div class="kv"><span class="k">错因分析</span><div class="v"><p>忽略了微积分大题“(1) 为 (2) 铺路”的命题逻辑；且对“证明收敛并求值”类反常积分，尚未固化“拆两段 → 比较判别证一段收敛 → 倒代换 <span class="math-tex">$x=1/t$</span> 得 <span class="math-tex">$I_1=-I_2$</span> 从而合法相消”的标准套路。</p></div></div><div class="kv"><span class="k">正确第一步</span><div class="v"><p>一见 “(1) 算积分，(2) 证收敛并求值”，立刻拿 (1) 当现成比较上界！在 <span class="math-tex">$x=1$</span> 拆成 <span class="math-tex">$I_1+I_2$</span>，用 <span class="math-tex">$0\le\frac{\ln x}{1+x^2}&lt;\frac{\ln x}{x^2}$</span> 证 <span class="math-tex">$I_2$</span> 收敛，再对 <span class="math-tex">$I_1$</span> 作倒代换 <span class="math-tex">$x=\frac{1}{t}$</span> 证 <span class="math-tex">$I_1=-I_2$</span>。</p></div></div><div class="kv"><span class="k">完整订正</span><div class="v"><ol>
+<li><strong>在 <span class="math-tex">$x=1$</span> 处拆分</strong>：<span class="math-tex">$I = \int_0^1\frac{\ln x}{1+x^2}\,dx + \int_1^{+\infty}\frac{\ln x}{1+x^2}\,dx = I_1 + I_2$</span>。</li>
+<li><strong>借用 (1) 证 <span class="math-tex">$I_2$</span> 收敛</strong>：当 <span class="math-tex">$x\ge 1$</span> 时，<span class="math-tex">$0 \le \frac{\ln x}{1+x^2} &lt; \frac{\ln x}{x^2}$</span>。由 (1) 知 <span class="math-tex">$\int_1^{+\infty}\frac{\ln x}{x^2}\,dx = 1$</span> 收敛，据比较判别法知 <span class="math-tex">$I_2$</span> 收敛。</li>
+<li><strong>倒代换证 <span class="math-tex">$I_1$</span> 收敛且 <span class="math-tex">$I_1 = -I_2$</span></strong>：在 <span class="math-tex">$I_1$</span> 中令 <span class="math-tex">$x = \frac{1}{t}$</span>（<span class="math-tex">$dx = -\frac{dt}{t^2}$</span>，<span class="math-tex">$x:0^+\to 1$</span> 对应 <span class="math-tex">$t:+\infty\to 1$</span>）：</li>
+</ol>
+<div class="math-block">$$I_1 = \int_{+\infty}^1 \frac{-\ln t}{1+1/t^2}\left(-\frac{dt}{t^2}\right) = -\int_1^{+\infty}\frac{\ln t}{1+t^2}\,dt = -I_2$$</div>
+<ol start="4">
+<li><strong>合法相消</strong>：因 <span class="math-tex">$I_1, I_2$</span> 各自收敛，故原积分收敛且 <span class="math-tex">$I = I_1 + I_2 = -I_2 + I_2 = 0$</span>。</li>
+</ol>
+<p>（注：若用 <span class="math-tex">$x=\tan t$</span> 化为 <span class="math-tex">$\int_0^{\pi/2}\ln(\tan t)\,dt$</span>，同样应先从 <span class="math-tex">$t=\frac{\pi}{4}$</span> 拆分并证半边收敛，再用区间再现 <span class="math-tex">$u=\frac{\pi}{2}-t$</span> 得两半互为相反数，切勿分部积分。）</p></div></div><div class="kv"><span class="k">复做记录</span><div class="v redo-grid"><div class="redo-rows-list"><div class="redo-date-row" data-redo-date="2026-12-31"><span class="redo-date-label">2026-12-31</span><div class="redo-opts"><button type="button" class="redo-opt" data-date="2026-12-31" data-res="未复做" aria-pressed="false">未复做</button><button type="button" class="redo-opt" data-date="2026-12-31" data-res="独立做对" aria-pressed="false">独立做对</button><button type="button" class="redo-opt" data-date="2026-12-31" data-res="订正后做对" aria-pressed="false">订正后做对</button><button type="button" class="redo-opt" data-date="2026-12-31" data-res="未做对" aria-pressed="false">未做对</button></div></div><div class="redo-date-row" data-redo-date="2027-01-02"><span class="redo-date-label">2027-01-02</span><div class="redo-opts"><button type="button" class="redo-opt" data-date="2027-01-02" data-res="未复做" aria-pressed="false">未复做</button><button type="button" class="redo-opt" data-date="2027-01-02" data-res="独立做对" aria-pressed="false">独立做对</button><button type="button" class="redo-opt" data-date="2027-01-02" data-res="订正后做对" aria-pressed="false">订正后做对</button><button type="button" class="redo-opt" data-date="2027-01-02" data-res="未做对" aria-pressed="false">未做对</button></div></div></div><div class="redo-add-bar"><button type="button" class="btn-ghost redo-add-today-btn" data-add-redo-today>+ 记录今日复做</button></div></div></div></div><div class="subsection-title"><h3>再做一题</h3></div>
+<article class="exercise-card" data-ex-id="ERR-35-再做一题">
+  <div class="ex-head">
+    <div class="ex-title-wrap">
+      <span class="badge-id">ERR-35-再做一题</span>
+      <span class="pill">再做一题</span>
+      <span class="pill pill-subtle">变式复做</span>
+      
+    </div>
+    <div class="eval-group" role="group" aria-label="作答自评"><button type="button" class="eval-btn" data-eval="独立做对" aria-pressed="false">独立做对</button><button type="button" class="eval-btn" data-eval="看提示做对" aria-pressed="false">看提示做对</button><button type="button" class="eval-btn" data-eval="提示后无思路" aria-pressed="false">提示后无思路</button><button type="button" class="eval-btn" data-eval="做错" aria-pressed="false">做错</button><button type="button" class="eval-btn" data-eval="与答案解法不一样/不确定对错" aria-pressed="false">与答案解法不一样/不确定对错</button></div>
+  </div>
+  <div class="ex-prompt"><p>证明反常积分 <span class="math-tex">$\displaystyle\int_0^{+\infty} \frac{\ln x}{1 + x^4}\,dx$</span> 收敛并判断其值是否等于 <span class="math-tex">$0$</span>（提示：若倒代换后不等于 <span class="math-tex">$-I_2$</span>，仔细核对 <span class="math-tex">$dx=-\frac{dt}{t^2}$</span> 的幂次！）。</p></div>
+  
+  
+  <div class="scratch-wrap">
+    <div class="answer-mode-bar" role="group" aria-label="作答方式">
+      <span class="answer-mode-label">作答方式：</span>
+      <button type="button" class="mode-btn active" data-mode="typst" aria-pressed="true">Typst 输入</button>
+      <button type="button" class="mode-btn" data-mode="latex" aria-pressed="false">LaTeX 输入</button>
+      <button type="button" class="mode-btn" data-mode="image" aria-pressed="false">答案在图片上</button>
+    </div>
+    <div class="typst-pane">
+      <div class="math-toolbar-wrap">
+        <button type="button" class="math-toolbar-toggle" aria-expanded="false">∑ 常用符号 ▾</button>
+        <div class="math-symbol-bar" role="toolbar" aria-label="快捷数学符号" hidden></div>
+      </div>
+      <textarea class="scratch-input" rows="3" placeholder="在这里写下作答与步骤（自动本地保存；输入 $$...$$ 或 $...$ 可直接写 Typst 公式并在下方实时预览）…"></textarea>
+      <div class="scratch-preview" hidden>
+        <div class="scratch-preview-label">Typst 公式预览</div>
+        <div class="scratch-preview-body"></div>
+      </div>
+    </div>
+    <div class="image-answer-placeholder" hidden>
+      <div class="image-placeholder-badge">答案在图片上 · ERR-35-再做一题</div>
+      <div class="image-placeholder-hint">本题已留空占位，完成后请随 HTML 截图一并发送本题的手写 / 图片答案；也可以先在纸上标好题号，待全部练习完成后统一拍一张总的照片一并发送。</div>
+    </div>
+  </div>
+  <div class="ex-folds">
+    <details class="fold-sub"><summary>提示 1</summary><div class="fold-body"><p>提示 1：在 <span class="math-tex">$x=1$</span> 拆分；在 <span class="math-tex">$[1,+\infty)$</span> 上有 <span class="math-tex">$0\le \frac{\ln x}{1+x^4} &lt; \frac{\ln x}{x^2}$</span> 立刻证收敛。</p></div></details><details class="fold-sub"><summary>提示 2</summary><div class="fold-body"><p>提示 2：对 <span class="math-tex">$I_1=\int_0^1\frac{\ln x}{1+x^4}\,dx$</span> 令 <span class="math-tex">$x=\frac{1}{t}$</span>，算出 <span class="math-tex">$I_1 = -\int_1^{+\infty}\frac{t^2\ln t}{1+t^4}\,dt$</span>（它和 <span class="math-tex">$I_2$</span> 不同，所以整体不等于 <span class="math-tex">$0$</span>，而是负数！）。</p></div></details>
+    <details class="fold-sub solution-fold"><summary>展开逐步解析与答案</summary><div class="fold-body"><ol>
+<li>在 <span class="math-tex">$x=1$</span> 拆为 <span class="math-tex">$I_1 + I_2$</span>：<span class="math-tex">$x\ge 1$</span> 时 <span class="math-tex">$0\le\frac{\ln x}{1+x^4}&lt;\frac{\ln x}{x^2}$</span>，故 <span class="math-tex">$I_2$</span> 收敛；<span class="math-tex">$x\to 0^+$</span> 时 <span class="math-tex">$|\frac{\ln x}{1+x^4}|\le |\ln x|$</span> 而 <span class="math-tex">$\int_0^1 (-\ln x)\,dx = 1$</span> 收敛，故 <span class="math-tex">$I_1$</span> 也收敛。</li>
+<li>对 <span class="math-tex">$I_1$</span> 作倒代换 <span class="math-tex">$x=\frac{1}{t}$</span> 得 <span class="math-tex">$I_1 = -\int_1^{+\infty}\frac{t^2\ln t}{1+t^4}\,dt$</span>。因 <span class="math-tex">$t&gt;1$</span> 时 <span class="math-tex">$t^2 &gt; 1$</span>，故 <span class="math-tex">$|I_1| &gt; I_2$</span>，原积分收敛且 <span class="math-tex">$I = I_1 + I_2 &lt; 0$</span>（不等于 <span class="math-tex">$0$</span>）。</li>
+</ol></div></details>
+  </div>
+</article>
 </article></main>
 <div class="empty-state card" id="err-empty" hidden>
   <p>没有匹配的错题条目</p>
@@ -3459,11 +3650,11 @@ th { background: var(--surface-soft); font-weight: 600; }
 </div>
 
   </div>
-  <div class="about-modal-backdrop" id="about-modal-backdrop" hidden></div><section class="about-modal" id="about-modal" role="dialog" aria-modal="true" aria-labelledby="about-modal-title" data-skill-version="1.2.0" data-doc-kind="errors" data-repo-url="https://github.com/MinzeKoi/Swipe-Review" data-issues-url="https://github.com/MinzeKoi/Swipe-Review/issues/new" hidden><div class="about-modal-head"><div class="about-modal-brand"><svg class="sr-brand-icon sr-brand-icon-badge" width="46" height="46" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="4" y="13" width="12" height="38" rx="6" fill="var(--surface-soft)" stroke="var(--border)" stroke-width="2"/><line x1="7" y1="24" x2="11" y2="24" stroke="var(--border)" stroke-width="2" stroke-linecap="round"/><line x1="7" y1="30" x2="11" y2="30" stroke="var(--border)" stroke-width="2" stroke-linecap="round"/><rect x="48" y="13" width="12" height="38" rx="6" fill="var(--surface-soft)" stroke="var(--border)" stroke-width="2"/><line x1="53" y1="24" x2="57" y2="24" stroke="var(--border)" stroke-width="2" stroke-linecap="round"/><line x1="53" y1="30" x2="57" y2="30" stroke="var(--border)" stroke-width="2" stroke-linecap="round"/><rect x="11" y="7" width="42" height="50" rx="10" fill="var(--surface-elevated)" stroke="var(--accent)" stroke-width="2.6"/><line x1="18" y1="14" x2="25" y2="14" stroke="var(--accent)" stroke-width="2.4" stroke-linecap="round"/><line x1="28.5" y1="14" x2="35.5" y2="14" stroke="var(--accent-soft)" stroke-width="2.4" stroke-linecap="round"/><line x1="39" y1="14" x2="46" y2="14" stroke="var(--accent-soft)" stroke-width="2.4" stroke-linecap="round"/><rect x="16" y="20" width="15" height="31" rx="4" fill="var(--board-bg)"/><circle cx="19.5" cy="24" r="0.9" fill="var(--border)"/><circle cx="23.5" cy="24" r="0.9" fill="var(--border)"/><circle cx="27.5" cy="24" r="0.9" fill="var(--border)"/><line x1="19" y1="30" x2="28" y2="30" stroke="var(--accent)" stroke-width="2.4" stroke-linecap="round"/><line x1="19" y1="35" x2="26" y2="35" stroke="var(--muted)" stroke-width="1.8" stroke-linecap="round" opacity="0.65"/><rect x="19" y="39" width="9" height="6" rx="2.5" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.3" stroke-dasharray="2 1.6"/><line x1="33.5" y1="20" x2="33.5" y2="51" stroke="var(--border)" stroke-width="1.3"/><circle cx="38" cy="26" r="2.2" fill="var(--amber-soft)" stroke="var(--amber)" stroke-width="1.1"/><rect x="41.5" y="23" width="7.5" height="7" rx="2.5" fill="var(--accent-soft)"/><line x1="43.5" y1="26.5" x2="47" y2="26.5" stroke="var(--accent)" stroke-width="1.5" stroke-linecap="round"/><circle cx="38" cy="37.5" r="2.2" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.1"/><rect x="41.5" y="34.5" width="7.5" height="7.5" rx="2.5" fill="var(--warn-soft)"/><line x1="43.5" y1="38.2" x2="47" y2="38.2" stroke="var(--warn)" stroke-width="1.5" stroke-linecap="round"/><rect x="41.5" y="45.5" width="7.5" height="3.2" rx="1.6" fill="var(--accent)"/></svg><div class="about-modal-title-wrap"><h3 class="about-modal-title" id="about-modal-title">关于 Swipe-Review</h3><div class="about-modal-subtitle">交互式错题本 · 单文件自包含 HTML</div></div></div><button type="button" class="about-modal-close" data-about-close aria-label="关闭关于面板">关闭 Esc</button></div><p class="about-modal-desc">按错因与掌握状态集中管理错题，支持原题复盘、自定义日期复做记录与变式再做一题实时公式预览。</p><dl class="about-meta-list"><div class="about-meta-row"><dt>Skill 版本</dt><dd><span class="about-version-badge">v1.2.0</span></dd></div><div class="about-meta-row"><dt>当前页面</dt><dd>错题本</dd></div><div class="about-meta-row"><dt>GitHub 仓库</dt><dd><a class="about-meta-link" href="https://github.com/MinzeKoi/Swipe-Review" target="_blank" rel="noopener noreferrer">MinzeKoi/Swipe-Review</a></dd></div><div class="about-meta-row"><dt>作者维护</dt><dd><a class="about-meta-link" href="https://github.com/MinzeKoi" target="_blank" rel="noopener noreferrer">MinzeKoi</a></dd></div><div class="about-meta-row"><dt>演进来源</dt><dd><a class="about-meta-link" href="https://github.com/yoli-mi/good-learning" target="_blank" rel="noopener noreferrer">yoli-mi/good-learning</a></dd></div><div class="about-meta-row"><dt>开源协议</dt><dd>MIT License</dd></div></dl><p class="about-privacy-note">复制的排查信息与提 Issue 提示词仅包含版本号、页面类型、主题配色与窗口/浏览器摘要，不含任何本地文件路径或私密学习内容。</p><div class="about-modal-actions"><button type="button" class="about-action-btn" id="about-copy-env-btn">复制版本与环境信息</button><a class="about-action-btn" href="https://github.com/MinzeKoi/Swipe-Review" target="_blank" rel="noopener noreferrer">前往仓库</a><button type="button" class="about-action-btn about-action-primary" id="about-copy-issue-prompt-btn">复制报告 Bug 或功能建议的提示词</button></div><div class="about-issue-preview" id="about-issue-preview" hidden><div class="about-issue-preview-head"><span class="about-issue-preview-title">Agent 提 Issue 提示词预览（可确认或手动修改）</span><button type="button" class="about-issue-recopy-btn" id="about-recopy-issue-prompt-btn">重新复制</button></div><textarea class="about-issue-textarea" id="about-issue-prompt-textarea" rows="9" aria-label="报告 Bug 或功能建议的 Agent 提示词预览"></textarea></div></section>
+  <div class="about-modal-backdrop" id="about-modal-backdrop" hidden></div><section class="about-modal" id="about-modal" role="dialog" aria-modal="true" aria-labelledby="about-modal-title" data-skill-version="1.3.0" data-doc-kind="errors" data-repo-url="https://github.com/MinzeKoi/Swipe-Review" data-issues-url="https://github.com/MinzeKoi/Swipe-Review/issues/new" hidden><div class="about-modal-head"><div class="about-modal-brand"><svg class="sr-brand-icon sr-brand-icon-badge" width="46" height="46" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="4" y="13" width="12" height="38" rx="6" fill="var(--surface-soft)" stroke="var(--border)" stroke-width="2"/><line x1="7" y1="24" x2="11" y2="24" stroke="var(--border)" stroke-width="2" stroke-linecap="round"/><line x1="7" y1="30" x2="11" y2="30" stroke="var(--border)" stroke-width="2" stroke-linecap="round"/><rect x="48" y="13" width="12" height="38" rx="6" fill="var(--surface-soft)" stroke="var(--border)" stroke-width="2"/><line x1="53" y1="24" x2="57" y2="24" stroke="var(--border)" stroke-width="2" stroke-linecap="round"/><line x1="53" y1="30" x2="57" y2="30" stroke="var(--border)" stroke-width="2" stroke-linecap="round"/><rect x="11" y="7" width="42" height="50" rx="10" fill="var(--surface-elevated)" stroke="var(--accent)" stroke-width="2.6"/><line x1="18" y1="14" x2="25" y2="14" stroke="var(--accent)" stroke-width="2.4" stroke-linecap="round"/><line x1="28.5" y1="14" x2="35.5" y2="14" stroke="var(--accent-soft)" stroke-width="2.4" stroke-linecap="round"/><line x1="39" y1="14" x2="46" y2="14" stroke="var(--accent-soft)" stroke-width="2.4" stroke-linecap="round"/><rect x="16" y="20" width="15" height="31" rx="4" fill="var(--board-bg)"/><circle cx="19.5" cy="24" r="0.9" fill="var(--border)"/><circle cx="23.5" cy="24" r="0.9" fill="var(--border)"/><circle cx="27.5" cy="24" r="0.9" fill="var(--border)"/><line x1="19" y1="30" x2="28" y2="30" stroke="var(--accent)" stroke-width="2.4" stroke-linecap="round"/><line x1="19" y1="35" x2="26" y2="35" stroke="var(--muted)" stroke-width="1.8" stroke-linecap="round" opacity="0.65"/><rect x="19" y="39" width="9" height="6" rx="2.5" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.3" stroke-dasharray="2 1.6"/><line x1="33.5" y1="20" x2="33.5" y2="51" stroke="var(--border)" stroke-width="1.3"/><circle cx="38" cy="26" r="2.2" fill="var(--amber-soft)" stroke="var(--amber)" stroke-width="1.1"/><rect x="41.5" y="23" width="7.5" height="7" rx="2.5" fill="var(--accent-soft)"/><line x1="43.5" y1="26.5" x2="47" y2="26.5" stroke="var(--accent)" stroke-width="1.5" stroke-linecap="round"/><circle cx="38" cy="37.5" r="2.2" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.1"/><rect x="41.5" y="34.5" width="7.5" height="7.5" rx="2.5" fill="var(--warn-soft)"/><line x1="43.5" y1="38.2" x2="47" y2="38.2" stroke="var(--warn)" stroke-width="1.5" stroke-linecap="round"/><rect x="41.5" y="45.5" width="7.5" height="3.2" rx="1.6" fill="var(--accent)"/></svg><div class="about-modal-title-wrap"><h3 class="about-modal-title" id="about-modal-title">关于 Swipe-Review</h3><div class="about-modal-subtitle">交互式错题本 · 单文件自包含 HTML</div></div></div><button type="button" class="about-modal-close" data-about-close aria-label="关闭关于面板">关闭 Esc</button></div><p class="about-modal-desc">按错因与掌握状态集中管理错题，支持原题复盘、自定义日期复做记录与变式再做一题实时公式预览。</p><dl class="about-meta-list"><div class="about-meta-row"><dt>Skill 版本</dt><dd><span class="about-version-badge">v1.3.0</span></dd></div><div class="about-meta-row"><dt>当前页面</dt><dd>错题本</dd></div><div class="about-meta-row"><dt>GitHub 仓库</dt><dd><a class="about-meta-link" href="https://github.com/MinzeKoi/Swipe-Review" target="_blank" rel="noopener noreferrer">MinzeKoi/Swipe-Review</a></dd></div><div class="about-meta-row"><dt>作者维护</dt><dd><a class="about-meta-link" href="https://github.com/MinzeKoi" target="_blank" rel="noopener noreferrer">MinzeKoi</a></dd></div><div class="about-meta-row"><dt>演进来源</dt><dd><a class="about-meta-link" href="https://github.com/yoli-mi/good-learning" target="_blank" rel="noopener noreferrer">yoli-mi/good-learning</a></dd></div><div class="about-meta-row"><dt>开源协议</dt><dd>MIT License</dd></div></dl><p class="about-privacy-note">复制的排查信息与提 Issue 提示词仅包含版本号、页面类型、主题配色与窗口/浏览器摘要，不含任何本地文件路径或私密学习内容。</p><div class="about-modal-actions"><button type="button" class="about-action-btn" id="about-copy-env-btn">复制版本与环境信息</button><a class="about-action-btn" href="https://github.com/MinzeKoi/Swipe-Review" target="_blank" rel="noopener noreferrer">前往仓库</a><button type="button" class="about-action-btn about-action-primary" id="about-copy-issue-prompt-btn">复制报告 Bug 或功能建议的提示词</button></div><div class="about-issue-preview" id="about-issue-preview" hidden><div class="about-issue-preview-head"><span class="about-issue-preview-title">Agent 提 Issue 提示词预览（可确认或手动修改）</span><button type="button" class="about-issue-recopy-btn" id="about-recopy-issue-prompt-btn">重新复制</button></div><textarea class="about-issue-textarea" id="about-issue-prompt-textarea" rows="9" aria-label="报告 Bug 或功能建议的 Agent 提示词预览"></textarea></div></section>
   <script>
     const STORAGE_KEY = "swipe-review:errors:5f9178ce9f";
-    window.SWIPE_META = {"version": "1.2.0", "docKind": "errors", "docKindLabel": "错题本", "repoUrl": "https://github.com/MinzeKoi/Swipe-Review", "issuesUrl": "https://github.com/MinzeKoi/Swipe-Review/issues/new", "author": "MinzeKoi", "license": "MIT"};
-    window.SWIPE_PAGE_DEFAULTS = {"theme": null, "palette": "forest", "sound": true, "sound_volume": 100, "idle_remind_min": 0, "idle_remind_sec": 0, "idle_remind_continuous": false, "sound_presets": {"nav": "default", "success": "default", "tap": "default", "idle": "default"}, "math_input_mode": "typst", "show_timer": true, "cloze_default": "hidden"};
+    window.SWIPE_META = {"version": "1.3.0", "docKind": "errors", "docKindLabel": "错题本", "repoUrl": "https://github.com/MinzeKoi/Swipe-Review", "issuesUrl": "https://github.com/MinzeKoi/Swipe-Review/issues/new", "author": "MinzeKoi", "license": "MIT"};
+    window.SWIPE_PAGE_DEFAULTS = {"theme": null, "palette": "forest", "sound": true, "sound_volume": 100, "idle_remind_min": 0, "idle_remind_sec": 0, "idle_remind_continuous": false, "idle_remind_exercise_mode": "same", "sound_presets": {"nav": "default", "success": "default", "tap": "default", "idle": "default"}, "math_input_mode": "typst", "show_timer": true, "cloze_default": "hidden"};
     function applySwipeTheme(theme) {
       const next = theme === 'dark' ? 'dark' : 'light';
       document.documentElement.dataset.theme = next;
@@ -4050,6 +4241,15 @@ th { background: var(--surface-soft); font-weight: 600; }
         }
       }
 
+      if (hasKey('idle_remind_exercise_mode') && (cur.idle_remind_exercise_mode === 'same' || cur.idle_remind_exercise_mode === 'extend' || cur.idle_remind_exercise_mode === 'pause')) {
+        const baseExMode = (base.idle_remind_exercise_mode === 'extend' || base.idle_remind_exercise_mode === 'pause') ? base.idle_remind_exercise_mode : 'same';
+        if (cur.idle_remind_exercise_mode !== baseExMode) {
+          const exModeLabels = { same: '同平时', extend: '延长 2 倍', pause: '暂停' };
+          lines.push(`- 做题时走神提醒：${exModeLabels[cur.idle_remind_exercise_mode]}（idle_remind_exercise_mode: "${cur.idle_remind_exercise_mode}"）`);
+          patch.idle_remind_exercise_mode = cur.idle_remind_exercise_mode;
+        }
+      }
+
       if (hasKey('sound_presets') && cur.sound_presets && typeof cur.sound_presets === 'object') {
         const basePresets = base.sound_presets && typeof base.sound_presets === 'object' ? base.sound_presets : {};
         const changedPresets = {};
@@ -4362,17 +4562,26 @@ th { background: var(--surface-soft); font-weight: 600; }
     function refreshAllTypstPreviews() {
       document.querySelectorAll('.scratch-input').forEach(ta => renderFormulaPreview(ta));
     }
+  const EVAL_ALT_VALUE = '与答案解法不一样/不确定对错';
+  const EVAL_ALT_FEEDBACK_LABEL = '与答案解法不一样 / 不确定对错（待核对）';
   function isEvalWrong(val) {
     return val === '提示后无思路' || val === '做错' || val === '卡壳/做错';
   }
+  function isEvalAlt(val) {
+    return val === EVAL_ALT_VALUE;
+  }
+  function formatEvalFeedbackLabel(val) {
+    return val === EVAL_ALT_VALUE ? EVAL_ALT_FEEDBACK_LABEL : val;
+  }
   function countEvalStates(cardsList, evalsMap) {
-    const counts = { ok: 0, hint: 0, stuck: 0, wrong: 0, pending: 0 };
+    const counts = { ok: 0, hint: 0, stuck: 0, wrong: 0, alt: 0, pending: 0 };
     cardsList.forEach(c => {
       const v = evalsMap[c.dataset.exId] || '';
       if (v === '独立做对') counts.ok += 1;
       else if (v === '看提示做对') counts.hint += 1;
       else if (v === '提示后无思路') counts.stuck += 1;
       else if (v === '做错') counts.wrong += 1;
+      else if (v === EVAL_ALT_VALUE) counts.alt += 1;
       else counts.pending += 1;
     });
     return counts;
@@ -4540,10 +4749,11 @@ th { background: var(--surface-soft); font-weight: 600; }
     const syntaxNote = getExerciseFeedbackSyntaxNote(usedModes);
     const lines = [`【${document.title}】今日练习反馈${syntaxNote}：`];
     const evalCounts = countEvalStates(cardsList, state.evals);
-    lines.push(`自评统计：独立做对 ${evalCounts.ok}｜看提示做对 ${evalCounts.hint}｜提示后无思路 ${evalCounts.stuck}｜做错 ${evalCounts.wrong}｜待完成 ${evalCounts.pending}`);
+    lines.push(`自评统计：独立做对 ${evalCounts.ok}｜看提示做对 ${evalCounts.hint}｜提示后无思路 ${evalCounts.stuck}｜做错 ${evalCounts.wrong}｜与答案解法不一样/不确定对错 ${evalCounts.alt}｜待完成 ${evalCounts.pending}`);
     cardsList.forEach(card => {
       const id = card.dataset.exId;
-      const ev = state.evals[id] || '待完成';
+      const rawEv = state.evals[id] || '待完成';
+      const ev = formatEvalFeedbackLabel(rawEv);
       const mode = normalizeAnswerMode(state.modes[id], preferredMath);
       const draft = (state.drafts[id] || '').replace(/\r\n/g, '\n').trim();
       const syntaxTag = hasMixedModes ? `（${mode === 'latex' ? 'LaTeX' : 'Typst'}）` : '';
@@ -4558,6 +4768,9 @@ th { background: var(--surface-soft); font-weight: 600; }
         lines.push(`- ${id}：${ev} | 作答${syntaxTag}：${draft}`);
       }
     });
+    if (evalCounts.alt > 0) {
+      lines.push('（注：标注「与答案解法不一样 / 不确定对错（待核对）」的题目请重点核对另解推理是否严谨及结果是否等价，确认后再决定标记为掌握或记入错题本。）');
+    }
     return lines;
   }
     const SWIPE_KATEX_OPTIONS = {
@@ -4689,6 +4902,52 @@ th { background: var(--surface-soft); font-weight: 600; }
         syncClozeChipAria(chip);
       });
     }
+    const MIN_DISPLAY_MATH_SCALE = 0.68;
+    window.fitDisplayFormulas = function(root) {
+      const scope = root && root.querySelectorAll ? root : document;
+      if (!scope || !scope.querySelectorAll) return;
+      const displays = scope.querySelectorAll('.katex-display');
+      displays.forEach(displayEl => {
+        const katexEl = displayEl.querySelector(':scope > .katex') || displayEl.querySelector('.katex');
+        if (!katexEl) return;
+        const availWidth = displayEl.clientWidth - 4;
+        if (availWidth <= 40) return;
+        katexEl.style.fontSize = '';
+        displayEl.classList.remove('is-math-overflow');
+        delete displayEl.dataset.mathScale;
+        const naturalWidth = katexEl.scrollWidth;
+        if (naturalWidth > availWidth + 1) {
+          const rawRatio = availWidth / naturalWidth;
+          if (rawRatio >= MIN_DISPLAY_MATH_SCALE) {
+            const scale = Math.max(MIN_DISPLAY_MATH_SCALE, Math.min(1, rawRatio * 0.985));
+            katexEl.style.fontSize = `${(scale * 100).toFixed(1)}%`;
+            displayEl.dataset.mathScale = scale.toFixed(2);
+          } else {
+            katexEl.style.fontSize = `${(MIN_DISPLAY_MATH_SCALE * 100).toFixed(1)}%`;
+            displayEl.dataset.mathScale = MIN_DISPLAY_MATH_SCALE.toFixed(2);
+            displayEl.classList.add('is-math-overflow');
+          }
+        }
+      });
+    };
+    let _mathResizeTimer = null;
+    if (typeof window !== 'undefined' && typeof window.addEventListener === 'function') {
+      window.addEventListener('resize', () => {
+        if (_mathResizeTimer !== null) clearTimeout(_mathResizeTimer);
+        _mathResizeTimer = setTimeout(() => {
+          _mathResizeTimer = null;
+          window.fitDisplayFormulas(document);
+        }, 120);
+      });
+    }
+    if (typeof document !== 'undefined' && typeof document.addEventListener === 'function') {
+      document.addEventListener('toggle', ev => {
+        const det = ev && ev.target;
+        if (det && det.tagName === 'DETAILS' && det.open) {
+          window.fitDisplayFormulas(det);
+        }
+      }, true);
+    }
     window.renderSwipeMath = function(el) {
       const target = el || document.body;
       if (typeof renderMathInElement === 'function') {
@@ -4699,6 +4958,10 @@ th { background: var(--surface-soft); font-weight: 600; }
         hydrateOfflineSwipeClozes(target);
       }
       hydrateMathClozes(target);
+      window.fitDisplayFormulas(target);
+      if (typeof requestAnimationFrame === 'function') {
+        requestAnimationFrame(() => window.fitDisplayFormulas(target));
+      }
       try {
         if (typeof CustomEvent === 'function' && typeof document.dispatchEvent === 'function') {
           document.dispatchEvent(new CustomEvent('swipe:mathhydrated', { detail: { target } }));
