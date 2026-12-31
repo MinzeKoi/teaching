@@ -1,0 +1,621 @@
+{
+  "kind": "day",
+  "doc_id": "scut-univ-physics-2-d018",
+  "title": "D018：狭义相对论时空观与动力学综合收尾（K16 + K17）",
+  "date": "2026-12-31",
+  "mode": "复习模式",
+  "duration": "90–120 分钟",
+  "preferences": {
+    "theme": "light",
+    "palette": "mist",
+    "idle_remind_min": 0,
+    "idle_remind_continuous": true,
+    "sound_presets": {
+      "nav": "marimba",
+      "success": "arcade",
+      "tap": "drop",
+      "idle": "radar"
+    }
+  },
+  "goals": [
+    "5 分钟定向热身清零 D017 遗留三处高频失分点（ERR-24 面积元/体积元、ERR-25 常数串台、ERR-22 顶部切向方向）",
+    "吃透洛伦兹正逆变换、同时性相对性与固有时间/固有长度判别（K16），稳拿 5 分相对论计算题",
+    "在 K17 已有 6/6 基础上补齐动量-能量关系 E²=(pc)²+E₀² 与 MeV/加速电压换算，杜绝漏写 1- 与动能忘减 1"
+  ],
+  "prerequisites": [
+    "已掌握 K17 相对论能量与洛伦兹因子基础（此前 6/6 全对）",
+    "已清零 D017 的磁通纵剖面 dS 与磁能薄壳 dV 区分"
+  ],
+  "completion_criteria": [
+    "开篇 3 道热身快检全部一次答对",
+    "独立完成 U2 与 U3 共 4 道相对论专项练习及 2 道综合混合题，并复制反馈回传"
+  ],
+  "map": {
+    "title": "D018 闯关路线",
+    "steps": [
+      "U1：5 分钟定向热身（清零 ERR-22 / 24 / 25）",
+      "U2：洛伦兹变换、同时性与时空效应（K16）",
+      "U3：动量-能量关系与 MeV 换算收尾（K17）",
+      "综合实战：5 分真题同型大题 + 电磁防忘回马枪"
+    ]
+  },
+  "intro_dialogue": [
+    {
+      "role": "teacher",
+      "emoji": "🚀",
+      "text": "跨年这一天我们正式切入**近代物理**！今天主题是**狭义相对论（K16 + K17）**，期末卷上稳稳占 1 道 5 分计算题外加 1–2 道选填。",
+      "cta": "先收一下昨天的小尾巴？"
+    },
+    {
+      "role": "teacher",
+      "emoji": "🧹",
+      "text": "开篇先花 5 分钟把昨天 D017 暴露的三处动作失误（`dS` vs `dV`、电/磁常数串台、12 点钟切向方向）一次清干净，不带病进新章节。",
+      "cta": "后面的相对论怎么学？"
+    },
+    {
+      "role": "teacher",
+      "emoji": "🎯",
+      "text": "你之前 K17 能量与 $\\gamma$ 基础已经 6/6 全对，今天重点攻克 **K16 时空变换与固有量判别**，再把 **$E^2=(pc)^2+E_0^2$** 和 **MeV/加速电压换算**补齐收口。走起！",
+      "cta": ""
+    }
+  ],
+  "units": [
+    {
+      "id": "U1",
+      "title": "单元 1：5 分钟定向热身——清零 ERR-22、ERR-24 与 ERR-25",
+      "cards": [
+        {
+          "type": "concept",
+          "title": "30 秒速清 D017 三处高频失分点",
+          "diagram": {
+            "title": "D017 三大易错点速查图",
+            "caption": "左：纵剖面窄条 dS 与薄圆筒壳 dV 对比；右：逆时针涡旋场 12/3/6/9 点钟切向速查",
+            "svg": "<svg viewBox=\"0 0 640 240\" width=\"100%\" role=\"img\" aria-label=\"D017 三大易错点速查图\">\n  <defs>\n    <marker id=\"d18-arr-acc\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\">\n      <path d=\"M0,1 L9,5 L0,9 z\" fill=\"var(--accent)\"/>\n    </marker>\n    <marker id=\"d18-arr-warn\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\">\n      <path d=\"M0,1 L9,5 L0,9 z\" fill=\"var(--warn)\"/>\n    </marker>\n  </defs>\n  <!-- 左：dS 纵剖面 vs dV 薄圆筒壳 -->\n  <rect x=\"16\" y=\"18\" width=\"292\" height=\"204\" rx=\"10\" fill=\"var(--surface)\" stroke=\"var(--border)\" stroke-width=\"1.4\"/>\n  <text x=\"162\" y=\"42\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"var(--text)\">ERR-24：磁通 dS vs 磁能 dV</text>\n  <!-- 纵剖面矩形 -->\n  <rect x=\"38\" y=\"64\" width=\"96\" height=\"90\" fill=\"none\" stroke=\"var(--muted)\" stroke-dasharray=\"4,3\" stroke-width=\"1.4\"/>\n  <rect x=\"78\" y=\"64\" width=\"16\" height=\"90\" fill=\"var(--accent)\" fill-opacity=\"0.22\" stroke=\"var(--accent)\" stroke-width=\"1.5\"/>\n  <text x=\"86\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"var(--accent)\">dr</text>\n  <text x=\"30\" y=\"112\" text-anchor=\"middle\" font-size=\"11\" fill=\"var(--muted)\">l</text>\n  <text x=\"86\" y=\"176\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"var(--text)\">磁通纵面窄条</text>\n  <text x=\"86\" y=\"196\" text-anchor=\"middle\" font-size=\"11\" fill=\"var(--accent)\">dS = l dr（无 2πr）</text>\n  <!-- 薄圆筒壳 -->\n  <ellipse cx=\"232\" cy=\"80\" rx=\"44\" ry=\"12\" fill=\"none\" stroke=\"var(--muted)\" stroke-width=\"1.3\"/>\n  <ellipse cx=\"232\" cy=\"80\" rx=\"30\" ry=\"8\" fill=\"var(--warn)\" fill-opacity=\"0.18\" stroke=\"var(--warn)\" stroke-width=\"1.5\"/>\n  <line x1=\"202\" y1=\"80\" x2=\"202\" y2=\"144\" stroke=\"var(--warn)\" stroke-width=\"1.5\"/>\n  <line x1=\"262\" y1=\"80\" x2=\"262\" y2=\"144\" stroke=\"var(--warn)\" stroke-width=\"1.5\"/>\n  <path d=\"M202,144 A30,8 0 0,0 262,144\" fill=\"none\" stroke=\"var(--warn)\" stroke-width=\"1.5\"/>\n  <text x=\"232\" y=\"118\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"var(--warn)\">周长 2πr</text>\n  <text x=\"232\" y=\"176\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"var(--text)\">磁能薄圆筒壳</text>\n  <text x=\"232\" y=\"196\" text-anchor=\"middle\" font-size=\"11\" fill=\"var(--warn)\">dV = 2πr l dr</text>\n\n  <!-- 右：圆周 12/3/6/9 点钟逆时针切向速判 -->\n  <rect x=\"332\" y=\"18\" width=\"292\" height=\"204\" rx=\"10\" fill=\"var(--surface)\" stroke=\"var(--border)\" stroke-width=\"1.4\"/>\n  <text x=\"478\" y=\"42\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"var(--text)\">ERR-22：逆时针涡旋场切向速查</text>\n  <circle cx=\"478\" cy=\"130\" r=\"54\" fill=\"var(--accent)\" fill-opacity=\"0.08\" stroke=\"var(--accent)\" stroke-width=\"1.6\" stroke-dasharray=\"5,4\"/>\n  <circle cx=\"478\" cy=\"130\" r=\"3\" fill=\"var(--text)\"/>\n  <text x=\"478\" y=\"145\" text-anchor=\"middle\" font-size=\"11\" fill=\"var(--muted)\">O</text>\n  <!-- 12点向左 -->\n  <line x1=\"504\" y1=\"76\" x2=\"452\" y2=\"76\" stroke=\"var(--warn)\" stroke-width=\"2.2\" marker-end=\"url(#d18-arr-warn)\"/>\n  <text x=\"478\" y=\"66\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"var(--warn)\">12点：朝左 ←（左端高）</text>\n  <!-- 6点向右 -->\n  <line x1=\"452\" y1=\"184\" x2=\"504\" y2=\"184\" stroke=\"var(--accent)\" stroke-width=\"2.2\" marker-end=\"url(#d18-arr-acc)\"/>\n  <text x=\"478\" y=\"204\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"var(--accent)\">6点：朝右 →（右端高）</text>\n  <!-- 3点向上 -->\n  <line x1=\"532\" y1=\"150\" x2=\"532\" y2=\"110\" stroke=\"var(--accent)\" stroke-width=\"2\" marker-end=\"url(#d18-arr-acc)\"/>\n  <text x=\"576\" y=\"134\" text-anchor=\"middle\" font-size=\"11\" fill=\"var(--text)\">3点：↑</text>\n  <!-- 9点向下 -->\n  <line x1=\"424\" y1=\"110\" x2=\"424\" y2=\"150\" stroke=\"var(--accent)\" stroke-width=\"2\" marker-end=\"url(#d18-arr-acc)\"/>\n  <text x=\"380\" y=\"134\" text-anchor=\"middle\" font-size=\"11\" fill=\"var(--text)\">9点：↓</text>\n</svg>",
+            "default_open": true
+          },
+          "board": [
+            {
+              "label": "ERR-24：磁通 dS vs 磁能 dV",
+              "step": 1,
+              "content": "- 算磁通切**纵剖面窄条**：$dS = ==l\\,dr==$（没有 $2\\pi r$）\n- 算磁能切**薄圆筒壳**：$dV = ==2\\pi r l\\,dr==$（必有 $2\\pi r$）\n- 只要 $B\\propto 1/r$，磁通与磁能积分结果永远带 $\\ln\\frac{R_2}{R_1}$，算出 $\\frac{1}{R_1}-\\frac{1}{R_2}$ 立刻报警！\n- 螺线管自感 $L=\\mu_0 ==n^2== Sl$，与电流 $I$ 无关，匝数密度翻倍 $L$ 变 $4$ 倍。"
+            },
+            {
+              "label": "ERR-25：电/磁常数防串台",
+              "step": 2,
+              "content": "- 静电库仑常数：$\\frac{1}{==4\\pi\\varepsilon_0==}$（$\\varepsilon_0$ 在分母，绝不出现 $\\mu_0$）\n- 无限长直导线磁场：$B=\\frac{\\mu_0 I}{==2\\pi r==}$（由 $B\\cdot 2\\pi r=\\mu_0 I$ 一秒验证）\n- 降幂定积分：$\\int_0^\\pi \\cos^2\\theta\\,d\\theta = \\int_0^\\pi \\sin^2\\theta\\,d\\theta = ==\\frac{\\pi}{2}==$。"
+            },
+            {
+              "label": "ERR-22：圆周 12/3/6/9 点切向",
+              "step": 3,
+              "content": "- 逆时针圆周：**12 点朝左（左端高）、6 点朝右（右端高）、3 点朝上、9 点朝下**。\n- 顺时针全部反过来；画个小圆标箭头，3 秒零失误。"
+            }
+          ],
+          "dialogue": [
+            {
+              "role": "teacher",
+              "emoji": "🔍",
+              "board_step": 1,
+              "text": "昨天 E3 和 M2(3) 都算对了 $w_m(r)$，结果列积分时漏乘了 $2\\pi r$，算出了 $\\frac{1}{R_1}-\\frac{1}{R_2}$。记住一条报警线：$B\\propto 1/r$ 时磁能积分永远出 $\\ln(R_2/R_1)$！",
+              "cta": "那常数串台怎么防？"
+            },
+            {
+              "role": "teacher",
+              "emoji": "⚡",
+              "board_step": 2,
+              "text": "跨章做题大脑容易肌肉记忆串台：看到**静电荷**立刻盯死分母的 $\\varepsilon_0$；看到**直导线**默念安培环路周长 $2\\pi r$，绝不会写成 $4\\pi r$。",
+              "cta": "还有顶部切向方向呢？"
+            },
+            {
+              "role": "teacher",
+              "emoji": "🧭",
+              "board_step": 3,
+              "text": "逆时针转圈时，顶部 12 点钟的箭头是**往左飞**的（从右指向左），电源内部从低电势指向高电势，所以**左端电势高**。马上用 3 道 3 秒快检把这三处彻底焊死！",
+              "cta": ""
+            }
+          ],
+          "plain": "磁通纵面不带 2πr，磁能薄壳必带 2πr；静电 ε₀ 在分母，直导线磁场 2πr 在分母；逆时针顶部朝左、底部朝右。",
+          "takeaway": "下面 3 道快检全对，D017 遗留问题就当场结账！"
+        },
+        {
+          "type": "quick_check",
+          "id": "QC1",
+          "title": "热身快检 1：矩形螺绕环的 dS 与 dV（ERR-24）",
+          "emoji": "⚡",
+          "lead": "矩形截面螺绕环高为 $h$、内外径 $R_1, R_2$，要分别算单匝磁通 $\\Phi_m$ 和环内总磁能 $W_m$，微元配对正确的是？",
+          "prompt": "选出正确的（单匝磁通面积元 $dS$，磁能体积元 $dV$）配对：",
+          "options": [
+            "$dS = 2\\pi r h\\,dr$，$dV = h\\,dr$",
+            "$dS = h\\,dr$，$dV = 2\\pi r h\\,dr$",
+            "$dS = h\\,dr$，$dV = h\\,dr$",
+            "$dS = 2\\pi r\\,dr$，$dV = 2\\pi r h\\,dr$"
+          ],
+          "answer": 1,
+          "explanation": "单匝绕组套住的是高 $h$、宽 $dr$ 的**纵剖面矩形窄条**，故 $dS=h\\,dr$；环内磁场能量分布在绕轴一周的**薄圆筒壳**里，体积元 $dV=2\\pi r h\\,dr$。两者化简后都是 $\\int_{R_1}^{R_2}\\frac{dr}{r}=\\ln\\frac{R_2}{R_1}$。",
+          "plain": "磁通看截面窄条（无 2πr），磁能看整圈薄壳（有 2πr）。"
+        },
+        {
+          "type": "quick_check",
+          "id": "QC2",
+          "title": "热身快检 2：电/磁常数与三角积分防串台（ERR-25）",
+          "emoji": "⚡",
+          "lead": "三项基础公式快速扫雷，哪一组**全部正确**？",
+          "prompt": "判断点电荷场强 $E$、无限长直导线磁场 $B$、定积分 $I=\\int_0^\\pi\\cos^2\\theta\\,d\\theta$：",
+          "options": [
+            "$E=\\frac{q}{4\\pi\\varepsilon_0 r^2}$，$B=\\frac{\\mu_0 I}{4\\pi r}$，$I=\\frac{\\pi}{2}$",
+            "$E=\\frac{\\mu_0 q}{4\\pi r^2}$，$B=\\frac{\\mu_0 I}{2\\pi r}$，$I=\\frac{\\pi}{2}$",
+            "$E=\\frac{q}{4\\pi\\varepsilon_0 r^2}$，$B=\\frac{\\mu_0 I}{2\\pi r}$，$I=\\frac{\\pi}{2}$",
+            "$E=\\frac{q}{4\\pi\\varepsilon_0 r^2}$，$B=\\frac{\\mu_0 I}{2\\pi r}$，$I=\\pi$"
+          ],
+          "answer": 2,
+          "explanation": "静电库仑定律系数为 $\\frac{1}{4\\pi\\varepsilon_0}$；无限长直导线由安培环路 $B\\cdot 2\\pi r=\\mu_0 I$ 得 $B=\\frac{\\mu_0 I}{2\\pi r}$；$\\cos^2\\theta=\\frac{1+\\cos 2\\theta}{2}$ 在 $[0,\\pi]$ 上平均值为 $\\frac{1}{2}$，故积分为 $\\frac{\\pi}{2}$。",
+          "plain": "静电分母 4πε₀，直导线分母 2πr，cos²θ 半周期积分为 π/2。"
+        },
+        {
+          "type": "quick_check",
+          "id": "QC3",
+          "title": "热身快检 3：圆柱涡旋场顶部切线棒电势高低（ERR-22）",
+          "emoji": "⚡",
+          "lead": "最后一道热身！圆柱形匀强磁场垂直纸面**向外**且均匀**减弱**，水平金属棒 $MN$（$M$ 在左、$N$ 在右）与磁场**上边界（12 点钟）**相切，哪端电势高？",
+          "prompt": "垂直纸面向外的圆柱磁场均匀减弱，顶部水平金属棒 $MN$（左 $M$ 右 $N$）开路时：",
+          "options": [
+            "涡旋场顺时针，电动势 $M\\to N$，$N$ 端电势高",
+            "涡旋场逆时针，电动势 $N\\to M$，$M$ 端电势高",
+            "涡旋场逆时针，电动势 $M\\to N$，$N$ 端电势高",
+            "棒在磁场边界外，无感生电动势"
+          ],
+          "answer": 1,
+          "explanation": "向外磁通减弱 $\\Rightarrow$ 感生磁场应向外补充 $\\Rightarrow$ 右手定则判涡旋电场 $\\vec{E}_i$ 为**逆时针**。在圆周最顶部 12 点钟，逆时针切线指向**左方（$N\\to M$）**，相当于电源内部从 $N$ 推正电荷到 $M$，故 **$M$ 端电势高**。",
+          "plain": "向外减弱→补向外→逆时针→12 点钟往左→左端 M 电势高。"
+        }
+      ]
+    },
+    {
+      "id": "U2",
+      "title": "单元 2：洛伦兹变换、同时性相对性与时空效应（K16 核心）",
+      "cards": [
+        {
+          "type": "concept",
+          "title": "洛伦兹正逆变换：把“时间”和“位置”绑在一起",
+          "board": [
+            {
+              "label": "正变换（S → S'，S' 沿 +x 以 u 运动）",
+              "step": 1,
+              "content": "$$\\begin{aligned} x' &= ==\\gamma(x - u t)== \\\\ y' &= y, \\quad z' = z \\\\ t' &= ==\\gamma\\left(t - \\frac{u x}{c^2}\\right)== \\end{aligned}$$\n其中洛伦兹因子 $\\gamma = \\frac{1}{==\\sqrt{1 - u^2/c^2}==} \\ge 1$。\n**符号说明**：$S$ 与 $S'$ 原点在 $t=t'=0$ 重合；$u$ 是 $S'$ 相对 $S$ 沿 $+x$ 方向的速度；撇号 `'` 表示 $S'$ 系测得的坐标与时刻；$c=3.0\\times 10^8\\,\\text{m/s}$。"
+            },
+            {
+              "label": "逆变换（S' → S）与间隔形式",
+              "step": 2,
+              "content": "把 $u$ 换成 $-u$、带撇与不带撇互换即得逆变换：\n$$\\begin{aligned} \\Delta x &= \\gamma(\\Delta x' + u\\Delta t') \\\\ \\Delta t &= \\gamma\\left(\\Delta t' + \\frac{u\\Delta x'}{c^2}\\right) \\end{aligned}$$\n**同时的相对性**：若 $S$ 系两事件同时（$\\Delta t=0$）但不同地（$\\Delta x\\neq 0$），则 $\\Delta t' = ==-\\gamma\\frac{u\\Delta x}{c^2}== \\neq 0$。"
+            }
+          ],
+          "dialogue": [
+            {
+              "role": "teacher",
+              "emoji": "⏱️",
+              "board_step": 1,
+              "text": "牛顿力学默认全宇宙共用一块大表（$t'=t$），但这会跟“真空光速在任何惯性系都是 $c$”直接撞车。为了保住光速不变，时间和空间必须一起变换——这就是洛伦兹变换。",
+              "cta": "正逆变换符号怎么不记混？"
+            },
+            {
+              "role": "teacher",
+              "emoji": "🔁",
+              "board_step": 2,
+              "text": "死记一句就行：$S'$ 往 $+x$ 跑，所以正变换（$S\\to S'$）里全是**减号**（$-ut$、$-\\frac{ux}{c^2}$）；反过来在 $S'$ 看来 $S$ 往 $-x$ 退，所以逆变换（$S'\\to S$）全是**加号**！写 $\\gamma$ 时千万别把根号里的 $1-$ 漏掉。",
+              "cta": ""
+            }
+          ],
+          "plain": "S' 沿 +x 运动时正变换全用减号、逆变换全用加号；时间变换里夹带了位置项 ux/c²，所以异地同时在一系成立、另一系就不成立。",
+          "takeaway": "同地同时（Δx=0 且 Δt=0）在所有惯性系都同时；异地同时具有相对性。"
+        },
+        {
+          "type": "widget",
+          "title": "交互动画：爱因斯坦火车同时性 + γ(β) 双视图",
+          "caption": "点击播放或拖动进度条，观察地面系中车厢中点闪光为何先到车尾 A、后到车头 B，并同步观察右侧 γ 与 1/γ 曲线变化",
+          "html": "<div class=\"d18-train-widget\" id=\"d18-train-root\">\n  <style>\n    .d18-train-widget { font-family: inherit; color: var(--text); }\n    .d18-tw-controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 10px; }\n    .d18-tw-btn {\n      padding: 5px 11px; border-radius: 7px; border: 1px solid var(--border);\n      background: var(--surface); color: var(--text); font-size: 12.5px; cursor: pointer;\n    }\n    .d18-tw-btn:hover, .d18-tw-btn.is-on { border-color: var(--accent); color: var(--accent); font-weight: 700; }\n    .d18-tw-sliders { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }\n    @media (max-width: 640px) { .d18-tw-sliders { grid-template-columns: 1fr; } }\n    .d18-tw-field { display: flex; align-items: center; gap: 8px; font-size: 12.5px; }\n    .d18-tw-field label { white-space: nowrap; color: var(--muted); }\n    .d18-tw-field input[type=\"range\"] { flex: 1; accent-color: var(--accent); }\n    .d18-tw-val { min-width: 48px; text-align: right; font-weight: 700; color: var(--accent); font-variant-numeric: tabular-nums; }\n    .d18-tw-grid { display: grid; grid-template-columns: 1.25fr 1fr; gap: 10px; align-items: stretch; }\n    @media (max-width: 720px) { .d18-tw-grid { grid-template-columns: 1fr; } }\n    .d18-tw-box { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 8px; }\n    .d18-tw-readout { margin-top: 8px; padding: 8px 10px; border-radius: 8px; background: var(--surface); border: 1px solid var(--border); font-size: 12.5px; line-height: 1.55; }\n  </style>\n\n  <div class=\"d18-tw-controls\">\n    <button type=\"button\" class=\"d18-tw-btn\" id=\"d18-play\">▶ 播放</button>\n    <button type=\"button\" class=\"d18-tw-btn\" id=\"d18-slow\">0.5× 慢放</button>\n    <button type=\"button\" class=\"d18-tw-btn\" id=\"d18-reset\">↺ 重置</button>\n    <button type=\"button\" class=\"d18-tw-btn\" data-beta=\"0\">静止 u=0</button>\n    <button type=\"button\" class=\"d18-tw-btn is-on\" data-beta=\"0.6\">高速 0.6c</button>\n    <button type=\"button\" class=\"d18-tw-btn\" data-beta=\"0.8\">极速 0.8c</button>\n  </div>\n\n  <div class=\"d18-tw-sliders\">\n    <div class=\"d18-tw-field\">\n      <label for=\"d18-beta\">列车速度 u/c</label>\n      <input id=\"d18-beta\" type=\"range\" min=\"0\" max=\"0.92\" step=\"0.02\" value=\"0.6\">\n      <span class=\"d18-tw-val\" id=\"d18-beta-val\">0.60c</span>\n    </div>\n    <div class=\"d18-tw-field\">\n      <label for=\"d18-time\">时间进度 t</label>\n      <input id=\"d18-time\" type=\"range\" min=\"0\" max=\"1\" step=\"0.005\" value=\"0.55\">\n      <span class=\"d18-tw-val\" id=\"d18-time-val\">55%</span>\n    </div>\n  </div>\n\n  <div class=\"d18-tw-grid\">\n    <div class=\"d18-tw-box\">\n      <svg viewBox=\"0 0 360 205\" width=\"100%\" aria-label=\"爱因斯坦火车地面系动画\">\n        <defs>\n          <clipPath id=\"d18-train-clip\">\n            <rect x=\"16\" y=\"34\" width=\"328\" height=\"148\" rx=\"6\"/>\n          </clipPath>\n        </defs>\n        <text x=\"180\" y=\"22\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"var(--text)\">地面系视角：中点闪光追车头、迎车尾</text>\n        <rect x=\"16\" y=\"34\" width=\"328\" height=\"148\" rx=\"6\" fill=\"none\" stroke=\"var(--border)\" stroke-width=\"1.2\"/>\n        <g clip-path=\"url(#d18-train-clip)\">\n          <!-- 铁轨 -->\n          <line x1=\"20\" y1=\"152\" x2=\"340\" y2=\"152\" stroke=\"var(--muted)\" stroke-width=\"2\"/>\n          <!-- 闪光发射点（地面固定） -->\n          <line x1=\"145\" y1=\"54\" x2=\"145\" y2=\"152\" stroke=\"var(--muted)\" stroke-dasharray=\"3,3\" stroke-width=\"1.1\"/>\n          <text x=\"145\" y=\"170\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"var(--muted)\">闪光原点</text>\n          <!-- 移动车厢 -->\n          <g id=\"d18-car\">\n            <rect id=\"d18-car-body\" x=\"95\" y=\"84\" width=\"100\" height=\"58\" rx=\"6\" fill=\"var(--accent)\" fill-opacity=\"0.14\" stroke=\"var(--accent)\" stroke-width=\"2\"/>\n            <text id=\"d18-lbl-back\" x=\"102\" y=\"78\" text-anchor=\"start\" font-size=\"10.5\" font-weight=\"700\" fill=\"var(--warn)\">车尾 A</text>\n            <text id=\"d18-lbl-front\" x=\"188\" y=\"78\" text-anchor=\"end\" font-size=\"10.5\" font-weight=\"700\" fill=\"var(--accent)\">车头 B</text>\n            <circle id=\"d18-w1\" cx=\"115\" cy=\"146\" r=\"5\" fill=\"var(--muted)\"/>\n            <circle id=\"d18-w2\" cx=\"175\" cy=\"146\" r=\"5\" fill=\"var(--muted)\"/>\n          </g>\n          <!-- 扩展光波圆环与左右光斑 -->\n          <circle id=\"d18-wave\" cx=\"145\" cy=\"113\" r=\"40\" fill=\"none\" stroke=\"var(--warn)\" stroke-width=\"1.6\" stroke-dasharray=\"4,3\"/>\n          <circle id=\"d18-photon-l\" cx=\"105\" cy=\"113\" r=\"5\" fill=\"var(--warn)\"/>\n          <circle id=\"d18-photon-r\" cx=\"185\" cy=\"113\" r=\"5\" fill=\"var(--accent)\"/>\n          <text id=\"d18-hit-a\" x=\"40\" y=\"54\" font-size=\"11\" font-weight=\"700\" fill=\"var(--warn)\"></text>\n          <text id=\"d18-hit-b\" x=\"210\" y=\"54\" font-size=\"11\" font-weight=\"700\" fill=\"var(--accent)\"></text>\n        </g>\n      </svg>\n    </div>\n\n    <div class=\"d18-tw-box\">\n      <svg viewBox=\"0 0 280 205\" width=\"100%\" aria-label=\"洛伦兹因子与长度收缩联动曲线\">\n        <text x=\"140\" y=\"22\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"var(--text)\">γ(β) 膨胀与 1/γ(β) 收缩曲线</text>\n        <!-- 坐标轴 -->\n        <line x1=\"40\" y1=\"172\" x2=\"256\" y2=\"172\" stroke=\"var(--muted)\" stroke-width=\"1.4\"/>\n        <line x1=\"40\" y1=\"172\" x2=\"40\" y2=\"38\" stroke=\"var(--muted)\" stroke-width=\"1.4\"/>\n        <text x=\"256\" y=\"188\" text-anchor=\"end\" font-size=\"10.5\" fill=\"var(--muted)\">β = u/c</text>\n        <text x=\"34\" y=\"46\" text-anchor=\"end\" font-size=\"10.5\" fill=\"var(--muted)\">3.0</text>\n        <text x=\"34\" y=\"128\" text-anchor=\"end\" font-size=\"10.5\" fill=\"var(--muted)\">1.0</text>\n        <line x1=\"40\" y1=\"125\" x2=\"252\" y2=\"125\" stroke=\"var(--border)\" stroke-dasharray=\"3,3\" stroke-width=\"1\"/>\n        <!-- 两条曲线由脚本生成路径 -->\n        <path id=\"d18-curve-g\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"2.2\"/>\n        <path id=\"d18-curve-inv\" fill=\"none\" stroke=\"var(--warn)\" stroke-width=\"2\" stroke-dasharray=\"5,3\"/>\n        <!-- 联动竖线与点 -->\n        <line id=\"d18-ref-x\" x1=\"170\" y1=\"40\" x2=\"170\" y2=\"172\" stroke=\"var(--muted)\" stroke-dasharray=\"3,3\" stroke-width=\"1.2\"/>\n        <circle id=\"d18-dot-g\" cx=\"170\" cy=\"115\" r=\"5\" fill=\"var(--accent)\"/>\n        <circle id=\"d18-dot-inv\" cx=\"170\" cy=\"135\" r=\"5\" fill=\"var(--warn)\"/>\n        <text x=\"52\" y=\"54\" font-size=\"10.5\" font-weight=\"700\" fill=\"var(--accent)\">— γ（时间膨胀）</text>\n        <text x=\"52\" y=\"70\" font-size=\"10.5\" font-weight=\"700\" fill=\"var(--warn)\">-- 1/γ（长度收缩）</text>\n      </svg>\n    </div>\n  </div>\n\n  <div class=\"d18-tw-readout\" id=\"d18-readout\"></div>\n\n  <script>\n  (function(){\n    var root = document.getElementById(\"d18-train-root\");\n    if (!root) return;\n    var playBtn = root.querySelector(\"#d18-play\");\n    var slowBtn = root.querySelector(\"#d18-slow\");\n    var resetBtn = root.querySelector(\"#d18-reset\");\n    var betaInput = root.querySelector(\"#d18-beta\");\n    var timeInput = root.querySelector(\"#d18-time\");\n    var betaVal = root.querySelector(\"#d18-beta-val\");\n    var timeVal = root.querySelector(\"#d18-time-val\");\n    var readout = root.querySelector(\"#d18-readout\");\n    var presets = root.querySelectorAll(\"[data-beta]\");\n\n    var carBody = root.querySelector(\"#d18-car-body\");\n    var lblBack = root.querySelector(\"#d18-lbl-back\");\n    var lblFront = root.querySelector(\"#d18-lbl-front\");\n    var w1 = root.querySelector(\"#d18-w1\");\n    var w2 = root.querySelector(\"#d18-w2\");\n    var wave = root.querySelector(\"#d18-wave\");\n    var phL = root.querySelector(\"#d18-photon-l\");\n    var phR = root.querySelector(\"#d18-photon-r\");\n    var hitA = root.querySelector(\"#d18-hit-a\");\n    var hitB = root.querySelector(\"#d18-hit-b\");\n\n    var curveG = root.querySelector(\"#d18-curve-g\");\n    var curveInv = root.querySelector(\"#d18-curve-inv\");\n    var refX = root.querySelector(\"#d18-ref-x\");\n    var dotG = root.querySelector(\"#d18-dot-g\");\n    var dotInv = root.querySelector(\"#d18-dot-inv\");\n\n    var beta = 0.6;\n    var prog = 0.55;\n    var playing = false;\n    var slow = false;\n    var lastTs = 0;\n    var rafId = 0;\n    var reduced = window.matchMedia && window.matchMedia(\"(prefers-reduced-motion: reduce)\").matches;\n\n    function mapX(b){ return 40 + (b / 0.95) * 210; }\n    function mapY(val){\n      var clamped = Math.min(3.1, Math.max(0, val));\n      return 172 - (clamped / 3.1) * 134;\n    }\n\n    (function buildCurves(){\n      var dg = [], di = [];\n      for (var i = 0; i <= 47; i++) {\n        var b = i * 0.02;\n        var g = 1 / Math.sqrt(1 - b * b);\n        var x = mapX(b).toFixed(1);\n        dg.push((i === 0 ? \"M\" : \"L\") + x + \",\" + mapY(g).toFixed(1));\n        di.push((i === 0 ? \"M\" : \"L\") + x + \",\" + mapY(1 / g).toFixed(1));\n      }\n      curveG.setAttribute(\"d\", dg.join(\" \"));\n      curveInv.setAttribute(\"d\", di.join(\" \"));\n    })();\n\n    function render(){\n      var g = 1 / Math.sqrt(1 - beta * beta);\n      var invG = 1 / g;\n      var L0 = 120;\n      var L = L0 * invG;\n      var halfL = L / 2;\n      var tMax = (halfL / (1 - beta)) / 100;\n      var tReal = prog * Math.min(tMax * 1.08, 2.2);\n      var x0 = 145;\n      var shift = beta * 100 * tReal;\n      var carX = x0 - halfL + shift;\n      var rLight = 100 * tReal;\n\n      carBody.setAttribute(\"x\", carX.toFixed(1));\n      carBody.setAttribute(\"width\", L.toFixed(1));\n      lblBack.setAttribute(\"x\", (carX + 4).toFixed(1));\n      lblFront.setAttribute(\"x\", (carX + L - 4).toFixed(1));\n      w1.setAttribute(\"cx\", (carX + L * 0.22).toFixed(1));\n      w2.setAttribute(\"cx\", (carX + L * 0.78).toFixed(1));\n\n      wave.setAttribute(\"r\", Math.max(2, rLight).toFixed(1));\n      var tHitA = halfL / (100 * (1 + beta));\n      var tHitB = halfL / (100 * (1 - beta));\n      var xLeft = Math.max(carX, x0 - rLight);\n      var xRight = Math.min(carX + L, x0 + rLight);\n      phL.setAttribute(\"cx\", xLeft.toFixed(1));\n      phR.setAttribute(\"cx\", xRight.toFixed(1));\n\n      hitA.textContent = tReal >= tHitA ? `✓ 已达车尾 A` : `光追车尾中…`;\n      hitB.textContent = tReal >= tHitB ? `✓ 已达车头 B` : `光追车头中…`;\n\n      var cx = mapX(beta);\n      refX.setAttribute(\"x1\", cx.toFixed(1));\n      refX.setAttribute(\"x2\", cx.toFixed(1));\n      dotG.setAttribute(\"cx\", cx.toFixed(1));\n      dotG.setAttribute(\"cy\", mapY(g).toFixed(1));\n      dotInv.setAttribute(\"cx\", cx.toFixed(1));\n      dotInv.setAttribute(\"cy\", mapY(invG).toFixed(1));\n\n      betaVal.textContent = `${beta.toFixed(2)}c`;\n      timeVal.textContent = `${Math.round(prog * 100)}%`;\n\n      var statusText = beta < 0.01\n        ? `当前 u = 0：车厢静止，两束光同时到达 A、B（Δt' = 0）。`\n        : `当前 u = ${beta.toFixed(2)}c，γ = ${g.toFixed(2)}，地面测得车长缩为原长的 ${(invG*100).toFixed(0)}%。地面看车尾 A 迎着光跑、先被照到；车头 B 躲着光跑、后被照到——车上同时，地面不同时！`;\n      readout.textContent = statusText;\n    }\n\n    function canAnimate(){\n      if (reduced || document.body.classList.contains(\"overview-mode\")) return false;\n      var card = root.closest(\".swipe-card, .deck-card\");\n      if (card && !card.classList.contains(\"is-active\")) return false;\n      return true;\n    }\n\n    function tick(ts){\n      if (!playing) return;\n      if (!canAnimate()) {\n        lastTs = ts;\n        rafId = requestAnimationFrame(tick);\n        return;\n      }\n      if (!lastTs) lastTs = ts;\n      var dt = Math.min(0.05, (ts - lastTs) / 1000);\n      lastTs = ts;\n      prog += dt * (slow ? 0.14 : 0.28);\n      if (prog > 1) prog = 0;\n      timeInput.value = prog.toFixed(3);\n      render();\n      rafId = requestAnimationFrame(tick);\n    }\n\n    function setPlaying(next){\n      playing = next;\n      playBtn.textContent = playing ? `⏸ 暂停` : `▶ 播放`;\n      playBtn.classList.toggle(\"is-on\", playing);\n      if (playing) {\n        lastTs = 0;\n        rafId = requestAnimationFrame(tick);\n      } else if (rafId) {\n        cancelAnimationFrame(rafId);\n      }\n    }\n\n    playBtn.addEventListener(\"click\", function(){ setPlaying(!playing); });\n    slowBtn.addEventListener(\"click\", function(){\n      slow = !slow;\n      slowBtn.classList.toggle(\"is-on\", slow);\n    });\n    resetBtn.addEventListener(\"click\", function(){\n      setPlaying(false);\n      prog = 0.55;\n      timeInput.value = \"0.55\";\n      render();\n    });\n    betaInput.addEventListener(\"input\", function(){\n      beta = parseFloat(betaInput.value);\n      presets.forEach(function(b){ b.classList.toggle(\"is-on\", Math.abs(parseFloat(b.dataset.beta) - beta) < 0.015); });\n      render();\n    });\n    timeInput.addEventListener(\"input\", function(){\n      prog = parseFloat(timeInput.value);\n      render();\n    });\n    presets.forEach(function(btn){\n      btn.addEventListener(\"click\", function(){\n        beta = parseFloat(btn.dataset.beta);\n        betaInput.value = String(beta);\n        presets.forEach(function(b){ b.classList.toggle(\"is-on\", b === btn); });\n        render();\n      });\n    });\n\n    render();\n  })();\n  </script>\n</div>",
+          "dialogue": [
+            {
+              "role": "teacher",
+              "emoji": "🚆",
+              "text": "点一下 **▶ 播放**（或切到 `0.8c`）：在车厢自己看来，闪光从中点出发，同时到达车尾 $A$ 和车头 $B$。",
+              "cta": "为什么地面看不同时？"
+            },
+            {
+              "role": "teacher",
+              "emoji": "💡",
+              "text": "因为地面看光速左右都是 $c$，但车尾 $A$ 迎着光跑、车头 $B$ 躲着光跑！所以地面必然看到**车尾先亮、车头后亮**——再看右图，车速越接近 $c$，$\\gamma$ 飙升、车长 $1/\\gamma$ 越扁。",
+              "cta": ""
+            }
+          ],
+          "plain": "同一次闪光，车上同时到达前后壁，地面看却是车尾迎光先到、车头逃光后到。"
+        },
+        {
+          "type": "concept",
+          "title": "时间膨胀与长度收缩：先锁死“谁测的是固有量”",
+          "board": [
+            {
+              "label": "两大时空效应公式",
+              "step": 1,
+              "content": "- **时间膨胀**：$\\Delta t = ==\\gamma \\Delta t_0==$（运动时钟走得慢，**固有时间 $\\Delta t_0$ 最短**）\n- **长度收缩**：$l = ==\\frac{l_0}{\\gamma}== = l_0\\sqrt{1-u^2/c^2}$（运动尺子变短，**固有长度 $l_0$ 最长**）\n**符号说明**：$\\Delta t_0$（有些教材记 $\\Delta\\tau$）是**两事件发生在同一地点**的参考系测得的时间间隔；$l_0$ 是**与物体相对静止**的参考系测得的长度。"
+            },
+            {
+              "label": "考场 1 秒判定口诀",
+              "step": 2,
+              "content": "1. **找固有时 $\\Delta t_0$**：看哪一个参考系里两事件**同地发生**（如同一只钟的两次滴答、$\\mu$ 子从产生到衰变在它自己系里同地）。\n2. **找固有长 $l_0$**：看杆/飞船/薄板在哪个参考系里**静止**。\n3. **方向铁律**：长度收缩**只发生在沿相对运动的方向**，垂直运动方向尺寸完全不变！"
+            }
+          ],
+          "dialogue": [
+            {
+              "role": "teacher",
+              "emoji": "🎯",
+              "board_step": 1,
+              "text": "相对论填空题 80% 的翻车，不是公式背错了，而是把题目给的数代反了——分不清哪个是 $\\Delta t_0$、哪个是 $\\Delta t$。",
+              "cta": "怎么一眼不代反？"
+            },
+            {
+              "role": "teacher",
+              "emoji": "🧠",
+              "board_step": 2,
+              "text": "记住两个极值：**固有时永远是最短的时间，固有长永远是最长的长度**。比如 $\\mu$ 子在自己系里原地出生、原地衰变，所以它自己测的寿命 $\\tau_0$ 是最短的；地面看它飞着衰变，寿命必然拉长成 $\\gamma\\tau_0$。",
+              "cta": ""
+            }
+          ],
+          "plain": "固有时最短（同地发生），固有长最长（相对静止）；垂直运动方向不收缩。",
+          "takeaway": "不确定乘 γ 还是除 γ？用“固有时最短、固有长最长”当场复核！"
+        },
+        {
+          "type": "quick_check",
+          "id": "QC4",
+          "title": "3 秒快检 4：高速运动薄板的面积（来自用户材料的改写）",
+          "emoji": "⚡",
+          "lead": "边长为 $a$ 的正方形薄板静止在 $K$ 系的 $Oxy$ 平面内，两边平行 $x, y$ 轴。若 $K'$ 系以 $0.8c$ 沿 $x$ 轴运动，在 $K'$ 系测得薄板面积是多少？",
+          "prompt": "正方形薄板静止于 $K$ 系，$K'$ 系以 $u=0.8c$ 沿 $x$ 轴运动，则 $K'$ 系测得面积为：",
+          "options": [
+            "$0.36 a^2$",
+            "$0.6 a^2$",
+            "$0.8 a^2$",
+            "$a^2 / 0.6$"
+          ],
+          "answer": 1,
+          "explanation": "运动沿 $x$ 轴，故只有 $x$ 方向的边发生长度收缩：$l_x' = a\\sqrt{1-0.8^2} = 0.6a$；垂直运动方向的 $y$ 边**完全不变**（$l_y'=a$）。因此面积 $S' = 0.6a \\times a = 0.6a^2$。",
+          "plain": "只有沿运动方向的边乘 0.6，垂直方向的边不变，别乘两次 0.6！"
+        },
+        {
+          "type": "quick_check",
+          "id": "QC5",
+          "title": "3 秒快检 5：飞船内光信号与固有长度（来自用户材料的改写）",
+          "emoji": "⚡",
+          "lead": "宇宙飞船相对地面以速度 $v$ 匀速飞行，飞船尾部向头部发一束光，飞船上的钟测得经过时间 $t$ 到达头部。飞船的**固有长度** $l_0$ 是多少？",
+          "prompt": "在飞船参考系中测得光从船尾走到船头耗时 $t$，则飞船固有长度 $l_0$ 等于：",
+          "options": [
+            "$v t$",
+            "$c t$",
+            "$c t \\sqrt{1-v^2/c^2}$",
+            "$c t / \\sqrt{1-v^2/c^2}$"
+          ],
+          "answer": 1,
+          "explanation": "题目问的是飞船的**固有长度**（即飞船自己参考系里的长度），而时间 $t$ 也是**飞船上的钟**测的！根据光速不变原理，在飞船系里光速就是 $c$，直接 $l_0 = c t$，完全不用拐弯去乘除 $\\gamma$。",
+          "plain": "飞船自己的尺配飞船自己的钟，光速永远是 c，直接 ct！"
+        },
+        {
+          "type": "pitfall",
+          "title": "K16 高频避坑：同地事件求另一系空间距离别漏乘 γ",
+          "trap": "已知 $S$ 系同地两事件间隔 $\\Delta t_0$，$S'$ 系测得 $\\Delta t'$，求 $S'$ 系两事件空间距离时，误直接算 $|\\Delta x'|=u\\Delta t_0$（漏了 $\\gamma$）。",
+          "fix": "写洛伦兹变换 $\\Delta x' = \\gamma(\\Delta x - u\\Delta t_0)$，代入 $\\Delta x=0$ 得 $|\\Delta x'| = ==\\gamma u\\Delta t_0 = u\\Delta t'==$！记住要乘的是**膨胀后的时间 $\\Delta t'$**。",
+          "dialogue": [
+            {
+              "role": "warn",
+              "emoji": "🚨",
+              "text": "这个坑在 5 分计算大题里特别爱出！很多人先用 $\\Delta t'=\\gamma\\Delta t_0$ 算出了 $u$，结果算 $|\\Delta x'|$ 时随手拿 $u$ 去乘了 $\\Delta t_0$。",
+              "cta": "用物理直觉怎么验证？"
+            },
+            {
+              "role": "teacher",
+              "emoji": "💡",
+              "text": "站在 $S'$ 系看：$S$ 系那个地点正以速度 $u$ 往后退，从事件 1 到事件 2，在 **$S'$ 系自己手表上**走了 $\\Delta t'$ 这么久，所以退开的距离当然是 $u\\cdot\\Delta t'$（也就是 $\\gamma u\\Delta t_0$）！",
+              "cta": ""
+            }
+          ],
+          "plain": "在 S' 系里算距离，必须用 S' 系自己的时间 Δt' 乘速度 u。"
+        },
+        {
+          "type": "example",
+          "title": "图解例题 1：由两系时间间隔反求速度与空间距离（5 分大题模板）",
+          "source": "来自用户材料的改写（2021 级 B 卷第 24 题同型）",
+          "prompt": "在惯性系 $S$ 中，有两事件发生于同一地点，第二事件比第一事件晚发生 $\\Delta t_0 = 3.0\\,\\text{s}$；而在另一惯性系 $S'$ 中，观测到第二事件比第一事件晚发生 $\\Delta t' = 5.0\\,\\text{s}$。求：（1）$S'$ 系相对 $S$ 系的速率 $u$；（2）在 $S'$ 系中两事件发生地点之间的距离 $|\\Delta x'|$。",
+          "diagram": {
+            "title": "S 系同地事件与 S' 系空间距离示意图",
+            "caption": "上：S 系中 Δx=0 测得固有时间 Δt₀；下：S' 系中测得膨胀时间 Δt' 与退行距离 |Δx'|",
+            "svg": "<svg viewBox=\"0 0 640 230\" width=\"100%\" role=\"img\" aria-label=\"S系同地两事件与S'系空间间隔示意图\">\n  <defs>\n    <marker id=\"d18-ex1-arr\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\">\n      <path d=\"M0,1 L9,5 L0,9 z\" fill=\"var(--accent)\"/>\n    </marker>\n    <marker id=\"d18-ex1-warn\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\">\n      <path d=\"M0,1 L9,5 L0,9 z\" fill=\"var(--warn)\"/>\n    </marker>\n  </defs>\n  <!-- 上半：S系 -->\n  <rect x=\"20\" y=\"16\" width=\"600\" height=\"88\" rx=\"10\" fill=\"var(--surface)\" stroke=\"var(--border)\" stroke-width=\"1.3\"/>\n  <text x=\"36\" y=\"38\" font-size=\"12.5\" font-weight=\"700\" fill=\"var(--text)\">S 系（两事件同地发生：Δx = 0，测得固有时间 Δt₀ = 3.0 s）</text>\n  <line x1=\"56\" y1=\"74\" x2=\"584\" y2=\"74\" stroke=\"var(--muted)\" stroke-width=\"1.6\" marker-end=\"url(#d18-ex1-arr)\"/>\n  <text x=\"596\" y=\"78\" font-size=\"12\" fill=\"var(--muted)\">x</text>\n  <circle cx=\"220\" cy=\"74\" r=\"7\" fill=\"var(--accent)\"/>\n  <text x=\"220\" y=\"60\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"var(--accent)\">事件1、事件2（同一地点）</text>\n  <line x1=\"360\" y1=\"60\" x2=\"450\" y2=\"60\" stroke=\"var(--warn)\" stroke-width=\"2\" marker-end=\"url(#d18-ex1-warn)\"/>\n  <text x=\"405\" y=\"54\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"var(--warn)\">S' 系以 u 向右运动</text>\n\n  <!-- 下半：S'系 -->\n  <rect x=\"20\" y=\"120\" width=\"600\" height=\"94\" rx=\"10\" fill=\"var(--surface)\" stroke=\"var(--border)\" stroke-width=\"1.3\"/>\n  <text x=\"36\" y=\"142\" font-size=\"12.5\" font-weight=\"700\" fill=\"var(--text)\">S' 系（看到 S 系以 u 向左退行，测得膨胀时间 Δt' = 5.0 s）</text>\n  <line x1=\"56\" y1=\"184\" x2=\"584\" y2=\"184\" stroke=\"var(--muted)\" stroke-width=\"1.6\" marker-end=\"url(#d18-ex1-arr)\"/>\n  <text x=\"596\" y=\"188\" font-size=\"12\" fill=\"var(--muted)\">x'</text>\n  <circle cx=\"430\" cy=\"184\" r=\"6\" fill=\"var(--accent)\"/>\n  <text x=\"430\" y=\"170\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"var(--accent)\">事件1 (x₁', t₁')</text>\n  <circle cx=\"190\" cy=\"184\" r=\"6\" fill=\"var(--warn)\"/>\n  <text x=\"190\" y=\"170\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"var(--warn)\">事件2 (x₂', t₂')</text>\n  <line x1=\"422\" y1=\"198\" x2=\"198\" y2=\"198\" stroke=\"var(--warn)\" stroke-width=\"1.8\" stroke-dasharray=\"4,3\" marker-end=\"url(#d18-ex1-warn)\"/>\n  <text x=\"310\" y=\"210\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"var(--warn)\">|Δx'| = γ u Δt₀ = u Δt' = 1.2×10⁹ m</text>\n</svg>",
+            "default_open": true
+          },
+          "opening": "这是期末 5 分计算题最经典的题型，总共就三步，我们把每一步的踩分点都写清楚。",
+          "opening_emoji": "✍️",
+          "steps": [
+            {
+              "emoji": "1️⃣",
+              "board": "**第一步：判定固有时间并求 $\\gamma$**\n两事件在 $S$ 系同地发生（$\\Delta x = 0$），故 $\\Delta t_0 = 3.0\\,\\text{s}$ 为固有时间。\n由时间膨胀公式 $\\Delta t' = \\gamma \\Delta t_0$：\n$$\\gamma = \\frac{\\Delta t'}{\\Delta t_0} = \\frac{5.0}{3.0} = \\frac{5}{3}$$",
+              "talk": "先定性：题目说了“在 $S$ 系发生于同一地点”，这四个字直接锁定 $\\Delta t_0 = 3.0\\,\\text{s}$，一秒算出 $\\gamma = 5/3$。"
+            },
+            {
+              "emoji": "2️⃣",
+              "board": "**第二步：由 $\\gamma$ 反求相对速率 $u$**\n$$\\gamma = \\frac{1}{\\sqrt{1 - u^2/c^2}} \\implies \\frac{u}{c} = \\sqrt{1 - \\frac{1}{\\gamma^2}} = \\sqrt{1 - \\frac{9}{25}} = \\frac{4}{5} = 0.8$$\n$$u = 0.8c = 2.4 \\times 10^8\\,\\text{m/s}$$",
+              "talk": "由 $\\gamma$ 反解 $u/c$ 记住公式 $\\sqrt{1-1/\\gamma^2}$，别漏写里面的 $1-$。这里 3-4-5 勾股数直接出 $u=0.8c$。"
+            },
+            {
+              "emoji": "3️⃣",
+              "board": "**第三步：由洛伦兹变换求 $S'$ 系空间距离**\n由 $\\Delta x' = \\gamma(\\Delta x - u\\Delta t_0)$ 及 $\\Delta x = 0$：\n$$|\\Delta x'| = \\gamma u \\Delta t_0 = u \\Delta t' = 2.4 \\times 10^8 \\times 5.0 = 1.2 \\times 10^9\\,\\text{m}$$",
+              "talk": "最后算距离：把 $\\Delta x=0$ 代入洛伦兹变换，立刻看到 $|\\Delta x'| = u\\Delta t'$。写完顺手检查：乘的是 $5.0\\,\\text{s}$ 而不是 $3.0\\,\\text{s}$，满分拿下！"
+            }
+          ]
+        },
+        {
+          "type": "exercise",
+          "id": "E1",
+          "title": "实战练习 E1：同地两事件的相对速率与空间间隔",
+          "source": "来自用户材料的改写（同型 2021 级 B 卷第 24 题）",
+          "prompt": "在实验室参考系 $S$ 中，某探测器在同一位置先后记录到两次闪烁，时间间隔为 $\\Delta t_0 = 4.0\\,\\mu\\text{s}$；在沿 $x$ 轴匀速飞过的飞船系 $S'$ 中，测得这两次闪烁的时间间隔为 $\\Delta t' = 5.0\\,\\mu\\text{s}$。求：（1）飞船相对实验室的速率 $u$（用 $c$ 及 $\\text{m/s}$ 表示）；（2）飞船系中测得这两次闪烁地点之间的距离 $|\\Delta x'|$。",
+          "hints": [
+            "提示 1：在 $S$ 系同地发生（$\\Delta x = 0$），故 $\\Delta t_0 = 4.0\\,\\mu\\text{s}$ 是固有时间，先求 $\\gamma = \\Delta t' / \\Delta t_0$。",
+            "提示 2：利用 $u = c\\sqrt{1 - 1/\\gamma^2}$ 求 $u$，再用 $|\\Delta x'| = \\gamma u \\Delta t_0 = u\\Delta t'$（注意 $1\\,\\mu\\text{s}=10^{-6}\\,\\text{s}$）。"
+          ],
+          "solution_diagram": {
+            "title": "E1 同地事件求解路径图",
+            "caption": "先定固有时间求 γ，再反推速率 u，最后用 uΔt' 求空间间隔",
+            "svg": "<svg viewBox=\"0 0 600 170\" width=\"100%\" role=\"img\" aria-label=\"E1 同地两事件与另一参考系空间距离图解\">\n  <defs>\n    <marker id=\"d18-e1-arr\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\">\n      <path d=\"M0,1 L9,5 L0,9 z\" fill=\"var(--accent)\"/>\n    </marker>\n  </defs>\n  <rect x=\"18\" y=\"16\" width=\"564\" height=\"138\" rx=\"10\" fill=\"var(--surface)\" stroke=\"var(--border)\" stroke-width=\"1.3\"/>\n  <text x=\"300\" y=\"40\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"var(--text)\">同地事件 Δx = 0 时的快捷桥梁</text>\n  <rect x=\"44\" y=\"60\" width=\"152\" height=\"66\" rx=\"8\" fill=\"var(--accent)\" fill-opacity=\"0.1\" stroke=\"var(--accent)\" stroke-width=\"1.4\"/>\n  <text x=\"120\" y=\"86\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"var(--text)\">S 系：Δx = 0</text>\n  <text x=\"120\" y=\"108\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"var(--accent)\">Δt₀ = 4.0 μs</text>\n\n  <line x1=\"204\" y1=\"93\" x2=\"254\" y2=\"93\" stroke=\"var(--accent)\" stroke-width=\"2\" marker-end=\"url(#d18-e1-arr)\"/>\n  <text x=\"229\" y=\"82\" text-anchor=\"middle\" font-size=\"11\" fill=\"var(--muted)\">γ=5/4</text>\n\n  <rect x=\"262\" y=\"60\" width=\"142\" height=\"66\" rx=\"8\" fill=\"var(--warn)\" fill-opacity=\"0.1\" stroke=\"var(--warn)\" stroke-width=\"1.4\"/>\n  <text x=\"333\" y=\"86\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"var(--text)\">反求速度 u</text>\n  <text x=\"333\" y=\"108\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"var(--warn)\">u = 0.6c</text>\n\n  <line x1=\"412\" y1=\"93\" x2=\"450\" y2=\"93\" stroke=\"var(--accent)\" stroke-width=\"2\" marker-end=\"url(#d18-e1-arr)\"/>\n\n  <rect x=\"458\" y=\"60\" width=\"108\" height=\"66\" rx=\"8\" fill=\"var(--accent)\" fill-opacity=\"0.1\" stroke=\"var(--accent)\" stroke-width=\"1.4\"/>\n  <text x=\"512\" y=\"86\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"var(--text)\">|Δx'| = u Δt'</text>\n  <text x=\"512\" y=\"108\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"var(--accent)\">900 m</text>\n</svg>",
+            "default_open": true
+          },
+          "solution": [
+            "1. 两事件在 $S$ 系同地发生，$\\Delta t_0 = 4.0\\,\\mu\\text{s}$ 为固有时间，故 $\\gamma = \\frac{\\Delta t'}{\\Delta t_0} = \\frac{5.0}{4.0} = \\frac{5}{4} = 1.25$。",
+            "2. 相对速率 $u = c\\sqrt{1 - \\frac{1}{\\gamma^2}} = c\\sqrt{1 - \\frac{16}{25}} = 0.6c = 1.8 \\times 10^8\\,\\text{m/s}$。",
+            "3. 由洛伦兹变换 $\\Delta x' = \\gamma(\\Delta x - u\\Delta t_0)$ 且 $\\Delta x = 0$，得 $|\\Delta x'| = \\gamma u\\Delta t_0 = u\\Delta t' = 1.8 \\times 10^8 \\times 5.0 \\times 10^{-6} = 900\\,\\text{m}$。"
+          ]
+        },
+        {
+          "type": "exercise",
+          "id": "E2",
+          "title": "实战练习 E2：高速立方体体积与同步钟读数",
+          "source": "来自用户材料的改写（融合《习题 07》填空 2、3）",
+          "prompt": "（1）静止时边长为 $a_0 = 40\\,\\text{cm}$ 的立方体，沿平行于其中一条棱的方向以 $u = 0.6c$ 相对地面匀速运动，求地面系测得的立方体体积 $V$（单位：$\\text{m}^3$ 或 $\\text{cm}^3$）。\n（2）在 $S$ 系 $x$ 轴上相距 $d$ 处有两只同步钟 $A$、$B$；$S'$ 系原点有一只钟 $A'$ 沿 $+x$ 方向以速率 $u$ 运动，当 $A'$ 与 $A$ 相遇时两钟均校准为零。求当 $A'$ 与 $B$ 相遇时，$S$ 系中 $B$ 钟的读数 $t_B$ 与 $S'$ 系中 $A'$ 钟的读数 $t'_{A'}$。",
+          "hints": [
+            "提示 1：第（1）问只有沿运动方向的那条棱收缩为 $a_0\\sqrt{1-u^2/c^2}$，另外两条垂直棱保持 $a_0$ 不变。",
+            "提示 2：第（2）问中，“$A'$ 过 $A$”与“$A'$ 过 $B$”这两个事件在 $S'$ 系中都发生在 $A'$ 钟所在同一位置，所以 $t'_{A'}$ 是固有时间，比 $t_B = d/u$ 短！"
+          ],
+          "solution_diagram": {
+            "title": "E2 立方体沿一棱收缩示意图",
+            "caption": "仅沿运动方向棱长缩为 0.8a₀，垂直运动方向两棱不变",
+            "svg": "<svg viewBox=\"0 0 600 190\" width=\"100%\" role=\"img\" aria-label=\"E2 立方体沿一棱高速运动的长度收缩示意图\">\n  <defs>\n    <marker id=\"d18-e2-arr\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\">\n      <path d=\"M0,1 L9,5 L0,9 z\" fill=\"var(--warn)\"/>\n    </marker>\n  </defs>\n  <!-- 静止立方体 -->\n  <rect x=\"24\" y=\"20\" width=\"256\" height=\"150\" rx=\"10\" fill=\"var(--surface)\" stroke=\"var(--border)\" stroke-width=\"1.3\"/>\n  <text x=\"152\" y=\"42\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"700\" fill=\"var(--text)\">静止系：边长均为 a₀ = 40 cm</text>\n  <rect x=\"92\" y=\"68\" width=\"90\" height=\"72\" fill=\"var(--accent)\" fill-opacity=\"0.14\" stroke=\"var(--accent)\" stroke-width=\"1.6\"/>\n  <polygon points=\"92,68 118,52 208,52 182,68\" fill=\"var(--accent)\" fill-opacity=\"0.08\" stroke=\"var(--accent)\" stroke-width=\"1.4\"/>\n  <polygon points=\"182,68 208,52 208,124 182,140\" fill=\"var(--accent)\" fill-opacity=\"0.2\" stroke=\"var(--accent)\" stroke-width=\"1.4\"/>\n  <text x=\"137\" y=\"156\" text-anchor=\"middle\" font-size=\"11\" fill=\"var(--text)\">x: a₀ | y: a₀ | z: a₀</text>\n\n  <!-- 运动后 -->\n  <rect x=\"316\" y=\"20\" width=\"260\" height=\"150\" rx=\"10\" fill=\"var(--surface)\" stroke=\"var(--border)\" stroke-width=\"1.3\"/>\n  <text x=\"446\" y=\"42\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"700\" fill=\"var(--text)\">地面系：沿 x 以 0.6c 运动</text>\n  <line x1=\"340\" y1=\"60\" x2=\"412\" y2=\"60\" stroke=\"var(--warn)\" stroke-width=\"2\" marker-end=\"url(#d18-e2-arr)\"/>\n  <text x=\"456\" y=\"64\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"var(--warn)\">u = 0.6c (√(1-β²)=0.8)</text>\n  <rect x=\"382\" y=\"76\" width=\"72\" height=\"64\" fill=\"var(--warn)\" fill-opacity=\"0.15\" stroke=\"var(--warn)\" stroke-width=\"1.6\"/>\n  <polygon points=\"382,76 406,62 478,62 454,76\" fill=\"var(--warn)\" fill-opacity=\"0.08\" stroke=\"var(--warn)\" stroke-width=\"1.4\"/>\n  <polygon points=\"454,76 478,62 478,126 454,140\" fill=\"var(--warn)\" fill-opacity=\"0.22\" stroke=\"var(--warn)\" stroke-width=\"1.4\"/>\n  <text x=\"446\" y=\"158\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"var(--warn)\">仅 x 边缩为 0.8a₀，y、z 不变</text>\n</svg>",
+            "default_open": true
+          },
+          "solution": [
+            "1. （1）沿运动方向棱长缩为 $a = a_0\\sqrt{1-0.6^2} = 0.8 a_0 = 32\\,\\text{cm}$，垂直方向两棱仍为 $40\\,\\text{cm}$。故体积 $V = a \\cdot a_0^2 = 0.8 a_0^3 = 0.8 \\times 40^3 = 5.12 \\times 10^4\\,\\text{cm}^3 = 5.12 \\times 10^{-2}\\,\\text{m}^3$。",
+            "2. （2）在 $S$ 系看，钟 $A'$ 以速度 $u$ 走过距离 $d$，故 $B$ 钟读数为 $t_B = \\frac{d}{u}$。",
+            "3. “$A'$ 遇 $A$”和“$A'$ 遇 $B$”两事件在 $S'$ 系中发生在同一地点（都在 $A'$ 钟处），故 $t'_{A'}$ 为固有时间：$t'_{A'} = \\frac{t_B}{\\gamma} = \\frac{d}{u}\\sqrt{1 - \\frac{u^2}{c^2}}$。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "U3",
+      "title": "单元 3：相对论动力学收尾——动量-能量关系与 MeV/电压换算（K17）",
+      "cards": [
+        {
+          "type": "concept",
+          "title": "动量-能量直角三角形：跳过求 v 直接算动量",
+          "diagram": {
+            "title": "相对论动量-能量直角三角形",
+            "caption": "斜边为总能 E，两条直角边分别为静能 E₀ 与动量项 pc",
+            "svg": "<svg viewBox=\"0 0 600 220\" width=\"100%\" role=\"img\" aria-label=\"相对论动量-能量直角三角形\">\n  <rect x=\"20\" y=\"16\" width=\"560\" height=\"188\" rx=\"10\" fill=\"var(--surface)\" stroke=\"var(--border)\" stroke-width=\"1.3\"/>\n  <!-- 直角三角形 -->\n  <polygon points=\"84,172 324,172 324,52\" fill=\"var(--accent)\" fill-opacity=\"0.12\" stroke=\"var(--accent)\" stroke-width=\"2.2\"/>\n  <rect x=\"308\" y=\"156\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"1.5\"/>\n  <!-- 边标注 -->\n  <text x=\"204\" y=\"192\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"var(--text)\">静能 E₀ = m₀ c²</text>\n  <text x=\"340\" y=\"116\" text-anchor=\"start\" font-size=\"13\" font-weight=\"700\" fill=\"var(--warn)\">动量项 pc</text>\n  <text x=\"184\" y=\"98\" text-anchor=\"end\" font-size=\"13\" font-weight=\"700\" fill=\"var(--accent)\">总能 E = E₀ + Eₖ = γ E₀</text>\n  <!-- 右侧速记卡 -->\n  <rect x=\"424\" y=\"42\" width=\"138\" height=\"136\" rx=\"8\" fill=\"var(--surface)\" stroke=\"var(--border)\" stroke-dasharray=\"4,3\" stroke-width=\"1.3\"/>\n  <text x=\"493\" y=\"66\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"var(--text)\">勾股定理速查</text>\n  <text x=\"493\" y=\"92\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"var(--accent)\">E² = (pc)² + E₀²</text>\n  <text x=\"493\" y=\"118\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"var(--warn)\">pc = √(E² - E₀²)</text>\n  <text x=\"493\" y=\"144\" text-anchor=\"middle\" font-size=\"11\" fill=\"var(--muted)\">光子 m₀=0 → E=pc</text>\n  <text x=\"493\" y=\"166\" text-anchor=\"middle\" font-size=\"11\" fill=\"var(--muted)\">已知 Eₖ 跳过求 v</text>\n</svg>",
+            "default_open": true
+          },
+          "board": [
+            {
+              "label": "相对论质量、动量与三能量",
+              "step": 1,
+              "content": "- 相对论质量：$m = \\gamma m_0$；动量：$p = \\gamma m_0 v$\n- 静能：$E_0 = m_0 c^2$；总能：$E = \\gamma E_0$；动能：$E_k = ==(\\gamma - 1)E_0==$\n**符号说明**：$m_0$ 为静止质量；电子静能 $E_{0e}\\approx 0.511\\,\\text{MeV}$；$1\\,\\text{eV}=1.60\\times 10^{-19}\\,\\text{J}$，$1\\,\\text{MeV}=10^6\\,\\text{eV}$。"
+            },
+            {
+              "label": "动量-能量关系（考场提速核心）",
+              "step": 2,
+              "content": "$$E^2 = ==(pc)^2 + E_0^2==$$\n已知动能 $E_k$（或加速电压 $E_k = eU$）求动量时，**不要先算 $v$**，直接用：\n$$pc = \\sqrt{E^2 - E_0^2} = ==\\sqrt{E_k(E_k + 2E_0)}==$$\n特例：光子静质量 $m_0=0 \\implies E = pc$。"
+            }
+          ],
+          "dialogue": [
+            {
+              "role": "teacher",
+              "emoji": "🔺",
+              "board_step": 1,
+              "text": "你之前 K17 能量与 $\\gamma$ 基础已经 6/6 全对，今天我们把最后一块拼图补上——**动量-能量关系**，它还是明天算高速电子德布罗意波长的直通车。",
+              "cta": "为什么说它能跳过求速度 v？"
+            },
+            {
+              "role": "teacher",
+              "emoji": "⚡",
+              "board_step": 2,
+              "text": "你看左边的直角三角形：题目只要给了 $E_k$（或者加速电压 $eU$），总能 $E=E_0+E_k$ 立刻知道，用勾股定理 $pc=\\sqrt{E^2-E_0^2}=\\sqrt{E_k(E_k+2E_0)}$ 一步出动量，连速度 $v$ 都不用算！",
+              "cta": ""
+            }
+          ],
+          "plain": "画个斜边 E、直角边 E₀ 和 pc 的直角三角形，已知动能或电压求动量直接套勾股定理，又快又不易算错。",
+          "takeaway": "看到“求动量 p”且已知动能/电压：第一时间上 pc = √(E² - E₀²)。"
+        },
+        {
+          "type": "widget",
+          "title": "交互实验：动量-能量三角形缩放 + 相对论/经典动能分岔曲线",
+          "caption": "拖动粒子速率 v/c，观察低速时经典动能 ½(v/c)² 与相对论动能 (γ-1) 几乎重合，而高速时迅速分岔",
+          "html": "<div class=\"d18-dyn-widget\" id=\"d18-dyn-root\">\n  <style>\n    .d18-dyn-widget { font-family: inherit; color: var(--text); }\n    .d18-dw-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 10px; font-size: 12.5px; }\n    .d18-dw-bar label { white-space: nowrap; color: var(--muted); }\n    .d18-dw-bar input[type=\"range\"] { flex: 1; min-width: 140px; accent-color: var(--accent); }\n    .d18-dw-btn {\n      padding: 4px 10px; border-radius: 7px; border: 1px solid var(--border);\n      background: var(--surface); color: var(--text); font-size: 12px; cursor: pointer;\n    }\n    .d18-dw-btn:hover, .d18-dw-btn.is-on { border-color: var(--accent); color: var(--accent); font-weight: 700; }\n    .d18-dw-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 10px; }\n    @media (max-width: 720px) { .d18-dw-grid { grid-template-columns: 1fr; } }\n    .d18-dw-box { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 8px; }\n    .d18-dw-out { margin-top: 8px; padding: 8px 10px; border-radius: 8px; background: var(--surface); border: 1px solid var(--border); font-size: 12.5px; line-height: 1.55; }\n  </style>\n\n  <div class=\"d18-dw-bar\">\n    <label for=\"d18-d-beta\">粒子速率 v/c</label>\n    <input id=\"d18-d-beta\" type=\"range\" min=\"0.05\" max=\"0.96\" step=\"0.01\" value=\"0.80\">\n    <button type=\"button\" class=\"d18-dw-btn\" data-db=\"0.10\">低速 0.1c</button>\n    <button type=\"button\" class=\"d18-dw-btn\" data-db=\"0.60\">0.6c</button>\n    <button type=\"button\" class=\"d18-dw-btn is-on\" data-db=\"0.80\">0.8c</button>\n    <button type=\"button\" class=\"d18-dw-btn\" data-db=\"0.94\">0.94c</button>\n  </div>\n\n  <div class=\"d18-dw-grid\">\n    <div class=\"d18-dw-box\">\n      <svg viewBox=\"0 0 260 195\" width=\"100%\" aria-label=\"动量-能量直角三角形实时缩放\">\n        <text x=\"130\" y=\"22\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"var(--text)\">动量-能量直角三角形</text>\n        <polygon id=\"d18-tri\" points=\"48,162 128,162 128,90\" fill=\"var(--accent)\" fill-opacity=\"0.14\" stroke=\"var(--accent)\" stroke-width=\"2.2\"/>\n        <text id=\"d18-tri-e0\" x=\"88\" y=\"180\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"var(--text)\">E₀ = 1.00</text>\n        <text id=\"d18-tri-pc\" x=\"138\" y=\"130\" text-anchor=\"start\" font-size=\"11\" font-weight=\"700\" fill=\"var(--warn)\">pc</text>\n        <text id=\"d18-tri-e\" x=\"76\" y=\"114\" text-anchor=\"end\" font-size=\"11\" font-weight=\"700\" fill=\"var(--accent)\">E</text>\n      </svg>\n    </div>\n\n    <div class=\"d18-dw-box\">\n      <svg viewBox=\"0 0 300 195\" width=\"100%\" aria-label=\"相对论动能与经典动能分岔曲线\">\n        <text x=\"150\" y=\"22\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"var(--text)\">动能 Eₖ/E₀：相对论 vs 经典近似</text>\n        <line x1=\"42\" y1=\"166\" x2=\"278\" y2=\"166\" stroke=\"var(--muted)\" stroke-width=\"1.4\"/>\n        <line x1=\"42\" y1=\"166\" x2=\"42\" y2=\"38\" stroke=\"var(--muted)\" stroke-width=\"1.4\"/>\n        <text x=\"278\" y=\"182\" text-anchor=\"end\" font-size=\"10.5\" fill=\"var(--muted)\">v/c</text>\n        <text x=\"36\" y=\"46\" text-anchor=\"end\" font-size=\"10.5\" fill=\"var(--muted)\">3.0</text>\n        <text x=\"36\" y=\"124\" text-anchor=\"end\" font-size=\"10.5\" fill=\"var(--muted)\">1.0</text>\n        <path id=\"d18-ek-rel\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"2.2\"/>\n        <path id=\"d18-ek-cls\" fill=\"none\" stroke=\"var(--warn)\" stroke-width=\"2\" stroke-dasharray=\"5,3\"/>\n        <line id=\"d18-d-ref\" x1=\"210\" y1=\"40\" x2=\"210\" y2=\"166\" stroke=\"var(--muted)\" stroke-dasharray=\"3,3\" stroke-width=\"1.2\"/>\n        <circle id=\"d18-d-pt-rel\" cx=\"210\" cy=\"130\" r=\"5\" fill=\"var(--accent)\"/>\n        <circle id=\"d18-d-pt-cls\" cx=\"210\" cy=\"150\" r=\"5\" fill=\"var(--warn)\"/>\n        <text x=\"54\" y=\"54\" font-size=\"10.5\" font-weight=\"700\" fill=\"var(--accent)\">— 相对论 (γ-1)</text>\n        <text x=\"54\" y=\"70\" font-size=\"10.5\" font-weight=\"700\" fill=\"var(--warn)\">-- 经典 ½(v/c)²</text>\n      </svg>\n    </div>\n  </div>\n\n  <div class=\"d18-dw-out\" id=\"d18-d-out\"></div>\n\n  <script>\n  (function(){\n    var root = document.getElementById(\"d18-dyn-root\");\n    if (!root) return;\n    var slider = root.querySelector(\"#d18-d-beta\");\n    var btns = root.querySelectorAll(\"[data-db]\");\n    var tri = root.querySelector(\"#d18-tri\");\n    var triPc = root.querySelector(\"#d18-tri-pc\");\n    var triE = root.querySelector(\"#d18-tri-e\");\n    var pathRel = root.querySelector(\"#d18-ek-rel\");\n    var pathCls = root.querySelector(\"#d18-ek-cls\");\n    var refLine = root.querySelector(\"#d18-d-ref\");\n    var ptRel = root.querySelector(\"#d18-d-pt-rel\");\n    var ptCls = root.querySelector(\"#d18-d-pt-cls\");\n    var out = root.querySelector(\"#d18-d-out\");\n\n    function mx(b){ return 42 + (b / 0.98) * 230; }\n    function my(v){ return 166 - (Math.min(3.1, Math.max(0, v)) / 3.1) * 126; }\n\n    (function init(){\n      var dr = [], dc = [];\n      for (var i = 0; i <= 48; i++) {\n        var b = i * 0.02;\n        var g = 1 / Math.sqrt(1 - b * b);\n        var x = mx(b).toFixed(1);\n        dr.push((i === 0 ? \"M\" : \"L\") + x + \",\" + my(g - 1).toFixed(1));\n        dc.push((i === 0 ? \"M\" : \"L\") + x + \",\" + my(0.5 * b * b).toFixed(1));\n      }\n      pathRel.setAttribute(\"d\", dr.join(\" \"));\n      pathCls.setAttribute(\"d\", dc.join(\" \"));\n    })();\n\n    function update(){\n      var b = parseFloat(slider.value);\n      var g = 1 / Math.sqrt(1 - b * b);\n      var ekRel = g - 1;\n      var ekCls = 0.5 * b * b;\n      var pc = Math.sqrt(g * g - 1);\n\n      var baseW = 74;\n      var h = Math.min(118, Math.max(12, pc * 44));\n      var x0 = 56, y0 = 162;\n      var x1 = x0 + baseW, y1 = y0 - h;\n      tri.setAttribute(\"points\", `${x0},${y0} ${x1},${y0} ${x1},${y1.toFixed(1)}`);\n      triPc.setAttribute(\"x\", (x1 + 8).toFixed(1));\n      triPc.setAttribute(\"y\", ((y0 + y1) / 2 + 4).toFixed(1));\n      triPc.textContent = `pc = ${pc.toFixed(2)}E₀`;\n      triE.setAttribute(\"x\", (x0 + baseW * 0.35).toFixed(1));\n      triE.setAttribute(\"y\", ((y0 + y1) / 2 - 4).toFixed(1));\n      triE.textContent = `E = ${g.toFixed(2)}E₀`;\n\n      var cx = mx(b);\n      refLine.setAttribute(\"x1\", cx.toFixed(1));\n      refLine.setAttribute(\"x2\", cx.toFixed(1));\n      ptRel.setAttribute(\"cx\", cx.toFixed(1));\n      ptRel.setAttribute(\"cy\", my(ekRel).toFixed(1));\n      ptCls.setAttribute(\"cx\", cx.toFixed(1));\n      ptCls.setAttribute(\"cy\", my(ekCls).toFixed(1));\n\n      var errPct = ((ekRel - ekCls) / ekRel * 100).toFixed(1);\n      out.textContent = `v = ${b.toFixed(2)}c 时：γ = ${g.toFixed(2)}，相对论动能 Eₖ = ${ekRel.toFixed(2)}E₀，经典公式只算出 ${ekCls.toFixed(2)}E₀（低估 ${errPct}%），动量 pc = ${pc.toFixed(2)}E₀。`;\n    }\n\n    slider.addEventListener(\"input\", function(){\n      var b = parseFloat(slider.value);\n      btns.forEach(function(btn){ btn.classList.toggle(\"is-on\", Math.abs(parseFloat(btn.dataset.db) - b) < 0.015); });\n      update();\n    });\n    btns.forEach(function(btn){\n      btn.addEventListener(\"click\", function(){\n        slider.value = btn.dataset.db;\n        btns.forEach(function(x){ x.classList.toggle(\"is-on\", x === btn); });\n        update();\n      });\n    });\n    update();\n  })();\n  </script>\n</div>",
+          "dialogue": [
+            {
+              "role": "teacher",
+              "emoji": "📈",
+              "text": "点一下 `低速 0.1c`，看右图两条曲线几乎贴在一起——这就是为什么低速可以直接用经典动能 $\\frac{1}{2}m_0 v^2$。",
+              "cta": "再拉到 0.8c 以上看看"
+            },
+            {
+              "role": "teacher",
+              "emoji": "🚀",
+              "text": "一过 `0.8c`，相对论曲线直接起飞！左边的直角三角形里，竖边 $pc$ 已经超过底边 $E_0$，此时经典公式会严重低估动能和动量。",
+              "cta": ""
+            }
+          ],
+          "plain": "v/c < 0.1 时经典近似误差不到 1%；接近光速时 γ 暴增，必须用相对论公式。"
+        },
+        {
+          "type": "quick_check",
+          "id": "QC6",
+          "title": "3 秒快检 6：动能与静能倍数关系（来自用户材料的改写）",
+          "emoji": "⚡",
+          "lead": "加速器把一个质子加速到动能恰好等于静止能量的 $3$ 倍，此时质子的相对论质量 $m$ 是静止质量 $m_0$ 的多少倍？",
+          "prompt": "若粒子动能 $E_k = 3 E_0$，则 $m / m_0$ 等于：",
+          "options": [
+            "$2$ 倍",
+            "$3$ 倍",
+            "$4$ 倍",
+            "$\\sqrt{10}$ 倍"
+          ],
+          "answer": 2,
+          "explanation": "由 $E_k = (\\gamma - 1)E_0 = 3E_0$ 得 $\\gamma - 1 = 3 \\implies \\gamma = 4$，所以 $m = \\gamma m_0 = 4 m_0$。千万别把 $E_k/E_0$ 直接当成 $\\gamma$！",
+          "plain": "总能 = 静能 + 动能，所以 γ = 1 + Eₖ/E₀ = 1 + 3 = 4。"
+        },
+        {
+          "type": "quick_check",
+          "id": "QC7",
+          "title": "3 秒快检 7：由电子动能速求动量",
+          "emoji": "⚡",
+          "lead": "一个电子被加速后动能恰好等于它的静能（$E_k = E_0$），此时它的 $pc$ 等于多少倍的 $E_0$？",
+          "prompt": "当粒子动能 $E_k = E_0$ 时，由动量-能量关系可得 $pc = $：",
+          "options": [
+            "$E_0$",
+            "$\\sqrt{2}\\,E_0$",
+            "$\\sqrt{3}\\,E_0$",
+            "$2\\,E_0$"
+          ],
+          "answer": 2,
+          "explanation": "总能 $E = E_0 + E_k = 2E_0$，代入 $E^2 = (pc)^2 + E_0^2$ 得 $(pc)^2 = (2E_0)^2 - E_0^2 = 3E_0^2$，故 $pc = \\sqrt{3}\\,E_0$。",
+          "plain": "斜边是 2E₀、一条直角边是 E₀，另一条直角边就是 √3 E₀！"
+        },
+        {
+          "type": "pitfall",
+          "title": "K17 收尾三大防丢分红线",
+          "trap": "① 把动能写成 $E_k = \\gamma m_0 c^2$（忘减 $1$）；② 手写 $\\gamma = \\frac{1}{\\sqrt{v^2/c^2}}$（漏写 $1-$）；③ 把 $\\text{MeV}$ 当 $\\text{J}$ 直接代入 $p = \\sqrt{E^2-E_0^2}/c$ 得到错位数量级。",
+          "fix": "① 先算 **$\\gamma = 1 + \\frac{E_k}{E_0}$** 再做任何下一步；② 写完 $\\gamma$ 习惯性扫一眼根号里有没有 **$1-$**；③ 用 $\\text{MeV}$ 算完 $pc$ 后，写 SI 单位动量统一乘 $\\frac{1.60\\times 10^{-13}\\,\\text{J/MeV}}{3.00\\times 10^8\\,\\text{m/s}}$。",
+          "dialogue": [
+            {
+              "role": "warn",
+              "emoji": "⚠️",
+              "text": "这三条都是卷面上最可惜的“会做但扣分”点。尤其是第 ③ 条：先全程用 $\\text{MeV}$ 算出 $pc$（比如 $315\\,\\text{MeV}$），最后一步再统一乘 $1.60\\times 10^{-13}$ 除 $3\\times 10^8$ 变 $\\text{kg}\\cdot\\text{m/s}$，中间完全不用背 $10^{-31}$ 的小数！",
+              "cta": ""
+            }
+          ],
+          "plain": "先用 MeV 算干净，最后一步再统一换 SI 单位，能省掉一半算错的概率。"
+        },
+        {
+          "type": "example",
+          "title": "图解例题 2：高速介子的速率、动量与实验室寿命（K16+K17 综合）",
+          "source": "来自用户材料的改写（2022 级 A 卷第 24 题同型）",
+          "prompt": "已知 $\\pi^+$ 介子的静止能量 $E_0 = 139.6\\,\\text{MeV}$，固有平均寿命 $\\tau_0 = 2.6 \\times 10^{-8}\\,\\text{s}$。若测得某 $\\pi^+$ 介子的动能为 $E_k = 209.4\\,\\text{MeV}$，求：（1）它的运动速率 $v$（用 $c$ 表示）；（2）它的动量 $p$（用 $\\text{MeV}/c$ 表示）；（3）实验室系测得的平均寿命 $\\tau$。",
+          "diagram": {
+            "title": "高速介子动量与寿命串联路线图",
+            "caption": "先由 Eₖ/E₀ 算出 γ，再一举打通速率 v、动量 pc 与膨胀寿命 τ",
+            "svg": "<svg viewBox=\"0 0 620 190\" width=\"100%\" role=\"img\" aria-label=\"高速介子衰变寿命膨胀与动量计算流程示意图\">\n  <defs>\n    <marker id=\"d18-ex2-arr\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\">\n      <path d=\"M0,1 L9,5 L0,9 z\" fill=\"var(--accent)\"/>\n    </marker>\n  </defs>\n  <rect x=\"18\" y=\"18\" width=\"584\" height=\"154\" rx=\"10\" fill=\"var(--surface)\" stroke=\"var(--border)\" stroke-width=\"1.3\"/>\n  <text x=\"310\" y=\"42\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"var(--text)\">动量-能量与时间膨胀串联路线（E₀ = 139.6 MeV，Eₖ = 209.4 MeV）</text>\n  <rect x=\"34\" y=\"62\" width=\"124\" height=\"84\" rx=\"8\" fill=\"var(--accent)\" fill-opacity=\"0.1\" stroke=\"var(--accent)\" stroke-width=\"1.4\"/>\n  <text x=\"96\" y=\"88\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"var(--text)\">① 先求 γ</text>\n  <text x=\"96\" y=\"110\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"var(--accent)\">γ = 1 + Eₖ/E₀</text>\n  <text x=\"96\" y=\"130\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"var(--accent)\">= 2.5</text>\n\n  <line x1=\"164\" y1=\"104\" x2=\"196\" y2=\"104\" stroke=\"var(--accent)\" stroke-width=\"2\" marker-end=\"url(#d18-ex2-arr)\"/>\n\n  <rect x=\"202\" y=\"62\" width=\"128\" height=\"84\" rx=\"8\" fill=\"var(--warn)\" fill-opacity=\"0.1\" stroke=\"var(--warn)\" stroke-width=\"1.4\"/>\n  <text x=\"266\" y=\"88\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"var(--text)\">② 算速度 v</text>\n  <text x=\"266\" y=\"110\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"var(--warn)\">v = c√(1-1/γ²)</text>\n  <text x=\"266\" y=\"130\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"var(--warn)\">≈ 0.917 c</text>\n\n  <line x1=\"336\" y1=\"104\" x2=\"368\" y2=\"104\" stroke=\"var(--accent)\" stroke-width=\"2\" marker-end=\"url(#d18-ex2-arr)\"/>\n\n  <rect x=\"374\" y=\"62\" width=\"208\" height=\"84\" rx=\"8\" fill=\"var(--accent)\" fill-opacity=\"0.1\" stroke=\"var(--accent)\" stroke-width=\"1.4\"/>\n  <text x=\"478\" y=\"86\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"var(--text)\">③ 双线出结果</text>\n  <text x=\"478\" y=\"108\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"var(--accent)\">动量：pc = √(E² - E₀²)</text>\n  <text x=\"478\" y=\"130\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"var(--warn)\">寿命：τ = γ τ₀ = 6.5×10⁻⁸ s</text>\n</svg>",
+            "default_open": true
+          },
+          "opening": "2022 级真题第 24 题就是把动力学和时间膨胀串在一起考，只要先抓出 $\\gamma$，后面三问像多米诺骨牌一样全倒！",
+          "opening_emoji": "🎯",
+          "steps": [
+            {
+              "emoji": "1️⃣",
+              "board": "**第一步：由动能与静能比值求 $\\gamma$**\n$$E_k = (\\gamma - 1)E_0 \\implies \\gamma = 1 + \\frac{E_k}{E_0} = 1 + \\frac{209.4}{139.6} = 1 + 1.5 = 2.5$$",
+              "talk": "看到给 $E_k$ 和 $E_0$，第一反应永远是先算 $\\gamma = 1 + E_k/E_0$。这里 $209.4/139.6 = 1.5$，加上 $1$ 得 $\\gamma = 2.5$。"
+            },
+            {
+              "emoji": "2️⃣",
+              "board": "**第二步：求速率 $v$ 与动量 $p$**\n$$\\frac{v}{c} = \\sqrt{1 - \\frac{1}{\\gamma^2}} = \\sqrt{1 - \\frac{1}{6.25}} = \\sqrt{0.84} \\approx 0.917 \\implies v \\approx 0.917c$$\n总能 $E = \\gamma E_0 = 2.5 \\times 139.6 = 349.0\\,\\text{MeV}$，由 $E^2 = (pc)^2 + E_0^2$：\n$$pc = \\sqrt{349.0^2 - 139.6^2} = 139.6\\sqrt{2.5^2 - 1} = 139.6\\sqrt{5.25} \\approx 319.9\\,\\text{MeV}$$\n故 $p \\approx 320\\,\\text{MeV}/c$。",
+              "talk": "注意算 $pc$ 的小技巧：提取公因式 $E_0$，变成 $E_0\\sqrt{\\gamma^2 - 1}$，比硬算 $349^2 - 139.6^2$ 轻松十倍！"
+            },
+            {
+              "emoji": "3️⃣",
+              "board": "**第三步：求实验室平均寿命 $\\tau$**\n介子自身系测得的 $\\tau_0$ 为固有时间，实验室测得寿命膨胀：\n$$\\tau = \\gamma \\tau_0 = 2.5 \\times 2.6 \\times 10^{-8}\\,\\text{s} = 6.5 \\times 10^{-8}\\,\\text{s}$$",
+              "talk": "最后一步直接拿刚才的 $\\gamma=2.5$ 乘固有寿命 $\\tau_0$，完全不用重新开根号，3 秒收尾！"
+            }
+          ]
+        },
+        {
+          "type": "exercise",
+          "id": "E3",
+          "title": "实战练习 E3：粒子加速做功与电子高速速率",
+          "source": "来自用户材料的改写（融合《习题 07》单选 4、5）",
+          "prompt": "（1）把一个静止质量为 $m_0$ 的粒子从静止加速到 $v = 0.8c$，外力需要做的功 $W$ 等于多少倍的 $m_0 c^2$？\n（2）已知电子的静止能量 $E_0 = 0.511\\,\\text{MeV}$，若某电子的动能为 $E_k = 0.511\\,\\text{MeV}$，求其运动速率 $v$（用 $c$ 表示，保留 3 位有效数字）。",
+          "hints": [
+            "提示 1：外力做的功等于粒子动能的增量 $W = E_k = (\\gamma - 1)m_0 c^2$，注意别漏减 $1$。",
+            "提示 2：第（2）问中 $E_k = E_0 \\implies \\gamma = 2$，再代入 $v/c = \\sqrt{1 - 1/\\gamma^2}$。"
+          ],
+          "solution": [
+            "1. （1）$v = 0.8c$ 时 $\\gamma = \\frac{1}{\\sqrt{1 - 0.8^2}} = \\frac{1}{0.6} = \\frac{5}{3}$。由动能定理 $W = E_k = (\\gamma - 1)m_0 c^2 = \\frac{2}{3} m_0 c^2 \\approx 0.667\\,m_0 c^2$。",
+            "2. （2）$\\gamma = 1 + \\frac{E_k}{E_0} = 1 + 1 = 2$，故 $v = c\\sqrt{1 - \\frac{1}{2^2}} = \\frac{\\sqrt{3}}{2}c \\approx 0.866c$。"
+          ]
+        },
+        {
+          "type": "exercise",
+          "id": "E4",
+          "title": "实战练习 E4：高压加速电子的动量与 SI 单位换算（衔接明日德布罗意波）",
+          "source": "新编题（K17 加速电压与动量-能量关系专项）",
+          "prompt": "电子从静止开始经电势差 $U = 1.022 \\times 10^6\\,\\text{V}$（即 $1.022\\,\\text{MV}$）的静电场加速。已知电子静能 $E_0 = 0.511\\,\\text{MeV}$，$1\\,\\text{eV} = 1.60 \\times 10^{-19}\\,\\text{J}$，$c = 3.00 \\times 10^8\\,\\text{m/s}$。求：（1）加速后电子的动能 $E_k$（用 $\\text{MeV}$ 表示）与洛伦兹因子 $\\gamma$；（2）电子的动量 $p$（分别用 $\\text{MeV}/c$ 和 $\\text{kg}\\cdot\\text{m/s}$ 表示，保留 3 位有效数字）。",
+          "hints": [
+            "提示 1：电荷量为 $e$ 的电子经电压 $U$ 加速，动能 $E_k = eU$，直接以 $\\text{MeV}$ 为单位就是 $1.022\\,\\text{MeV} = 2E_0$。",
+            "提示 2：用 $pc = E_0\\sqrt{\\gamma^2 - 1}$ 先算出 $\\text{MeV}$ 数值，再乘 $1.60\\times 10^{-13}\\,\\text{J/MeV}$ 并除以 $c$ 得 SI 单位。"
+          ],
+          "solution": [
+            "1. （1）$E_k = eU = 1.022\\,\\text{MeV} = 2E_0$，故 $\\gamma = 1 + \\frac{E_k}{E_0} = 3$。",
+            "2. （2）总能 $E = 3E_0$，由 $E^2 = (pc)^2 + E_0^2$ 得 $pc = E_0\\sqrt{3^2 - 1} = 2\\sqrt{2}\\,E_0 \\approx 2.828 \\times 0.511 \\approx 1.445\\,\\text{MeV}$，即 $p \\approx 1.45\\,\\text{MeV}/c$。",
+            "3. 换算为 SI 单位：$p = \\frac{1.445 \\times 10^6 \\times 1.60 \\times 10^{-19}}{3.00 \\times 10^8} \\approx 7.71 \\times 10^{-22}\\,\\text{kg}\\cdot\\text{m/s}$。"
+          ]
+        }
+      ]
+    }
+  ],
+  "mixed_exercises": [
+    {
+      "id": "M1",
+      "title": "跨单元混合题 M1：宇宙线 μ 子穿越大气层（5 分真题仿真）",
+      "source": "来自用户材料的改写（综合 2022 级 A 卷第 24 题与《习题 07》填空 1）",
+      "prompt": "高空产生的宇宙线 $\\mu$ 子静止能量为 $E_0 = 105.7\\,\\text{MeV}$，在自身静止参考系中的平均寿命 $\\tau_0 = 2.20 \\times 10^{-6}\\,\\text{s}$。若某 $\\mu$ 子进入大气层时的动能为 $E_k = 211.4\\,\\text{MeV}$，求：（1）$\\mu$ 子的洛伦兹因子 $\\gamma$ 与运动速率 $v$（用 $c$ 表示）；（2）地面观察者测得的平均寿命 $\\tau$ 及平均飞行距离 $L$；（3）在 $\\mu$ 子自身参考系中，看到的大气层这段厚度 $L'$ 是多少？并说明两视角为何自洽。",
+      "hints": [
+        "提示 1：先算 $\\gamma = 1 + E_k/E_0$（注意 $211.4$ 恰好是 $105.7$ 的 2 倍），再用 $v/c = \\sqrt{1 - 1/\\gamma^2}$。",
+        "提示 2：地面系用时间膨胀 $\\tau = \\gamma\\tau_0$ 算 $L = v\\tau$；$\\mu$ 子系用长度收缩 $L' = L/\\gamma$，核对是否恰好等于 $v\\tau_0$。"
+      ],
+      "solution_diagram": {
+        "title": "M1 地面系时间膨胀 vs μ 子系长度收缩双视角对照图",
+        "caption": "地面系看寿命拉长至 3 倍，μ 子系看大气厚度缩为 1/3，两种视角完全自洽",
+        "svg": "<svg viewBox=\"0 0 620 200\" width=\"100%\" role=\"img\" aria-label=\"M1 大气层高速 μ 子双参考系对照图\">\n  <defs>\n    <marker id=\"d18-m1-arr\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\">\n      <path d=\"M0,1 L9,5 L0,9 z\" fill=\"var(--accent)\"/>\n    </marker>\n    <marker id=\"d18-m1-warn\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\">\n      <path d=\"M0,1 L9,5 L0,9 z\" fill=\"var(--warn)\"/>\n    </marker>\n  </defs>\n  <!-- 地面系 -->\n  <rect x=\"20\" y=\"18\" width=\"280\" height=\"164\" rx=\"10\" fill=\"var(--surface)\" stroke=\"var(--border)\" stroke-width=\"1.3\"/>\n  <text x=\"160\" y=\"42\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"700\" fill=\"var(--text)\">地面系（时间膨胀视角）</text>\n  <line x1=\"60\" y1=\"62\" x2=\"260\" y2=\"62\" stroke=\"var(--muted)\" stroke-dasharray=\"4,3\" stroke-width=\"1.4\"/>\n  <text x=\"268\" y=\"66\" font-size=\"10.5\" fill=\"var(--muted)\">产生</text>\n  <line x1=\"60\" y1=\"154\" x2=\"260\" y2=\"154\" stroke=\"var(--text)\" stroke-width=\"2\"/>\n  <text x=\"268\" y=\"158\" font-size=\"10.5\" fill=\"var(--text)\">地面</text>\n  <line x1=\"120\" y1=\"68\" x2=\"120\" y2=\"148\" stroke=\"var(--accent)\" stroke-width=\"2.4\" marker-end=\"url(#d18-m1-arr)\"/>\n  <text x=\"195\" y=\"100\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"var(--accent)\">τ = γ τ₀ = 6.6 μs</text>\n  <text x=\"195\" y=\"124\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"var(--text)\">L = v τ ≈ 1.87 km</text>\n\n  <!-- μ子系 -->\n  <rect x=\"320\" y=\"18\" width=\"280\" height=\"164\" rx=\"10\" fill=\"var(--surface)\" stroke=\"var(--border)\" stroke-width=\"1.3\"/>\n  <text x=\"460\" y=\"42\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"700\" fill=\"var(--text)\">μ 子系（长度收缩视角）</text>\n  <line x1=\"360\" y1=\"90\" x2=\"560\" y2=\"90\" stroke=\"var(--muted)\" stroke-dasharray=\"4,3\" stroke-width=\"1.4\"/>\n  <line x1=\"360\" y1=\"140\" x2=\"560\" y2=\"140\" stroke=\"var(--text)\" stroke-width=\"2\"/>\n  <line x1=\"416\" y1=\"136\" x2=\"416\" y2=\"96\" stroke=\"var(--warn)\" stroke-width=\"2.4\" marker-end=\"url(#d18-m1-warn)\"/>\n  <text x=\"498\" y=\"112\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"var(--warn)\">L' = L / γ ≈ 622 m</text>\n  <text x=\"498\" y=\"132\" text-anchor=\"middle\" font-size=\"11\" fill=\"var(--muted)\">恰等于 v τ₀</text>\n  <text x=\"460\" y=\"166\" text-anchor=\"middle\" font-size=\"11\" fill=\"var(--accent)\">两视角物理结论完全自洽</text>\n</svg>",
+        "default_open": true
+      },
+      "solution": [
+        "1. （1）$\\gamma = 1 + \\frac{E_k}{E_0} = 1 + \\frac{211.4}{105.7} = 3$；速率 $v = c\\sqrt{1 - \\frac{1}{3^2}} = \\frac{2\\sqrt{2}}{3}c \\approx 0.943c \\approx 2.83 \\times 10^8\\,\\text{m/s}$。",
+        "2. （2）地面系测得平均寿命 $\\tau = \\gamma\\tau_0 = 3 \\times 2.20 \\times 10^{-6} = 6.60 \\times 10^{-6}\\,\\text{s}$；平均飞行距离 $L = v\\tau = 2.83 \\times 10^8 \\times 6.60 \\times 10^{-6} \\approx 1.87 \\times 10^3\\,\\text{m}$（约 $1.87\\,\\text{km}$）。",
+        "3. （3）在 $\\mu$ 子自身参考系中，大气层高速迎面扑来，发生长度收缩：$L' = \\frac{L}{\\gamma} = \\frac{1.87 \\times 10^3}{3} \\approx 6.22 \\times 10^2\\,\\text{m}$。核对：$v\\tau_0 = 2.83 \\times 10^8 \\times 2.20 \\times 10^{-6} \\approx 6.22 \\times 10^2\\,\\text{m}$，与 $L'$ 完全一致——地面解释为“寿命变长”，$\\mu$ 子解释为“路程变短”，两视角完全自洽。"
+      ]
+    },
+    {
+      "id": "M2",
+      "title": "跨章回马枪 M2：矩形螺绕环磁能积分与自感反推（清零 ERR-24）",
+      "source": "来自用户材料的改写（D017 ERR-24 定向复验）",
+      "prompt": "矩形截面螺绕环总匝数 $N$、内径 $R_1$、外径 $R_2$、高 $h$，环内充满磁导率为 $\\mu$ 的均匀磁介质，通稳恒电流 $I$。（1）写出环内距轴 $r$ 处的磁感应强度 $B(r)$ 与磁能密度 $w_m(r)$；（2）明确写出薄圆筒壳体积元 $dV$，通过体积分求总磁能 $W_m$，并由 $W_m = \\frac{1}{2}LI^2$ 反推自感系数 $L$。",
+      "hints": [
+        "提示 1：安培环路定理 $H\\cdot 2\\pi r = NI \\implies B(r) = \\frac{\\mu NI}{2\\pi r}$，$w_m = \\frac{B^2}{2\\mu}$。",
+        "提示 2：千万别漏乘薄圆筒壳体积元 $dV = 2\\pi r h\\,dr$！化简后积分必须是 $\\int_{R_1}^{R_2}\\frac{dr}{r} = \\ln\\frac{R_2}{R_1}$。"
+      ],
+      "solution": [
+        "1. （1）$B(r) = \\frac{\\mu NI}{2\\pi r}$，$w_m(r) = \\frac{B^2}{2\\mu} = \\frac{\\mu N^2 I^2}{8\\pi^2 r^2}$。",
+        "2. （2）取半径 $r$、厚 $dr$、高 $h$ 的同心薄圆筒壳体积元 $dV = 2\\pi r h\\,dr$，则总磁能：",
+        "$$W_m = \\int_{R_1}^{R_2} w_m(r)\\,2\\pi r h\\,dr = \\int_{R_1}^{R_2} \\frac{\\mu N^2 I^2}{8\\pi^2 r^2}\\cdot 2\\pi r h\\,dr = \\frac{\\mu N^2 I^2 h}{4\\pi}\\ln\\frac{R_2}{R_1}$$",
+        "3. 由 $W_m = \\frac{1}{2}LI^2$ 反推自感系数：$L = \\frac{2W_m}{I^2} = \\frac{\\mu N^2 h}{2\\pi}\\ln\\frac{R_2}{R_1}$。"
+      ]
+    }
+  ],
+  "review_points": [
+    "洛伦兹正变换（$S\\to S'$）用减号、逆变换（$S'\\to S$）用加号；同地事件（$\\Delta x=0$）在另一系的空间间隔为 $|\\Delta x'|=\\gamma u\\Delta t_0 = u\\Delta t'$。",
+    "判定时空效应先锁固有量：**固有时间 $\\Delta t_0$ 最短（同地发生），固有长度 $l_0$ 最长（相对静止）**，且长度收缩只沿运动方向。",
+    "相对论动力学第一步永远算 $\\gamma = 1 + E_k/E_0$；写 $\\gamma$ 勿漏 $1-$；已知动能/加速电压求动量直接上 $E^2=(pc)^2+E_0^2 \\implies pc = E_0\\sqrt{\\gamma^2 - 1}$。",
+    "电磁学防忘铁律：磁通纵面 $dS=l\\,dr$（无 $2\\pi r$），磁能薄壳 $dV=2\\pi r l\\,dr$（必有 $2\\pi r$）；静电 $\\frac{1}{4\\pi\\varepsilon_0}$，直导线 $\\frac{\\mu_0 I}{2\\pi r}$。"
+  ]
+}
