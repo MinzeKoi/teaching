@@ -1,0 +1,567 @@
+{
+  "kind": "day",
+  "doc_id": "calc-d016",
+  "title": "D016：【补笔记缺口】平面曲线弧长、物理应用与阶段四收网",
+  "date": "2027-01-01",
+  "mode": "复习模式 + 5.5 局部零基础补缺口（P4 反常积分与应用 · 收官日）",
+  "duration": "90–120 分钟",
+  "links": {
+    "knowledge": "../../知识清单.html",
+    "plan": "../../备考计划.html",
+    "errors": "../../错题本.html",
+    "prev_day": "../D015-2026-12-31/今日课程.html"
+  },
+  "preferences": {
+    "theme": "light",
+    "palette": "parchment",
+    "idle_remind_min": 3,
+    "idle_remind_continuous": true,
+    "idle_remind_exercise_mode": "pause",
+    "sound_presets": {
+      "idle": "radar"
+    }
+  },
+  "goals": [
+    "2 分钟复测封死 D015 两道错题（ERR-36 绕 y 轴误套圆盘法、ERR-37 分部积分漏乘系数 2）及双纽线限角规范",
+    "用勾股弧微分统领直角坐标、参数方程、极坐标三大弧长公式，熟练脱根号（凑完全平方 + 半角公式防负号坑）",
+    "零基础补齐 5.5 物理应用笔记缺口：吃透变力做功、抽水做功与液体静压力的微元三步法",
+    "独立完成 5 道阶梯与综合题，冲刺 K22 晋级已掌握，完成五章全模块收网并衔接明天 D017 全真模考"
+  ],
+  "prerequisites": [
+    "K17 凑微分、三角半角恒等式与分部积分",
+    "K21 定积分换元改限与对称区间简化",
+    "K22 直角/极坐标面积与旋转体体积（D015 已稳）"
+  ],
+  "completion_criteria": "U0 复测全过 + 弧长与物理应用 5 道练习独立正确率 ≥ 80%（微元列式 100% 准确），即可将 K22 晋级已掌握并开启模考阶段",
+  "map": {
+    "title": "今日 P4 收网与五章闭环路线",
+    "steps": [
+      "U0：2 分钟复测 D015 错题 ERR-36～37 + 双纽线规范写法",
+      "U1：平面曲线弧长（勾股微元统一三坐标系 + 脱根号两大杀招）",
+      "U2：【零基础补缺口】5.5 物理应用（符号总字典 + 抽水双视图实验 + 水压力微元）",
+      "综合：星形线全长 + 抛物面容器抽水压轴收网（5 题通关，明天进真题模考）"
+    ]
+  },
+  "intro_dialogue": [
+    {
+      "role": "teacher",
+      "emoji": "🎉",
+      "text": "2027 新年第一天，欢迎来到 **D016**！今天是**第四阶段收官日**，也是五章新知的最后一块拼图——过完今天，明天 D017 就正式进入华工历年真题 120 分钟全真模考啦！",
+      "cta": "先复盘下昨天的两处小失误 ↓"
+    },
+    {
+      "role": "teacher",
+      "emoji": "🎯",
+      "text": "昨天 D015 你的旋转体建模和压轴最值写得特别漂亮，只留了两个小尾巴：**绕 $y$ 轴快检看错轴（`ERR-36`）**和 **$\\int_1^e\\ln^2 x\\,dx$ 漏乘系数 2（`ERR-37`）**。今天开场 2 分钟先把这两个坑彻底焊死。",
+      "cta": "今天的新内容安排是？↓"
+    },
+    {
+      "role": "teacher",
+      "emoji": "🛠️",
+      "text": "主菜分两块：先速通 **5.4.5 平面曲线弧长**（你笔记里已有公式，我们专抓脱根号与防负号坑）；再用**局部零基础节奏**帮你把笔记里缺失的 **5.5 物理应用**（抽水做功 + 水压力 + 变力做功）配齐符号字典和交互实验。走起！",
+      "cta": ""
+    }
+  ],
+  "units": [
+    {
+      "id": "U0",
+      "title": "单元 0：错题热身——2 分钟封死 D015 两道错题（ERR-36～37）与双纽线规范",
+      "explanation": [],
+      "pitfalls": [],
+      "quick_checks": [
+        {
+          "id": "QC0-1",
+          "title": "3 秒复测 ERR-36：先圈旋转轴再列式",
+          "emoji": "🔄",
+          "lead": "慢一秒钟先盯住“绕哪条轴转”！下面这个区域绕 y 轴旋转，体积该怎么列？",
+          "prompt": "由 $y = e^{-x^2}$、$y = 0$、$x = 0$ 与 $x = 1$ 围成的区域绕 **$y$ 轴**旋转一周，所得旋转体体积 $V_y$ 为：",
+          "options": [
+            "$\\displaystyle \\pi\\int_0^1 e^{-2x^2}\\,dx$",
+            "$\\displaystyle 2\\pi\\int_0^1 x e^{-x^2}\\,dx$",
+            "$\\displaystyle \\pi\\int_0^1 x^2 e^{-x^2}\\,dx$",
+            "$\\displaystyle 2\\pi\\int_0^1 e^{-x^2}\\,dx$"
+          ],
+          "answer": 1,
+          "explanation": "绕 **$y$ 轴**且边界直接给出 $y=f(x)$ 时，秒切**柱壳法**：$V_y = 2\\pi\\int_0^1 x y\\,dx = 2\\pi\\int_0^1 x e^{-x^2}\\,dx$（而且顺手还能直接凑微分 $d(-x^2)$ 算出来！选项 A 是绕 $x$ 轴圆盘法）。",
+          "plain": "先圈旋转轴：绕 y 轴 + 给 y=f(x) → 立刻写 2π x y dx。"
+        },
+        {
+          "id": "QC0-2",
+          "title": "3 秒复测 ERR-37：分部积分系数防漏乘",
+          "emoji": "🔢",
+          "lead": "昨天算 $\\int_1^e \\ln^2 x\\,dx$ 漏了求导掉下来的 2，今天一眼抓准它！",
+          "prompt": "计算定积分 $\\displaystyle \\int_1^e \\ln^2 x\\,dx$，第一步分部积分后正确的展开式与最终结果分别是：",
+          "options": [
+            "$[x\\ln^2 x]_1^e - \\int_1^e \\ln x\\,dx = e - 1$",
+            "$[x\\ln^2 x]_1^e - 2\\int_1^e \\ln x\\,dx = e - 2$",
+            "$[x\\ln^2 x]_1^e + 2\\int_1^e \\ln x\\,dx = e + 2$",
+            "$[x\\ln^2 x]_1^e - 2\\int_1^e \\frac{\\ln x}{x}\\,dx = e - 1$"
+          ],
+          "answer": 1,
+          "explanation": "因为 $d(\\ln^2 x) = \\frac{2\\ln x}{x}\\,dx$，与 $x$ 约分后还留着系数 **$2$**：$\\int_1^e \\ln^2 x\\,dx = [x\\ln^2 x]_1^e - 2\\int_1^e \\ln x\\,dx = e - 2\\cdot 1 = e - 2$。",
+          "plain": "复合求导 (ln²x)' = 2(ln x)/x，系数 2 千万不能丢。"
+        },
+        {
+          "id": "QC0-3",
+          "title": "3 秒规范复测（D015 Q1）：双纽线面积严谨列式",
+          "emoji": "♾️",
+          "lead": "昨天结果算对了，今天把首步列式的概念瑕疵彻底修成考场满分写法：",
+          "prompt": "求双纽线 $r^2 = 2a^2\\cos 2\\theta$（$a>0$）所围图形总面积时，最严谨的考场首步列式是：",
+          "options": [
+            "$\\displaystyle S = \\frac{1}{2}\\int_0^{2\\pi} 2a^2\\cos 2\\theta\\,d\\theta$",
+            "$\\displaystyle S = \\frac{1}{2}\\int_0^{\\pi} 2a^2|\\cos 2\\theta|\\,d\\theta$",
+            "$\\displaystyle S = 4\\cdot\\frac{1}{2}\\int_0^{\\pi/4} 2a^2\\cos 2\\theta\\,d\\theta$",
+            "$\\displaystyle S = 2\\cdot\\frac{1}{2}\\int_0^{\\pi/2} 2a^2\\cos 2\\theta\\,d\\theta$"
+          ],
+          "answer": 2,
+          "explanation": "当 $\\cos 2\\theta < 0$ 时 $r^2 < 0$，曲线根本不存在，不能给 $r^2$ 硬套绝对值。规范写法是先由 $\\cos 2\\theta\\ge 0$ 锁定第一象限半瓣 $\\theta\\in[0,\\frac{\\pi}{4}]$，再由四重对称乘 4。",
+          "plain": "r²<0 处没有曲线，绝不加绝对值；锁半瓣 [0, π/4] 再乘 4。"
+        }
+      ],
+      "widgets": [],
+      "examples": [],
+      "exercises": []
+    },
+    {
+      "id": "U1",
+      "title": "单元 1：平面曲线弧长——一个勾股微元统领三种坐标系（K22）",
+      "cards": [
+        {
+          "type": "concept",
+          "title": "弧微分的唯一本质：局部拉直成直角三角形斜边",
+          "board": [
+            {
+              "label": "统一母公式与三种坐标变形",
+              "content": "核心母公式（勾股定理）：$ds = \\sqrt{(dx)^2 + (dy)^2}$\n- **直角坐标** $y=f(x),\\; x\\in[a,b]$：$s = \\displaystyle\\int_a^b ==\\sqrt{1 + [y'(x)]^2}\\,dx==$\n- **参数方程** $x=\\varphi(t),\\,y=\\psi(t),\\; t\\in[\\alpha,\\beta]$：$s = \\displaystyle\\int_\\alpha^\\beta ==\\sqrt{[\\varphi'(t)]^2 + [\\psi'(t)]^2}\\,dt==$\n- **极坐标** $r=r(\\theta),\\; \\theta\\in[\\alpha,\\beta]$：$s = \\displaystyle\\int_\\alpha^\\beta ==\\sqrt{r^2(\\theta) + [r'(\\theta)]^2}\\,d\\theta==$",
+              "step": 1,
+              "diagram": {
+                "title": "弧微分勾股微元与三坐标系派生图",
+                "caption": "把一小段曲线放大看就是斜边 ds，三种公式只是提取了不同的微分因子",
+                "svg": "<svg viewBox=\"0 0 440 200\" width=\"100%\" role=\"img\" aria-label=\"弧微分勾股定理微元三角形示意图\">\n  <defs>\n    <marker id=\"arr-arc\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\">\n      <path d=\"M0,1 L9,5 L0,9 z\" fill=\"var(--muted)\" />\n    </marker>\n  </defs>\n  <rect x=\"4\" y=\"4\" width=\"432\" height=\"192\" rx=\"10\" fill=\"var(--surface)\" stroke=\"var(--border)\" stroke-width=\"1\" />\n  <line x1=\"36\" y1=\"168\" x2=\"235\" y2=\"168\" stroke=\"var(--muted)\" stroke-width=\"1.3\" marker-end=\"url(#arr-arc)\" />\n  <line x1=\"48\" y1=\"178\" x2=\"48\" y2=\"26\" stroke=\"var(--muted)\" stroke-width=\"1.3\" marker-end=\"url(#arr-arc)\" />\n  <text x=\"235\" y=\"182\" font-size=\"11\" fill=\"var(--muted)\" text-anchor=\"end\">x</text>\n  <text x=\"38\" y=\"34\" font-size=\"11\" fill=\"var(--muted)\" text-anchor=\"end\">y</text>\n  <path d=\"M 62 150 Q 130 135, 210 42\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"2.4\" />\n  <line x1=\"120\" y1=\"122\" x2=\"176\" y2=\"122\" stroke=\"var(--warn)\" stroke-width=\"1.6\" stroke-dasharray=\"4 3\" />\n  <line x1=\"176\" y1=\"122\" x2=\"176\" y2=\"74\" stroke=\"var(--warn)\" stroke-width=\"1.6\" stroke-dasharray=\"4 3\" />\n  <line x1=\"120\" y1=\"122\" x2=\"176\" y2=\"74\" stroke=\"var(--text)\" stroke-width=\"2.2\" />\n  <rect x=\"166\" y=\"112\" width=\"10\" height=\"10\" fill=\"none\" stroke=\"var(--muted)\" stroke-width=\"1\" />\n  <circle cx=\"120\" cy=\"122\" r=\"3.5\" fill=\"var(--accent)\" />\n  <circle cx=\"176\" cy=\"74\" r=\"3.5\" fill=\"var(--accent)\" />\n  <text x=\"148\" y=\"138\" font-size=\"12\" fill=\"var(--warn)\" text-anchor=\"middle\" font-weight=\"600\">dx</text>\n  <text x=\"184\" y=\"102\" font-size=\"12\" fill=\"var(--warn)\" text-anchor=\"start\" font-weight=\"600\">dy</text>\n  <text x=\"139\" y=\"90\" font-size=\"12\" fill=\"var(--text)\" text-anchor=\"end\" font-weight=\"700\">ds</text>\n  <rect x=\"252\" y=\"26\" width=\"168\" height=\"148\" rx=\"8\" fill=\"var(--surface-soft)\" stroke=\"var(--border)\" stroke-width=\"1\" />\n  <text x=\"336\" y=\"48\" font-size=\"12\" fill=\"var(--text)\" text-anchor=\"middle\" font-weight=\"700\">统一母公式（勾股）</text>\n  <text x=\"336\" y=\"72\" font-size=\"12\" fill=\"var(--accent)\" text-anchor=\"middle\" font-weight=\"600\">ds = √(dx² + dy²)</text>\n  <line x1=\"268\" y1=\"84\" x2=\"404\" y2=\"84\" stroke=\"var(--border)\" stroke-width=\"1\" />\n  <text x=\"264\" y=\"104\" font-size=\"11\" fill=\"var(--text)\">直角：√(1 + y'²) dx</text>\n  <text x=\"264\" y=\"128\" font-size=\"11\" fill=\"var(--text)\">参数：√(x'² + y'²) dt</text>\n  <text x=\"264\" y=\"152\" font-size=\"11\" fill=\"var(--text)\">极坐标：√(r² + r'²) dθ</text>\n</svg>",
+                "default_open": true
+              }
+            }
+          ],
+          "dialogue": [
+            {
+              "role": "teacher",
+              "emoji": "📐",
+              "text": "你 5.4.5 笔记里画的那个小直角三角形抓得特别准！弧长看起来有三条公式，其实全是从 **$ds = \\sqrt{(dx)^2 + (dy)^2}$** 这一条母公式变出来的。",
+              "cta": "极坐标那条怎么来的，怕记混怎么办？↓",
+              "board_step": 1
+            },
+            {
+              "role": "teacher",
+              "emoji": "💡",
+              "text": "极坐标最容易和面积公式串台，记住一个**量纲口诀**：弧长要开根号，根号里必须都是“长度平方”——$r^2$ 是长度平方，$r'^2$ 也是长度平方（$\\theta$ 无量纲），所以是 **$\\sqrt{r^2 + r'^2}\\,d\\theta$**，绝对不会出现 $1 + r'^2$！",
+              "cta": ""
+            }
+          ],
+          "plain": "所有弧长都是勾股斜边 ds；极坐标根号里是 r²+r'²，不是 1+r'²。",
+          "takeaway": "直角 √(1+y'²)、参数 √(x'²+y'²)、极坐标 √(r²+r'²)。"
+        },
+        {
+          "type": "quick_check",
+          "id": "QC1-1",
+          "title": "3 秒快检：极坐标弧长 vs 极坐标面积防串台",
+          "emoji": "⚡",
+          "lead": "考场最容易把极坐标的面积微元和弧长微元写混，3 秒钟挑出正确的弧长积分式：",
+          "prompt": "求对数螺线 $r = e^\\theta$ 在 $\\theta \\in [0, 1]$ 上一段曲线的**弧长** $s$，正确列式是：",
+          "options": [
+            "$\\displaystyle \\frac{1}{2}\\int_0^1 e^{2\\theta}\\,d\\theta$",
+            "$\\displaystyle \\int_0^1 \\sqrt{1 + e^{2\\theta}}\\,d\\theta$",
+            "$\\displaystyle \\int_0^1 \\sqrt{e^{2\\theta} + e^{2\\theta}}\\,d\\theta = \\sqrt{2}(e - 1)$",
+            "$\\displaystyle \\int_0^1 \\sqrt{e^\\theta + e^\\theta}\\,d\\theta$"
+          ],
+          "answer": 2,
+          "explanation": "极坐标弧长微元 $ds = \\sqrt{r^2 + r'^2}\\,d\\theta$。此处 $r = r' = e^\\theta$，故 $ds = \\sqrt{e^{2\\theta} + e^{2\\theta}}\\,d\\theta = \\sqrt{2}e^\\theta\\,d\\theta$，积分得 $\\sqrt{2}(e-1)$。选项 A 是面积，选项 B 错套了直角坐标的 $1+y'^2$。",
+          "plain": "极坐标弧长是 √(r²+r'²) dθ，别写成 √(1+r'²) 也别写成面积 1/2 r² dθ。"
+        },
+        {
+          "type": "pitfall",
+          "title": "避坑：弧长计算三大高频翻车点",
+          "trap": "① 看到 $\\sqrt{4a^2\\cos^2\\frac{\\theta}{2}}$ 直接开根号写成 $2a\\cos\\frac{\\theta}{2}$，忘了 $\\theta\\in(\\pi,2\\pi)$ 时余弦为负，积完整圈竟算出弧长 $= 0$；② 不会在直角坐标根号内把 $1+y'^2$ 配成完全平方，死算根号卡死；③ 极坐标弧长错套 $\\sqrt{1+r'^2}$。",
+          "fix": "① **脱根号必查正负号**：$\\sqrt{u^2} = |u|$！遇到摆线、心形线、星形线，优先利用对称性把积分限缩到三角函数**恒非负**的半支或第一象限再倍乘；② **直角坐标见 $\\frac{1}{4}x^2 - \\frac{1}{2}\\ln x$ 或 $\\frac{1}{2}(e^x+e^{-x})$ 类结构**，条件反射把 $1 + (A - B)^2$ 配方成 $(A + B)^2$；③ 默念量纲口诀：极坐标根号内必须是 $r^2 + r'^2$。",
+          "dialogue": [
+            {
+              "role": "teacher",
+              "emoji": "💣",
+              "text": "弧长题的积分**几乎不可能**让你硬算一个丑陋的根号——出题人早就埋好了“完全平方”或“半角公式”让你脱根号！如果算出弧长等于 $0$ 或负数，百分之百是脱根号没加绝对值。",
+              "cta": ""
+            }
+          ],
+          "plain": "脱根号先查正负号（优先缩到对称正区间），直角坐标记牢 (A-B)²+1=(A+B)² 配方。"
+        },
+        {
+          "type": "example",
+          "id": "E1",
+          "title": "例题 1（来自用户材料的改写）：直角坐标凑完全平方求弧长",
+          "prompt": "求曲线 $y = \\frac{1}{4}x^2 - \\frac{1}{2}\\ln x$ 在区间 $x \\in [1, e]$ 上一段的弧长 $s$。",
+          "diagram": {
+            "title": "曲线 y = x²/4 - (1/2)ln x 在 [1, e] 上的弧段",
+            "caption": "导数 y' 呈 A - B 结构，且 4AB = 1，加上 1 后恰好配成 (A + B)²",
+            "svg": "<svg viewBox=\"0 0 420 190\" width=\"100%\" role=\"img\" aria-label=\"曲线 y = x²/4 - (1/2)ln x 在 [1, e] 上的弧长示意图\">\n  <defs>\n    <marker id=\"arr-e1\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\">\n      <path d=\"M0,1 L9,5 L0,9 z\" fill=\"var(--muted)\" />\n    </marker>\n  </defs>\n  <rect x=\"4\" y=\"4\" width=\"412\" height=\"182\" rx=\"10\" fill=\"var(--surface)\" stroke=\"var(--border)\" stroke-width=\"1\" />\n  <line x1=\"42\" y1=\"154\" x2=\"375\" y2=\"154\" stroke=\"var(--muted)\" stroke-width=\"1.3\" marker-end=\"url(#arr-e1)\" />\n  <line x1=\"56\" y1=\"168\" x2=\"56\" y2=\"24\" stroke=\"var(--muted)\" stroke-width=\"1.3\" marker-end=\"url(#arr-e1)\" />\n  <text x=\"378\" y=\"168\" font-size=\"11\" fill=\"var(--muted)\" text-anchor=\"end\">x</text>\n  <text x=\"46\" y=\"32\" font-size=\"11\" fill=\"var(--muted)\" text-anchor=\"end\">y</text>\n  <path d=\"M 110 132 Q 190 136, 290 52\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"2.6\" />\n  <line x1=\"110\" y1=\"154\" x2=\"110\" y2=\"132\" stroke=\"var(--muted)\" stroke-width=\"1.2\" stroke-dasharray=\"4 3\" />\n  <line x1=\"290\" y1=\"154\" x2=\"290\" y2=\"52\" stroke=\"var(--muted)\" stroke-width=\"1.2\" stroke-dasharray=\"4 3\" />\n  <circle cx=\"110\" cy=\"132\" r=\"4\" fill=\"var(--accent)\" />\n  <circle cx=\"290\" cy=\"52\" r=\"4\" fill=\"var(--accent)\" />\n  <text x=\"110\" y=\"170\" font-size=\"11\" fill=\"var(--text)\" text-anchor=\"middle\">x = 1</text>\n  <text x=\"290\" y=\"170\" font-size=\"11\" fill=\"var(--text)\" text-anchor=\"middle\">x = e</text>\n  <text x=\"118\" y=\"122\" font-size=\"11\" fill=\"var(--muted)\">(1, 1/4)</text>\n  <text x=\"296\" y=\"48\" font-size=\"11\" fill=\"var(--muted)\">(e, e²/4 - 1/2)</text>\n  <text x=\"210\" y=\"88\" font-size=\"12\" fill=\"var(--accent)\" text-anchor=\"middle\" font-weight=\"600\">ds = (x/2 + 1/(2x)) dx</text>\n</svg>",
+            "default_open": true
+          },
+          "opening": "直角坐标弧长最经典的考法就是**根号里自动配成完全平方**。咱们看每一步怎么一眼认出这个结构：",
+          "opening_emoji": "✍️",
+          "steps": [
+            {
+              "emoji": "1️⃣",
+              "board": "**求导并算 $1+y'^2$**：$y' = \\frac{1}{2}x - \\frac{1}{2x}$，故\n$$\\begin{aligned} 1 + y'^2 &= 1 + \\left(\\frac{1}{2}x - \\frac{1}{2x}\\right)^2 \\\\ &= 1 + \\frac{1}{4}x^2 - \\frac{1}{2} + \\frac{1}{4x^2} \\\\ &= \\frac{1}{4}x^2 + \\frac{1}{2} + \\frac{1}{4x^2} = \\left(\\frac{1}{2}x + \\frac{1}{2x}\\right)^2 \\end{aligned}$$",
+              "talk": "看到 $(A-B)^2$ 里的交叉项 $-2AB = -\\frac{1}{2}$，和外面的 $+1$ 一合并就变成了 $+\\frac{1}{2} = +2AB$，直接完美合成 $(A+B)^2$！考场遇到带 $\\ln x$ 和 $x^2$ 组合的弧长题，十有八九都是这个剧本。"
+            },
+            {
+              "emoji": "2️⃣",
+              "board": "**查符号脱根号并积分**：在 $x\\in[1,e]$ 上 $\\frac{1}{2}x + \\frac{1}{2x} > 0$，故\n$$\\begin{aligned} s &= \\int_1^e \\left(\\frac{1}{2}x + \\frac{1}{2x}\\right)dx \\\\ &= \\left[\\frac{1}{4}x^2 + \\frac{1}{2}\\ln x\\right]_1^e \\\\ &= \\left(\\frac{e^2}{4} + \\frac{1}{2}\\right) - \\left(\\frac{1}{4} + 0\\right) = \\frac{e^2 + 1}{4} \\end{aligned}$$",
+              "talk": "区间 $[1,e]$ 全在正半轴，安心脱根号后只剩最基础的幂函数和倒数积分，30 秒稳稳拿下满分。"
+            }
+          ]
+        },
+        {
+          "type": "example",
+          "id": "E2",
+          "title": "例题 2（来自用户材料的改写）：摆线一拱弧长（参数方程 + 半角公式）",
+          "prompt": "求摆线 $\\begin{cases} x = a(t - \\sin t) \\\\ y = a(1 - \\cos t) \\end{cases}$（$a > 0,\\; 0 \\le t \\le 2\\pi$）一拱的弧长 $s$。",
+          "diagram": {
+            "title": "摆线一拱 t ∈ [0, 2π] 示意图",
+            "caption": "在 [0, 2π] 上 t/2 ∈ [0, π]，sin(t/2) 恒非负，可直接脱根号",
+            "svg": "<svg viewBox=\"0 0 430 190\" width=\"100%\" role=\"img\" aria-label=\"摆线一拱弧长示意图\">\n  <defs>\n    <marker id=\"arr-e2\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\">\n      <path d=\"M0,1 L9,5 L0,9 z\" fill=\"var(--muted)\" />\n    </marker>\n  </defs>\n  <rect x=\"4\" y=\"4\" width=\"422\" height=\"182\" rx=\"10\" fill=\"var(--surface)\" stroke=\"var(--border)\" stroke-width=\"1\" />\n  <line x1=\"36\" y1=\"150\" x2=\"395\" y2=\"150\" stroke=\"var(--muted)\" stroke-width=\"1.3\" marker-end=\"url(#arr-e2)\" />\n  <line x1=\"56\" y1=\"168\" x2=\"56\" y2=\"24\" stroke=\"var(--muted)\" stroke-width=\"1.3\" marker-end=\"url(#arr-e2)\" />\n  <text x=\"396\" y=\"165\" font-size=\"11\" fill=\"var(--muted)\" text-anchor=\"end\">x</text>\n  <text x=\"46\" y=\"32\" font-size=\"11\" fill=\"var(--muted)\" text-anchor=\"end\">y</text>\n  <path d=\"M 56 150 C 90 146, 130 48, 210 48 C 290 48, 330 146, 364 150\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"2.6\" />\n  <line x1=\"210\" y1=\"150\" x2=\"210\" y2=\"48\" stroke=\"var(--muted)\" stroke-width=\"1.2\" stroke-dasharray=\"4 3\" />\n  <circle cx=\"56\" cy=\"150\" r=\"3.5\" fill=\"var(--accent)\" />\n  <circle cx=\"210\" cy=\"48\" r=\"4\" fill=\"var(--warn)\" />\n  <circle cx=\"364\" cy=\"150\" r=\"3.5\" fill=\"var(--accent)\" />\n  <text x=\"56\" y=\"166\" font-size=\"11\" fill=\"var(--text)\" text-anchor=\"middle\">t=0</text>\n  <text x=\"210\" y=\"166\" font-size=\"11\" fill=\"var(--text)\" text-anchor=\"middle\">t=π (x=πa)</text>\n  <text x=\"364\" y=\"166\" font-size=\"11\" fill=\"var(--text)\" text-anchor=\"middle\">t=2π (x=2πa)</text>\n  <text x=\"210\" y=\"36\" font-size=\"11\" fill=\"var(--warn)\" text-anchor=\"middle\" font-weight=\"600\">顶点 (πa, 2a)</text>\n  <text x=\"305\" y=\"76\" font-size=\"11\" fill=\"var(--accent)\" text-anchor=\"middle\">ds = 2a sin(t/2) dt ≥ 0</text>\n</svg>",
+            "default_open": true
+          },
+          "opening": "摆线是华工微积分的老熟人（D004 求二阶导考过，这里求弧长也高频出现），顺手再巩固一下半角公式 $1-\\cos t = 2\\sin^2\\frac{t}{2}$！",
+          "opening_emoji": "🎡",
+          "steps": [
+            {
+              "emoji": "1️⃣",
+              "board": "**求导并化简 $x'^2 + y'^2$**：$x'(t) = a(1-\\cos t)$，$y'(t) = a\\sin t$，\n$$\\begin{aligned} x'^2 + y'^2 &= a^2(1 - 2\\cos t + \\cos^2 t + \\sin^2 t) \\\\ &= 2a^2(1 - \\cos t) = 4a^2\\sin^2\\frac{t}{2} \\end{aligned}$$",
+              "talk": "记住 **D004 ERR-10** 的教训：$1-\\cos t = 2\\sin^2\\frac{t}{2}$（减号配正弦），别再和 $1+\\cos t = 2\\cos^2\\frac{t}{2}$ 搞反啦！"
+            },
+            {
+              "emoji": "2️⃣",
+              "board": "**核对区间符号并积分**：当 $t\\in[0,2\\pi]$ 时，$\\frac{t}{2}\\in[0,\\pi]$，有 $\\sin\\frac{t}{2}\\ge 0$，故\n$$\\begin{aligned} s &= \\int_0^{2\\pi} 2a\\sin\\frac{t}{2}\\,dt = \\left[-4a\\cos\\frac{t}{2}\\right]_0^{2\\pi} \\\\ &= -4a(-1) - (-4a\\cdot 1) = 8a \\end{aligned}$$",
+              "talk": "注意凑微分 $dt = 2\\,d\\left(\\frac{t}{2}\\right)$，别漏乘这个 $2$！摆线一拱的弧长恰好是 $8a$，记个印象方便考场验算。"
+            }
+          ]
+        },
+        {
+          "type": "exercise",
+          "id": "Q1",
+          "title": "练习 1（同构填步题）：极坐标心形线全长（防脱根号负号坑）",
+          "prompt": "求心形线 $r = a(1 + \\cos\\theta)$（$a > 0$）的全长 $s$。",
+          "comparison": "来源：来自用户材料（笔记 5.4.5 与作业 27 同源改写）。刻意不给图，请务必先思考对称区间，避免直接积 [0, 2π] 算成 0。",
+          "hints": [
+            "提示 1：心形线关于极轴上下对称，优先写 $s = 2\\int_0^\\pi \\sqrt{r^2 + r'^2}\\,d\\theta$，保证 $\\frac{\\theta}{2}\\in[0,\\frac{\\pi}{2}]$ 时 $\\cos\\frac{\\theta}{2}\\ge 0$。",
+            "提示 2：利用 $1 + \\cos\\theta = 2\\cos^2\\frac{\\theta}{2}$ 将根号内化为 $4a^2\\cos^2\\frac{\\theta}{2}$。"
+          ],
+          "solution": [
+            "1. **利用对称性缩限**：心形线关于极轴对称，取上半支 $\\theta\\in[0,\\pi]$ 再乘 $2$：",
+            "2. **化简弧微分**：$r'(\\theta) = -a\\sin\\theta$，\n$$r^2 + r'^2 = a^2(1 + 2\\cos\\theta + \\cos^2\\theta + \\sin^2\\theta) = 2a^2(1+\\cos\\theta) = 4a^2\\cos^2\\frac{\\theta}{2}$$",
+            "3. **脱根号并积分**：当 $\\theta\\in[0,\\pi]$ 时 $\\frac{\\theta}{2}\\in[0,\\frac{\\pi}{2}]$，$\\cos\\frac{\\theta}{2}\\ge 0$，故\n$$s = 2\\int_0^\\pi 2a\\cos\\frac{\\theta}{2}\\,d\\theta = 4a\\left[2\\sin\\frac{\\theta}{2}\\right]_0^\\pi = 8a$$"
+          ],
+          "solution_diagram": {
+            "title": "心形线对称取上半支 [0, π] 避开余弦负号",
+            "caption": "若不利用对称性而直接对 2a cos(θ/2) 从 0 积到 2π，下半支负号会与上半支抵消成 0",
+            "svg": "<svg viewBox=\"0 0 420 190\" width=\"100%\" role=\"img\" aria-label=\"心形线对称弧长示意图\">\n  <defs>\n    <marker id=\"arr-q1\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\">\n      <path d=\"M0,1 L9,5 L0,9 z\" fill=\"var(--muted)\" />\n    </marker>\n  </defs>\n  <rect x=\"4\" y=\"4\" width=\"412\" height=\"182\" rx=\"10\" fill=\"var(--surface)\" stroke=\"var(--border)\" stroke-width=\"1\" />\n  <line x1=\"50\" y1=\"98\" x2=\"368\" y2=\"98\" stroke=\"var(--muted)\" stroke-width=\"1.3\" marker-end=\"url(#arr-q1)\" />\n  <line x1=\"158\" y1=\"172\" x2=\"158\" y2=\"24\" stroke=\"var(--muted)\" stroke-width=\"1.3\" marker-end=\"url(#arr-q1)\" />\n  <text x=\"370\" y=\"112\" font-size=\"11\" fill=\"var(--muted)\" text-anchor=\"end\">x (极轴)</text>\n  <path d=\"M 300 98 C 300 32, 180 22, 130 58 C 102 78, 128 98, 158 98\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"2.6\" />\n  <path d=\"M 300 98 C 300 164, 180 174, 130 138 C 102 118, 128 98, 158 98\" fill=\"none\" stroke=\"var(--muted)\" stroke-width=\"2\" stroke-dasharray=\"5 3\" />\n  <circle cx=\"300\" cy=\"98\" r=\"3.5\" fill=\"var(--accent)\" />\n  <circle cx=\"158\" cy=\"98\" r=\"3.5\" fill=\"var(--warn)\" />\n  <text x=\"306\" y=\"88\" font-size=\"11\" fill=\"var(--text)\">(2a, 0)</text>\n  <text x=\"235\" y=\"42\" font-size=\"11\" fill=\"var(--accent)\" text-anchor=\"middle\" font-weight=\"600\">上半支 θ∈[0, π]：cos(θ/2) ≥ 0</text>\n  <text x=\"235\" y=\"164\" font-size=\"11\" fill=\"var(--muted)\" text-anchor=\"middle\">下半支对称：直接乘 2 避开负号</text>\n</svg>",
+            "default_open": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "U2",
+      "title": "单元 2：【零基础补缺口】5.5 定积分物理应用——变力/抽水做功与水压力（K22）",
+      "cards": [
+        {
+          "type": "concept",
+          "title": "《5.5 物理应用符号总字典》：补缺口先认清每个字母",
+          "board": [
+            {
+              "label": "物理应用核心符号总表（零基础补缺口专用）",
+              "content": "| 符号 | 读音 | 中文名 | 对应物理对象 / 几何量 | 常用单位或取值 |\n| :--- | :--- | :--- | :--- | :--- |\n| $\\rho$ | rou（柔） | 液体密度 | 水的密度（未给数值时直接保留符号 $\\rho$） | $\\text{kg/m}^3$（水约 $10^3$） |\n| $g$ | ji | 重力加速度 | 地球表面重力加速度（常与 $\\rho$ 连写为 $\\rho g$） | $\\text{m/s}^2$（约 $9.8$） |\n| $x$ | x | 坐标位置 / 深度 | **先建轴再定含义**：抽水/水压通常取水面为 $0$ 向下为正 | $\\text{m}$ |\n| $A(x)$ | A of x | 水平截面面积 | 深度 $x$ 处极薄水层的横截面积（圆截面为 $\\pi r(x)^2$） | $\\text{m}^2$ |\n| $h(x)$ | h of x | 提升高度 / 水深 | 薄层要被抽到出口的距离（抽水）或离水面深度（水压） | $\\text{m}$（必 $\\ge 0$） |\n| $L(x)$ | L of x | 闸门水平宽度 | 水深 $x$ 处竖直闸门上水平窄条的左右宽度 | $\\text{m}$ |\n| $dW,\\; dF$ | dW, dF | 功微元 / 压力微元 | 厚度 $dx$ 的单层水对应的微小功或微小静压力 | $\\text{J}$ / $\\text{N}$ |",
+              "step": 1
+            }
+          ],
+          "dialogue": [
+            {
+              "role": "teacher",
+              "emoji": "📖",
+              "text": "你的 Obsidian 笔记里缺了 **5.5 物理应用**这一整节，所以这个单元咱们切到**局部零基础模式**——先花 30 秒把左边这张《符号总字典》扫一遍，保证后面一个字母都不陌生。",
+              "cta": "考试要代 ρ=1000、g=9.8 算具体小数吗？↓",
+              "board_step": 1
+            },
+            {
+              "role": "teacher",
+              "emoji": "💡",
+              "text": "华工大题绝大多数直接把 **$\\rho g$** 当常数符号保留（除非题干明确给了 $\\rho = 1000\\,\\text{kg/m}^3, g = 9.8\\,\\text{m/s}^2$）。而且微积分物理应用不考复杂力学，只考**“切一薄片 → 算这一片的微元 → 积分加总”**三步曲！",
+              "cta": ""
+            }
+          ],
+          "plain": "5.5 物理应用只需认清 ρ、g、截面 A(x)、宽度 L(x) 与高度/深度 h(x) 这几个符号。",
+          "takeaway": "抽水盯 A(x) 与提升高度 h(x)；水压盯宽度 L(x) 与水深 x。"
+        },
+        {
+          "type": "quick_check",
+          "id": "QC2-1",
+          "title": "3 秒符号辨析快检：分清“抽水做功微元”与“水压力微元”",
+          "emoji": "🔎",
+          "lead": "刚看完符号字典，立刻用 3 秒钟区分两个最容易写串的微元公式：",
+          "prompt": "取水面为 $x=0$、竖直向下为 $x$ 轴正方向。深度 $x$ 处厚度为 $dx$ 的水平薄层，若其水平截面积为 $A(x)$、竖直闸门在此深度的水平宽度为 $L(x)$，则**把该层水抽到水面做的功 $dW$** 与**闸门窄条所受水压力 $dF$** 分别是：",
+          "options": [
+            "$dW = \\rho g\\, A(x)\\,dx$，$dF = \\rho g\\, L(x)\\,dx$",
+            "$dW = \\rho g\\, x\\, A(x)\\,dx$，$dF = \\rho g\\, x\\, L(x)\\,dx$",
+            "$dW = \\rho g\\, x\\, L(x)\\,dx$，$dF = \\rho g\\, x\\, A(x)\\,dx$",
+            "$dW = \\frac{1}{2}\\rho g\\, x^2 A(x)\\,dx$，$dF = \\rho g\\, x\\, L(x)\\,dx$"
+          ],
+          "answer": 1,
+          "explanation": "抽水做功 = 重力 $\\rho g\\cdot [A(x)dx]$ × 提升高度 $x$，故 $dW = \\rho g x A(x)\\,dx$；水压力 = 压强 $\\rho g x$ × 窄条面积 $[L(x)dx]$，故 $dF = \\rho g x L(x)\\,dx$。两者结构极像，核心区别就是一个乘**截面积 $A(x)$**、一个乘**水平宽度 $L(x)$**！",
+          "plain": "抽水是体积 A(x)dx 乘 ρgx；水压是面积 L(x)dx 乘 ρgx。"
+        },
+        {
+          "type": "concept",
+          "title": "变力做功与抽水做功：为什么不能直接“总重量 × 总深度”？",
+          "board": [
+            {
+              "label": "两类做功微元公式（附逐项符号说明）",
+              "content": "1. **直线变力做功**（如拉伸弹簧 $F(x)=kx$）：\n$$W = \\int_a^b ==F(x)\\,dx==$$\n符号说明：$F(x)$ 为位置 $x$ 处沿位移方向的力；$dx$ 为微小位移；$[a,b]$ 为起点到终点坐标。\n2. **抽水做功（核心高频）**：\n$$dW = \\rho g \\cdot ==A(x)\\,dx== \\cdot ==h(x)== \\implies W = \\int_{x_1}^{x_2} \\rho g\\, A(x)\\, h(x)\\,dx$$\n符号说明：$\\rho g$ 为水的重度（单位体积重力）；$A(x)\\,dx$ 为薄水层体积 $dV$；$h(x)$ 为该层到**抽水出口**的垂直距离；$[x_1,x_2]$ 为**实际需要抽走的水层**所在坐标区间。",
+              "step": 1,
+              "diagram": {
+                "title": "圆锥水池抽水薄层微元拆解图",
+                "caption": "把整池水切成无数极薄的水平圆片，每片内部提升高度近似相等",
+                "svg": "<svg viewBox=\"0 0 430 205\" width=\"100%\" role=\"img\" aria-label=\"抽水做功薄水层微元法示意图\">\n  <defs>\n    <marker id=\"arr-p1\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\">\n      <path d=\"M0,1 L9,5 L0,9 z\" fill=\"var(--muted)\" />\n    </marker>\n    <marker id=\"arr-up\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\">\n      <path d=\"M0,1 L9,5 L0,9 z\" fill=\"var(--warn)\" />\n    </marker>\n  </defs>\n  <rect x=\"4\" y=\"4\" width=\"422\" height=\"197\" rx=\"10\" fill=\"var(--surface)\" stroke=\"var(--border)\" stroke-width=\"1\" />\n  <line x1=\"58\" y1=\"30\" x2=\"58\" y2=\"180\" stroke=\"var(--muted)\" stroke-width=\"1.4\" marker-end=\"url(#arr-p1)\" />\n  <text x=\"58\" y=\"23\" font-size=\"11\" fill=\"var(--muted)\" text-anchor=\"middle\">x=0 (池口)</text>\n  <text x=\"48\" y=\"182\" font-size=\"11\" fill=\"var(--muted)\" text-anchor=\"end\">x 向下</text>\n  <polygon points=\"100,38 240,38 170,168\" fill=\"var(--surface-soft)\" stroke=\"var(--text)\" stroke-width=\"1.8\" />\n  <polygon points=\"124,84 216,84 209,98 131,98\" fill=\"var(--accent)\" fill-opacity=\"0.35\" stroke=\"var(--accent)\" stroke-width=\"1.5\" />\n  <line x1=\"58\" y1=\"91\" x2=\"126\" y2=\"91\" stroke=\"var(--muted)\" stroke-width=\"1\" stroke-dasharray=\"3 3\" />\n  <text x=\"72\" y=\"88\" font-size=\"11\" fill=\"var(--text)\">深度 x</text>\n  <text x=\"224\" y=\"95\" font-size=\"11\" fill=\"var(--accent)\" font-weight=\"600\">薄层 dx</text>\n  <line x1=\"170\" y1=\"84\" x2=\"170\" y2=\"42\" stroke=\"var(--warn)\" stroke-width=\"2\" marker-end=\"url(#arr-up)\" />\n  <text x=\"178\" y=\"64\" font-size=\"11\" fill=\"var(--warn)\" font-weight=\"600\">提升高度 h(x)=x</text>\n  <rect x=\"266\" y=\"34\" width=\"144\" height=\"136\" rx=\"8\" fill=\"var(--surface-soft)\" stroke=\"var(--border)\" stroke-width=\"1\" />\n  <text x=\"338\" y=\"56\" font-size=\"12\" fill=\"var(--text)\" text-anchor=\"middle\" font-weight=\"700\">抽水微元三步拆</text>\n  <text x=\"278\" y=\"80\" font-size=\"11\" fill=\"var(--text)\">1. 体积 dV = A(x)dx</text>\n  <text x=\"278\" y=\"106\" font-size=\"11\" fill=\"var(--text)\">2. 重力 dG = ρg·dV</text>\n  <text x=\"278\" y=\"132\" font-size=\"11\" fill=\"var(--warn)\" font-weight=\"600\">3. 做功 dW = dG·h(x)</text>\n  <text x=\"278\" y=\"156\" font-size=\"10\" fill=\"var(--muted)\">积分限 = 有水层的 x 范围</text>\n</svg>",
+                "default_open": true
+              }
+            }
+          ],
+          "dialogue": [
+            {
+              "role": "teacher",
+              "emoji": "💧",
+              "text": "初中物理算提水桶直接用 $W = mgh$，但抽一池水时，**最上面那层水几乎不用提（$h\\approx 0$），最底下那层水要提满整个池深 $H$**，每层提升高度都不一样！",
+              "cta": "所以微积分怎么破局？↓",
+              "board_step": 1
+            },
+            {
+              "role": "teacher",
+              "emoji": "🔪",
+              "text": "拿一把水平刀，把水切成厚度只有 $dx$ 的极薄水片！这一片薄得像纸，**整片水的提升高度都可以近似当成同一个数 $h(x)$**，算完单片做功 $dW = \\rho g A(x)h(x)\\,dx$ 再积分加总，问题就秒变一道定积分计算题。",
+              "cta": ""
+            }
+          ],
+          "plain": "每层水提升高度不同，切水平薄片让同层高度一致，再用 dW = 重力 × 提升高度 积分。",
+          "takeaway": "抽水三步：定轴 → 写截面积 A(x) 与提升高度 h(x) → 确定有水区间积分。"
+        },
+        {
+          "type": "widget",
+          "title": "双视图交互实验：圆锥水池薄水层与做功密度曲线联动器",
+          "caption": "左图展示深度 x 处的薄水层半径 r(x) 与提升距离，右图实时联动绘制单层做功密度 w(x)/(πρg) = r(x)²·x",
+          "dialogue": [
+            {
+              "role": "teacher",
+              "emoji": "🧪",
+              "text": "亲手拖一下深度滑块 $x$，先点 **近池口 1.5m**，再点 **近池底 12m**，最后点 **峰值 H/3 = 5m**！",
+              "cta": "为什么池底最深，反而不是最费功的一层？↓"
+            },
+            {
+              "role": "teacher",
+              "emoji": "✨",
+              "text": "看到右边曲线的“先升后降”了吗？池口虽然水宽但不用怎么提（$x\\approx 0$）；池底虽然提得高但圆锥尖尖的没几滴水（$r\\approx 0$）。两者博弈的最高峰正好落在 **$x = \\frac{H}{3} = 5\\text{ m}$**！把积分想象成右边曲线下的面积，微元法就彻底活起来了。",
+              "cta": ""
+            }
+          ],
+          "plain": "圆锥抽水单层做功 r(x)²·x 在 x=H/3 处最大，总功就是右图曲线下的面积。",
+          "html": "<div id=\"cone-pump-widget\" style=\"font-family: inherit; color: var(--text);\">\n  <div style=\"display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin-bottom:10px; padding:8px 12px; border-radius:10px; background:var(--surface); border:1px solid var(--border);\">\n    <label for=\"cone-x-slider\" style=\"font-weight:600; font-size:13px; white-space:nowrap;\">水层深度 x：<span id=\"cone-x-val\" style=\"color:var(--accent); font-size:15px;\">5.0</span> m</label>\n    <input id=\"cone-x-slider\" type=\"range\" min=\"0.5\" max=\"14.5\" step=\"0.5\" value=\"5.0\" style=\"flex:1; min-width:130px; accent-color:var(--accent);\" />\n    <div style=\"display:flex; gap:6px; flex-wrap:wrap;\">\n      <button type=\"button\" data-cone-preset=\"1.5\" style=\"padding:3px 9px; border-radius:7px; border:1px solid var(--border); background:var(--surface-soft); color:var(--text); font-size:12px; cursor:pointer;\">近池口 1.5m</button>\n      <button type=\"button\" data-cone-preset=\"5.0\" style=\"padding:3px 9px; border-radius:7px; border:1px solid var(--border); background:var(--surface-soft); color:var(--accent); font-size:12px; font-weight:600; cursor:pointer;\">峰值 H/3=5m</button>\n      <button type=\"button\" data-cone-preset=\"12.0\" style=\"padding:3px 9px; border-radius:7px; border:1px solid var(--border); background:var(--surface-soft); color:var(--text); font-size:12px; cursor:pointer;\">近池底 12m</button>\n    </div>\n  </div>\n  <div style=\"display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:10px;\">\n    <svg id=\"cone-left-svg\" viewBox=\"0 0 240 195\" width=\"100%\" role=\"img\" aria-label=\"圆锥水池薄水层截面与提升高度示意图\">\n      <rect x=\"4\" y=\"4\" width=\"232\" height=\"187\" rx=\"10\" fill=\"var(--surface)\" stroke=\"var(--border)\" stroke-width=\"1\" />\n      <text x=\"120\" y=\"22\" font-size=\"11\" fill=\"var(--muted)\" text-anchor=\"middle\" font-weight=\"600\">圆锥水池剖面 (R=10m, H=15m)</text>\n      <polygon points=\"40,36 200,36 120,171\" fill=\"var(--surface-soft)\" stroke=\"var(--text)\" stroke-width=\"1.6\" />\n      <polygon id=\"cone-slice\" points=\"67,81 173,81 168,90 72,90\" fill=\"var(--accent)\" fill-opacity=\"0.38\" stroke=\"var(--accent)\" stroke-width=\"1.5\" />\n      <line id=\"cone-lift-line\" x1=\"120\" y1=\"81\" x2=\"120\" y2=\"39\" stroke=\"var(--warn)\" stroke-width=\"2\" stroke-dasharray=\"4 2\" />\n      <circle id=\"cone-lift-top\" cx=\"120\" cy=\"39\" r=\"3\" fill=\"var(--warn)\" />\n      <text id=\"cone-r-label\" x=\"120\" y=\"185\" font-size=\"11\" fill=\"var(--accent)\" text-anchor=\"middle\" font-weight=\"600\">r(x) = 6.67 m</text>\n    </svg>\n    <svg id=\"cone-right-svg\" viewBox=\"0 0 260 195\" width=\"100%\" role=\"img\" aria-label=\"做功密度曲线随深度变化趋势图\">\n      <rect x=\"4\" y=\"4\" width=\"252\" height=\"187\" rx=\"10\" fill=\"var(--surface)\" stroke=\"var(--border)\" stroke-width=\"1\" />\n      <text x=\"130\" y=\"22\" font-size=\"11\" fill=\"var(--muted)\" text-anchor=\"middle\" font-weight=\"600\">做功密度 w(x)/(πρg) = r(x)²·x</text>\n      <line x1=\"36\" y1=\"158\" x2=\"238\" y2=\"158\" stroke=\"var(--muted)\" stroke-width=\"1.2\" />\n      <line x1=\"36\" y1=\"158\" x2=\"36\" y2=\"34\" stroke=\"var(--muted)\" stroke-width=\"1.2\" />\n      <path id=\"cone-curve-path\" d=\"\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"2.2\" />\n      <line x1=\"99.3\" y1=\"158\" x2=\"99.3\" y2=\"46\" stroke=\"var(--warn)\" stroke-width=\"1\" stroke-dasharray=\"3 3\" />\n      <circle cx=\"99.3\" cy=\"46\" r=\"3.5\" fill=\"var(--warn)\" />\n      <text x=\"105\" y=\"44\" font-size=\"10\" fill=\"var(--warn)\" font-weight=\"600\">峰值 x=5m</text>\n      <line id=\"cone-cur-vline\" x1=\"99.3\" y1=\"158\" x2=\"99.3\" y2=\"46\" stroke=\"var(--text)\" stroke-width=\"1.2\" stroke-dasharray=\"2 2\" />\n      <circle id=\"cone-cur-dot\" cx=\"99.3\" cy=\"46\" r=\"5\" fill=\"var(--accent)\" stroke=\"var(--surface)\" stroke-width=\"1.5\" />\n      <text x=\"36\" y=\"173\" font-size=\"10\" fill=\"var(--muted)\" text-anchor=\"middle\">0</text>\n      <text x=\"99\" y=\"173\" font-size=\"10\" fill=\"var(--warn)\" text-anchor=\"middle\">5</text>\n      <text x=\"226\" y=\"173\" font-size=\"10\" fill=\"var(--muted)\" text-anchor=\"middle\">15 m</text>\n    </svg>\n  </div>\n  <div id=\"cone-readout\" style=\"margin-top:8px; padding:8px 12px; border-radius:8px; background:var(--surface-soft); border:1px solid var(--border); font-size:12px; line-height:1.5;\"></div>\n</div>\n<script>\n(function(){\n  const root = document.getElementById(\"cone-pump-widget\");\n  if (!root || root.dataset.init) return;\n  root.dataset.init = \"1\";\n  const slider = root.querySelector(\"#cone-x-slider\");\n  const valEl = root.querySelector(\"#cone-x-val\");\n  const sliceEl = root.querySelector(\"#cone-slice\");\n  const liftLine = root.querySelector(\"#cone-lift-line\");\n  const rLabel = root.querySelector(\"#cone-r-label\");\n  const curvePath = root.querySelector(\"#cone-curve-path\");\n  const curVline = root.querySelector(\"#cone-cur-vline\");\n  const curDot = root.querySelector(\"#cone-cur-dot\");\n  const readout = root.querySelector(\"#cone-readout\");\n  const R = 10, H = 15;\n  const maxW = (R * 2 / 3) * (R * 2 / 3) * (H / 3); // 222.22\n\n  function sx(x){ return 36 + (x / H) * 190; }\n  function sy(w){ return 158 - (w / maxW) * 112; }\n\n  let d = \"\";\n  for (let i = 0; i <= 60; i++) {\n    const x = (i / 60) * H;\n    const r = R * (H - x) / H;\n    const w = r * r * x;\n    d += (i === 0 ? \"M \" : \" L \") + sx(x).toFixed(1) + \" \" + sy(w).toFixed(1);\n  }\n  curvePath.setAttribute(\"d\", d);\n\n  function render(x){\n    const r = R * (H - x) / H;\n    const w = r * r * x;\n    valEl.textContent = x.toFixed(1);\n    const yTop = 36 + (x / H) * 135;\n    const yBot = Math.min(171, yTop + 9);\n    const hwTop = (r / R) * 80;\n    const rBot = Math.max(0, R * (H - Math.min(H, x + 1)) / H);\n    const hwBot = (rBot / R) * 80;\n    sliceEl.setAttribute(\"points\", `${(120-hwTop).toFixed(1)},${yTop.toFixed(1)} ${(120+hwTop).toFixed(1)},${yTop.toFixed(1)} ${(120+hwBot).toFixed(1)},${yBot.toFixed(1)} ${(120-hwBot).toFixed(1)},${yBot.toFixed(1)}`);\n    liftLine.setAttribute(\"y1\", yTop.toFixed(1));\n    rLabel.textContent = `当前半径 r = ${r.toFixed(2)} m，提升 h = ${x.toFixed(1)} m`;\n    const cx = sx(x).toFixed(1);\n    const cy = sy(w).toFixed(1);\n    curVline.setAttribute(\"x1\", cx);\n    curVline.setAttribute(\"x2\", cx);\n    curVline.setAttribute(\"y2\", cy);\n    curDot.setAttribute(\"cx\", cx);\n    curDot.setAttribute(\"cy\", cy);\n    const note = Math.abs(x - 5) < 0.3\n      ? `刚好落在最耗功的峰值深度 x = H/3 = 5 m！水量与提升高度的乘积达到最大。`\n      : (x < 5 ? `水层很宽但离池口近（提升高度小），所以单层做功反而比 5m 处小。` : `提升高度很大但圆锥越往下越尖（水量锐减），所以越靠近池底单层做功越少。`);\n    readout.textContent = `当前做功密度 r(x)²·x = ${w.toFixed(1)} m³（相对峰值 ${(w/maxW*100).toFixed(0)}%）。${note}`;\n  }\n\n  slider.addEventListener(\"input\", () => render(parseFloat(slider.value)));\n  root.querySelectorAll(\"[data-cone-preset]\").forEach(btn => {\n    btn.addEventListener(\"click\", () => {\n      const v = parseFloat(btn.dataset.conePreset);\n      slider.value = v;\n      render(v);\n    });\n  });\n  render(5.0);\n})();\n</script>"
+        },
+        {
+          "type": "concept",
+          "title": "液体静压力：竖直闸门为何“上轻下重”？",
+          "board": [
+            {
+              "label": "液体静压力微元公式（附逐项符号说明）",
+              "content": "$$dF = ==\\rho g\\, x== \\cdot ==L(x)\\,dx== \\implies F = \\int_{x_1}^{x_2} \\rho g\\, x\\, L(x)\\,dx$$\n符号说明：\n- **$\\rho g\\, x$**：水深 $x$ 处的静水压强 $p(x)$（注意：$x$ 必须是该窄条到**水面**的垂直距离，不是到闸门顶部的距离！）；\n- **$L(x)\\,dx$**：深度 $x$ 处水平窄条的面积 $dA$（$L(x)$ 为闸门在该深度的左右宽度）；\n- **$[x_1, x_2]$**：闸门浸在水中部分的水深范围。",
+              "step": 1,
+              "diagram": {
+                "title": "半圆形竖直闸门水平窄条微元图",
+                "caption": "因为同一水深处压强相等，必须“水平切窄条”，绝不能竖直切",
+                "svg": "<svg viewBox=\"0 0 430 200\" width=\"100%\" role=\"img\" aria-label=\"竖直闸门水压力窄条微元示意图\">\n  <defs>\n    <marker id=\"arr-pr\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\">\n      <path d=\"M0,1 L9,5 L0,9 z\" fill=\"var(--muted)\" />\n    </marker>\n  </defs>\n  <rect x=\"4\" y=\"4\" width=\"422\" height=\"192\" rx=\"10\" fill=\"var(--surface)\" stroke=\"var(--border)\" stroke-width=\"1\" />\n  <line x1=\"76\" y1=\"36\" x2=\"248\" y2=\"36\" stroke=\"var(--accent)\" stroke-width=\"2\" />\n  <text x=\"248\" y=\"29\" font-size=\"11\" fill=\"var(--accent)\" text-anchor=\"end\">水面 (x=0)</text>\n  <line x1=\"56\" y1=\"32\" x2=\"56\" y2=\"176\" stroke=\"var(--muted)\" stroke-width=\"1.3\" marker-end=\"url(#arr-pr)\" />\n  <text x=\"46\" y=\"176\" font-size=\"11\" fill=\"var(--muted)\" text-anchor=\"end\">x</text>\n  <path d=\"M 96 36 A 68 68 0 0 0 232 36 Z\" fill=\"var(--surface-soft)\" stroke=\"var(--text)\" stroke-width=\"1.8\" />\n  <rect x=\"108\" y=\"72\" width=\"112\" height=\"12\" fill=\"var(--warn)\" fill-opacity=\"0.32\" stroke=\"var(--warn)\" stroke-width=\"1.4\" />\n  <line x1=\"56\" y1=\"78\" x2=\"108\" y2=\"78\" stroke=\"var(--muted)\" stroke-width=\"1\" stroke-dasharray=\"3 3\" />\n  <text x=\"64\" y=\"74\" font-size=\"11\" fill=\"var(--text)\">水深 x</text>\n  <text x=\"164\" y=\"102\" font-size=\"11\" fill=\"var(--warn)\" text-anchor=\"middle\" font-weight=\"600\">窄条宽 L(x)，厚 dx</text>\n  <rect x=\"266\" y=\"34\" width=\"144\" height=\"132\" rx=\"8\" fill=\"var(--surface-soft)\" stroke=\"var(--border)\" stroke-width=\"1\" />\n  <text x=\"338\" y=\"56\" font-size=\"12\" fill=\"var(--text)\" text-anchor=\"middle\" font-weight=\"700\">水压力微元三步</text>\n  <text x=\"278\" y=\"82\" font-size=\"11\" fill=\"var(--text)\">1. 压强 p = ρg·x</text>\n  <text x=\"278\" y=\"108\" font-size=\"11\" fill=\"var(--text)\">2. 面积 dA = L(x)dx</text>\n  <text x=\"278\" y=\"134\" font-size=\"11\" fill=\"var(--warn)\" font-weight=\"600\">3. 压力 dF = ρgxL(x)dx</text>\n  <text x=\"278\" y=\"156\" font-size=\"10\" fill=\"var(--muted)\">同一水平条水深近似相等</text>\n</svg>",
+                "default_open": true
+              }
+            }
+          ],
+          "dialogue": [
+            {
+              "role": "teacher",
+              "emoji": "🌊",
+              "text": "水坝修成“上窄下宽”，就是因为水越深压强 $p = \\rho g x$ 越大。所以求竖直闸门受的总压力，必须**水平切窄条**——这样同一条上的压强才处处相等！",
+              "cta": "如果闸门顶部在水面以下 2 米怎么办？↓",
+              "board_step": 1
+            },
+            {
+              "role": "teacher",
+              "emoji": "🧭",
+              "text": "照样把**水面设为 $x=0$** 最省心！此时压强永远是干净的 $\\rho g x$，只是积分下限从 $0$ 改成 $2$（例如 $\\int_2^5$），千万别把水面深度和闸门自身坐标搞混。",
+              "cta": ""
+            }
+          ],
+          "plain": "水压按水平切窄条：压强 ρgx × 窄条面积 L(x)dx，x 永远是从水面算起的水深。",
+          "takeaway": "永远水平切条，优先把水面定为 x=0 向下为正。"
+        },
+        {
+          "type": "pitfall",
+          "title": "避坑：5.5 物理应用三大高频扣分雷区",
+          "trap": "① 建了“池底为 $y=0$ 向上为正”的坐标系，却顺手把提升高度写成 $y$（实际应为 $H-y$）；② 题目只抽**一半水**或水池原本只有**半池水**，积分限还习惯性写 $[0,H]$；③ 算水压力时，看到梯形/圆形闸门直接把水深写成闸门坐标，忘了闸门顶部离水面还有一段距离 $d$。",
+          "fix": "① **先画草图定坐标，再用端点代入 2 秒验算 $h(x)$**：水面/池口处提升高度应为 $0$（若抽到池口上方 $c$ 米则应为 $c$），池底处应为 $H$；② **积分上下限只看“哪一段水被抽走 / 哪一段闸门浸在水里”**；③ 考场算完顺手用**“总水重 × 质心深度”**估算量级（圆柱体半满抽水质心在 $\\frac{3}{4}H$，圆锥满池抽水质心在 $\\frac{1}{4}H$），一眼抓错！",
+          "dialogue": [
+            {
+              "role": "teacher",
+              "emoji": "🛡️",
+              "text": "物理应用题的计算其实比前面的不定积分简单得多（大多只是多项式积分），**90% 的失分都在坐标系和上下限**。写完微元花 2 秒把池口、池底两个端点代进 $h(x)$ 检查一下，就能封死几乎所有翻车！",
+              "cta": ""
+            }
+          ],
+          "plain": "写完微元必代池口/池底端点验算 h(x)，积分限只包实际被抽走的水层。"
+        },
+        {
+          "type": "quick_check",
+          "id": "QC2-2",
+          "title": "3 秒快检：半池水抽完的积分限与提升高度",
+          "emoji": "🪣",
+          "lead": "练一下端点验算直觉！下面这个半满圆柱水井，把水全抽到井口该怎么列式？",
+          "prompt": "一口底面半径为 $R$、总深为 $H$ 的圆柱形水井，井内**下半部盛有半井水**（水面在井口下方 $\\frac{H}{2}$ 处）。取**井口为 $x=0$、竖直向下为正方向**，将井中水全部抽到井口所做的功为：",
+          "options": [
+            "$\\displaystyle \\int_0^{H/2} \\rho g \\pi R^2 x\\,dx$",
+            "$\\displaystyle \\int_{H/2}^H \\rho g \\pi R^2 x\\,dx$",
+            "$\\displaystyle \\int_{H/2}^H \\rho g \\pi R^2 (x - \\frac{H}{2})\\,dx$",
+            "$\\displaystyle \\int_0^H \\rho g \\pi R^2 x\\,dx$"
+          ],
+          "answer": 1,
+          "explanation": "井口为 $x=0$ 向下为正：① 哪一段有水？下半部即 $x\\in[\\frac{H}{2}, H]$，所以积分限是 $[\\frac{H}{2}, H]$；② 抽到哪里？抽到**井口** $x=0$，所以深度 $x$ 处的水层提升高度就是 $x$（而非 $x-\\frac{H}{2}$，那是抽到原水面的高度）。",
+          "plain": "有水区是 [H/2, H]，抽到井口提升距离是 x，别减掉 H/2。"
+        },
+        {
+          "type": "example",
+          "id": "E3",
+          "title": "例题 3（来自用户材料的改写）：圆锥形水池抽水做功（作业 28 原型）",
+          "prompt": "一倒圆锥形水池，池口直径为 $20\\text{ m}$，深为 $15\\text{ m}$，池中盛满水（水的密度为 $\\rho$，重力加速度为 $g$）。求将池中的水全部抽到池口所做的功 $W$。",
+          "diagram": {
+            "title": "圆锥水池相似三角形求截面半径 r(x)",
+            "caption": "取池口为 x=0 向下为正，水层距池底距离为 15-x，由相似比得 r(x)/10 = (15-x)/15",
+            "svg": "<svg viewBox=\"0 0 430 205\" width=\"100%\" role=\"img\" aria-label=\"抽水做功薄水层微元法示意图\">\n  <defs>\n    <marker id=\"arr-p1\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\">\n      <path d=\"M0,1 L9,5 L0,9 z\" fill=\"var(--muted)\" />\n    </marker>\n    <marker id=\"arr-up\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\">\n      <path d=\"M0,1 L9,5 L0,9 z\" fill=\"var(--warn)\" />\n    </marker>\n  </defs>\n  <rect x=\"4\" y=\"4\" width=\"422\" height=\"197\" rx=\"10\" fill=\"var(--surface)\" stroke=\"var(--border)\" stroke-width=\"1\" />\n  <line x1=\"58\" y1=\"30\" x2=\"58\" y2=\"180\" stroke=\"var(--muted)\" stroke-width=\"1.4\" marker-end=\"url(#arr-p1)\" />\n  <text x=\"58\" y=\"23\" font-size=\"11\" fill=\"var(--muted)\" text-anchor=\"middle\">x=0 (池口)</text>\n  <text x=\"48\" y=\"182\" font-size=\"11\" fill=\"var(--muted)\" text-anchor=\"end\">x 向下</text>\n  <polygon points=\"100,38 240,38 170,168\" fill=\"var(--surface-soft)\" stroke=\"var(--text)\" stroke-width=\"1.8\" />\n  <polygon points=\"124,84 216,84 209,98 131,98\" fill=\"var(--accent)\" fill-opacity=\"0.35\" stroke=\"var(--accent)\" stroke-width=\"1.5\" />\n  <line x1=\"58\" y1=\"91\" x2=\"126\" y2=\"91\" stroke=\"var(--muted)\" stroke-width=\"1\" stroke-dasharray=\"3 3\" />\n  <text x=\"72\" y=\"88\" font-size=\"11\" fill=\"var(--text)\">深度 x</text>\n  <text x=\"224\" y=\"95\" font-size=\"11\" fill=\"var(--accent)\" font-weight=\"600\">薄层 dx</text>\n  <line x1=\"170\" y1=\"84\" x2=\"170\" y2=\"42\" stroke=\"var(--warn)\" stroke-width=\"2\" marker-end=\"url(#arr-up)\" />\n  <text x=\"178\" y=\"64\" font-size=\"11\" fill=\"var(--warn)\" font-weight=\"600\">提升高度 h(x)=x</text>\n  <rect x=\"266\" y=\"34\" width=\"144\" height=\"136\" rx=\"8\" fill=\"var(--surface-soft)\" stroke=\"var(--border)\" stroke-width=\"1\" />\n  <text x=\"338\" y=\"56\" font-size=\"12\" fill=\"var(--text)\" text-anchor=\"middle\" font-weight=\"700\">抽水微元三步拆</text>\n  <text x=\"278\" y=\"80\" font-size=\"11\" fill=\"var(--text)\">1. 体积 dV = A(x)dx</text>\n  <text x=\"278\" y=\"106\" font-size=\"11\" fill=\"var(--text)\">2. 重力 dG = ρg·dV</text>\n  <text x=\"278\" y=\"132\" font-size=\"11\" fill=\"var(--warn)\" font-weight=\"600\">3. 做功 dW = dG·h(x)</text>\n  <text x=\"278\" y=\"156\" font-size=\"10\" fill=\"var(--muted)\">积分限 = 有水层的 x 范围</text>\n</svg>",
+            "default_open": true
+          },
+          "opening": "这道题直接改写自你们华工《作业 28》的经典母题！咱们严格按“建轴 → 相似找半径 → 写微元 → 积分 + 质心验算”走一遍：",
+          "opening_emoji": "🏗️",
+          "steps": [
+            {
+              "emoji": "1️⃣",
+              "board": "**建系与求截面半径**：取池口中心为原点 $x=0$，竖直向下为 $x$ 轴正方向，池底对应 $x=15$。池口半径 $R = \\frac{20}{2} = 10\\text{ m}$。在深度 $x$ 处，由相似三角形：\n$$\\frac{r(x)}{10} = \\frac{15 - x}{15} \\implies r(x) = \\frac{2}{3}(15 - x)$$",
+              "talk": "先盯紧题干给的是**直径 20 米**，别顺手把半径写成 20！再代两个端点验算：$x=0$ 时 $r=10$（池口），$x=15$ 时 $r=0$（池底），绝对没错。"
+            },
+            {
+              "emoji": "2️⃣",
+              "board": "**列功微元并积分**：薄水层体积 $dV = \\pi r(x)^2\\,dx = \\frac{4\\pi}{9}(15-x)^2\\,dx$，提升高度为 $x$，故\n$$\\begin{aligned} W &= \\int_0^{15} \\rho g\\cdot \\frac{4\\pi}{9}(15-x)^2 x\\,dx \\\\ &\\xlongequal{u = 15-x} \\frac{4\\pi\\rho g}{9}\\int_0^{15} (15-u)u^2\\,du \\\\ &= \\frac{4\\pi\\rho g}{9}\\left[5u^3 - \\frac{u^4}{4}\\right]_0^{15} = \\frac{4\\pi\\rho g}{9}\\cdot \\frac{15^4}{12} = 1875\\pi\\rho g \\end{aligned}$$",
+              "talk": "一个小提速技巧：遇到 $\\int_0^{15} x(15-x)^2 dx$，顺手令 $u=15-x$ 换元，比直接把 $(15-x)^2$ 展开乘进去少算一半大数！最后用质心验算：圆锥总体积 $V=\\frac{1}{3}\\pi\\cdot 10^2\\cdot 15 = 500\\pi$，质心深度 $\\frac{15}{4}$，$500\\pi\\cdot\\frac{15}{4}\\rho g = 1875\\pi\\rho g$，丝毫不差！"
+            }
+          ]
+        },
+        {
+          "type": "exercise",
+          "id": "Q2",
+          "title": "练习 2（独立变式题）：半圆形竖直闸门水压力（作业 28 原型）",
+          "prompt": "一半径为 $R$ 的半圆形闸门垂直放置于水中，其直径边在上且与水面平齐（水的密度为 $\\rho$，重力加速度为 $g$）。求闸门一侧所受水的静压力 $F$。",
+          "comparison": "来源：来自用户材料（作业 28 典型原题改写）。刻意不给草图，请自行建立向下深度轴、写出水平窄条宽度 L(x) 并凑微分积分。",
+          "hints": [
+            "提示 1：取水面中心为原点、竖直向下为 $x$ 轴正方向（$x\\in[0,R]$），由圆方程 $x^2+y^2=R^2$ 得深度 $x$ 处半宽为 $\\sqrt{R^2-x^2}$，故全宽 $L(x)=2\\sqrt{R^2-x^2}$。",
+            "提示 2：列式 $F = \\int_0^R \\rho g x \\cdot 2\\sqrt{R^2-x^2}\\,dx$，把 $2x\\,dx$ 直接凑成 $-d(R^2-x^2)$ 秒算！"
+          ],
+          "solution": [
+            "1. **建系与写宽度**：取直径中点为原点、竖直向下为 $x$ 轴正方向，则水深 $x\\in[0,R]$ 处闸门水平窄条全宽为 $L(x) = 2\\sqrt{R^2 - x^2}$。",
+            "2. **列压力微元并凑微分积分**：\n$$\\begin{aligned} F &= \\int_0^R \\rho g x \\cdot 2\\sqrt{R^2 - x^2}\\,dx \\\\ &= -\\rho g\\int_0^R \\sqrt{R^2 - x^2}\\,d(R^2 - x^2) \\\\ &= \\left[-\\frac{2}{3}\\rho g (R^2 - x^2)^{3/2}\\right]_0^R = \\frac{2}{3}\\rho g R^3 \\end{aligned}$$"
+          ],
+          "solution_diagram": {
+            "title": "半圆形闸门水平窄条宽 L(x) = 2√(R²-x²) 示意图",
+            "caption": "2x dx 恰好凑成 -d(R²-x²)，无需三角代换即可一步积出",
+            "svg": "<svg viewBox=\"0 0 430 200\" width=\"100%\" role=\"img\" aria-label=\"竖直闸门水压力窄条微元示意图\">\n  <defs>\n    <marker id=\"arr-pr\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\">\n      <path d=\"M0,1 L9,5 L0,9 z\" fill=\"var(--muted)\" />\n    </marker>\n  </defs>\n  <rect x=\"4\" y=\"4\" width=\"422\" height=\"192\" rx=\"10\" fill=\"var(--surface)\" stroke=\"var(--border)\" stroke-width=\"1\" />\n  <line x1=\"76\" y1=\"36\" x2=\"248\" y2=\"36\" stroke=\"var(--accent)\" stroke-width=\"2\" />\n  <text x=\"248\" y=\"29\" font-size=\"11\" fill=\"var(--accent)\" text-anchor=\"end\">水面 (x=0)</text>\n  <line x1=\"56\" y1=\"32\" x2=\"56\" y2=\"176\" stroke=\"var(--muted)\" stroke-width=\"1.3\" marker-end=\"url(#arr-pr)\" />\n  <text x=\"46\" y=\"176\" font-size=\"11\" fill=\"var(--muted)\" text-anchor=\"end\">x</text>\n  <path d=\"M 96 36 A 68 68 0 0 0 232 36 Z\" fill=\"var(--surface-soft)\" stroke=\"var(--text)\" stroke-width=\"1.8\" />\n  <rect x=\"108\" y=\"72\" width=\"112\" height=\"12\" fill=\"var(--warn)\" fill-opacity=\"0.32\" stroke=\"var(--warn)\" stroke-width=\"1.4\" />\n  <line x1=\"56\" y1=\"78\" x2=\"108\" y2=\"78\" stroke=\"var(--muted)\" stroke-width=\"1\" stroke-dasharray=\"3 3\" />\n  <text x=\"64\" y=\"74\" font-size=\"11\" fill=\"var(--text)\">水深 x</text>\n  <text x=\"164\" y=\"102\" font-size=\"11\" fill=\"var(--warn)\" text-anchor=\"middle\" font-weight=\"600\">窄条宽 L(x)，厚 dx</text>\n  <rect x=\"266\" y=\"34\" width=\"144\" height=\"132\" rx=\"8\" fill=\"var(--surface-soft)\" stroke=\"var(--border)\" stroke-width=\"1\" />\n  <text x=\"338\" y=\"56\" font-size=\"12\" fill=\"var(--text)\" text-anchor=\"middle\" font-weight=\"700\">水压力微元三步</text>\n  <text x=\"278\" y=\"82\" font-size=\"11\" fill=\"var(--text)\">1. 压强 p = ρg·x</text>\n  <text x=\"278\" y=\"108\" font-size=\"11\" fill=\"var(--text)\">2. 面积 dA = L(x)dx</text>\n  <text x=\"278\" y=\"134\" font-size=\"11\" fill=\"var(--warn)\" font-weight=\"600\">3. 压力 dF = ρgxL(x)dx</text>\n  <text x=\"278\" y=\"156\" font-size=\"10\" fill=\"var(--muted)\">同一水平条水深近似相等</text>\n</svg>",
+            "default_open": true
+          }
+        },
+        {
+          "type": "exercise",
+          "id": "Q3",
+          "title": "练习 3（独立变式题）：圆柱水桶上半桶 vs 下半桶抽水对比",
+          "prompt": "一底面半径 $R = 2\\text{ m}$、高 $H = 6\\text{ m}$ 的圆柱形储水桶初始盛满水（密度 $\\rho$，重力加速度 $g$）。求：(1) 仅将**上半桶水**（水面至深度 $3\\text{ m}$）抽到桶口所做的功 $W_1$；(2) 再将剩余**下半桶水**全部抽到桶口所做的功 $W_2$。",
+          "comparison": "来源：新编题。专练抽水积分上下限与“同水量不同提升高度”的物理直觉。",
+          "hints": [
+            "提示 1：取桶口为 $x=0$ 向下为正，截面积恒为 $A = \\pi R^2 = 4\\pi$，功微元 $dW = 4\\pi\\rho g x\\,dx$。",
+            "提示 2：上半桶积分限为 $[0,3]$，下半桶积分限为 $[3,6]$（抽水出口都是桶口 $x=0$，提升高度均为 $x$）。"
+          ],
+          "solution": [
+            "取桶口为 $x=0$ 向下为正，横截面积 $A = \\pi\\cdot 2^2 = 4\\pi$，薄层做功微元 $dW = 4\\pi\\rho g x\\,dx$。",
+            "(1) **上半桶水**（$x\\in[0,3]$）：\n$$W_1 = \\int_0^3 4\\pi\\rho g x\\,dx = 4\\pi\\rho g\\left[\\frac{x^2}{2}\\right]_0^3 = 18\\pi\\rho g$$",
+            "(2) **下半桶水**（$x\\in[3,6]$）：\n$$W_2 = \\int_3^6 4\\pi\\rho g x\\,dx = 4\\pi\\rho g\\left[\\frac{x^2}{2}\\right]_3^6 = 4\\pi\\rho g\\cdot\\frac{36-9}{2} = 54\\pi\\rho g$$",
+            "**质心检验**：下半桶质心深度 $4.5\\text{ m}$ 恰好是上半桶 $1.5\\text{ m}$ 的 $3$ 倍，故 $W_2 = 3W_1$，无误！"
+          ],
+          "solution_diagram": {
+            "title": "圆柱水桶上下半桶抽水区间与质心对照",
+            "caption": "水量相同但下半桶平均提升高度是上半桶的 3 倍",
+            "svg": "<svg viewBox=\"0 0 450 195\" width=\"100%\" role=\"img\" aria-label=\"圆柱水桶上下半桶抽水深度对照示意图\">\n  <defs>\n    <marker id=\"arr-c3\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\">\n      <path d=\"M0,1 L9,5 L0,9 z\" fill=\"var(--muted)\" />\n    </marker>\n  </defs>\n  <rect x=\"4\" y=\"4\" width=\"442\" height=\"187\" rx=\"10\" fill=\"var(--surface)\" stroke=\"var(--border)\" stroke-width=\"1\" />\n  <line x1=\"60\" y1=\"28\" x2=\"60\" y2=\"174\" stroke=\"var(--muted)\" stroke-width=\"1.3\" marker-end=\"url(#arr-c3)\" />\n  <text x=\"50\" y=\"34\" font-size=\"11\" fill=\"var(--muted)\" text-anchor=\"end\">0</text>\n  <text x=\"50\" y=\"100\" font-size=\"11\" fill=\"var(--muted)\" text-anchor=\"end\">3</text>\n  <text x=\"50\" y=\"164\" font-size=\"11\" fill=\"var(--muted)\" text-anchor=\"end\">6</text>\n  <rect x=\"92\" y=\"32\" width=\"110\" height=\"66\" fill=\"var(--accent)\" fill-opacity=\"0.22\" stroke=\"var(--text)\" stroke-width=\"1.5\" />\n  <rect x=\"92\" y=\"98\" width=\"110\" height=\"66\" fill=\"var(--warn)\" fill-opacity=\"0.22\" stroke=\"var(--text)\" stroke-width=\"1.5\" />\n  <text x=\"147\" y=\"69\" font-size=\"11\" fill=\"var(--accent)\" text-anchor=\"middle\" font-weight=\"600\">上半桶 [0, 3]</text>\n  <text x=\"147\" y=\"135\" font-size=\"11\" fill=\"var(--warn)\" text-anchor=\"middle\" font-weight=\"600\">下半桶 [3, 6]</text>\n  <text x=\"224\" y=\"64\" font-size=\"12\" fill=\"var(--accent)\" font-weight=\"600\">W₁ = ∫₀³ 4πρg x dx = 18πρg</text>\n  <text x=\"224\" y=\"84\" font-size=\"11\" fill=\"var(--muted)\">质心平均提升 1.5 m</text>\n  <text x=\"224\" y=\"130\" font-size=\"12\" fill=\"var(--warn)\" font-weight=\"600\">W₂ = ∫₃⁶ 4πρg x dx = 54πρg</text>\n  <text x=\"224\" y=\"150\" font-size=\"11\" fill=\"var(--muted)\">平均提升 4.5 m（为上半桶 3 倍）</text>\n</svg>",
+            "default_open": true
+          }
+        }
+      ]
+    }
+  ],
+  "mixed_exercises": [
+    {
+      "id": "M1",
+      "type": "exercise",
+      "title": "综合 M1：星形线全长（参数方程弧长 + 四象限对称防绝对值坑）",
+      "prompt": "求星形线 $\\begin{cases} x = a\\cos^3 t \\\\ y = a\\sin^3 t \\end{cases}$（$a > 0$）的全长 $s$。",
+      "comparison": "来源：来自用户材料（华工历年高频经典参数弧长模型改写）。注意检查 sin t·cos t 在 [0, 2π] 上变号的问题。",
+      "hints": [
+        "提示 1：星形线关于 $x$ 轴、$y$ 轴均对称，先只算第一象限 $t\\in[0,\\frac{\\pi}{2}]$ 的弧长再乘 $4$，可避免 $\\sqrt{\\sin^2 t\\cos^2 t} = |\\sin t\\cos t|$ 的分象限讨论。",
+        "提示 2：提取公因式 $9a^2\\sin^2 t\\cos^2 t$ 后，剩下的 $\\cos^2 t + \\sin^2 t = 1$。"
+      ],
+      "solution": [
+        "1. **利用对称性缩限**：星形线关于两坐标轴对称，取第一象限 $t\\in[0,\\frac{\\pi}{2}]$ 乘 $4$。",
+        "2. **计算弧微分**：$x'(t) = -3a\\cos^2 t\\sin t$，$y'(t) = 3a\\sin^2 t\\cos t$，\n$$x'^2 + y'^2 = 9a^2\\sin^2 t\\cos^2 t(\\cos^2 t + \\sin^2 t) = 9a^2\\sin^2 t\\cos^2 t$$",
+        "3. **脱根号并积分**：在 $t\\in[0,\\frac{\\pi}{2}]$ 上 $\\sin t\\cos t \\ge 0$，故\n$$s = 4\\int_0^{\\pi/2} 3a\\sin t\\cos t\\,dt = 12a\\left[\\frac{1}{2}\\sin^2 t\\right]_0^{\\pi/2} = 6a$$"
+      ],
+      "solution_diagram": {
+        "title": "星形线四象限对称取第一象限 [0, π/2]",
+        "caption": "第一象限内 sin t·cos t ≥ 0，直接脱根号积分得 3a/2，乘 4 得全长 6a",
+        "svg": "<svg viewBox=\"0 0 420 190\" width=\"100%\" role=\"img\" aria-label=\"星形线四象限对称弧长示意图\">\n  <defs>\n    <marker id=\"arr-m1\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\">\n      <path d=\"M0,1 L9,5 L0,9 z\" fill=\"var(--muted)\" />\n    </marker>\n  </defs>\n  <rect x=\"4\" y=\"4\" width=\"412\" height=\"182\" rx=\"10\" fill=\"var(--surface)\" stroke=\"var(--border)\" stroke-width=\"1\" />\n  <line x1=\"65\" y1=\"98\" x2=\"275\" y2=\"98\" stroke=\"var(--muted)\" stroke-width=\"1.2\" marker-end=\"url(#arr-m1)\" />\n  <line x1=\"170\" y1=\"174\" x2=\"170\" y2=\"22\" stroke=\"var(--muted)\" stroke-width=\"1.2\" marker-end=\"url(#arr-m1)\" />\n  <path d=\"M 240 98 Q 170 98, 170 30\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"2.8\" />\n  <path d=\"M 170 30 Q 170 98, 100 98 Q 170 98, 170 166 Q 170 98, 240 98\" fill=\"none\" stroke=\"var(--muted)\" stroke-width=\"1.8\" stroke-dasharray=\"4 3\" />\n  <text x=\"246\" y=\"94\" font-size=\"11\" fill=\"var(--text)\">(a, 0)</text>\n  <text x=\"178\" y=\"34\" font-size=\"11\" fill=\"var(--text)\">(0, a)</text>\n  <text x=\"336\" y=\"72\" font-size=\"12\" fill=\"var(--accent)\" text-anchor=\"middle\" font-weight=\"600\">第一象限 t∈[0, π/2]</text>\n  <text x=\"336\" y=\"96\" font-size=\"11\" fill=\"var(--text)\" text-anchor=\"middle\">sin t·cos t ≥ 0 无符号坑</text>\n  <text x=\"336\" y=\"122\" font-size=\"11\" fill=\"var(--warn)\" text-anchor=\"middle\" font-weight=\"600\">全长 = 4 × (3a/2) = 6a</text>\n</svg>",
+        "default_open": true
+      }
+    },
+    {
+      "id": "M2",
+      "type": "exercise",
+      "title": "综合 M2：旋转抛物面容器抽水做功（旋转体截面 × 物理微元联动）",
+      "prompt": "将抛物线 $y = x^2$（$0 \\le y \\le H$）绕 $y$ 轴旋转一周得到一个开口向上的容器，容器内盛满水（密度 $\\rho$，重力加速度 $g$）。求将容器中的水全部抽出到容器口（$y = H$）所做的功 $W$。",
+      "comparison": "来源：新编题（旋转体截面与 5.5 抽水做功融合验收）。注意本题直接沿用向上的 y 轴更顺手，提升高度应写 H - y 而非 y！",
+      "hints": [
+        "提示 1：沿用向上为正的 $y$ 轴（$y\\in[0,H]$），高度 $y$ 处的水平圆截面半径满足 $r^2 = x^2 = y$，故截面积 $A(y) = \\pi y$。",
+        "提示 2：该薄层到容器口 $y=H$ 的提升高度为 $H - y$（代入 $y=H$ 得 $0$、$y=0$ 得 $H$，验算通过！），故 $dW = \\pi\\rho g y(H-y)\\,dy$。"
+      ],
+      "solution": [
+        "1. **求高度 $y$ 处水平截面积**：曲线 $y=x^2$ 绕 $y$ 轴旋转，在高度 $y\\in[0,H]$ 处圆截面半径 $r = \\sqrt{y}$，面积 $A(y) = \\pi r^2 = \\pi y$。",
+        "2. **确定提升高度与功微元**：高度 $y$ 处薄水层体积 $dV = \\pi y\\,dy$，抽到容器口 $y=H$ 的提升高度为 $h(y) = H - y$，故\n$$dW = \\rho g \\cdot \\pi y(H - y)\\,dy$$",
+        "3. **积分计算与质心验算**：\n$$\\begin{aligned} W &= \\pi\\rho g \\int_0^H (Hy - y^2)\\,dy = \\pi\\rho g \\left[\\frac{H}{2}y^2 - \\frac{1}{3}y^3\\right]_0^H \\\\ &= \\frac{1}{6}\\pi\\rho g H^3 \\end{aligned}$$",
+        "（检验：旋转抛物面容积 $V=\\frac{1}{2}\\pi H^2$，质心在 $y=\\frac{2}{3}H$，距桶口 $\\frac{H}{3}$，总功 $=\\rho g V\\cdot\\frac{H}{3}=\\frac{1}{6}\\pi\\rho g H^3$，完全吻合！）"
+      ],
+      "solution_diagram": {
+        "title": "旋转抛物面容器水平薄层与提升高度 H - y",
+        "caption": "向上建 y 轴时务必用 H - y 表示到容器口的提升距离",
+        "svg": "<svg viewBox=\"0 0 430 200\" width=\"100%\" role=\"img\" aria-label=\"抛物面容器抽水微元示意图\">\n  <defs>\n    <marker id=\"arr-m2\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\">\n      <path d=\"M0,1 L9,5 L0,9 z\" fill=\"var(--muted)\" />\n    </marker>\n    <marker id=\"arr-m2u\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\">\n      <path d=\"M0,1 L9,5 L0,9 z\" fill=\"var(--warn)\" />\n    </marker>\n  </defs>\n  <rect x=\"4\" y=\"4\" width=\"422\" height=\"192\" rx=\"10\" fill=\"var(--surface)\" stroke=\"var(--border)\" stroke-width=\"1\" />\n  <line x1=\"65\" y1=\"166\" x2=\"255\" y2=\"166\" stroke=\"var(--muted)\" stroke-width=\"1.2\" marker-end=\"url(#arr-m2)\" />\n  <line x1=\"160\" y1=\"176\" x2=\"160\" y2=\"24\" stroke=\"var(--muted)\" stroke-width=\"1.2\" marker-end=\"url(#arr-m2)\" />\n  <text x=\"150\" y=\"32\" font-size=\"11\" fill=\"var(--muted)\" text-anchor=\"end\">y</text>\n  <path d=\"M 92 42 Q 160 288, 228 42\" fill=\"var(--surface-soft)\" stroke=\"var(--text)\" stroke-width=\"1.8\" />\n  <line x1=\"92\" y1=\"42\" x2=\"228\" y2=\"42\" stroke=\"var(--accent)\" stroke-width=\"1.6\" />\n  <text x=\"234\" y=\"46\" font-size=\"11\" fill=\"var(--accent)\">容器口 y=H</text>\n  <rect x=\"112\" y=\"102\" width=\"96\" height=\"12\" fill=\"var(--accent)\" fill-opacity=\"0.35\" stroke=\"var(--accent)\" stroke-width=\"1.4\" />\n  <line x1=\"160\" y1=\"102\" x2=\"160\" y2=\"48\" stroke=\"var(--warn)\" stroke-width=\"2\" marker-end=\"url(#arr-m2u)\" />\n  <text x=\"168\" y=\"76\" font-size=\"11\" fill=\"var(--warn)\" font-weight=\"600\">提升 H - y</text>\n  <text x=\"292\" y=\"88\" font-size=\"11\" fill=\"var(--text)\">r² = x² = y</text>\n  <text x=\"292\" y=\"112\" font-size=\"11\" fill=\"var(--text)\">dV = πy dy</text>\n  <text x=\"292\" y=\"136\" font-size=\"11\" fill=\"var(--warn)\" font-weight=\"600\">dW = πρg y(H-y) dy</text>\n</svg>",
+        "default_open": true
+      }
+    }
+  ],
+  "review_points": [
+    "【U0 错题焊死】绕 $y$ 轴 + 给 $y=f(x)$ 秒切柱壳 $2\\pi\\int x y\\,dx$；分部积分 $(\\ln^2 x)'=\\frac{2\\ln x}{x}$ 系数 $2$ 别漏；双纽线锁半瓣 $[0,\\frac{\\pi}{4}]$ 乘 $4$，严禁给 $r^2$ 加绝对值。",
+    "【弧长三公式与脱根号】勾股母公式 $ds=\\sqrt{(dx)^2+(dy)^2}$ 派生出直角 $\\sqrt{1+y'^2}\\,dx$、参数 $\\sqrt{x'^2+y'^2}\\,dt$、极坐标 $\\sqrt{r^2+r'^2}\\,d\\theta$；脱根号必先查正负号（优先缩对称正区间），记牢摆线 $8a$、心形线 $8a$、星形线 $6a$。",
+    "【5.5 物理应用双铁律】抽水做功 $dW=\\rho g A(x)h(x)\\,dx$、水压力 $dF=\\rho g x L(x)\\,dx$；写完微元必用池口/池底端点 2 秒验算提升高度 $h(x)$，算完用“总水重 × 质心深度”量级复核。",
+    "【明天进模考预告】做完今天 5 题并核对完毕，五章全部知识点即完成闭环！明天 D017 正式开启 2023–2024-1 微积分 B 卷 120 分钟全真限时模考，今晚可顺手把 D009–D015 错题本里标为“未掌握”的条目过一遍第一步。"
+  ]
+}
