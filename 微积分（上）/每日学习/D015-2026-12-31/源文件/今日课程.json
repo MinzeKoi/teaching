@@ -343,7 +343,7 @@
           ]
         },
         {
-          "type": "同构填步题（新编题）",
+          "type": "exercise",
           "id": "Q1",
           "title": "练习 1：双纽线极坐标面积计算",
           "prompt": "求双纽线 $r^2 = 2a^2\\cos 2\\theta$（$a > 0$）所围成平面图形的总面积 $S$。",
@@ -362,10 +362,11 @@
             "svg": "<svg viewBox=\"0 0 420 185\" width=\"100%\" role=\"img\" aria-label=\"双纽线 r²=2a²cos2θ 四倍对称区域\">\n  <defs>\n    <marker id=\"arr-q1\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\">\n      <path d=\"M0,1 L9,5 L0,9 z\" fill=\"var(--muted)\" />\n    </marker>\n  </defs>\n  <rect x=\"4\" y=\"4\" width=\"412\" height=\"177\" rx=\"10\" fill=\"var(--surface)\" stroke=\"var(--border)\" stroke-width=\"1\" />\n  <line x1=\"40\" y1=\"98\" x2=\"380\" y2=\"98\" stroke=\"var(--muted)\" stroke-width=\"1.3\" marker-end=\"url(#arr-q1)\" />\n  <line x1=\"210\" y1=\"168\" x2=\"210\" y2=\"24\" stroke=\"var(--muted)\" stroke-width=\"1.3\" marker-end=\"url(#arr-q1)\" />\n  <line x1=\"145\" y1=\"163\" x2=\"275\" y2=\"33\" stroke=\"var(--muted)\" stroke-width=\"1.2\" stroke-dasharray=\"4 3\" />\n  <line x1=\"145\" y1=\"33\" x2=\"275\" y2=\"163\" stroke=\"var(--muted)\" stroke-width=\"1.2\" stroke-dasharray=\"4 3\" />\n  <path d=\"M 210 98 C 245 58 320 56 320 98 C 320 140 245 138 210 98 C 175 58 100 56 100 98 C 100 140 175 138 210 98 Z\" fill=\"var(--accent)\" opacity=\"0.14\" stroke=\"var(--accent)\" stroke-width=\"2.2\" />\n  <path d=\"M 210 98 C 245 58 320 56 320 98 L 210 98 Z\" fill=\"var(--warn)\" opacity=\"0.34\" />\n  <text x=\"282\" y=\"42\" font-size=\"11.5\" fill=\"var(--muted)\" text-anchor=\"start\">θ = π/4</text>\n  <text x=\"328\" y=\"94\" font-size=\"11.5\" fill=\"var(--accent)\" text-anchor=\"start\">√2 a</text>\n  <text x=\"268\" y=\"88\" font-size=\"11.5\" fill=\"var(--warn)\" text-anchor=\"middle\" font-weight=\"bold\">¼ 面积</text>\n  <text x=\"210\" y=\"175\" font-size=\"11\" fill=\"var(--muted)\" text-anchor=\"middle\">总面积 S = 4 × ½ ∫₀^(π/4) 2a²cos(2θ) dθ = 2a²</text>\n</svg>",
             "collapsible": true,
             "default_open": true
-          }
+          },
+          "ex_type": "同构填步题（新编题）"
         },
         {
-          "type": "独立变式题（新编题）",
+          "type": "exercise",
           "id": "Q2",
           "title": "练习 2：抛物线与直线围成面积（主动选 Y 型 $dy$）",
           "prompt": "求由抛物线 $y^2 = 2x$ 与直线 $y = x - 4$ 所围成平面图形的面积 $A$。",
@@ -384,7 +385,8 @@
             "svg": "<svg viewBox=\"0 0 420 190\" width=\"100%\" role=\"img\" aria-label=\"抛物线 y²=2x 与直线 y=x-4 围成区域的 Y 型水平微元\">\n  <defs>\n    <marker id=\"arr-q2\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\">\n      <path d=\"M0,1 L9,5 L0,9 z\" fill=\"var(--muted)\" />\n    </marker>\n  </defs>\n  <rect x=\"4\" y=\"4\" width=\"412\" height=\"182\" rx=\"10\" fill=\"var(--surface)\" stroke=\"var(--border)\" stroke-width=\"1\" />\n  <line x1=\"42\" y1=\"122\" x2=\"386\" y2=\"122\" stroke=\"var(--muted)\" stroke-width=\"1.3\" marker-end=\"url(#arr-q2)\" />\n  <line x1=\"78\" y1=\"172\" x2=\"78\" y2=\"22\" stroke=\"var(--muted)\" stroke-width=\"1.3\" marker-end=\"url(#arr-q2)\" />\n  <text x=\"384\" y=\"138\" font-size=\"11.5\" fill=\"var(--muted)\" text-anchor=\"end\">x</text>\n  <text x=\"68\" y=\"30\" font-size=\"11.5\" fill=\"var(--muted)\" text-anchor=\"end\">y</text>\n  <!-- Region between x=y^2/2 and x=y+4 for y in [-2, 4] -->\n  <!-- Map: x_px = 78 + 30*x, y_px = 122 - 22*y -->\n  <!-- (0,0)->(78,122), (2,-2)->(138,166), (8,4)->(318,34) -->\n  <path d=\"M 138 166 Q 78 144 78 122 Q 78 78 318 34 L 138 166 Z\" fill=\"var(--accent)\" opacity=\"0.16\" />\n  <path d=\"M 138 166 Q 78 144 78 122 Q 78 78 318 34\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"2.3\" />\n  <line x1=\"115\" y1=\"183\" x2=\"338\" y2=\"19\" stroke=\"var(--warn)\" stroke-width=\"2.2\" />\n  <!-- Horizontal strip at y=1 -> y_px=100, x_left=0.5->93, x_right=5->228 -->\n  <rect x=\"93\" y=\"96\" width=\"135\" height=\"9\" fill=\"var(--accent)\" opacity=\"0.55\" />\n  <circle cx=\"138\" cy=\"166\" r=\"3.8\" fill=\"var(--text)\" />\n  <circle cx=\"318\" cy=\"34\" r=\"3.8\" fill=\"var(--text)\" />\n  <text x=\"150\" y=\"170\" font-size=\"11.5\" fill=\"var(--text)\" text-anchor=\"start\">(2, -2)</text>\n  <text x=\"326\" y=\"40\" font-size=\"11.5\" fill=\"var(--text)\" text-anchor=\"start\">(8, 4)</text>\n  <text x=\"160\" y=\"91\" font-size=\"11\" fill=\"var(--accent)\" text-anchor=\"middle\" font-weight=\"bold\">宽 = (y + 4) - y²/2</text>\n  <text x=\"275\" y=\"106\" font-size=\"11.5\" fill=\"var(--warn)\" text-anchor=\"start\">x = y + 4</text>\n</svg>",
             "collapsible": true,
             "default_open": true
-          }
+          },
+          "ex_type": "独立变式题（新编题）"
         }
       ]
     },
@@ -602,7 +604,7 @@
           ]
         },
         {
-          "type": "独立变式题（新编题）",
+          "type": "exercise",
           "id": "Q3",
           "title": "练习 3：同一区域分别绕 x 轴（圆盘法）与绕 y 轴（柱壳法）",
           "prompt": "求由曲线 $y = \\ln x$ 与直线 $y = 0$、$x = e$ 所围成的平面图形分别绕 $x$ 轴、绕 $y$ 轴旋转一周所得旋转体的体积 $V_x$ 与 $V_y$。",
@@ -621,7 +623,8 @@
             "svg": "<svg viewBox=\"0 0 420 185\" width=\"100%\" role=\"img\" aria-label=\"y=ln x, y=0, x=e 围成的区域示意图\">\n  <defs>\n    <marker id=\"arr-q3\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\">\n      <path d=\"M0,1 L9,5 L0,9 z\" fill=\"var(--muted)\" />\n    </marker>\n  </defs>\n  <rect x=\"4\" y=\"4\" width=\"412\" height=\"177\" rx=\"10\" fill=\"var(--surface)\" stroke=\"var(--border)\" stroke-width=\"1\" />\n  <line x1=\"40\" y1=\"148\" x2=\"380\" y2=\"148\" stroke=\"var(--muted)\" stroke-width=\"1.3\" marker-end=\"url(#arr-q3)\" />\n  <line x1=\"72\" y1=\"170\" x2=\"72\" y2=\"24\" stroke=\"var(--muted)\" stroke-width=\"1.3\" marker-end=\"url(#arr-q3)\" />\n  <!-- x=1 -> 152, x=e -> 290, y=1 -> 62 -->\n  <path d=\"M 152 148 Q 202 88 290 62 L 290 148 Z\" fill=\"var(--accent)\" opacity=\"0.22\" />\n  <path d=\"M 152 148 Q 202 88 290 62\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"2.4\" />\n  <line x1=\"290\" y1=\"62\" x2=\"290\" y2=\"148\" stroke=\"var(--text)\" stroke-width=\"1.8\" />\n  <rect x=\"218\" y=\"96\" width=\"8\" height=\"52\" fill=\"var(--warn)\" opacity=\"0.6\" />\n  <circle cx=\"152\" cy=\"148\" r=\"3.5\" fill=\"var(--text)\" />\n  <circle cx=\"290\" cy=\"62\" r=\"3.5\" fill=\"var(--accent)\" />\n  <text x=\"152\" y=\"164\" font-size=\"11.5\" fill=\"var(--text)\" text-anchor=\"middle\">1</text>\n  <text x=\"290\" y=\"164\" font-size=\"11.5\" fill=\"var(--text)\" text-anchor=\"middle\">e</text>\n  <text x=\"298\" y=\"64\" font-size=\"11.5\" fill=\"var(--accent)\" text-anchor=\"start\">(e, 1)</text>\n  <text x=\"215\" y=\"42\" font-size=\"11.5\" fill=\"var(--text)\" text-anchor=\"middle\">绕 x 轴：π∫₁ᵉ ln²x dx；绕 y 轴：2π∫₁ᵉ x lnx dx</text>\n</svg>",
             "collapsible": true,
             "default_open": true
-          }
+          },
+          "ex_type": "独立变式题（新编题）"
         }
       ]
     }
