@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="generator" content="Swipe-Review/1.2.0">
+  <meta name="generator" content="Swipe-Review/1.3.0">
   <title>大学物理（下）错题本</title>
   <script>
     (() => {
       try {
-        const pageDefaults = {"theme": null, "palette": "forest", "sound": true, "sound_volume": 100, "idle_remind_min": 0, "idle_remind_sec": 0, "idle_remind_continuous": false, "sound_presets": {"nav": "default", "success": "default", "tap": "default", "idle": "default"}, "math_input_mode": "typst", "show_timer": true, "cloze_default": "hidden"};
+        const pageDefaults = {"theme": null, "palette": "forest", "sound": true, "sound_volume": 100, "idle_remind_min": 0, "idle_remind_sec": 0, "idle_remind_continuous": false, "idle_remind_exercise_mode": "same", "sound_presets": {"nav": "default", "success": "default", "tap": "default", "idle": "default"}, "math_input_mode": "typst", "show_timer": true, "cloze_default": "hidden"};
         const saved = localStorage.getItem('swipe-review:theme');
         const defTheme = pageDefaults && (pageDefaults.theme === 'dark' || pageDefaults.theme === 'light') ? pageDefaults.theme : null;
         const sysTheme = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
@@ -534,6 +534,12 @@ a:hover { border-bottom-color: var(--accent); }
 .eval-btn[data-eval="做错"].active, .redo-opt[data-res="未做对"].active {
   background: var(--warn); border-color: var(--warn); color: var(--on-warn);
 }
+.eval-btn[data-eval="与答案解法不一样/不确定对错"].active {
+  background: #3B6E9C; border-color: #3B6E9C; color: #FFFFFF;
+}
+:root[data-theme="dark"] .eval-btn[data-eval="与答案解法不一样/不确定对错"].active {
+  background: #7CB3E0; border-color: #7CB3E0; color: #0F1A24;
+}
 .btn-primary {
   background: var(--accent); color: var(--on-accent); border-color: var(--accent); font-weight: 600;
 }
@@ -722,6 +728,29 @@ a:hover { border-bottom-color: var(--accent); }
 }
 .cloze-chip[data-revealed="true"] .cloze-inner {
   filter: none; opacity: 1;
+}
+.katex {
+  max-width: 100%;
+}
+:not(.katex-display) > .katex {
+  white-space: normal;
+  overflow-wrap: break-word;
+}
+.katex .base {
+  white-space: nowrap;
+}
+.katex-display {
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  padding: 2px 0;
+}
+.katex-display > .katex {
+  white-space: nowrap;
+}
+.katex-display.is-math-overflow {
+  text-align: left;
 }
 .katex-html {
   isolation: isolate;
@@ -1766,7 +1795,7 @@ th { background: var(--surface-soft); font-weight: 600; }
 
 <section class="toolbar card compact-bar">
   <input id="err-search" class="search-input" type="search" placeholder="筛选错题、考点、错因…" aria-label="筛选错题">
-  <select id="err-type-filter" class="select-input" aria-label="按错因筛选"><option value="ALL">全部错因</option><option value="公式疏漏/未做极限检验">公式疏漏/未做极限检验</option><option value="计算失误">计算失误</option><option value="方法/边界条件失误">方法/边界条件失误</option><option value="概念/方法混淆">概念/方法混淆</option><option value="概念/模型混淆">概念/模型混淆</option><option value="符号/法线方向失误">符号/法线方向失误</option><option value="计算代入失误 + 概念模型混淆">计算代入失误 + 概念模型混淆</option><option value="矢量方向叠加失误">矢量方向叠加失误</option><option value="审题/公式系数混淆">审题/公式系数混淆</option><option value="矢量方向/极性判别翻号">矢量方向/极性判别翻号</option><option value="概念/模型混淆 + 叉乘符号失误">概念/模型混淆 + 叉乘符号失误</option><option value="公式记忆混淆">公式记忆混淆</option><option value="矢量方向/正负号失误">矢量方向/正负号失误</option><option value="物理模型/分段公式误用">物理模型/分段公式误用</option><option value="符号漏项/量纲失误与概念辨析">符号漏项/量纲失误与概念辨析</option><option value="非均匀积分误用均匀公式 + 漏乘 μ₀">非均匀积分误用均匀公式 + 漏乘 μ₀</option><option value="代数化简漏项 + 磁化强度公式与方向混淆">代数化简漏项 + 磁化强度公式与方向混淆</option><option value="公式适用条件误用">公式适用条件误用</option><option value="矢量叉乘速判失误 + 代值算术漏项">矢量叉乘速判失误 + 代值算术漏项</option><option value="电源内部方向表述反号 + 泰勒展开阶数不足 + 定积分残留变量">电源内部方向表述反号 + 泰勒展开阶数不足 + 定积分残留变量</option><option value="物理量混淆（电动势 vs 场强）+ 有效磁通面积越界 + 切向方向判反 + 概念辨析错误">物理量混淆（电动势 vs 场强）+ 有效磁通面积越界 + 切向方向判反 + 概念辨析错误</option><option value="定积分上下限反号 + 楞次定律方向判反 + 概念符号混标">定积分上下限反号 + 楞次定律方向判反 + 概念符号混标</option><option value="面积元/体积元混用与漏乘 + 几何模型审题失误 + 平方比例遗漏">面积元/体积元混用与漏乘 + 几何模型审题失误 + 平方比例遗漏</option><option value="基本物理常数串台 + 常用定积分系数笔误">基本物理常数串台 + 常用定积分系数笔误</option></select>
+  <select id="err-type-filter" class="select-input" aria-label="按错因筛选"><option value="ALL">全部错因</option><option value="公式疏漏/未做极限检验">公式疏漏/未做极限检验</option><option value="计算失误">计算失误</option><option value="方法/边界条件失误">方法/边界条件失误</option><option value="概念/方法混淆">概念/方法混淆</option><option value="概念/模型混淆">概念/模型混淆</option><option value="符号/法线方向失误">符号/法线方向失误</option><option value="计算代入失误 + 概念模型混淆">计算代入失误 + 概念模型混淆</option><option value="矢量方向叠加失误">矢量方向叠加失误</option><option value="审题/公式系数混淆">审题/公式系数混淆</option><option value="矢量方向/极性判别翻号">矢量方向/极性判别翻号</option><option value="概念/模型混淆 + 叉乘符号失误">概念/模型混淆 + 叉乘符号失误</option><option value="公式记忆混淆">公式记忆混淆</option><option value="矢量方向/正负号失误">矢量方向/正负号失误</option><option value="物理模型/分段公式误用">物理模型/分段公式误用</option><option value="符号漏项/量纲失误与概念辨析">符号漏项/量纲失误与概念辨析</option><option value="非均匀积分误用均匀公式 + 漏乘 μ₀">非均匀积分误用均匀公式 + 漏乘 μ₀</option><option value="代数化简漏项 + 磁化强度公式与方向混淆">代数化简漏项 + 磁化强度公式与方向混淆</option><option value="公式适用条件误用">公式适用条件误用</option><option value="矢量叉乘速判失误 + 代值算术漏项">矢量叉乘速判失误 + 代值算术漏项</option><option value="电源内部方向表述反号 + 泰勒展开阶数不足 + 定积分残留变量">电源内部方向表述反号 + 泰勒展开阶数不足 + 定积分残留变量</option><option value="物理量混淆（电动势 vs 场强）+ 有效磁通面积越界 + 切向方向判反 + 概念辨析错误">物理量混淆（电动势 vs 场强）+ 有效磁通面积越界 + 切向方向判反 + 概念辨析错误</option><option value="定积分上下限反号 + 楞次定律方向判反 + 概念符号混标">定积分上下限反号 + 楞次定律方向判反 + 概念符号混标</option><option value="面积元/体积元混用与漏乘 + 几何模型审题失误 + 平方比例遗漏">面积元/体积元混用与漏乘 + 几何模型审题失误 + 平方比例遗漏</option><option value="基本物理常数串台 + 常用定积分系数笔误">基本物理常数串台 + 常用定积分系数笔误</option><option value="公式漏平方与条件串台 + 固有长度参考系判反">公式漏平方与条件串台 + 固有长度参考系判反</option><option value="核心公式符号混写（E₀ vs Eₖ）">核心公式符号混写（E₀ vs Eₖ）</option></select>
   <select id="err-mastery-filter" class="select-input" aria-label="按掌握状态筛选">
     <option value="ALL">全部掌握状态</option>
     <option value="未掌握">未掌握</option>
@@ -1781,7 +1810,7 @@ th { background: var(--surface-soft); font-weight: 600; }
     <button type="button" class="btn-ghost theme-toggle-btn about-toggle-btn" data-about-open aria-haspopup="dialog" aria-controls="about-modal" aria-label="关于 Swipe-Review" title="关于 Swipe-Review"><svg class="sr-brand-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="1.5" y="5.5" width="4" height="13" rx="1.5" fill="var(--surface-soft)" stroke="var(--border)" stroke-width="1.3"/><rect x="18.5" y="5.5" width="4" height="13" rx="1.5" fill="var(--surface-soft)" stroke="var(--border)" stroke-width="1.3"/><rect x="4.5" y="3" width="15" height="18" rx="3.4" fill="var(--surface-elevated)" stroke="var(--accent)" stroke-width="1.8"/><line x1="11.6" y1="6.8" x2="11.6" y2="17.2" stroke="var(--border)" stroke-width="1.1"/><line x1="7.4" y1="8.8" x2="9.9" y2="8.8" stroke="var(--accent)" stroke-width="1.6" stroke-linecap="round"/><rect x="7.2" y="11.6" width="3" height="3.2" rx="1" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="0.9" stroke-dasharray="1.3 1"/><rect x="13.4" y="7.5" width="3.8" height="3.2" rx="1.1" fill="var(--accent-soft)"/><rect x="13.4" y="12.2" width="3.8" height="3.2" rx="1.1" fill="var(--warn-soft)"/></svg></button>
     <button type="button" class="btn-ghost theme-toggle-btn" data-theme-toggle title="切换浅色/深色主题">🌓</button>
   </div>
-  <div class="filter-status-bar"><span class="filter-count" id="err-match-count">显示 25 / 25 条</span></div>
+  <div class="filter-status-bar"><span class="filter-count" id="err-match-count">显示 27 / 27 条</span></div>
 </section>
 <main class="stack" id="err-list"><article class="card err-card" data-err-id="ERR-01" data-type="公式疏漏/未做极限检验" data-sim="false" data-default-mastery="已掌握" data-search="err-01 错题 1：直棒延长线场强微元分母漏写平方（混成电势量纲） 公式疏漏/未做极限检验 k01 连续带电体场强积分 d001 单元 1 独立变式题 v1（2026-12-14） 一根长为 $l$、总电荷为 $q$（$q &gt; 0$）的均匀带电细直棒沿 $x$ 轴放置在 $[0, l]$ 上，求 $x$ 轴延长线上点 $p(l+a, 0)$（$a &gt; 0$）处的电场强度 $\vec{e}$。 取电场微元 $de = \frac{(q/l)\,dx}{4\pi\varepsilon_0 (l+a-x)}$，积分得 $e = \frac{q}{4\pi\varepsilon_0 l}\ln\left(1 + \frac{l}{a}\right)$。 第一步写点电荷场强微元时，分母距离 $(l+a-x)$ 漏掉了平方，写成了 $1/r$ 而非 $1/r^2$，导致后续积出 $\ln$ 形式（实际算成了电势 $u$ 的表达式）。 列微元公式时手快漏平方，且算完后未做 $a \gg l$ 极限检验（2026-12-16 首次复做已彻底改掉漏平方，但积分前多带一个负号导致结果为负，且未补写极限检验，待 2026-12-20 二次复做清零）。 先默念“场强平方反比、电势一次反比”，写下 $de = \frac{dq}{4\pi\varepsilon_0 r^2} = \frac{(q/l)\,dx}{4\pi\varepsilon_0 (l+a-x)^2}$，再积分。 1. 电荷元 $dq = \frac{q}{l}\,dx$，到 $p$ 点距离 $r = l+a-x$，所有微元场强均沿 $+x$ 轴，直接标量积分： $$e = \int_0^l \frac{(q/l)\,dx}{4\pi\varepsilon_0 (l+a-x)^2} = \frac{q}{4\pi\varepsilon_0 l}\left[\frac{1}{l+a-x}\right]_0^l = \frac{q}{4\pi\varepsilon_0 l}\left(\frac{1}{a} - \frac{1}{l+a}\right) = \frac{q}{4\pi\varepsilon_0 a(l+a)}$$ 2. 方向沿 $+x$ 轴。极限检验：$a \gg l$ 时 $e \approx \frac{q}{4\pi\varepsilon_0 a^2}$，与点电荷一致。"><div class="kp-top"><div class="kp-title-wrap"><span class="badge-id">ERR-01</span><span class="pill">公式疏漏/未做极限检验</span><span class="pill pill-subtle">K01 连续带电体场强积分</span><h2>错题 1：直棒延长线场强微元分母漏写平方（混成电势量纲）</h2></div><div class="state-group" role="group" aria-label="掌握状态"><button type="button" class="state-btn" data-mastery="未掌握" aria-pressed="false">未掌握</button><button type="button" class="state-btn" data-mastery="巩固中" aria-pressed="false">巩固中</button><button type="button" class="state-btn" data-mastery="已掌握" aria-pressed="false">已掌握</button></div></div><div class="kp-body"><div class="kv"><span class="k">原题出处</span><div class="v muted">D001 单元 1 独立变式题 V1（2026-12-14）</div></div><div class="kv"><span class="k">原题</span><div class="v"><p>一根长为 <span class="math-tex">$L$</span>、总电荷为 <span class="math-tex">$Q$</span>（<span class="math-tex">$Q &gt; 0$</span>）的均匀带电细直棒沿 <span class="math-tex">$x$</span> 轴放置在 <span class="math-tex">$[0, L]$</span> 上，求 <span class="math-tex">$x$</span> 轴延长线上点 <span class="math-tex">$P(L+a, 0)$</span>（<span class="math-tex">$a &gt; 0$</span>）处的电场强度 <span class="math-tex">$\vec{E}$</span>。</p></div></div><div class="kv"><span class="k">作答原貌</span><div class="v"><p>取电场微元 <span class="math-tex">$dE = \frac{(Q/L)\,dx}{4\pi\varepsilon_0 (L+a-x)}$</span>，积分得 <span class="math-tex">$E = \frac{Q}{4\pi\varepsilon_0 L}\ln\left(1 + \frac{L}{a}\right)$</span>。</p></div></div><div class="kv"><span class="k">具体错步</span><div class="v warn-text"><p>第一步写点电荷场强微元时，分母距离 <span class="math-tex">$(L+a-x)$</span> 漏掉了平方，写成了 <span class="math-tex">$1/r$</span> 而非 <span class="math-tex">$1/r^2$</span>，导致后续积出 <span class="math-tex">$\ln$</span> 形式（实际算成了电势 <span class="math-tex">$U$</span> 的表达式）。</p></div></div><div class="kv"><span class="k">错因分析</span><div class="v"><p>列微元公式时手快漏平方，且算完后未做 <span class="math-tex">$a \gg L$</span> 极限检验（2026-12-16 首次复做已彻底改掉漏平方，但积分前多带一个负号导致结果为负，且未补写极限检验，待 2026-12-20 二次复做清零）。</p></div></div><div class="kv"><span class="k">正确第一步</span><div class="v"><p>先默念“场强平方反比、电势一次反比”，写下 <span class="math-tex">$dE = \frac{dq}{4\pi\varepsilon_0 r^2} = \frac{(Q/L)\,dx}{4\pi\varepsilon_0 (L+a-x)^2}$</span>，再积分。</p></div></div><div class="kv"><span class="k">完整订正</span><div class="v"><ol>
 <li>电荷元 <span class="math-tex">$dq = \frac{Q}{L}\,dx$</span>，到 <span class="math-tex">$P$</span> 点距离 <span class="math-tex">$r = L+a-x$</span>，所有微元场强均沿 <span class="math-tex">$+x$</span> 轴，直接标量积分：</li>
@@ -1798,7 +1827,7 @@ th { background: var(--surface-soft); font-weight: 600; }
       <span class="pill pill-subtle">变式复做</span>
       
     </div>
-    <div class="eval-group" role="group" aria-label="作答自评"><button type="button" class="eval-btn" data-eval="独立做对" aria-pressed="false">独立做对</button><button type="button" class="eval-btn" data-eval="看提示做对" aria-pressed="false">看提示做对</button><button type="button" class="eval-btn" data-eval="提示后无思路" aria-pressed="false">提示后无思路</button><button type="button" class="eval-btn" data-eval="做错" aria-pressed="false">做错</button></div>
+    <div class="eval-group" role="group" aria-label="作答自评"><button type="button" class="eval-btn" data-eval="独立做对" aria-pressed="false">独立做对</button><button type="button" class="eval-btn" data-eval="看提示做对" aria-pressed="false">看提示做对</button><button type="button" class="eval-btn" data-eval="提示后无思路" aria-pressed="false">提示后无思路</button><button type="button" class="eval-btn" data-eval="做错" aria-pressed="false">做错</button><button type="button" class="eval-btn" data-eval="与答案解法不一样/不确定对错" aria-pressed="false">与答案解法不一样/不确定对错</button></div>
   </div>
   <div class="ex-prompt"><p>一根长为 <span class="math-tex">$L$</span> 的细直棒沿 <span class="math-tex">$x$</span> 轴放置在 <span class="math-tex">$[0, L]$</span> 上，电荷线密度非均匀分布为 <span class="math-tex">$\lambda(x) = kx$</span>（<span class="math-tex">$k &gt; 0$</span> 为常数）。求 <span class="math-tex">$x$</span> 轴延长线上点 <span class="math-tex">$P(L+a, 0)$</span>（<span class="math-tex">$a &gt; 0$</span>）处的电场强度大小，并检查量纲是否正确。</p></div>
   
@@ -1823,7 +1852,7 @@ th { background: var(--surface-soft); font-weight: 600; }
     </div>
     <div class="image-answer-placeholder" hidden>
       <div class="image-placeholder-badge">答案在图片上 · ERR-01-再做一题</div>
-      <div class="image-placeholder-hint">本题已留空占位，完成后请随 HTML 截图一并发送本题的手写 / 图片答案。</div>
+      <div class="image-placeholder-hint">本题已留空占位，完成后请随 HTML 截图一并发送本题的手写 / 图片答案；也可以先在纸上标好题号，待全部练习完成后统一拍一张总的照片一并发送。</div>
     </div>
   </div>
   <div class="ex-folds">
@@ -1854,7 +1883,7 @@ th { background: var(--surface-soft); font-weight: 600; }
       <span class="pill pill-subtle">变式复做</span>
       
     </div>
-    <div class="eval-group" role="group" aria-label="作答自评"><button type="button" class="eval-btn" data-eval="独立做对" aria-pressed="false">独立做对</button><button type="button" class="eval-btn" data-eval="看提示做对" aria-pressed="false">看提示做对</button><button type="button" class="eval-btn" data-eval="提示后无思路" aria-pressed="false">提示后无思路</button><button type="button" class="eval-btn" data-eval="做错" aria-pressed="false">做错</button></div>
+    <div class="eval-group" role="group" aria-label="作答自评"><button type="button" class="eval-btn" data-eval="独立做对" aria-pressed="false">独立做对</button><button type="button" class="eval-btn" data-eval="看提示做对" aria-pressed="false">看提示做对</button><button type="button" class="eval-btn" data-eval="提示后无思路" aria-pressed="false">提示后无思路</button><button type="button" class="eval-btn" data-eval="做错" aria-pressed="false">做错</button><button type="button" class="eval-btn" data-eval="与答案解法不一样/不确定对错" aria-pressed="false">与答案解法不一样/不确定对错</button></div>
   </div>
   <div class="ex-prompt"><p>已知某对称带电体轴线上场强表达式为 <span class="math-tex">$E(x) = \frac{Cx}{(R^2 + x^2)^{5/2}}$</span>（<span class="math-tex">$C &gt; 0, R &gt; 0$</span> 为常数，<span class="math-tex">$x &gt; 0$</span>）。请先提取常系数，求 <span class="math-tex">$E(x)$</span> 取得极大值的位置 <span class="math-tex">$x_m$</span>。</p></div>
   
@@ -1879,7 +1908,7 @@ th { background: var(--surface-soft); font-weight: 600; }
     </div>
     <div class="image-answer-placeholder" hidden>
       <div class="image-placeholder-badge">答案在图片上 · ERR-02-再做一题</div>
-      <div class="image-placeholder-hint">本题已留空占位，完成后请随 HTML 截图一并发送本题的手写 / 图片答案。</div>
+      <div class="image-placeholder-hint">本题已留空占位，完成后请随 HTML 截图一并发送本题的手写 / 图片答案；也可以先在纸上标好题号，待全部练习完成后统一拍一张总的照片一并发送。</div>
     </div>
   </div>
   <div class="ex-folds">
@@ -1909,7 +1938,7 @@ th { background: var(--surface-soft); font-weight: 600; }
       <span class="pill pill-subtle">变式复做</span>
       
     </div>
-    <div class="eval-group" role="group" aria-label="作答自评"><button type="button" class="eval-btn" data-eval="独立做对" aria-pressed="false">独立做对</button><button type="button" class="eval-btn" data-eval="看提示做对" aria-pressed="false">看提示做对</button><button type="button" class="eval-btn" data-eval="提示后无思路" aria-pressed="false">提示后无思路</button><button type="button" class="eval-btn" data-eval="做错" aria-pressed="false">做错</button></div>
+    <div class="eval-group" role="group" aria-label="作答自评"><button type="button" class="eval-btn" data-eval="独立做对" aria-pressed="false">独立做对</button><button type="button" class="eval-btn" data-eval="看提示做对" aria-pressed="false">看提示做对</button><button type="button" class="eval-btn" data-eval="提示后无思路" aria-pressed="false">提示后无思路</button><button type="button" class="eval-btn" data-eval="做错" aria-pressed="false">做错</button><button type="button" class="eval-btn" data-eval="与答案解法不一样/不确定对错" aria-pressed="false">与答案解法不一样/不确定对错</button></div>
   </div>
   <div class="ex-prompt"><p>衔接 D002 非均匀球体：半径为 <span class="math-tex">$R$</span> 的绝缘实心球体电荷体密度 <span class="math-tex">$\rho(r) = Ar$</span>（<span class="math-tex">$A&gt;0$</span>），已知球内场强 <span class="math-tex">$E_{\text{内}}(r)=\frac{Ar^2}{4\varepsilon_0}$</span>、球外场强 <span class="math-tex">$E_{\text{外}}(r)=\frac{AR^4}{4\varepsilon_0 r^2}$</span>。取无穷远为电势零点，求球内任一点（<span class="math-tex">$r&lt;R$</span>）的电势 <span class="math-tex">$U(r)$</span> 及比值 <span class="math-tex">$U(0)/U(R)$</span>，并做连续性与负导数检验。</p></div>
   
@@ -1934,7 +1963,7 @@ th { background: var(--surface-soft); font-weight: 600; }
     </div>
     <div class="image-answer-placeholder" hidden>
       <div class="image-placeholder-badge">答案在图片上 · ERR-03-再做一题</div>
-      <div class="image-placeholder-hint">本题已留空占位，完成后请随 HTML 截图一并发送本题的手写 / 图片答案。</div>
+      <div class="image-placeholder-hint">本题已留空占位，完成后请随 HTML 截图一并发送本题的手写 / 图片答案；也可以先在纸上标好题号，待全部练习完成后统一拍一张总的照片一并发送。</div>
     </div>
   </div>
   <div class="ex-folds">
@@ -1959,7 +1988,7 @@ th { background: var(--surface-soft); font-weight: 600; }
       <span class="pill pill-subtle">变式复做</span>
       
     </div>
-    <div class="eval-group" role="group" aria-label="作答自评"><button type="button" class="eval-btn" data-eval="独立做对" aria-pressed="false">独立做对</button><button type="button" class="eval-btn" data-eval="看提示做对" aria-pressed="false">看提示做对</button><button type="button" class="eval-btn" data-eval="提示后无思路" aria-pressed="false">提示后无思路</button><button type="button" class="eval-btn" data-eval="做错" aria-pressed="false">做错</button></div>
+    <div class="eval-group" role="group" aria-label="作答自评"><button type="button" class="eval-btn" data-eval="独立做对" aria-pressed="false">独立做对</button><button type="button" class="eval-btn" data-eval="看提示做对" aria-pressed="false">看提示做对</button><button type="button" class="eval-btn" data-eval="提示后无思路" aria-pressed="false">提示后无思路</button><button type="button" class="eval-btn" data-eval="做错" aria-pressed="false">做错</button><button type="button" class="eval-btn" data-eval="与答案解法不一样/不确定对错" aria-pressed="false">与答案解法不一样/不确定对错</button></div>
   </div>
   <div class="ex-prompt"><p>三块面积均为 <span class="math-tex">$S$</span> 的平行大导体板 <span class="math-tex">$A、B、C$</span> 依次平行放置，间距 <span class="math-tex">$d_{AB}=2d$</span>、<span class="math-tex">$d_{BC}=3d$</span>。<span class="math-tex">$A、C$</span> 两板均接地，中间 <span class="math-tex">$B$</span> 板孤立带总电荷 <span class="math-tex">$+5Q$</span>（<span class="math-tex">$Q&gt;0$</span>）。求：（1）<span class="math-tex">$B$</span> 板左右表面电量 <span class="math-tex">$q_1、q_2$</span>；（2）<span class="math-tex">$B$</span> 板电势 <span class="math-tex">$U_B$</span>。</p></div>
   
@@ -1984,7 +2013,7 @@ th { background: var(--surface-soft); font-weight: 600; }
     </div>
     <div class="image-answer-placeholder" hidden>
       <div class="image-placeholder-badge">答案在图片上 · ERR-04-再做一题</div>
-      <div class="image-placeholder-hint">本题已留空占位，完成后请随 HTML 截图一并发送本题的手写 / 图片答案。</div>
+      <div class="image-placeholder-hint">本题已留空占位，完成后请随 HTML 截图一并发送本题的手写 / 图片答案；也可以先在纸上标好题号，待全部练习完成后统一拍一张总的照片一并发送。</div>
     </div>
   </div>
   <div class="ex-folds">
@@ -2008,7 +2037,7 @@ th { background: var(--surface-soft); font-weight: 600; }
       <span class="pill pill-subtle">变式复做</span>
       
     </div>
-    <div class="eval-group" role="group" aria-label="作答自评"><button type="button" class="eval-btn" data-eval="独立做对" aria-pressed="false">独立做对</button><button type="button" class="eval-btn" data-eval="看提示做对" aria-pressed="false">看提示做对</button><button type="button" class="eval-btn" data-eval="提示后无思路" aria-pressed="false">提示后无思路</button><button type="button" class="eval-btn" data-eval="做错" aria-pressed="false">做错</button></div>
+    <div class="eval-group" role="group" aria-label="作答自评"><button type="button" class="eval-btn" data-eval="独立做对" aria-pressed="false">独立做对</button><button type="button" class="eval-btn" data-eval="看提示做对" aria-pressed="false">看提示做对</button><button type="button" class="eval-btn" data-eval="提示后无思路" aria-pressed="false">提示后无思路</button><button type="button" class="eval-btn" data-eval="做错" aria-pressed="false">做错</button><button type="button" class="eval-btn" data-eval="与答案解法不一样/不确定对错" aria-pressed="false">与答案解法不一样/不确定对错</button></div>
   </div>
   <div class="ex-prompt"><p>两个同心薄导体球壳半径分别为 <span class="math-tex">$R_1=R$</span>、<span class="math-tex">$R_2=2R$</span>。现将内球壳接地，外球壳孤立并带总电荷 <span class="math-tex">$-4Q$</span>（<span class="math-tex">$Q&gt;0$</span>）。求：（1）内球壳电荷 <span class="math-tex">$q_1$</span> 与外球壳外表面电荷 <span class="math-tex">$q_{\text{外}}$</span>；（2）外球壳电势 <span class="math-tex">$U_2$</span>。</p></div>
   
@@ -2033,7 +2062,7 @@ th { background: var(--surface-soft); font-weight: 600; }
     </div>
     <div class="image-answer-placeholder" hidden>
       <div class="image-placeholder-badge">答案在图片上 · ERR-05-再做一题</div>
-      <div class="image-placeholder-hint">本题已留空占位，完成后请随 HTML 截图一并发送本题的手写 / 图片答案。</div>
+      <div class="image-placeholder-hint">本题已留空占位，完成后请随 HTML 截图一并发送本题的手写 / 图片答案；也可以先在纸上标好题号，待全部练习完成后统一拍一张总的照片一并发送。</div>
     </div>
   </div>
   <div class="ex-folds">
@@ -2058,7 +2087,7 @@ th { background: var(--surface-soft); font-weight: 600; }
       <span class="pill pill-subtle">变式复做</span>
       
     </div>
-    <div class="eval-group" role="group" aria-label="作答自评"><button type="button" class="eval-btn" data-eval="独立做对" aria-pressed="false">独立做对</button><button type="button" class="eval-btn" data-eval="看提示做对" aria-pressed="false">看提示做对</button><button type="button" class="eval-btn" data-eval="提示后无思路" aria-pressed="false">提示后无思路</button><button type="button" class="eval-btn" data-eval="做错" aria-pressed="false">做错</button></div>
+    <div class="eval-group" role="group" aria-label="作答自评"><button type="button" class="eval-btn" data-eval="独立做对" aria-pressed="false">独立做对</button><button type="button" class="eval-btn" data-eval="看提示做对" aria-pressed="false">看提示做对</button><button type="button" class="eval-btn" data-eval="提示后无思路" aria-pressed="false">提示后无思路</button><button type="button" class="eval-btn" data-eval="做错" aria-pressed="false">做错</button><button type="button" class="eval-btn" data-eval="与答案解法不一样/不确定对错" aria-pressed="false">与答案解法不一样/不确定对错</button></div>
   </div>
   <div class="ex-prompt"><p>半径为 <span class="math-tex">$R_1$</span> 的导体球带自由电荷 <span class="math-tex">$+Q$</span>，球外紧贴两层同心均匀电介质球壳：内层（<span class="math-tex">$R_1 &lt; r &lt; R_2$</span>）相对介电常数 <span class="math-tex">$\varepsilon_{r1} = 2$</span>，外层（<span class="math-tex">$R_2 &lt; r &lt; R_3$</span>）相对介电常数 <span class="math-tex">$\varepsilon_{r2} = 5$</span>。求交界面 <span class="math-tex">$r = R_2$</span> 处的 <span class="math-tex">$\sigma'_{1\text{外}}$</span>、<span class="math-tex">$\sigma'_{2\text{内}}$</span> 与净极化电荷面密度 <span class="math-tex">$\sigma'_{\text{净}}$</span>，并判断其正负。</p></div>
   
@@ -2083,7 +2112,7 @@ th { background: var(--surface-soft); font-weight: 600; }
     </div>
     <div class="image-answer-placeholder" hidden>
       <div class="image-placeholder-badge">答案在图片上 · ERR-06-再做一题</div>
-      <div class="image-placeholder-hint">本题已留空占位，完成后请随 HTML 截图一并发送本题的手写 / 图片答案。</div>
+      <div class="image-placeholder-hint">本题已留空占位，完成后请随 HTML 截图一并发送本题的手写 / 图片答案；也可以先在纸上标好题号，待全部练习完成后统一拍一张总的照片一并发送。</div>
     </div>
   </div>
   <div class="ex-folds">
@@ -2107,7 +2136,7 @@ th { background: var(--surface-soft); font-weight: 600; }
       <span class="pill pill-subtle">变式复做</span>
       
     </div>
-    <div class="eval-group" role="group" aria-label="作答自评"><button type="button" class="eval-btn" data-eval="独立做对" aria-pressed="false">独立做对</button><button type="button" class="eval-btn" data-eval="看提示做对" aria-pressed="false">看提示做对</button><button type="button" class="eval-btn" data-eval="提示后无思路" aria-pressed="false">提示后无思路</button><button type="button" class="eval-btn" data-eval="做错" aria-pressed="false">做错</button></div>
+    <div class="eval-group" role="group" aria-label="作答自评"><button type="button" class="eval-btn" data-eval="独立做对" aria-pressed="false">独立做对</button><button type="button" class="eval-btn" data-eval="看提示做对" aria-pressed="false">看提示做对</button><button type="button" class="eval-btn" data-eval="提示后无思路" aria-pressed="false">提示后无思路</button><button type="button" class="eval-btn" data-eval="做错" aria-pressed="false">做错</button><button type="button" class="eval-btn" data-eval="与答案解法不一样/不确定对错" aria-pressed="false">与答案解法不一样/不确定对错</button></div>
   </div>
   <div class="ex-prompt"><p>面积为 <span class="math-tex">$S$</span>、间距为 <span class="math-tex">$d$</span> 的平行板电容器带固定自由电荷 <span class="math-tex">$\pm Q$</span>，板间紧贴填满两层不同均匀电介质：厚 <span class="math-tex">$d_1$</span> 的 <span class="math-tex">$\varepsilon_{r1}$</span> 与厚 <span class="math-tex">$d_2$</span>（<span class="math-tex">$d_1 + d_2 = d$</span>）的 <span class="math-tex">$\varepsilon_{r2}$</span>。求两层中的 <span class="math-tex">$D_1, D_2, E_1, E_2$</span> 及电容 <span class="math-tex">$C = Q/U$</span>。</p></div>
   
@@ -2132,7 +2161,7 @@ th { background: var(--surface-soft); font-weight: 600; }
     </div>
     <div class="image-answer-placeholder" hidden>
       <div class="image-placeholder-badge">答案在图片上 · ERR-07-再做一题</div>
-      <div class="image-placeholder-hint">本题已留空占位，完成后请随 HTML 截图一并发送本题的手写 / 图片答案。</div>
+      <div class="image-placeholder-hint">本题已留空占位，完成后请随 HTML 截图一并发送本题的手写 / 图片答案；也可以先在纸上标好题号，待全部练习完成后统一拍一张总的照片一并发送。</div>
     </div>
   </div>
   <div class="ex-folds">
@@ -2155,7 +2184,7 @@ th { background: var(--surface-soft); font-weight: 600; }
       <span class="pill pill-subtle">变式复做</span>
       
     </div>
-    <div class="eval-group" role="group" aria-label="作答自评"><button type="button" class="eval-btn" data-eval="独立做对" aria-pressed="false">独立做对</button><button type="button" class="eval-btn" data-eval="看提示做对" aria-pressed="false">看提示做对</button><button type="button" class="eval-btn" data-eval="提示后无思路" aria-pressed="false">提示后无思路</button><button type="button" class="eval-btn" data-eval="做错" aria-pressed="false">做错</button></div>
+    <div class="eval-group" role="group" aria-label="作答自评"><button type="button" class="eval-btn" data-eval="独立做对" aria-pressed="false">独立做对</button><button type="button" class="eval-btn" data-eval="看提示做对" aria-pressed="false">看提示做对</button><button type="button" class="eval-btn" data-eval="提示后无思路" aria-pressed="false">提示后无思路</button><button type="button" class="eval-btn" data-eval="做错" aria-pressed="false">做错</button><button type="button" class="eval-btn" data-eval="与答案解法不一样/不确定对错" aria-pressed="false">与答案解法不一样/不确定对错</button></div>
   </div>
   <div class="ex-prompt"><p>一个均匀带电绝缘球层（体密度 <span class="math-tex">$\rho &gt; 0$</span>，内半径 <span class="math-tex">$R$</span>，外半径 <span class="math-tex">$2R$</span>，无穷远电势为零）。（1）直接分段积分求空腔内电势 <span class="math-tex">$U_0$</span>，并用 <span class="math-tex">$R_1=R_2$</span> 退化检验；（2）在空腔内同心放入半径为 <span class="math-tex">$R/2$</span> 的接地导体球，求导体球上感应的净电荷 <span class="math-tex">$q_{\text{感}}$</span>。</p></div>
   
@@ -2180,7 +2209,7 @@ th { background: var(--surface-soft); font-weight: 600; }
     </div>
     <div class="image-answer-placeholder" hidden>
       <div class="image-placeholder-badge">答案在图片上 · ERR-08-再做一题</div>
-      <div class="image-placeholder-hint">本题已留空占位，完成后请随 HTML 截图一并发送本题的手写 / 图片答案。</div>
+      <div class="image-placeholder-hint">本题已留空占位，完成后请随 HTML 截图一并发送本题的手写 / 图片答案；也可以先在纸上标好题号，待全部练习完成后统一拍一张总的照片一并发送。</div>
     </div>
   </div>
   <div class="ex-folds">
@@ -2203,7 +2232,7 @@ th { background: var(--surface-soft); font-weight: 600; }
       <span class="pill pill-subtle">变式复做</span>
       
     </div>
-    <div class="eval-group" role="group" aria-label="作答自评"><button type="button" class="eval-btn" data-eval="独立做对" aria-pressed="false">独立做对</button><button type="button" class="eval-btn" data-eval="看提示做对" aria-pressed="false">看提示做对</button><button type="button" class="eval-btn" data-eval="提示后无思路" aria-pressed="false">提示后无思路</button><button type="button" class="eval-btn" data-eval="做错" aria-pressed="false">做错</button></div>
+    <div class="eval-group" role="group" aria-label="作答自评"><button type="button" class="eval-btn" data-eval="独立做对" aria-pressed="false">独立做对</button><button type="button" class="eval-btn" data-eval="看提示做对" aria-pressed="false">看提示做对</button><button type="button" class="eval-btn" data-eval="提示后无思路" aria-pressed="false">提示后无思路</button><button type="button" class="eval-btn" data-eval="做错" aria-pressed="false">做错</button><button type="button" class="eval-btn" data-eval="与答案解法不一样/不确定对错" aria-pressed="false">与答案解法不一样/不确定对错</button></div>
   </div>
   <div class="ex-prompt"><p>两根相互垂直的半无限长直导线在原点 <span class="math-tex">$O$</span> 处平滑相连：电流 <span class="math-tex">$I$</span> 沿 <span class="math-tex">$+x$</span> 从 <span class="math-tex">$-\infty$</span> 流至 <span class="math-tex">$O$</span>（段 1），再沿 <span class="math-tex">$-y$</span> 从 <span class="math-tex">$O$</span> 流至 <span class="math-tex">$-\infty$</span>（段 2）。求第四象限点 <span class="math-tex">$Q(a, -a)$</span>（<span class="math-tex">$a&gt;0$</span>）处的合磁感应强度 <span class="math-tex">$\vec{B}$</span> 的大小与方向。</p></div>
   
@@ -2228,7 +2257,7 @@ th { background: var(--surface-soft); font-weight: 600; }
     </div>
     <div class="image-answer-placeholder" hidden>
       <div class="image-placeholder-badge">答案在图片上 · ERR-09-再做一题</div>
-      <div class="image-placeholder-hint">本题已留空占位，完成后请随 HTML 截图一并发送本题的手写 / 图片答案。</div>
+      <div class="image-placeholder-hint">本题已留空占位，完成后请随 HTML 截图一并发送本题的手写 / 图片答案；也可以先在纸上标好题号，待全部练习完成后统一拍一张总的照片一并发送。</div>
     </div>
   </div>
   <div class="ex-folds">
@@ -2251,7 +2280,7 @@ th { background: var(--surface-soft); font-weight: 600; }
       <span class="pill pill-subtle">变式复做</span>
       
     </div>
-    <div class="eval-group" role="group" aria-label="作答自评"><button type="button" class="eval-btn" data-eval="独立做对" aria-pressed="false">独立做对</button><button type="button" class="eval-btn" data-eval="看提示做对" aria-pressed="false">看提示做对</button><button type="button" class="eval-btn" data-eval="提示后无思路" aria-pressed="false">提示后无思路</button><button type="button" class="eval-btn" data-eval="做错" aria-pressed="false">做错</button></div>
+    <div class="eval-group" role="group" aria-label="作答自评"><button type="button" class="eval-btn" data-eval="独立做对" aria-pressed="false">独立做对</button><button type="button" class="eval-btn" data-eval="看提示做对" aria-pressed="false">看提示做对</button><button type="button" class="eval-btn" data-eval="提示后无思路" aria-pressed="false">提示后无思路</button><button type="button" class="eval-btn" data-eval="做错" aria-pressed="false">做错</button><button type="button" class="eval-btn" data-eval="与答案解法不一样/不确定对错" aria-pressed="false">与答案解法不一样/不确定对错</button></div>
   </div>
   <div class="ex-prompt"><p>半径为 <span class="math-tex">$R$</span> 的完整圆环位于 <span class="math-tex">$yz$</span> 平面、圆心在原点 <span class="math-tex">$O$</span>，从 <span class="math-tex">$+x$</span> 方向看通逆时针电流 <span class="math-tex">$I$</span>；另有一根<strong>无限长</strong>直导线沿直线 <span class="math-tex">$y=0, z=R$</span> 平行于 <span class="math-tex">$x$</span> 轴放置，通沿 <span class="math-tex">$+x$</span> 方向的相同电流 <span class="math-tex">$I$</span>。求原点 <span class="math-tex">$O$</span> 处的合磁感应强度矢量 <span class="math-tex">$\vec{B}$</span> 与大小 <span class="math-tex">$B$</span>。</p></div>
   
@@ -2276,7 +2305,7 @@ th { background: var(--surface-soft); font-weight: 600; }
     </div>
     <div class="image-answer-placeholder" hidden>
       <div class="image-placeholder-badge">答案在图片上 · ERR-10-再做一题</div>
-      <div class="image-placeholder-hint">本题已留空占位，完成后请随 HTML 截图一并发送本题的手写 / 图片答案。</div>
+      <div class="image-placeholder-hint">本题已留空占位，完成后请随 HTML 截图一并发送本题的手写 / 图片答案；也可以先在纸上标好题号，待全部练习完成后统一拍一张总的照片一并发送。</div>
     </div>
   </div>
   <div class="ex-folds">
@@ -2300,7 +2329,7 @@ th { background: var(--surface-soft); font-weight: 600; }
       <span class="pill pill-subtle">变式复做</span>
       
     </div>
-    <div class="eval-group" role="group" aria-label="作答自评"><button type="button" class="eval-btn" data-eval="独立做对" aria-pressed="false">独立做对</button><button type="button" class="eval-btn" data-eval="看提示做对" aria-pressed="false">看提示做对</button><button type="button" class="eval-btn" data-eval="提示后无思路" aria-pressed="false">提示后无思路</button><button type="button" class="eval-btn" data-eval="做错" aria-pressed="false">做错</button></div>
+    <div class="eval-group" role="group" aria-label="作答自评"><button type="button" class="eval-btn" data-eval="独立做对" aria-pressed="false">独立做对</button><button type="button" class="eval-btn" data-eval="看提示做对" aria-pressed="false">看提示做对</button><button type="button" class="eval-btn" data-eval="提示后无思路" aria-pressed="false">提示后无思路</button><button type="button" class="eval-btn" data-eval="做错" aria-pressed="false">做错</button><button type="button" class="eval-btn" data-eval="与答案解法不一样/不确定对错" aria-pressed="false">与答案解法不一样/不确定对错</button></div>
   </div>
   <div class="ex-prompt"><p>一块长方体半导体薄片沿 <span class="math-tex">$+y$</span> 方向通有稳恒电流 <span class="math-tex">$I$</span>，置于沿 <span class="math-tex">$+z$</span> 方向（垂直纸面向外 <span class="math-tex">$\odot$</span>）的匀强磁场 <span class="math-tex">$\vec{B}$</span> 中。若实验测得左边缘（<span class="math-tex">$-x$</span> 侧）电势高于右边缘（<span class="math-tex">$+x$</span> 侧），判断该半导体是 P 型还是 N 型，并写出载流子偏转方向。</p></div>
   
@@ -2325,7 +2354,7 @@ th { background: var(--surface-soft); font-weight: 600; }
     </div>
     <div class="image-answer-placeholder" hidden>
       <div class="image-placeholder-badge">答案在图片上 · ERR-11-再做一题</div>
-      <div class="image-placeholder-hint">本题已留空占位，完成后请随 HTML 截图一并发送本题的手写 / 图片答案。</div>
+      <div class="image-placeholder-hint">本题已留空占位，完成后请随 HTML 截图一并发送本题的手写 / 图片答案；也可以先在纸上标好题号，待全部练习完成后统一拍一张总的照片一并发送。</div>
     </div>
   </div>
   <div class="ex-folds">
@@ -2349,7 +2378,7 @@ th { background: var(--surface-soft); font-weight: 600; }
       <span class="pill pill-subtle">变式复做</span>
       
     </div>
-    <div class="eval-group" role="group" aria-label="作答自评"><button type="button" class="eval-btn" data-eval="独立做对" aria-pressed="false">独立做对</button><button type="button" class="eval-btn" data-eval="看提示做对" aria-pressed="false">看提示做对</button><button type="button" class="eval-btn" data-eval="提示后无思路" aria-pressed="false">提示后无思路</button><button type="button" class="eval-btn" data-eval="做错" aria-pressed="false">做错</button></div>
+    <div class="eval-group" role="group" aria-label="作答自评"><button type="button" class="eval-btn" data-eval="独立做对" aria-pressed="false">独立做对</button><button type="button" class="eval-btn" data-eval="看提示做对" aria-pressed="false">看提示做对</button><button type="button" class="eval-btn" data-eval="提示后无思路" aria-pressed="false">提示后无思路</button><button type="button" class="eval-btn" data-eval="做错" aria-pressed="false">做错</button><button type="button" class="eval-btn" data-eval="与答案解法不一样/不确定对错" aria-pressed="false">与答案解法不一样/不确定对错</button></div>
   </div>
   <div class="ex-prompt"><p>无限长直导线通沿 <span class="math-tex">$+y$</span> 方向的稳恒电流 <span class="math-tex">$I_1$</span>，在其右侧 <span class="math-tex">$xy$</span> 平面内放一长 <span class="math-tex">$L$</span>、与 <span class="math-tex">$+y$</span> 轴成 <span class="math-tex">$45^\circ$</span> 角的直导线 <span class="math-tex">$ab$</span>（近端 <span class="math-tex">$a$</span> 距 <span class="math-tex">$I_1$</span> 为 <span class="math-tex">$d$</span>，远端 <span class="math-tex">$b$</span> 在 <span class="math-tex">$a$</span> 右上方），通从 <span class="math-tex">$a$</span> 到 <span class="math-tex">$b$</span> 的电流 <span class="math-tex">$I_2$</span>。求 <span class="math-tex">$ab$</span> 所受安培力的大小与方向。</p></div>
   
@@ -2374,7 +2403,7 @@ th { background: var(--surface-soft); font-weight: 600; }
     </div>
     <div class="image-answer-placeholder" hidden>
       <div class="image-placeholder-badge">答案在图片上 · ERR-12-再做一题</div>
-      <div class="image-placeholder-hint">本题已留空占位，完成后请随 HTML 截图一并发送本题的手写 / 图片答案。</div>
+      <div class="image-placeholder-hint">本题已留空占位，完成后请随 HTML 截图一并发送本题的手写 / 图片答案；也可以先在纸上标好题号，待全部练习完成后统一拍一张总的照片一并发送。</div>
     </div>
   </div>
   <div class="ex-folds">
@@ -2397,7 +2426,7 @@ th { background: var(--surface-soft); font-weight: 600; }
       <span class="pill pill-subtle">变式复做</span>
       
     </div>
-    <div class="eval-group" role="group" aria-label="作答自评"><button type="button" class="eval-btn" data-eval="独立做对" aria-pressed="false">独立做对</button><button type="button" class="eval-btn" data-eval="看提示做对" aria-pressed="false">看提示做对</button><button type="button" class="eval-btn" data-eval="提示后无思路" aria-pressed="false">提示后无思路</button><button type="button" class="eval-btn" data-eval="做错" aria-pressed="false">做错</button></div>
+    <div class="eval-group" role="group" aria-label="作答自评"><button type="button" class="eval-btn" data-eval="独立做对" aria-pressed="false">独立做对</button><button type="button" class="eval-btn" data-eval="看提示做对" aria-pressed="false">看提示做对</button><button type="button" class="eval-btn" data-eval="提示后无思路" aria-pressed="false">提示后无思路</button><button type="button" class="eval-btn" data-eval="做错" aria-pressed="false">做错</button><button type="button" class="eval-btn" data-eval="与答案解法不一样/不确定对错" aria-pressed="false">与答案解法不一样/不确定对错</button></div>
   </div>
   <div class="ex-prompt"><p>匝数 <span class="math-tex">$N = 50$</span>、面积 <span class="math-tex">$S = 0.02\,\text{m}^2$</span> 的圆形线圈通恒定电流 <span class="math-tex">$I = 3.0\,\text{A}$</span>，置于 <span class="math-tex">$B = 0.50\,\text{T}$</span> 匀强磁场中。求：(1) 线圈的磁矩大小 <span class="math-tex">$p_m$</span>；(2) 线圈平面与 <span class="math-tex">$\vec{B}$</span> 成 <span class="math-tex">$30^\circ$</span> 角时的磁力矩大小 <span class="math-tex">$M$</span>。</p></div>
   
@@ -2422,7 +2451,7 @@ th { background: var(--surface-soft); font-weight: 600; }
     </div>
     <div class="image-answer-placeholder" hidden>
       <div class="image-placeholder-badge">答案在图片上 · ERR-13-再做一题</div>
-      <div class="image-placeholder-hint">本题已留空占位，完成后请随 HTML 截图一并发送本题的手写 / 图片答案。</div>
+      <div class="image-placeholder-hint">本题已留空占位，完成后请随 HTML 截图一并发送本题的手写 / 图片答案；也可以先在纸上标好题号，待全部练习完成后统一拍一张总的照片一并发送。</div>
     </div>
   </div>
   <div class="ex-folds">
@@ -2446,7 +2475,7 @@ th { background: var(--surface-soft); font-weight: 600; }
       <span class="pill pill-subtle">变式复做</span>
       
     </div>
-    <div class="eval-group" role="group" aria-label="作答自评"><button type="button" class="eval-btn" data-eval="独立做对" aria-pressed="false">独立做对</button><button type="button" class="eval-btn" data-eval="看提示做对" aria-pressed="false">看提示做对</button><button type="button" class="eval-btn" data-eval="提示后无思路" aria-pressed="false">提示后无思路</button><button type="button" class="eval-btn" data-eval="做错" aria-pressed="false">做错</button></div>
+    <div class="eval-group" role="group" aria-label="作答自评"><button type="button" class="eval-btn" data-eval="独立做对" aria-pressed="false">独立做对</button><button type="button" class="eval-btn" data-eval="看提示做对" aria-pressed="false">看提示做对</button><button type="button" class="eval-btn" data-eval="提示后无思路" aria-pressed="false">提示后无思路</button><button type="button" class="eval-btn" data-eval="做错" aria-pressed="false">做错</button><button type="button" class="eval-btn" data-eval="与答案解法不一样/不确定对错" aria-pressed="false">与答案解法不一样/不确定对错</button></div>
   </div>
   <div class="ex-prompt"><p>无限长直导线通向下的电流 <span class="math-tex">$I_1$</span>，其右侧共面放一单匝矩形线圈（高 <span class="math-tex">$b$</span>、宽 <span class="math-tex">$a$</span>，近边距 <span class="math-tex">$d$</span>），通有逆时针恒定电流 <span class="math-tex">$I_2$</span>（即近边电流与 <span class="math-tex">$I_1$</span> 同向向下）。(1) 判断线圈所受合安培力方向；(2) 若将线圈平行靠近长直导线移至近边距 <span class="math-tex">$d/2$</span>，磁力做正功还是负功？写出做功表达式。</p></div>
   
@@ -2471,7 +2500,7 @@ th { background: var(--surface-soft); font-weight: 600; }
     </div>
     <div class="image-answer-placeholder" hidden>
       <div class="image-placeholder-badge">答案在图片上 · ERR-14-再做一题</div>
-      <div class="image-placeholder-hint">本题已留空占位，完成后请随 HTML 截图一并发送本题的手写 / 图片答案。</div>
+      <div class="image-placeholder-hint">本题已留空占位，完成后请随 HTML 截图一并发送本题的手写 / 图片答案；也可以先在纸上标好题号，待全部练习完成后统一拍一张总的照片一并发送。</div>
     </div>
   </div>
   <div class="ex-folds">
@@ -2495,7 +2524,7 @@ th { background: var(--surface-soft); font-weight: 600; }
       <span class="pill pill-subtle">变式复做</span>
       
     </div>
-    <div class="eval-group" role="group" aria-label="作答自评"><button type="button" class="eval-btn" data-eval="独立做对" aria-pressed="false">独立做对</button><button type="button" class="eval-btn" data-eval="看提示做对" aria-pressed="false">看提示做对</button><button type="button" class="eval-btn" data-eval="提示后无思路" aria-pressed="false">提示后无思路</button><button type="button" class="eval-btn" data-eval="做错" aria-pressed="false">做错</button></div>
+    <div class="eval-group" role="group" aria-label="作答自评"><button type="button" class="eval-btn" data-eval="独立做对" aria-pressed="false">独立做对</button><button type="button" class="eval-btn" data-eval="看提示做对" aria-pressed="false">看提示做对</button><button type="button" class="eval-btn" data-eval="提示后无思路" aria-pressed="false">提示后无思路</button><button type="button" class="eval-btn" data-eval="做错" aria-pressed="false">做错</button><button type="button" class="eval-btn" data-eval="与答案解法不一样/不确定对错" aria-pressed="false">与答案解法不一样/不确定对错</button></div>
   </div>
   <div class="ex-prompt"><p>环形铁芯密绕 <span class="math-tex">$N = 500$</span> 匝，铁芯平均长度 <span class="math-tex">$l_{\text{铁}} = 0.50\,\text{m}$</span>、<span class="math-tex">$\mu_r = 500$</span>，切出宽 <span class="math-tex">$d = 1.0\,\text{mm}$</span> 的窄空气隙（忽略漏磁）。若通入电流 <span class="math-tex">$I = 1.0\,\text{A}$</span>，求：(1) 气隙中的磁感应强度 <span class="math-tex">$B$</span>；(2) 铁芯与气隙各自消耗的磁压降占比。</p></div>
   
@@ -2520,7 +2549,7 @@ th { background: var(--surface-soft); font-weight: 600; }
     </div>
     <div class="image-answer-placeholder" hidden>
       <div class="image-placeholder-badge">答案在图片上 · ERR-15-再做一题</div>
-      <div class="image-placeholder-hint">本题已留空占位，完成后请随 HTML 截图一并发送本题的手写 / 图片答案。</div>
+      <div class="image-placeholder-hint">本题已留空占位，完成后请随 HTML 截图一并发送本题的手写 / 图片答案；也可以先在纸上标好题号，待全部练习完成后统一拍一张总的照片一并发送。</div>
     </div>
   </div>
   <div class="ex-folds">
@@ -2545,7 +2574,7 @@ th { background: var(--surface-soft); font-weight: 600; }
       <span class="pill pill-subtle">变式复做</span>
       
     </div>
-    <div class="eval-group" role="group" aria-label="作答自评"><button type="button" class="eval-btn" data-eval="独立做对" aria-pressed="false">独立做对</button><button type="button" class="eval-btn" data-eval="看提示做对" aria-pressed="false">看提示做对</button><button type="button" class="eval-btn" data-eval="提示后无思路" aria-pressed="false">提示后无思路</button><button type="button" class="eval-btn" data-eval="做错" aria-pressed="false">做错</button></div>
+    <div class="eval-group" role="group" aria-label="作答自评"><button type="button" class="eval-btn" data-eval="独立做对" aria-pressed="false">独立做对</button><button type="button" class="eval-btn" data-eval="看提示做对" aria-pressed="false">看提示做对</button><button type="button" class="eval-btn" data-eval="提示后无思路" aria-pressed="false">提示后无思路</button><button type="button" class="eval-btn" data-eval="做错" aria-pressed="false">做错</button><button type="button" class="eval-btn" data-eval="与答案解法不一样/不确定对错" aria-pressed="false">与答案解法不一样/不确定对错</button></div>
   </div>
   <div class="ex-prompt"><p>一细长密绕螺绕环平均周长为 <span class="math-tex">$l$</span>、总匝数 <span class="math-tex">$N$</span>、电流 <span class="math-tex">$I$</span>，其中 <span class="math-tex">$3/4$</span> 周长填满相对磁导率 <span class="math-tex">$\mu_{r1}$</span> 的铁芯，其余 <span class="math-tex">$1/4$</span> 周长填满相对磁导率 <span class="math-tex">$\mu_{r2}$</span> 的介质（忽略漏磁）。求：(1) 两段介质的共同磁感应强度 <span class="math-tex">$B$</span>；(2) 两段中的 <span class="math-tex">$H_1, H_2$</span>，并用量纲检查结果。</p></div>
   
@@ -2570,7 +2599,7 @@ th { background: var(--surface-soft); font-weight: 600; }
     </div>
     <div class="image-answer-placeholder" hidden>
       <div class="image-placeholder-badge">答案在图片上 · ERR-16-再做一题</div>
-      <div class="image-placeholder-hint">本题已留空占位，完成后请随 HTML 截图一并发送本题的手写 / 图片答案。</div>
+      <div class="image-placeholder-hint">本题已留空占位，完成后请随 HTML 截图一并发送本题的手写 / 图片答案；也可以先在纸上标好题号，待全部练习完成后统一拍一张总的照片一并发送。</div>
     </div>
   </div>
   <div class="ex-folds">
@@ -2594,7 +2623,7 @@ th { background: var(--surface-soft); font-weight: 600; }
       <span class="pill pill-subtle">变式复做</span>
       
     </div>
-    <div class="eval-group" role="group" aria-label="作答自评"><button type="button" class="eval-btn" data-eval="独立做对" aria-pressed="false">独立做对</button><button type="button" class="eval-btn" data-eval="看提示做对" aria-pressed="false">看提示做对</button><button type="button" class="eval-btn" data-eval="提示后无思路" aria-pressed="false">提示后无思路</button><button type="button" class="eval-btn" data-eval="做错" aria-pressed="false">做错</button></div>
+    <div class="eval-group" role="group" aria-label="作答自评"><button type="button" class="eval-btn" data-eval="独立做对" aria-pressed="false">独立做对</button><button type="button" class="eval-btn" data-eval="看提示做对" aria-pressed="false">看提示做对</button><button type="button" class="eval-btn" data-eval="提示后无思路" aria-pressed="false">提示后无思路</button><button type="button" class="eval-btn" data-eval="做错" aria-pressed="false">做错</button><button type="button" class="eval-btn" data-eval="与答案解法不一样/不确定对错" aria-pressed="false">与答案解法不一样/不确定对错</button></div>
   </div>
   <div class="ex-prompt"><p>长直圆柱导体半径为 <span class="math-tex">$R$</span>，电流密度 <span class="math-tex">$j(r)=kr^2$</span>，求柱内 <span class="math-tex">$r&lt;R$</span> 与柱外 <span class="math-tex">$r&gt;R$</span> 的磁感应强度 <span class="math-tex">$B(r)$</span>。</p></div>
   
@@ -2619,7 +2648,7 @@ th { background: var(--surface-soft); font-weight: 600; }
     </div>
     <div class="image-answer-placeholder" hidden>
       <div class="image-placeholder-badge">答案在图片上 · ERR-17-再做一题</div>
-      <div class="image-placeholder-hint">本题已留空占位，完成后请随 HTML 截图一并发送本题的手写 / 图片答案。</div>
+      <div class="image-placeholder-hint">本题已留空占位，完成后请随 HTML 截图一并发送本题的手写 / 图片答案；也可以先在纸上标好题号，待全部练习完成后统一拍一张总的照片一并发送。</div>
     </div>
   </div>
   <div class="ex-folds">
@@ -2642,7 +2671,7 @@ th { background: var(--surface-soft); font-weight: 600; }
       <span class="pill pill-subtle">变式复做</span>
       
     </div>
-    <div class="eval-group" role="group" aria-label="作答自评"><button type="button" class="eval-btn" data-eval="独立做对" aria-pressed="false">独立做对</button><button type="button" class="eval-btn" data-eval="看提示做对" aria-pressed="false">看提示做对</button><button type="button" class="eval-btn" data-eval="提示后无思路" aria-pressed="false">提示后无思路</button><button type="button" class="eval-btn" data-eval="做错" aria-pressed="false">做错</button></div>
+    <div class="eval-group" role="group" aria-label="作答自评"><button type="button" class="eval-btn" data-eval="独立做对" aria-pressed="false">独立做对</button><button type="button" class="eval-btn" data-eval="看提示做对" aria-pressed="false">看提示做对</button><button type="button" class="eval-btn" data-eval="提示后无思路" aria-pressed="false">提示后无思路</button><button type="button" class="eval-btn" data-eval="做错" aria-pressed="false">做错</button><button type="button" class="eval-btn" data-eval="与答案解法不一样/不确定对错" aria-pressed="false">与答案解法不一样/不确定对错</button></div>
   </div>
   <div class="ex-prompt"><p>长直圆柱导体半径 <span class="math-tex">$R_1$</span> 通 <span class="math-tex">$+z$</span> 方向电流 <span class="math-tex">$I$</span>，外包一层内径 <span class="math-tex">$R_1$</span>、外径 <span class="math-tex">$R_2$</span> 的均匀磁介质（<span class="math-tex">$\mu_r=5$</span>）。求介质内外表面的磁化面电流密度 <span class="math-tex">$i'_1,i'_2$</span>（含方向）及总磁化电流 <span class="math-tex">$I'_1,I'_2$</span>。</p></div>
   
@@ -2667,7 +2696,7 @@ th { background: var(--surface-soft); font-weight: 600; }
     </div>
     <div class="image-answer-placeholder" hidden>
       <div class="image-placeholder-badge">答案在图片上 · ERR-18-再做一题</div>
-      <div class="image-placeholder-hint">本题已留空占位，完成后请随 HTML 截图一并发送本题的手写 / 图片答案。</div>
+      <div class="image-placeholder-hint">本题已留空占位，完成后请随 HTML 截图一并发送本题的手写 / 图片答案；也可以先在纸上标好题号，待全部练习完成后统一拍一张总的照片一并发送。</div>
     </div>
   </div>
   <div class="ex-folds">
@@ -2690,7 +2719,7 @@ th { background: var(--surface-soft); font-weight: 600; }
       <span class="pill pill-subtle">变式复做</span>
       
     </div>
-    <div class="eval-group" role="group" aria-label="作答自评"><button type="button" class="eval-btn" data-eval="独立做对" aria-pressed="false">独立做对</button><button type="button" class="eval-btn" data-eval="看提示做对" aria-pressed="false">看提示做对</button><button type="button" class="eval-btn" data-eval="提示后无思路" aria-pressed="false">提示后无思路</button><button type="button" class="eval-btn" data-eval="做错" aria-pressed="false">做错</button></div>
+    <div class="eval-group" role="group" aria-label="作答自评"><button type="button" class="eval-btn" data-eval="独立做对" aria-pressed="false">独立做对</button><button type="button" class="eval-btn" data-eval="看提示做对" aria-pressed="false">看提示做对</button><button type="button" class="eval-btn" data-eval="提示后无思路" aria-pressed="false">提示后无思路</button><button type="button" class="eval-btn" data-eval="做错" aria-pressed="false">做错</button><button type="button" class="eval-btn" data-eval="与答案解法不一样/不确定对错" aria-pressed="false">与答案解法不一样/不确定对错</button></div>
   </div>
   <div class="ex-prompt"><p>长为 <span class="math-tex">$L$</span> 的金属棒在垂直纸面向里的匀强磁场 <span class="math-tex">$B$</span> 中，绕距 <span class="math-tex">$A$</span> 端 <span class="math-tex">$\frac{L}{3}$</span> 处的转轴 <span class="math-tex">$O$</span> 以角速度 <span class="math-tex">$\omega$</span> 逆时针匀速转动，求棒两端开路电压 <span class="math-tex">$U_A - U_B$</span>（含正负号）。</p></div>
   
@@ -2715,7 +2744,7 @@ th { background: var(--surface-soft); font-weight: 600; }
     </div>
     <div class="image-answer-placeholder" hidden>
       <div class="image-placeholder-badge">答案在图片上 · ERR-19-再做一题</div>
-      <div class="image-placeholder-hint">本题已留空占位，完成后请随 HTML 截图一并发送本题的手写 / 图片答案。</div>
+      <div class="image-placeholder-hint">本题已留空占位，完成后请随 HTML 截图一并发送本题的手写 / 图片答案；也可以先在纸上标好题号，待全部练习完成后统一拍一张总的照片一并发送。</div>
     </div>
   </div>
   <div class="ex-folds">
@@ -2738,7 +2767,7 @@ th { background: var(--surface-soft); font-weight: 600; }
       <span class="pill pill-subtle">变式复做</span>
       
     </div>
-    <div class="eval-group" role="group" aria-label="作答自评"><button type="button" class="eval-btn" data-eval="独立做对" aria-pressed="false">独立做对</button><button type="button" class="eval-btn" data-eval="看提示做对" aria-pressed="false">看提示做对</button><button type="button" class="eval-btn" data-eval="提示后无思路" aria-pressed="false">提示后无思路</button><button type="button" class="eval-btn" data-eval="做错" aria-pressed="false">做错</button></div>
+    <div class="eval-group" role="group" aria-label="作答自评"><button type="button" class="eval-btn" data-eval="独立做对" aria-pressed="false">独立做对</button><button type="button" class="eval-btn" data-eval="看提示做对" aria-pressed="false">看提示做对</button><button type="button" class="eval-btn" data-eval="提示后无思路" aria-pressed="false">提示后无思路</button><button type="button" class="eval-btn" data-eval="做错" aria-pressed="false">做错</button><button type="button" class="eval-btn" data-eval="与答案解法不一样/不确定对错" aria-pressed="false">与答案解法不一样/不确定对错</button></div>
   </div>
   <div class="ex-prompt"><p>匀强磁场 <span class="math-tex">$B=0.40\,\text{T}$</span> 垂直纸面<strong>向外</strong>，半径 <span class="math-tex">$R=0.25\,\text{m}$</span> 的半圆弧金属丝 <span class="math-tex">$ACB$</span> 绕端点 <span class="math-tex">$A$</span> 以 <span class="math-tex">$\omega=8.0\,\text{rad/s}$</span> 逆时针匀速转动。求开路电压 <span class="math-tex">$U_A - U_B$</span>（明确正负号）。</p></div>
   
@@ -2763,7 +2792,7 @@ th { background: var(--surface-soft); font-weight: 600; }
     </div>
     <div class="image-answer-placeholder" hidden>
       <div class="image-placeholder-badge">答案在图片上 · ERR-20-再做一题</div>
-      <div class="image-placeholder-hint">本题已留空占位，完成后请随 HTML 截图一并发送本题的手写 / 图片答案。</div>
+      <div class="image-placeholder-hint">本题已留空占位，完成后请随 HTML 截图一并发送本题的手写 / 图片答案；也可以先在纸上标好题号，待全部练习完成后统一拍一张总的照片一并发送。</div>
     </div>
   </div>
   <div class="ex-folds">
@@ -2787,7 +2816,7 @@ th { background: var(--surface-soft); font-weight: 600; }
       <span class="pill pill-subtle">变式复做</span>
       
     </div>
-    <div class="eval-group" role="group" aria-label="作答自评"><button type="button" class="eval-btn" data-eval="独立做对" aria-pressed="false">独立做对</button><button type="button" class="eval-btn" data-eval="看提示做对" aria-pressed="false">看提示做对</button><button type="button" class="eval-btn" data-eval="提示后无思路" aria-pressed="false">提示后无思路</button><button type="button" class="eval-btn" data-eval="做错" aria-pressed="false">做错</button></div>
+    <div class="eval-group" role="group" aria-label="作答自评"><button type="button" class="eval-btn" data-eval="独立做对" aria-pressed="false">独立做对</button><button type="button" class="eval-btn" data-eval="看提示做对" aria-pressed="false">看提示做对</button><button type="button" class="eval-btn" data-eval="提示后无思路" aria-pressed="false">提示后无思路</button><button type="button" class="eval-btn" data-eval="做错" aria-pressed="false">做错</button><button type="button" class="eval-btn" data-eval="与答案解法不一样/不确定对错" aria-pressed="false">与答案解法不一样/不确定对错</button></div>
   </div>
   <div class="ex-prompt"><p>已知某非均匀场动生电动势结果为 <span class="math-tex">$\mathcal{E}_{AB} = -\frac{\mu_0 I v}{2\pi}\ln\frac{d+L}{d}$</span>，请写出：（1）电动势实际方向（<span class="math-tex">$A\to B$</span> 还是 <span class="math-tex">$B\to A$</span>）及 <span class="math-tex">$U_A - U_B$</span> 的正负号；（2）对 <span class="math-tex">$f(d) = L - d\ln\left(1+\frac{L}{d}\right)$</span> 求 <span class="math-tex">$d\gg L$</span> 时的主项。</p></div>
   
@@ -2812,7 +2841,7 @@ th { background: var(--surface-soft); font-weight: 600; }
     </div>
     <div class="image-answer-placeholder" hidden>
       <div class="image-placeholder-badge">答案在图片上 · ERR-21-再做一题</div>
-      <div class="image-placeholder-hint">本题已留空占位，完成后请随 HTML 截图一并发送本题的手写 / 图片答案。</div>
+      <div class="image-placeholder-hint">本题已留空占位，完成后请随 HTML 截图一并发送本题的手写 / 图片答案；也可以先在纸上标好题号，待全部练习完成后统一拍一张总的照片一并发送。</div>
     </div>
   </div>
   <div class="ex-folds">
@@ -2836,7 +2865,7 @@ th { background: var(--surface-soft); font-weight: 600; }
       <span class="pill pill-subtle">变式复做</span>
       
     </div>
-    <div class="eval-group" role="group" aria-label="作答自评"><button type="button" class="eval-btn" data-eval="独立做对" aria-pressed="false">独立做对</button><button type="button" class="eval-btn" data-eval="看提示做对" aria-pressed="false">看提示做对</button><button type="button" class="eval-btn" data-eval="提示后无思路" aria-pressed="false">提示后无思路</button><button type="button" class="eval-btn" data-eval="做错" aria-pressed="false">做错</button></div>
+    <div class="eval-group" role="group" aria-label="作答自评"><button type="button" class="eval-btn" data-eval="独立做对" aria-pressed="false">独立做对</button><button type="button" class="eval-btn" data-eval="看提示做对" aria-pressed="false">看提示做对</button><button type="button" class="eval-btn" data-eval="提示后无思路" aria-pressed="false">提示后无思路</button><button type="button" class="eval-btn" data-eval="做错" aria-pressed="false">做错</button><button type="button" class="eval-btn" data-eval="与答案解法不一样/不确定对错" aria-pressed="false">与答案解法不一样/不确定对错</button></div>
   </div>
   <div class="ex-prompt"><p>半径 <span class="math-tex">$R=0.20\,\text{m}$</span> 的圆柱形磁场垂直纸面<strong>向外</strong>且均匀减弱（<span class="math-tex">$\left|\frac{dB}{dt}\right|=3.0\,\text{T/s}$</span>）。（1）求 <span class="math-tex">$r_1=0.10\,\text{m}$</span> 和 <span class="math-tex">$r_2=0.40\,\text{m}$</span> 处的涡旋电场强度大小与方向；（2）若水平金属棒 <span class="math-tex">$MN$</span>（<span class="math-tex">$M$</span> 左 <span class="math-tex">$N$</span> 右）与磁场<strong>上边界</strong>相切，判断棒中感生电动势方向及哪端电势高。</p></div>
   
@@ -2861,7 +2890,7 @@ th { background: var(--surface-soft); font-weight: 600; }
     </div>
     <div class="image-answer-placeholder" hidden>
       <div class="image-placeholder-badge">答案在图片上 · ERR-22-再做一题</div>
-      <div class="image-placeholder-hint">本题已留空占位，完成后请随 HTML 截图一并发送本题的手写 / 图片答案。</div>
+      <div class="image-placeholder-hint">本题已留空占位，完成后请随 HTML 截图一并发送本题的手写 / 图片答案；也可以先在纸上标好题号，待全部练习完成后统一拍一张总的照片一并发送。</div>
     </div>
   </div>
   <div class="ex-folds">
@@ -2886,7 +2915,7 @@ th { background: var(--surface-soft); font-weight: 600; }
       <span class="pill pill-subtle">变式复做</span>
       
     </div>
-    <div class="eval-group" role="group" aria-label="作答自评"><button type="button" class="eval-btn" data-eval="独立做对" aria-pressed="false">独立做对</button><button type="button" class="eval-btn" data-eval="看提示做对" aria-pressed="false">看提示做对</button><button type="button" class="eval-btn" data-eval="提示后无思路" aria-pressed="false">提示后无思路</button><button type="button" class="eval-btn" data-eval="做错" aria-pressed="false">做错</button></div>
+    <div class="eval-group" role="group" aria-label="作答自评"><button type="button" class="eval-btn" data-eval="独立做对" aria-pressed="false">独立做对</button><button type="button" class="eval-btn" data-eval="看提示做对" aria-pressed="false">看提示做对</button><button type="button" class="eval-btn" data-eval="提示后无思路" aria-pressed="false">提示后无思路</button><button type="button" class="eval-btn" data-eval="做错" aria-pressed="false">做错</button><button type="button" class="eval-btn" data-eval="与答案解法不一样/不确定对错" aria-pressed="false">与答案解法不一样/不确定对错</button></div>
   </div>
   <div class="ex-prompt"><p>长直导线通有向上<strong>衰减</strong>电流 <span class="math-tex">$I(t)=I_0-kt$</span>（<span class="math-tex">$k&gt;0$</span>），右侧共面矩形线框宽 <span class="math-tex">$b$</span>、高 <span class="math-tex">$h$</span>，正以恒速 <span class="math-tex">$v$</span> 向<strong>左</strong>靠近导线（<span class="math-tex">$d(t)=d_0-vt$</span>）。写出 <span class="math-tex">$\Phi_m(t)$</span> 并直接求全导数，拆出感生项与动生项，分别指出绕向（顺/逆时针）。</p></div>
   
@@ -2911,7 +2940,7 @@ th { background: var(--surface-soft); font-weight: 600; }
     </div>
     <div class="image-answer-placeholder" hidden>
       <div class="image-placeholder-badge">答案在图片上 · ERR-23-再做一题</div>
-      <div class="image-placeholder-hint">本题已留空占位，完成后请随 HTML 截图一并发送本题的手写 / 图片答案。</div>
+      <div class="image-placeholder-hint">本题已留空占位，完成后请随 HTML 截图一并发送本题的手写 / 图片答案；也可以先在纸上标好题号，待全部练习完成后统一拍一张总的照片一并发送。</div>
     </div>
   </div>
   <div class="ex-folds">
@@ -2922,12 +2951,12 @@ th { background: var(--surface-soft); font-weight: 600; }
 </ol></div></details>
   </div>
 </article>
-</article><article class="card err-card" data-err-id="ERR-24" data-type="面积元/体积元混用与漏乘 + 几何模型审题失误 + 平方比例遗漏" data-sim="false" data-default-mastery="未掌握" data-search="err-24 错题 24：磁通面积元 ds 与磁能体积元 dv 混用/漏乘、同轴间隙误当厚外管及 l∝n² 遗漏（d017 e1 / e3 / m2(3) / qc5） 面积元/体积元混用与漏乘 + 几何模型审题失误 + 平方比例遗漏 k15 自感系数 l 与磁场能量 d017 练习 e1 / e3 / m2(3) &amp; qc5（2026-12-30） （1）e1：薄圆筒外导体同轴电缆（内径 $r_1$、外径 $r_2$，间隙充 $\mu_r$ 绝缘介质），求单位长度外自感 $l_0$；（2）e3 &amp; m2(3)：用磁能密度 $w_m(r)=\frac{b^2}{2\mu}$ 积分求矩形螺绕环总磁能 $w_m$ 与同轴电缆间隙单位长度磁能 $w_{m,\text{隙}}$；（3）qc5：螺线管 $i\to 2i, n\to 2n$ 时 $l$ 变几倍？ （1）e1 误把绝缘间隙当成厚外导体写出 $h(r)=\frac{1}{2\pi r}[i-\frac{r^2-r_1^2}{r_2^2-r_1^2}i]$，且磁通面积元误写为 $d\phi=b(r)\cdot 2\pi r\,dr$；（2）e3 与 m2(3) 算对 $w_m(r)$（e3 还先写对了 $dv=2\pi r h\,dr$），但列积分式时均漏乘 $2\pi r h$（或 $2\pi r$），直接对 $\frac{1}{r^2}\,dr$ 积分得到 $\frac{1}{r_1}-\frac{1}{r_2}$；（3）qc5 选 2 倍。 ① 同轴电缆间隙是绝缘介质无电流，故 $h(r)=\frac{i}{2\pi r}$；② 磁通量穿过的是 纵剖面矩形 （面积元 $ds=l\,dr$，不乘 $2\pi r$），而磁能密度积分是对 同心薄圆筒壳空间 积分（体积元 $dv=2\pi r l\,dr$ 或 $2\pi r h\,dr$，必须乘 $2\pi r$）；③ $l=\mu_0 n^2 s l$ 与 $i$ 无关、正比于 $n^2$。 混淆磁通纵剖面 $ds$ 与能量三维薄壳 $dv$ 的几何意义；列积分式时直接把 $w_m$ 后接 $dr$ 丢掉已写出的 $dv$ 因子，且算完未做量纲核对（漏乘 $2\pi r h$ 会导致 $w_m$ 缺少面积量纲、$l$ 缺少长度量纲）。 ① 写积分前大声区分： 算磁通切纵面窄条 $ds=l\,dr$（无 $2\pi r$），算磁能切薄圆筒壳 $dv=2\pi r l\,dr$（必有 $2\pi r$） ；② 看到 $b\propto 1/r$ 时，磁通与磁能积分结果 永远长成 $\ln\frac{r_2}{r_1}$ ，只要算出 $\frac{1}{r_1}-\frac{1}{r_2}$ 立刻警报拉响：漏乘 $r$ 了！ 1. e1：间隙 $r_1&lt;r&lt;r_2$ 内 $b(r)=\frac{\mu_0\mu_r i}{2\pi r}$，取纵剖面窄条 $ds=l\,dr$，得 $\phi_m=\int_{r_1}^{r_2}\frac{\mu_0\mu_r i}{2\pi r}l\,dr=\frac{\mu_0\mu_r i l}{2\pi}\ln\frac{r_2}{r_1}$，故 $l_0=\frac{\phi_m}{il}=\frac{\mu_0\mu_r}{2\pi}\ln\frac{r_2}{r_1}$。 2. e3：$w_m=\int_{r_1}^{r_2} w_m(r)\cdot 2\pi r h\,dr=\int_{r_1}^{r_2}\frac{\mu_0\mu_r n^2 i^2}{8\pi^2 r^2}\cdot 2\pi r h\,dr=\frac{\mu_0\mu_r n^2 i^2 h}{4\pi}\ln\frac{r_2}{r_1}$，反推 $l=\frac{2w_m}{i^2}=\frac{\mu_0\mu_r n^2 h}{2\pi}\ln\frac{r_2}{r_1}$。 3. m2(3)：取 $l=1$，体积元 $dv=2\pi r\,dr$，$w_{m,\text{隙}}=\int_{r_1}^{r_2}\frac{\mu_0\mu_r i^2}{8\pi^2 r^2}\cdot 2\pi r\,dr=\frac{\mu_0\mu_r i^2}{4\pi}\ln\frac{r_2}{r_1}$。 4. qc5：$l=\mu_0 n^2 s l$，$n$ 翻倍 $\implies l$ 变为 $4$ 倍（与 $i$ 无关）。"><div class="kp-top"><div class="kp-title-wrap"><span class="badge-id">ERR-24</span><span class="pill">面积元/体积元混用与漏乘 + 几何模型审题失误 + 平方比例遗漏</span><span class="pill pill-subtle">K15 自感系数 L 与磁场能量</span><h2>错题 24：磁通面积元 dS 与磁能体积元 dV 混用/漏乘、同轴间隙误当厚外管及 L∝n² 遗漏（D017 E1 / E3 / M2(3) / QC5）</h2></div><div class="state-group" role="group" aria-label="掌握状态"><button type="button" class="state-btn" data-mastery="未掌握" aria-pressed="false">未掌握</button><button type="button" class="state-btn" data-mastery="巩固中" aria-pressed="false">巩固中</button><button type="button" class="state-btn" data-mastery="已掌握" aria-pressed="false">已掌握</button></div></div><div class="kp-body"><div class="kv"><span class="k">原题出处</span><div class="v muted">D017 练习 E1 / E3 / M2(3) &amp; QC5（2026-12-30）</div></div><div class="kv"><span class="k">原题</span><div class="v"><p>（1）E1：薄圆筒外导体同轴电缆（内径 <span class="math-tex">$R_1$</span>、外径 <span class="math-tex">$R_2$</span>，间隙充 <span class="math-tex">$\mu_r$</span> 绝缘介质），求单位长度外自感 <span class="math-tex">$L_0$</span>；（2）E3 &amp; M2(3)：用磁能密度 <span class="math-tex">$w_m(r)=\frac{B^2}{2\mu}$</span> 积分求矩形螺绕环总磁能 <span class="math-tex">$W_m$</span> 与同轴电缆间隙单位长度磁能 <span class="math-tex">$W_{m,\text{隙}}$</span>；（3）QC5：螺线管 <span class="math-tex">$I\to 2I, n\to 2n$</span> 时 <span class="math-tex">$L$</span> 变几倍？</p></div></div><div class="kv"><span class="k">作答原貌</span><div class="v"><p>（1）E1 误把绝缘间隙当成厚外导体写出 <span class="math-tex">$H(r)=\frac{1}{2\pi r}[I-\frac{r^2-R_1^2}{R_2^2-R_1^2}I]$</span>，且磁通面积元误写为 <span class="math-tex">$d\Phi=B(r)\cdot 2\pi r\,dr$</span>；（2）E3 与 M2(3) 算对 <span class="math-tex">$w_m(r)$</span>（E3 还先写对了 <span class="math-tex">$dV=2\pi r h\,dr$</span>），但列积分式时均漏乘 <span class="math-tex">$2\pi r h$</span>（或 <span class="math-tex">$2\pi r$</span>），直接对 <span class="math-tex">$\frac{1}{r^2}\,dr$</span> 积分得到 <span class="math-tex">$\frac{1}{R_1}-\frac{1}{R_2}$</span>；（3）QC5 选 2 倍。</p></div></div><div class="kv"><span class="k">具体错步</span><div class="v warn-text"><p>① 同轴电缆间隙是绝缘介质无电流，故 <span class="math-tex">$H(r)=\frac{I}{2\pi r}$</span>；② 磁通量穿过的是<strong>纵剖面矩形</strong>（面积元 <span class="math-tex">$dS=l\,dr$</span>，不乘 <span class="math-tex">$2\pi r$</span>），而磁能密度积分是对<strong>同心薄圆筒壳空间</strong>积分（体积元 <span class="math-tex">$dV=2\pi r l\,dr$</span> 或 <span class="math-tex">$2\pi r h\,dr$</span>，必须乘 <span class="math-tex">$2\pi r$</span>）；③ <span class="math-tex">$L=\mu_0 n^2 S l$</span> 与 <span class="math-tex">$I$</span> 无关、正比于 <span class="math-tex">$n^2$</span>。</p></div></div><div class="kv"><span class="k">错因分析</span><div class="v"><p>混淆磁通纵剖面 <span class="math-tex">$dS$</span> 与能量三维薄壳 <span class="math-tex">$dV$</span> 的几何意义；列积分式时直接把 <span class="math-tex">$w_m$</span> 后接 <span class="math-tex">$dr$</span> 丢掉已写出的 <span class="math-tex">$dV$</span> 因子，且算完未做量纲核对（漏乘 <span class="math-tex">$2\pi r h$</span> 会导致 <span class="math-tex">$W_m$</span> 缺少面积量纲、<span class="math-tex">$L$</span> 缺少长度量纲）。</p></div></div><div class="kv"><span class="k">正确第一步</span><div class="v"><p>① 写积分前大声区分：<strong>算磁通切纵面窄条 <span class="math-tex">$dS=l\,dr$</span>（无 <span class="math-tex">$2\pi r$</span>），算磁能切薄圆筒壳 <span class="math-tex">$dV=2\pi r l\,dr$</span>（必有 <span class="math-tex">$2\pi r$</span>）</strong>；② 看到 <span class="math-tex">$B\propto 1/r$</span> 时，磁通与磁能积分结果<strong>永远长成 <span class="math-tex">$\ln\frac{R_2}{R_1}$</span></strong>，只要算出 <span class="math-tex">$\frac{1}{R_1}-\frac{1}{R_2}$</span> 立刻警报拉响：漏乘 <span class="math-tex">$r$</span> 了！</p></div></div><div class="kv"><span class="k">完整订正</span><div class="v"><ol>
+</article><article class="card err-card" data-err-id="ERR-24" data-type="面积元/体积元混用与漏乘 + 几何模型审题失误 + 平方比例遗漏" data-sim="false" data-default-mastery="未掌握" data-search="err-24 错题 24：磁通面积元 ds 与磁能体积元 dv 混用/漏乘、同轴间隙误当厚外管及 l∝n² 遗漏（d017 e1 / e3 / m2(3) / qc5） 面积元/体积元混用与漏乘 + 几何模型审题失误 + 平方比例遗漏 k15 自感系数 l 与磁场能量 d017 练习 e1 / e3 / m2(3) &amp; qc5（2026-12-30） （1）e1：薄圆筒外导体同轴电缆（内径 $r_1$、外径 $r_2$，间隙充 $\mu_r$ 绝缘介质），求单位长度外自感 $l_0$；（2）e3 &amp; m2(3)：用磁能密度 $w_m(r)=\frac{b^2}{2\mu}$ 积分求矩形螺绕环总磁能 $w_m$ 与同轴电缆间隙单位长度磁能 $w_{m,\text{隙}}$；（3）qc5：螺线管 $i\to 2i, n\to 2n$ 时 $l$ 变几倍？ （1）e1 误把绝缘间隙当成厚外导体写出 $h(r)=\frac{1}{2\pi r}[i-\frac{r^2-r_1^2}{r_2^2-r_1^2}i]$，且磁通面积元误写为 $d\phi=b(r)\cdot 2\pi r\,dr$；（2）e3 与 m2(3) 算对 $w_m(r)$（e3 还先写对了 $dv=2\pi r h\,dr$），但列积分式时均漏乘 $2\pi r h$（或 $2\pi r$），直接对 $\frac{1}{r^2}\,dr$ 积分得到 $\frac{1}{r_1}-\frac{1}{r_2}$；（3）qc5 选 2 倍。；【d018 m2 复验】已成功将 $dv=2\pi r h\,dr$ 乘入积分式（漏乘 $dv$ 已改正），但 $w_m(r)$ 分母漏 $\pi^2$ 写成 $8\pi r^2$，代入积分又把 $r^2$ 抄成 $r$，约分后误得 $w_m=\frac{1}{4}\mu n^2 i^2 h(r_2-r_1)$。 ① 同轴电缆间隙是绝缘介质无电流，故 $h(r)=\frac{i}{2\pi r}$；② 磁通量穿过的是 纵剖面矩形 （面积元 $ds=l\,dr$，不乘 $2\pi r$），而磁能密度积分是对 同心薄圆筒壳空间 积分（体积元 $dv=2\pi r l\,dr$ 或 $2\pi r h\,dr$，必须乘 $2\pi r$）；③ $l=\mu_0 n^2 s l$ 与 $i$ 无关、正比于 $n^2$。 混淆磁通纵剖面 $ds$ 与能量三维薄壳 $dv$ 的几何意义；列积分式时直接把 $w_m$ 后接 $dr$ 丢掉已写出的 $dv$ 因子，且算完未做量纲核对（漏乘 $2\pi r h$ 会导致 $w_m$ 缺少面积量纲、$l$ 缺少长度量纲）。 ① 写积分前大声区分： 算磁通切纵面窄条 $ds=l\,dr$（无 $2\pi r$），算磁能切薄圆筒壳 $dv=2\pi r l\,dr$（必有 $2\pi r$） ；② 看到 $b\propto 1/r$ 时，磁通与磁能积分结果 永远长成 $\ln\frac{r_2}{r_1}$ ，只要算出 $\frac{1}{r_1}-\frac{1}{r_2}$ 立刻警报拉响：漏乘 $r$ 了！ 1. e1：间隙 $r_1&lt;r&lt;r_2$ 内 $b(r)=\frac{\mu_0\mu_r i}{2\pi r}$，取纵剖面窄条 $ds=l\,dr$，得 $\phi_m=\int_{r_1}^{r_2}\frac{\mu_0\mu_r i}{2\pi r}l\,dr=\frac{\mu_0\mu_r i l}{2\pi}\ln\frac{r_2}{r_1}$，故 $l_0=\frac{\phi_m}{il}=\frac{\mu_0\mu_r}{2\pi}\ln\frac{r_2}{r_1}$。 2. e3：$w_m=\int_{r_1}^{r_2} w_m(r)\cdot 2\pi r h\,dr=\int_{r_1}^{r_2}\frac{\mu_0\mu_r n^2 i^2}{8\pi^2 r^2}\cdot 2\pi r h\,dr=\frac{\mu_0\mu_r n^2 i^2 h}{4\pi}\ln\frac{r_2}{r_1}$，反推 $l=\frac{2w_m}{i^2}=\frac{\mu_0\mu_r n^2 h}{2\pi}\ln\frac{r_2}{r_1}$。 3. m2(3)：取 $l=1$，体积元 $dv=2\pi r\,dr$，$w_{m,\text{隙}}=\int_{r_1}^{r_2}\frac{\mu_0\mu_r i^2}{8\pi^2 r^2}\cdot 2\pi r\,dr=\frac{\mu_0\mu_r i^2}{4\pi}\ln\frac{r_2}{r_1}$。 4. qc5：$l=\mu_0 n^2 s l$，$n$ 翻倍 $\implies l$ 变为 $4$ 倍（与 $i$ 无关）。"><div class="kp-top"><div class="kp-title-wrap"><span class="badge-id">ERR-24</span><span class="pill">面积元/体积元混用与漏乘 + 几何模型审题失误 + 平方比例遗漏</span><span class="pill pill-subtle">K15 自感系数 L 与磁场能量</span><h2>错题 24：磁通面积元 dS 与磁能体积元 dV 混用/漏乘、同轴间隙误当厚外管及 L∝n² 遗漏（D017 E1 / E3 / M2(3) / QC5）</h2></div><div class="state-group" role="group" aria-label="掌握状态"><button type="button" class="state-btn" data-mastery="未掌握" aria-pressed="false">未掌握</button><button type="button" class="state-btn" data-mastery="巩固中" aria-pressed="false">巩固中</button><button type="button" class="state-btn" data-mastery="已掌握" aria-pressed="false">已掌握</button></div></div><div class="kp-body"><div class="kv"><span class="k">原题出处</span><div class="v muted">D017 练习 E1 / E3 / M2(3) &amp; QC5（2026-12-30）</div></div><div class="kv"><span class="k">原题</span><div class="v"><p>（1）E1：薄圆筒外导体同轴电缆（内径 <span class="math-tex">$R_1$</span>、外径 <span class="math-tex">$R_2$</span>，间隙充 <span class="math-tex">$\mu_r$</span> 绝缘介质），求单位长度外自感 <span class="math-tex">$L_0$</span>；（2）E3 &amp; M2(3)：用磁能密度 <span class="math-tex">$w_m(r)=\frac{B^2}{2\mu}$</span> 积分求矩形螺绕环总磁能 <span class="math-tex">$W_m$</span> 与同轴电缆间隙单位长度磁能 <span class="math-tex">$W_{m,\text{隙}}$</span>；（3）QC5：螺线管 <span class="math-tex">$I\to 2I, n\to 2n$</span> 时 <span class="math-tex">$L$</span> 变几倍？</p></div></div><div class="kv"><span class="k">作答原貌</span><div class="v"><p>（1）E1 误把绝缘间隙当成厚外导体写出 <span class="math-tex">$H(r)=\frac{1}{2\pi r}[I-\frac{r^2-R_1^2}{R_2^2-R_1^2}I]$</span>，且磁通面积元误写为 <span class="math-tex">$d\Phi=B(r)\cdot 2\pi r\,dr$</span>；（2）E3 与 M2(3) 算对 <span class="math-tex">$w_m(r)$</span>（E3 还先写对了 <span class="math-tex">$dV=2\pi r h\,dr$</span>），但列积分式时均漏乘 <span class="math-tex">$2\pi r h$</span>（或 <span class="math-tex">$2\pi r$</span>），直接对 <span class="math-tex">$\frac{1}{r^2}\,dr$</span> 积分得到 <span class="math-tex">$\frac{1}{R_1}-\frac{1}{R_2}$</span>；（3）QC5 选 2 倍。；【D018 M2 复验】已成功将 <span class="math-tex">$dV=2\pi r h\,dr$</span> 乘入积分式（漏乘 <span class="math-tex">$dV$</span> 已改正），但 <span class="math-tex">$w_m(r)$</span> 分母漏 <span class="math-tex">$\pi^2$</span> 写成 <span class="math-tex">$8\pi r^2$</span>，代入积分又把 <span class="math-tex">$r^2$</span> 抄成 <span class="math-tex">$r$</span>，约分后误得 <span class="math-tex">$W_m=\frac{1}{4}\mu N^2 I^2 h(R_2-R_1)$</span>。</p></div></div><div class="kv"><span class="k">具体错步</span><div class="v warn-text"><p>① 同轴电缆间隙是绝缘介质无电流，故 <span class="math-tex">$H(r)=\frac{I}{2\pi r}$</span>；② 磁通量穿过的是<strong>纵剖面矩形</strong>（面积元 <span class="math-tex">$dS=l\,dr$</span>，不乘 <span class="math-tex">$2\pi r$</span>），而磁能密度积分是对<strong>同心薄圆筒壳空间</strong>积分（体积元 <span class="math-tex">$dV=2\pi r l\,dr$</span> 或 <span class="math-tex">$2\pi r h\,dr$</span>，必须乘 <span class="math-tex">$2\pi r$</span>）；③ <span class="math-tex">$L=\mu_0 n^2 S l$</span> 与 <span class="math-tex">$I$</span> 无关、正比于 <span class="math-tex">$n^2$</span>。</p></div></div><div class="kv"><span class="k">错因分析</span><div class="v"><p>混淆磁通纵剖面 <span class="math-tex">$dS$</span> 与能量三维薄壳 <span class="math-tex">$dV$</span> 的几何意义；列积分式时直接把 <span class="math-tex">$w_m$</span> 后接 <span class="math-tex">$dr$</span> 丢掉已写出的 <span class="math-tex">$dV$</span> 因子，且算完未做量纲核对（漏乘 <span class="math-tex">$2\pi r h$</span> 会导致 <span class="math-tex">$W_m$</span> 缺少面积量纲、<span class="math-tex">$L$</span> 缺少长度量纲）。</p></div></div><div class="kv"><span class="k">正确第一步</span><div class="v"><p>① 写积分前大声区分：<strong>算磁通切纵面窄条 <span class="math-tex">$dS=l\,dr$</span>（无 <span class="math-tex">$2\pi r$</span>），算磁能切薄圆筒壳 <span class="math-tex">$dV=2\pi r l\,dr$</span>（必有 <span class="math-tex">$2\pi r$</span>）</strong>；② 看到 <span class="math-tex">$B\propto 1/r$</span> 时，磁通与磁能积分结果<strong>永远长成 <span class="math-tex">$\ln\frac{R_2}{R_1}$</span></strong>，只要算出 <span class="math-tex">$\frac{1}{R_1}-\frac{1}{R_2}$</span> 立刻警报拉响：漏乘 <span class="math-tex">$r$</span> 了！</p></div></div><div class="kv"><span class="k">完整订正</span><div class="v"><ol>
 <li>E1：间隙 <span class="math-tex">$R_1&lt;r&lt;R_2$</span> 内 <span class="math-tex">$B(r)=\frac{\mu_0\mu_r I}{2\pi r}$</span>，取纵剖面窄条 <span class="math-tex">$dS=l\,dr$</span>，得 <span class="math-tex">$\Phi_m=\int_{R_1}^{R_2}\frac{\mu_0\mu_r I}{2\pi r}l\,dr=\frac{\mu_0\mu_r I l}{2\pi}\ln\frac{R_2}{R_1}$</span>，故 <span class="math-tex">$L_0=\frac{\Phi_m}{Il}=\frac{\mu_0\mu_r}{2\pi}\ln\frac{R_2}{R_1}$</span>。</li>
 <li>E3：<span class="math-tex">$W_m=\int_{R_1}^{R_2} w_m(r)\cdot 2\pi r h\,dr=\int_{R_1}^{R_2}\frac{\mu_0\mu_r N^2 I^2}{8\pi^2 r^2}\cdot 2\pi r h\,dr=\frac{\mu_0\mu_r N^2 I^2 h}{4\pi}\ln\frac{R_2}{R_1}$</span>，反推 <span class="math-tex">$L=\frac{2W_m}{I^2}=\frac{\mu_0\mu_r N^2 h}{2\pi}\ln\frac{R_2}{R_1}$</span>。</li>
 <li>M2(3)：取 <span class="math-tex">$l=1$</span>，体积元 <span class="math-tex">$dV=2\pi r\,dr$</span>，<span class="math-tex">$W_{m,\text{隙}}=\int_{R_1}^{R_2}\frac{\mu_0\mu_r I^2}{8\pi^2 r^2}\cdot 2\pi r\,dr=\frac{\mu_0\mu_r I^2}{4\pi}\ln\frac{R_2}{R_1}$</span>。</li>
 <li>QC5：<span class="math-tex">$L=\mu_0 n^2 S l$</span>，<span class="math-tex">$n$</span> 翻倍 <span class="math-tex">$\implies L$</span> 变为 <span class="math-tex">$4$</span> 倍（与 <span class="math-tex">$I$</span> 无关）。</li>
-</ol></div></div><div class="kv"><span class="k">复做记录</span><div class="v redo-grid"><div class="redo-rows-list"><div class="redo-date-row" data-redo-date="2026-12-31"><span class="redo-date-label">2026-12-31</span><div class="redo-opts"><button type="button" class="redo-opt" data-date="2026-12-31" data-res="未复做" aria-pressed="false">未复做</button><button type="button" class="redo-opt" data-date="2026-12-31" data-res="独立做对" aria-pressed="false">独立做对</button><button type="button" class="redo-opt" data-date="2026-12-31" data-res="订正后做对" aria-pressed="false">订正后做对</button><button type="button" class="redo-opt" data-date="2026-12-31" data-res="未做对" aria-pressed="false">未做对</button></div></div><div class="redo-date-row" data-redo-date="2027-01-03"><span class="redo-date-label">2027-01-03</span><div class="redo-opts"><button type="button" class="redo-opt" data-date="2027-01-03" data-res="未复做" aria-pressed="false">未复做</button><button type="button" class="redo-opt" data-date="2027-01-03" data-res="独立做对" aria-pressed="false">独立做对</button><button type="button" class="redo-opt" data-date="2027-01-03" data-res="订正后做对" aria-pressed="false">订正后做对</button><button type="button" class="redo-opt" data-date="2027-01-03" data-res="未做对" aria-pressed="false">未做对</button></div></div></div><div class="redo-add-bar"><button type="button" class="btn-ghost redo-add-today-btn" data-add-redo-today>+ 记录今日复做</button></div></div></div></div><div class="subsection-title"><h3>再做一题</h3></div>
+</ol></div></div><div class="kv"><span class="k">复做记录</span><div class="v redo-grid"><div class="redo-rows-list"><div class="redo-date-row" data-redo-date="2027-01-02"><span class="redo-date-label">2027-01-02</span><div class="redo-opts"><button type="button" class="redo-opt" data-date="2027-01-02" data-res="未复做" aria-pressed="false">未复做</button><button type="button" class="redo-opt" data-date="2027-01-02" data-res="独立做对" aria-pressed="false">独立做对</button><button type="button" class="redo-opt" data-date="2027-01-02" data-res="订正后做对" aria-pressed="false">订正后做对</button><button type="button" class="redo-opt" data-date="2027-01-02" data-res="未做对" aria-pressed="false">未做对</button></div></div><div class="redo-date-row" data-redo-date="2027-01-05"><span class="redo-date-label">2027-01-05</span><div class="redo-opts"><button type="button" class="redo-opt" data-date="2027-01-05" data-res="未复做" aria-pressed="false">未复做</button><button type="button" class="redo-opt" data-date="2027-01-05" data-res="独立做对" aria-pressed="false">独立做对</button><button type="button" class="redo-opt" data-date="2027-01-05" data-res="订正后做对" aria-pressed="false">订正后做对</button><button type="button" class="redo-opt" data-date="2027-01-05" data-res="未做对" aria-pressed="false">未做对</button></div></div></div><div class="redo-add-bar"><button type="button" class="btn-ghost redo-add-today-btn" data-add-redo-today>+ 记录今日复做</button></div></div></div></div><div class="subsection-title"><h3>再做一题</h3></div>
 <article class="exercise-card" data-ex-id="ERR-24-再做一题">
   <div class="ex-head">
     <div class="ex-title-wrap">
@@ -2936,7 +2965,7 @@ th { background: var(--surface-soft); font-weight: 600; }
       <span class="pill pill-subtle">变式复做</span>
       
     </div>
-    <div class="eval-group" role="group" aria-label="作答自评"><button type="button" class="eval-btn" data-eval="独立做对" aria-pressed="false">独立做对</button><button type="button" class="eval-btn" data-eval="看提示做对" aria-pressed="false">看提示做对</button><button type="button" class="eval-btn" data-eval="提示后无思路" aria-pressed="false">提示后无思路</button><button type="button" class="eval-btn" data-eval="做错" aria-pressed="false">做错</button></div>
+    <div class="eval-group" role="group" aria-label="作答自评"><button type="button" class="eval-btn" data-eval="独立做对" aria-pressed="false">独立做对</button><button type="button" class="eval-btn" data-eval="看提示做对" aria-pressed="false">看提示做对</button><button type="button" class="eval-btn" data-eval="提示后无思路" aria-pressed="false">提示后无思路</button><button type="button" class="eval-btn" data-eval="做错" aria-pressed="false">做错</button><button type="button" class="eval-btn" data-eval="与答案解法不一样/不确定对错" aria-pressed="false">与答案解法不一样/不确定对错</button></div>
   </div>
   <div class="ex-prompt"><p>矩形截面螺绕环总匝数 <span class="math-tex">$N$</span>、内径 <span class="math-tex">$R_1$</span>、外径 <span class="math-tex">$R_2$</span>、高 <span class="math-tex">$h$</span>，环内充满磁导率 <span class="math-tex">$\mu$</span> 的介质，通电流 <span class="math-tex">$I$</span>。（1）写出单匝磁通面积元 <span class="math-tex">$dS$</span> 并求自感 <span class="math-tex">$L$</span>；（2）写出薄圆环体积元 <span class="math-tex">$dV$</span> 并用磁能密度 <span class="math-tex">$w_m(r)$</span> 积分求总磁能 <span class="math-tex">$W_m$</span>，核对 <span class="math-tex">$L=2W_m/I^2$</span>。</p></div>
   
@@ -2961,7 +2990,7 @@ th { background: var(--surface-soft); font-weight: 600; }
     </div>
     <div class="image-answer-placeholder" hidden>
       <div class="image-placeholder-badge">答案在图片上 · ERR-24-再做一题</div>
-      <div class="image-placeholder-hint">本题已留空占位，完成后请随 HTML 截图一并发送本题的手写 / 图片答案。</div>
+      <div class="image-placeholder-hint">本题已留空占位，完成后请随 HTML 截图一并发送本题的手写 / 图片答案；也可以先在纸上标好题号，待全部练习完成后统一拍一张总的照片一并发送。</div>
     </div>
   </div>
   <div class="ex-folds">
@@ -2984,7 +3013,7 @@ th { background: var(--surface-soft); font-weight: 600; }
       <span class="pill pill-subtle">变式复做</span>
       
     </div>
-    <div class="eval-group" role="group" aria-label="作答自评"><button type="button" class="eval-btn" data-eval="独立做对" aria-pressed="false">独立做对</button><button type="button" class="eval-btn" data-eval="看提示做对" aria-pressed="false">看提示做对</button><button type="button" class="eval-btn" data-eval="提示后无思路" aria-pressed="false">提示后无思路</button><button type="button" class="eval-btn" data-eval="做错" aria-pressed="false">做错</button></div>
+    <div class="eval-group" role="group" aria-label="作答自评"><button type="button" class="eval-btn" data-eval="独立做对" aria-pressed="false">独立做对</button><button type="button" class="eval-btn" data-eval="看提示做对" aria-pressed="false">看提示做对</button><button type="button" class="eval-btn" data-eval="提示后无思路" aria-pressed="false">提示后无思路</button><button type="button" class="eval-btn" data-eval="做错" aria-pressed="false">做错</button><button type="button" class="eval-btn" data-eval="与答案解法不一样/不确定对错" aria-pressed="false">与答案解法不一样/不确定对错</button></div>
   </div>
   <div class="ex-prompt"><p>快速默写并核对三项：（1）点电荷 <span class="math-tex">$q$</span> 距 <span class="math-tex">$r$</span> 处场强 <span class="math-tex">$E$</span> 与电势 <span class="math-tex">$U$</span>；（2）无限长直导线通电流 <span class="math-tex">$I$</span> 距 <span class="math-tex">$r$</span> 处磁感应强度 <span class="math-tex">$B$</span>；（3）计算定积分 <span class="math-tex">$\int_0^\pi \sin^2\theta\,d\theta$</span> 与 <span class="math-tex">$\int_0^\pi \cos^2\theta\,d\theta$</span>。</p></div>
   
@@ -3009,7 +3038,7 @@ th { background: var(--surface-soft); font-weight: 600; }
     </div>
     <div class="image-answer-placeholder" hidden>
       <div class="image-placeholder-badge">答案在图片上 · ERR-25-再做一题</div>
-      <div class="image-placeholder-hint">本题已留空占位，完成后请随 HTML 截图一并发送本题的手写 / 图片答案。</div>
+      <div class="image-placeholder-hint">本题已留空占位，完成后请随 HTML 截图一并发送本题的手写 / 图片答案；也可以先在纸上标好题号，待全部练习完成后统一拍一张总的照片一并发送。</div>
     </div>
   </div>
   <div class="ex-folds">
@@ -3021,6 +3050,104 @@ th { background: var(--surface-soft); font-weight: 600; }
 </ol></div></details>
   </div>
 </article>
+</article><article class="card err-card" data-err-id="ERR-26" data-type="公式漏平方与条件串台 + 固有长度参考系判反" data-sim="false" data-default-mastery="未掌握" data-search="err-26 错题 26：洛伦兹时间变换漏 c² / 跨问串台 γ 与固有长度双视角颠倒（d018 e2(2) / m1） 公式漏平方与条件串台 + 固有长度参考系判反 k16 洛伦兹变换、同时性相对性与时空效应 d018 练习 e2(2) &amp; 综合题 m1（2026-12-31） （1）e2(2)：$s$ 系 $x$ 轴相距 $d$ 处有同步钟 $a,b$，$s&#x27;$ 系钟 $a&#x27;$ 以速率 $u$ 沿 $+x$ 运动，相遇 $a$ 时校零，求 $a&#x27;$ 遇 $b$ 时 $b$ 钟读数 $t_b$ 与 $a&#x27;$ 钟读数 $t&#x27;_{a&#x27;}$；（2）m1(2)-(3)：$\mu$ 子 $\tau_0=2.20\,\mu\text{s}$、$\gamma=3$、$v=\frac{2\sqrt{2}}{3}c$，求地面测得平均寿命 $\tau$、飞行距离 $l$ 及 $\mu$ 子系看到的大气厚度 $l&#x27;$。 （1）e2(2) 算对 $t_b=d/u$，但套洛伦兹时间变换写成 $t&#x27;_{a&#x27;}=\frac{5}{4}(\frac{d}{u}-\frac{ud}{c})$（既漏了 $c^2$，又把第 (1) 问的 $\gamma=5/4$ 串台带进一般符号问）；（2）m1 算对 $\tau=6.60\,\mu\text{s}$，却令 $l_0=v\tau_0=622.25\,\text{m}$ 并算出地面距离 $l=l_0/\gamma=207.42\,\text{m}$、$\mu$ 子系 $l&#x27;=l_0=622.25\,\text{m}$。 ① 洛伦兹时间变换是 $t&#x27;=\gamma(t-\frac{ux}{c^2})$，写 $\frac{ud}{c}$ 连量纲都不对（长度减时间）；且两事件均发生在 $a&#x27;$ 处，直接用固有时 $t&#x27;_{a&#x27;}=t_b/\gamma$ 最省事；② 固有长度属于 物体相对静止 的参考系：大气层相对地面静止，所以地面测得的厚度 $l=v\tau$ 才是固有长度，$\mu$ 子系看到的大气厚度才是收缩后的 $l&#x27;=l/\gamma=v\tau_0$。 洛伦兹变换记忆漏平方且未做量纲检查；把“静系寿命 $\tau_0$ 乘速度 $v$”误当成“固有长度 $l_0$”，算完后未核对地面系内是否满足 $l=v\tau$。 ① 写完 $t&#x27;=\gamma(t-\frac{ux}{c^2})$ 立刻看量纲：$u/c$ 无量纲，再乘 $x/c$ 才是时间，故分母必是 $c^2$；② 双视角题先问两句： 谁和路程相对静止（谁测固有长度）？谁和时钟同地（谁测固有时间）？ 算完必须核对同一参考系里 $l=v\tau$ 与 $l&#x27;=v\tau_0$ 同时成立。 1. e2(2)：$t_b=\frac{d}{u}$，因两事件均在 $a&#x27;$ 钟处发生，$t&#x27;_{a&#x27;}=\frac{t_b}{\gamma}=\frac{d}{u}\sqrt{1-\frac{u^2}{c^2}}$（用洛伦兹变换验证：$\gamma(\frac{d}{u}-\frac{ud}{c^2})=\gamma\frac{d}{u}(1-\frac{u^2}{c^2})=\frac{d}{u}\sqrt{1-\frac{u^2}{c^2}}$，完全一致）。 2. m1(2)-(3)：地面系 $\tau=\gamma\tau_0=6.60\times 10^{-6}\,\text{s}$，飞行距离（大气层固有厚度）$l=v\tau\approx 1.87\times 10^3\,\text{m}$；$\mu$ 子系看到的大气层收缩厚度 $l&#x27;=\frac{l}{\gamma}=v\tau_0\approx 6.22\times 10^2\,\text{m}$。"><div class="kp-top"><div class="kp-title-wrap"><span class="badge-id">ERR-26</span><span class="pill">公式漏平方与条件串台 + 固有长度参考系判反</span><span class="pill pill-subtle">K16 洛伦兹变换、同时性相对性与时空效应</span><h2>错题 26：洛伦兹时间变换漏 c² / 跨问串台 γ 与固有长度双视角颠倒（D018 E2(2) / M1）</h2></div><div class="state-group" role="group" aria-label="掌握状态"><button type="button" class="state-btn" data-mastery="未掌握" aria-pressed="false">未掌握</button><button type="button" class="state-btn" data-mastery="巩固中" aria-pressed="false">巩固中</button><button type="button" class="state-btn" data-mastery="已掌握" aria-pressed="false">已掌握</button></div></div><div class="kp-body"><div class="kv"><span class="k">原题出处</span><div class="v muted">D018 练习 E2(2) &amp; 综合题 M1（2026-12-31）</div></div><div class="kv"><span class="k">原题</span><div class="v"><p>（1）E2(2)：<span class="math-tex">$S$</span> 系 <span class="math-tex">$x$</span> 轴相距 <span class="math-tex">$d$</span> 处有同步钟 <span class="math-tex">$A,B$</span>，<span class="math-tex">$S'$</span> 系钟 <span class="math-tex">$A'$</span> 以速率 <span class="math-tex">$u$</span> 沿 <span class="math-tex">$+x$</span> 运动，相遇 <span class="math-tex">$A$</span> 时校零，求 <span class="math-tex">$A'$</span> 遇 <span class="math-tex">$B$</span> 时 <span class="math-tex">$B$</span> 钟读数 <span class="math-tex">$t_B$</span> 与 <span class="math-tex">$A'$</span> 钟读数 <span class="math-tex">$t'_{A'}$</span>；（2）M1(2)-(3)：<span class="math-tex">$\mu$</span> 子 <span class="math-tex">$\tau_0=2.20\,\mu\text{s}$</span>、<span class="math-tex">$\gamma=3$</span>、<span class="math-tex">$v=\frac{2\sqrt{2}}{3}c$</span>，求地面测得平均寿命 <span class="math-tex">$\tau$</span>、飞行距离 <span class="math-tex">$L$</span> 及 <span class="math-tex">$\mu$</span> 子系看到的大气厚度 <span class="math-tex">$L'$</span>。</p></div></div><div class="kv"><span class="k">作答原貌</span><div class="v"><p>（1）E2(2) 算对 <span class="math-tex">$t_B=d/u$</span>，但套洛伦兹时间变换写成 <span class="math-tex">$t'_{A'}=\frac{5}{4}(\frac{d}{u}-\frac{ud}{c})$</span>（既漏了 <span class="math-tex">$c^2$</span>，又把第 (1) 问的 <span class="math-tex">$\gamma=5/4$</span> 串台带进一般符号问）；（2）M1 算对 <span class="math-tex">$\tau=6.60\,\mu\text{s}$</span>，却令 <span class="math-tex">$L_0=v\tau_0=622.25\,\text{m}$</span> 并算出地面距离 <span class="math-tex">$L=L_0/\gamma=207.42\,\text{m}$</span>、<span class="math-tex">$\mu$</span> 子系 <span class="math-tex">$L'=L_0=622.25\,\text{m}$</span>。</p></div></div><div class="kv"><span class="k">具体错步</span><div class="v warn-text"><p>① 洛伦兹时间变换是 <span class="math-tex">$t'=\gamma(t-\frac{ux}{c^2})$</span>，写 <span class="math-tex">$\frac{ud}{c}$</span> 连量纲都不对（长度减时间）；且两事件均发生在 <span class="math-tex">$A'$</span> 处，直接用固有时 <span class="math-tex">$t'_{A'}=t_B/\gamma$</span> 最省事；② 固有长度属于<strong>物体相对静止</strong>的参考系：大气层相对地面静止，所以地面测得的厚度 <span class="math-tex">$L=v\tau$</span> 才是固有长度，<span class="math-tex">$\mu$</span> 子系看到的大气厚度才是收缩后的 <span class="math-tex">$L'=L/\gamma=v\tau_0$</span>。</p></div></div><div class="kv"><span class="k">错因分析</span><div class="v"><p>洛伦兹变换记忆漏平方且未做量纲检查；把“静系寿命 <span class="math-tex">$\tau_0$</span> 乘速度 <span class="math-tex">$v$</span>”误当成“固有长度 <span class="math-tex">$L_0$</span>”，算完后未核对地面系内是否满足 <span class="math-tex">$L=v\tau$</span>。</p></div></div><div class="kv"><span class="k">正确第一步</span><div class="v"><p>① 写完 <span class="math-tex">$t'=\gamma(t-\frac{ux}{c^2})$</span> 立刻看量纲：<span class="math-tex">$u/c$</span> 无量纲，再乘 <span class="math-tex">$x/c$</span> 才是时间，故分母必是 <span class="math-tex">$c^2$</span>；② 双视角题先问两句：<strong>谁和路程相对静止（谁测固有长度）？谁和时钟同地（谁测固有时间）？</strong> 算完必须核对同一参考系里 <span class="math-tex">$L=v\tau$</span> 与 <span class="math-tex">$L'=v\tau_0$</span> 同时成立。</p></div></div><div class="kv"><span class="k">完整订正</span><div class="v"><ol>
+<li>E2(2)：<span class="math-tex">$t_B=\frac{d}{u}$</span>，因两事件均在 <span class="math-tex">$A'$</span> 钟处发生，<span class="math-tex">$t'_{A'}=\frac{t_B}{\gamma}=\frac{d}{u}\sqrt{1-\frac{u^2}{c^2}}$</span>（用洛伦兹变换验证：<span class="math-tex">$\gamma(\frac{d}{u}-\frac{ud}{c^2})=\gamma\frac{d}{u}(1-\frac{u^2}{c^2})=\frac{d}{u}\sqrt{1-\frac{u^2}{c^2}}$</span>，完全一致）。</li>
+<li>M1(2)-(3)：地面系 <span class="math-tex">$\tau=\gamma\tau_0=6.60\times 10^{-6}\,\text{s}$</span>，飞行距离（大气层固有厚度）<span class="math-tex">$L=v\tau\approx 1.87\times 10^3\,\text{m}$</span>；<span class="math-tex">$\mu$</span> 子系看到的大气层收缩厚度 <span class="math-tex">$L'=\frac{L}{\gamma}=v\tau_0\approx 6.22\times 10^2\,\text{m}$</span>。</li>
+</ol></div></div><div class="kv"><span class="k">复做记录</span><div class="v redo-grid"><div class="redo-rows-list"><div class="redo-date-row" data-redo-date="2027-01-01"><span class="redo-date-label">2027-01-01</span><div class="redo-opts"><button type="button" class="redo-opt" data-date="2027-01-01" data-res="未复做" aria-pressed="false">未复做</button><button type="button" class="redo-opt" data-date="2027-01-01" data-res="独立做对" aria-pressed="false">独立做对</button><button type="button" class="redo-opt" data-date="2027-01-01" data-res="订正后做对" aria-pressed="false">订正后做对</button><button type="button" class="redo-opt" data-date="2027-01-01" data-res="未做对" aria-pressed="false">未做对</button></div></div><div class="redo-date-row" data-redo-date="2027-01-04"><span class="redo-date-label">2027-01-04</span><div class="redo-opts"><button type="button" class="redo-opt" data-date="2027-01-04" data-res="未复做" aria-pressed="false">未复做</button><button type="button" class="redo-opt" data-date="2027-01-04" data-res="独立做对" aria-pressed="false">独立做对</button><button type="button" class="redo-opt" data-date="2027-01-04" data-res="订正后做对" aria-pressed="false">订正后做对</button><button type="button" class="redo-opt" data-date="2027-01-04" data-res="未做对" aria-pressed="false">未做对</button></div></div></div><div class="redo-add-bar"><button type="button" class="btn-ghost redo-add-today-btn" data-add-redo-today>+ 记录今日复做</button></div></div></div></div><div class="subsection-title"><h3>再做一题</h3></div>
+<article class="exercise-card" data-ex-id="ERR-26-再做一题">
+  <div class="ex-head">
+    <div class="ex-title-wrap">
+      <span class="badge-id">ERR-26-再做一题</span>
+      <span class="pill">再做一题</span>
+      <span class="pill pill-subtle">变式复做</span>
+      
+    </div>
+    <div class="eval-group" role="group" aria-label="作答自评"><button type="button" class="eval-btn" data-eval="独立做对" aria-pressed="false">独立做对</button><button type="button" class="eval-btn" data-eval="看提示做对" aria-pressed="false">看提示做对</button><button type="button" class="eval-btn" data-eval="提示后无思路" aria-pressed="false">提示后无思路</button><button type="button" class="eval-btn" data-eval="做错" aria-pressed="false">做错</button><button type="button" class="eval-btn" data-eval="与答案解法不一样/不确定对错" aria-pressed="false">与答案解法不一样/不确定对错</button></div>
+  </div>
+  <div class="ex-prompt"><p>一艘飞船以 <span class="math-tex">$u=0.8c$</span> 从地球飞往距地球（地球系测得）<span class="math-tex">$L_0=4.0$</span> 光年的恒星。（1）地球系测得飞行时间 <span class="math-tex">$t$</span> 是多少年？（2）飞船上的宇航员测得飞行时间 <span class="math-tex">$t'$</span> 与飞船系看到的星际距离 <span class="math-tex">$L'$</span> 分别是多少？用 <span class="math-tex">$L'=u t'$</span> 核对自洽性。</p></div>
+  
+  
+  <div class="scratch-wrap">
+    <div class="answer-mode-bar" role="group" aria-label="作答方式">
+      <span class="answer-mode-label">作答方式：</span>
+      <button type="button" class="mode-btn active" data-mode="typst" aria-pressed="true">Typst 输入</button>
+      <button type="button" class="mode-btn" data-mode="latex" aria-pressed="false">LaTeX 输入</button>
+      <button type="button" class="mode-btn" data-mode="image" aria-pressed="false">答案在图片上</button>
+    </div>
+    <div class="typst-pane">
+      <div class="math-toolbar-wrap">
+        <button type="button" class="math-toolbar-toggle" aria-expanded="false">∑ 常用符号 ▾</button>
+        <div class="math-symbol-bar" role="toolbar" aria-label="快捷数学符号" hidden></div>
+      </div>
+      <textarea class="scratch-input" rows="3" placeholder="在这里写下作答与步骤（自动本地保存；输入 $$...$$ 或 $...$ 可直接写 Typst 公式并在下方实时预览）…"></textarea>
+      <div class="scratch-preview" hidden>
+        <div class="scratch-preview-label">Typst 公式预览</div>
+        <div class="scratch-preview-body"></div>
+      </div>
+    </div>
+    <div class="image-answer-placeholder" hidden>
+      <div class="image-placeholder-badge">答案在图片上 · ERR-26-再做一题</div>
+      <div class="image-placeholder-hint">本题已留空占位，完成后请随 HTML 截图一并发送本题的手写 / 图片答案；也可以先在纸上标好题号，待全部练习完成后统一拍一张总的照片一并发送。</div>
+    </div>
+  </div>
+  <div class="ex-folds">
+    <details class="fold-sub"><summary>提示 1</summary><div class="fold-body"><p>提示 1：地球与恒星相对地球系静止，所以 <span class="math-tex">$L_0=4.0$</span> 光年是固有长度；出发与到达都发生在飞船同一位置，所以 <span class="math-tex">$t'$</span> 是固有时间。</p></div></details><details class="fold-sub"><summary>提示 2</summary><div class="fold-body"><p>提示 2：<span class="math-tex">$u=0.8c\implies \gamma=5/3$</span>，先算地球系 <span class="math-tex">$t=L_0/u$</span>，再算 <span class="math-tex">$t'=t/\gamma$</span> 与 <span class="math-tex">$L'=L_0/\gamma$</span>。</p></div></details>
+    <details class="fold-sub solution-fold"><summary>展开逐步解析与答案</summary><div class="fold-body"><ol>
+<li><span class="math-tex">$u=0.8c\implies\gamma=\frac{5}{3}$</span>。地球系测得飞行时间 <span class="math-tex">$t=\frac{L_0}{u}=\frac{4.0}{0.8}=5.0$</span> 年。</li>
+<li>飞船系测得固有时间 <span class="math-tex">$t'=\frac{t}{\gamma}=3.0$</span> 年；飞船系看到的收缩距离 <span class="math-tex">$L'=\frac{L_0}{\gamma}=2.4$</span> 光年。核对：<span class="math-tex">$u t'=0.8c\times 3.0\text{ 年}=2.4$</span> 光年 <span class="math-tex">$=L'$</span>，两视角完全自洽。</li>
+</ol></div></details>
+  </div>
+</article>
+</article><article class="card err-card" data-err-id="ERR-27" data-type="核心公式符号混写（E₀ vs Eₖ）" data-sim="false" data-default-mastery="未掌握" data-search="err-27 错题 27：动量-能量关系误将静能 e₀ 写成动能 eₖ（d018 e4(2)） 核心公式符号混写（e₀ vs eₖ） k17 相对论动力学：质量、动量、能量与动量-能量关系 d018 练习 e4(2)（2026-12-31） 电子（$e_0=0.511\,\text{mev}$）从静止经 $u=1.022\,\text{mv}$ 电压加速，求加速后的动量 $p$（分别用 $\text{mev}/c$ 和 $\text{kg}\cdot\text{m/s}$ 表示）。 第 (1) 问算对 $e_k=1.022\,\text{mev}$、$e=1.533\,\text{mev}$、$\gamma=1533/511=3$；第 (2) 问误写 $e^2=(pc)^2+e_k^2$，算出 $p=1.14\,\text{mev}/c=6.09\times 10^{-22}\,\text{kg}\cdot\text{m/s}$。 相对论能量三角形的三条边是： 斜边总能 $e$，两条直角边是动量能 $pc$ 和静能 $e_0$ ，即 $e^2=(pc)^2+e_0^2$，绝对不是 $+e_k^2$！当粒子静止（$p=0$）时应退化为 $e=e_0$，若写成 $e_k^2$ 则静止时会荒谬地得到 $e=0$。 只记住了“$e^2=(pc)^2+$ 某能量的平方”，临场把脚标 $0$ 顺手写成了刚刚算出来的 $k$。 写完 $e^2=(pc)^2+e_0^2$ 立刻用 静止极限 $p=0$ 心检一秒：$p=0$ 时总能必须等于 静能 $e_0$ ，所以另一条直角边一定是 $e_0$（等价展开式 $(pc)^2=e_k(e_k+2e_0)$）。 1. $e_k=1.022\,\text{mev}=2e_0$，$\gamma=1+2=3$，$e=3e_0$。 2. 由 $e^2=(pc)^2+e_0^2$ 得 $pc=e_0\sqrt{\gamma^2-1}=2\sqrt{2}e_0\approx 1.445\,\text{mev}$，故 $p\approx 1.45\,\text{mev}/c$。 3. 换算 si 单位：$p=\frac{1.445\times 10^6\times 1.60\times 10^{-19}}{3.00\times 10^8}\approx 7.71\times 10^{-22}\,\text{kg}\cdot\text{m/s}$。"><div class="kp-top"><div class="kp-title-wrap"><span class="badge-id">ERR-27</span><span class="pill">核心公式符号混写（E₀ vs Eₖ）</span><span class="pill pill-subtle">K17 相对论动力学：质量、动量、能量与动量-能量关系</span><h2>错题 27：动量-能量关系误将静能 E₀ 写成动能 Eₖ（D018 E4(2)）</h2></div><div class="state-group" role="group" aria-label="掌握状态"><button type="button" class="state-btn" data-mastery="未掌握" aria-pressed="false">未掌握</button><button type="button" class="state-btn" data-mastery="巩固中" aria-pressed="false">巩固中</button><button type="button" class="state-btn" data-mastery="已掌握" aria-pressed="false">已掌握</button></div></div><div class="kp-body"><div class="kv"><span class="k">原题出处</span><div class="v muted">D018 练习 E4(2)（2026-12-31）</div></div><div class="kv"><span class="k">原题</span><div class="v"><p>电子（<span class="math-tex">$E_0=0.511\,\text{MeV}$</span>）从静止经 <span class="math-tex">$U=1.022\,\text{MV}$</span> 电压加速，求加速后的动量 <span class="math-tex">$p$</span>（分别用 <span class="math-tex">$\text{MeV}/c$</span> 和 <span class="math-tex">$\text{kg}\cdot\text{m/s}$</span> 表示）。</p></div></div><div class="kv"><span class="k">作答原貌</span><div class="v"><p>第 (1) 问算对 <span class="math-tex">$E_k=1.022\,\text{MeV}$</span>、<span class="math-tex">$E=1.533\,\text{MeV}$</span>、<span class="math-tex">$\gamma=1533/511=3$</span>；第 (2) 问误写 <span class="math-tex">$E^2=(pc)^2+E_k^2$</span>，算出 <span class="math-tex">$p=1.14\,\text{MeV}/c=6.09\times 10^{-22}\,\text{kg}\cdot\text{m/s}$</span>。</p></div></div><div class="kv"><span class="k">具体错步</span><div class="v warn-text"><p>相对论能量三角形的三条边是：<strong>斜边总能 <span class="math-tex">$E$</span>，两条直角边是动量能 <span class="math-tex">$pc$</span> 和静能 <span class="math-tex">$E_0$</span></strong>，即 <span class="math-tex">$E^2=(pc)^2+E_0^2$</span>，绝对不是 <span class="math-tex">$+E_k^2$</span>！当粒子静止（<span class="math-tex">$p=0$</span>）时应退化为 <span class="math-tex">$E=E_0$</span>，若写成 <span class="math-tex">$E_k^2$</span> 则静止时会荒谬地得到 <span class="math-tex">$E=0$</span>。</p></div></div><div class="kv"><span class="k">错因分析</span><div class="v"><p>只记住了“<span class="math-tex">$E^2=(pc)^2+$</span> 某能量的平方”，临场把脚标 <span class="math-tex">$0$</span> 顺手写成了刚刚算出来的 <span class="math-tex">$k$</span>。</p></div></div><div class="kv"><span class="k">正确第一步</span><div class="v"><p>写完 <span class="math-tex">$E^2=(pc)^2+E_0^2$</span> 立刻用<strong>静止极限 <span class="math-tex">$p=0$</span></strong> 心检一秒：<span class="math-tex">$p=0$</span> 时总能必须等于<strong>静能 <span class="math-tex">$E_0$</span></strong>，所以另一条直角边一定是 <span class="math-tex">$E_0$</span>（等价展开式 <span class="math-tex">$(pc)^2=E_k(E_k+2E_0)$</span>）。</p></div></div><div class="kv"><span class="k">完整订正</span><div class="v"><ol>
+<li><span class="math-tex">$E_k=1.022\,\text{MeV}=2E_0$</span>，<span class="math-tex">$\gamma=1+2=3$</span>，<span class="math-tex">$E=3E_0$</span>。</li>
+<li>由 <span class="math-tex">$E^2=(pc)^2+E_0^2$</span> 得 <span class="math-tex">$pc=E_0\sqrt{\gamma^2-1}=2\sqrt{2}E_0\approx 1.445\,\text{MeV}$</span>，故 <span class="math-tex">$p\approx 1.45\,\text{MeV}/c$</span>。</li>
+<li>换算 SI 单位：<span class="math-tex">$p=\frac{1.445\times 10^6\times 1.60\times 10^{-19}}{3.00\times 10^8}\approx 7.71\times 10^{-22}\,\text{kg}\cdot\text{m/s}$</span>。</li>
+</ol></div></div><div class="kv"><span class="k">复做记录</span><div class="v redo-grid"><div class="redo-rows-list"><div class="redo-date-row" data-redo-date="2027-01-01"><span class="redo-date-label">2027-01-01</span><div class="redo-opts"><button type="button" class="redo-opt" data-date="2027-01-01" data-res="未复做" aria-pressed="false">未复做</button><button type="button" class="redo-opt" data-date="2027-01-01" data-res="独立做对" aria-pressed="false">独立做对</button><button type="button" class="redo-opt" data-date="2027-01-01" data-res="订正后做对" aria-pressed="false">订正后做对</button><button type="button" class="redo-opt" data-date="2027-01-01" data-res="未做对" aria-pressed="false">未做对</button></div></div><div class="redo-date-row" data-redo-date="2027-01-04"><span class="redo-date-label">2027-01-04</span><div class="redo-opts"><button type="button" class="redo-opt" data-date="2027-01-04" data-res="未复做" aria-pressed="false">未复做</button><button type="button" class="redo-opt" data-date="2027-01-04" data-res="独立做对" aria-pressed="false">独立做对</button><button type="button" class="redo-opt" data-date="2027-01-04" data-res="订正后做对" aria-pressed="false">订正后做对</button><button type="button" class="redo-opt" data-date="2027-01-04" data-res="未做对" aria-pressed="false">未做对</button></div></div></div><div class="redo-add-bar"><button type="button" class="btn-ghost redo-add-today-btn" data-add-redo-today>+ 记录今日复做</button></div></div></div></div><div class="subsection-title"><h3>再做一题</h3></div>
+<article class="exercise-card" data-ex-id="ERR-27-再做一题">
+  <div class="ex-head">
+    <div class="ex-title-wrap">
+      <span class="badge-id">ERR-27-再做一题</span>
+      <span class="pill">再做一题</span>
+      <span class="pill pill-subtle">变式复做</span>
+      
+    </div>
+    <div class="eval-group" role="group" aria-label="作答自评"><button type="button" class="eval-btn" data-eval="独立做对" aria-pressed="false">独立做对</button><button type="button" class="eval-btn" data-eval="看提示做对" aria-pressed="false">看提示做对</button><button type="button" class="eval-btn" data-eval="提示后无思路" aria-pressed="false">提示后无思路</button><button type="button" class="eval-btn" data-eval="做错" aria-pressed="false">做错</button><button type="button" class="eval-btn" data-eval="与答案解法不一样/不确定对错" aria-pressed="false">与答案解法不一样/不确定对错</button></div>
+  </div>
+  <div class="ex-prompt"><p>静能 <span class="math-tex">$E_0=0.511\,\text{MeV}$</span> 的电子从静止经 <span class="math-tex">$U=0.511\,\text{MV}$</span> 加速，直接用动量-能量关系求动量 <span class="math-tex">$p$</span>（用 <span class="math-tex">$\text{MeV}/c$</span> 与 <span class="math-tex">$\text{kg}\cdot\text{m/s}$</span> 表示，保留 3 位有效数字）。</p></div>
+  
+  
+  <div class="scratch-wrap">
+    <div class="answer-mode-bar" role="group" aria-label="作答方式">
+      <span class="answer-mode-label">作答方式：</span>
+      <button type="button" class="mode-btn active" data-mode="typst" aria-pressed="true">Typst 输入</button>
+      <button type="button" class="mode-btn" data-mode="latex" aria-pressed="false">LaTeX 输入</button>
+      <button type="button" class="mode-btn" data-mode="image" aria-pressed="false">答案在图片上</button>
+    </div>
+    <div class="typst-pane">
+      <div class="math-toolbar-wrap">
+        <button type="button" class="math-toolbar-toggle" aria-expanded="false">∑ 常用符号 ▾</button>
+        <div class="math-symbol-bar" role="toolbar" aria-label="快捷数学符号" hidden></div>
+      </div>
+      <textarea class="scratch-input" rows="3" placeholder="在这里写下作答与步骤（自动本地保存；输入 $$...$$ 或 $...$ 可直接写 Typst 公式并在下方实时预览）…"></textarea>
+      <div class="scratch-preview" hidden>
+        <div class="scratch-preview-label">Typst 公式预览</div>
+        <div class="scratch-preview-body"></div>
+      </div>
+    </div>
+    <div class="image-answer-placeholder" hidden>
+      <div class="image-placeholder-badge">答案在图片上 · ERR-27-再做一题</div>
+      <div class="image-placeholder-hint">本题已留空占位，完成后请随 HTML 截图一并发送本题的手写 / 图片答案；也可以先在纸上标好题号，待全部练习完成后统一拍一张总的照片一并发送。</div>
+    </div>
+  </div>
+  <div class="ex-folds">
+    <details class="fold-sub"><summary>提示 1</summary><div class="fold-body"><p>提示 1：<span class="math-tex">$E_k=0.511\,\text{MeV}=E_0\implies E=2E_0$</span>（<span class="math-tex">$\gamma=2$</span>）。</p></div></details><details class="fold-sub"><summary>提示 2</summary><div class="fold-body"><p>提示 2：直角三角形斜边是 <span class="math-tex">$E=2E_0$</span>，直角边是静能 <span class="math-tex">$E_0$</span>，故 <span class="math-tex">$pc=\sqrt{(2E_0)^2-E_0^2}=\sqrt{3}E_0$</span>。</p></div></details>
+    <details class="fold-sub solution-fold"><summary>展开逐步解析与答案</summary><div class="fold-body"><ol>
+<li><span class="math-tex">$E_k=E_0$</span>，<span class="math-tex">$E=E_0+E_k=2E_0$</span>。</li>
+<li><span class="math-tex">$pc=\sqrt{E^2-E_0^2}=\sqrt{3}E_0\approx 1.732\times 0.511\approx 0.885\,\text{MeV}$</span>，故 <span class="math-tex">$p\approx 0.885\,\text{MeV}/c$</span>。</li>
+<li>换算 SI：<span class="math-tex">$p=\frac{0.885\times 10^6\times 1.60\times 10^{-19}}{3.00\times 10^8}\approx 4.72\times 10^{-22}\,\text{kg}\cdot\text{m/s}$</span>。</li>
+</ol></div></details>
+  </div>
+</article>
 </article></main>
 <div class="empty-state card" id="err-empty" hidden>
   <p>没有匹配的错题条目</p>
@@ -3028,11 +3155,11 @@ th { background: var(--surface-soft); font-weight: 600; }
 </div>
 
   </div>
-  <div class="about-modal-backdrop" id="about-modal-backdrop" hidden></div><section class="about-modal" id="about-modal" role="dialog" aria-modal="true" aria-labelledby="about-modal-title" data-skill-version="1.2.0" data-doc-kind="errors" data-repo-url="https://github.com/MinzeKoi/Swipe-Review" data-issues-url="https://github.com/MinzeKoi/Swipe-Review/issues/new" hidden><div class="about-modal-head"><div class="about-modal-brand"><svg class="sr-brand-icon sr-brand-icon-badge" width="46" height="46" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="4" y="13" width="12" height="38" rx="6" fill="var(--surface-soft)" stroke="var(--border)" stroke-width="2"/><line x1="7" y1="24" x2="11" y2="24" stroke="var(--border)" stroke-width="2" stroke-linecap="round"/><line x1="7" y1="30" x2="11" y2="30" stroke="var(--border)" stroke-width="2" stroke-linecap="round"/><rect x="48" y="13" width="12" height="38" rx="6" fill="var(--surface-soft)" stroke="var(--border)" stroke-width="2"/><line x1="53" y1="24" x2="57" y2="24" stroke="var(--border)" stroke-width="2" stroke-linecap="round"/><line x1="53" y1="30" x2="57" y2="30" stroke="var(--border)" stroke-width="2" stroke-linecap="round"/><rect x="11" y="7" width="42" height="50" rx="10" fill="var(--surface-elevated)" stroke="var(--accent)" stroke-width="2.6"/><line x1="18" y1="14" x2="25" y2="14" stroke="var(--accent)" stroke-width="2.4" stroke-linecap="round"/><line x1="28.5" y1="14" x2="35.5" y2="14" stroke="var(--accent-soft)" stroke-width="2.4" stroke-linecap="round"/><line x1="39" y1="14" x2="46" y2="14" stroke="var(--accent-soft)" stroke-width="2.4" stroke-linecap="round"/><rect x="16" y="20" width="15" height="31" rx="4" fill="var(--board-bg)"/><circle cx="19.5" cy="24" r="0.9" fill="var(--border)"/><circle cx="23.5" cy="24" r="0.9" fill="var(--border)"/><circle cx="27.5" cy="24" r="0.9" fill="var(--border)"/><line x1="19" y1="30" x2="28" y2="30" stroke="var(--accent)" stroke-width="2.4" stroke-linecap="round"/><line x1="19" y1="35" x2="26" y2="35" stroke="var(--muted)" stroke-width="1.8" stroke-linecap="round" opacity="0.65"/><rect x="19" y="39" width="9" height="6" rx="2.5" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.3" stroke-dasharray="2 1.6"/><line x1="33.5" y1="20" x2="33.5" y2="51" stroke="var(--border)" stroke-width="1.3"/><circle cx="38" cy="26" r="2.2" fill="var(--amber-soft)" stroke="var(--amber)" stroke-width="1.1"/><rect x="41.5" y="23" width="7.5" height="7" rx="2.5" fill="var(--accent-soft)"/><line x1="43.5" y1="26.5" x2="47" y2="26.5" stroke="var(--accent)" stroke-width="1.5" stroke-linecap="round"/><circle cx="38" cy="37.5" r="2.2" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.1"/><rect x="41.5" y="34.5" width="7.5" height="7.5" rx="2.5" fill="var(--warn-soft)"/><line x1="43.5" y1="38.2" x2="47" y2="38.2" stroke="var(--warn)" stroke-width="1.5" stroke-linecap="round"/><rect x="41.5" y="45.5" width="7.5" height="3.2" rx="1.6" fill="var(--accent)"/></svg><div class="about-modal-title-wrap"><h3 class="about-modal-title" id="about-modal-title">关于 Swipe-Review</h3><div class="about-modal-subtitle">交互式错题本 · 单文件自包含 HTML</div></div></div><button type="button" class="about-modal-close" data-about-close aria-label="关闭关于面板">关闭 Esc</button></div><p class="about-modal-desc">按错因与掌握状态集中管理错题，支持原题复盘、自定义日期复做记录与变式再做一题实时公式预览。</p><dl class="about-meta-list"><div class="about-meta-row"><dt>Skill 版本</dt><dd><span class="about-version-badge">v1.2.0</span></dd></div><div class="about-meta-row"><dt>当前页面</dt><dd>错题本</dd></div><div class="about-meta-row"><dt>GitHub 仓库</dt><dd><a class="about-meta-link" href="https://github.com/MinzeKoi/Swipe-Review" target="_blank" rel="noopener noreferrer">MinzeKoi/Swipe-Review</a></dd></div><div class="about-meta-row"><dt>作者维护</dt><dd><a class="about-meta-link" href="https://github.com/MinzeKoi" target="_blank" rel="noopener noreferrer">MinzeKoi</a></dd></div><div class="about-meta-row"><dt>演进来源</dt><dd><a class="about-meta-link" href="https://github.com/yoli-mi/good-learning" target="_blank" rel="noopener noreferrer">yoli-mi/good-learning</a></dd></div><div class="about-meta-row"><dt>开源协议</dt><dd>MIT License</dd></div></dl><p class="about-privacy-note">复制的排查信息与提 Issue 提示词仅包含版本号、页面类型、主题配色与窗口/浏览器摘要，不含任何本地文件路径或私密学习内容。</p><div class="about-modal-actions"><button type="button" class="about-action-btn" id="about-copy-env-btn">复制版本与环境信息</button><a class="about-action-btn" href="https://github.com/MinzeKoi/Swipe-Review" target="_blank" rel="noopener noreferrer">前往仓库</a><button type="button" class="about-action-btn about-action-primary" id="about-copy-issue-prompt-btn">复制报告 Bug 或功能建议的提示词</button></div><div class="about-issue-preview" id="about-issue-preview" hidden><div class="about-issue-preview-head"><span class="about-issue-preview-title">Agent 提 Issue 提示词预览（可确认或手动修改）</span><button type="button" class="about-issue-recopy-btn" id="about-recopy-issue-prompt-btn">重新复制</button></div><textarea class="about-issue-textarea" id="about-issue-prompt-textarea" rows="9" aria-label="报告 Bug 或功能建议的 Agent 提示词预览"></textarea></div></section>
+  <div class="about-modal-backdrop" id="about-modal-backdrop" hidden></div><section class="about-modal" id="about-modal" role="dialog" aria-modal="true" aria-labelledby="about-modal-title" data-skill-version="1.3.0" data-doc-kind="errors" data-repo-url="https://github.com/MinzeKoi/Swipe-Review" data-issues-url="https://github.com/MinzeKoi/Swipe-Review/issues/new" hidden><div class="about-modal-head"><div class="about-modal-brand"><svg class="sr-brand-icon sr-brand-icon-badge" width="46" height="46" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="4" y="13" width="12" height="38" rx="6" fill="var(--surface-soft)" stroke="var(--border)" stroke-width="2"/><line x1="7" y1="24" x2="11" y2="24" stroke="var(--border)" stroke-width="2" stroke-linecap="round"/><line x1="7" y1="30" x2="11" y2="30" stroke="var(--border)" stroke-width="2" stroke-linecap="round"/><rect x="48" y="13" width="12" height="38" rx="6" fill="var(--surface-soft)" stroke="var(--border)" stroke-width="2"/><line x1="53" y1="24" x2="57" y2="24" stroke="var(--border)" stroke-width="2" stroke-linecap="round"/><line x1="53" y1="30" x2="57" y2="30" stroke="var(--border)" stroke-width="2" stroke-linecap="round"/><rect x="11" y="7" width="42" height="50" rx="10" fill="var(--surface-elevated)" stroke="var(--accent)" stroke-width="2.6"/><line x1="18" y1="14" x2="25" y2="14" stroke="var(--accent)" stroke-width="2.4" stroke-linecap="round"/><line x1="28.5" y1="14" x2="35.5" y2="14" stroke="var(--accent-soft)" stroke-width="2.4" stroke-linecap="round"/><line x1="39" y1="14" x2="46" y2="14" stroke="var(--accent-soft)" stroke-width="2.4" stroke-linecap="round"/><rect x="16" y="20" width="15" height="31" rx="4" fill="var(--board-bg)"/><circle cx="19.5" cy="24" r="0.9" fill="var(--border)"/><circle cx="23.5" cy="24" r="0.9" fill="var(--border)"/><circle cx="27.5" cy="24" r="0.9" fill="var(--border)"/><line x1="19" y1="30" x2="28" y2="30" stroke="var(--accent)" stroke-width="2.4" stroke-linecap="round"/><line x1="19" y1="35" x2="26" y2="35" stroke="var(--muted)" stroke-width="1.8" stroke-linecap="round" opacity="0.65"/><rect x="19" y="39" width="9" height="6" rx="2.5" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.3" stroke-dasharray="2 1.6"/><line x1="33.5" y1="20" x2="33.5" y2="51" stroke="var(--border)" stroke-width="1.3"/><circle cx="38" cy="26" r="2.2" fill="var(--amber-soft)" stroke="var(--amber)" stroke-width="1.1"/><rect x="41.5" y="23" width="7.5" height="7" rx="2.5" fill="var(--accent-soft)"/><line x1="43.5" y1="26.5" x2="47" y2="26.5" stroke="var(--accent)" stroke-width="1.5" stroke-linecap="round"/><circle cx="38" cy="37.5" r="2.2" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.1"/><rect x="41.5" y="34.5" width="7.5" height="7.5" rx="2.5" fill="var(--warn-soft)"/><line x1="43.5" y1="38.2" x2="47" y2="38.2" stroke="var(--warn)" stroke-width="1.5" stroke-linecap="round"/><rect x="41.5" y="45.5" width="7.5" height="3.2" rx="1.6" fill="var(--accent)"/></svg><div class="about-modal-title-wrap"><h3 class="about-modal-title" id="about-modal-title">关于 Swipe-Review</h3><div class="about-modal-subtitle">交互式错题本 · 单文件自包含 HTML</div></div></div><button type="button" class="about-modal-close" data-about-close aria-label="关闭关于面板">关闭 Esc</button></div><p class="about-modal-desc">按错因与掌握状态集中管理错题，支持原题复盘、自定义日期复做记录与变式再做一题实时公式预览。</p><dl class="about-meta-list"><div class="about-meta-row"><dt>Skill 版本</dt><dd><span class="about-version-badge">v1.3.0</span></dd></div><div class="about-meta-row"><dt>当前页面</dt><dd>错题本</dd></div><div class="about-meta-row"><dt>GitHub 仓库</dt><dd><a class="about-meta-link" href="https://github.com/MinzeKoi/Swipe-Review" target="_blank" rel="noopener noreferrer">MinzeKoi/Swipe-Review</a></dd></div><div class="about-meta-row"><dt>作者维护</dt><dd><a class="about-meta-link" href="https://github.com/MinzeKoi" target="_blank" rel="noopener noreferrer">MinzeKoi</a></dd></div><div class="about-meta-row"><dt>演进来源</dt><dd><a class="about-meta-link" href="https://github.com/yoli-mi/good-learning" target="_blank" rel="noopener noreferrer">yoli-mi/good-learning</a></dd></div><div class="about-meta-row"><dt>开源协议</dt><dd>MIT License</dd></div></dl><p class="about-privacy-note">复制的排查信息与提 Issue 提示词仅包含版本号、页面类型、主题配色与窗口/浏览器摘要，不含任何本地文件路径或私密学习内容。</p><div class="about-modal-actions"><button type="button" class="about-action-btn" id="about-copy-env-btn">复制版本与环境信息</button><a class="about-action-btn" href="https://github.com/MinzeKoi/Swipe-Review" target="_blank" rel="noopener noreferrer">前往仓库</a><button type="button" class="about-action-btn about-action-primary" id="about-copy-issue-prompt-btn">复制报告 Bug 或功能建议的提示词</button></div><div class="about-issue-preview" id="about-issue-preview" hidden><div class="about-issue-preview-head"><span class="about-issue-preview-title">Agent 提 Issue 提示词预览（可确认或手动修改）</span><button type="button" class="about-issue-recopy-btn" id="about-recopy-issue-prompt-btn">重新复制</button></div><textarea class="about-issue-textarea" id="about-issue-prompt-textarea" rows="9" aria-label="报告 Bug 或功能建议的 Agent 提示词预览"></textarea></div></section>
   <script>
     const STORAGE_KEY = "swipe-review:errors:6f0f6fe808";
-    window.SWIPE_META = {"version": "1.2.0", "docKind": "errors", "docKindLabel": "错题本", "repoUrl": "https://github.com/MinzeKoi/Swipe-Review", "issuesUrl": "https://github.com/MinzeKoi/Swipe-Review/issues/new", "author": "MinzeKoi", "license": "MIT"};
-    window.SWIPE_PAGE_DEFAULTS = {"theme": null, "palette": "forest", "sound": true, "sound_volume": 100, "idle_remind_min": 0, "idle_remind_sec": 0, "idle_remind_continuous": false, "sound_presets": {"nav": "default", "success": "default", "tap": "default", "idle": "default"}, "math_input_mode": "typst", "show_timer": true, "cloze_default": "hidden"};
+    window.SWIPE_META = {"version": "1.3.0", "docKind": "errors", "docKindLabel": "错题本", "repoUrl": "https://github.com/MinzeKoi/Swipe-Review", "issuesUrl": "https://github.com/MinzeKoi/Swipe-Review/issues/new", "author": "MinzeKoi", "license": "MIT"};
+    window.SWIPE_PAGE_DEFAULTS = {"theme": null, "palette": "forest", "sound": true, "sound_volume": 100, "idle_remind_min": 0, "idle_remind_sec": 0, "idle_remind_continuous": false, "idle_remind_exercise_mode": "same", "sound_presets": {"nav": "default", "success": "default", "tap": "default", "idle": "default"}, "math_input_mode": "typst", "show_timer": true, "cloze_default": "hidden"};
     function applySwipeTheme(theme) {
       const next = theme === 'dark' ? 'dark' : 'light';
       document.documentElement.dataset.theme = next;
@@ -3619,6 +3746,15 @@ th { background: var(--surface-soft); font-weight: 600; }
         }
       }
 
+      if (hasKey('idle_remind_exercise_mode') && (cur.idle_remind_exercise_mode === 'same' || cur.idle_remind_exercise_mode === 'extend' || cur.idle_remind_exercise_mode === 'pause')) {
+        const baseExMode = (base.idle_remind_exercise_mode === 'extend' || base.idle_remind_exercise_mode === 'pause') ? base.idle_remind_exercise_mode : 'same';
+        if (cur.idle_remind_exercise_mode !== baseExMode) {
+          const exModeLabels = { same: '同平时', extend: '延长 2 倍', pause: '暂停' };
+          lines.push(`- 做题时走神提醒：${exModeLabels[cur.idle_remind_exercise_mode]}（idle_remind_exercise_mode: "${cur.idle_remind_exercise_mode}"）`);
+          patch.idle_remind_exercise_mode = cur.idle_remind_exercise_mode;
+        }
+      }
+
       if (hasKey('sound_presets') && cur.sound_presets && typeof cur.sound_presets === 'object') {
         const basePresets = base.sound_presets && typeof base.sound_presets === 'object' ? base.sound_presets : {};
         const changedPresets = {};
@@ -3931,17 +4067,26 @@ th { background: var(--surface-soft); font-weight: 600; }
     function refreshAllTypstPreviews() {
       document.querySelectorAll('.scratch-input').forEach(ta => renderFormulaPreview(ta));
     }
+  const EVAL_ALT_VALUE = '与答案解法不一样/不确定对错';
+  const EVAL_ALT_FEEDBACK_LABEL = '与答案解法不一样 / 不确定对错（待核对）';
   function isEvalWrong(val) {
     return val === '提示后无思路' || val === '做错' || val === '卡壳/做错';
   }
+  function isEvalAlt(val) {
+    return val === EVAL_ALT_VALUE;
+  }
+  function formatEvalFeedbackLabel(val) {
+    return val === EVAL_ALT_VALUE ? EVAL_ALT_FEEDBACK_LABEL : val;
+  }
   function countEvalStates(cardsList, evalsMap) {
-    const counts = { ok: 0, hint: 0, stuck: 0, wrong: 0, pending: 0 };
+    const counts = { ok: 0, hint: 0, stuck: 0, wrong: 0, alt: 0, pending: 0 };
     cardsList.forEach(c => {
       const v = evalsMap[c.dataset.exId] || '';
       if (v === '独立做对') counts.ok += 1;
       else if (v === '看提示做对') counts.hint += 1;
       else if (v === '提示后无思路') counts.stuck += 1;
       else if (v === '做错') counts.wrong += 1;
+      else if (v === EVAL_ALT_VALUE) counts.alt += 1;
       else counts.pending += 1;
     });
     return counts;
@@ -4109,10 +4254,11 @@ th { background: var(--surface-soft); font-weight: 600; }
     const syntaxNote = getExerciseFeedbackSyntaxNote(usedModes);
     const lines = [`【${document.title}】今日练习反馈${syntaxNote}：`];
     const evalCounts = countEvalStates(cardsList, state.evals);
-    lines.push(`自评统计：独立做对 ${evalCounts.ok}｜看提示做对 ${evalCounts.hint}｜提示后无思路 ${evalCounts.stuck}｜做错 ${evalCounts.wrong}｜待完成 ${evalCounts.pending}`);
+    lines.push(`自评统计：独立做对 ${evalCounts.ok}｜看提示做对 ${evalCounts.hint}｜提示后无思路 ${evalCounts.stuck}｜做错 ${evalCounts.wrong}｜与答案解法不一样/不确定对错 ${evalCounts.alt}｜待完成 ${evalCounts.pending}`);
     cardsList.forEach(card => {
       const id = card.dataset.exId;
-      const ev = state.evals[id] || '待完成';
+      const rawEv = state.evals[id] || '待完成';
+      const ev = formatEvalFeedbackLabel(rawEv);
       const mode = normalizeAnswerMode(state.modes[id], preferredMath);
       const draft = (state.drafts[id] || '').replace(/\r\n/g, '\n').trim();
       const syntaxTag = hasMixedModes ? `（${mode === 'latex' ? 'LaTeX' : 'Typst'}）` : '';
@@ -4127,6 +4273,9 @@ th { background: var(--surface-soft); font-weight: 600; }
         lines.push(`- ${id}：${ev} | 作答${syntaxTag}：${draft}`);
       }
     });
+    if (evalCounts.alt > 0) {
+      lines.push('（注：标注「与答案解法不一样 / 不确定对错（待核对）」的题目请重点核对另解推理是否严谨及结果是否等价，确认后再决定标记为掌握或记入错题本。）');
+    }
     return lines;
   }
     const SWIPE_KATEX_OPTIONS = {
@@ -4258,6 +4407,52 @@ th { background: var(--surface-soft); font-weight: 600; }
         syncClozeChipAria(chip);
       });
     }
+    const MIN_DISPLAY_MATH_SCALE = 0.68;
+    window.fitDisplayFormulas = function(root) {
+      const scope = root && root.querySelectorAll ? root : document;
+      if (!scope || !scope.querySelectorAll) return;
+      const displays = scope.querySelectorAll('.katex-display');
+      displays.forEach(displayEl => {
+        const katexEl = displayEl.querySelector(':scope > .katex') || displayEl.querySelector('.katex');
+        if (!katexEl) return;
+        const availWidth = displayEl.clientWidth - 4;
+        if (availWidth <= 40) return;
+        katexEl.style.fontSize = '';
+        displayEl.classList.remove('is-math-overflow');
+        delete displayEl.dataset.mathScale;
+        const naturalWidth = katexEl.scrollWidth;
+        if (naturalWidth > availWidth + 1) {
+          const rawRatio = availWidth / naturalWidth;
+          if (rawRatio >= MIN_DISPLAY_MATH_SCALE) {
+            const scale = Math.max(MIN_DISPLAY_MATH_SCALE, Math.min(1, rawRatio * 0.985));
+            katexEl.style.fontSize = `${(scale * 100).toFixed(1)}%`;
+            displayEl.dataset.mathScale = scale.toFixed(2);
+          } else {
+            katexEl.style.fontSize = `${(MIN_DISPLAY_MATH_SCALE * 100).toFixed(1)}%`;
+            displayEl.dataset.mathScale = MIN_DISPLAY_MATH_SCALE.toFixed(2);
+            displayEl.classList.add('is-math-overflow');
+          }
+        }
+      });
+    };
+    let _mathResizeTimer = null;
+    if (typeof window !== 'undefined' && typeof window.addEventListener === 'function') {
+      window.addEventListener('resize', () => {
+        if (_mathResizeTimer !== null) clearTimeout(_mathResizeTimer);
+        _mathResizeTimer = setTimeout(() => {
+          _mathResizeTimer = null;
+          window.fitDisplayFormulas(document);
+        }, 120);
+      });
+    }
+    if (typeof document !== 'undefined' && typeof document.addEventListener === 'function') {
+      document.addEventListener('toggle', ev => {
+        const det = ev && ev.target;
+        if (det && det.tagName === 'DETAILS' && det.open) {
+          window.fitDisplayFormulas(det);
+        }
+      }, true);
+    }
     window.renderSwipeMath = function(el) {
       const target = el || document.body;
       if (typeof renderMathInElement === 'function') {
@@ -4268,6 +4463,10 @@ th { background: var(--surface-soft); font-weight: 600; }
         hydrateOfflineSwipeClozes(target);
       }
       hydrateMathClozes(target);
+      window.fitDisplayFormulas(target);
+      if (typeof requestAnimationFrame === 'function') {
+        requestAnimationFrame(() => window.fitDisplayFormulas(target));
+      }
       try {
         if (typeof CustomEvent === 'function' && typeof document.dispatchEvent === 'function') {
           document.dispatchEvent(new CustomEvent('swipe:mathhydrated', { detail: { target } }));
