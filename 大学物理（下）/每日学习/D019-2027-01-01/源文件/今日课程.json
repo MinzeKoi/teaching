@@ -1,0 +1,652 @@
+{
+  "kind": "day",
+  "doc_id": "scut-univ-physics-2-d019",
+  "title": "D019：康普敦效应与德布罗意波（K18，跳过光电效应与不确定关系）",
+  "date": "2027-01-01",
+  "mode": "复习模式",
+  "duration": "90–120 分钟",
+  "preferences": {
+    "theme": "light",
+    "palette": "mist",
+    "idle_remind_min": 0,
+    "idle_remind_continuous": true,
+    "sound_presets": {
+      "nav": "marimba",
+      "success": "arcade",
+      "tap": "drop",
+      "idle": "radar"
+    }
+  },
+  "links": {
+    "knowledge": "../../知识清单.html",
+    "errors": "../../错题本.html",
+    "prev_day": "../D018-2026-12-31/今日课程.html"
+  },
+  "goals": [
+    "5 分钟开篇微型复验清零 D018 三处动作失误（ERR-26 洛伦兹变换与双视角、ERR-27 静能 E₀、ERR-24 螺绕环磁能积分）",
+    "吃透康普敦散射的弹性碰撞图像、波长偏移公式 Δλ = λc(1 − cosθ) 与反冲电子动能/动量计算（跳过光电效应）",
+    "打通德布罗意波长 λ = h/p 的四类动量求法，并熟练判别电压加速电子的低速近似与相对论公式（跳过不确定关系）"
+  ],
+  "prerequisites": [
+    "已完成 D018 狭义相对论时空观与动量-能量关系 E² = (pc)² + E₀² 演练",
+    "已明确《2025 级复习纲要》剔除光电效应与海森堡不确定关系，专注 K18 考纲内核心题型"
+  ],
+  "completion_criteria": [
+    "开篇 3 道热身快检（QC1–QC3）全部一次答对，确认 D018 卡点不再复发",
+    "独立完成 U2 与 U3 共 4 道 K18 专项练习（E1–E4）及 2 道跨单元综合题（M1–M2），并复制反馈回传"
+  ],
+  "map": {
+    "title": "D019 闯关路线",
+    "steps": [
+      "U1：5 分钟定向热身（清零 ERR-26 / 27 / 24）",
+      "U2：康普敦效应——光子动量与波长偏移（K18 上）",
+      "U3：德布罗意物质波——低速 vs 相对论与多场景动量（K18 下）",
+      "综合实战：康普敦 + 相对论物质波串联 & 螺绕环零笔误回马枪"
+    ]
+  },
+  "intro_dialogue": [
+    {
+      "role": "teacher",
+      "emoji": "🎆",
+      "text": "2027 新年第一天！今天我们拿下近代物理的第二块核心拼图——**康普敦效应与德布罗意波（K18）**。按官方复习纲要，今天**直接跳过光电效应和不确定关系**，把时间 100% 砸在必考题型上！",
+      "cta": "先收一下昨天 D018 的小尾巴？"
+    },
+    {
+      "role": "teacher",
+      "emoji": "🔧",
+      "text": "昨天 D018 你整体非常稳，只差三处精准动作：`ERR-26`（洛伦兹时间变换漏 $c^2$、固有长度双视角反了）、`ERR-27`（$E^2=(pc)^2+E_0^2$ 写成 $E_k^2$）和 `ERR-24`（螺绕环磁能抄丢 $\\pi^2$ 与 $r^2$）。开篇 3 道快检直接清零！",
+      "cta": "今天新课难不难？"
+    },
+    {
+      "role": "teacher",
+      "emoji": "⚡",
+      "text": "K18 公式少、套路极清，2022 级 A 卷直接出了两道填空（康普敦偏移比 + 500 V 电子德布罗意波长），而且**相对论电子的德布罗意波长正好无缝复用昨天的 $E^2=(pc)^2+E_0^2$**。咱们一气呵成！",
+      "cta": ""
+    }
+  ],
+  "units": [
+    {
+      "id": "U1",
+      "title": "单元 1：5 分钟定向热身——清零 ERR-26、ERR-27 与 ERR-24",
+      "knowledge_ids": [
+        "K16",
+        "K17",
+        "K15"
+      ],
+      "cards": [
+        {
+          "type": "concept",
+          "title": "30 秒速清 D018 三处动作失误：量纲、静能与对数形态",
+          "board": [
+            {
+              "label": "① ERR-26 洛伦兹时间变换 & 双视角铁律",
+              "step": 1,
+              "content": "$$t' = \\gamma\\!\\left(t - \\frac{ux}{==c^2==}\\right)$$\n- **谁测固有长度 $L_0$**：看路程/尺子相对哪个系**静止**（大气层相对地面静止 $\\implies$ 地面测的 $L = v\\tau$ 是固有长度，运动系看到收缩厚度 $L' = L/\\gamma = v\\tau_0$）。\n- **算完必验自洽**：同一参考系里，$L = v\\tau$ 与 $L' = v\\tau_0$ 必须各自成立！"
+            },
+            {
+              "label": "② ERR-27 动量-能量直角三角形（今日直接复用）",
+              "step": 2,
+              "content": "$$E^2 = (pc)^2 + ==E_0^2== \\implies pc = \\sqrt{E^2 - E_0^2} = \\sqrt{E_k(E_k + 2E_0)}$$\n- **静止极限心检**：$p=0$ 时总能 $E$ 必须退化为**静能 $E_0$**（绝不是 $E_k$）！"
+            },
+            {
+              "label": "③ ERR-24 螺绕环磁能积分防抄丢平方",
+              "step": 3,
+              "content": "$$w_m(r) = \\frac{B^2}{2\\mu} = \\frac{\\mu N^2 I^2}{==8\\pi^2 r^2==}, \\quad dV = ==2\\pi r h\\,dr==$$\n- 相乘化简必剩 $\\frac{1}{r}\\,dr$，积分结果**必长成 $\\ln\\frac{R_2}{R_1}$**！"
+            }
+          ],
+          "dialogue": [
+            {
+              "role": "teacher",
+              "emoji": "🧭",
+              "text": "先看 `ERR-26`：写完 $t'=\\gamma(t-\\frac{ux}{c^2})$ 瞄一眼量纲——$u/c$ 无量纲，再乘 $x/c$ 才是时间，所以分母一定是 **$c^2$**；双视角题算完后拿 $L=v\\tau$ 和 $L'=v\\tau_0$ 各自核一遍，只要对不上立刻就知道哪边反了。",
+              "cta": "第二条 ERR-27 怎么防？",
+              "board_step": 1
+            },
+            {
+              "role": "teacher",
+              "emoji": "📐",
+              "text": "`ERR-27` 今天就会直接用来算高速电子的德布罗意波长！记住直角三角形三条边：**斜边总能 $E$，直角边动量能 $pc$ 和静能 $E_0$**。粒子静止 $p=0$ 时总能等于静能 $E_0$，绝不会变成 $E_k$。",
+              "cta": "最后再盯一下螺绕环积分",
+              "board_step": 2
+            },
+            {
+              "role": "teacher",
+              "emoji": "🔍",
+              "text": "昨天 M2 你已经改掉了漏乘 $dV$ 的老毛病，只差代数抄写把 $\\pi^2$ 和 $r^2$ 盯紧：看到结果算出 $(R_2-R_1)$ 而不是 $\\ln\\frac{R_2}{R_1}$，脑子里立刻拉响警报！下面 3 道热身快检直接检验。",
+              "cta": "",
+              "board_step": 3
+            }
+          ],
+          "plain": "时间变换分母必有 c²；能量三角形直角边是静能 E₀；B∝1/r 的磁能积分必出 ln(R₂/R₁)。"
+        },
+        {
+          "type": "quick_check",
+          "id": "QC1",
+          "title": "热身快检 1：飞船星际航行双视角自洽核对（清零 ERR-26）",
+          "emoji": "🚀",
+          "lead": "先锁死谁测固有长度、谁测固有时间，再用同系 $L'=ut'$ 核对一遍！",
+          "prompt": "一艘飞船以 $u = 0.8c$（$\\gamma = 5/3$）从地球飞往地球系测得距离为 $L_0 = 4.0$ 光年的恒星。飞船上的宇航员测得的飞行时间 $t'$ 与看到的星际距离 $L'$ 分别是多少？",
+          "options": [
+            "$t' = 5.0$ 年，$L' = 4.0$ 光年",
+            "$t' = 3.0$ 年，$L' = 2.4$ 光年",
+            "$t' = 3.0$ 年，$L' = 6.67$ 光年",
+            "$t' = 8.33$ 年，$L' = 2.4$ 光年"
+          ],
+          "answer": 1,
+          "explanation": "地球与恒星相对地球系静止，故 $L_0=4.0$ 光年为固有长度，地球系测得时间 $t = L_0/u = 5.0$ 年；出发与到达在飞船系同地发生，故 $t' = t/\\gamma = 3.0$ 年（固有时间），飞船系看到的收缩距离 $L' = L_0/\\gamma = 2.4$ 光年。自洽验证：$u t' = 0.8c \\times 3.0\\text{ 年} = 2.4$ 光年 $= L'$！",
+          "plain": "地球系测固有长 L₀=4.0 光年、膨胀时 t=5.0 年；飞船系测固有时 t'=3.0 年、收缩长 L'=2.4 光年。"
+        },
+        {
+          "type": "quick_check",
+          "id": "QC2",
+          "title": "热身快检 2：静能 E₀ 与动量-能量关系秒判（清零 ERR-27）",
+          "emoji": "📐",
+          "lead": "这道题一会儿还会变身成《习题 08》德布罗意波长填空题，先稳稳拿下 $pc$！",
+          "prompt": "静能为 $E_0 = 0.511\\,\\text{MeV}$ 的电子从静止经 $U = 0.511\\,\\text{MV}$ 加速，使其动能 $E_k = E_0$。利用动量-能量关系求 $pc$ 等于多少？",
+          "options": [
+            "$pc = E_0$",
+            "$pc = \\sqrt{2}\\,E_0$",
+            "$pc = \\sqrt{3}\\,E_0$",
+            "$pc = 2\\,E_0$"
+          ],
+          "answer": 2,
+          "explanation": "$E_k = E_0 \\implies$ 总能 $E = E_0 + E_k = 2E_0$。代入 $E^2 = (pc)^2 + E_0^2$（切记是静能 $E_0^2$），得 $pc = \\sqrt{(2E_0)^2 - E_0^2} = \\sqrt{3}\\,E_0 \\approx 0.885\\,\\text{MeV}$。",
+          "plain": "斜边 E = 2E₀，一条直角边是静能 E₀，另一条直角边 pc = √(4−1) E₀ = √3 E₀。"
+        },
+        {
+          "type": "quick_check",
+          "id": "QC3",
+          "title": "热身快检 3：螺绕环磁能密度与积分形态自检（清零 ERR-24）",
+          "emoji": "🧲",
+          "lead": "只看代数系数与 $r$ 的幂次，10 秒锁定正确积分式！",
+          "prompt": "矩形截面螺绕环内径 $R_1$、外径 $R_2$、高 $h$、总匝数 $N$、介质磁导率 $\\mu$，通电流 $I$。用磁能密度 $w_m(r) = \\frac{B^2}{2\\mu}$ 与薄壳体积元 $dV = 2\\pi r h\\,dr$ 积分求总磁能 $W_m$，下列化简后的被积表达式正确的是？",
+          "options": [
+            "$\\int_{R_1}^{R_2} \\frac{\\mu N^2 I^2}{8\\pi r^2}\\cdot 2\\pi r h\\,dr = \\frac{\\mu N^2 I^2 h}{4}\\ln\\frac{R_2}{R_1}$",
+            "$\\int_{R_1}^{R_2} \\frac{\\mu N^2 I^2}{8\\pi^2 r^2}\\cdot 2\\pi r h\\,dr = \\frac{\\mu N^2 I^2 h}{4\\pi}\\ln\\frac{R_2}{R_1}$",
+            "$\\int_{R_1}^{R_2} \\frac{\\mu N^2 I^2}{8\\pi^2 r}\\cdot 2\\pi r h\\,dr = \\frac{\\mu N^2 I^2 h}{4\\pi}(R_2 - R_1)$",
+            "$\\int_{R_1}^{R_2} \\frac{\\mu N^2 I^2}{8\\pi^2 r^2}\\cdot h\\,dr = \\frac{\\mu N^2 I^2 h}{8\\pi^2}\\left(\\frac{1}{R_1} - \\frac{1}{R_2}\\right)$"
+          ],
+          "answer": 1,
+          "explanation": "$B(r) = \\frac{\\mu N I}{2\\pi r}$，平方后分母必为 $4\\pi^2 r^2$，再除以 $2\\mu$ 得 $w_m(r) = \\frac{\\mu N^2 I^2}{8\\pi^2 r^2}$；乘以 $dV = 2\\pi r h\\,dr$ 约去一个 $2\\pi r$，得 $\\frac{\\mu N^2 I^2 h}{4\\pi}\\int_{R_1}^{R_2}\\frac{dr}{r} = \\frac{\\mu N^2 I^2 h}{4\\pi}\\ln\\frac{R_2}{R_1}$。",
+          "plain": "B 平方后分母一定带 4π²r²，乘上 2πrh dr 后必定约成 (1/4π)·(dr/r)，积出 ln(R₂/R₁)。"
+        }
+      ]
+    },
+    {
+      "id": "U2",
+      "title": "单元 2：康普敦效应——光子动量、弹性碰撞与波长偏移（K18 上）",
+      "knowledge_ids": [
+        "K18"
+      ],
+      "cards": [
+        {
+          "type": "concept",
+          "title": "康普敦效应核心图像：光子与自由电子的弹性碰撞",
+          "diagram": {
+            "title": "康普顿散射弹性碰撞几何示意图",
+            "caption": "入射光子 (λ₀) 与静止自由电子弹性碰撞，散射角 θ、反冲角 φ 分别在入射方向两侧",
+            "svg": "<svg viewBox=\"0 0 640 245\" width=\"100%\" role=\"img\" aria-label=\"康普顿散射光子与自由电子弹性碰撞示意图\">\n  <defs>\n    <marker id=\"d19-c-arr\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\">\n      <path d=\"M0,1 L9,5 L0,9 z\" fill=\"var(--accent)\"/>\n    </marker>\n    <marker id=\"d19-c-warn\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\">\n      <path d=\"M0,1 L9,5 L0,9 z\" fill=\"var(--warn)\"/>\n    </marker>\n    <marker id=\"d19-c-muted\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\">\n      <path d=\"M0,1 L9,5 L0,9 z\" fill=\"var(--muted)\"/>\n    </marker>\n  </defs>\n  <rect x=\"16\" y=\"14\" width=\"608\" height=\"217\" rx=\"10\" fill=\"var(--surface)\" stroke=\"var(--border)\" stroke-width=\"1.3\"/>\n  <text x=\"320\" y=\"38\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"var(--text)\">康普顿散射：入射光子与静止自由电子的弹性碰撞</text>\n  <!-- x axis -->\n  <line x1=\"52\" y1=\"132\" x2=\"585\" y2=\"132\" stroke=\"var(--muted)\" stroke-width=\"1.2\" stroke-dasharray=\"5,4\" marker-end=\"url(#d19-c-muted)\"/>\n  <text x=\"598\" y=\"136\" font-size=\"12\" fill=\"var(--muted)\">x</text>\n  <!-- y axis -->\n  <line x1=\"280\" y1=\"214\" x2=\"280\" y2=\"54\" stroke=\"var(--muted)\" stroke-width=\"1.2\" stroke-dasharray=\"5,4\" marker-end=\"url(#d19-c-muted)\"/>\n  <text x=\"292\" y=\"64\" font-size=\"12\" fill=\"var(--muted)\">y</text>\n  <!-- Incident photon wave -->\n  <path d=\"M68,132 Q80,118 92,132 T116,132 T140,132 T164,132 T188,132 T212,132 T236,132\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"2.2\"/>\n  <line x1=\"236\" y1=\"132\" x2=\"262\" y2=\"132\" stroke=\"var(--accent)\" stroke-width=\"2.2\" marker-end=\"url(#d19-c-arr)\"/>\n  <text x=\"152\" y=\"106\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"var(--accent)\">入射光子</text>\n  <text x=\"152\" y=\"160\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"var(--text)\">ε₀ = hc/λ₀，p₀ = h/λ₀</text>\n  <!-- Target electron -->\n  <circle cx=\"280\" cy=\"132\" r=\"10\" fill=\"var(--warn)\" fill-opacity=\"0.2\" stroke=\"var(--warn)\" stroke-width=\"2\"/>\n  <text x=\"280\" y=\"136\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"var(--warn)\">e⁻</text>\n  <text x=\"248\" y=\"198\" text-anchor=\"middle\" font-size=\"11\" fill=\"var(--muted)\">初静止 mₑc²</text>\n  <!-- Scattered photon -->\n  <line x1=\"290\" y1=\"126\" x2=\"482\" y2=\"62\" stroke=\"var(--accent)\" stroke-width=\"2.2\" marker-end=\"url(#d19-c-arr)\"/>\n  <text x=\"488\" y=\"58\" font-size=\"12\" font-weight=\"700\" fill=\"var(--accent)\">散射光子 (λ &gt; λ₀)</text>\n  <text x=\"488\" y=\"76\" font-size=\"11\" fill=\"var(--text)\">p' = h/λ</text>\n  <!-- Angle theta -->\n  <path d=\"M332,132 A52,52 0 0,0 326,114\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"1.6\"/>\n  <text x=\"346\" y=\"121\" font-size=\"12\" font-weight=\"700\" fill=\"var(--accent)\">θ</text>\n  <!-- Recoil electron -->\n  <line x1=\"289\" y1=\"138\" x2=\"446\" y2=\"196\" stroke=\"var(--warn)\" stroke-width=\"2.2\" marker-end=\"url(#d19-c-warn)\"/>\n  <circle cx=\"458\" cy=\"200\" r=\"8\" fill=\"var(--warn)\" fill-opacity=\"0.25\" stroke=\"var(--warn)\" stroke-width=\"1.8\"/>\n  <text x=\"458\" y=\"204\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"700\" fill=\"var(--warn)\">e⁻</text>\n  <text x=\"536\" y=\"196\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"var(--warn)\">反冲电子 p</text>\n  <text x=\"536\" y=\"213\" text-anchor=\"middle\" font-size=\"11\" fill=\"var(--text)\">Eₖ = hc/λ₀ − hc/λ</text>\n  <!-- Angle phi -->\n  <path d=\"M336,132 A56,56 0 0,1 331,152\" fill=\"none\" stroke=\"var(--warn)\" stroke-width=\"1.6\"/>\n  <text x=\"350\" y=\"150\" font-size=\"12\" font-weight=\"700\" fill=\"var(--warn)\">φ</text>\n</svg>",
+            "default_open": true
+          },
+          "board": [
+            {
+              "label": "① 光子的粒子性：能量与动量",
+              "step": 1,
+              "content": "$$\\varepsilon = h\\nu = \\frac{hc}{\\lambda}, \\qquad p = ==\\frac{h}{\\lambda}== = \\frac{\\varepsilon}{c}$$\n- 光子静止质量 $m_0 = 0$，由相对论 $E^2=(pc)^2+E_0^2$ 直接得 $\\varepsilon = pc$。"
+            },
+            {
+              "label": "② 康普顿波长偏移公式（必背）",
+              "step": 2,
+              "content": "$$\\Delta\\lambda = \\lambda - \\lambda_0 = ==\\lambda_C(1 - \\cos\\theta)== = 2\\lambda_C\\sin^2\\frac{\\theta}{2}$$\n- **电子康普顿波长**：$\\lambda_C = \\frac{h}{m_e c} \\approx ==2.426\\times 10^{-12}\\,\\text{m}== = 2.426\\,\\text{pm} = 0.02426\\,\\text{\\AA}$。\n- **符号说明**：$\\lambda_0$ 为入射光子波长，$\\lambda$ 为散射光子波长，$\\theta$ 为**散射光子与入射方向的夹角**，$m_e$ 为电子静止质量。"
+            },
+            {
+              "label": "③ 碰撞三大守恒与核心规律",
+              "step": 3,
+              "content": "$$\\begin{aligned}\n\\text{能量守恒：}&\\quad \\frac{hc}{\\lambda_0} + m_e c^2 = \\frac{hc}{\\lambda} + E_e \\implies E_k = \\frac{hc}{\\lambda_0} - \\frac{hc}{\\lambda} \\\\\n\\text{动量守恒：}&\\quad x:\\;\\frac{h}{\\lambda_0} = \\frac{h}{\\lambda}\\cos\\theta + p\\cos\\varphi, \\qquad y:\\;0 = \\frac{h}{\\lambda}\\sin\\theta - p\\sin\\varphi\n\\end{aligned}$$\n- **实验规律**：$\\Delta\\lambda$ 与入射波长 $\\lambda_0$ 及散射物质**均无关**，仅随 $\\theta$ 增大而增大；$\\theta = 0^\\circ$ 时 $\\Delta\\lambda=0$，$\\theta = 180^\\circ$ 时 $\\Delta\\lambda_{\\max} = 2\\lambda_C$（散射光子频率降得最多）。"
+            }
+          ],
+          "dialogue": [
+            {
+              "role": "teacher",
+              "emoji": "🎱",
+              "text": "经典电磁理论认为：X 射线照到石墨上，电子跟着同频振动再辐射，散射光**波长绝对不该变**。但康普顿在实验里偏偏测出了**波长变长**的成分，而且偏转角越大、波长拉得越长！",
+              "cta": "光子论怎么一招解释？",
+              "board_step": 1
+            },
+            {
+              "role": "teacher",
+              "emoji": "💡",
+              "text": "把 X 射线看成一颗颗既带**能量 $\\varepsilon=hc/\\lambda$**、又带**动量 $p=h/\\lambda$** 的“台球”！光子撞飞静止的自由电子，把一部分能量分给了电子，自己能量变小 $\\implies$ 波长自然变长！",
+              "cta": "波长具体变长了多少？",
+              "board_step": 2
+            },
+            {
+              "role": "teacher",
+              "emoji": "📏",
+              "text": "把能量守恒和动量守恒联立，就推导出全章最核心的一行：**$\\Delta\\lambda = \\lambda_C(1-\\cos\\theta)$**！注意它居然**跟入射波长 $\\lambda_0$ 和靶材都无关**，只取决于散射角 $\\theta$。另外记牢 $\\lambda_C = \\frac{h}{m_e c} \\approx 2.426\\,\\text{pm}$。",
+              "cta": "为什么还有原波长成分？",
+              "board_step": 3
+            },
+            {
+              "role": "teacher",
+              "emoji": "⚛️",
+              "text": "顺口提一句概念题：石墨里除了外层“准自由电子”，还有紧紧绑在原子核上的内层电子——光子撞它们相当于撞整颗原子（质量比 $m_e$ 大几万倍），$\\frac{h}{Mc}\\approx 0$，所以实验图里同时还能看到原波长 $\\lambda_0$ 的峰！",
+              "cta": "",
+              "board_step": 3
+            }
+          ],
+          "plain": "康普顿效应是光子与静止自由电子的弹性碰撞：光子丢能量所以波长变长，偏移量只看散射角 θ。",
+          "analogy": "就像高速母球（X 射线光子）斜撞静止目标球（自由电子），偏转越狠，母球分给目标球的动能越多、自己波长拉得越长。",
+          "takeaway": "记死 Δλ = λc(1 − cosθ)（λc ≈ 2.426 pm），以及电子动能必须用 hc/λ₀ − hc/λ 算。"
+        },
+        {
+          "type": "widget",
+          "title": "交互动画：康普敦弹性碰撞 + Δλ(θ) 实时联动趋势图",
+          "caption": "点击播放或拖动散射角 θ，观察散射光子波长如何随偏转角拉长，以及右图 Δλ(θ) 曲线上状态点与 180° 极值的对应关系",
+          "html": "<div class=\"d19-compton-widget\" id=\"d19-compton-root\">\n  <style>\n    .d19-compton-widget { font-family: inherit; color: var(--text); }\n    .d19-cw-bar { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; margin-bottom: 10px; }\n    .d19-cw-btn {\n      padding: 5px 11px; border-radius: 7px; border: 1px solid var(--border);\n      background: var(--surface); color: var(--text); font-size: 12px; cursor: pointer;\n      white-space: nowrap;\n    }\n    .d19-cw-btn.primary { background: var(--accent); color: var(--surface); border-color: var(--accent); font-weight: 600; }\n    .d19-cw-btn.active { border-color: var(--accent); color: var(--accent); font-weight: 600; }\n    .d19-cw-sliders { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 8px 14px; margin-bottom: 10px; }\n    .d19-cw-row { display: flex; align-items: center; gap: 8px; font-size: 12.5px; }\n    .d19-cw-row label { white-space: nowrap; font-weight: 600; }\n    .d19-cw-row input[type=\"range\"] { flex: 1; min-width: 90px; accent-color: var(--accent); }\n    .d19-cw-val { min-width: 58px; text-align: right; font-variant-numeric: tabular-nums; color: var(--accent); font-weight: 700; white-space: nowrap; }\n    .d19-cw-readout {\n      display: flex; flex-wrap: wrap; gap: 10px 16px; padding: 8px 12px; margin-top: 8px;\n      border-radius: 8px; border: 1px solid color-mix(in srgb, var(--accent) 28%, var(--border));\n      background: color-mix(in srgb, var(--accent) 6%, var(--surface)); font-size: 12.5px;\n    }\n    .d19-cw-readout span b { color: var(--accent); }\n    .d19-cw-readout span.warn b { color: var(--warn); }\n  </style>\n\n  <div class=\"d19-cw-bar\">\n    <button type=\"button\" class=\"d19-cw-btn primary\" id=\"d19-c-play\">▶ 播放</button>\n    <button type=\"button\" class=\"d19-cw-btn\" id=\"d19-c-slow\">0.5× 慢放</button>\n    <button type=\"button\" class=\"d19-cw-btn\" id=\"d19-c-reset\">重置</button>\n    <button type=\"button\" class=\"d19-cw-btn\" data-d19-ang=\"45\">45°</button>\n    <button type=\"button\" class=\"d19-cw-btn\" data-d19-ang=\"60\">60°</button>\n    <button type=\"button\" class=\"d19-cw-btn active\" data-d19-ang=\"90\">90°</button>\n    <button type=\"button\" class=\"d19-cw-btn\" data-d19-ang=\"180\">180° (最大偏移)</button>\n  </div>\n\n  <div class=\"d19-cw-sliders\">\n    <div class=\"d19-cw-row\">\n      <label for=\"d19-c-theta\">散射角 θ</label>\n      <input id=\"d19-c-theta\" type=\"range\" min=\"0\" max=\"180\" step=\"1\" value=\"90\"/>\n      <span class=\"d19-cw-val\" id=\"d19-c-theta-v\">90°</span>\n    </div>\n    <div class=\"d19-cw-row\">\n      <label for=\"d19-c-prog\">碰撞进度</label>\n      <input id=\"d19-c-prog\" type=\"range\" min=\"0\" max=\"100\" step=\"1\" value=\"72\"/>\n      <span class=\"d19-cw-val\" id=\"d19-c-prog-v\">碰撞后</span>\n    </div>\n  </div>\n\n  <svg viewBox=\"0 0 640 240\" width=\"100%\" role=\"img\" aria-label=\"康普顿散射动态碰撞与波长偏移曲线双视图\">\n    <defs>\n      <clipPath id=\"d19-c-clip-left\">\n        <rect x=\"20\" y=\"38\" width=\"286\" height=\"184\" rx=\"6\"/>\n      </clipPath>\n      <marker id=\"d19-cw-arr\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\">\n        <path d=\"M0,1 L9,5 L0,9 z\" fill=\"var(--accent)\"/>\n      </marker>\n    </defs>\n\n    <!-- Left panel: Collision animation -->\n    <rect x=\"16\" y=\"14\" width=\"294\" height=\"212\" rx=\"10\" fill=\"var(--surface)\" stroke=\"var(--border)\" stroke-width=\"1.3\"/>\n    <text x=\"163\" y=\"34\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"var(--text)\">光子-电子弹性碰撞（λ₀ = 10 pm）</text>\n    <g clip-path=\"url(#d19-c-clip-left)\">\n      <line x1=\"28\" y1=\"130\" x2=\"296\" y2=\"130\" stroke=\"var(--muted)\" stroke-width=\"1\" stroke-dasharray=\"4,4\"/>\n      <circle cx=\"156\" cy=\"130\" r=\"3\" fill=\"var(--muted)\"/>\n      <!-- Incident photon packet -->\n      <path id=\"d19-c-inc-wave\" d=\"\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"2.2\"/>\n      <!-- Scattered photon packet -->\n      <path id=\"d19-c-scat-wave\" d=\"\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"2.2\"/>\n      <!-- Recoil electron -->\n      <line id=\"d19-c-e-trail\" x1=\"156\" y1=\"130\" x2=\"156\" y2=\"130\" stroke=\"var(--warn)\" stroke-width=\"1.6\" stroke-dasharray=\"3,3\"/>\n      <circle id=\"d19-c-e-dot\" cx=\"156\" cy=\"130\" r=\"8\" fill=\"var(--warn)\" fill-opacity=\"0.25\" stroke=\"var(--warn)\" stroke-width=\"2\"/>\n      <text id=\"d19-c-e-lbl\" x=\"156\" y=\"134\" text-anchor=\"middle\" font-size=\"9.5\" font-weight=\"700\" fill=\"var(--warn)\">e⁻</text>\n      <!-- Angle arc -->\n      <path id=\"d19-c-arc\" d=\"\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"1.5\"/>\n      <text id=\"d19-c-ang-txt\" x=\"196\" y=\"118\" font-size=\"11\" font-weight=\"700\" fill=\"var(--accent)\">θ = 90°</text>\n    </g>\n\n    <!-- Right panel: Delta lambda vs theta curve -->\n    <rect x=\"326\" y=\"14\" width=\"298\" height=\"212\" rx=\"10\" fill=\"var(--surface)\" stroke=\"var(--border)\" stroke-width=\"1.3\"/>\n    <text x=\"475\" y=\"34\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"var(--text)\">Δλ(θ) = λc(1 − cosθ) 联动曲线</text>\n    <!-- Axes -->\n    <line x1=\"366\" y1=\"194\" x2=\"602\" y2=\"194\" stroke=\"var(--muted)\" stroke-width=\"1.4\" marker-end=\"url(#d19-cw-arr)\"/>\n    <line x1=\"366\" y1=\"194\" x2=\"366\" y2=\"52\" stroke=\"var(--muted)\" stroke-width=\"1.4\" marker-end=\"url(#d19-cw-arr)\"/>\n    <text x=\"606\" y=\"198\" font-size=\"11\" fill=\"var(--muted)\">θ</text>\n    <text x=\"352\" y=\"54\" font-size=\"11\" fill=\"var(--muted)\">Δλ</text>\n    <!-- Ticks -->\n    <text x=\"366\" y=\"210\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"var(--muted)\">0°</text>\n    <text x=\"478\" y=\"210\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"var(--muted)\">90°</text>\n    <text x=\"590\" y=\"210\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"var(--muted)\">180°</text>\n    <text x=\"358\" y=\"198\" text-anchor=\"end\" font-size=\"10\" fill=\"var(--muted)\">0</text>\n    <text x=\"358\" y=\"134\" text-anchor=\"end\" font-size=\"10\" fill=\"var(--muted)\">λc</text>\n    <text x=\"358\" y=\"74\" text-anchor=\"end\" font-size=\"10\" fill=\"var(--muted)\">2λc</text>\n    <!-- Horizontal reference lines -->\n    <line x1=\"366\" y1=\"130\" x2=\"590\" y2=\"130\" stroke=\"var(--border)\" stroke-width=\"1\" stroke-dasharray=\"3,3\"/>\n    <line x1=\"366\" y1=\"66\" x2=\"590\" y2=\"66\" stroke=\"var(--border)\" stroke-width=\"1\" stroke-dasharray=\"3,3\"/>\n    <!-- Curve path -->\n    <path id=\"d19-c-curve\" d=\"\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"2.2\"/>\n    <!-- Key points -->\n    <circle cx=\"366\" cy=\"194\" r=\"3\" fill=\"var(--muted)\"/>\n    <circle cx=\"478\" cy=\"130\" r=\"3.2\" fill=\"var(--muted)\"/>\n    <circle cx=\"590\" cy=\"66\" r=\"3.5\" fill=\"var(--warn)\"/>\n    <text x=\"564\" y=\"58\" font-size=\"10\" font-weight=\"700\" fill=\"var(--warn)\">最大 2λc</text>\n    <!-- Dynamic point & guides -->\n    <line id=\"d19-c-gx\" x1=\"478\" y1=\"130\" x2=\"478\" y2=\"194\" stroke=\"var(--warn)\" stroke-width=\"1.2\" stroke-dasharray=\"3,3\"/>\n    <line id=\"d19-c-gy\" x1=\"366\" y1=\"130\" x2=\"478\" y2=\"130\" stroke=\"var(--warn)\" stroke-width=\"1.2\" stroke-dasharray=\"3,3\"/>\n    <circle id=\"d19-c-pt\" cx=\"478\" cy=\"130\" r=\"5.5\" fill=\"var(--warn)\" stroke=\"var(--surface)\" stroke-width=\"1.8\"/>\n  </svg>\n\n  <div class=\"d19-cw-readout\">\n    <span>散射角 θ = <b id=\"d19-c-r-th\">90°</b></span>\n    <span>波长偏移 Δλ = <b id=\"d19-c-r-dl\">2.43 pm (1.00 λc)</b></span>\n    <span class=\"warn\">反冲电子角 φ ≈ <b id=\"d19-c-r-phi\">38.7°</b></span>\n    <span>电子获能占比 = <b id=\"d19-c-r-ek\">19.5%</b></span>\n  </div>\n\n  <script>\n  (() => {\n    const root = document.getElementById(\"d19-compton-root\");\n    if (!root) return;\n    const thInput = root.querySelector(\"#d19-c-theta\");\n    const progInput = root.querySelector(\"#d19-c-prog\");\n    const playBtn = root.querySelector(\"#d19-c-play\");\n    const slowBtn = root.querySelector(\"#d19-c-slow\");\n    const resetBtn = root.querySelector(\"#d19-c-reset\");\n    const presetBtns = root.querySelectorAll(\"[data-d19-ang]\");\n\n    const thVal = root.querySelector(\"#d19-c-theta-v\");\n    const progVal = root.querySelector(\"#d19-c-prog-v\");\n    const incWave = root.querySelector(\"#d19-c-inc-wave\");\n    const scatWave = root.querySelector(\"#d19-c-scat-wave\");\n    const eTrail = root.querySelector(\"#d19-c-e-trail\");\n    const eDot = root.querySelector(\"#d19-c-e-dot\");\n    const eLbl = root.querySelector(\"#d19-c-e-lbl\");\n    const arcEl = root.querySelector(\"#d19-c-arc\");\n    const angTxt = root.querySelector(\"#d19-c-ang-txt\");\n    const curveEl = root.querySelector(\"#d19-c-curve\");\n    const gx = root.querySelector(\"#d19-c-gx\");\n    const gy = root.querySelector(\"#d19-c-gy\");\n    const pt = root.querySelector(\"#d19-c-pt\");\n\n    const rTh = root.querySelector(\"#d19-c-r-th\");\n    const rDl = root.querySelector(\"#d19-c-r-dl\");\n    const rPhi = root.querySelector(\"#d19-c-r-phi\");\n    const rEk = root.querySelector(\"#d19-c-r-ek\");\n\n    const LAM_C = 2.426;\n    const LAM0 = 10.0;\n    const CX = 156, CY = 130;\n    let playing = false;\n    let slow = false;\n    let prog = 72;\n    let lastTs = 0;\n    let rafId = 0;\n\n    // Build static curve\n    const pts = [];\n    for (let deg = 0; deg <= 180; deg += 3) {\n      const x = 366 + (deg / 180) * 224;\n      const ratio = 1 - Math.cos((deg * Math.PI) / 180);\n      const y = 194 - (ratio / 2) * 128;\n      pts.push(`${deg === 0 ? \"M\" : \"L\"}${x.toFixed(1)},${y.toFixed(1)}`);\n    }\n    curveEl.setAttribute(\"d\", pts.join(\" \"));\n\n    function wavePacketPath(x0, y0, angleRad, len, cycles, amp) {\n      const steps = 36;\n      const ux = Math.cos(angleRad), uy = Math.sin(angleRad);\n      const nx = -uy, ny = ux;\n      let d = \"\";\n      for (let i = 0; i <= steps; i++) {\n        const s = i / steps;\n        const env = Math.sin(Math.PI * s);\n        const w = Math.sin(2 * Math.PI * cycles * s) * amp * env;\n        const px = x0 + ux * len * s + nx * w;\n        const py = y0 + uy * len * s + ny * w;\n        d += `${i === 0 ? \"M\" : \"L\"}${px.toFixed(1)},${py.toFixed(1)} `;\n      }\n      return d.trim();\n    }\n\n    function render() {\n      const deg = Number(thInput.value);\n      const rad = (deg * Math.PI) / 180;\n      const ratio = 1 - Math.cos(rad);\n      const dl = LAM_C * ratio;\n      const lam = LAM0 + dl;\n      const ekFrac = dl / lam;\n      // Recoil angle phi from tan(phi) = (sin theta) / (lam/lam0 - cos theta)\n      let phiDeg = 0;\n      if (deg > 0 && deg < 180) {\n        const num = Math.sin(rad);\n        const den = lam / LAM0 - Math.cos(rad);\n        phiDeg = (Math.atan2(num, den) * 180) / Math.PI;\n      } else if (deg === 180) {\n        phiDeg = 0;\n      }\n      const phiRad = (phiDeg * Math.PI) / 180;\n\n      thVal.textContent = `${deg}°`;\n      progVal.textContent = prog < 42 ? `入射中` : prog < 54 ? `碰撞瞬间` : `碰撞后`;\n      rTh.textContent = `${deg}°`;\n      rDl.textContent = `${dl.toFixed(2)} pm (${ratio.toFixed(2)} λc)`;\n      rPhi.textContent = deg === 0 ? `无反冲` : `${phiDeg.toFixed(1)}°`;\n      rEk.textContent = `${(ekFrac * 100).toFixed(1)}%`;\n\n      // Update curve marker\n      const px = 366 + (deg / 180) * 224;\n      const py = 194 - (ratio / 2) * 128;\n      pt.setAttribute(\"cx\", px.toFixed(1));\n      pt.setAttribute(\"cy\", py.toFixed(1));\n      gx.setAttribute(\"x1\", px.toFixed(1));\n      gx.setAttribute(\"x2\", px.toFixed(1));\n      gx.setAttribute(\"y1\", py.toFixed(1));\n      gy.setAttribute(\"y1\", py.toFixed(1));\n      gy.setAttribute(\"y2\", py.toFixed(1));\n      gy.setAttribute(\"x2\", px.toFixed(1));\n\n      // Animation positions\n      const t = prog / 100;\n      if (t <= 0.5) {\n        const f = t / 0.5;\n        const startX = 24 + f * (CX - 76 - 24);\n        incWave.setAttribute(\"d\", wavePacketPath(startX, CY, 0, 56, 5.2, 7.5));\n        scatWave.setAttribute(\"d\", \"\");\n        eDot.setAttribute(\"cx\", CX);\n        eDot.setAttribute(\"cy\", CY);\n        eLbl.setAttribute(\"x\", CX);\n        eLbl.setAttribute(\"y\", CY + 3.5);\n        eTrail.setAttribute(\"x2\", CX);\n        eTrail.setAttribute(\"y2\", CY);\n      } else {\n        const f = (t - 0.5) / 0.5;\n        incWave.setAttribute(\"d\", \"\");\n        const sDist = 14 + f * 72;\n        const sAngle = -rad;\n        const sx0 = CX + Math.cos(sAngle) * sDist;\n        const sy0 = CY + Math.sin(sAngle) * sDist;\n        const cycles = Math.max(2.6, 5.2 * (LAM0 / lam));\n        scatWave.setAttribute(\"d\", wavePacketPath(sx0, sy0, sAngle, 58, cycles, 7.5));\n\n        const eDist = deg === 0 ? 0 : f * (32 + 54 * ekFrac);\n        const ex = CX + Math.cos(phiRad) * eDist;\n        const ey = CY + Math.sin(phiRad) * eDist;\n        eDot.setAttribute(\"cx\", ex.toFixed(1));\n        eDot.setAttribute(\"cy\", ey.toFixed(1));\n        eLbl.setAttribute(\"x\", ex.toFixed(1));\n        eLbl.setAttribute(\"y\", (ey + 3.5).toFixed(1));\n        eTrail.setAttribute(\"x2\", ex.toFixed(1));\n        eTrail.setAttribute(\"y2\", ey.toFixed(1));\n      }\n\n      if (deg >= 8) {\n        const rArc = 34;\n        const ax = CX + rArc * Math.cos(-rad);\n        const ay = CY + rArc * Math.sin(-rad);\n        const large = deg > 180 ? 1 : 0;\n        arcEl.setAttribute(\"d\", `M${CX + rArc},${CY} A${rArc},${rArc} 0 ${large},0 ${ax.toFixed(1)},${ay.toFixed(1)}`);\n        angTxt.textContent = `θ = ${deg}°`;\n      } else {\n        arcEl.setAttribute(\"d\", \"\");\n        angTxt.textContent = `θ = 0°`;\n      }\n    }\n\n    function isVisibleActive() {\n      if (document.body.classList.contains(\"overview-mode\")) return false;\n      const card = root.closest(\".swipe-card, .card, section\");\n      if (card && card.classList.contains(\"swipe-card\") && !card.classList.contains(\"is-active\")) return false;\n      return true;\n    }\n\n    function step(ts) {\n      if (!playing) return;\n      if (!isVisibleActive()) {\n        playing = false;\n        playBtn.textContent = `▶ 播放`;\n        return;\n      }\n      if (!lastTs) lastTs = ts;\n      const dt = Math.min(0.05, (ts - lastTs) / 1000);\n      lastTs = ts;\n      prog += dt * (slow ? 18 : 36);\n      if (prog > 100) prog = 0;\n      progInput.value = Math.round(prog);\n      render();\n      rafId = requestAnimationFrame(step);\n    }\n\n    playBtn.addEventListener(\"click\", () => {\n      if (window.matchMedia && window.matchMedia(\"(prefers-reduced-motion: reduce)\").matches) {\n        prog = prog < 50 ? 75 : 20;\n        progInput.value = prog;\n        render();\n        return;\n      }\n      playing = !playing;\n      playBtn.textContent = playing ? `⏸ 暂停` : `▶ 播放`;\n      if (playing) {\n        lastTs = 0;\n        rafId = requestAnimationFrame(step);\n      } else if (rafId) {\n        cancelAnimationFrame(rafId);\n      }\n    });\n\n    slowBtn.addEventListener(\"click\", () => {\n      slow = !slow;\n      slowBtn.classList.toggle(\"active\", slow);\n    });\n\n    resetBtn.addEventListener(\"click\", () => {\n      playing = false;\n      playBtn.textContent = `▶ 播放`;\n      thInput.value = 90;\n      prog = 72;\n      progInput.value = 72;\n      presetBtns.forEach(b => b.classList.toggle(\"active\", b.dataset.d19Ang === \"90\"));\n      render();\n    });\n\n    thInput.addEventListener(\"input\", () => {\n      const v = thInput.value;\n      presetBtns.forEach(b => b.classList.toggle(\"active\", b.dataset.d19Ang === v));\n      render();\n    });\n\n    progInput.addEventListener(\"input\", () => {\n      prog = Number(progInput.value);\n      render();\n    });\n\n    presetBtns.forEach(btn => {\n      btn.addEventListener(\"click\", () => {\n        thInput.value = btn.dataset.d19Ang;\n        presetBtns.forEach(b => b.classList.toggle(\"active\", b === btn));\n        render();\n      });\n    });\n\n    render();\n  })();\n  </script>\n</div>",
+          "dialogue": [
+            {
+              "role": "teacher",
+              "emoji": "🎬",
+              "text": "点一下 **▶ 播放**（或切到 `45°` / `90°` / `180°` 预设）：左图里高频（波纹密）的入射光子撞上静止电子后，散射光子的波纹明显变疏（波长变长），电子则向另一侧反冲出去。",
+              "cta": "拖到 180° 会发生什么？"
+            },
+            {
+              "role": "teacher",
+              "emoji": "📈",
+              "text": "拖到 **180°（正面弹回）** 看看右图：此时 $\\cos 180^\\circ = -1$，波长偏移冲到最高点 **$\\Delta\\lambda_{\\max} = 2\\lambda_C \\approx 4.85\\,\\text{pm}$**，电子沿正前方被撞飞，抢走的能量也达到最大！",
+              "cta": ""
+            }
+          ],
+          "plain": "散射角 θ 从 0° 增到 180°，Δλ 从 0 单调爬升到 2λc，光子把越来越多能量交给反冲电子。"
+        },
+        {
+          "type": "quick_check",
+          "id": "QC4",
+          "title": "3 秒快检 4：康普敦散射的物理本质与极值角（来自用户材料的改写）",
+          "emoji": "⚡",
+          "lead": "考纲跳过光电效应计算，但概念对比和康普敦极值角几乎年年考填空！",
+          "prompt": "在康普敦散射中，散射光子的**频率减得最多**（即波长增加最多）对应的散射角 $\\theta$，以及散射本质分别是？",
+          "options": [
+            "$\\theta = 90^\\circ$；光子被电子完全吸收",
+            "$\\theta = 180^\\circ$；光子与自由电子的弹性碰撞",
+            "$\\theta = 0^\\circ$；光子与自由电子的弹性碰撞",
+            "$\\theta = 180^\\circ$；光子被电子完全吸收"
+          ],
+          "answer": 1,
+          "explanation": "由 $\\Delta\\lambda = \\lambda_C(1-\\cos\\theta)$ 可知，当 $\\theta = 180^\\circ$ 时 $\\Delta\\lambda_{\\max} = 2\\lambda_C$，散射波长最大、频率减得最多（$\\theta = 0^\\circ$ 时频率不变）；本质上是光子与自由电子的弹性碰撞（满足能量守恒与动量守恒），区别于光电效应的吸收光子过程。",
+          "plain": "θ = 180° 偏移最大、频率降最多；θ = 0° 频率不变；本质是光子与电子弹性碰撞。"
+        },
+        {
+          "type": "quick_check",
+          "id": "QC5",
+          "title": "3 秒快检 5：不同散射角的波长改变量之比（来自用户材料的改写）",
+          "emoji": "🎯",
+          "lead": "不用代 $\\lambda_C$ 数值！直接约分 $(1-\\cos\\theta)$，3 秒口算！",
+          "prompt": "在 X 射线康普敦散射实验中，散射角为 $\\theta_1 = 60^\\circ$ 和 $\\theta_2 = 180^\\circ$ 时，散射光波长改变量之比 $\\Delta\\lambda_1 : \\Delta\\lambda_2$ 等于多少？",
+          "options": [
+            "$1 : 2$",
+            "$1 : 3$",
+            "$1 : 4$",
+            "$1 : \\sqrt{2}$"
+          ],
+          "answer": 2,
+          "explanation": "$\\frac{\\Delta\\lambda_1}{\\Delta\\lambda_2} = \\frac{\\lambda_C(1-\\cos 60^\\circ)}{\\lambda_C(1-\\cos 180^\\circ)} = \\frac{1 - 0.5}{1 - (-1)} = \\frac{0.5}{2} = \\frac{1}{4}$。比值题永远先把 $\\lambda_C$ 约掉！",
+          "plain": "Δλ₁ : Δλ₂ = (1 − cosθ₁) : (1 − cosθ₂) = 0.5 : 2 = 1 : 4。"
+        },
+        {
+          "type": "pitfall",
+          "title": "康普敦效应三大高频避坑：动能别错代 Δλ、单位别差 10 倍",
+          "trap": "- **踩坑 1（最致命）**：算反冲电子动能时直接写 $E_k = \\frac{hc}{\\Delta\\lambda}$！\n- **踩坑 2**：把算出的 $\\Delta\\lambda$ 直接当成散射后波长 $\\lambda$（忘了加 $\\lambda_0$），或把 $1\\,\\text{\\AA}=10^{-10}\\,\\text{m}$ 与 $1\\,\\text{nm}=10^{-9}\\,\\text{m}$ 混写差 10 倍。\n- **踩坑 3**：写平行入射方向动量守恒时漏掉 $\\cos\\theta$ 或 $\\cos\\varphi$，或漏除以 $c$ 把频率 $\\nu$ 直接当动量。",
+          "fix": "- **铁律 1**：反冲电子动能必须用**两项倒数相减**：\n  $$E_k = \\frac{hc}{\\lambda_0} - \\frac{hc}{\\lambda} = \\frac{hc\\,\\Delta\\lambda}{\\lambda_0 \\lambda}$$\n- **铁律 2**：先统一单位再加减（推荐统一成 $\\text{pm} = 10^{-12}\\,\\text{m}$ 或 $\\text{nm} = 10^{-9}\\,\\text{m}$：$\\lambda_C = 2.426\\,\\text{pm} = 0.002426\\,\\text{nm}$），且 $\\lambda = \\lambda_0 + \\Delta\\lambda$。\n- **铁律 3**：光子动量用频率写是 $\\frac{h\\nu}{c}$（别漏 $c$！），平行方向守恒为 $\\frac{h\\nu}{c} = \\frac{h\\nu'}{c}\\cos\\theta + p\\cos\\varphi$。",
+          "dialogue": [
+            {
+              "role": "teacher",
+              "emoji": "🚨",
+              "text": "这三条里最容易一秒翻车的是**第一条**：千万别把 $\\frac{hc}{\\lambda_0}-\\frac{hc}{\\lambda}$ 错写成 $\\frac{hc}{\\Delta\\lambda}$！你想啊，$\\Delta\\lambda$ 很小，拿它当分母算出来的能量比入射光子还大好几倍，明显荒谬。",
+              "cta": "单位换算怎么最不容易错？"
+            },
+            {
+              "role": "teacher",
+              "emoji": "✅",
+              "text": "X 射线波长常见 $0.01\\,\\text{nm}$ 或 $0.1\\,\\text{\\AA}$，记住一个锚点：**$1\\,\\text{nm} = 10\\,\\text{\\AA} = 1000\\,\\text{pm}$**，而电子康普顿波长 **$\\lambda_C \\approx 2.426\\,\\text{pm} = 0.00243\\,\\text{nm}$**。做完立刻看一眼：$\\lambda$ 必须略大于 $\\lambda_0$！",
+              "cta": ""
+            }
+          ],
+          "plain": "电子动能永远是 hc/λ₀ − hc/λ（绝非 hc/Δλ）；1 nm = 10 Å = 1000 pm，λc ≈ 2.426 pm。"
+        },
+        {
+          "type": "example",
+          "title": "图解例题 1：康普敦散射波长、反冲电子动能与动量全套求解",
+          "source": "来自用户材料的改写（第 22 章课件例 22-5 同型改数）",
+          "prompt": "波长 $\\lambda_0 = 0.015\\,\\text{nm}$ 的 X 射线与静止的自由电子发生康普顿碰撞。在与入射方向成 $\\theta = 90^\\circ$ 的方向上观测，求：（1）散射 X 射线的波长 $\\lambda$；（2）反冲电子获得的动能 $E_k$（用 $\\text{J}$ 和 $\\text{keV}$ 表示）；（3）反冲电子的动量大小 $p$ 与反冲角 $\\varphi$。（已知 $h = 6.63\\times 10^{-34}\\,\\text{J\\cdot s}$，$m_e = 9.11\\times 10^{-31}\\,\\text{kg}$，$c = 3.00\\times 10^8\\,\\text{m/s}$，$e = 1.60\\times 10^{-19}\\,\\text{C}$）",
+          "diagram": {
+            "title": "例题 1：θ = 90° 碰撞与动量直角三角形图解",
+            "caption": "θ = 90° 时入射光子动量与散射光子动量恰好垂直，反冲电子动量就是直角三角形斜边",
+            "svg": "<svg viewBox=\"0 0 640 220\" width=\"100%\" role=\"img\" aria-label=\"例题1 θ=90度康普顿散射动量直角三角形示意图\">\n  <defs>\n    <marker id=\"d19-ex1-a\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\">\n      <path d=\"M0,1 L9,5 L0,9 z\" fill=\"var(--accent)\"/>\n    </marker>\n    <marker id=\"d19-ex1-w\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\">\n      <path d=\"M0,1 L9,5 L0,9 z\" fill=\"var(--warn)\"/>\n    </marker>\n  </defs>\n  <rect x=\"16\" y=\"14\" width=\"608\" height=\"192\" rx=\"10\" fill=\"var(--surface)\" stroke=\"var(--border)\" stroke-width=\"1.3\"/>\n  <text x=\"320\" y=\"38\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"var(--text)\">θ = 90° 时的碰撞图与动量直角三角形（直接用勾股定理求 p）</text>\n  <!-- Left: collision -->\n  <line x1=\"48\" y1=\"120\" x2=\"156\" y2=\"120\" stroke=\"var(--accent)\" stroke-width=\"2.2\" marker-end=\"url(#d19-ex1-a)\"/>\n  <text x=\"102\" y=\"108\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"var(--accent)\">p₀ = h/λ₀</text>\n  <circle cx=\"168\" cy=\"120\" r=\"8\" fill=\"var(--warn)\" fill-opacity=\"0.2\" stroke=\"var(--warn)\" stroke-width=\"1.8\"/>\n  <line x1=\"168\" y1=\"112\" x2=\"168\" y2=\"56\" stroke=\"var(--accent)\" stroke-width=\"2.2\" marker-end=\"url(#d19-ex1-a)\"/>\n  <text x=\"214\" y=\"72\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"var(--accent)\">p' = h/λ (90°)</text>\n  <rect x=\"168\" y=\"108\" width=\"10\" height=\"10\" fill=\"none\" stroke=\"var(--muted)\" stroke-width=\"1.2\"/>\n  <line x1=\"174\" y1=\"126\" x2=\"254\" y2=\"180\" stroke=\"var(--warn)\" stroke-width=\"2.2\" marker-end=\"url(#d19-ex1-w)\"/>\n  <text x=\"230\" y=\"148\" font-size=\"11.5\" fill=\"var(--warn)\">φ</text>\n  <text x=\"268\" y=\"186\" font-size=\"11.5\" font-weight=\"700\" fill=\"var(--warn)\">反冲电子 p</text>\n  <!-- Divider -->\n  <line x1=\"330\" y1=\"54\" x2=\"330\" y2=\"192\" stroke=\"var(--border)\" stroke-width=\"1.2\" stroke-dasharray=\"4,4\"/>\n  <!-- Right: momentum right triangle -->\n  <line x1=\"376\" y1=\"74\" x2=\"544\" y2=\"74\" stroke=\"var(--accent)\" stroke-width=\"2.2\" marker-end=\"url(#d19-ex1-a)\"/>\n  <text x=\"460\" y=\"64\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"var(--accent)\">pₓ = p₀ = 4.42×10⁻²³</text>\n  <line x1=\"544\" y1=\"74\" x2=\"544\" y2=\"174\" stroke=\"var(--accent)\" stroke-width=\"2.2\" stroke-dasharray=\"4,3\" marker-end=\"url(#d19-ex1-a)\"/>\n  <text x=\"556\" y=\"128\" font-size=\"11.5\" fill=\"var(--accent)\">|pᵧ| = p'</text>\n  <rect x=\"532\" y=\"74\" width=\"12\" height=\"12\" fill=\"none\" stroke=\"var(--muted)\" stroke-width=\"1.2\"/>\n  <line x1=\"376\" y1=\"74\" x2=\"544\" y2=\"174\" stroke=\"var(--warn)\" stroke-width=\"2.4\" marker-end=\"url(#d19-ex1-w)\"/>\n  <text x=\"434\" y=\"146\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"var(--warn)\">p = √(p₀² + p'²)</text>\n  <text x=\"434\" y=\"164\" text-anchor=\"middle\" font-size=\"11\" fill=\"var(--muted)\">tan φ = p'/p₀ = λ₀/λ</text>\n</svg>",
+            "default_open": true
+          },
+          "opening": "这道题把康普敦效应的**三大问（波长、动能、动量与反冲角）**一次串齐！尤其第 (3) 问遇上 $\\theta=90^\\circ$，画个动量直角三角形 10 秒就能解出 $p$ 和 $\\varphi$。",
+          "opening_emoji": "✍️",
+          "steps": [
+            {
+              "emoji": "1️⃣",
+              "board": "**（1）求散射波长 $\\lambda$：**\n$$\\begin{aligned}\n\\Delta\\lambda &= \\lambda_C(1 - \\cos 90^\\circ) = \\frac{h}{m_e c} \\approx 2.426\\times 10^{-12}\\,\\text{m} = 0.00243\\,\\text{nm} \\\\\n\\lambda &= \\lambda_0 + \\Delta\\lambda = 0.015 + 0.00243 = 0.01743\\,\\text{nm} \\approx 0.0174\\,\\text{nm}\n\\end{aligned}$$",
+              "talk": "第一步直接代 $\\Delta\\lambda=\\lambda_C(1-\\cos\\theta)$。因为 $\\cos 90^\\circ = 0$，偏移量刚好就是 $1$ 个 $\\lambda_C \\approx 0.00243\\,\\text{nm}$，**别忘了加上原波长 $\\lambda_0$**！"
+            },
+            {
+              "emoji": "2️⃣",
+              "board": "**（2）求反冲电子动能 $E_k$：**\n$$\\begin{aligned}\nE_k &= \\frac{hc}{\\lambda_0} - \\frac{hc}{\\lambda} = \\frac{hc\\,\\Delta\\lambda}{\\lambda_0 \\lambda} \\\\\n&= \\frac{6.63\\times 10^{-34}\\times 3.00\\times 10^8\\times 2.426\\times 10^{-12}}{0.015\\times 10^{-9}\\times 0.01743\\times 10^{-9}} \\approx 1.85\\times 10^{-15}\\,\\text{J} \\\\\n&= \\frac{1.85\\times 10^{-15}}{1.60\\times 10^{-19}}\\,\\text{eV} \\approx 1.15\\times 10^4\\,\\text{eV} = 11.5\\,\\text{keV}\n\\end{aligned}$$",
+              "talk": "第二步用能量守恒：$E_k = \\frac{hc}{\\lambda_0} - \\frac{hc}{\\lambda}$。先通分成 $\\frac{hc\\,\\Delta\\lambda}{\\lambda_0\\lambda}$ 再代数，可以减少有效数字相减误差！算完换算成 $\\text{keV}$，约 $11.5\\,\\text{keV}$（远小于电子静能 $511\\,\\text{keV}$）。"
+            },
+            {
+              "emoji": "3️⃣",
+              "board": "**（3）求反冲电子动量 $p$ 与反冲角 $\\varphi$（$\\theta = 90^\\circ$）：**\n$$\\begin{aligned}\np_x &= p_0 = \\frac{h}{\\lambda_0} = \\frac{6.63\\times 10^{-34}}{0.015\\times 10^{-9}} = 4.42\\times 10^{-23}\\,\\text{kg\\cdot m/s} \\\\\n|p_y| &= p' = \\frac{h}{\\lambda} = \\frac{6.63\\times 10^{-34}}{0.01743\\times 10^{-9}} = 3.80\\times 10^{-23}\\,\\text{kg\\cdot m/s} \\\\\np &= \\sqrt{p_0^2 + p'^2} \\approx 5.83\\times 10^{-23}\\,\\text{kg\\cdot m/s} \\\\\n\\tan\\varphi &= \\frac{p'}{p_0} = \\frac{\\lambda_0}{\\lambda} = \\frac{0.015}{0.01743} \\approx 0.861 \\implies \\varphi \\approx 40.7^\\circ\n\\end{aligned}$$",
+              "talk": "看左边的动量直角三角形！$\\theta=90^\\circ$ 时，散射光子纯沿 $+y$，所以反冲电子的 $x$ 分量就是 $p_0$、$y$ 分量大小就是 $p'$。勾股定理一算就出 $p$，而且 $\\tan\\varphi = \\frac{p'}{p_0} = \\frac{\\lambda_0}{\\lambda}$，连 $h$ 都约掉了！"
+            }
+          ]
+        },
+        {
+          "type": "exercise",
+          "id": "E1",
+          "title": "实战练习 E1：散射角波长偏移比与动量守恒分量（来自用户材料的改写）",
+          "source": "来自用户材料的改写（2022 级 A 卷第 17 题 &《习题 08》填空 2、9 同型）",
+          "prompt": "（1）在 X 射线康普敦散射实验中，散射角为 $\\theta_1 = 45^\\circ$ 和 $\\theta_2 = 60^\\circ$ 的散射光波长改变量之比 $\\Delta\\lambda_1 : \\Delta\\lambda_2$ 是多少？（写出精确根式及保留 3 位有效数字的小数）\\n（2）一频率为 $\\nu$ 的入射光子与初始静止的自由电子发生康普敦散射，散射光子频率为 $\\nu'$（散射角 $\\theta$），反冲电子动量大小为 $p$（反冲角 $\\varphi$），请写出**平行于**和**垂直于**入射光子方向的动量守恒分量方程。",
+          "hints": [
+            "提示 1：第 (1) 问直接用 $\\frac{\\Delta\\lambda_1}{\\Delta\\lambda_2} = \\frac{1-\\cos 45^\\circ}{1-\\cos 60^\\circ}$，注意 $\\cos 45^\\circ = \\frac{\\sqrt{2}}{2}$、$\\cos 60^\\circ = \\frac{1}{2}$。",
+            "提示 2：第 (2) 问光子动量用频率表示是 $p_{\\text{光}} = \\frac{h\\nu}{c}$（别漏分母 $c$），入射方向为 $+x$，散射光子与反冲电子分居 $x$ 轴两侧。"
+          ],
+          "solution_diagram": {
+            "title": "E1 动量守恒分量分解示意图",
+            "caption": "平行方向（x）两项相加等于入射光子动量，垂直方向（y）两项大小相等方向相反",
+            "svg": "<svg viewBox=\"0 0 600 185\" width=\"100%\" role=\"img\" aria-label=\"E1 康普顿散射动量分量分解示意图\">\n  <defs>\n    <marker id=\"d19-e1-a\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\">\n      <path d=\"M0,1 L9,5 L0,9 z\" fill=\"var(--accent)\"/>\n    </marker>\n    <marker id=\"d19-e1-w\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\">\n      <path d=\"M0,1 L9,5 L0,9 z\" fill=\"var(--warn)\"/>\n    </marker>\n  </defs>\n  <rect x=\"16\" y=\"14\" width=\"568\" height=\"157\" rx=\"10\" fill=\"var(--surface)\" stroke=\"var(--border)\" stroke-width=\"1.3\"/>\n  <text x=\"300\" y=\"36\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"700\" fill=\"var(--text)\">沿入射方向 (x) 与垂直方向 (y) 的动量守恒分量</text>\n  <line x1=\"44\" y1=\"104\" x2=\"210\" y2=\"104\" stroke=\"var(--accent)\" stroke-width=\"2\" marker-end=\"url(#d19-e1-a)\"/>\n  <text x=\"125\" y=\"94\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"var(--accent)\">hν/c</text>\n  <line x1=\"220\" y1=\"104\" x2=\"365\" y2=\"54\" stroke=\"var(--accent)\" stroke-width=\"2\" marker-end=\"url(#d19-e1-a)\"/>\n  <text x=\"320\" y=\"54\" font-size=\"11.5\" fill=\"var(--accent)\">(hν'/c) cosθ / sinθ</text>\n  <line x1=\"220\" y1=\"104\" x2=\"355\" y2=\"152\" stroke=\"var(--warn)\" stroke-width=\"2\" marker-end=\"url(#d19-e1-w)\"/>\n  <text x=\"315\" y=\"156\" font-size=\"11.5\" fill=\"var(--warn)\">p cosφ / p sinφ</text>\n  <line x1=\"220\" y1=\"104\" x2=\"410\" y2=\"104\" stroke=\"var(--muted)\" stroke-width=\"1.2\" stroke-dasharray=\"4,4\"/>\n  <text x=\"274\" y=\"96\" font-size=\"11.5\" fill=\"var(--accent)\">θ</text>\n  <text x=\"274\" y=\"119\" font-size=\"11.5\" fill=\"var(--warn)\">φ</text>\n  <rect x=\"424\" y=\"56\" width=\"144\" height=\"96\" rx=\"8\" fill=\"var(--accent)\" fill-opacity=\"0.08\" stroke=\"var(--accent)\" stroke-width=\"1.2\"/>\n  <text x=\"496\" y=\"80\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"var(--text)\">两行守恒式</text>\n  <text x=\"496\" y=\"106\" text-anchor=\"middle\" font-size=\"11\" fill=\"var(--accent)\">x: hν/c = (hν'/c)cosθ + pcosφ</text>\n  <text x=\"496\" y=\"132\" text-anchor=\"middle\" font-size=\"11\" fill=\"var(--warn)\">y: 0 = (hν'/c)sinθ − psinφ</text>\n</svg>",
+            "default_open": true
+          },
+          "solution": [
+            "（1）$\\frac{\\Delta\\lambda_1}{\\Delta\\lambda_2} = \\frac{\\lambda_C(1-\\cos 45^\\circ)}{\\lambda_C(1-\\cos 60^\\circ)} = \\frac{1 - \\frac{\\sqrt{2}}{2}}{1 - \\frac{1}{2}} = 2 - \\sqrt{2} \\approx 0.586$。",
+            "（2）平行于入射光子方向（$x$ 轴）：$\\frac{h\\nu}{c} = \\frac{h\\nu'}{c}\\cos\\theta + p\\cos\\varphi$；垂直于入射光子方向（$y$ 轴）：$0 = \\frac{h\\nu'}{c}\\sin\\theta - p\\sin\\varphi$。"
+          ]
+        },
+        {
+          "type": "exercise",
+          "id": "E2",
+          "title": "实战练习 E2：由反冲电子速率反推散射波长与散射角（来自用户材料的改写）",
+          "source": "来自用户材料的改写（第 22 章课件例 22-4 &《习题 08》选择 3 同型改数）",
+          "prompt": "将波长 $\\lambda_0 = 0.0040\\,\\text{nm}$（即 $4.0\\,\\text{pm}$）的 X 射线投射到石墨上发生康普顿散射，测得反冲电子的速率为 $v = 0.6c$。求：（1）反冲电子因散射获得的动能 $E_k$ 是其静止能量 $E_0$ 的多少倍？（2）散射光子的波长 $\\lambda$ 和散射角 $\\theta$。（取 $\\lambda_C = \\frac{h}{m_e c} = 2.426\\times 10^{-3}\\,\\text{nm}$）",
+          "hints": [
+            "提示 1：第 (1) 问先由 $v=0.6c$ 算出 $\\gamma = \\frac{1}{\\sqrt{1-0.6^2}} = \\frac{5}{4}$，动能 $E_k = (\\gamma - 1)E_0$。",
+            "提示 2：第 (2) 问由能量守恒 $0.25\\,m_e c^2 = hc\\!\\left(\\frac{1}{\\lambda_0} - \\frac{1}{\\lambda}\\right)$，两边同除以 $hc$ 得 $\\frac{0.25}{\\lambda_C} = \\frac{1}{\\lambda_0} - \\frac{1}{\\lambda}$（这样不用代 $h,c$ 大数字，极快！），算出 $\\lambda$ 后再用 $\\Delta\\lambda = \\lambda_C(1-\\cos\\theta)$ 反求 $\\theta$。"
+          ],
+          "solution_diagram": {
+            "title": "E2 三步反推散射角路线图",
+            "caption": "先求 γ 得 Eₖ = 0.25E₀，再消去 hc 直接用 λc 算出 λ，最后反求 cosθ",
+            "svg": "<svg viewBox=\"0 0 620 175\" width=\"100%\" role=\"img\" aria-label=\"E2 由反冲电子速率反推散射角路线图\">\n  <defs>\n    <marker id=\"d19-e2-a\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\">\n      <path d=\"M0,1 L9,5 L0,9 z\" fill=\"var(--accent)\"/>\n    </marker>\n  </defs>\n  <rect x=\"16\" y=\"14\" width=\"588\" height=\"147\" rx=\"10\" fill=\"var(--surface)\" stroke=\"var(--border)\" stroke-width=\"1.3\"/>\n  <text x=\"310\" y=\"38\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"700\" fill=\"var(--text)\">反冲电子速率 v = 0.6c → 散射波长 λ → 散射角 θ 三步反推</text>\n  <rect x=\"36\" y=\"58\" width=\"150\" height=\"80\" rx=\"8\" fill=\"var(--accent)\" fill-opacity=\"0.1\" stroke=\"var(--accent)\" stroke-width=\"1.4\"/>\n  <text x=\"111\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"var(--text)\">① 相对论动能</text>\n  <text x=\"111\" y=\"103\" text-anchor=\"middle\" font-size=\"11\" fill=\"var(--accent)\">γ = 5/4</text>\n  <text x=\"111\" y=\"122\" text-anchor=\"middle\" font-size=\"11\" fill=\"var(--muted)\">Eₖ = 0.25 E₀</text>\n  <line x1=\"186\" y1=\"98\" x2=\"228\" y2=\"98\" stroke=\"var(--accent)\" stroke-width=\"2\" marker-end=\"url(#d19-e2-a)\"/>\n  <rect x=\"234\" y=\"58\" width=\"156\" height=\"80\" rx=\"8\" fill=\"var(--accent)\" fill-opacity=\"0.1\" stroke=\"var(--accent)\" stroke-width=\"1.4\"/>\n  <text x=\"312\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"var(--text)\">② 能量守恒求 λ</text>\n  <text x=\"312\" y=\"103\" text-anchor=\"middle\" font-size=\"11\" fill=\"var(--accent)\">1/λ = 1/λ₀ − 0.25/λc</text>\n  <text x=\"312\" y=\"122\" text-anchor=\"middle\" font-size=\"11\" fill=\"var(--muted)\">λ ≈ 0.00681 nm</text>\n  <line x1=\"390\" y1=\"98\" x2=\"432\" y2=\"98\" stroke=\"var(--accent)\" stroke-width=\"2\" marker-end=\"url(#d19-e2-a)\"/>\n  <rect x=\"438\" y=\"58\" width=\"146\" height=\"80\" rx=\"8\" fill=\"var(--warn)\" fill-opacity=\"0.1\" stroke=\"var(--warn)\" stroke-width=\"1.4\"/>\n  <text x=\"511\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"var(--text)\">③ 偏移式反求 θ</text>\n  <text x=\"511\" y=\"103\" text-anchor=\"middle\" font-size=\"11\" fill=\"var(--warn)\">cosθ = 1 − Δλ/λc</text>\n  <text x=\"511\" y=\"122\" text-anchor=\"middle\" font-size=\"11\" fill=\"var(--muted)\">θ ≈ 99.0°</text>\n</svg>",
+            "default_open": true
+          },
+          "solution": [
+            "（1）由 $v = 0.6c$ 得 $\\gamma = \\frac{1}{\\sqrt{1 - 0.6^2}} = \\frac{5}{4} = 1.25$，故 $E_k = (\\gamma - 1)E_0 = 0.25\\,E_0$，即反冲电子获得的动能是其静能的 **$0.25$ 倍**。",
+            "（2）由能量守恒 $0.25\\,m_e c^2 = \\frac{hc}{\\lambda_0} - \\frac{hc}{\\lambda}$，两边同除以 $hc$ 并注意到 $\\frac{m_e c}{h} = \\frac{1}{\\lambda_C}$：$$\\frac{1}{\\lambda} = \\frac{1}{\\lambda_0} - \\frac{0.25}{\\lambda_C} = \\frac{1}{0.0040} - \\frac{0.25}{0.002426} \\approx 250 - 103.05 = 146.95\\,\\text{nm}^{-1}$$ 解得 $\\lambda \\approx 0.00681\\,\\text{nm}$（$6.81\\,\\text{pm}$）。",
+            "（3）波长偏移 $\\Delta\\lambda = \\lambda - \\lambda_0 = 0.00681 - 0.0040 = 0.00281\\,\\text{nm}$，由 $\\Delta\\lambda = \\lambda_C(1-\\cos\\theta)$ 得 $\\cos\\theta = 1 - \\frac{0.00281}{0.002426} \\approx -0.156$，故散射角 $\\theta \\approx 99.0^\\circ$。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "U3",
+      "title": "单元 3：德布罗意物质波——低速 vs 相对论与多场景动量（K18 下）",
+      "knowledge_ids": [
+        "K18",
+        "K17"
+      ],
+      "cards": [
+        {
+          "type": "concept",
+          "title": "德布罗意物质波：动量定波长，四条通道速求 p",
+          "board": [
+            {
+              "label": "① 德布罗意关系（一切实物粒子通用）",
+              "step": 1,
+              "content": "$$\\lambda = ==\\frac{h}{p}==, \\qquad \\nu = \\frac{E}{h}$$\n- 物质波的实验验证：**戴维孙-革末电子衍射实验**（电子束经电压 $U$ 加速投射到镍单晶产生衍射极大）。"
+            },
+            {
+              "label": "② 电压 $U$ 加速电子：低速 vs 相对论双通道",
+              "step": 2,
+              "content": "$$\\begin{cases}\n\\text{低速（}eU \\ll 511\\,\\text{keV，约 } U \\lesssim 25\\,\\text{kV}\\text{）：} & p = \\sqrt{2m_e eU} \\implies \\lambda = ==\\frac{h}{\\sqrt{2m_e eU}}== \\approx \\frac{1.226}{\\sqrt{U(\\text{V})}}\\,\\text{nm} \\\\[6pt]\n\\text{高速相对论（}eU \\gtrsim 25\\,\\text{kV}\\text{）：} & pc = \\sqrt{E^2 - E_0^2} = \\sqrt{E_k(E_k + 2E_0)} \\implies \\lambda = \\frac{h}{p} = ==\\frac{\\lambda_C}{\\sqrt{\\gamma^2 - 1}}==\n\\end{cases}$$"
+            },
+            {
+              "label": "③ 另两条高频动量通道 & 驻波预告",
+              "step": 3,
+              "content": "- **匀强磁场圆周运动**（电荷 $q$、磁感应强度 $B$、半径 $R$）：$qvB = m\\frac{v^2}{R} \\implies p = ==qBR== \\implies \\lambda = \\frac{h}{qBR}$。\n- **热运动气体分子（方均根速率）**：$\\frac{1}{2}mv_{\\text{rms}}^2 = \\frac{3}{2}kT \\implies p = ==\\sqrt{3mkT}==$（单分子质量 $m = M / N_A$）。\n- **德布罗意驻波条件（衔接明日 D020）**：$2\\pi r = n\\lambda \\implies L = rp = n\\frac{h}{2\\pi} = n\\hbar$。"
+            }
+          ],
+          "dialogue": [
+            {
+              "role": "teacher",
+              "emoji": "🌊",
+              "text": "上半场我们看到光也能像粒子一样撞电子；德布罗意反过来一拍桌子：**那电子、质子这些实物粒子，是不是也能像波一样发生衍射？**答案是肯定的，而且波长公式跟光子长得一模一样：$\\lambda = \\frac{h}{p}$！",
+              "cta": "那考试的难点在哪？",
+              "board_step": 1
+            },
+            {
+              "role": "teacher",
+              "emoji": "🚦",
+              "text": "难点全在**怎么把题目条件转成动量 $p$**！最常考的就是电子经电压 $U$ 加速：电压低（几百伏到几千伏）直接用经典 $p=\\sqrt{2m_e eU}$，还能用 $\\frac{1.226}{\\sqrt{U}}\\,\\text{nm}$ 验算；一旦上到几十千伏甚至兆伏，必须切到昨天刚练的**相对论通道**！",
+              "cta": "还有哪些常见出题马甲？",
+              "board_step": 2
+            },
+            {
+              "role": "teacher",
+              "emoji": "🧲",
+              "text": "《习题 08》里还藏着两个高频马甲：一个是粒子在**磁场里转圈**，直接用 $p=qBR$（甚至不用知道粒子质量！）；另一个是**室温气体分子**，用方均根速率导出 $p=\\sqrt{3mkT}$。记住这四条通道，K18 德布罗意波通杀！",
+              "cta": "",
+              "board_step": 3
+            }
+          ],
+          "plain": "德布罗意波长永远是 λ = h/p：低速电子用 √(2mₑeU)，高速电子用相对论能量三角形，磁场转圈用 qBR，气体分子用 √(3mkT)。",
+          "takeaway": "先看 eU 占静能 511 keV 的比例决定是否切相对论；考试先写原始公式，1.226/√U nm 只拿来验算。"
+        },
+        {
+          "type": "widget",
+          "title": "交互实验：电子加速电压 U 对德布罗意波长 λ（经典 vs 相对论分岔曲线）",
+          "caption": "切换不同电压预设或拖动对数滑块，观察经典虚线与相对论实线何时分岔，以及电子束波纹的加密变化",
+          "html": "<div class=\"d19-db-widget\" id=\"d19-db-root\">\n  <style>\n    .d19-db-widget { font-family: inherit; color: var(--text); }\n    .d19-db-bar { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; margin-bottom: 10px; }\n    .d19-db-btn {\n      padding: 5px 10px; border-radius: 7px; border: 1px solid var(--border);\n      background: var(--surface); color: var(--text); font-size: 12px; cursor: pointer;\n      white-space: nowrap;\n    }\n    .d19-db-btn.active { border-color: var(--accent); color: var(--accent); font-weight: 600; }\n    .d19-db-row { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; font-size: 12.5px; }\n    .d19-db-row label { white-space: nowrap; font-weight: 600; }\n    .d19-db-row input[type=\"range\"] { flex: 1; accent-color: var(--accent); }\n    .d19-db-val { min-width: 88px; text-align: right; font-variant-numeric: tabular-nums; color: var(--accent); font-weight: 700; white-space: nowrap; }\n    .d19-db-readout {\n      display: flex; flex-wrap: wrap; gap: 8px 16px; padding: 8px 12px; margin-top: 8px;\n      border-radius: 8px; border: 1px solid color-mix(in srgb, var(--accent) 28%, var(--border));\n      background: color-mix(in srgb, var(--accent) 6%, var(--surface)); font-size: 12.5px;\n    }\n    .d19-db-readout b { color: var(--accent); }\n    .d19-db-readout .warn b { color: var(--warn); }\n  </style>\n\n  <div class=\"d19-db-bar\">\n    <button type=\"button\" class=\"d19-db-btn\" data-d19-u=\"1.732\">54 V (戴维孙-革末)</button>\n    <button type=\"button\" class=\"d19-db-btn active\" data-d19-u=\"2.699\">500 V (2022A 真题)</button>\n    <button type=\"button\" class=\"d19-db-btn\" data-d19-u=\"4.0\">10 kV (电镜)</button>\n    <button type=\"button\" class=\"d19-db-btn\" data-d19-u=\"5.708\">511 kV (Eₖ=E₀)</button>\n    <button type=\"button\" class=\"d19-db-btn\" data-d19-u=\"6.009\">1.022 MV (γ=3)</button>\n  </div>\n\n  <div class=\"d19-db-row\">\n    <label for=\"d19-db-u\">加速电压 U（对数刻度）</label>\n    <input id=\"d19-db-u\" type=\"range\" min=\"1.7\" max=\"6.3\" step=\"0.01\" value=\"2.70\"/>\n    <span class=\"d19-db-val\" id=\"d19-db-uv\">500 V</span>\n  </div>\n\n  <svg viewBox=\"0 0 640 235\" width=\"100%\" role=\"img\" aria-label=\"电子束德布罗意波纹与经典相对论分岔曲线双视图\">\n    <defs>\n      <clipPath id=\"d19-db-clip\">\n        <rect x=\"24\" y=\"54\" width=\"252\" height=\"114\" rx=\"6\"/>\n      </clipPath>\n    </defs>\n    <!-- Left: electron wave schematic -->\n    <rect x=\"16\" y=\"14\" width=\"270\" height=\"207\" rx=\"10\" fill=\"var(--surface)\" stroke=\"var(--border)\" stroke-width=\"1.3\"/>\n    <text x=\"151\" y=\"36\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"var(--text)\">加速电子束德布罗意波纹</text>\n    <rect x=\"24\" y=\"54\" width=\"252\" height=\"114\" rx=\"6\" fill=\"var(--accent)\" fill-opacity=\"0.05\" stroke=\"var(--border)\" stroke-width=\"1\"/>\n    <g clip-path=\"url(#d19-db-clip)\">\n      <path id=\"d19-db-wave\" d=\"\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"2.2\"/>\n    </g>\n    <text id=\"d19-db-badge\" x=\"151\" y=\"194\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"var(--accent)\">低速近似可靠（误差 &lt; 0.1%）</text>\n\n    <!-- Right: Log-log curve classical vs relativistic -->\n    <rect x=\"302\" y=\"14\" width=\"322\" height=\"207\" rx=\"10\" fill=\"var(--surface)\" stroke=\"var(--border)\" stroke-width=\"1.3\"/>\n    <text x=\"463\" y=\"36\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"var(--text)\">λ(U) 经典（虚线）vs 相对论（实线）</text>\n    <line x1=\"348\" y1=\"186\" x2=\"604\" y2=\"186\" stroke=\"var(--muted)\" stroke-width=\"1.3\"/>\n    <line x1=\"348\" y1=\"186\" x2=\"348\" y2=\"52\" stroke=\"var(--muted)\" stroke-width=\"1.3\"/>\n    <text x=\"348\" y=\"203\" text-anchor=\"middle\" font-size=\"10\" fill=\"var(--muted)\">10²V</text>\n    <text x=\"472\" y=\"203\" text-anchor=\"middle\" font-size=\"10\" fill=\"var(--muted)\">10⁴V</text>\n    <text x=\"594\" y=\"203\" text-anchor=\"middle\" font-size=\"10\" fill=\"var(--muted)\">10⁶V</text>\n    <text x=\"340\" y=\"64\" text-anchor=\"end\" font-size=\"10\" fill=\"var(--muted)\">0.1nm</text>\n    <text x=\"340\" y=\"124\" text-anchor=\"end\" font-size=\"10\" fill=\"var(--muted)\">10pm</text>\n    <text x=\"340\" y=\"184\" text-anchor=\"end\" font-size=\"10\" fill=\"var(--muted)\">1pm</text>\n    <!-- Threshold line at 25 kV -->\n    <line x1=\"496\" y1=\"54\" x2=\"496\" y2=\"186\" stroke=\"var(--warn)\" stroke-width=\"1.1\" stroke-dasharray=\"3,3\"/>\n    <text x=\"502\" y=\"68\" font-size=\"10\" fill=\"var(--warn)\">分界 ~25 kV</text>\n    <path id=\"d19-db-c-cl\" d=\"\" fill=\"none\" stroke=\"var(--muted)\" stroke-width=\"1.8\" stroke-dasharray=\"5,4\"/>\n    <path id=\"d19-db-c-rel\" d=\"\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"2.3\"/>\n    <line id=\"d19-db-gx\" x1=\"400\" y1=\"80\" x2=\"400\" y2=\"186\" stroke=\"var(--warn)\" stroke-width=\"1.1\" stroke-dasharray=\"3,3\"/>\n    <circle id=\"d19-db-pt-cl\" cx=\"400\" cy=\"80\" r=\"4\" fill=\"var(--muted)\"/>\n    <circle id=\"d19-db-pt-rel\" cx=\"400\" cy=\"80\" r=\"5.5\" fill=\"var(--warn)\" stroke=\"var(--surface)\" stroke-width=\"1.6\"/>\n  </svg>\n\n  <div class=\"d19-db-readout\">\n    <span>相对论精确 λ = <b id=\"d19-db-r-rel\">0.0549 nm</b></span>\n    <span>经典近似 λ = <b id=\"d19-db-r-cl\">0.0549 nm</b></span>\n    <span class=\"warn\">经典相对误差 = <b id=\"d19-db-r-err\">0.02%</b></span>\n    <span>洛伦兹因子 γ = <b id=\"d19-db-r-gam\">1.001</b></span>\n  </div>\n\n  <script>\n  (() => {\n    const root = document.getElementById(\"d19-db-root\");\n    if (!root) return;\n    const uSlider = root.querySelector(\"#d19-db-u\");\n    const uVal = root.querySelector(\"#d19-db-uv\");\n    const btns = root.querySelectorAll(\"[data-d19-u]\");\n    const waveEl = root.querySelector(\"#d19-db-wave\");\n    const badgeEl = root.querySelector(\"#d19-db-badge\");\n    const cCl = root.querySelector(\"#d19-db-c-cl\");\n    const cRel = root.querySelector(\"#d19-db-c-rel\");\n    const gx = root.querySelector(\"#d19-db-gx\");\n    const ptCl = root.querySelector(\"#d19-db-pt-cl\");\n    const ptRel = root.querySelector(\"#d19-db-pt-rel\");\n    const rRel = root.querySelector(\"#d19-db-r-rel\");\n    const rCl = root.querySelector(\"#d19-db-r-cl\");\n    const rErr = root.querySelector(\"#d19-db-r-err\");\n    const rGam = root.querySelector(\"#d19-db-r-gam\");\n\n    const H = 6.63e-34, ME = 9.11e-31, E = 1.60e-19, C = 3.00e8;\n    const E0_EV = 511000;\n\n    function calc(U) {\n      const lCl = H / Math.sqrt(2 * ME * E * U);\n      const ek = U;\n      const factor = Math.sqrt(1 + ek / (2 * E0_EV));\n      const lRel = lCl / factor;\n      const gam = 1 + ek / E0_EV;\n      const err = ((lCl - lRel) / lRel) * 100;\n      return { lCl, lRel, gam, err };\n    }\n\n    function mapX(logU) {\n      return 348 + ((logU - 1.7) / (6.3 - 1.7)) * 250;\n    }\n    function mapY(lamM) {\n      // lamM from 1e-10 (0.1nm) at y=60 down to 5e-13 (0.5pm) at y=184\n      const logL = Math.log10(lamM);\n      const t = (-9.7 - logL) / (-9.7 - (-12.5));\n      return Math.max(54, Math.min(184, 56 + t * 128));\n    }\n\n    // Build static curves\n    const dCl = [], dRel = [];\n    for (let i = 0; i <= 80; i++) {\n      const logU = 1.7 + (i / 80) * (6.3 - 1.7);\n      const U = Math.pow(10, logU);\n      const res = calc(U);\n      const x = mapX(logU);\n      dCl.push(`${i === 0 ? \"M\" : \"L\"}${x.toFixed(1)},${mapY(res.lCl).toFixed(1)}`);\n      dRel.push(`${i === 0 ? \"M\" : \"L\"}${x.toFixed(1)},${mapY(res.lRel).toFixed(1)}`);\n    }\n    cCl.setAttribute(\"d\", dCl.join(\" \"));\n    cRel.setAttribute(\"d\", dRel.join(\" \"));\n\n    function fmtU(U) {\n      if (U >= 1e6) return `${(U / 1e6).toFixed(3)} MV`;\n      if (U >= 1e3) return `${(U / 1e3).toFixed(1)} kV`;\n      return `${Math.round(U)} V`;\n    }\n    function fmtL(lamM) {\n      if (lamM >= 1e-11) return `${(lamM * 1e9).toFixed(4)} nm`;\n      return `${(lamM * 1e12).toFixed(3)} pm`;\n    }\n\n    function render() {\n      const logU = Number(uSlider.value);\n      const U = Math.pow(10, logU);\n      const res = calc(U);\n      uVal.textContent = fmtU(U);\n      rRel.textContent = fmtL(res.lRel);\n      rCl.textContent = fmtL(res.lCl);\n      rErr.textContent = `${res.err.toFixed(2)}%`;\n      rGam.textContent = res.gam.toFixed(3);\n\n      const x = mapX(logU);\n      const yCl = mapY(res.lCl);\n      const yRel = mapY(res.lRel);\n      gx.setAttribute(\"x1\", x.toFixed(1));\n      gx.setAttribute(\"x2\", x.toFixed(1));\n      gx.setAttribute(\"y1\", Math.min(yCl, yRel).toFixed(1));\n      ptCl.setAttribute(\"cx\", x.toFixed(1));\n      ptCl.setAttribute(\"cy\", yCl.toFixed(1));\n      ptRel.setAttribute(\"cx\", x.toFixed(1));\n      ptRel.setAttribute(\"cy\", yRel.toFixed(1));\n\n      // Draw schematic wave with density proportional to logU\n      const cycles = 2.5 + ((logU - 1.7) / (6.3 - 1.7)) * 13;\n      let wd = \"\";\n      for (let i = 0; i <= 140; i++) {\n        const s = i / 140;\n        const wx = 28 + s * 244;\n        const wy = 111 + Math.sin(2 * Math.PI * cycles * s) * 28;\n        wd += `${i === 0 ? \"M\" : \"L\"}${wx.toFixed(1)},${wy.toFixed(1)} `;\n      }\n      waveEl.setAttribute(\"d\", wd.trim());\n\n      if (res.err < 1) {\n        badgeEl.textContent = `低速近似可靠（误差 ${res.err.toFixed(2)}%）`;\n        badgeEl.setAttribute(\"fill\", \"var(--accent)\");\n      } else if (res.err < 5) {\n        badgeEl.textContent = `过渡区：误差 ${res.err.toFixed(1)}%，建议用相对论公式`;\n        badgeEl.setAttribute(\"fill\", \"var(--warn)\");\n      } else {\n        badgeEl.textContent = `高速相对论区！经典公式错 ${res.err.toFixed(1)}%`;\n        badgeEl.setAttribute(\"fill\", \"var(--warn)\");\n      }\n    }\n\n    uSlider.addEventListener(\"input\", () => {\n      btns.forEach(b => b.classList.remove(\"active\"));\n      render();\n    });\n    btns.forEach(btn => {\n      btn.addEventListener(\"click\", () => {\n        uSlider.value = btn.dataset.d19U;\n        btns.forEach(b => b.classList.toggle(\"active\", b === btn));\n        render();\n      });\n    });\n\n    render();\n  })();\n  </script>\n</div>",
+          "dialogue": [
+            {
+              "role": "teacher",
+              "emoji": "🔬",
+              "text": "点一下 `500 V (2022A 真题)` 和 `10 kV (电镜)`：你会发现两根曲线几乎完全重叠，经典误差不到 `1%`，所以 2022 级 A 卷直接用低速公式算 `0.0549 nm` 稳得很。",
+              "cta": "点到 511 kV 和 1.022 MV 看看！"
+            },
+            {
+              "role": "teacher",
+              "emoji": "⚠️",
+              "text": "一跨过 `25 kV` 虚线，两根线就开始明显分岔！到 `1.022 MV`（$\\gamma=3$）时，经典公式算出来的波长比真实值**偏大 41.4%**——这就是为什么高压电子必须切回 $E^2=(pc)^2+E_0^2$！",
+              "cta": ""
+            }
+          ],
+          "plain": "U ≲ 25 kV 时低速近似误差不到 2.5%；超过 50 kV 后相对论效应迅速放大，必须改用相对论动量。"
+        },
+        {
+          "type": "quick_check",
+          "id": "QC6",
+          "title": "3 秒快检 6：磁场中 α 粒子的德布罗意波长（来自用户材料的改写）",
+          "emoji": "🌀",
+          "lead": "不用知道 $\\alpha$ 粒子的质量和速度，一条洛伦兹力方程直接出动量！",
+          "prompt": "若 $\\alpha$ 粒子（带电荷量为 $2e$）在磁感应强度为 $B$ 的均匀磁场中沿半径为 $R$ 的圆形轨道运动，则该 $\\alpha$ 粒子的德布罗意波长为？",
+          "options": [
+            "$\\frac{h}{eRB}$",
+            "$\\frac{h}{2eRB}$",
+            "$\\frac{2eRB}{h}$",
+            "$\\frac{1}{2eRBh}$"
+          ],
+          "answer": 1,
+          "explanation": "由洛伦兹力提供向心力 $q v B = \\frac{mv^2}{R} \\implies p = mv = qBR$（注意这在相对论下同样严格成立！）。代入 $q = 2e$ 得 $p = 2eRB$，故 $\\lambda = \\frac{h}{p} = \\frac{h}{2eRB}$。",
+          "plain": "磁场中圆周运动的动量永远满足 p = qBR，α 粒子 q = 2e，所以 λ = h / (2eRB)。"
+        },
+        {
+          "type": "quick_check",
+          "id": "QC7",
+          "title": "3 秒快检 7：电子动能等于静能时的德布罗意波长（来自用户材料的改写）",
+          "emoji": "🔥",
+          "lead": "把刚才 QC2 算出来的 $pc = \\sqrt{3}E_0$ 塞进 $\\lambda = h/p$，一步出答案！",
+          "prompt": "令 $\\lambda_C = \\frac{h}{m_e c}$ 为电子的康普顿波长。当一个自由电子的动能恰好等于它的静止能量（$E_k = E_0$）时，它的德布罗意波长 $\\lambda$ 等于？",
+          "options": [
+            "$\\lambda_C$",
+            "$\\frac{1}{\\sqrt{2}}\\,\\lambda_C$",
+            "$\\frac{1}{\\sqrt{3}}\\,\\lambda_C$",
+            "$\\frac{1}{2}\\,\\lambda_C$"
+          ],
+          "answer": 2,
+          "explanation": "$E_k = E_0 \\implies E = 2E_0 \\implies \\gamma = 2$。由 $E^2 = (pc)^2 + E_0^2$ 得 $pc = \\sqrt{3}E_0 = \\sqrt{3}m_e c^2 \\implies p = \\sqrt{3}m_e c$，因此 $\\lambda = \\frac{h}{p} = \\frac{h}{\\sqrt{3}m_e c} = \\frac{1}{\\sqrt{3}}\\lambda_C = \\frac{\\sqrt{3}}{3}\\lambda_C$。",
+          "plain": "γ = 2 时 λ = λc / √(γ² − 1) = λc / √3，直接检验 ERR-27 不再写错！"
+        },
+        {
+          "type": "pitfall",
+          "title": "德布罗意波三大避坑：高压别套低速式、1.226 仅限电子、M 别忘 10⁻³",
+          "trap": "- **踩坑 1**：见到 $U = 0.511\\,\\text{MV}$ 或 $1.022\\,\\text{MV}$ 还硬套 $\\lambda = \\frac{h}{\\sqrt{2m_e eU}}$，结果错出 20%–40%。\n- **踩坑 2**：遇到质子、$\\alpha$ 粒子或气体分子也顺手套 $\\frac{1.226}{\\sqrt{U}}\\,\\text{nm}$（那套系数里藏的是电子质量 $m_e$ 和电子电荷 $e$！）。\n- **踩坑 3**：算氧气分子单分子质量 $m = M/N_A$ 时把摩尔质量写成 $M = 32\\,\\text{kg/mol}$（漏乘 $10^{-3}$！），或忘记把 $27^\\circ\\text{C}$ 换成 $300\\,\\text{K}$。",
+          "fix": "- **铁律 1**：算加速电子先瞥一眼 $eU / 511\\,\\text{keV}$：小于 $5\\%$ 走低速，大于 $5\\%$ 走 $p = \\frac{1}{c}\\sqrt{E_k(E_k+2E_0)}$（或 $\\lambda = \\frac{\\lambda_C}{\\sqrt{\\gamma^2 - 1}}$）。\n- **铁律 2**：考场永远先写原始物理公式 $\\lambda = \\frac{h}{\\sqrt{2mqU}}$；速算式 $\\frac{1.226}{\\sqrt{U}}\\,\\text{nm}$ 只用于**低速电子**验算数量级。\n- **铁律 3**：热运动题统一用 SI 单位：$T = t + 273\\,\\text{K}$，$M_{\\text{O}_2} = 32\\times 10^{-3}\\,\\text{kg/mol}$，算完米再乘 $10^9$ 变 $\\text{nm}$。",
+          "dialogue": [
+            {
+              "role": "teacher",
+              "emoji": "🛑",
+              "text": "这三条坑在选填题里杀伤力最大——尤其氧气分子那道题，漏了 $10^{-3}$ 开根号后结果直接偏小 $\\sqrt{1000}\\approx 31.6$ 倍，选项里还不一定能一眼看穿！",
+              "cta": "考场怎么最快把关？"
+            },
+            {
+              "role": "teacher",
+              "emoji": "🧭",
+              "text": "记住两个量级锚点：**几百伏低速电子**波长在 `$0.05\\,\\text{nm}$` 左右（刚好和原子间距差不多，所以能衍射）；**室温气体分子**波长在 `$0.02\\text{–}0.05\\,\\text{nm}$` 左右；**兆伏相对论电子**波长在 `$1\\,\\text{pm} = 0.001\\,\\text{nm}$` 左右！",
+              "cta": ""
+            }
+          ],
+          "plain": "先判低速/相对论；1.226/√U nm 只限低速电子；气体分子 M 必乘 10⁻³、T 用开尔文。"
+        },
+        {
+          "type": "example",
+          "title": "图解例题 2：低压 vs 高压加速电子的德布罗意波长对比",
+          "source": "新编题（融合课件例 22-7 与 D018 E4 高压电子）",
+          "prompt": "电子（静能 $E_0 = 0.511\\,\\text{MeV}$，康普顿波长 $\\lambda_C = 2.426\\,\\text{pm}$）从静止出发，分别经下列加速电压加速，求其德布罗意波长：（1）$U_1 = 400\\,\\text{V}$（单位用 $\\text{nm}$）；（2）$U_2 = 1.022\\,\\text{MV}$（单位用 $\\text{pm}$，并比较若误用低速公式会有多大偏差）。（$h=6.63\\times 10^{-34}\\,\\text{J\\cdot s}$，$m_e=9.11\\times 10^{-31}\\,\\text{kg}$，$e=1.60\\times 10^{-19}\\,\\text{C}$）",
+          "diagram": {
+            "title": "电子加速电压双通道决策图",
+            "caption": "400 V 远低于 511 kV 走低速公式；1.022 MV 等于 2E₀ 必须走相对论通道",
+            "svg": "<svg viewBox=\"0 0 640 205\" width=\"100%\" role=\"img\" aria-label=\"电子加速电压求德布罗意波长低速与相对论双通道决策图\">\n  <defs>\n    <marker id=\"d19-ex2-a\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\">\n      <path d=\"M0,1 L9,5 L0,9 z\" fill=\"var(--accent)\"/>\n    </marker>\n    <marker id=\"d19-ex2-w\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\">\n      <path d=\"M0,1 L9,5 L0,9 z\" fill=\"var(--warn)\"/>\n    </marker>\n  </defs>\n  <rect x=\"16\" y=\"14\" width=\"608\" height=\"177\" rx=\"10\" fill=\"var(--surface)\" stroke=\"var(--border)\" stroke-width=\"1.3\"/>\n  <text x=\"320\" y=\"37\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"var(--text)\">加速电压 U 求电子德布罗意波长：先拿 eU 与静能 E₀ = 511 keV 比大小</text>\n  <!-- Start box -->\n  <rect x=\"34\" y=\"80\" width=\"132\" height=\"62\" rx=\"8\" fill=\"var(--surface)\" stroke=\"var(--border)\" stroke-width=\"1.6\"/>\n  <text x=\"100\" y=\"106\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"var(--text)\">已知加速电压 U</text>\n  <text x=\"100\" y=\"126\" text-anchor=\"middle\" font-size=\"11\" fill=\"var(--muted)\">Eₖ = eU</text>\n  <!-- Upper branch: low speed -->\n  <path d=\"M166,98 L224,74\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"2\" marker-end=\"url(#d19-ex2-a)\"/>\n  <rect x=\"232\" y=\"50\" width=\"372\" height=\"54\" rx=\"8\" fill=\"var(--accent)\" fill-opacity=\"0.1\" stroke=\"var(--accent)\" stroke-width=\"1.4\"/>\n  <text x=\"248\" y=\"72\" font-size=\"12\" font-weight=\"700\" fill=\"var(--accent)\">低速通道（eU ≪ 511 keV，如 U = 400 V / 500 V）</text>\n  <text x=\"244\" y=\"92\" font-size=\"10.5\" fill=\"var(--text)\">λ = h/√(2mₑeU) ≈ 1.226/√U nm（400 V → 0.0614 nm）</text>\n  <!-- Lower branch: relativistic -->\n  <path d=\"M166,124 L224,148\" fill=\"none\" stroke=\"var(--warn)\" stroke-width=\"2\" marker-end=\"url(#d19-ex2-w)\"/>\n  <rect x=\"232\" y=\"118\" width=\"372\" height=\"58\" rx=\"8\" fill=\"var(--warn)\" fill-opacity=\"0.1\" stroke=\"var(--warn)\" stroke-width=\"1.4\"/>\n  <text x=\"248\" y=\"140\" font-size=\"12\" font-weight=\"700\" fill=\"var(--warn)\">相对论通道（eU ≳ 25 keV，如 U = 1.022 MV = 2E₀）</text>\n  <text x=\"244\" y=\"160\" font-size=\"10.5\" fill=\"var(--text)\">pc = E₀√(γ²−1) → λ = λc/√(γ²−1)（1.022 MV → 0.858 pm）</text>\n</svg>",
+            "default_open": true
+          },
+          "opening": "把低压和高压放进同一道题对比，让你彻底建立肌肉记忆——第 (2) 问的 $1.022\\,\\text{MV}$ 正好把昨天 D018 E4 的电子直接算到波长！",
+          "opening_emoji": "⚡",
+          "steps": [
+            {
+              "emoji": "1️⃣",
+              "board": "**（1）$U_1 = 400\\,\\text{V}$：判别为低速**\n因 $eU_1 = 0.4\\,\\text{keV} \\ll E_0 = 511\\,\\text{keV}$，采用低速非相对论公式：\n$$\\begin{aligned}\n\\lambda_1 &= \\frac{h}{\\sqrt{2m_e e U_1}} = \\frac{6.63\\times 10^{-34}}{\\sqrt{2\\times 9.11\\times 10^{-31}\\times 1.60\\times 10^{-19}\\times 400}} \\\\\n&\\approx 6.14\\times 10^{-11}\\,\\text{m} = 0.0614\\,\\text{nm}\n\\end{aligned}$$\n（速算核对：$\\frac{1.226}{\\sqrt{400}} = \\frac{1.226}{20} = 0.0613\\,\\text{nm}$，吻合！）",
+              "talk": "先花 1 秒判别：$400\\,\\text{eV}$ 只有静能的不到千分之一，放心走低速公式！考场先把完整物理式写规范，再用 $\\frac{1.226}{\\sqrt{400}}$ 心算一眼核对，小数点绝不会错位。"
+            },
+            {
+              "emoji": "2️⃣",
+              "board": "**（2）$U_2 = 1.022\\,\\text{MV}$：判别为高速相对论**\n$$E_k = eU_2 = 1.022\\,\\text{MeV} = 2E_0 \\implies \\gamma = 1 + \\frac{E_k}{E_0} = 3$$\n由 $E^2 = (pc)^2 + E_0^2$ 得 $pc = E_0\\sqrt{\\gamma^2 - 1} = 2\\sqrt{2}\\,E_0 \\implies p = 2\\sqrt{2}\\,m_e c$：\n$$\\lambda_2 = \\frac{h}{p} = \\frac{\\lambda_C}{2\\sqrt{2}} = \\frac{2.426\\,\\text{pm}}{2\\sqrt{2}} \\approx 0.858\\,\\text{pm} = 8.58\\times 10^{-4}\\,\\text{nm}$$",
+              "talk": "到 $1.022\\,\\text{MV}$ 时 $E_k = 2E_0$，必须切相对论！看这个优雅写法：直接用 $\\lambda = \\frac{\\lambda_C}{\\sqrt{\\gamma^2 - 1}}$，根本不用把 MeV 费劲换算回焦耳再除以 $c$，两步直达 $0.858\\,\\text{pm}$！"
+            },
+            {
+              "emoji": "3️⃣",
+              "board": "**偏差对照（警示）：**\n若误套低速公式 $\\frac{h}{\\sqrt{2m_e e U_2}}$，会算出 $\\lambda_{\\text{误}} \\approx 1.215\\,\\text{pm}$，比真值 $0.858\\,\\text{pm}$ 偏大 **41.6%**！",
+              "talk": "41% 的误差在考试里就是直接零分！所以只要加速电压达到几十千伏以上，一定先算 $E_k/E_0$ 再下手。"
+            }
+          ]
+        },
+        {
+          "type": "exercise",
+          "id": "E3",
+          "title": "实战练习 E3：戴维孙-革末装置加速电子的德布罗意波长（来自用户材料的改写）",
+          "source": "来自用户材料的改写（2022 级 A 卷第 18 题原题同型 + 比例追问）",
+          "prompt": "在戴维孙-革末电子衍射实验装置中，自热阴极 $K$ 发射出的电子束（初速可忽略）经 $U_1 = 500\\,\\text{V}$ 的电势差加速后投射到晶体上。（1）求此时电子束的德布罗意波长 $\\lambda_1$（单位用 $\\text{nm}$，保留 3 位有效数字）；（2）若将加速电压提高至 $U_2 = 2000\\,\\text{V}$，电子束的德布罗意波长变为原来的多少倍？波长约是多少 $\\text{nm}$？（$m_e = 9.11\\times 10^{-31}\\,\\text{kg}$，$e = 1.60\\times 10^{-19}\\,\\text{C}$，$h = 6.63\\times 10^{-34}\\,\\text{J\\cdot s}$）",
+          "hints": [
+            "提示 1：$eU_1 = 500\\,\\text{eV} \\ll 511\\,\\text{keV}$，安全走低速公式 $\\lambda = \\frac{h}{\\sqrt{2m_e eU}}$。",
+            "提示 2：低速下 $\\lambda \\propto \\frac{1}{\\sqrt{U}}$，电压扩大为 4 倍时波长按 $\\frac{1}{\\sqrt{4}}$ 缩放；算完用 $\\frac{1.226}{\\sqrt{500}}\\,\\text{nm}$ 验算小数点。"
+          ],
+          "solution_diagram": {
+            "title": "E3 加速电压缩放与波长对比图",
+            "caption": "500 V 与 2000 V 均属低速区，满足 λ ∝ 1/√U",
+            "svg": "<svg viewBox=\"0 0 600 165\" width=\"100%\" role=\"img\" aria-label=\"E3 戴维孙革末加速电压与波长反比根号关系图\">\n  <defs>\n    <marker id=\"d19-e3-a\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\">\n      <path d=\"M0,1 L9,5 L0,9 z\" fill=\"var(--accent)\"/>\n    </marker>\n  </defs>\n  <rect x=\"16\" y=\"14\" width=\"568\" height=\"137\" rx=\"10\" fill=\"var(--surface)\" stroke=\"var(--border)\" stroke-width=\"1.3\"/>\n  <text x=\"300\" y=\"36\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"700\" fill=\"var(--text)\">低速电子 λ ∝ 1/√U：电压扩 4 倍，波长缩一半</text>\n  <rect x=\"44\" y=\"56\" width=\"212\" height=\"74\" rx=\"8\" fill=\"var(--accent)\" fill-opacity=\"0.1\" stroke=\"var(--accent)\" stroke-width=\"1.4\"/>\n  <text x=\"150\" y=\"80\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"var(--text)\">U₁ = 500 V（≪ 511 kV）</text>\n  <text x=\"150\" y=\"102\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"var(--accent)\">λ₁ = h/√(2mₑeU₁) = 0.0549 nm</text>\n  <text x=\"150\" y=\"120\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"var(--muted)\">与 X 射线晶格间距同量级，可发生衍射</text>\n  <line x1=\"256\" y1=\"93\" x2=\"332\" y2=\"93\" stroke=\"var(--accent)\" stroke-width=\"2\" marker-end=\"url(#d19-e3-a)\"/>\n  <text x=\"294\" y=\"82\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"var(--accent)\">U × 4</text>\n  <rect x=\"340\" y=\"56\" width=\"216\" height=\"74\" rx=\"8\" fill=\"var(--warn)\" fill-opacity=\"0.1\" stroke=\"var(--warn)\" stroke-width=\"1.4\"/>\n  <text x=\"448\" y=\"80\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"var(--text)\">U₂ = 2000 V（仍属低速）</text>\n  <text x=\"448\" y=\"102\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"var(--warn)\">λ₂ = λ₁/√4 = 0.5 λ₁ ≈ 0.0275 nm</text>\n  <text x=\"448\" y=\"120\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"var(--muted)\">速算口诀：1.226 / √2000 ≈ 0.0274 nm</text>\n</svg>",
+            "default_open": true
+          },
+          "solution": [
+            "（1）因 $eU_1 = 500\\,\\text{eV} \\ll 511\\,\\text{keV}$，采用低速公式：$$\\lambda_1 = \\frac{h}{\\sqrt{2m_e e U_1}} = \\frac{6.63\\times 10^{-34}}{\\sqrt{2\\times 9.11\\times 10^{-31}\\times 1.60\\times 10^{-19}\\times 500}} \\approx 5.49\\times 10^{-11}\\,\\text{m} = 0.0549\\,\\text{nm}$$",
+            "（2）$U_2 = 2000\\,\\text{V}$ 仍满足低速条件，由 $\\lambda \\propto \\frac{1}{\\sqrt{U}}$ 得 $\\frac{\\lambda_2}{\\lambda_1} = \\sqrt{\\frac{U_1}{U_2}} = \\sqrt{\\frac{500}{2000}} = \\frac{1}{2}$，即波长变为原来的 **$0.5$ 倍**，$\\lambda_2 \\approx 0.0275\\,\\text{nm}$。"
+          ]
+        },
+        {
+          "type": "exercise",
+          "id": "E4",
+          "title": "实战练习 E4：常温氧气分子的德布罗意波长（来自用户材料的改写）",
+          "source": "来自用户材料的改写（《习题 08》选择 5 同型）",
+          "prompt": "求温度为 $27^\\circ\\text{C}$ 时，按方均根速率运动的氧气分子（$\\text{O}_2$，摩尔质量 $M = 32\\times 10^{-3}\\,\\text{kg/mol}$）的德布罗意波长 $\\lambda$（结果用 $\\text{nm}$ 表示，保留 3 位有效数字）。（已知玻尔兹曼常量 $k = 1.38\\times 10^{-23}\\,\\text{J/K}$，阿伏伽德罗常量 $N_A = 6.02\\times 10^{23}\\,\\text{mol}^{-1}$，普朗克常量 $h = 6.63\\times 10^{-34}\\,\\text{J\\cdot s}$）",
+          "hints": [
+            "提示 1：热力学温度 $T = 27 + 273 = 300\\,\\text{K}$；单个氧分子质量 $m = M/N_A$（注意 $M$ 必须用 $\\text{kg/mol}$）。",
+            "提示 2：方均根速率满足 $\\frac{1}{2}mv_{\\text{rms}}^2 = \\frac{3}{2}kT \\implies p = mv_{\\text{rms}} = \\sqrt{3mkT}$，再代入 $\\lambda = h/p$ 并换算成 $\\text{nm}$（$1\\,\\text{m} = 10^9\\,\\text{nm}$）。"
+          ],
+          "solution_diagram": {
+            "title": "E4 热运动分子德布罗意波长求解步骤",
+            "caption": "先算单分子质量 m，再由 p = √(3mkT) 求动量，最后代入 λ = h/p",
+            "svg": "<svg viewBox=\"0 0 600 165\" width=\"100%\" role=\"img\" aria-label=\"E4 热运动氧气分子德布罗意波长计算流程\">\n  <defs>\n    <marker id=\"d19-e4-a\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\">\n      <path d=\"M0,1 L9,5 L0,9 z\" fill=\"var(--accent)\"/>\n    </marker>\n  </defs>\n  <rect x=\"16\" y=\"14\" width=\"568\" height=\"137\" rx=\"10\" fill=\"var(--surface)\" stroke=\"var(--border)\" stroke-width=\"1.3\"/>\n  <text x=\"300\" y=\"36\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"700\" fill=\"var(--text)\">气体分子方均根速率 → 动量 p = √(3mkT) → 德布罗意波长</text>\n  <rect x=\"34\" y=\"56\" width=\"150\" height=\"74\" rx=\"8\" fill=\"var(--accent)\" fill-opacity=\"0.1\" stroke=\"var(--accent)\" stroke-width=\"1.4\"/>\n  <text x=\"109\" y=\"80\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"var(--text)\">① 单分子质量 m</text>\n  <text x=\"109\" y=\"101\" text-anchor=\"middle\" font-size=\"11\" fill=\"var(--accent)\">m = M / Nₐ</text>\n  <text x=\"109\" y=\"119\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"var(--muted)\">32×10⁻³ / 6.02×10²³</text>\n  <line x1=\"184\" y1=\"93\" x2=\"218\" y2=\"93\" stroke=\"var(--accent)\" stroke-width=\"2\" marker-end=\"url(#d19-e4-a)\"/>\n  <rect x=\"224\" y=\"56\" width=\"158\" height=\"74\" rx=\"8\" fill=\"var(--accent)\" fill-opacity=\"0.1\" stroke=\"var(--accent)\" stroke-width=\"1.4\"/>\n  <text x=\"303\" y=\"80\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"var(--text)\">② 热运动动量 p</text>\n  <text x=\"303\" y=\"101\" text-anchor=\"middle\" font-size=\"11\" fill=\"var(--accent)\">p = √(3mkT)</text>\n  <text x=\"303\" y=\"119\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"var(--muted)\">T = 300 K → 2.57×10⁻²³</text>\n  <line x1=\"382\" y1=\"93\" x2=\"416\" y2=\"93\" stroke=\"var(--accent)\" stroke-width=\"2\" marker-end=\"url(#d19-e4-a)\"/>\n  <rect x=\"422\" y=\"56\" width=\"144\" height=\"74\" rx=\"8\" fill=\"var(--warn)\" fill-opacity=\"0.1\" stroke=\"var(--warn)\" stroke-width=\"1.4\"/>\n  <text x=\"494\" y=\"80\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"var(--text)\">③ 波长 λ = h/p</text>\n  <text x=\"494\" y=\"101\" text-anchor=\"middle\" font-size=\"11\" fill=\"var(--warn)\">2.58 × 10⁻² nm</text>\n  <text x=\"494\" y=\"119\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"var(--muted)\">单位统一换算为 nm</text>\n</svg>",
+            "default_open": true
+          },
+          "solution": [
+            "1. 单个氧气分子质量：$m = \\frac{M}{N_A} = \\frac{32\\times 10^{-3}}{6.02\\times 10^{23}} \\approx 5.32\\times 10^{-26}\\,\\text{kg}$，热力学温度 $T = 27 + 273 = 300\\,\\text{K}$。",
+            "2. 对应方均根速率的动量：$p = mv_{\\text{rms}} = \\sqrt{3mkT} = \\sqrt{3\\times 5.32\\times 10^{-26}\\times 1.38\\times 10^{-23}\\times 300} \\approx 2.57\\times 10^{-23}\\,\\text{kg\\cdot m/s}$。",
+            "3. 德布罗意波长：$\\lambda = \\frac{h}{p} = \\frac{6.63\\times 10^{-34}}{2.57\\times 10^{-23}} \\approx 2.58\\times 10^{-11}\\,\\text{m} = 2.58\\times 10^{-2}\\,\\text{nm}$。"
+          ]
+        }
+      ]
+    }
+  ],
+  "mixed_exercises": [
+    {
+      "id": "M1",
+      "title": "跨单元混合题 M1：康普敦散射 + 相对论反冲电子德布罗意波长（K17 + K18 综合）",
+      "source": "来自用户材料的改写（第 22 章课件例 22-6 拓展，衔接清零 ERR-27）",
+      "prompt": "已知某入射 $\\gamma$ 光子的能量为 $\\varepsilon_0 = 0.60\\,\\text{MeV}$，与静止自由电子发生康普敦散射后，光子波长增加了 $20\\%$（即 $\\lambda = 1.20\\lambda_0$）。求：（1）入射光子波长 $\\lambda_0$ 与散射光子波长 $\\lambda$（单位用 $\\text{pm}$）；（2）反冲电子获得的动能 $E_k$（单位用 $\\text{MeV}$）；（3）用相对论动量-能量关系求反冲电子的动量 $p$（用 $\\text{MeV}/c$ 表示），并求出该反冲电子的德布罗意波长 $\\lambda_e$（单位用 $\\text{pm}$）。（已知电子静能 $E_0 = 0.511\\,\\text{MeV}$，$\\lambda_C = 2.426\\,\\text{pm}$，$h = 6.63\\times 10^{-34}\\,\\text{J\\cdot s}$，$c = 3.00\\times 10^8\\,\\text{m/s}$，$e = 1.60\\times 10^{-19}\\,\\text{C}$）",
+      "hints": [
+        "提示 1：第 (1) 问由 $\\lambda_0 = \\frac{hc}{\\varepsilon_0}$ 计算（注意 $0.60\\,\\text{MeV} = 0.60\\times 10^6\\times 1.60\\times 10^{-19}\\,\\text{J}$）；第 (2) 问巧用 $\\varepsilon \\propto 1/\\lambda$，直接得 $\\varepsilon' = \\varepsilon_0 / 1.20 = 0.50\\,\\text{MeV}$，$E_k = \\varepsilon_0 - \\varepsilon'$。",
+        "提示 2：第 (3) 问注意 $E_k = 0.10\\,\\text{MeV}$ 已约占静能 $20\\%$，必须用相对论公式 $pc = \\sqrt{E^2 - E_0^2}$（别写错成 $E_k^2$！），其中 $E = E_0 + E_k = 0.611\\,\\text{MeV}$；最后用 $\\lambda_e = \\frac{h}{p} = \\lambda_C \\frac{E_0}{pc}$ 一步出 $\\text{pm}$！"
+      ],
+      "solution_diagram": {
+        "title": "M1 康普敦散射串联相对论德布罗意波长路线图",
+        "caption": "先巧用反比关系秒出 Eₖ = 0.10 MeV，再经能量三角形求 pc，最后由 λc·E₀/(pc) 得 λₑ",
+        "svg": "<svg viewBox=\"0 0 620 175\" width=\"100%\" role=\"img\" aria-label=\"M1 康普顿散射与反冲电子相对论德布罗意波长串联图\">\n  <defs>\n    <marker id=\"d19-m1-a\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\">\n      <path d=\"M0,1 L9,5 L0,9 z\" fill=\"var(--accent)\"/>\n    </marker>\n  </defs>\n  <rect x=\"16\" y=\"14\" width=\"588\" height=\"147\" rx=\"10\" fill=\"var(--surface)\" stroke=\"var(--border)\" stroke-width=\"1.3\"/>\n  <text x=\"310\" y=\"38\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"700\" fill=\"var(--text)\">M1 三步串联：光子波长变长 20% → 反冲动能 Eₖ → 相对论动量与 λₑ</text>\n  <rect x=\"34\" y=\"58\" width=\"160\" height=\"80\" rx=\"8\" fill=\"var(--accent)\" fill-opacity=\"0.1\" stroke=\"var(--accent)\" stroke-width=\"1.4\"/>\n  <text x=\"114\" y=\"80\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"var(--text)\">① 光子能量差 = Eₖ</text>\n  <text x=\"114\" y=\"100\" text-anchor=\"middle\" font-size=\"11\" fill=\"var(--accent)\">ε' = 0.60/1.2 = 0.50 MeV</text>\n  <text x=\"114\" y=\"120\" text-anchor=\"middle\" font-size=\"11\" fill=\"var(--muted)\">Eₖ = 0.10 MeV</text>\n  <line x1=\"194\" y1=\"98\" x2=\"226\" y2=\"98\" stroke=\"var(--accent)\" stroke-width=\"2\" marker-end=\"url(#d19-m1-a)\"/>\n  <rect x=\"232\" y=\"58\" width=\"166\" height=\"80\" rx=\"8\" fill=\"var(--warn)\" fill-opacity=\"0.1\" stroke=\"var(--warn)\" stroke-width=\"1.4\"/>\n  <text x=\"315\" y=\"80\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"var(--text)\">② 能量三角形（防 ERR-27）</text>\n  <text x=\"315\" y=\"100\" text-anchor=\"middle\" font-size=\"11\" fill=\"var(--warn)\">pc = √(E² − E₀²)</text>\n  <text x=\"315\" y=\"120\" text-anchor=\"middle\" font-size=\"11\" fill=\"var(--muted)\">√(0.611²−0.511²) ≈ 0.335 MeV</text>\n  <line x1=\"398\" y1=\"98\" x2=\"430\" y2=\"98\" stroke=\"var(--accent)\" stroke-width=\"2\" marker-end=\"url(#d19-m1-a)\"/>\n  <rect x=\"436\" y=\"58\" width=\"150\" height=\"80\" rx=\"8\" fill=\"var(--accent)\" fill-opacity=\"0.1\" stroke=\"var(--accent)\" stroke-width=\"1.4\"/>\n  <text x=\"511\" y=\"80\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"var(--text)\">③ 德布罗意波长</text>\n  <text x=\"511\" y=\"100\" text-anchor=\"middle\" font-size=\"11\" fill=\"var(--accent)\">λₑ = h/p = λc·E₀/(pc)</text>\n  <text x=\"511\" y=\"120\" text-anchor=\"middle\" font-size=\"11\" fill=\"var(--muted)\">≈ 3.71 pm</text>\n</svg>",
+        "default_open": true
+      },
+      "solution": [
+        "（1）$\\lambda_0 = \\frac{hc}{\\varepsilon_0} = \\frac{6.63\\times 10^{-34}\\times 3.00\\times 10^8}{0.60\\times 10^6\\times 1.60\\times 10^{-19}} \\approx 2.07\\times 10^{-12}\\,\\text{m} = 2.07\\,\\text{pm}$；散射后波长 $\\lambda = 1.20\\lambda_0 \\approx 2.49\\,\\text{pm}$。",
+        "（2）因光子能量 $\\varepsilon \\propto 1/\\lambda$，散射光子能量 $\\varepsilon' = \\frac{\\varepsilon_0}{1.20} = \\frac{0.60}{1.20} = 0.50\\,\\text{MeV}$；由能量守恒得反冲电子动能 $E_k = \\varepsilon_0 - \\varepsilon' = 0.10\\,\\text{MeV}$。",
+        "（3）反冲电子总能 $E = E_0 + E_k = 0.511 + 0.10 = 0.611\\,\\text{MeV}$。由相对论动量-能量关系 $E^2 = (pc)^2 + E_0^2$ 得：$$pc = \\sqrt{E^2 - E_0^2} = \\sqrt{0.611^2 - 0.511^2} = \\sqrt{0.1122} \\approx 0.335\\,\\text{MeV}$$ 即 $p \\approx 0.335\\,\\text{MeV}/c$（换算 SI 约 $1.79\\times 10^{-22}\\,\\text{kg\\cdot m/s}$）。",
+        "（4）反冲电子的德布罗意波长：$\\lambda_e = \\frac{h}{p} = \\frac{h}{m_e c}\\cdot\\frac{E_0}{pc} = 2.426\\times\\frac{0.511}{0.335} \\approx 3.70\\,\\text{pm}$（用 SI 动量直接算 $h/p \\approx 3.71\\,\\text{pm}$，均正确）。"
+      ]
+    },
+    {
+      "id": "M2",
+      "title": "跨章回马枪 M2：矩形螺绕环磁能积分零笔误通关（清零 ERR-24）",
+      "source": "来自用户材料的改写（D017/D018 错题本 ERR-24 终极验收）",
+      "prompt": "一个矩形截面螺绕环，总匝数为 $N$，内半径 $R_1$，外半径 $R_2$，高度 $h$，环内充满磁导率为 $\\mu$ 的均匀顺磁质，通有稳恒电流 $I$。（1）求环内距轴线 $r$ 处（$R_1 < r < R_2$）的磁场强度 $H(r)$、磁感应强度 $B(r)$ 与磁场能量密度 $w_m(r)$；（2）取同心薄圆筒壳体积元 $dV = 2\\pi r h\\,dr$，积分求环内总磁场能量 $W_m$，并由 $W_m = \\frac{1}{2}LI^2$ 反推螺绕环的自感系数 $L$。（写完请务必做 $\\ln\\frac{R_2}{R_1}$ 形态与 $\\pi$ 因子自检，一次零笔误通关！）",
+      "hints": [
+        "提示 1：$H(r) = \\frac{NI}{2\\pi r}$，$B(r) = \\mu H(r)$；算 $w_m(r) = \\frac{B^2}{2\\mu}$ 时，分母 $(2\\pi r)^2 = 4\\pi^2 r^2$ 再乘 $2$ 得 **$8\\pi^2 r^2$**（千万别丢 $\\pi^2$ 与 $r^2$！）。",
+        "提示 2：把 $w_m(r)$ 与 $dV = 2\\pi r h\\,dr$ 相乘后，约掉一个 $2\\pi r$，常数因子必为 $\\frac{\\mu N^2 I^2 h}{4\\pi}$，积分核必为 $\\frac{dr}{r} \\to \\ln\\frac{R_2}{R_1}$。"
+      ],
+      "solution_diagram": {
+        "title": "M2 矩形螺绕环薄壳体积元与三步防笔误自检",
+        "caption": "盯死 8π²r² 与 2πrh dr 约分，结果必含 ln(R₂/R₁)",
+        "svg": "<svg viewBox=\"0 0 600 185\" width=\"100%\" role=\"img\" aria-label=\"M2 矩形螺绕环薄壳体积元 dV=2πrh dr 示意图\">\n  <rect x=\"16\" y=\"14\" width=\"568\" height=\"157\" rx=\"10\" fill=\"var(--surface)\" stroke=\"var(--border)\" stroke-width=\"1.3\"/>\n  <text x=\"300\" y=\"36\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"700\" fill=\"var(--text)\">矩形螺绕环磁能积分自检：薄壳 dV = 2πrh dr 与分母 8π²r²</text>\n  <!-- Concentric rings -->\n  <circle cx=\"152\" cy=\"112\" r=\"50\" fill=\"none\" stroke=\"var(--muted)\" stroke-width=\"1.4\"/>\n  <circle cx=\"152\" cy=\"112\" r=\"24\" fill=\"none\" stroke=\"var(--muted)\" stroke-width=\"1.4\"/>\n  <circle cx=\"152\" cy=\"112\" r=\"37\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"7\" stroke-opacity=\"0.28\"/>\n  <circle cx=\"152\" cy=\"112\" r=\"37\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"1.5\" stroke-dasharray=\"4,3\"/>\n  <text x=\"152\" y=\"116\" text-anchor=\"middle\" font-size=\"11\" fill=\"var(--muted)\">R₁..R₂</text>\n  <text x=\"152\" y=\"158\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"var(--accent)\">薄圆筒壳 dV = 2πr·h·dr</text>\n  <!-- Check box -->\n  <rect x=\"258\" y=\"54\" width=\"306\" height=\"104\" rx=\"8\" fill=\"var(--accent)\" fill-opacity=\"0.08\" stroke=\"var(--accent)\" stroke-width=\"1.3\"/>\n  <text x=\"274\" y=\"78\" font-size=\"12\" font-weight=\"700\" fill=\"var(--text)\">代数零笔误三步自检：</text>\n  <text x=\"270\" y=\"102\" font-size=\"10.5\" fill=\"var(--accent)\">1. wₘ = μN²I²/(8π²r²) ← 盯紧 π² 与 r²</text>\n  <text x=\"270\" y=\"124\" font-size=\"10.5\" fill=\"var(--accent)\">2. wₘ·dV = (μN²I²h/4π)·(dr/r) ← 必留 1/r</text>\n  <text x=\"270\" y=\"146\" font-size=\"10.5\" fill=\"var(--warn)\">3. 积分必出 ln(R₂/R₁)，算成 R₂−R₁ 立刻报错</text>\n</svg>",
+        "default_open": true
+      },
+      "solution": [
+        "（1）由有磁介质的安培环路定理 $\\oint \\vec{H}\\cdot d\\vec{l} = NI$ 得：$H(r) = \\frac{NI}{2\\pi r}$，$B(r) = \\mu H(r) = \\frac{\\mu N I}{2\\pi r}$，$w_m(r) = \\frac{B^2}{2\\mu} = \\frac{\\mu N^2 I^2}{8\\pi^2 r^2}$。",
+        "（2）取同心薄圆筒壳体积元 $dV = 2\\pi r h\\,dr$，总磁场能量为：$$W_m = \\int_{R_1}^{R_2} w_m(r)\\,dV = \\int_{R_1}^{R_2} \\frac{\\mu N^2 I^2}{8\\pi^2 r^2}\\cdot 2\\pi r h\\,dr = \\frac{\\mu N^2 I^2 h}{4\\pi}\\int_{R_1}^{R_2}\\frac{dr}{r} = \\frac{\\mu N^2 I^2 h}{4\\pi}\\ln\\frac{R_2}{R_1}$$",
+        "（3）由 $W_m = \\frac{1}{2}LI^2$ 反推自感系数：$L = \\frac{2W_m}{I^2} = \\frac{\\mu N^2 h}{2\\pi}\\ln\\frac{R_2}{R_1}$。（形态与量纲自检：含 $\\ln\\frac{R_2}{R_1}$、$[\\mu][h]$ 确为亨利 $\\text{H}$，零笔误！）"
+      ]
+    }
+  ],
+  "review_points": [
+    "康普敦效应是光子与静止自由电子的弹性碰撞：$\\Delta\\lambda = \\lambda - \\lambda_0 = \\lambda_C(1-\\cos\\theta)$（$\\lambda_C = \\frac{h}{m_e c} \\approx 2.426\\,\\text{pm}$），与 $\\lambda_0$ 和靶材无关；$\\theta=180^\\circ$ 时 $\\Delta\\lambda_{\\max}=2\\lambda_C$，频率降最多。",
+    "反冲电子动能永远用 $E_k = \\frac{hc}{\\lambda_0} - \\frac{hc}{\\lambda} = \\frac{hc\\,\\Delta\\lambda}{\\lambda_0\\lambda}$，绝不可错写成 $\\frac{hc}{\\Delta\\lambda}$；动量守恒用频率写时别漏分母 $c$（$p_{\\text{光}} = h\\nu/c$）。",
+    "德布罗意波长统一公式 $\\lambda = \\frac{h}{p}$：低速加速电子用 $\\frac{h}{\\sqrt{2m_e eU}} \\approx \\frac{1.226}{\\sqrt{U(\\text{V})}}\\,\\text{nm}$；高速相对论电子用 $pc = \\sqrt{E^2 - E_0^2} \\implies \\lambda = \\frac{\\lambda_C}{\\sqrt{\\gamma^2 - 1}}$；磁场圆周运动用 $p = qBR$；热运动气体分子用 $p = \\sqrt{3mkT}$。",
+    "D018 遗留三红线清零核对：洛伦兹时间变换分母必有 $c^2$；能量三角形直角边是静能 $E_0$；螺绕环磁能积分必出 $\\frac{\\mu N^2 I^2 h}{4\\pi}\\ln\\frac{R_2}{R_1}$。"
+  ]
+}
