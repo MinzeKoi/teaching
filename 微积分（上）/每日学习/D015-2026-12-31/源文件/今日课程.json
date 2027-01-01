@@ -178,8 +178,9 @@
     {
       "id": "U1",
       "title": "单元 1：平面图形面积——X/Y 型选型与极坐标有效角区间（K22）",
-      "explanation": [
+      "cards": [
         {
+          "type": "concept",
           "title": "直角坐标与参数方程面积：一眼选对积分变量省一半时间",
           "board": [
             {
@@ -220,6 +221,24 @@
           "takeaway": "见 y² = 2px 优先想 Y 型 dy，少拆一段就少一半计算错。"
         },
         {
+          "type": "quick_check",
+          "id": "QC1-2",
+          "title": "3 秒快检：X 型 vs Y 型选型直觉",
+          "emoji": "✂️",
+          "lead": "瞄一眼方程结构，选哪个积分变量能“一刀切完不拆段”？",
+          "prompt": "求抛物线 $y^2 = 2x$ 与直线 $y = x - 4$ 所围成平面图形的面积时，最省事的列式是：",
+          "options": [
+            "按 $dx$ 积分：$\\displaystyle\\int_0^8 (\\sqrt{2x} - (x-4))\\,dx$",
+            "按 $dx$ 分两段：$\\displaystyle\\int_0^2 2\\sqrt{2x}\\,dx + \\int_2^8 (\\sqrt{2x}-x+4)\\,dx$",
+            "按 $dy$ 积分：$\\displaystyle\\int_{-2}^4 \\left(y + 4 - \\frac{y^2}{2}\\right)dy$",
+            "按 $dy$ 积分：$\\displaystyle\\int_{-2}^4 \\left(\\frac{y^2}{2} - y - 4\\right)dy$"
+          ],
+          "answer": 2,
+          "explanation": "联立得交点 $(2,-2)$ 与 $(8,4)$，故 $y\\in[-2,4]$。在此区间内直线 $x=y+4$ 恒在抛物线 $x=\\frac{y^2}{2}$ 右侧，按 $dy$ 一段积分即可（B 虽正确但要拆两段，A 漏了下半支，D 左右减反得负值）。",
+          "plain": "横着看右减左永远是 (y+4) - y²/2，一步出答案。"
+        },
+        {
+          "type": "concept",
           "title": "极坐标曲边扇形面积：公式简单，核心在“有效极角区间”",
           "board": [
             {
@@ -258,10 +277,9 @@
           ],
           "plain": "极坐标算面积前先查 r≥0 或 r²≥0 的有效角，再用对称性倍乘最小一瓣。",
           "takeaway": "双纽线必先锁 cos2θ ≥ 0，算 [0, π/4] 再乘 4。"
-        }
-      ],
-      "pitfalls": [
+        },
         {
+          "type": "pitfall",
           "title": "避坑：极坐标公共面积 & 双纽线限角雷区",
           "trap": "求双纽线 $r^2 = a^2\\cos 2\\theta$ 面积直接写 $\\frac{1}{2}\\int_0^{2\\pi} a^2\\cos 2\\theta\\,d\\theta = 0$；或求两极坐标曲线公共部分面积直接用外减内，忘了按交点极角分段。",
           "fix": "① 遇 $r^2 = f(\\theta)$ 先解 $f(\\theta)\\ge 0$ 锁定有效瓣区间，算半瓣再乘对称倍数；② 遇“公共部分/重叠面积”，先联立求交点极角 $\\theta_0$，分 $[0,\\theta_0]$ 和 $[\\theta_0,\\dots]$ 两段各自套近原点曲线的 $\\frac{1}{2}r^2 d\\theta$。",
@@ -274,10 +292,9 @@
             }
           ],
           "plain": "先查定义域再算半瓣；两曲线公共面积按交点极角分两段加。"
-        }
-      ],
-      "quick_checks": [
+        },
         {
+          "type": "quick_check",
           "id": "QC1-1",
           "title": "3 秒快检：双纽线面积正确列式",
           "emoji": "⚡",
@@ -294,25 +311,7 @@
           "plain": "4 个半瓣乘以公式里的 1/2，系数正好是 2，区间是 [0, π/4]。"
         },
         {
-          "id": "QC1-2",
-          "title": "3 秒快检：X 型 vs Y 型选型直觉",
-          "emoji": "✂️",
-          "lead": "瞄一眼方程结构，选哪个积分变量能“一刀切完不拆段”？",
-          "prompt": "求抛物线 $y^2 = 2x$ 与直线 $y = x - 4$ 所围成平面图形的面积时，最省事的列式是：",
-          "options": [
-            "按 $dx$ 积分：$\\displaystyle\\int_0^8 (\\sqrt{2x} - (x-4))\\,dx$",
-            "按 $dx$ 分两段：$\\displaystyle\\int_0^2 2\\sqrt{2x}\\,dx + \\int_2^8 (\\sqrt{2x}-x+4)\\,dx$",
-            "按 $dy$ 积分：$\\displaystyle\\int_{-2}^4 \\left(y + 4 - \\frac{y^2}{2}\\right)dy$",
-            "按 $dy$ 积分：$\\displaystyle\\int_{-2}^4 \\left(\\frac{y^2}{2} - y - 4\\right)dy$"
-          ],
-          "answer": 2,
-          "explanation": "联立得交点 $(2,-2)$ 与 $(8,4)$，故 $y\\in[-2,4]$。在此区间内直线 $x=y+4$ 恒在抛物线 $x=\\frac{y^2}{2}$ 右侧，按 $dy$ 一段积分即可（B 虽正确但要拆两段，A 漏了下半支，D 左右减反得负值）。",
-          "plain": "横着看右减左永远是 (y+4) - y²/2，一步出答案。"
-        }
-      ],
-      "widgets": [],
-      "examples": [
-        {
+          "type": "example",
           "id": "E1",
           "title": "例题 1（来自用户材料的改写）：心形线极坐标面积标准写法",
           "prompt": "求心形线 $r = a(1 + \\cos\\theta)$（$a > 0$）所围成平面图形的面积 $S$。（对比华工 2021–2022 B 卷填空 $r = a(1+\\sin\\theta)$ 同源模型）",
@@ -342,12 +341,10 @@
               "talk": "用降幂公式把 $\\cos^2\\theta$ 换成 $\\frac{1+\\cos 2\\theta}{2}$，立刻出 $\\frac{3}{2}\\pi a^2$！不论是 $1\\pm\\cos\\theta$ 还是 $1\\pm\\sin\\theta$，心形线面积永远是 $\\frac{3}{2}\\pi a^2$。"
             }
           ]
-        }
-      ],
-      "exercises": [
+        },
         {
-          "id": "Q1",
           "type": "同构填步题（新编题）",
+          "id": "Q1",
           "title": "练习 1：双纽线极坐标面积计算",
           "prompt": "求双纽线 $r^2 = 2a^2\\cos 2\\theta$（$a > 0$）所围成平面图形的总面积 $S$。",
           "comparison": "与例题 1 同属极坐标面积，但多了“先解 $\\cos 2\\theta \\ge 0$ 锁定有效极角区间”的关键一步，检验是否会误积 $[0, 2\\pi]$。",
@@ -368,8 +365,8 @@
           }
         },
         {
-          "id": "Q2",
           "type": "独立变式题（新编题）",
+          "id": "Q2",
           "title": "练习 2：抛物线与直线围成面积（主动选 Y 型 $dy$）",
           "prompt": "求由抛物线 $y^2 = 2x$ 与直线 $y = x - 4$ 所围成平面图形的面积 $A$。",
           "comparison": "刻意不给草图：请先自行联立求交点、画草图，并主动选用 Y 型（按 $dy$ 积分）一刀切完。",
@@ -394,8 +391,9 @@
     {
       "id": "U2",
       "title": "单元 2：旋转体体积——圆盘法、柱壳法与绕非坐标轴平移（K22）",
-      "explanation": [
+      "cards": [
         {
+          "type": "concept",
           "title": "旋转体体积三板斧：什么时候用圆盘法？什么时候秒切柱壳法？",
           "board": [
             {
@@ -436,6 +434,24 @@
           "takeaway": "绕 y 轴且方程是 y=f(x) 时，柱壳法 2πx|y|dx 往往比反解圆盘法快一倍。"
         },
         {
+          "type": "quick_check",
+          "id": "QC2-1",
+          "title": "3 秒快检：绕 y 轴柱壳法秒列式",
+          "emoji": "🥫",
+          "lead": "千万别去反解 $x = \\arcsin y$！用柱壳法 3 秒列出绕 $y$ 轴的体积：",
+          "prompt": "曲线 $y = \\sin x$（$0 \\le x \\le \\pi$）与 $x$ 轴围成的平面图形绕 $y$ 轴旋转一周，所得体积 $V_y$ 为：",
+          "options": [
+            "$\\displaystyle\\pi\\int_0^{\\pi} \\sin^2 x\\,dx$",
+            "$\\displaystyle 2\\pi\\int_0^{\\pi} x\\sin x\\,dx$",
+            "$\\displaystyle 2\\pi\\int_0^{\\pi} x\\sin^2 x\\,dx$",
+            "$\\displaystyle\\pi\\int_0^{\\pi} x^2\\sin x\\,dx$"
+          ],
+          "answer": 1,
+          "explanation": "X 型区域（$x\\in[0,\\pi],\\; y=\\sin x\\ge 0$）绕 $y$ 轴旋转，用柱壳法直接写 $V_y = \\int_0^{\\pi} 2\\pi x y\\,dx = 2\\pi\\int_0^{\\pi} x\\sin x\\,dx$（A 是绕 $x$ 轴的圆盘法）。",
+          "plain": "绕 y 轴柱壳法是 2πxy dx，y 不平方、x 也不平方。"
+        },
+        {
+          "type": "concept",
           "title": "绕非坐标轴旋转（x = c 或 y = d）：万变不离“点到轴的距离”",
           "board": [
             {
@@ -467,60 +483,9 @@
           ],
           "plain": "绕 x=c 旋转就把半径 x 换成 |x-c|；圆环法永远是大圆减小圆 π(R²-r²)。",
           "takeaway": "先画旋转轴，标出距离 |x-c|，柱壳法最省事、圆环法好验算。"
-        }
-      ],
-      "pitfalls": [
-        {
-          "title": "避坑：旋转体体积三大高频扣分雷区",
-          "trap": "① 圆环面积错写成 $\\pi(R_{\\text{外}} - r_{\\text{内}})^2$；\n② 绕 $x=2$ 旋转忘了改半径，照抄 $2\\pi x y\\,dx$；\n③ 图形跨越 $x$ 轴（如 $y=x^2-2x$ 在 $[1,3]$）绕 $y$ 轴旋转直接写 $\\int_1^3 2\\pi x(x^2-2x)\\,dx$ 没加绝对值。",
-          "fix": "① 牢记圆环面积是**平方差** $\\pi(R_{\\text{外}}^2 - r_{\\text{内}}^2)$，不是差的平方；\n② 绕非坐标轴必先画虚线轴，标出真实距离 $|x-c|$；\n③ 柱壳高度永远是非负几何高度 $|y_{\\text{上}}-y_{\\text{下}}|$，穿轴图形必须按零点拆成两段相加！",
-          "dialogue": [
-            {
-              "role": "teacher",
-              "emoji": "🚨",
-              "text": "这三个坑在华工期末卷里几乎每年都有人踩！特别是第三条——2020–2021 A 卷第 18 题就专门设了个穿 $x$ 轴的抛物线，不加绝对值直接抵消扣光！",
-              "cta": ""
-            }
-          ],
-          "plain": "平方差不写差平方，非坐标轴改距离，穿轴图形拆段加绝对值。"
-        }
-      ],
-      "quick_checks": [
-        {
-          "id": "QC2-1",
-          "title": "3 秒快检：绕 y 轴柱壳法秒列式",
-          "emoji": "🥫",
-          "lead": "千万别去反解 $x = \\arcsin y$！用柱壳法 3 秒列出绕 $y$ 轴的体积：",
-          "prompt": "曲线 $y = \\sin x$（$0 \\le x \\le \\pi$）与 $x$ 轴围成的平面图形绕 $y$ 轴旋转一周，所得体积 $V_y$ 为：",
-          "options": [
-            "$\\displaystyle\\pi\\int_0^{\\pi} \\sin^2 x\\,dx$",
-            "$\\displaystyle 2\\pi\\int_0^{\\pi} x\\sin x\\,dx$",
-            "$\\displaystyle 2\\pi\\int_0^{\\pi} x\\sin^2 x\\,dx$",
-            "$\\displaystyle\\pi\\int_0^{\\pi} x^2\\sin x\\,dx$"
-          ],
-          "answer": 1,
-          "explanation": "X 型区域（$x\\in[0,\\pi],\\; y=\\sin x\\ge 0$）绕 $y$ 轴旋转，用柱壳法直接写 $V_y = \\int_0^{\\pi} 2\\pi x y\\,dx = 2\\pi\\int_0^{\\pi} x\\sin x\\,dx$（A 是绕 $x$ 轴的圆盘法）。",
-          "plain": "绕 y 轴柱壳法是 2πxy dx，y 不平方、x 也不平方。"
         },
         {
-          "id": "QC2-2",
-          "title": "3 秒快检：绕非坐标轴 x = 2 的圆环半径",
-          "emoji": "🎯",
-          "lead": "盯着轴 $x=2$ 在图形右侧：谁离 $x=2$ 更远（外半径），谁更近（内半径）？",
-          "prompt": "由 $y = x^2$、$y = 0$、$x = 1$ 围成的区域绕直线 $x = 2$ 旋转一周，按 $y \\in [0, 1]$ 用圆环法列式应为：",
-          "options": [
-            "$\\displaystyle\\pi\\int_0^1 (2 - \\sqrt{y} - 1)^2\\,dy$",
-            "$\\displaystyle\\pi\\int_0^1 \\left[(2 - \\sqrt{y})^2 - (2 - 1)^2\\right]dy$",
-            "$\\displaystyle\\pi\\int_0^1 \\left[(\\sqrt{y})^2 - 1^2\\right]dy$",
-            "$\\displaystyle\\pi\\int_0^1 \\left[(2 - 1)^2 - (2 - \\sqrt{y})^2\\right]dy$"
-          ],
-          "answer": 1,
-          "explanation": "区域横跨 $x\\in[\\sqrt{y}, 1]$，都在轴 $x=2$ 左侧：离轴更远的是左边界 $x=\\sqrt{y}$，故 $R_{\\text{外}}=2-\\sqrt{y}$；离轴更近的是右边界 $x=1$，故 $r_{\\text{内}}=2-1=1$；圆环面积为 $\\pi(R_{\\text{外}}^2 - r_{\\text{内}}^2)$。",
-          "plain": "离旋转轴越远的是外半径，且一定是平方差而不是差的平方。"
-        }
-      ],
-      "widgets": [
-        {
+          "type": "widget",
           "title": "双视图交互实验：旋转轴 x = c 位置与旋转体体积联动器",
           "caption": "左图动态展示微元到轴 x=c 的旋转半径 |x-c|，右图实时联动绘制体积 V(c)/π 随轴位置的线性变化",
           "dialogue": [
@@ -539,10 +504,41 @@
           ],
           "plain": "旋转轴离图形越远，半径 |x-c| 越大，体积越大。",
           "html": "<div id=\"rot-axis-widget\" style=\"font-family: inherit; color: var(--text);\">\n  <div style=\"display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin-bottom:10px; padding:8px 12px; border-radius:10px; background:var(--surface); border:1px solid var(--border);\">\n    <label for=\"rot-c-slider\" style=\"font-weight:600; font-size:13px; white-space:nowrap;\">旋转轴 x = c：<span id=\"rot-c-val\" style=\"color:var(--accent); font-size:15px;\">2.00</span></label>\n    <input id=\"rot-c-slider\" type=\"range\" min=\"-1.00\" max=\"2.50\" step=\"0.05\" value=\"2.00\" style=\"flex:1; min-width:140px; accent-color:var(--accent);\" />\n    <div style=\"display:flex; gap:6px; flex-wrap:wrap;\">\n      <button type=\"button\" data-c=\"-1.00\" style=\"padding:3px 8px; border-radius:6px; border:1px solid var(--border); background:var(--surface); color:var(--text); cursor:pointer; font-size:12px;\">x = -1</button>\n      <button type=\"button\" data-c=\"0.00\" style=\"padding:3px 8px; border-radius:6px; border:1px solid var(--border); background:var(--surface); color:var(--accent); cursor:pointer; font-size:12px;\">y 轴 (c=0)</button>\n      <button type=\"button\" data-c=\"1.00\" style=\"padding:3px 8px; border-radius:6px; border:1px solid var(--border); background:var(--surface); color:var(--text); cursor:pointer; font-size:12px;\">x = 1</button>\n      <button type=\"button\" data-c=\"2.00\" style=\"padding:3px 8px; border-radius:6px; border:1px solid var(--border); background:var(--surface); color:var(--warn); cursor:pointer; font-size:12px;\">x = 2</button>\n    </div>\n  </div>\n  <div style=\"display:grid; grid-template-columns:repeat(auto-fit, minmax(230px, 1fr)); gap:10px;\">\n    <svg id=\"rot-geom-svg\" viewBox=\"0 0 280 188\" width=\"100%\" role=\"img\" aria-label=\"y等于x平方区域绕竖直直线x等于c旋转示意图\">\n      <defs>\n        <clipPath id=\"rot-geom-clip\"><rect x=\"12\" y=\"28\" width=\"256\" height=\"140\" /></clipPath>\n      </defs>\n      <rect x=\"4\" y=\"4\" width=\"272\" height=\"180\" rx=\"8\" fill=\"var(--surface)\" stroke=\"var(--border)\" stroke-width=\"1\" />\n      <text x=\"140\" y=\"22\" font-size=\"11.5\" font-weight=\"bold\" fill=\"var(--text)\" text-anchor=\"middle\">几何视图：y = x² (0 ≤ x ≤ 1) 与轴 x = c</text>\n      <!-- Axes: x in [-1.2, 2.7] -> px = 16 + (x+1.2)/3.9 * 244; y=0 -> 152, y=1 -> 52 -->\n      <line x1=\"18\" y1=\"152\" x2=\"262\" y2=\"152\" stroke=\"var(--muted)\" stroke-width=\"1.2\" />\n      <line x1=\"91\" y1=\"166\" x2=\"91\" y2=\"34\" stroke=\"var(--muted)\" stroke-width=\"1.2\" />\n      <text x=\"91\" y=\"166\" font-size=\"10\" fill=\"var(--muted)\" text-anchor=\"middle\">0</text>\n      <text x=\"154\" y=\"166\" font-size=\"10\" fill=\"var(--muted)\" text-anchor=\"middle\">1</text>\n      <text x=\"216\" y=\"166\" font-size=\"10\" fill=\"var(--muted)\" text-anchor=\"middle\">2</text>\n      <text x=\"28\" y=\"166\" font-size=\"10\" fill=\"var(--muted)\" text-anchor=\"middle\">-1</text>\n      <g clip-path=\"url(#rot-geom-clip)\">\n        <!-- Shaded region y=x^2 on [0,1]: (91,152) to (154,52) -->\n        <path d=\"M 91 152 Q 122 152 154 52 L 154 152 Z\" fill=\"var(--accent)\" opacity=\"0.24\" stroke=\"var(--accent)\" stroke-width=\"2\" />\n        <!-- Sample shell strip at x=0.7 -> px=135, y=0.49 -> py=103 -->\n        <rect x=\"132\" y=\"103\" width=\"6\" height=\"49\" fill=\"var(--accent)\" opacity=\"0.72\" />\n        <!-- Dynamic axis line & radius arrow -->\n        <line id=\"rot-axis-line\" x1=\"216\" y1=\"32\" x2=\"216\" y2=\"164\" stroke=\"var(--warn)\" stroke-width=\"2.2\" stroke-dasharray=\"5 3\" />\n        <line id=\"rot-rad-line\" x1=\"138\" y1=\"125\" x2=\"216\" y2=\"125\" stroke=\"var(--warn)\" stroke-width=\"2\" />\n        <circle id=\"rot-rad-dot\" cx=\"135\" cy=\"125\" r=\"3\" fill=\"var(--accent)\" />\n      </g>\n      <text id=\"rot-rad-label\" x=\"140\" y=\"179\" font-size=\"10.5\" fill=\"var(--warn)\" text-anchor=\"middle\">柱壳半径 R(x) = 2.00 - x</text>\n    </svg>\n    <svg id=\"rot-trend-svg\" viewBox=\"0 0 280 188\" width=\"100%\" role=\"img\" aria-label=\"旋转体体积V随旋转轴位置c变化的趋势曲线图\">\n      <rect x=\"4\" y=\"4\" width=\"272\" height=\"180\" rx=\"8\" fill=\"var(--surface)\" stroke=\"var(--border)\" stroke-width=\"1\" />\n      <text x=\"140\" y=\"22\" font-size=\"11.5\" font-weight=\"bold\" fill=\"var(--text)\" text-anchor=\"middle\">联动趋势图：体积 V(c) / π 随轴位置 c 变化</text>\n      <!-- Axes: c in [-1, 2.5] -> px = 38 + (c+1)/3.5 * 220; V/pi in [0, 1.5] -> py = 152 - (v/1.5)*110 -->\n      <line x1=\"34\" y1=\"152\" x2=\"262\" y2=\"152\" stroke=\"var(--muted)\" stroke-width=\"1.2\" />\n      <line x1=\"101\" y1=\"162\" x2=\"101\" y2=\"34\" stroke=\"var(--muted)\" stroke-width=\"1.1\" stroke-dasharray=\"3 3\" />\n      <!-- Invalid overlap zone 0 < c < 1 -->\n      <rect x=\"101\" y=\"36\" width=\"63\" height=\"116\" fill=\"var(--warn)\" opacity=\"0.10\" />\n      <text x=\"132\" y=\"52\" font-size=\"9.5\" fill=\"var(--warn)\" text-anchor=\"middle\">轴穿图形</text>\n      <!-- Left branch c in [-1, 0]: V/pi = 0.5 - 2c/3 -> (-1, 1.167)->(38,66.4), (0, 0.5)->(101,115.3) -->\n      <line x1=\"38\" y1=\"66.4\" x2=\"101\" y2=\"115.3\" stroke=\"var(--accent)\" stroke-width=\"2.4\" />\n      <!-- Right branch c in [1, 2.5]: V/pi = 2c/3 - 0.5 -> (1, 0.167)->(164,139.8), (2.5, 1.167)->(258,66.4) -->\n      <line x1=\"164\" y1=\"139.8\" x2=\"258\" y2=\"66.4\" stroke=\"var(--accent)\" stroke-width=\"2.4\" />\n      <!-- Key points -->\n      <circle cx=\"101\" cy=\"115.3\" r=\"3\" fill=\"var(--accent)\" />\n      <circle cx=\"164\" cy=\"139.8\" r=\"3\" fill=\"var(--accent)\" />\n      <text x=\"95\" y=\"108\" font-size=\"9.5\" fill=\"var(--muted)\" text-anchor=\"end\">½π</text>\n      <text x=\"172\" y=\"145\" font-size=\"9.5\" fill=\"var(--muted)\" text-anchor=\"start\">⅙π</text>\n      <text x=\"38\" y=\"166\" font-size=\"10\" fill=\"var(--muted)\" text-anchor=\"middle\">-1</text>\n      <text x=\"101\" y=\"166\" font-size=\"10\" fill=\"var(--muted)\" text-anchor=\"middle\">0</text>\n      <text x=\"164\" y=\"166\" font-size=\"10\" fill=\"var(--muted)\" text-anchor=\"middle\">1</text>\n      <text x=\"227\" y=\"166\" font-size=\"10\" fill=\"var(--muted)\" text-anchor=\"middle\">2</text>\n      <!-- Dynamic crosshair & dot -->\n      <line id=\"rot-t-vline\" x1=\"227\" y1=\"152\" x2=\"227\" y2=\"91\" stroke=\"var(--warn)\" stroke-width=\"1.3\" stroke-dasharray=\"3 3\" />\n      <circle id=\"rot-t-dot\" cx=\"227\" cy=\"91\" r=\"4.5\" fill=\"var(--warn)\" />\n      <text id=\"rot-t-val\" x=\"140\" y=\"179\" font-size=\"10.5\" fill=\"var(--accent)\" text-anchor=\"middle\">当前体积 V = 0.83π</text>\n    </svg>\n  </div>\n  <div id=\"rot-readout\" style=\"margin-top:8px; padding:7px 11px; border-radius:8px; background:var(--surface); border:1px solid var(--border); font-size:12.5px; line-height:1.5;\"></div>\n</div>\n<script>\n(function(){\n  const root = document.getElementById(\"rot-axis-widget\");\n  if (!root) return;\n  const slider = root.querySelector(\"#rot-c-slider\");\n  const cValEl = root.querySelector(\"#rot-c-val\");\n  const axisLine = root.querySelector(\"#rot-axis-line\");\n  const radLine = root.querySelector(\"#rot-rad-line\");\n  const radLabel = root.querySelector(\"#rot-rad-label\");\n  const vLine = root.querySelector(\"#rot-t-vline\");\n  const tDot = root.querySelector(\"#rot-t-dot\");\n  const tVal = root.querySelector(\"#rot-t-val\");\n  const readout = root.querySelector(\"#rot-readout\");\n\n  function xToGeomPx(x) {\n    return 16 + ((x + 1.2) / 3.9) * 244;\n  }\n  function cToTrendPx(c) {\n    return 38 + ((c + 1.0) / 3.5) * 220;\n  }\n  function vToTrendPy(vOverPi) {\n    return 152 - (vOverPi / 1.5) * 110;\n  }\n\n  function render(c) {\n    cValEl.textContent = c.toFixed(2);\n    const ax = xToGeomPx(c);\n    axisLine.setAttribute(\"x1\", ax.toFixed(1));\n    axisLine.setAttribute(\"x2\", ax.toFixed(1));\n    const stripX = xToGeomPx(0.7);\n    radLine.setAttribute(\"x1\", stripX.toFixed(1));\n    radLine.setAttribute(\"x2\", ax.toFixed(1));\n\n    const tx = cToTrendPx(c);\n    vLine.setAttribute(\"x1\", tx.toFixed(1));\n    vLine.setAttribute(\"x2\", tx.toFixed(1));\n\n    if (c <= 0.0001) {\n      const vPi = 0.5 - (2 * c) / 3;\n      const ty = vToTrendPy(vPi);\n      vLine.setAttribute(\"y2\", ty.toFixed(1));\n      tDot.setAttribute(\"cx\", tx.toFixed(1));\n      tDot.setAttribute(\"cy\", ty.toFixed(1));\n      tDot.setAttribute(\"opacity\", \"1\");\n      radLabel.textContent = `柱壳半径 R(x) = x - (${c.toFixed(2)})`;\n      tVal.textContent = `当前体积 V = ${vPi.toFixed(2)}π`;\n      readout.textContent = `轴在图形左侧：R(x) = x - c，套柱壳法 V = 2π∫₀¹ (x - c)x² dx = (${vPi.toFixed(2)})π。越往左拉，旋转半径越大，体积线性增大！`;\n    } else if (c >= 0.9999) {\n      const vPi = (2 * c) / 3 - 0.5;\n      const ty = vToTrendPy(vPi);\n      vLine.setAttribute(\"y2\", ty.toFixed(1));\n      tDot.setAttribute(\"cx\", tx.toFixed(1));\n      tDot.setAttribute(\"cy\", ty.toFixed(1));\n      tDot.setAttribute(\"opacity\", \"1\");\n      radLabel.textContent = `柱壳半径 R(x) = ${c.toFixed(2)} - x`;\n      tVal.textContent = `当前体积 V = ${vPi.toFixed(2)}π`;\n      readout.textContent = `轴在图形右侧：R(x) = c - x，套柱壳法 V = 2π∫₀¹ (c - x)x² dx = (${vPi.toFixed(2)})π。注意：同样贴着边界，绕 x=1（质心更近）的体积 ⅙π 远小于绕 y 轴的 ½π！`;\n    } else {\n      vLine.setAttribute(\"y2\", \"36\");\n      tDot.setAttribute(\"opacity\", \"0\");\n      radLabel.textContent = `警告：轴 x = ${c.toFixed(2)} 穿过图形内部！`;\n      tVal.textContent = `旋转体自交，不可直接套单一公式`;\n      readout.textContent = `当前轴 x = ${c.toFixed(2)} 落在 (0, 1) 内部，旋转时左右两半会互相重叠自交，考试中的绕非坐标轴题目都会保证旋转轴位于图形同一侧！`;\n    }\n  }\n\n  slider.addEventListener(\"input\", () => render(parseFloat(slider.value)));\n  root.querySelectorAll(\"button[data-c]\").forEach((btn) => {\n    btn.addEventListener(\"click\", () => {\n      const val = parseFloat(btn.getAttribute(\"data-c\"));\n      slider.value = val.toFixed(2);\n      render(val);\n    });\n  });\n  render(2.0);\n})();\n</script>"
-        }
-      ],
-      "examples": [
+        },
         {
+          "type": "pitfall",
+          "title": "避坑：旋转体体积三大高频扣分雷区",
+          "trap": "① 圆环面积错写成 $\\pi(R_{\\text{外}} - r_{\\text{内}})^2$；\n② 绕 $x=2$ 旋转忘了改半径，照抄 $2\\pi x y\\,dx$；\n③ 图形跨越 $x$ 轴（如 $y=x^2-2x$ 在 $[1,3]$）绕 $y$ 轴旋转直接写 $\\int_1^3 2\\pi x(x^2-2x)\\,dx$ 没加绝对值。",
+          "fix": "① 牢记圆环面积是**平方差** $\\pi(R_{\\text{外}}^2 - r_{\\text{内}}^2)$，不是差的平方；\n② 绕非坐标轴必先画虚线轴，标出真实距离 $|x-c|$；\n③ 柱壳高度永远是非负几何高度 $|y_{\\text{上}}-y_{\\text{下}}|$，穿轴图形必须按零点拆成两段相加！",
+          "dialogue": [
+            {
+              "role": "teacher",
+              "emoji": "🚨",
+              "text": "这三个坑在华工期末卷里几乎每年都有人踩！特别是第三条——2020–2021 A 卷第 18 题就专门设了个穿 $x$ 轴的抛物线，不加绝对值直接抵消扣光！",
+              "cta": ""
+            }
+          ],
+          "plain": "平方差不写差平方，非坐标轴改距离，穿轴图形拆段加绝对值。"
+        },
+        {
+          "type": "quick_check",
+          "id": "QC2-2",
+          "title": "3 秒快检：绕非坐标轴 x = 2 的圆环半径",
+          "emoji": "🎯",
+          "lead": "盯着轴 $x=2$ 在图形右侧：谁离 $x=2$ 更远（外半径），谁更近（内半径）？",
+          "prompt": "由 $y = x^2$、$y = 0$、$x = 1$ 围成的区域绕直线 $x = 2$ 旋转一周，按 $y \\in [0, 1]$ 用圆环法列式应为：",
+          "options": [
+            "$\\displaystyle\\pi\\int_0^1 (2 - \\sqrt{y} - 1)^2\\,dy$",
+            "$\\displaystyle\\pi\\int_0^1 \\left[(2 - \\sqrt{y})^2 - (2 - 1)^2\\right]dy$",
+            "$\\displaystyle\\pi\\int_0^1 \\left[(\\sqrt{y})^2 - 1^2\\right]dy$",
+            "$\\displaystyle\\pi\\int_0^1 \\left[(2 - 1)^2 - (2 - \\sqrt{y})^2\\right]dy$"
+          ],
+          "answer": 1,
+          "explanation": "区域横跨 $x\\in[\\sqrt{y}, 1]$，都在轴 $x=2$ 左侧：离轴更远的是左边界 $x=\\sqrt{y}$，故 $R_{\\text{外}}=2-\\sqrt{y}$；离轴更近的是右边界 $x=1$，故 $r_{\\text{内}}=2-1=1$；圆环面积为 $\\pi(R_{\\text{外}}^2 - r_{\\text{内}}^2)$。",
+          "plain": "离旋转轴越远的是外半径，且一定是平方差而不是差的平方。"
+        },
+        {
+          "type": "example",
           "id": "E2",
           "title": "例题 2（来自用户材料的改写）：跨 x 轴图形绕 y 轴旋转（柱壳法分段）",
           "prompt": "求由曲线 $y = x^2 - 2x$ 与直线 $y = 0$、$x = 1$、$x = 3$ 所围成的平面图形绕 $y$ 轴旋转一周所得旋转体的体积 $V$。（对标华工 2020–2021 A 卷第 18 题）",
@@ -574,6 +570,7 @@
           ]
         },
         {
+          "type": "example",
           "id": "E3",
           "title": "例题 3（来自用户材料的改写）：绕非坐标轴 x = 2 旋转（柱壳法 vs 圆环法双解）",
           "prompt": "求由曲线 $y = x^2$ 与直线 $y = x$ 所围成的平面图形绕直线 $x = 2$ 旋转一周所得旋转体的体积 $V$。",
@@ -603,12 +600,10 @@
               "talk": "圆环法也算得 $\\frac{\\pi}{2}$！考场上用柱壳法主力计算，时间充裕时用圆环法核对一遍，满分稳如泰山。"
             }
           ]
-        }
-      ],
-      "exercises": [
+        },
         {
-          "id": "Q3",
           "type": "独立变式题（新编题）",
+          "id": "Q3",
           "title": "练习 3：同一区域分别绕 x 轴（圆盘法）与绕 y 轴（柱壳法）",
           "prompt": "求由曲线 $y = \\ln x$ 与直线 $y = 0$、$x = e$ 所围成的平面图形分别绕 $x$ 轴、绕 $y$ 轴旋转一周所得旋转体的体积 $V_x$ 与 $V_y$。",
           "comparison": "一题双练：同时检验圆盘法（配合分部积分算 $\\int\\ln^2 x\\,dx$）与柱壳法（避免反解 $x=e^y$ 算圆环做差），复习 K17 分部积分手感。",
