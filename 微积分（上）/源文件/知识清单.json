@@ -458,7 +458,7 @@
       "module": "定积分及其应用",
       "title": "【补笔记缺口】定积分换元/区间再现与反常积分计算及敛散性",
       "priority": "高",
-      "status": "学习中",
+      "status": "已掌握",
       "prerequisites": [
         "K17",
         "K20"
@@ -477,7 +477,7 @@
       "module": "定积分及其应用",
       "title": "【补笔记缺口】定积分几何应用（面积/旋转体体积/弧长）与物理应用",
       "priority": "高",
-      "status": "掌握待测",
+      "status": "学习中",
       "prerequisites": [
         "K21"
       ],
